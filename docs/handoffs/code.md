@@ -37,6 +37,7 @@ When Marcos says **"check docs"**, do exactly these steps, in order (the full te
 2. Read `docs/AGENTS.md`, `docs/handoffs/code.md` and `docs/tasks/README.md`.
 3. List the task files in `docs/tasks/<this repo>/`, and keep the ones whose header says `Status: open`.
 4. Take the open task with the lowest number, and say its path in your reply.
+   **If that task already has an open PR** (search the PRs for the task's path or number, for example `gh api repos/<owner>/<repo>/pulls` and the PR body), do not report "waiting on Hub" yet. Re-read the task file on `master` (it may have been amended since the PR was opened), and read the PR's review comments and conversation comments for Hub's decisions. If Hub has posted required changes, make them on the PR's branch (rebase onto `master` if the PR is `dirty`), check, push, and report. Only if there are no new decisions or required changes, report that the PR waits on Hub.
 5. Do it. In your PR body, give the task path, a `Give to:` line, each check with its output, and the dependents Hub must check.
 
 If there is no open task, say so and stop. Do not take a `blocked` task.
