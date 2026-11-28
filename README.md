@@ -1,7 +1,7 @@
 # marccent-theme
 
 A theme for any site: a full CSS system, a live theme engine visitors can edit, a plain-JS engine that wires up its
-markup, a React UI kit and canvas animations. One repo, one version, three ways in:
+markup, vanilla-JS components and canvas animations. One repo, one version, three ways in:
 
 | | What you load | For |
 | --- | --- | --- |
@@ -10,8 +10,8 @@ markup, a React UI kit and canvas animations. One repo, one version, three ways 
 | **Adapters** | [Marccent Blocks](https://github.com/marcoscenteno89/marccent-blocks) (WordPress), [django-marccent](https://github.com/marcoscenteno89/django-marccent) | CMSs that serve `dist/` or the source for you |
 
 Three layers, each working without the one above: **CSS and tokens** (everywhere), the **plain-JS engine** (`core/`,
-everywhere: it finds components by `data-component` and wires them up) and the **React kit** (`components/`, Next and
-the block editor).
+everywhere: it finds components by `data-component` and wires them up) and the **components** (`components/`, the same markup
+wired by `core/`; the theme has no React, PRODUCT-LINE 4.11).
 
 - **CSS**: tokens, a grid layout system, utility classes, hover effects (some follow the mouse: tilt, spotlight, magnet) and 27 design styles (glassmorphism, brutalism, editorial, terminal, claymorphism…) that restyle the whole site without changing its markup.
 - **Theme engine**: palettes, light / dark mode, glass and design style, saved in the browser, for the whole site or one section. A full editor (`ThemeEditor`) and a one-row mini editor (`MiniThemeEditor`).

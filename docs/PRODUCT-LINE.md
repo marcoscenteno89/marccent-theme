@@ -180,6 +180,12 @@ changed deliberately, here first.
     setting, and its parts are its own. A component whose settings take two or more named pieces of content (a
     brand, items, a footer) is reported as a probable pattern (4.5): a page frame. `npm run conformance` fails on the
     first and reports the second; a reviewed one is listed in the check with why it stays (Modal: dialog markup).
+11. **The theme is vanilla JS only** (Marcos, 2026-11-28, for marccent-theme only). The theme has no React: no `react/`
+    folder, no `react` export, no component that imports React. Behavior lives in `core/` (plain JS, wired by
+    `data-component`) and ships in `dist/`. Adapters and sites may still use React; a React wrapper for them lives in
+    the adapter or the site and calls the theme's vanilla core, never a React copy inside the theme. Checked by task 021
+    (once it ships, nothing in the theme imports React); until then, Claude's review. Tasks 012 to 021 in
+    `docs/tasks/marccent-theme/` move the existing React components out.
 
 ## 5. Settings: one standard everywhere
 
@@ -298,6 +304,7 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-11-28: React in marccent-theme (Marcos, #221): the theme is vanilla JS only, no React in it. Adapters and sites may use React. Written as section 4, rule 11 (checked by task 021).
 - 2026-11-28: the `host` field in markup/outputs.json (Marcos, after Hub's question: does an output have a host or a platform?): remove it, since no script reads it and the output id already says wp, html or django. Done by task 008.
 - 2026-11-28: the terms (Marcos, after Hub's list). Each word means only this from now on:
   - **Issue**: a GitHub issue. **Bug**: an existing problem (`bug` label). **Feature**: an improvement to what exists (`feature` label, renamed from `request` on 2026-11-28). `ticket` label: a theme issue other projects may wait on.
