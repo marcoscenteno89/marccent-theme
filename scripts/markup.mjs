@@ -96,7 +96,7 @@ let pieces = [];
 const html = (piece) => `marccent-html-${pieces.push(piece) - 1}`;
 const TOKENS = /marccent-html-(\d+)/g;
 // React's ids (useId), as id-1, id-2… in the order they appear: a host picks its own.
-const IDS = /«[^»]+»|_R_[A-Za-z0-9]*_|:R[A-Za-z0-9]*:/g;
+const IDS = /«[A-Za-z0-9]+»|_R_[A-Za-z0-9]*_|:R[A-Za-z0-9]*:/g;
 const ids = (markup) => {
   const seen = new Map();
   return markup.replace(IDS, (id) => seen.get(id) ?? seen.set(id, `id-${seen.size + 1}`).get(id));
