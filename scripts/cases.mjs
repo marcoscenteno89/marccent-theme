@@ -9,7 +9,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname, isAbsolute, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,6 +53,7 @@ const sections = Object.entries(reference).map(([ key, cases ]) => `
     </article>`).join('')}
   </section>`).join('');
 
+mkdirSync(join(ROOT, 'node_modules/.cache'), { recursive: true });
 writeFileSync(join(ROOT, 'node_modules/.cache/cases.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marccent cases</title><link rel="stylesheet" href="/dist/marccent.css"></head>
@@ -71,6 +72,8 @@ const MEDIA = join(ROOT, 'markup/media');
 const inside = (folder, file) => !relative(folder, file).startsWith('..') && !isAbsolute(relative(folder, file));
 createServer((req, res) => {
   const path = decodeURIComponent(req.url.split('?')[0]);
+  // Browsers ask for a favicon on their own; the cases page has none, so answer with no content.
+  if (path === '/favicon.ico') { res.writeHead(204).end(); return; }
   const file = path === '/' ? join(ROOT, 'node_modules/.cache/cases.html')
     : path.startsWith('/media/') ? normalize(join(MEDIA, path.slice('/media/'.length))) : normalize(join(ROOT, path));
   if ((path !== '/' && !inside(DIST, file) && !inside(MEDIA, file)) || !existsSync(file)) { res.writeHead(404).end(); return; }
