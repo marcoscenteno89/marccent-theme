@@ -49,5 +49,5 @@ with the transform on the `li`, and a `<button>` (or a `<span>` when synced) ins
 
 ## Notes
 
-- Orbit's inline styles are NOT moved to classes here. That is task 013 (#195, needs Marcos's decision first).
+- Orbit's inline styles are NOT moved to classes here. That is task 010 (#195), which runs after this task.
 - Do not touch `react/` or `components/visuals/effects.js` here.
