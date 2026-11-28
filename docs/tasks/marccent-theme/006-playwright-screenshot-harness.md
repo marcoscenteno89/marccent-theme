@@ -70,3 +70,35 @@ Do not change any component, style or script. If the cases page does not render 
 - The allowlist (`markup/coverage-gaps.json`) lists known gaps, not a way to skip a component. The gate in `docs/TESTING.md`, section 0, applies to every public component.
 - This harness checks the cases page only. The WordPress admin and incognito checks are in `docs/TESTING.md`, section 3, and come with the wp-env tasks in marccent-content and marccent-blocks, which wait for this one.
 - The `e2e` job must not be marked as optional or allowed to fail.
+
+## Hub amendments (2026-11-28, review of PR #183)
+
+PR #183 was reviewed by Hub. The task is amended below, so the PR and the task agree. Where this section and the steps above differ, this section wins.
+
+### Accepted deviations (the task is wrong, the PR is right)
+
+1. **One spec file per component, not `tests/e2e/cases.spec.mjs`.** Step 6b requires a test file under `tests/` for every public component, so one shared spec cannot pass it. Write `tests/e2e/<kebab-key>.spec.mjs` for each key of `markup/cases.json`. Each file calls the shared helper `tests/e2e/support/check-component.mjs`, which runs the checks in step 6 (a–e).
+2. **Pages load at `/#<key>`.** The cases page is one page with one section per component. There is no `/<case path>`. Each case is found by `section[id="<key>"] > article`.
+3. **Screenshot names** are `<key>-<case-slug>-<width>-<scheme>.png` (the component prefix avoids name clashes between components).
+4. **No separate `npm run cases` step in CI.** The Playwright `webServer` starts it.
+
+### Changed requirements (the PR must do these before it can merge)
+
+A. **Rebase onto `origin/master`.** PR #183 is `mergeable_state: dirty` against master `c9082a7`.
+
+B. **Fix the cases server, and remove the test-side favicon stub.** Issue #207. In `scripts/cases.mjs`: create `node_modules/.cache` with `mkdirSync(..., { recursive: true })` before the write, and answer `/favicon.ico` with status 204. Then delete the `page.route('**/favicon.ico', ...)` line from `tests/e2e/support/check-component.mjs`. This is the only change to `scripts/` that the task allows. Reason: the CI `e2e` job failed with `ENOENT .../node_modules/.cache/cases.html` on runs 46078626600 and 46078620298, so no test ran.
+
+C. **Coverage counts every exported component.** `package.json` `exports` has `./components/*`, so `components/theme/*`, `components/visuals/*` and `components/pause-offscreen.js` are public under `docs/TESTING.md` section 0. `scripts/public-coverage.mjs` must count them. Each one with no case or no test is an allowlist entry in `markup/coverage-gaps.json`, with its own issue number. No entry may say `none yet`. The six gaps already filed are #199 (toast), #200 (card-button), #201 (layout), #202 (nav), #203 (sidebar), #204 (slider-pager). Report the new total in the PR body.
+
+D. **Clipped overflow fails the gate.** Add to `check-component.mjs` a check on each case's own `article`: fail when `article.scrollWidth > article.clientWidth`. A component that clips its own overflow is still a width-rule failure (`docs/TESTING.md` section 2). Keep the page-level check too.
+
+E. **Do not work around the two theme failures.** Pagination (#205) and the map cases (#206) are theme bugs found by the harness. They are not fixed in this PR (one goal per change). The `e2e` job must not be allowed to fail or be made optional. #183 merges only after #205 and #206 are fixed in their own PRs and this branch is rebased on them. For #206, the PR must first show the cause (see the issue); Hub does not accept the PR's current diagnosis.
+
+F. **Report the job's run time.** Give the `e2e` job's duration from its CI log. If it is over 30 minutes, stop and report it to Hub before adding more cases.
+
+### Done when (amended)
+
+- The `e2e` job on the PR head SHA runs the tests (its log shows Playwright's test list) and passes, after #205 and #206 are fixed.
+- `npm test` passes with the coverage output in the PR body, and the allowlist has no `none yet`.
+- The PR body lists the case count, the screenshot count and the job's run time.
+- Give Hub: the PR link and the job result.
