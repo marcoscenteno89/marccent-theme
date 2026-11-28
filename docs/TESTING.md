@@ -100,6 +100,17 @@ Locally: `docker exec wp-test php /var/www/html/wp-content/plugins/marccent-cont
 
 Expected: one PASS line per check, then `All checks passed`, exit 0. Run it before any merge that touches `inc/`.
 
+## 3c. Static CSS checks (npm test, to build)
+
+Status: plan. Task 009 builds `scripts/css-duplicates.mjs` (not yet run in `npm test`). Task 011 adds it to `npm test` once its failing findings are zero. Until then this section describes the target.
+
+`npm run css-duplicates` reads `styles/` and the rendered cases in `markup/reference.json`, and reports four kinds of styling waste:
+
+- **Fails the build:** duplicate CSS rules (the same selector and declarations twice); one class defined in two stylesheet files; a component class whose declarations are identical to a utility or variant class; a class used in markup that no stylesheet defines.
+- **Warns only:** a plain inline `style` declaration (for example `aspect-ratio:1`). Custom properties (`--name: value`) and values that use `var(--...)` are dynamic and are never reported. Some inline styles stay, especially where math is needed (Marcos, 2026-11-28).
+
+The check reads rendered markup, not the JavaScript that builds it. A component that has no case in `markup/cases.json` is not covered by it; section 0's coverage check is where that gap is closed. Fixes for the failing findings are tasks in `docs/tasks/marccent-theme/`, in order.
+
 ## 4. How Code writes a test for a task
 
 1. Read this file and the task's **Checks** section. Every check in the task maps to a test or to a named Chrome step.
