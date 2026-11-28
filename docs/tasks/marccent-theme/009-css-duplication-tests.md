@@ -5,9 +5,31 @@ Issue: none (Orbit context: #192 to #195; Orbit's cleanup overlaps #195)
 Branch base: master
 Give to: Code in marccent-theme
 
-## Decision (Marcos, 2026-11-28, choice 1)
+## Decision (Marcos, 2026-11-28)
 
-**Fix today's violations, no baseline.** The check starts at zero findings. Choices 2 to 4 are still open (see the end of this file).
+1. **Fix today's violations, no baseline.** Applies to the failing checks: duplicate CSS rules (A), classes that duplicate a utility (C1), and undefined classes (C2). Counts are in "Current counts" below.
+2. **Plain inline styles (B) warn only.** Some inline styles stay, especially where math is needed. They are printed as `WARN` lines and do not fail the check.
+3. **Component source** (question 3, pending): the check reads rendered markup in `markup/reference.json`, not the JavaScript that produces it. Choice 3 is still open, so the merge is held.
+4. **Run in `npm test`, and add the check to `docs/TESTING.md`.** Wiring is task 011. The TESTING.md line goes in a separate docs PR (a rule change, approved by Marcos on 2026-11-28).
+
+## Current counts (run 2026-11-28 on master, parse5 and postcss)
+
+Counted with a parse of `styles/` (68 files, 1,235 rules, excluding `bundle.css`, `designs.css` and `themes/`) and of `markup/reference.json` (64 components, 103 cases):
+
+| Check | What it counts | Count | Fails? |
+|---|---|---|---|
+| A1 | Duplicate rule groups (identical selector and declarations) | 2 groups, 2 extra rules (`.pe-none` and `.pe-auto` in `utilities.css`, lines 232/273 and 233/274) | Yes |
+| A2 | One class defined in two files | 8 classes (for example `.toast` in `base/animations.css` and `components/toast.css`; `.spinner`, `.loader-dots`, `.loader-bars`, `.loader-bar` in `base/animations.css` and `components/loading.css`) | Yes |
+| C1 | Component class whose declarations equal a utility's | 3 classes (for example `.menu-dropdown` = `.position-relative`, `.menu-link-text` = `.d-grid`, `.calendar` = `.content-start`) | Yes |
+| C1 inline | Inline declaration equal to a utility's | 17 distinct declarations | Warn |
+| C2 | Class used in markup that no stylesheet defines | 32 classes (for example `primary`, `secondary`, `hero`, `bg`, `menu`) | Yes |
+| B | Static inline declarations (fixed, not `--x` or `var(--...)`) | 308 occurrences, 123 distinct, 57 repeated | Warn |
+
+Failing findings, total: 45 (A1 2, A2 8, C1 3, C2 32). These are the sizes for the fix tasks.
+
+Caveat on C2: 32 is an estimate. Some classes (for example `primary`, `secondary`, `hero`) may be defined by a design style in `styles/themes/`, which this count excludes, or by a file outside `styles/`. Code confirms each class in step 4 before writing a fix task. A class defined only in a generated file is not a finding; say so in the PR.
+
+Note on the number 316 used earlier: it came from a regex on the raw JSON, not from a parse. The parse count is 308. Use 308.
 
 ## How the work is split (decided here, 2026-11-28)
 
@@ -93,12 +115,13 @@ Do NOT edit any file in `styles/`, `components/`, `markup/reference.json`, `mark
    - Each static declaration gives `inline-static <case> | <property>:<value>`.
    - A static declaration that appears on two or more elements in the file also gives `inline-repeated <property>:<value>` (one key, however many elements).
    - A static declaration whose exact `property:value` text is in `markup/inline-allowlist.json` produces no key.
+   - **Severity: warn.** Check B prints `WARN inline-static ...` and `WARN inline-repeated ...` lines. It does NOT count toward the failure. Choice 2 (Marcos, 2026-11-28): some inline styles stay, especially where math is needed.
 
    **Check C1, a class that duplicates a utility.** Build a map from each utility and variant class to its declarations. A utility class is a class whose only rule is in `styles/utilities.css`, `styles/variants.css` or `styles/layout.css`, with an exact one-class selector. For each class used on an element in the reference file that is NOT a utility, collect its declarations from the component stylesheets (every rule whose selector is exactly that class). If the declaration list is identical (same properties, values and order) to a utility's, the key is `class-duplicates-utility .<class> = .<utility>`. For each static inline declaration, if the same `property:value` is in a utility class, the key is `inline-duplicates-utility <property>:<value> = .<utility>`.
 
    **Check C2, a class with no definition.** For each class used in the reference file, if no stylesheet under `--styles` defines it, the key is `class-undefined .<class>`. Ignore classes that start with `fa-` (Font Awesome) and `js-` (script hooks). Ignore nothing else.
 
-   **Output.** One `FAIL` line per key, then `css-duplicates: <n> findings, per check: <counts>`. The script exits 1 when `n` is above zero, so the output is an honest count. It is not wired into `npm test` in this task.
+   **Output.** One `FAIL` line per failing key (A1, A2, C1, C2), one `WARN` line per warning key (B, and C1 inline), then `css-duplicates: <n> findings, <w> warnings, per check: <counts>`. The script exits 1 when `n` is above zero. Warnings never change the exit code. It is not wired into `npm test` in this task.
 
 4. Run `node scripts/css-duplicates.mjs` once on the PR branch. Paste the summary line and the count per check into the PR body. Paste the full list of `FAIL` keys into a file, `docs/tasks/marccent-theme/009-findings.txt`, and link it from the PR body. Hub writes the fix tasks (010 and later) from that file. Do not fix any finding here.
 5. Create the fixtures and the self-test.
@@ -135,6 +158,6 @@ Do NOT edit any file in `styles/`, `components/`, `markup/reference.json`, `mark
 ## Choices for Marcos
 
 1. **Decided (2026-11-28): fix today's violations, no baseline.** The script merges first, the fixes follow, and the gate (task 011) is last.
-2. **Plain inline styles.** Open. Recommended: a failure, with `markup/inline-allowlist.json` as the only exception, each entry with a reason and an issue. The other option is a warning only. Scale: 316 static declarations across 19 components (see the table), so this sets how many fix tasks there are.
-3. **Coverage.** Open. Recommended: the rendered cases only (`markup/reference.json`), as written. Orbit is covered by its case. The other option also reads `components/**/*.js`, which finds more but gives many false matches and needs its own design.
-4. **Where it runs.** Open. Recommended: in `npm test`, so CI runs it, added by task 011 once the findings are zero. A line about the check in `docs/TESTING.md` section 0 is a rule change, a separate PR, and needs Marcos's OK.
+2. **Decided (2026-11-28): plain inline styles warn only.** The 308 static declarations are warnings, not failures.
+3. **Open: component source.** Marcos asked what "component source" means. In short: the check reads rendered markup (`markup/reference.json`). The alternative reads the JavaScript in `components/**/*.js` that builds that markup, and it would catch styles in components that have no case. It is open; the merge is held until Marcos answers.
+4. **Decided (2026-11-28): run in `npm test`, and add the check to `docs/TESTING.md`.** Wiring is task 011, once the failing findings are zero. The TESTING.md line is a separate docs PR.
