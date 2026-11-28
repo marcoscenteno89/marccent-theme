@@ -1,13 +1,13 @@
 # Task 012: Orbit's behavior in plain JS, in core and dist, to today's markup
 Status: open
 Repo: marccent-theme
-Issue: #192 (bug, Fixes #192); #194 (Orbit not in dist, Refs #194)
+Issue: #194 (Orbit and OrbitClock not in dist: Fixes #194); refs #192 (center slot: its design is parked, not in this task)
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-Orbit works on a page that has only `dist/`. Its behavior moves from the React file `components/visuals/effects.js` into
+Orbit works on a page that has only `dist/` (#194). Its behavior moves from the React file `components/visuals/effects.js` into
 `core/`, and `dist/marccent.js` includes it. The markup stays as it is today. Marcos parked the new design (the
 transform on the face, `.orbit-content`); it is a note on #192, not part of this task.
 
@@ -33,7 +33,7 @@ with the transform on the `li`, and a `<button>` (or a `<span>` when synced) ins
 3. Register `orbit` and `orbit-item` in `core/components.js`.
 4. `npm run markup`, `npm run build`. Do not hand-edit generated files.
 5. `npm test`, `npm run cases`. Check the Orbit case at 375, 768 and 1280 px.
-6. Commit, push, open the PR with `Fixes #192` and `Refs #194`.
+6. Commit, push, open the PR with `Fixes #194` and `Refs #192`.
 
 ## Checks
 
