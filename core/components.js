@@ -1,4 +1,7 @@
+import Swiper from 'swiper';
+import { Keyboard, A11y } from 'swiper/modules';
 import { define } from './enhance';
+import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
 import { tooltip } from './tooltip';
@@ -109,14 +112,52 @@ define('popover', (panel) => {
  */
 const dialog = (el) => all([
   listen(document, 'click', (e) => {
-    if (el.id && e.target.closest?.(`[data-opens="${CSS.escape(el.id)}"]`) && !el.open) el.showModal();
+    if (el.id && e.target.closest?.(`[data-opens="${CSS.escape(el.id)}"]`) && !el.open) {
+      rememberOpener(el);
+      el.showModal();
+    }
   }),
   listen(el, 'click', (e) => {
     if (e.target === el || e.target.closest('[data-close]')) el.close();
   }),
+  // APG dialog pattern: focus stays inside while it is open, and returns to the opener on close (lib/dialog-focus.js).
+  listen(el, 'keydown', (e) => keepTabInside(el, e)),
+  listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
 define('drawer', dialog);
+
+/*
+ * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
+ * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
+ */
+define('carousel', (root) => {
+  const container = root.querySelector(':scope > .swiper');
+  if (!container) return;
+  const pager = root.querySelector(':scope > [data-component="slider-pager"]');
+  const count = pager?.querySelector('span');
+  const swiper = new Swiper(container, {
+    modules: [ Keyboard, A11y ],
+    slidesPerView: 'auto',
+    spaceBetween: 24,
+    keyboard: { enabled: true },
+    a11y: { containerMessage: 'Carousel' },
+  });
+  const show = () => { if (count) count.textContent = `${swiper.activeIndex + 1} / ${swiper.slides.length}`; };
+  swiper.on('slideChange', show);
+  show();
+  const prev = pager?.querySelector('[data-name="prev"]');
+  const next = pager?.querySelector('[data-name="next"]');
+  const onPrev = () => swiper.slidePrev();
+  const onNext = () => swiper.slideNext();
+  prev?.addEventListener('click', onPrev);
+  next?.addEventListener('click', onNext);
+  return () => {
+    prev?.removeEventListener('click', onPrev);
+    next?.removeEventListener('click', onNext);
+    swiper.destroy(true, true);
+  };
+});
 
 // FileDrop: drop zone, checks and the list of chosen files (core/file-drop.js).
 define('file-drop', fileDrop);
