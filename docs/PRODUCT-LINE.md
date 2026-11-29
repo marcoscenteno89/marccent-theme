@@ -368,6 +368,10 @@ everywhere becomes a rule above and its line goes.
 The one list of what's left before 1.0 (3.1: the core: marccent-theme 1.0.0 and the wp adapters on it, the wp
 test site working with every component). Ticked here as it's done; what's for after 1.0 is the issues labeled `after 1.0`.
 
+- 2026-11-29: fixing the bugs that task 006 (PR #183) finds, inside 006, is a one-time exception to the one-goal rule (WORKING.md rule 3). It is not a new rule. The PR body records it.
+- 2026-11-29: the APG pattern for `radialMenu` is the Menu Button, and for `tagInput` the Combobox (task 022). Their keyboard tests move out of task 006 into 022.
+- 2026-11-29: the plain-JS carousel (Swiper in `core/components.js`) stays in PR #183 (Marcos's call), and Swiper must load only on pages that have a carousel. It does not change task 017 or #221.
+
 ### The order (the unfreeze plan, 2026-11-10)
 
 The theme first: it's the root of everything. A step starts only when the one before passes its gate; work that
