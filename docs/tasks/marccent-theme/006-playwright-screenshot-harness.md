@@ -99,7 +99,7 @@ F. **Report the job's run time.** Give the `e2e` job's duration from its CI log.
 ### Done when (amended)
 
 - The `e2e` job on the PR head SHA runs the tests (its log shows Playwright's test list) and passes, after #205 and #206 are fixed.
-- APG keyboard tests (Notes, and `docs/TESTING.md` section 3a, source 3) exist for each component type in `markup/cases.json` that has an APG pattern, run in the `e2e` job, with the pattern named in each test title. The PR body lists each type with a pattern and each type without one, with the reason. Deferring them needs Marcos's approval.
+- APG keyboard tests (Notes, and `docs/TESTING.md` section 3a, source 3) exist for each component type in `markup/cases.json` that has an APG pattern, run in the `e2e` job, with the pattern named in each test title. The PR body lists each type with a pattern and each type without one, with the reason. Exception, only if Marcos approves it: `radialMenu` and `tagInput` move to task 022, because their pattern is not yet decided. Until he approves, they stay in this task.
 - `npm test` passes with the coverage output in the PR body, and the allowlist has no `none yet`.
 - The PR body lists the case count, the screenshot count and the job's run time.
 - Give Hub: the PR link and the job result.
