@@ -9,9 +9,9 @@ test('apg disclosure: Enter opens the popover, Escape closes it', async ({ page 
   await page.goto('/#popover');
   const section = page.locator('section[id="popover"]').first();
   const trigger = section.locator('button[popovertarget]').first();
-  // The popover the trigger controls: popovertarget names it by id, and the browser opens the first element with that id.
-  // The cases page repeats ids across sections, so that is not always this section's own [popover] (see the PR body).
-  const popover = page.locator(`[id="${await trigger.getAttribute('popovertarget')}"]`).first();
+  // The popover of this section. Hub's instruction (#225): find it by its section, not by id, because the cases page repeats
+  // ids across sections. Note: popovertarget opens the first element with the id, which can be another section's popover.
+  const popover = section.locator('[popover]').first();
   const open = () => popover.evaluate((el) => el.matches(':popover-open'));
   await trigger.focus();
   await page.keyboard.press('Enter');

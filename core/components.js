@@ -1,7 +1,4 @@
-import Swiper from 'swiper';
-import { Keyboard, A11y } from 'swiper/modules';
 import { define } from './enhance';
-import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
 import { tooltip } from './tooltip';
@@ -112,17 +109,11 @@ define('popover', (panel) => {
  */
 const dialog = (el) => all([
   listen(document, 'click', (e) => {
-    if (el.id && e.target.closest?.(`[data-opens="${CSS.escape(el.id)}"]`) && !el.open) {
-      rememberOpener(el);
-      el.showModal();
-    }
+    if (el.id && e.target.closest?.(`[data-opens="${CSS.escape(el.id)}"]`) && !el.open) el.showModal();
   }),
   listen(el, 'click', (e) => {
     if (e.target === el || e.target.closest('[data-close]')) el.close();
   }),
-  // APG dialog pattern: focus stays inside while it is open, and returns to the opener on close (lib/dialog-focus.js).
-  listen(el, 'keydown', (e) => keepTabInside(el, e)),
-  listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
 define('drawer', dialog);
@@ -131,9 +122,10 @@ define('drawer', dialog);
  * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
-define('carousel', (root) => {
+// Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
+const startCarousel = (root, Swiper, { Keyboard, A11y }) => {
   const container = root.querySelector(':scope > .swiper');
-  if (!container) return;
+  if (!container) return () => {};
   const pager = root.querySelector(':scope > [data-component="slider-pager"]');
   const count = pager?.querySelector('span');
   const swiper = new Swiper(container, {
@@ -156,6 +148,18 @@ define('carousel', (root) => {
     prev?.removeEventListener('click', onPrev);
     next?.removeEventListener('click', onNext);
     swiper.destroy(true, true);
+  };
+};
+
+define('carousel', (root) => {
+  let stop = () => {};
+  let gone = false;
+  Promise.all([ import('swiper'), import('swiper/modules') ]).then(([ { default: Swiper }, modules ]) => {
+    if (!gone) stop = startCarousel(root, Swiper, modules);
+  });
+  return () => {
+    gone = true;
+    stop();
   };
 });
 

@@ -10,6 +10,12 @@ test('apg carousel: the Next button, operated with Enter, shows the next slide',
   const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
   const active = root.locator('.swiper-slide-active');
   await expect(active).toHaveText('One');
+  // Next can only move when the slides are wider than the carousel. The case's width depends on the adapter columns beside
+  // it (scripts/cases.mjs), and CI has none, so the carousel would fit all three slides there. The test sets the width itself.
+  await root.evaluate((r) => { r.style.width = '600px'; });
+  const overflows = await root.locator('.swiper').evaluate((c) => [ ...c.querySelectorAll('.swiper-slide') ]
+    .reduce((sum, s) => sum + s.getBoundingClientRect().width, 0) > c.clientWidth);
+  expect(overflows, 'the three slides must be wider than the carousel').toBe(true);
   await root.locator('[data-name="next"]').focus();
   await page.keyboard.press('Enter');
   await expect(active).toHaveText('Two');
