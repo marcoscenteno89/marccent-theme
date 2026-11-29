@@ -50,7 +50,7 @@ Two rules come first:
 
 - Every form has a label per field, an error message per field, and a spam check. A form without a spam check is a failure (`docs/TESTING.md` section 3.2).
 - The form submits with a nonce and a capability check on the server (section 3.1).
-- After submit, show a clear thank-you (issue #16: contact form thank-you, to build in the theme).
+- After submit, show a clear thank-you (issue #15: pricing switch and contact form thank-you, to build in the theme).
 
 ## 7. Search engines and sharing
 
@@ -86,7 +86,7 @@ These are the things a site needs and that are not yet built. Each one is a them
 | Prices and dates | marccent-theme | #23, #24 |
 | Turnstile server check for forms | marccent-blocks | #54 |
 | Schema check with Google's Rich Results Test | marccent-content | #84 |
-| Admin and editor screens hand-built (not in the theme) | marccent-theme | #22 |
+| Admin and editor screens hand-built (not in the theme) | marccent-theme | #21 |
 | Automated checks for every component and width | marccent-theme | PR #183 (task 006) |
 
 The list is a snapshot from 2026-11-29. When an issue closes, remove its row here.
