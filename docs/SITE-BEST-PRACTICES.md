@@ -78,7 +78,7 @@ once, then write the answer into this file.
 - [ ] **`robots.txt` does not block the site.** Test and staging sites use `noindex`; the live site must not. Check the
   setting on launch day (section 11). *Owner:* host, wp.
 - [ ] **Structured data (JSON-LD) comes from each field group's own schema** (marccent-content `inc/schema.php`;
-  Decision 2026-11-10). A group without one adds none. Check the live URL with Google's Rich Results Test (manual). *Owner:* content.
+  Decision 2026-11-10). A group without one adds none. Check the live URL with Google's Rich Results Test (manual; issue #84). *Owner:* content.
 - [ ] **Open Graph tags are present on each page type.** Found in `marccent-blocks/inc/markup.php`. Check the output for
   the home page, a page, and a post. *Owner:* blocks.
 - [ ] **A URL that changes gets a 301 redirect** to its new address. Check the redirect works before launch. *Owner:* site, content.
@@ -175,7 +175,7 @@ as an editor.
 - [ ] Forms send, and the entry and the email arrive (section 8).
 - [ ] Redirects work (section 3).
 - [ ] `robots.txt` allows the site; no page has `noindex` by mistake; sitemap submitted.
-- [ ] The 404 page works and matches the site.
+- [ ] The 404 page works and matches the site. A 500 error shows no detail to the visitor.
 - [ ] Analytics shows a page view after consent (section 9).
 - [ ] Backups have run once; the uptime check is green.
 - [ ] Write each result in the site's row in SITES.md, with the date. Change the status from `building` to `live` only
@@ -204,11 +204,32 @@ For each check: the command or step, and its output, or "not run".
 
 ---
 
-## Open items this guideline depends on
+## 14. What the theme and its adapters still need (snapshot, 2026-11-29)
 
-- The wp/new-site-template folder is in the `wp` repo, which is not in the marccent-theme workspace. Its `README` should point to this file.
-- Cookie consent (T-002, issue #6).
-- Typography on the server (T-024, issue #22).
-- Turnstile server check and upload checks (marccent-blocks).
-- Transactional email provider, hosting, and form entry retention: Marcos's decisions.
-- Skip link, reduced-motion handling, and image dimensions in the theme and blocks: not verified yet; check before a site relies on them.
+Each row is a theme or adapter issue, not a site change. When an issue closes, remove its row here.
+
+| Need | Where it is built | Issue |
+|---|---|---|
+| Cookie and consent banner | marccent-theme (ticket), then marccent-wp | #6, #138 |
+| Call bar on phones | marccent-theme (ticket), then marccent-wp | #7, #137 |
+| Announcement row in the header | marccent-theme | #10 |
+| Mega menu | marccent-theme | #11 |
+| Back-to-top button | marccent-theme | #13 |
+| Contact line (phone, email, address as links) | marccent-theme | #25 |
+| Prices and dates (time zone shown where it matters) | marccent-theme | #23, #24 |
+| Form thank-you message | marccent-theme | #15 |
+| Typography set on the server (no shift) | marccent-theme | #22 |
+| Turnstile server check for forms | marccent-blocks | #54 |
+| Schema check with Google's Rich Results Test | marccent-content | #84 |
+| Social image per page from its fields | marccent-content | #75 (after 1.0) |
+| Admin and editor screens hand-built (not in the theme) | marccent-theme | #21 |
+| Automated checks for every component and width | marccent-theme | PR #183 (task 006) |
+
+Not verified yet, so check before a site relies on them: skip link, reduced-motion handling, image dimensions in the
+theme and blocks, and the upload folder's protection.
+
+Open decisions for Marcos (PROPOSED values in this file, plus): form entry retention, transactional email provider,
+hosting, and two-factor for admins.
+
+Source: this guideline merges `docs/SITE-BUILD.md` (merged in PR #230, commit d580947), whose issue list is kept above.
+Whether `docs/SITE-BUILD.md` is then deleted is Marcos's decision; it is not deleted in this PR.
