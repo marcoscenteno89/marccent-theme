@@ -1,5 +1,5 @@
 # Task 003: SettingsPanel generated from settings (#21, Option A), with the role fonts in site settings
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: marccent-theme#21
 Branch base: master
@@ -15,7 +15,7 @@ The work is on the local branch `claude/1.0-integration`: `948b6a4` (settingsFie
 
 ## Why it is blocked
 
-Blocked until `v1.0.0-rc.26` is tagged. rc.26 ships PR #166 (task 004, #156). Task 005 (`docs/tasks/marccent-theme/005-release-rc26.md`) is the release PR, and Code does it first. Do not start this task until the Notes say rc.26 is tagged.
+rc.26 is tagged (`v1.0.0-rc.26`, `ba5aa11`). It shipped PR #166 (task 004, #156) and the release PR (task 005). The Notes say so.
 
 ## Role-font entries in the site settings
 
@@ -81,6 +81,6 @@ Chrome reports to Marcos. Hub then sets this task to `done`.
 
 ## Notes
 
-- Blocked until `v1.0.0-rc.26` is tagged (see Why it is blocked). Hub changes this Status to `open` in a docs PR after the tag, and writes the tag here.
+- rc.26 is tagged (`v1.0.0-rc.26` at `ba5aa11`, PR #178). Unblocked: Status is `open`.
 - Freeze applies (PRODUCT-LINE.md section 3). The four role fonts are the only new settings. Anything beyond #21 is an issue, not part of this change.
 - The Decisions line for this choice is in PRODUCT-LINE.md section 9 (added in the same docs PR as this task).
