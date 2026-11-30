@@ -23,3 +23,43 @@ test('apg carousel: the Next button, operated with Enter, shows the next slide',
   await page.keyboard.press('Enter');
   await expect(active).toHaveText('Two');
 });
+
+// APG Carousel: Next and Previous, and the arrow keys, walk through every slide, and the count follows the active slide.
+test('apg carousel: Next, Previous and the arrow keys walk One, Two, Three and back; the count follows', async ({ page }) => {
+  await page.goto('/#carousel');
+  const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
+  await root.evaluate((r) => { r.style.width = '600px'; });
+  await expect.poll(() => root.locator('.swiper').evaluate((c) => Boolean(c.swiper) && !c.swiper.isLocked)).toBe(true);
+  const count = root.locator('[data-component="slider-pager"] span');
+  // The pager counts positions, and their number depends on the width (3 at a wide carousel, 2 at 600 px): read it from the pager.
+  // Swiper learns the new width asynchronously: wait until the pager's total matches its position count, then read it.
+  await expect.poll(async () => Number((await count.textContent()).split('/')[1])
+    === await root.locator('.swiper').evaluate((c) => c.swiper.snapGrid.length)).toBe(true);
+  const total = Number((await count.textContent()).split('/')[1]);
+  // At the last position the last slide must be fully inside the carousel (not cut off by the track's end).
+  const lastInside = () => root.locator('.swiper').evaluate((c) => {
+    const slides = [ ...c.querySelectorAll('.swiper-slide') ];
+    const s = slides[slides.length - 1].getBoundingClientRect();
+    const b = c.getBoundingClientRect();
+    return s.left >= b.left - 1 && s.right <= b.right + 1;
+  });
+  await expect(count).toHaveText(`1 / ${total}`);
+  await root.locator('[data-name="next"]').click();
+  await expect(count).toHaveText(`2 / ${total}`);
+  await root.locator('[data-name="next"]').click();
+  await expect(count).toHaveText(`${total} / ${total}`);
+  await expect.poll(lastInside).toBe(true);
+  await root.locator('[data-name="next"]').click();
+  await expect(count).toHaveText(`${total} / ${total}`);
+  await root.locator('[data-name="prev"]').click();
+  await expect(count).toHaveText(`${total - 1} / ${total}`);
+  await root.locator('[data-name="prev"]').click();
+  await expect(count).toHaveText(`1 / ${total}`);
+  await page.keyboard.press('ArrowRight');
+  await expect(count).toHaveText(`2 / ${total}`);
+  await page.keyboard.press('ArrowRight');
+  await expect(count).toHaveText(`${total} / ${total}`);
+  await expect.poll(lastInside).toBe(true);
+  await page.keyboard.press('ArrowLeft');
+  await expect(count).toHaveText(`${total - 1} / ${total}`);
+});

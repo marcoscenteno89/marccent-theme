@@ -130,30 +130,43 @@ define('drawer', dialog);
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
-const startCarousel = (root, Swiper, { Keyboard, A11y }) => {
+const startCarousel = (root, Swiper, { A11y }) => {
   const container = root.querySelector(':scope > .swiper');
   if (!container) return () => {};
   const pager = root.querySelector(':scope > [data-component="slider-pager"]');
   const count = pager?.querySelector('span');
   const swiper = new Swiper(container, {
-    modules: [ Keyboard, A11y ],
+    modules: [ A11y ],
     slidesPerView: 'auto',
     spaceBetween: 24,
-    keyboard: { enabled: true },
     a11y: { containerMessage: 'Carousel' },
   });
-  const show = () => { if (count) count.textContent = `${swiper.activeIndex + 1} / ${swiper.slides.length}`; };
+  // With slidesPerView 'auto' the track can stop short of the last slide (its last position is the track's end), and Swiper's
+  // active slide stays on the slide at the left edge there. So the pager counts positions (snaps), not slides, and Next and
+  // Previous step one position at a time. Each slide is one position here (slidesPerGroup 1).
+  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
+  swiper.on('snapIndexChange', show);
   swiper.on('slideChange', show);
+  swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
   show();
+  const onPrev = () => swiper.slideTo(Math.max(swiper.snapIndex - 1, 0));
+  const onNext = () => swiper.slideTo(Math.min(swiper.snapIndex + 1, swiper.snapGrid.length - 1));
+  // The arrow keys, while the carousel is on screen (the same test Swiper's Keyboard module made).
+  const onKey = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const box = container.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
+    (e.key === 'ArrowRight' ? onNext : onPrev)();
+  };
   const prev = pager?.querySelector('[data-name="prev"]');
   const next = pager?.querySelector('[data-name="next"]');
-  const onPrev = () => swiper.slidePrev();
-  const onNext = () => swiper.slideNext();
   prev?.addEventListener('click', onPrev);
   next?.addEventListener('click', onNext);
+  window.addEventListener('keydown', onKey);
   return () => {
     prev?.removeEventListener('click', onPrev);
     next?.removeEventListener('click', onNext);
+    window.removeEventListener('keydown', onKey);
     swiper.destroy(true, true);
   };
 };
