@@ -8,7 +8,10 @@ checkComponent("drawer");
 test('apg dialog: focus moves in on open, Tab stays inside, Escape closes', async ({ page }) => {
   await page.goto('/#drawer');
   const dialog = page.locator('section[id="drawer"] dialog[data-component="drawer"]').first();
-  await dialog.evaluate((d) => d.showModal());
+  // Opened the way a visitor opens it: the case's opener button (data-opens), by keyboard.
+  const opener = page.locator('section[id="drawer"] [data-opens]').first();
+  await opener.focus();
+  await page.keyboard.press('Enter');
   await expect(dialog).toHaveJSProperty('open', true);
   const inside = () => dialog.evaluate((d) => d.contains(document.activeElement));
   expect(await inside()).toBe(true);
@@ -18,4 +21,6 @@ test('apg dialog: focus moves in on open, Tab stays inside, Escape closes', asyn
   }
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveJSProperty('open', false);
+  // APG: closing returns focus to the element that opened the dialog.
+  await expect(opener).toBeFocused();
 });

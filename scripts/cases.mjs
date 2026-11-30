@@ -37,6 +37,22 @@ const box = (key) => `bg border round pad${FILLS.has(key) ? ' grid cols-1 ratio-
 // markup.mjs numbers a case's ids id-1, id-2… (React's useId), so every case repeats them on this one page. Each article
 // gets its own prefix, and the references to an id (aria-describedby, popovertarget, list…) follow it.
 const scopeIds = (html, prefix) => String(html).replace(/\bid-(\d+)/g, `${prefix}-id-$1`);
+// A modal or drawer case gets an opener button, wired the way a page wires one: data-opens names the dialog's id, and the
+// engine (core/components.js) shows the dialog on that button's click. Only the theme copy gets one.
+const OPENABLE = new Set([ 'modal', 'drawer' ]);
+const opener = (key, i, html) => {
+  if (!OPENABLE.has(key)) return { html, button: '' };
+  const id = `${key}-${i}-dialog`;
+  return {
+    html: String(html).replace(/<dialog /, `<dialog id="${id}" `),
+    button: `<button type="button" class="btn" data-opens="${id}">Open the ${key}</button>`,
+  };
+};
+// The commit the page was built from, so a check can say which head it tested.
+const head = (() => {
+  const run = spawnSync('git', [ 'rev-parse', '--short', 'HEAD' ], { cwd: ROOT, encoding: 'utf8' });
+  return run.status === 0 ? run.stdout.trim() : 'no git';
+})();
 
 const sections = Object.entries(reference).map(([ key, cases ]) => `
   <section id="${key}" class="grid cols-1 gap pad-y border-top">
@@ -45,7 +61,7 @@ const sections = Object.entries(reference).map(([ key, cases ]) => `
     <article class="grid cols-1 gap-sm">
       <h3 class="h6">${esc(c.case)}</h3>
       <div class="grid gap" style="--cols:${1 + adapters.length};--min:18rem">
-        <div class="grid cols-1 gap-sm content-start"><small class="text-muted">theme (reference)</small><div class="${box(key)}">${scopeIds(c.html, `${key}-${i}`)}</div></div>
+        ${(({ html, button }) => `<div class="grid cols-1 gap-sm content-start"><small class="text-muted">theme (reference)</small>${button}<div class="${box(key)}">${html}</div></div>`)(opener(key, i, scopeIds(c.html, `${key}-${i}`)))}
         ${adapters.map(([ name, out ]) => {
           const html = out[key]?.[c.case];
           const state = html === undefined ? 'not covered' : differs.has(`${name}|${key}|${c.case}`) ? 'different' : 'same';
@@ -62,7 +78,7 @@ writeFileSync(join(ROOT, 'node_modules/.cache/cases.html'), `<!doctype html>
 <title>Marccent cases</title><link rel="stylesheet" href="/dist/marccent.css"></head>
 <body class="bg"><main class="wrap pad-y-lg grid cols-1 gap">
   <h1>Marccent cases</h1>
-  <p>Every component's markup cases (markup/reference.json), live${adapters.length ? `, beside ${adapters.map(([ n ]) => n).join(', ')}` : ''}. ${Object.values(reference).flat().length} cases.</p>
+  <p>Every component's markup cases (markup/reference.json), live${adapters.length ? `, beside ${adapters.map(([ n ]) => n).join(', ')}` : ''}. ${Object.values(reference).flat().length} cases. Built from commit ${head}.</p>
   <nav class="row-wrap gap-sm fs-sm">${Object.keys(reference).map((k) => `<a href="#${k}">${esc(title(k))}</a>`).join(' ')}</nav>
   ${sections}
 </main><script type="module" src="/dist/marccent.js"></script></body></html>`);
