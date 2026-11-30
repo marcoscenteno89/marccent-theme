@@ -16,6 +16,9 @@ test('apg carousel: the Next button, operated with Enter, shows the next slide',
   const overflows = await root.locator('.swiper').evaluate((c) => [ ...c.querySelectorAll('.swiper-slide') ]
     .reduce((sum, s) => sum + s.getBoundingClientRect().width, 0) > c.clientWidth);
   expect(overflows, 'the three slides must be wider than the carousel').toBe(true);
+  // Swiper learns the new width asynchronously (its resize observer), so wait until it has unlocked before pressing Next.
+  // Pressing earlier made the test flaky on CI (push run of 9d855ce): Next ran while Swiper still thought all slides fit.
+  await expect.poll(() => root.locator('.swiper').evaluate((c) => Boolean(c.swiper) && !c.swiper.isLocked)).toBe(true);
   await root.locator('[data-name="next"]').focus();
   await page.keyboard.press('Enter');
   await expect(active).toHaveText('Two');
