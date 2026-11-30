@@ -44,7 +44,7 @@ changed deliberately, here first.
 |---|---|---|---|---|---|
 | 1 | **Wanted** | GitHub Issues in marccent-theme, on the Marccent board (section 8) | an issue: what, where, its `project:` and kind labels, the 1.0 milestone or none | its labels and milestone (section 8); then a decision to build it (none before 1.0 but product-line work) | moved to GitHub Issues (2026-11-11) |
 | 2 | **Component** | `markup/cases.json` → `markup/reference.json` | its markup cases (the HTML for each set of inputs) | `npm test` (reference up to date) | every component with a case in `markup/cases.json` (64 entries); the pending ones once built |
-| 3 | **Settings** | `markup/settings.json`, `markup/tunes.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 75 entries in `markup/settings.json` (72 components, 3 containers, 295 settings); Marccent Blocks doesn't read them yet |
+| 3 | **Settings** | `markup/settings.json`, `markup/tunes.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 75 entries in `markup/settings.json` (72 components, 3 containers, 295 settings); Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
 | 4 | **Adapters** | `markup/outputs.json` (each output's adapters) | its output, its folder, the command that renders the cases (or that it uses the components) | `npm run conformance` (`npm test` runs it with `--theme`, without the adapters): every adapter's markup against the reference, and what it doesn't cover (`--strict` fails on it); the kitchen-sink page's "Not shown yet" for the rest of Marccent Blocks | automatic: Marccent Blocks 29 of 33 cases (no menu, toggleButton), django-marccent 19 of 33; marccent/next and marccent-html use the components |
 | 5 | **Kits** | [KITS.md](KITS.md) (the list); each kit a folder in marccent-kits | a Marccent export file with a `kit` header (name, output, about, version, components, needs) and its parts: field groups and post types (added to a site's, never replacing them), patterns, starter pages, sample rows | `npm run kits` (marccent-kits): the shape, every component, class and block it uses exists, full-word names; then it imports cleanly into a fresh WordPress (once Marccent Content's import adds) | the format and check settled (2026-11-10); Local business being built; eight more in Wanted |
 | 6 | **Sites** | [SITES.md](SITES.md) | site, output, built with, address, status (building, test, live, frozen), notes | built from `wp/new-site-template` or the Next app; `bin/contrast`, images, schema pass | 8 sites listed: one building (marccent.com), one test (the wp site), six frozen |
@@ -198,13 +198,23 @@ changed deliberately, here first.
    settings change only by adding (2.5), and a version up says so, so saved content can be upgraded.
 3. **Common settings:** settings every component and container takes, listed once in `markup/tunes.json`, not per component:
    extra classes (a variant class, a utility class), an anchor, Show if (on a CMS Output).
-4. **Full words.** `latitude`, `longitude`, not `lat`, `lng`; `{{ question }}`, not `{{ q }}`. The settings use
-   full words (`padding`, `verticalPadding`, `columns`, `minimumColumnWidth`, `minimumHeight`, `maximum`,
-   `language`), and so do the components' props: a setting's name is its prop (2026-11-10). `href` stays, the web's own word for a link; Map's `center` and pins are `{ lat, lng }`, Google's own shape (its markup says `data-latitude`, `data-longitude`); Animation's `frameRate` is p5's word.
+4. **Full words.** `{{ question }}`, not `{{ q }}`. The settings use full words (`padding`, `verticalPadding`, `columns`,
+   `minimumColumnWidth`, `minimumHeight`, `maximum`, `language`), and so do the components' props: a setting's name is its
+   prop (2026-11-10). **The only abbreviation allowed is for coordinates:** `lat` and `long` (2026-11-30, Marcos: the
+   default name in almost all systems). Map's props still use `lng` until the rename is done (marccent-theme issue #238).
+   `href` stays, the web's own word for a link; Animation's `frameRate` is p5's word.
 5. **A setting is a look or a choice, never content.** Text, items and lists that repeat aren't settings (6.1).
 6. **Checked:** `npm run conformance` fails on a setting that isn't one of its component's props (read from the
    component's source, by `prop` when the name differs), a setting without a known type or sanitize rule, or a
    component without a version, and lists the components that stay without their settings.
+7. **Mapping a component's output to a form field** (2026-11-30, Marcos). A component writes its output into a form field
+   whose name is its `name` setting, as Rating, TagInput and FileDrop already do: a native input inside the `<form>`, so
+   the form posts it with no extra code. A component that has an output declares it in `markup/settings.json` as
+   `outputs`, in the same shape as a setting (`type`, `about`, `sanitize`). A map position is two outputs and two fields,
+   `lat` and `long`, because a field holds one value. Only the same form is targeted (no `form` attribute). Values go
+   from the component to the field only, never back. Adapters take this from settings.json and do not copy it.
+8. **Checked:** none yet. The check (`npm run conformance` reading `outputs`, and each output's `name` setting) is part of
+   issue #233, which is `after 1.0`, so until then this rule has no check (2.8 says so).
 
 ## 6. Data: content comes from the admin, not from a block
 
@@ -368,6 +378,10 @@ everywhere becomes a rule above and its line goes.
 The one list of what's left before 1.0 (3.1: the core: marccent-theme 1.0.0 and the wp adapters on it, the wp
 test site working with every component). Ticked here as it's done; what's for after 1.0 is the issues labeled `after 1.0`.
 
+- 2026-11-29: fixing the bugs that task 006 (PR #183) finds, inside 006, is a one-time exception to the one-goal rule (WORKING.md rule 3). It is not a new rule. The PR body records it.
+- 2026-11-29: the APG pattern for `radialMenu` is the Menu Button, and for `tagInput` the Combobox (task 022). Their keyboard tests move out of task 006 into 022.
+- 2026-11-29: the plain-JS carousel (Swiper in `core/components.js`) stays in PR #183 (Marcos's call), and Swiper must load only on pages that have a carousel. It does not change task 017 or #221.
+
 ### The order (the unfreeze plan, 2026-11-10)
 
 The theme first: it's the root of everything. A step starts only when the one before passes its gate; work that
@@ -388,8 +402,8 @@ belongs to a later step waits, and Claude says so when it's asked for early.
   Step, SliderPager in Carousel); Toast has none (browser only: nothing until a message, `markup` in settings.json).
   The six children of T-034 (Timeline item, Dock item, Radial menu item, Step bar step, Orbit item, Tab) are covered
   by their parents' cases (2026-11-10). StatCard's case is without its box (2026-11-10). None for what's left (Collage, ImageCard, HexWall). AppShell is gone (2026-11-10): Sidebar and the App frame pattern.
-- [x] **Settings stage, written (T-029):** every component that stays (54) has its settings in `markup/settings.json`,
-  204 in all, with sanitize, validate and a version (2026-11-09); the common settings in `markup/tunes.json`.
+- [x] **Settings stage, written (T-029):** every component and container that stays (75: 72 components, 3 containers) has its settings in `markup/settings.json`,
+  295 in all, with sanitize, validate and a version (written 2026-11-09; recounted 2026-11-30 from the file); the common settings in `markup/tunes.json`.
 - [x] **Settings stage, used by Marccent Blocks** (2026-11-10): its block.json attributes are written from
   settings.json (`npm run test:settings` fails on any difference without a reason in `tools/settings-map.json`), the
   short names are the settings' full words there (padding, columns, verticalPadding, language; content saved before is

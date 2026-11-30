@@ -12,8 +12,7 @@ The theme ships no React. `react/index.js` and the `./react` export are removed,
 
 ## Why this is blocked
 
-1. Marcos has not yet ruled whether this is a rule or a one-off (PRODUCT-LINE section 9). Marcos wrote (2026-11-28):
-   the theme runs vanilla JS only. The PRODUCT-LINE rule PR is held until he confirms it.
+1. The ruling is done: the theme runs vanilla JS only (PRODUCT-LINE section 4, rule 11, 2026-11-28, #221).
 2. The React-only interactive components have no vanilla twin yet (see #221, inventory). Tasks 012 to 020 are those twins,
    written after the ruling.
 3. Marccent Blocks' React islands (`src/runtime/islands/theme-button.js`, `src/runtime/index.js`) and the Next sites

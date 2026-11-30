@@ -1,5 +1,5 @@
 # Task 002: run the private-field tests in CI (option A)
-Status: open
+Status: done (PR #9, merge commit 2dd0f7b, 2026-11-24)
 Repo: marccent-content
 Issue: marcoscenteno89/marccent-content#8
 Branch base: the repo's default branch (`main`)
