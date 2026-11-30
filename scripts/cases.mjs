@@ -96,5 +96,6 @@ createServer((req, res) => {
   const file = path === '/' ? join(ROOT, 'node_modules/.cache/cases.html')
     : path.startsWith('/media/') ? normalize(join(MEDIA, path.slice('/media/'.length))) : normalize(join(ROOT, path));
   if ((path !== '/' && !inside(DIST, file) && !inside(MEDIA, file)) || !existsSync(file)) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
+  // no-store: a browser must fetch the page and its script again on every load, so an open tab cannot keep an old copy.
+  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(readFileSync(file));
 }).listen(port, '127.0.0.1', () => console.log(`The cases page: http://localhost:${port}/ (Ctrl+C to stop)`));

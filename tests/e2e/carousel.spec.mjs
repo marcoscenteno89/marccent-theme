@@ -24,6 +24,30 @@ test('apg carousel: the Next button, operated with Enter, shows the next slide',
   await expect(active).toHaveText('Two');
 });
 
+// The width and device pixel ratio of Chrome's report (1936 px, 0.75): the walk must reach the last position, and the page
+// must run the script that counts positions (data-pager="positions").
+test.describe('apg carousel at 1936 px, device pixel ratio 0.75', () => {
+  test.use({ viewport: { width: 1936, height: 900 }, deviceScaleFactor: 0.75 });
+  test('apg carousel: Next walks to the last position, the count reads 3 / 3, the positions script runs', async ({ page }) => {
+    await page.goto('/#carousel');
+    const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
+    const count = root.locator('[data-component="slider-pager"] span');
+    await expect(root).toHaveAttribute('data-pager', 'positions');
+    await expect(count).toHaveText('1 / 3');
+    await root.locator('[data-name="next"]').click();
+    await expect(count).toHaveText('2 / 3');
+    await root.locator('[data-name="next"]').click();
+    await expect(count).toHaveText('3 / 3');
+    // The track animates to its end after the count changes, so wait for the last slide to settle inside the carousel.
+    await expect.poll(() => root.locator('.swiper').evaluate((c) => {
+      const slides = [ ...c.querySelectorAll('.swiper-slide') ];
+      const s = slides[slides.length - 1].getBoundingClientRect();
+      const b = c.getBoundingClientRect();
+      return s.left >= b.left - 1 && s.right <= b.right + 1;
+    }), 'the last slide is fully inside the carousel at the end').toBe(true);
+  });
+});
+
 // APG Carousel: Next and Previous, and the arrow keys, walk through every slide, and the count follows the active slide.
 test('apg carousel: Next, Previous and the arrow keys walk One, Two, Three and back; the count follows', async ({ page }) => {
   await page.goto('/#carousel');

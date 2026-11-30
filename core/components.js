@@ -133,6 +133,8 @@ define('drawer', dialog);
 const startCarousel = (root, Swiper, { A11y }) => {
   const container = root.querySelector(':scope > .swiper');
   if (!container) return () => {};
+  // Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
+  root.dataset.pager = 'positions';
   const pager = root.querySelector(':scope > [data-component="slider-pager"]');
   const count = pager?.querySelector('span');
   const swiper = new Swiper(container, {
