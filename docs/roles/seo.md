@@ -47,12 +47,12 @@ If the business's own search terms are unknown, SEO asks Marcos. SEO does not gu
 1. One title per page, unique across the site.
 2. The page's subject comes first, then the business name, once: `WordPress care plans for small shops | Marccent`.
 3. Describe the page. Google may rewrite the title link; it does not use a title that is stuffed with keywords or does not match the page.
-4. Our check (proposed, not a Google rule): 50 to 60 characters, so it does not truncate in most results.
+4. Our check (PROPOSED in SITE-BUILD.md section 3, not agreed and not a Google rule): 60 characters or fewer, so it does not truncate in most results.
 
 ### 2.4 Meta description
 
 1. One per page, unique, one or two sentences that say what the visitor gets.
-2. Our check (proposed): 120 to 160 characters.
+2. Our check (PROPOSED in SITE-BUILD.md section 3, not agreed): 160 characters or fewer.
 3. Google may show a different snippet taken from the page. Write the description anyway, because it is used when the page text does not answer the query well.
 
 ### 2.5 Indexing controls
@@ -112,8 +112,8 @@ If the business's own search terms are unknown, SEO asks Marcos. SEO does not gu
 - [ ] URLs: lowercase, hyphens, descriptive, one per page; canonical is the page itself
 - [ ] One host form; the other redirects with a 301; HTTP redirects to HTTPS
 - [ ] Every page is linked from at least one other page
-- [ ] Each page has a unique title, subject first, 50 to 60 characters (our check)
-- [ ] Each page has a unique meta description, 120 to 160 characters (our check)
+- [ ] Each page has a unique title, subject first, 60 characters or fewer (PROPOSED check)
+- [ ] Each page has a unique meta description, 160 characters or fewer (PROPOSED check)
 - [ ] One h1 per page, with the topic; headings in order
 - [ ] `robots.txt` allows the pages, does not block CSS or JS, lists the sitemap
 - [ ] `noindex` appears only on pages meant to be hidden
@@ -150,4 +150,4 @@ The table is a snapshot from 2026-11-30. When an issue closes, update its row he
 
 ## 6. Open point
 
-This file and [SITE-BUILD.md](../SITE-BUILD.md) both cover search. Section 7 of SITE-BUILD.md is the short version. Keep both, linked, until Marcos decides how PR #231 (`docs/SITE-BEST-PRACTICES.md`) relates to SITE-BUILD.md. See [README.md](README.md).
+This file and [SITE-BUILD.md](../SITE-BUILD.md) both cover search. Section 7 of SITE-BUILD.md is the short version. The PROPOSED length values above are the ones in SITE-BUILD.md section 3 (title 60 or fewer, description 160 or fewer), so the two files agree. The overlap with PR #231 is settled: its sections were merged into SITE-BUILD.md (see [README.md](README.md)).

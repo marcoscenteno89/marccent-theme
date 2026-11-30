@@ -41,14 +41,11 @@ The order follows the core-first rule (AGENTS.md, "work flows downstream"): if a
 ## Relation to existing docs
 
 - **[SITE-BUILD.md](../SITE-BUILD.md)** (on master) is the site checklist: layout, accessibility, performance, consent, forms, search, content, errors. The Developer and SEO files link to its sections and do not repeat them.
-- **PR #231** (`docs/SITE-BEST-PRACTICES.md`, branch `claude/project-thread-x1p5s2`, open) covers the same ground as SITE-BUILD.md, with extra sections on security, analytics, hosting and launch, and with an owner per item.
+- **PR #231** (`docs/SITE-BEST-PRACTICES.md`, branch `claude/project-thread-x1p5s2`) covered the same ground as SITE-BUILD.md, with extra sections on security, analytics, hosting and launch, and an owner per item. Its content is now in SITE-BUILD.md (see below).
 
-**These two overlap.** Two docs for one checklist will drift, which is the problem PRODUCT-LINE.md section 8 and the docs-layout decision were made to avoid. This PR does not change either file. Options for Marcos:
+**Decided by Marcos (2026-11-30): one file.** PR #231's security, analytics, hosting and launch sections are merged into SITE-BUILD.md (sections 11 to 14). PR #231 is closed with a comment pointing to them once this PR merges. Two docs for one checklist would drift.
 
-- **A)** Merge PR #231's extra sections into SITE-BUILD.md and close #231. One file. Recommended, because SITE-BUILD.md is already on master and linked from SITES.md.
-- **B)** Keep both, with SITE-BUILD.md for the checklist and #231 for launch and operations only. Then the launch-ops role takes #231's content and SITE-BUILD.md keeps the rest.
-
-Until Marcos decides, both are kept and this index is the map.
+Not merged from #231: its section 0 (how Claude uses the guideline), sections 5 (privacy), 6 (content), 8 (forms), 12 (maintenance) and 13 (checks). Those overlap SITE-BUILD.md sections 5, 6, 8 and 9, or the test docs. Marcos has not asked for them, so they are not moved.
 
 - **The site template** (`wp/new-site-template`) serves every adapter and site, not WordPress only. It copies SITE-BUILD.md. Its move into `docs/` is issue #241, in the 1.0 milestone.
 

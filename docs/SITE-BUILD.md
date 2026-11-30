@@ -90,3 +90,61 @@ These are the things a site needs and that are not yet built. Each one is a them
 | Automated checks for every component and width | marccent-theme | PR #183 (task 006) |
 
 The list is a snapshot from 2026-11-29. When an issue closes, remove its row here.
+
+---
+
+**Owner codes** used in sections 11 to 14 (the codes PR #231 uses): `theme` = marccent-theme; `blocks` = Marccent Blocks; `content` = Marccent Content; `wp` = marccent-wp; `site` = the site's own content and settings; `host` = the hosting setup, done outside the repos.
+
+## 11. Security
+
+- [ ] **WordPress core, plugins and PHP are current** at launch, and the update plan is written in the site's row in SITES.md. *Owner:* host, site.
+- [ ] **No default admin account name.** Every admin has a unique password and two-factor sign-in. PROPOSED: two-factor for
+  every admin, required. *Owner:* host, site.
+- [ ] **Every form and every AJAX call checks its nonce and its capability.** A request without them is refused
+  (TESTING.md section 3.1). *Owner:* blocks, content, wp.
+- [ ] **An editor cannot reach an admin-only screen or action.** The server refuses it; hiding the link is not enough (TESTING.md section 3.1).
+- [ ] **Admin-only and private data never appear on the public side**: not in the HTML, the REST API (`/wp-json/`), JSON-LD,
+  feeds or sitemaps (TESTING.md section 3.2). *Owner:* content.
+- [ ] **HTTPS everywhere, with HSTS on.** *Owner:* host.
+- [ ] **The database is not reachable from the public internet, and its passwords are rotated** before launch
+  (PRODUCT-LINE.md, "Safe to go live"). *Owner:* host.
+- [ ] **Uploads cannot run as code.** The upload folder does not run PHP. A note from 2026-11-03 says the upload
+  folder relies on an Apache `.htaccess` file only. Check this on each host. *Owner:* blocks, host.
+- [ ] **API keys (Turnstile, maps) are kept in the admin's keys screen**, not in content or code. Maps keys are restricted by referrer. *Owner:* blocks, site.
+
+## 12. Analytics
+
+- [ ] **One analytics tool per site**, set in the site's settings (`marccent-wp/inc/tracking.php`). *Owner:* wp, site.
+- [ ] **Loads only after consent.** Until the consent banner ships (section 5), treat every visitor as needing consent.
+- [ ] **Define the three to five events the owner wants** (for example: a form sent, a phone link tapped). Write them in the site's row before launch. *Owner:* site.
+- [ ] **No personal data in events**: no names, emails, phone numbers or form content.
+- [ ] **Analytics is verified** on launch day (the tool shows a page view on the live URL, after consent).
+
+## 13. Hosting and domain
+
+- [ ] **The host is written in the site's row in SITES.md before the build starts.** Hosting was an open decision on
+  2026-11-09. If the host is not written in SITES.md, stop and ask Marcos. Do not pick one. *Owner:* Marcos, host.
+- [ ] **Staging and live are separate.** Staging is `noindex`; live is not. *Owner:* host.
+- [ ] **The PHP and WordPress versions are the ones named in each plugin's header.** Check the header before setting up the server. *Owner:* host.
+- [ ] **Email for the site is set up before launch:** SPF, DKIM and DMARC records. The client's existing mail records
+  (MX) are kept as they are. *Owner:* host.
+- [ ] **DNS changes are made by Marcos or the client at their registrar.** Record them in the site's row. *Owner:* Marcos.
+
+## 14. Launch
+
+Run these on the **live** URL, in a fresh browser with no cookies, logged out (TESTING.md section 3.2). Then again logged in
+as an editor.
+
+- [ ] Every page renders; the main content is on the page.
+- [ ] Every page passes the three widths (375, 768, 1280) with no horizontal scroll (TESTING.md section 2).
+- [ ] Axe reports no serious or critical violations on each page type (TESTING.md section 3.3).
+- [ ] No JavaScript console errors on each page type.
+- [ ] Fonts, CSS and JavaScript all return 200.
+- [ ] Forms send, and the entry and the email arrive (section 6).
+- [ ] Redirects work (section 7).
+- [ ] `robots.txt` allows the site; no page has `noindex` by mistake; sitemap submitted.
+- [ ] The 404 page works and matches the site. A 500 error shows no detail to the visitor.
+- [ ] Analytics shows a page view after consent (section 12).
+- [ ] Backups have run once; the uptime check is green.
+- [ ] Write each result in the site's row in SITES.md, with the date. Change the status from `building` to `live` only
+  when every item passes and Marcos says yes.
