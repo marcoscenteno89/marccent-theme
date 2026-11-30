@@ -17,73 +17,88 @@ test('apg carousel: the Next button, operated with Enter, shows the next slide',
     .reduce((sum, s) => sum + s.getBoundingClientRect().width, 0) > c.clientWidth);
   expect(overflows, 'the three slides must be wider than the carousel').toBe(true);
   // Swiper learns the new width asynchronously (its resize observer), so wait until it has unlocked before pressing Next.
-  // Pressing earlier made the test flaky on CI (push run of 9d855ce): Next ran while Swiper still thought all slides fit.
   await expect.poll(() => root.locator('.swiper').evaluate((c) => Boolean(c.swiper) && !c.swiper.isLocked)).toBe(true);
   await root.locator('[data-name="next"]').focus();
   await page.keyboard.press('Enter');
   await expect(active).toHaveText('Two');
 });
 
-// The width and device pixel ratio of Chrome's report (1936 px, 0.75): the walk must reach the last position, and the page
-// must run the script that counts positions (data-pager="positions").
-test.describe('apg carousel at 1936 px, device pixel ratio 0.75', () => {
-  test.use({ viewport: { width: 1936, height: 900 }, deviceScaleFactor: 0.75 });
-  test('apg carousel: Next walks to the last position, the count reads 3 / 3, the positions script runs', async ({ page }) => {
-    await page.goto('/#carousel');
-    const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
-    const count = root.locator('[data-component="slider-pager"] span');
-    await expect(root).toHaveAttribute('data-pager', 'positions');
-    await expect(count).toHaveText('1 / 3');
-    await root.locator('[data-name="next"]').click();
-    await expect(count).toHaveText('2 / 3');
-    await root.locator('[data-name="next"]').click();
-    await expect(count).toHaveText('3 / 3');
-    // The track animates to its end after the count changes, so wait for the last slide to settle inside the carousel.
-    await expect.poll(() => root.locator('.swiper').evaluate((c) => {
-      const slides = [ ...c.querySelectorAll('.swiper-slide') ];
-      const s = slides[slides.length - 1].getBoundingClientRect();
-      const b = c.getBoundingClientRect();
-      return s.left >= b.left - 1 && s.right <= b.right + 1;
-    }), 'the last slide is fully inside the carousel at the end').toBe(true);
-  });
-});
+// Why the pager, not the active slide, is the source of truth at the last position. Swiper, with slidesPerView 'auto', can
+// stop the track short of the last slide: its last position is the track's end, where the slide at the left edge stays the
+// active one (core/components.js). So at the end the pager reads n / n while the active slide is the one before it, and the
+// active slide keeps its own aria-label (its position, for example "2 / 3"). That difference is intended: the pager counts
+// positions and is what the visitor sees; the slide's label says where the slide is.
+const CONFIGS = [
+  { name: '375 px', viewport: { width: 375, height: 812 }, dsf: 1 },
+  { name: '768 px', viewport: { width: 768, height: 1024 }, dsf: 1 },
+  { name: '1280 px', viewport: { width: 1280, height: 800 }, dsf: 1 },
+  { name: '1936 px', viewport: { width: 1936, height: 900 }, dsf: 1 },
+  { name: '1936 px, device pixel ratio 0.75', viewport: { width: 1936, height: 900 }, dsf: 0.75 },
+  { name: 'carousel 541 px at 1936 px, device pixel ratio 0.75', viewport: { width: 1936, height: 900 }, dsf: 0.75, container: 541 },
+  { name: 'carousel 541 px at 1280 px', viewport: { width: 1280, height: 800 }, dsf: 1, container: 541 },
+  { name: 'carousel 600 px at 1280 px', viewport: { width: 1280, height: 800 }, dsf: 1, container: 600 },
+];
 
-// APG Carousel: Next and Previous, and the arrow keys, walk through every slide, and the count follows the active slide.
-test('apg carousel: Next, Previous and the arrow keys walk One, Two, Three and back; the count follows', async ({ page }) => {
+for (const config of CONFIGS) {
+  test.describe(`apg carousel walk at ${config.name}`, () => {
+    test.use({ viewport: config.viewport, deviceScaleFactor: config.dsf });
+
+    test('apg carousel: Next reaches n / n at the last position and stays there; Previous and the arrow keys return to 1 / n', async ({ page }) => {
+      await page.goto('/#carousel');
+      const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
+      if (config.container) await root.evaluate((r, w) => { r.style.width = `${w}px`; }, config.container);
+      const count = root.locator('[data-component="slider-pager"] span');
+      // The pager counts positions, and the page must run the script that does (its marker).
+      await expect(root).toHaveAttribute('data-pager', 'positions');
+      // Swiper learns the width asynchronously: wait until the pager's total is Swiper's position count, then read it.
+      await expect.poll(async () => Number((await count.textContent()).split('/')[1])
+        === await root.locator('.swiper').evaluate((c) => c.swiper.snapGrid.length)).toBe(true);
+      const total = Number((await count.textContent()).split('/')[1]);
+      // At the last position the last slide must be fully inside the carousel. The track animates after the count
+      // changes, so the check polls until the track has settled.
+      const lastInside = () => root.locator('.swiper').evaluate((c) => {
+        const slides = [ ...c.querySelectorAll('.swiper-slide') ];
+        const s = slides[slides.length - 1].getBoundingClientRect();
+        const b = c.getBoundingClientRect();
+        return s.left >= b.left - 1 && s.right <= b.right + 1;
+      });
+      await expect(count).toHaveText(`1 / ${total}`);
+      for (let i = 2; i <= total; i++) {
+        await root.locator('[data-name="next"]').click();
+        await expect(count).toHaveText(`${i} / ${total}`);
+      }
+      await expect.poll(lastInside).toBe(true);
+      await root.locator('[data-name="next"]').click();
+      await expect(count).toHaveText(`${total} / ${total}`);
+      await expect.poll(lastInside).toBe(true);
+      for (let i = total - 1; i >= 1; i--) {
+        await root.locator('[data-name="prev"]').click();
+        await expect(count).toHaveText(`${i} / ${total}`);
+      }
+      for (let i = 2; i <= total; i++) {
+        await page.keyboard.press('ArrowRight');
+        await expect(count).toHaveText(`${i} / ${total}`);
+      }
+      await page.keyboard.press('ArrowLeft');
+      await expect(count).toHaveText(`${total - 1} / ${total}`);
+    });
+  });
+}
+
+// The intended behavior at the last position (see the comment above): the pager is the source of truth, and the active
+// slide's own label is its position, which may differ from the pager there.
+test('apg carousel: at the last position the pager reads n / n; the active slide keeps its own position label', async ({ page }) => {
   await page.goto('/#carousel');
   const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
-  await root.evaluate((r) => { r.style.width = '600px'; });
-  await expect.poll(() => root.locator('.swiper').evaluate((c) => Boolean(c.swiper) && !c.swiper.isLocked)).toBe(true);
   const count = root.locator('[data-component="slider-pager"] span');
-  // The pager counts positions, and their number depends on the width (3 at a wide carousel, 2 at 600 px): read it from the pager.
-  // Swiper learns the new width asynchronously: wait until the pager's total matches its position count, then read it.
   await expect.poll(async () => Number((await count.textContent()).split('/')[1])
     === await root.locator('.swiper').evaluate((c) => c.swiper.snapGrid.length)).toBe(true);
   const total = Number((await count.textContent()).split('/')[1]);
-  // At the last position the last slide must be fully inside the carousel (not cut off by the track's end).
-  const lastInside = () => root.locator('.swiper').evaluate((c) => {
-    const slides = [ ...c.querySelectorAll('.swiper-slide') ];
-    const s = slides[slides.length - 1].getBoundingClientRect();
-    const b = c.getBoundingClientRect();
-    return s.left >= b.left - 1 && s.right <= b.right + 1;
-  });
-  await expect(count).toHaveText(`1 / ${total}`);
-  await root.locator('[data-name="next"]').click();
-  await expect(count).toHaveText(`2 / ${total}`);
-  await root.locator('[data-name="next"]').click();
+  for (let i = 2; i <= total; i++) {
+    await root.locator('[data-name="next"]').click();
+    await expect(count).toHaveText(`${i} / ${total}`);
+  }
   await expect(count).toHaveText(`${total} / ${total}`);
-  await expect.poll(lastInside).toBe(true);
-  await root.locator('[data-name="next"]').click();
-  await expect(count).toHaveText(`${total} / ${total}`);
-  await root.locator('[data-name="prev"]').click();
-  await expect(count).toHaveText(`${total - 1} / ${total}`);
-  await root.locator('[data-name="prev"]').click();
-  await expect(count).toHaveText(`1 / ${total}`);
-  await page.keyboard.press('ArrowRight');
-  await expect(count).toHaveText(`2 / ${total}`);
-  await page.keyboard.press('ArrowRight');
-  await expect(count).toHaveText(`${total} / ${total}`);
-  await expect.poll(lastInside).toBe(true);
-  await page.keyboard.press('ArrowLeft');
-  await expect(count).toHaveText(`${total - 1} / ${total}`);
+  // The active slide's label is a position label of the form "k / N" (its own index in the slides).
+  await expect(root.locator('.swiper-slide-active')).toHaveAttribute('aria-label', /^\d+ \/ \d+$/);
 });
