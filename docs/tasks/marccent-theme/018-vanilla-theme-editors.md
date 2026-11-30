@@ -11,8 +11,7 @@ x
 
 ## Why blocked
 
-Task 012 (Orbit) and the rule ruling. Ruling: Marcos's answer to the vanilla-only rule (PRODUCT-LINE section 9),
-tracked in #221. Earlier tasks in this list must merge first: The theme editors' hooks, palette swatches and toggles work from `core/` alone..
+Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: The theme editors' hooks, palette swatches and toggles work from `core/` alone..
 
 ## Components in this task
 
