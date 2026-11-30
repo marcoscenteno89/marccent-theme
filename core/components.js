@@ -1,4 +1,5 @@
 import { define } from './enhance';
+import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
 import { tooltip } from './tooltip';
@@ -109,11 +110,17 @@ define('popover', (panel) => {
  */
 const dialog = (el) => all([
   listen(document, 'click', (e) => {
-    if (el.id && e.target.closest?.(`[data-opens="${CSS.escape(el.id)}"]`) && !el.open) el.showModal();
+    if (el.id && e.target.closest?.(`[data-opens="${CSS.escape(el.id)}"]`) && !el.open) {
+      rememberOpener(el);
+      el.showModal();
+    }
   }),
   listen(el, 'click', (e) => {
     if (e.target === el || e.target.closest('[data-close]')) el.close();
   }),
+  // APG dialog pattern: focus stays inside while it is open, and returns to the opener on close (lib/dialog-focus.js).
+  listen(el, 'keydown', (e) => keepTabInside(el, e)),
+  listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
 define('drawer', dialog);

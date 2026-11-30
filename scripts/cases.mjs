@@ -34,19 +34,22 @@ const title = (key) => Object.keys(settings).find((n) => n.toLowerCase() === key
 // A component that fills its parent's height (an Animation's canvas) gets a box with one to fill: a grid stretches it.
 const FILLS = new Set([ 'animation' ]);
 const box = (key) => `bg border round pad${FILLS.has(key) ? ' grid cols-1 ratio-16x9' : ''}`;
+// markup.mjs numbers a case's ids id-1, id-2… (React's useId), so every case repeats them on this one page. Each article
+// gets its own prefix, and the references to an id (aria-describedby, popovertarget, list…) follow it.
+const scopeIds = (html, prefix) => String(html).replace(/\bid-(\d+)/g, `${prefix}-id-$1`);
 
 const sections = Object.entries(reference).map(([ key, cases ]) => `
   <section id="${key}" class="grid cols-1 gap pad-y border-top">
     <h2>${esc(title(key))} <small class="opacity-75 fs-sm">${esc(settings[title(key)]?.kind ?? '')}</small></h2>
-    ${cases.map((c) => `
+    ${cases.map((c, i) => `
     <article class="grid cols-1 gap-sm">
       <h3 class="h6">${esc(c.case)}</h3>
       <div class="grid gap" style="--cols:${1 + adapters.length};--min:18rem">
-        <div class="grid cols-1 gap-sm content-start"><small class="text-muted">theme (reference)</small><div class="${box(key)}">${c.html}</div></div>
+        <div class="grid cols-1 gap-sm content-start"><small class="text-muted">theme (reference)</small><div class="${box(key)}">${scopeIds(c.html, `${key}-${i}`)}</div></div>
         ${adapters.map(([ name, out ]) => {
           const html = out[key]?.[c.case];
           const state = html === undefined ? 'not covered' : differs.has(`${name}|${key}|${c.case}`) ? 'different' : 'same';
-          return `<div class="grid cols-1 gap-sm content-start"><small class="${state === 'same' ? 'text-success' : state === 'different' ? 'text-danger' : 'text-muted'}">${esc(name)}: ${state}</small>${html === undefined ? '' : `<div class="${box(key)}">${html}</div>`}</div>`;
+          return `<div class="grid cols-1 gap-sm content-start"><small class="${state === 'same' ? 'text-success' : state === 'different' ? 'text-danger' : 'text-muted'}">${esc(name)}: ${state}</small>${html === undefined ? '' : `<div class="${box(key)}">${scopeIds(html, `${key}-${i}-${name}`)}</div>`}</div>`;
         }).join('')}
       </div>
       <details><summary class="fs-sm">Fields and markup</summary><pre class="fs-xs font-mono pad-sm bg border round overflow-auto">${esc(JSON.stringify(c.fields, null, 2))}\n\n${esc(c.html)}</pre></details>
