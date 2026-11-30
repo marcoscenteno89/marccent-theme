@@ -198,9 +198,19 @@ changed deliberately, here first.
    settings change only by adding (2.5), and a version up says so, so saved content can be upgraded.
 3. **Common settings:** settings every component and container takes, listed once in `markup/tunes.json`, not per component:
    extra classes (a variant class, a utility class), an anchor, Show if (on a CMS Output).
-4. **Full words.** `latitude`, `longitude`, not `lat`, `lng`; `{{ question }}`, not `{{ q }}`. The settings use
-   full words (`padding`, `verticalPadding`, `columns`, `minimumColumnWidth`, `minimumHeight`, `maximum`,
-   `language`), and so do the components' props: a setting's name is its prop (2026-11-10). `href` stays, the web's own word for a link; Map's `center` and pins are `{ lat, lng }`, Google's own shape (its markup says `data-latitude`, `data-longitude`); Animation's `frameRate` is p5's word.
+4. **Full words.** `{{ question }}`, not `{{ q }}`. The settings use full words (`padding`, `verticalPadding`, `columns`,
+   `minimumColumnWidth`, `minimumHeight`, `maximum`, `language`), and so do the components' props: a setting's name is its
+   prop (2026-11-10). **The only abbreviation allowed is for coordinates:** `lat` and `long` (2026-11-30, Marcos: the
+   default name in almost all systems). `[Placeholder: confirm lat/long vs lat/lng with Marcos; Map's props use lng today.]`
+   `href` stays, the web's own word for a link; Animation's `frameRate` is p5's word.
+7. **Mapping a component's output to a form field** (2026-11-30, Marcos). A component writes its output into a form field
+   whose name is its `name` setting, as Rating, TagInput and FileDrop already do: a native input inside the `<form>`, so
+   the form posts it with no extra code. A component that has an output declares it in `markup/settings.json` as
+   `outputs`, in the same shape as a setting (`type`, `about`, `sanitize`). A map position is two outputs and two fields,
+   `lat` and `long`, because a field holds one value. Only the same form is targeted (no `form` attribute). Values go
+   from the component to the field only, never back. Adapters take this from settings.json and do not copy it.
+8. **Checked:** none yet. The check (`npm run conformance` reading `outputs`, and each output's `name` setting) is part of
+   issue #233, which is `after 1.0`, so until then this rule has no check (2.8 says so).
 5. **A setting is a look or a choice, never content.** Text, items and lists that repeat aren't settings (6.1).
 6. **Checked:** `npm run conformance` fails on a setting that isn't one of its component's props (read from the
    component's source, by `prop` when the name differs), a setting without a known type or sanitize rule, or a
