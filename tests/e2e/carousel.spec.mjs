@@ -62,6 +62,12 @@ for (const config of CONFIGS) {
       // Swiper learns the width asynchronously: wait until the pager's total is Swiper's position count, then read it.
       await expect.poll(async () => Number((await count.textContent()).split('/')[1])
         === await root.locator('.swiper').evaluate((c) => c.swiper.snapGrid.length)).toBe(true);
+      // The total must be the same over two reads a moment apart (Swiper can still be re-measuring), and above one.
+      await expect.poll(async () => {
+        const before = Number((await count.textContent()).split('/')[1]);
+        await page.waitForTimeout(300);
+        return before > 1 && before === Number((await count.textContent()).split('/')[1]);
+      }).toBe(true);
       const total = Number((await count.textContent()).split('/')[1]);
       expect(total, 'the slides must overflow the carousel at this width, or there is nothing to walk').toBeGreaterThan(1);
       // At the last position the last slide must be fully inside the carousel. The track animates after the count
@@ -102,9 +108,18 @@ test('apg carousel: at the last position the pager reads n / n; the active slide
   const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
   await root.evaluate((r) => { r.style.width = '600px'; });
   const count = root.locator('[data-component="slider-pager"] span');
+  // The layout settles after the fonts load and the width is set: wait for both, then for the total to be stable, so it is read once.
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => root.locator('.swiper').evaluate((c) => c.swiper.width === c.clientWidth)).toBe(true);
   await expect.poll(async () => Number((await count.textContent()).split('/')[1])).toBeGreaterThan(1);
   await expect.poll(async () => Number((await count.textContent()).split('/')[1])
     === await root.locator('.swiper').evaluate((c) => c.swiper.snapGrid.length)).toBe(true);
+  // The total must be the same over two reads a moment apart (Swiper can still be re-measuring), and above one.
+  await expect.poll(async () => {
+    const before = Number((await count.textContent()).split('/')[1]);
+    await page.waitForTimeout(300);
+    return before > 1 && before === Number((await count.textContent()).split('/')[1]);
+  }).toBe(true);
   const total = Number((await count.textContent()).split('/')[1]);
   for (let i = 2; i <= total; i++) {
     await root.locator('[data-name="next"]').click();
