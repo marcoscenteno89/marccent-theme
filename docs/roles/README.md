@@ -50,7 +50,7 @@ The order follows the core-first rule (AGENTS.md, "work flows downstream"): if a
 
 Until Marcos decides, both are kept and this index is the map.
 
-- **`wp/new-site-template`** is the template that copies SITE-BUILD.md. Its move into `docs/` is issue #241.
+- **The site template** (`wp/new-site-template`) serves every adapter and site, not WordPress only. It copies SITE-BUILD.md. Its move into `docs/` is issue #241, in the 1.0 milestone.
 
 ## Rules that apply to every role
 
