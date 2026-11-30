@@ -30,10 +30,13 @@ test('apg carousel: the Next button, operated with Enter, shows the next slide',
 // positions and is what the visitor sees; the slide's label says where the slide is.
 const CONFIGS = [
   { name: '375 px', viewport: { width: 375, height: 812 }, dsf: 1 },
-  { name: '768 px', viewport: { width: 768, height: 1024 }, dsf: 1 },
-  { name: '1280 px', viewport: { width: 1280, height: 800 }, dsf: 1 },
-  { name: '1936 px', viewport: { width: 1936, height: 900 }, dsf: 1 },
-  { name: '1936 px, device pixel ratio 0.75', viewport: { width: 1936, height: 900 }, dsf: 0.75 },
+  // The carousel's own width depends on the adapter columns beside it (scripts/cases.mjs): locally it is about 540 px, on CI
+  // about 1130 px, where all three slides fit and there is nothing to walk. So the walks at these widths set the carousel to
+  // 600 px, which makes the slides overflow in both places.
+  { name: '768 px', viewport: { width: 768, height: 1024 }, dsf: 1, container: 600 },
+  { name: '1280 px', viewport: { width: 1280, height: 800 }, dsf: 1, container: 600 },
+  { name: '1936 px', viewport: { width: 1936, height: 900 }, dsf: 1, container: 600 },
+  { name: '1936 px, device pixel ratio 0.75', viewport: { width: 1936, height: 900 }, dsf: 0.75, container: 600 },
   { name: 'carousel 541 px at 1936 px, device pixel ratio 0.75', viewport: { width: 1936, height: 900 }, dsf: 0.75, container: 541 },
   { name: 'carousel 541 px at 1280 px', viewport: { width: 1280, height: 800 }, dsf: 1, container: 541 },
   { name: 'carousel 600 px at 1280 px', viewport: { width: 1280, height: 800 }, dsf: 1, container: 600 },
@@ -48,12 +51,19 @@ for (const config of CONFIGS) {
       const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
       if (config.container) await root.evaluate((r, w) => { r.style.width = `${w}px`; }, config.container);
       const count = root.locator('[data-component="slider-pager"] span');
+      // The layout settles after the fonts load and the width is set: wait for both, so the total is read once, when stable.
+      await page.evaluate(() => document.fonts.ready);
+      await expect.poll(() => root.locator('.swiper').evaluate((c) => c.swiper.width === c.clientWidth)).toBe(true);
+      // Swiper measures the new width after a moment: wait until the slides overflow (more than one position) first, since
+      // before that the pager and Swiper can agree on a stale single position.
+      await expect.poll(async () => Number((await count.textContent()).split('/')[1])).toBeGreaterThan(1);
       // The pager counts positions, and the page must run the script that does (its marker).
       await expect(root).toHaveAttribute('data-pager', 'positions');
       // Swiper learns the width asynchronously: wait until the pager's total is Swiper's position count, then read it.
       await expect.poll(async () => Number((await count.textContent()).split('/')[1])
         === await root.locator('.swiper').evaluate((c) => c.swiper.snapGrid.length)).toBe(true);
       const total = Number((await count.textContent()).split('/')[1]);
+      expect(total, 'the slides must overflow the carousel at this width, or there is nothing to walk').toBeGreaterThan(1);
       // At the last position the last slide must be fully inside the carousel. The track animates after the count
       // changes, so the check polls until the track has settled.
       const lastInside = () => root.locator('.swiper').evaluate((c) => {
@@ -90,7 +100,9 @@ for (const config of CONFIGS) {
 test('apg carousel: at the last position the pager reads n / n; the active slide keeps its own position label', async ({ page }) => {
   await page.goto('/#carousel');
   const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
+  await root.evaluate((r) => { r.style.width = '600px'; });
   const count = root.locator('[data-component="slider-pager"] span');
+  await expect.poll(async () => Number((await count.textContent()).split('/')[1])).toBeGreaterThan(1);
   await expect.poll(async () => Number((await count.textContent()).split('/')[1])
     === await root.locator('.swiper').evaluate((c) => c.swiper.snapGrid.length)).toBe(true);
   const total = Number((await count.textContent()).split('/')[1]);
