@@ -1,5 +1,5 @@
 # Task 023: move the site template into marccent-theme docs, for every adapter
-Status: blocked
+Status: done (PR #257, merge fb9eceb; Issue #241)
 Repo: marccent-theme
 Issue: #241
 Branch base: master
