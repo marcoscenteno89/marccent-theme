@@ -1,13 +1,15 @@
 # Task 020: vanilla JS for Countdown, Parallax and the rest of effects.js
 Status: open
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: marccent-theme#338
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Plain-JS setups in `core/` for the components of `components/visuals/effects.js` that are still React. Part of #221.
+
+PROGRESS (Hub, 2026-12-01): PR #300 (merge d83576f) ported Countdown, Parallax, Atom and SolarSystem. Still open in this task: the scenery parallax item that PR #290 added to this task's scope. Hub has asked Marcos to confirm that (docs/todo/review-for-marcos.md). OrbitClock is NOT in this task: it stays React until Marcos finishes the Orbit-with-children work (decided 2026-12-01).
 
 ## Why blocked
 

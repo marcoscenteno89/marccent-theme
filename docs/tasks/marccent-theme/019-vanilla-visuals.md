@@ -1,13 +1,13 @@
 # Task 019: vanilla JS for the canvas and off-screen visuals
-Status: open
+Status: in progress (PR #301, #303; audit PR #305)
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: marccent-theme#337
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Plain-JS setups in `core/` for Canvas, CanvasScanner, Animations (Graph, AnimPlayer) and PauseOffscreen. Part of #221.
 
 ## Why blocked
 

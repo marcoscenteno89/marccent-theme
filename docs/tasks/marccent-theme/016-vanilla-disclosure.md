@@ -1,5 +1,5 @@
 # Task 016: vanilla JS for disclosure and nav
-Status: open
+Status: done (PR #286, merge 4c064ec; follow-ups in tasks 024 and 025)
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -7,7 +7,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Plain-JS setups in `core/` for Accordion, ExpandButton, Nav and SliderPager. Part of #221. Merged in PR #286; the narrow swap of ExpandButton and the RadialMenu ring are tasks 024 and 025.
 
 ## Why blocked
 

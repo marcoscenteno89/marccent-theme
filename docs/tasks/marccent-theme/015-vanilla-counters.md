@@ -1,13 +1,13 @@
 # Task 015: vanilla JS for counters, clocks and toasts
-Status: open
+Status: in progress (PR #283)
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: marccent-theme#335
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Plain-JS setups in `core/` for Counter, Clock, Blur and Toast (and CountUp, which has a core twin already). Part of #221. PR #283 has Clock, Counter, Stopwatch and Blur.
 
 ## Why blocked
 
