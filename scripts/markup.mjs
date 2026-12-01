@@ -145,6 +145,35 @@ const RENDER = {
   // The canvas animation element: no React component, the attributes are the contract (visuals/canvas-scanner.js).
   animation: (f) => h('div', { 'data-component': 'animation', 'data-name': f.name, 'data-frame-rate': f.frameRate, 'data-colors': f.colors || undefined,
     className: f.classes || undefined }),
+  // The graph (components/visuals/graph.js): its readout, and its ticker as one JSON script child (no inline JS).
+  graph: (f) => h('div', { 'data-component': 'graph', 'data-interval': f.interval, className: f.classes || undefined },
+    h('div', { className: 'graph-readout order-first' }),
+    h('script', { type: 'application/json', dangerouslySetInnerHTML: { __html: JSON.stringify({ base: f.base, pts: f.pts, ticker: f.ticker }) } })),
+  // The animation player (components/visuals/animations.js): the picked animation large, then every one as a card with
+  // its Play button (aria-pressed on the picked one). No Swiper in the markup: the cards are a plain row.
+  animations: (f) => {
+    const cur = f.items[f.active];
+    return h('div', { 'data-component': 'anim-player', 'data-active': f.active, className: 'grid cols-1 gap-sm' },
+      h('article', { className: 'bg border round shadow overflow-hidden stack', style: { aspectRatio: '16 / 9' } },
+        h('div', { 'data-component': 'animation', 'data-name': cur.key, role: 'img', 'aria-label': `${cur.name} animation`, className: 'w-100 h-100' }),
+        h('div', { className: 'overlay overlay-sm' }),
+        h('div', { className: 'grid cols-1 gap-sm pad self-end', style: { color: 'var(--light)' } },
+          h('small', { className: 'text-uppercase fw-bold tracking-wide opacity-75' }, `Now playing · ${f.active + 1} / ${f.items.length}`),
+          h('h3', { className: 'display-sm', style: { margin: 0 } }, cur.name),
+          h('p', { style: { margin: 0 } }, cur.about))),
+      h('div', { className: 'grid cols-1 gap-sm' }, f.items.map((anim, i) => {
+        const picked = i === f.active;
+        return h('div', { key: anim.key, className: `bg border round grid cols-1 gap-0 overflow-hidden hover-holographic ${picked ? 'shadow-lg' : 'shadow'}`,
+          style: picked ? { borderColor: 'var(--primary)' } : undefined },
+          h('div', { 'data-component': 'animation', 'data-name': anim.key, 'data-frame-rate': '20', className: 'border-bottom', style: { height: '160px' } }),
+          h('div', { className: 'header pad' },
+            h('div', { className: 'grid cols-1 gap-0' },
+              h('span', { className: 'fw-bold' }, anim.name),
+              h('span', { className: 'fs-sm opacity-75 text-truncate' }, anim.about)),
+            h('button', { 'data-component': 'button', 'data-name': 'play', type: 'button', 'aria-pressed': String(picked),
+              className: picked ? 'gradient' : 'outline-primary' }, 'Play')));
+      })));
+  },
   blur: (f) => h(Blur, { id: f.id }),
   board: (f) => h(Board, { grid: new BoardGrid(f.rows, f.cols, () => ({})), gap: f.gap },
     (cell, i) => h('button', { key: i, type: 'button', className: 'btn-plain square bg border', 'aria-label': `Cell ${i + 1}` })),
