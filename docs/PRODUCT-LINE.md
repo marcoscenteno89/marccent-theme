@@ -270,7 +270,7 @@ keep no list: their `CLAUDE.md` names their label.
 5. **The board's columns are the issue's status:** After 1.0 → Open for 1.0 → In progress → Done, not released →
    Released. A new issue starts in Open for 1.0 (a bug or request) or After 1.0 (`after 1.0`, `idea`), and moves
    from After 1.0 only when the freeze ends. It goes to In progress when work starts on it, and **In progress holds
-   at most 3** (Kanban's work-in-progress limit: finish before starting). A commit or PR that says `Fixes #N` closes
+   at most 3** (Kanban's work-in-progress limit: finish before starting). A commit or PR that says `Closes #N` closes
    it into Done, not released; when a release is tagged, its issues move to Released.
 6. **A closed issue is the record.** The CHANGELOG names the issue (`#N`) for each change it ships; nothing is
    ticked or deleted by hand.
