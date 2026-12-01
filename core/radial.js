@@ -1,0 +1,57 @@
+/*
+ * RadialMenu's ring (components/widgets/nav.js, plain JS here): on open, the items fan out around the round button.
+ * Item i sits at angle i * 360 / count - 90 (the top is first), out by the radius, and the transform React sets is
+ * `rotate(angle) translate(radius) rotate(-angle)`. The radius is in the ring's markup: its width is
+ * calc(R * 2 + 3rem), so R is read from there (5rem by default). The button toggles aria-expanded and turns its plus
+ * into an x (rotate 135deg); Escape closes and gives focus back to the button; a picked item closes the ring.
+ * Everything else the markup has as inline styles (the delays, the sizes) stays as it is.
+ */
+const DEFAULT_RADIUS = '5rem';
+
+const radiusOf = (ring) => {
+  const match = /calc\(\s*([\d.]+rem)\s*\*\s*2/.exec(ring.style.width);
+  return match ? match[1] : DEFAULT_RADIUS;
+};
+
+const radialMenu = (ring) => {
+  const button = ring.querySelector(':scope > [data-name="toggle"]');
+  if (!button) return;
+  const items = [ ...ring.querySelectorAll(':scope > [data-component="radial-menu-item"]') ];
+  const radius = radiusOf(ring);
+  let open = button.getAttribute('aria-expanded') === 'true';
+
+  // Every item and the button's turn follow the open state.
+  const paint = () => {
+    button.setAttribute('aria-expanded', String(open));
+    button.style.rotate = open ? '135deg' : '0deg';
+    items.forEach((item, i) => {
+      const angle = (i * 360) / items.length - 90;
+      item.style.transform = open ? `rotate(${angle}deg) translate(${radius}) rotate(${-angle}deg)` : 'none';
+      item.style.opacity = open ? '1' : '0';
+      item.style.pointerEvents = open ? 'auto' : 'none';
+      item.tabIndex = open ? 0 : -1;
+      item.setAttribute('aria-hidden', String(!open));
+    });
+  };
+  const set = (on) => { open = on; paint(); };
+
+  const onButton = () => set(!open);
+  const onEscape = (e) => {
+    if (e.key !== 'Escape' || !open) return;
+    set(false);
+    button.focus();
+  };
+  const onPick = () => set(false);
+
+  button.addEventListener('click', onButton);
+  document.addEventListener('keydown', onEscape);
+  items.forEach((item) => item.addEventListener('click', onPick));
+  paint();
+  return () => {
+    button.removeEventListener('click', onButton);
+    document.removeEventListener('keydown', onEscape);
+    items.forEach((item) => item.removeEventListener('click', onPick));
+  };
+};
+
+export { radialMenu };
