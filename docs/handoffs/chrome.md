@@ -188,7 +188,7 @@ Keep it to what you saw. Do not guess at the cause. Send the report to Marcos.
 
 If a check cannot run (Marcos is away, the window cannot be resized, reduced motion cannot be emulated), do not stop:
 
-1. Write the check as a todo in `docs/todo/` in marccent-theme: the PR, its head commit, the exact steps, and `Give to: Chrome`.
+1. Report the check to Marcos in chat: the PR, its head commit, the exact steps, and `Give to: Chrome`. Chrome never writes a file; Hub writes the todo line in `docs/todo/` in marccent-theme.
 2. Report what you could check, with PASS, FAIL or UNCLEAR for each step, and the head commit you checked.
 3. Move on to the next check in the queue.
 
@@ -196,5 +196,4 @@ A PASS counts only on the exact head commit it names. The full rule is in `docs/
 
 ## Browser verifier (Marcos, 2026-12-01)
 
-A second browser verifier exists: a remote Code session on PC "mc" using the built-in browser tools. It runs the cases-page steps for a PR, read-only, on the PR's exact head, with its own cases server on a free port. The full rule is in `docs/AGENTS.md` ("Browser verifier: the built-in browser"). Real Chrome keeps anything that needs logins, wp-admin or wp.localhost.
-
+Chrome is also the verifier for the cases-page checks of a PR. Marcos starts the cases server on the PR's exact head (`npm run cases`) and gives you the URL. Run the steps in the task, read-only, and report PASS, FAIL or UNCLEAR for each step with the head SHA. Timing and reduced-motion checks are not yours: the Playwright harness does them. The full rule is in `docs/AGENTS.md` ("Browser verifier: Chrome on the cases page"). Anything that needs Marcos's logins, wp-admin or wp.localhost stays with you, as before.
