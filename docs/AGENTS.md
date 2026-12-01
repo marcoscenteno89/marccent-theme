@@ -185,6 +185,25 @@ Chrome is the browser verifier for the cases-page checks of a PR, as well as for
 - **A PASS counts only on its SHA.** If the head changes, the PASS is void until run again.
 - **Merge:** the gate still applies (AGENTS.md, "Merging"). Hub merges one PR per call, after CI is green and the PASS is on the head.
 
+## DevOps: the release and pin role (proposal, needs Marcos's OK)
+
+DevOps is a fourth role, for releases, version pins, CI and tooling. Its handoff is [handoffs/devops.md](handoffs/devops.md) and its tasks are in [tasks/devops/](tasks/devops/README.md). Marcos names the role; this section is a proposal until he approves it.
+
+**What moves from Hub to DevOps:**
+
+- Release manager: cutting tags on `master` after the release PR merges (see [RELEASES.md](RELEASES.md)), and the checks before a tag.
+- Downstream: the check after each tag (`npm run affected`, `npm run status`) and a pin task for each active dependent.
+- Pin PRs in dependents (marccent-blocks, marccent-patterns, marccent-kits) and the CI health of each repo.
+
+**What stays with Hub:**
+
+- Overseer: tracks the work and the queue.
+- Verifier: reads each diff against its task and the rules, and checks the browser PASS on the exact head.
+- Writes the tasks for Code, and the Chrome tasks.
+- Merging, under the merge gate, for every PR including DevOps's tag and pin PRs. The gate is a review decision, so it stays with the role that reads the diff. (Open for Marcos: he may move merging too.)
+
+**DevOps never:** writes feature code, a component or a style (that is Code); changes a rule file (AGENTS.md, PRODUCT-LINE.md, WORKING.md, TESTING.md) without Marcos's OK; sets a task's `Status:` line (only Hub does that); or merges a PR it did not open.
+
 ## Open questions for Marcos (not settled by these rules)
 
 1. **Which projects are active?** Working answer (Hub's, from project memory of Marcos's 2026-11-10 decision; Marcos may override): **only marccent-theme and the WordPress side are active**: marccent-wp, marccent-blocks and marccent-content, with marccent-patterns and marccent-kits as they feed the WordPress site. django-marccent, marccent.com and the HTML site wait. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
