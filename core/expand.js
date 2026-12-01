@@ -117,17 +117,22 @@ const setupExpand = (wide) => {
     if (!toggle && shown !== wide) toWide();
   };
 
-  const observer = new ResizeObserver(() => { if (!NARROW.matches) check(); });
-  observer.observe(row);
-  const onNarrow = () => apply();
-  NARROW.addEventListener('change', onNarrow);
-  if (!NARROW.matches) check();
-  apply();
-
-  return () => {
+  // The observer belongs to the row, not to the wide button. The engine calls a setup's undo when the wide button leaves
+  // the page, which happens when the toggle replaces it; the row must keep being watched after that. So there is no
+  // undo: the watch stops itself once the row has left the page.
+  const stop = () => {
     observer.disconnect();
     NARROW.removeEventListener('change', onNarrow);
   };
+  const observer = new ResizeObserver(() => {
+    if (!row.isConnected) return stop();
+    if (!NARROW.matches) check();
+  });
+  const onNarrow = () => apply();
+  observer.observe(row);
+  NARROW.addEventListener('change', onNarrow);
+  if (!NARROW.matches) check();
+  apply();
 };
 
 export { setupExpand };
