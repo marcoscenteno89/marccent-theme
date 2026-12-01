@@ -1,13 +1,13 @@
 # Task 018: vanilla JS for the theme editors
-Status: open
+Status: in progress (PR #306)
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: marccent-theme#336
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Plain-JS setups in `core/` for the theme editors and their pieces: theme/core, hoc, palette-cards, palette-swatches and toggles. Part of #221. PR #306 has the markup cases and tests.
 
 ## Why blocked
 
