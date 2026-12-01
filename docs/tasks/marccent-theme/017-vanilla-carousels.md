@@ -1,5 +1,5 @@
 # Task 017: vanilla JS for carousel, card fan and scenery
-Status: open
+Status: done (no code needed, Hub 2026-12-01)
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -42,6 +42,14 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 - Every component in the list has a plain-JS setup in `core/` and is in `dist/marccent.js`.
 - The PR body lists each component and how it was checked.
 
-## Parallel start (Hub, 2026-12-01)
+## Done (Hub, 2026-12-01): no code needed
 
-This task may start now from master, in its own worktree (docs/PARALLEL.md). It does not need 014 or 015 merged. It touches `core/components.js` and the generated files (`dist/marccent.js`, `markup/reference.json`): rebase on master before the PR, then run `npm run build` and `npm run markup` again, and commit the regenerated files. Never resolve those generated files by hand.
+Checked on master (badc12d) by Code, reviewed by Hub:
+
+- **Carousel:** already a plain-JS setup in `core/components.js` (line 181, `define('carousel')`), built into `dist/marccent.js`, covered by `tests/e2e/carousel.spec.mjs`.
+- **Typeset:** already wired in `core/components.js` (line 330).
+- **Card fan:** CSS-only (`styles/components/card-fan.css`). It needs no `define()` and is not in `markup/reference.json`.
+- **Price:** formatted when the server writes the markup. No runtime behaviour to add.
+- **Scenery:** its layers are static markup. Its only behaviour is the parallax (`ParallaxMotion` in `components/visuals/effects.js`). That moves in task 020, which already covers Parallax; see 020's scope.
+
+`npm run markup` regenerated `markup/reference.json` with no diff. `npm test` exited 0.
