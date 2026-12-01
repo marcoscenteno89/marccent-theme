@@ -8,17 +8,17 @@ The reference site is **rc-imp** (`sites/rc-imp/content`): when in doubt, do wha
 
 ```
 1. Name it          → the site key, the domain, the client's facts
-2. Infrastructure   → database, .env, docker-compose.yml, Caddyfile, bin/seed, email (Brevo)
-3. Content folder   → sites/<key>/content, the same files every site has
+(marccent-wp only) 2. Infrastructure   → database, .env, docker-compose.yml, Caddyfile, bin/seed, email (Brevo)
+(marccent-wp only) 3. Content folder   → sites/<key>/content, the same files every site has
 4a. New site        → the discovery questions, then write
 4b. Clone           → inventory, capture, extract, media, rebuild, redirects
-5. Build and import → npm run serialize, bin/seed
-6. Settings         → Site content (Business, hours, Locations…), Marccent theme (tracking, consent), forms, JSON sync
+(marccent-wp only) 5. Build and import → npm run serialize, bin/seed
+(marccent-wp only) 6. Settings         → Site content (Business, hours, Locations…), Marccent theme (tracking, consent), forms, JSON sync
 7. QA               → the checklist, every item, every time
-8. Commit           → content as code, settings as JSON
+(marccent-wp only) 8. Commit           → content as code, settings as JSON
 ```
 
-(marccent-wp only) Commands run from the repo root (`/home/marcos/app/wp`) unless a step says otherwise. Everything runs on Docker
+(marccent-wp only) Commands run from the wp repo's root unless a step says otherwise. Everything runs on Docker
 Desktop's engine, Caddy on port 80.
 
 ---
@@ -43,12 +43,13 @@ another business's.
 
 ## 2. Infrastructure
 
-(marccent-wp only) Sections 2.1 to 2.6 set up the WordPress stack: the database, `.env`, Docker Compose, Caddy and Brevo mail.
+(marccent-wp only) This section is for the WordPress adapter.
 
 ### 2.1 Database
 
-On the MySQL server (`DB_HOST` in `.env`), as an administrator:
+(marccent-wp only) On the MySQL server (`DB_HOST` in `.env`), as an administrator:
 
+(marccent-wp only) The commands and code in this block are the WordPress adapter's.
 ```sql
 CREATE DATABASE `acme-roofing` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER 'acme-roofing'@'%' IDENTIFIED BY '<a long random password>';
@@ -58,33 +59,35 @@ FLUSH PRIVILEGES;
 
 ### 2.2 `.env` and `.env.example`
 
-`.env` (not in git), three lines:
+(marccent-wp only) `.env` (not in git), three lines:
 
+(marccent-wp only) The commands and code in this block are the WordPress adapter's.
 ```
 ACME_ROOFING_DB_PASSWORD=<the password above>
 ACME_ROOFING_ADMIN_PASSWORD=<the WP admin password>
 ACME_ROOFING_BREVO_KEY=<the site's Brevo API key, 2.6; empty until it has one>
 ```
 
-`.env.example` (in git): the same three names, empty, under "Per-site MySQL users".
+(marccent-wp only) `.env.example` (in git): the same three names, empty, under "Per-site MySQL users".
 
-No `PROXY_PORT`: Caddy is on port 80.
+(marccent-wp only) No `PROXY_PORT`: Caddy is on port 80.
 
-**Bitwarden** (optional, the free plan): generate the passwords there and save them as the source of truth, `.env`
+(marccent-wp only) **Bitwarden** (optional, the free plan): generate the passwords there and save them as the source of truth, `.env`
 being only a copy. One folder per client (`acme-roofing`) holding:
 
-- `acme-roofing — database`: user `acme-roofing`, the DB password, the host.
-- `acme-roofing — WordPress admin`: user `acme-roofing`, the admin password, the site's address (and the live one
+- (marccent-wp only) `acme-roofing — database`: user `acme-roofing`, the DB password, the host.
+- (marccent-wp only) `acme-roofing — WordPress admin`: user `acme-roofing`, the admin password, the site's address (and the live one
   later), so the browser extension fills it in.
-- `acme-roofing — keys`: a secure note with the Brevo key, the Sentry DSN, Turnstile and Maps keys as each is made.
-- `acme-roofing — client`: the domain registrar, DNS (Cloudflare) and Google Business Profile logins or who holds them.
+- (marccent-wp only) `acme-roofing — keys`: a secure note with the Brevo key, the Sentry DSN, Turnstile and Maps keys as each is made.
+- (marccent-wp only) `acme-roofing — client`: the domain registrar, DNS (Cloudflare) and Google Business Profile logins or who holds them.
 
-From WSL, with the `bw` CLI unlocked: `bw get password "acme-roofing — database"`.
+(marccent-wp only) From WSL, with the `bw` CLI unlocked: `bw get password "acme-roofing — database"`.
 
 ### 2.3 `docker-compose.yml`
 
-A service per site, copied from `rc-imp`, the key in four places:
+(marccent-wp only) A service per site, copied from `rc-imp`, the key in four places:
 
+(marccent-wp only) The commands and code in this block are the WordPress adapter's.
 ```yaml
   acme-roofing:
     <<: *wordpress
@@ -104,10 +107,11 @@ A service per site, copied from `rc-imp`, the key in four places:
       MAIL_FROM_NAME: Acme Roofing
 ```
 
-Add the address to the list in the file's header comment.
+(marccent-wp only) Add the address to the list in the file's header comment.
 
 ### 2.4 `Caddyfile`
 
+(marccent-wp only) The commands and code in this block are the WordPress adapter's.
 ```
 http://acme-roofing.localhost {
 	reverse_proxy acme-roofing:80
@@ -116,36 +120,37 @@ http://acme-roofing.localhost {
 
 ### 2.5 Start it and install WordPress
 
+(marccent-wp only) The commands and code in this block are the WordPress adapter's.
 ```sh
 docker compose up -d acme-roofing
 docker compose up -d --force-recreate proxy     # Caddy reads the new route
 bin/seed acme-roofing "Acme Roofing"
 ```
 
-`bin/seed` installs WordPress (admin user = the key, password = `<PREFIX>_ADMIN_PASSWORD`), activates the Marccent theme
+(marccent-wp only) `bin/seed` installs WordPress (admin user = the key, password = `<PREFIX>_ADMIN_PASSWORD`), activates the Marccent theme
 and the three plugins, sets pretty permalinks, and imports the content once it's built (step 5). Safe to run again.
 
-Check: `http://acme-roofing.localhost` shows the empty Marccent site, `/wp-admin/` logs in.
+(marccent-wp only) Check: `http://acme-roofing.localhost` shows the empty Marccent site, `/wp-admin/` logs in.
 
 ### 2.6 Email (Brevo)
 
-Forms send with `wp_mail()`, and the container has no mail server, so every site sends through **Brevo** (free:
+(marccent-wp only) Forms send with `wp_mail()`, and the container has no mail server, so every site sends through **Brevo** (free:
 300 emails a day). One Brevo account (Marccent's) for every site, **one API key per site**: a leaked or handed-off
 site's key is revoked without touching the others, and Brevo's log shows which site sent what. The 300 a day is
 shared by every site on the account; a client who outgrows it (newsletters, a busy form) gets their own Brevo
 account and only their key changes.
 
-Or, without touching `.env` or wp-config: paste the key and the "Send from" address in **Appearance → Marccent
+(marccent-wp only) Or, without touching `.env` or wp-config: paste the key and the "Send from" address in **Appearance → Marccent
 settings → Email (Brevo)**; Marccent Blocks hands them to WP Mail SMTP (a key in wp-config wins). Either way, the plugin
 has to be installed (step 1).
 
-**Once, for all sites** (skip if already done):
+(marccent-wp only) **Once, for all sites** (skip if already done):
 
-1. The **WP Mail SMTP** plugin in the shared plugins folder: `docker compose exec -u www-data rc-imp wp plugin install wp-mail-smtp`.
-2. In `docker-compose.yml`, under `x-wordpress` → `WORDPRESS_CONFIG_EXTRA`, so a site with a key sends through Brevo
+1. (marccent-wp only) The **WP Mail SMTP** plugin in the shared plugins folder: `docker compose exec -u www-data rc-imp wp plugin install wp-mail-smtp`.
+2. (marccent-wp only) In `docker-compose.yml`, under `x-wordpress` → `WORDPRESS_CONFIG_EXTRA`, so a site with a key sends through Brevo
    and the key never reaches the database or its exports:
 
-   ```php
+(marccent-wp only)    ```php
    if (getenv('BREVO_API_KEY')) {
      define('WPMS_ON', true);
      define('WPMS_MAILER', 'sendinblue');
@@ -157,55 +162,56 @@ has to be installed (step 1).
    }
    ```
 
-**Per site:**
+(marccent-wp only) **Per site:**
 
-1. Brevo → Senders, Domains & Dedicated IPs → **Domains**: add the client's domain and put the records Brevo gives
+1. (marccent-wp only) Brevo → Senders, Domains & Dedicated IPs → **Domains**: add the client's domain and put the records Brevo gives
    (DKIM, the Brevo code, DMARC) in its DNS; add Brevo to the SPF record (`include:spf.brevo.com`), never a second
    SPF record. Until the domain is theirs or its DNS is reachable, send from a verified Marccent address.
-2. Brevo → SMTP & API → **API keys**: generate one named after the site key (`acme-roofing`); it's shown once, so save it
+2. (marccent-wp only) Brevo → SMTP & API → **API keys**: generate one named after the site key (`acme-roofing`); it's shown once, so save it
    in the site's Bitwarden keys note right away.
-3. The key into `.env` (`ACME_ROOFING_BREVO_KEY`), `MAIL_FROM` / `MAIL_FROM_NAME` in the site's service (2.3), then:
+3. (marccent-wp only) The key into `.env` (`ACME_ROOFING_BREVO_KEY`), `MAIL_FROM` / `MAIL_FROM_NAME` in the site's service (2.3), then:
 
-   ```sh
+(marccent-wp only)    ```sh
    docker compose up -d acme-roofing                # reads the new env
    docker compose exec -u www-data acme-roofing wp plugin activate wp-mail-smtp
    ```
 
-4. WP Mail SMTP → Tools → **Email Test**: it arrives, from the right address, not in spam.
+4. (marccent-wp only) WP Mail SMTP → Tools → **Email Test**: it arrives, from the right address, not in spam.
 
-`MAIL_FROM` is an address on the client's domain (`website@`, `no-reply@`), never Gmail: Brevo only sends from
+(marccent-wp only) `MAIL_FROM` is an address on the client's domain (`website@`, `no-reply@`), never Gmail: Brevo only sends from
 authenticated domains or verified senders. Replies still go to the visitor (the form sets Reply-To).
 
 ## 3. Content folder
 
-(marccent-wp only) Every file here is read by the WordPress adapters (Marccent Content, Marccent Blocks) through `spec.js` and `import.php`.
+(marccent-wp only) This section is for the WordPress adapter.
 
-Every site's content is code in `sites/<key>/content/` (in git); its uploads in `sites/<key>/uploads/` (not in git).
+(marccent-wp only) Every site's content is code in `sites/<key>/content/` (in git); its uploads in `sites/<key>/uploads/` (not in git).
 Start by copying rc-imp's folder and emptying it of rc-imp:
 
+(marccent-wp only) The commands and code in this block are the WordPress adapter's.
 ```sh
 cp -r sites/rc-imp/content sites/acme-roofing/content
 rm -rf sites/acme-roofing/content/build
 ```
 
-| File | What it holds | Edit |
+| (marccent-wp only) File | What it holds | Edit |
 |---|---|---|
-| `business.json` | the business groups' values (Site content → Business, Services, Regions, Call bar…; the groups are `types.json`'s) | replace every value |
-| `types.json` | field groups and post types (Marccent Content: the City and Entry types, the Business groups with their schema mapping and Opening hours) | keep only the groups and types this site needs |
-| `spec.js` | every page as blocks, each page's title, description and FAQ, the header and footer | rewrite the pages; keep the helpers |
-| `services.js`, `cities.js` | the services and service areas, as data (one object each) | replace, or delete with the code that uses them |
-| `gallery.js` | the gallery's photos (file, caption, service) | replace or delete |
-| `media.json` | the uploaded files, by path: `{ "2026/11/roof.webp": { "id", "url", "width", "height" } }` | regenerate (4b.4) |
-| `alts.json` | each image's description, by file name | write one per image |
-| `embeds.json` | HTML that isn't a block (a map iframe) | replace |
-| `import.php` | puts it all on the site | change only what the site's data needs |
+| (marccent-wp only) `business.json` | the business groups' values (Site content → Business, Services, Regions, Call bar…; the groups are `types.json`'s) | replace every value |
+| (marccent-wp only) `types.json` | field groups and post types (Marccent Content: the City and Entry types, the Business groups with their schema mapping and Opening hours) | keep only the groups and types this site needs |
+| (marccent-wp only) `spec.js` | every page as blocks, each page's title, description and FAQ, the header and footer | rewrite the pages; keep the helpers |
+| (marccent-wp only) `services.js`, `cities.js` | the services and service areas, as data (one object each) | replace, or delete with the code that uses them |
+| (marccent-wp only) `gallery.js` | the gallery's photos (file, caption, service) | replace or delete |
+| (marccent-wp only) `media.json` | the uploaded files, by path: `{ "2026/11/roof.webp": { "id", "url", "width", "height" } }` | regenerate (4b.4) |
+| (marccent-wp only) `alts.json` | each image's description, by file name | write one per image |
+| (marccent-wp only) `embeds.json` | HTML that isn't a block (a map iframe) | replace |
+| (marccent-wp only) `import.php` | puts it all on the site | change only what the site's data needs |
 
-Rules that don't change from site to site (README.md has the reasons):
+(marccent-wp only) Rules that don't change from site to site (README.md has the reasons):
 
-- Repeated things are **Loops**: a repeating field group (`types.json`, rows on one page) when the items don't need a
+- (marccent-wp only) Repeated things are **Loops**: a repeating field group (`types.json`, rows on one page) when the items don't need a
   page each; a post type only when they do.
-- A fact is written once (the phone in `business.json`, read everywhere).
-- Sections start from the theme's patterns' structure (hero, services, why us, gallery, FAQ, CTA, contact, locations).
+- (marccent-wp only) A fact is written once (the phone in `business.json`, read everywhere).
+- (marccent-wp only) Sections start from the theme's patterns' structure (hero, services, why us, gallery, FAQ, CTA, contact, locations).
 
 ## 4a. A new site
 
@@ -276,15 +282,15 @@ Keep every fact the old page had unless the client says it's wrong.
 
 ### 4b.4 Media
 
-(marccent-wp only) Step 4 uses `bin/seed`, `wp media import` and the WordPress media library.
+(marccent-wp only) This section is for the WordPress adapter.
 
-1. Download every image the pages use, at its largest size (the original, not a thumbnail: drop `-300x200`,
+1. (marccent-wp only) Download every image the pages use, at its largest size (the original, not a thumbnail: drop `-300x200`,
    `?w=`, `/resize/` parts of the address), into `_source/media/`.
-2. Skip stock photos the client has no license for, and logos of other businesses.
-3. Convert to WebP at most 2000 px wide; name each file for what it shows (`metal-roof-boise.webp`).
-4. Put them in the site's media library:
+2. (marccent-wp only) Skip stock photos the client has no license for, and logos of other businesses.
+3. (marccent-wp only) Convert to WebP at most 2000 px wide; name each file for what it shows (`metal-roof-boise.webp`).
+4. (marccent-wp only) Put them in the site's media library:
 
-   ```sh
+(marccent-wp only)    ```sh
    bin/seed acme-roofing                                    # only if not run yet
    # wp media import, beside the container (bin/seed's way), the files mounted at /media:
    c=$(docker compose ps -q acme-roofing)
@@ -307,27 +313,28 @@ then rebuild the pages in `spec.js` as above; don't keep the old theme's or page
 
 - Same page, same address where the old one was good (`/services/roof-repair/`); a better address where it wasn't,
   with a redirect (4b.6).
-- Its sections from the patterns' structure: hero, then what it says, then proof, then questions, then a call to
+- (marccent-wp only) Its sections from the patterns' structure: hero, then what it says, then proof, then questions, then a call to
   action.
 - (marccent-wp only) Repeated items (services, reviews, photos, team, offices) as Loops over pages or field-group rows.
 - Each page's title (≤ 65 characters) and description (≤ 160): the old ones, improved, never dropped.
 
 ### 4b.6 Redirects
 
-(marccent-wp only) Rank Math's redirections are a WordPress plugin; the rules here apply to every site.
+(marccent-wp only) This section is for the WordPress adapter.
 
-Every row of `urls.csv` whose old address isn't the new one gets a redirect, before launch:
+(marccent-wp only) Every row of `urls.csv` whose old address isn't the new one gets a redirect, before launch:
 
-- **rebuild** or **merge** → 301 to its new address; whole old folders with a wildcard (`/blog/*` → `/news/*`).
-- **gone** → 410.
+- (marccent-wp only) **rebuild** or **merge** → 301 to its new address; whole old folders with a wildcard (`/blog/*` → `/news/*`).
+- (marccent-wp only) **gone** → 410.
 
-Enter them in Rank Math → Redirections (it imports a CSV of old and new addresses in one go). Check
+(marccent-wp only) Enter them in Rank Math → Redirections (it imports a CSV of old and new addresses in one go). Check
 each old address answers 301 to the right page or 410: no old address may end on a 404.
 
 ## 5. Build and import
 
-(marccent-wp only) Build and import run the WordPress adapters (Marccent Blocks' serializer, `bin/seed`).
+(marccent-wp only) This section is for the WordPress adapter.
 
+(marccent-wp only) The commands and code in this block are the WordPress adapter's.
 ```sh
 cd wp-content/plugins/marccent-blocks
 MARCCENT_SPEC=$PWD/../../../sites/acme-roofing/content/spec.js \
@@ -336,32 +343,32 @@ cd ../../..
 bin/seed acme-roofing
 ```
 
-The serializer fails on any block the editor would call invalid; fix the spec until it passes. It also warns about
+(marccent-wp only) The serializer fails on any block the editor would call invalid; fix the spec until it passes. It also warns about
 titles and descriptions that are too long.
 
-Content changes go into `sites/<key>/content` and are imported again; an edit made only in wp-admin is overwritten
+(marccent-wp only) Content changes go into `sites/<key>/content` and are imported again; an edit made only in wp-admin is overwritten
 by the next import. Settings (step 6) are the opposite: they live in the database.
 
 ## 6. Settings (in wp-admin)
 
-(marccent-wp only) These settings live in the WordPress database, in wp-admin.
+(marccent-wp only) This section is for the WordPress adapter.
 
-| Where | What |
+| (marccent-wp only) Where | What |
 |---|---|
-| Site content | Business (details, hours), Closed days, Locations; the Maps key is Appearance → Marccent settings |
-| Rank Math | set up by `bin/seed`; check Titles & Meta (the separator, the brand) and that Schema and Local SEO stay off |
-| Appearance → Marccent theme → Tracking and cookies: Tracking codes | the client's tags, in the right place (head, after body, before body end) |
-| Appearance → Marccent theme → Tracking and cookies: Cookie consent | on whenever there's Analytics, Ads or a pixel; "Hold the tracking codes" for non-Google tags |
-| Settings → Marccent forms | Turnstile keys (spam protection) |
-| WP Mail SMTP | shows "constants" for every setting (from 2.6); Tools → Email Test arrives |
-| Each Form block | where entries are emailed; the webhook if they use a CRM |
-| Fields → Field groups | only if the site needs more than `types.json` gave it |
-| Tools → Marccent export | turn on JSON sync, then download an export |
-| Appearance → Editor | logo, site icon |
-| Appearance → Menus | the Primary menu as the client wants it (import.php seeds it) |
-| Appearance → Marccent theme | the design style and palette, light or dark, the default hover, what visitors may change; `bin/contrast` after |
+| (marccent-wp only) Site content | Business (details, hours), Closed days, Locations; the Maps key is Appearance → Marccent settings |
+| (marccent-wp only) Rank Math | set up by `bin/seed`; check Titles & Meta (the separator, the brand) and that Schema and Local SEO stay off |
+| (marccent-wp only) Appearance → Marccent theme → Tracking and cookies: Tracking codes | the client's tags, in the right place (head, after body, before body end) |
+| (marccent-wp only) Appearance → Marccent theme → Tracking and cookies: Cookie consent | on whenever there's Analytics, Ads or a pixel; "Hold the tracking codes" for non-Google tags |
+| (marccent-wp only) Settings → Marccent forms | Turnstile keys (spam protection) |
+| (marccent-wp only) WP Mail SMTP | shows "constants" for every setting (from 2.6); Tools → Email Test arrives |
+| (marccent-wp only) Each Form block | where entries are emailed; the webhook if they use a CRM |
+| (marccent-wp only) Fields → Field groups | only if the site needs more than `types.json` gave it |
+| (marccent-wp only) Tools → Marccent export | turn on JSON sync, then download an export |
+| (marccent-wp only) Appearance → Editor | logo, site icon |
+| (marccent-wp only) Appearance → Menus | the Primary menu as the client wants it (import.php seeds it) |
+| (marccent-wp only) Appearance → Marccent theme | the design style and palette, light or dark, the default hover, what visitors may change; `bin/contrast` after |
 
-Footer: a `#cookie-settings` link when consent is on, and the privacy policy.
+(marccent-wp only) Footer: a `#cookie-settings` link when consent is on, and the privacy policy.
 
 ## 7. QA checklist
 
@@ -378,7 +385,7 @@ Every item, on every site, before it's called done:
 - [ ] Every page has its own title (≤ 65) and description (≤ 160) and one H1.
 - [ ] (marccent-wp only) One `application/ld+json` per page, Marccent Content's (Rank Math's Schema module off); one title, description and canonical.
 - [ ] JSON-LD passes Google's Rich Results Test (business, services, FAQ, breadcrumbs, hours).
-- [ ] `/llms.txt` and `/robots.txt` read right; the sitemap lists only real pages.
+- [ ] (marccent-wp only) `/llms.txt` and `/robots.txt` read right; the sitemap lists only real pages.
 - [ ] Every image has a real alt; no image over 300 KB.
 - [ ] (marccent-wp only) `bin/contrast <site>` passes on every page (exit 0), and `bin/contrast --dark <site>` too when visitors can
       switch modes; text over photos and gradients checked by eye.
@@ -397,14 +404,15 @@ Every item, on every site, before it's called done:
 
 ## 8. Commit
 
-(marccent-wp only) The commit lists WordPress paths (`docker-compose.yml`, `Caddyfile`, `sites/<key>/content`).
+(marccent-wp only) This section is for the WordPress adapter.
 
+(marccent-wp only) The commands and code in this block are the WordPress adapter's.
 ```sh
 git add docker-compose.yml Caddyfile .env.example sites/acme-roofing/content
 git commit -m "acme-roofing: <new site | cloned from olddomain.com>"
 ```
 
-Not in git: `.env`, `sites/<key>/uploads` (media, `_source`), `sites/<key>/content/build`. With JSON sync on, the
+(marccent-wp only) Not in git: `.env`, `sites/<key>/uploads` (media, `_source`), `sites/<key>/content/build`. With JSON sync on, the
 settings' files are in `sites/<key>/uploads/marccent-json/` (or `MARCCENT_JSON_DIR`); keep the latest Marccent export
 with the client's files too.
 
@@ -447,6 +455,6 @@ by hand), so every incident has a record and a fix commit (`Fixes #n`).
       email from the live site arrives.
 - [ ] (marccent-wp only) The domain's DNS, HTTPS, and the site's address changed from `<key>.localhost` (`wp search-replace`).
 - [ ] (marccent-wp only) Settings → Reading: search engines allowed; Rank Math → Dashboard → Instant Indexing turned on (IndexNow).
-- [ ] Google Search Console and Bing Webmaster Tools verified (a verification tag in Tracking codes), sitemap submitted.
+- [ ] (marccent-wp only) Google Search Console and Bing Webmaster Tools verified (a verification tag in Tracking codes), sitemap submitted.
 - [ ] Google Business Profile: same name, phone and address as Site content → Business, the site's address on it.
 - [ ] A clone: the old host keeps serving until DNS has moved; the 404 log checked daily for the first two weeks.

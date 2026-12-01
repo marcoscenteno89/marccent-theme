@@ -9,7 +9,7 @@ The files are copied as written. The only changes are these:
 
 | File | Topic | Applies to |
 |---|---|---|
-| [BUILD.md](BUILD.md) | The steps to build a site: new, or a clone of one already on the web. Sections 2, 3, 4b.4 to 4b.6, 5, 6 and 8 are WordPress-only; the marked items in 4a, 4b.3, 4b.5, 7 and the monitoring checklists are too. | Every adapter for the process; marccent-wp for the marked parts |
+| [BUILD.md](BUILD.md) | The steps to build a site: new, or a clone of one already on the web. Sections 2, 3, 4b.4 to 4b.6, 5, 6 and 8 are WordPress-only; the marked items in the intro's step list, 4a, 4b.3, 4b.5, 7, Monitoring and "When it goes live" are too. | Every adapter for the process; marccent-wp for the marked parts |
 | [content-rules.md](content-rules.md) | The rules for the content: the content folder, fields and the Loop, pages, the look and feel, search, tracking and consent, the business rules. Renamed from the template's `README.md`, which would clash with this index. | Every site; the marked parts for marccent-wp only |
 
 ## Not moved
