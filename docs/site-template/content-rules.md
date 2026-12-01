@@ -144,9 +144,9 @@ changed address is one row in Site content. There's no Social menu and no Social
 blocks together; it never writes HTML (RULES.md B6):
 
 - (WordPress only) Sections alternate surfaces (`surface: 'bg'` / none); the hero is `bg-secondary`. No `bg-gradient`.
-- (WordPress only) Cards in a grid line up row by row: give them the same blocks and `rows: N` (rc-imp's `alignCards` does it).
-- (WordPress only) Every inner page starts with breadcrumbs.
-- (WordPress only) Every icon gets a label (`<what the card is about> icon`); every image a descriptive alt.
+- Cards in a grid line up row by row: give them the same blocks and `rows: N` (rc-imp's `alignCards` does it).
+- Every inner page starts with breadcrumbs.
+- Every icon gets a label (`<what the card is about> icon`); every image a descriptive alt.
 - (marccent-wp only) Start sections from the theme's patterns (inserter → Patterns → Marccent: hero, services, why us, gallery, FAQ,
   call to action, contact, locations; `wp-content/themes/marccent-wp/tools/patterns.js`), and copy a card's look
   onto the others with Copy style / Paste style (the block's ⋮ menu).
@@ -161,7 +161,8 @@ blocks together; it never writes HTML (RULES.md B6):
   color fails contrast; nothing changes until Save. import.php only seeds it (`$theme += array( … )`).
 - (marccent-wp only) **Colors from the brand, as the palette.** Primary and secondary are set once (Appearance → Marccent theme, seeded by import.php)
   and used as `var(--primary)` / `var(--secondary)`; no color typed into a block or CSS rule.
-- (WordPress only) **Left-aligned.** Headings, text and buttons start on the left (Marccent centers a button in its cell: site.css
+- **Left-aligned.** Headings, text and buttons start on the left (Marccent centers a button in its cell: site.css
+  - (marccent-wp only) The Marccent theme centers a button in its cell; the site's site.css undoes it.
   undoes it). Center only a short band that is one line and one button.
 - **Links on a colored band** take the band's text color; a button on it is `light` or `dark`, whichever passes.
 - (WordPress only) **A site's own look lives in `sites/<site>/content/site.css`**, saved as its Additional CSS by import.php:
@@ -169,8 +170,9 @@ blocks together; it never writes HTML (RULES.md B6):
   wants goes into Marccent itself. Every effect has a `prefers-reduced-motion` fallback.
 - (WordPress only) **Its own hover effects.** Each site picks hovers that suit it (in site.css, or a block's Hover setting), so no two
   sites feel the same.
-- (WordPress only) **Checked by looking.** After a visual change: screenshots at phone and desktop widths, the hover states, and
+- **Checked by looking.** After a visual change: screenshots at phone and desktop widths, the hover states, and
   `bin/contrast <site>`.
+  - (WordPress only) `bin/contrast <site>` is the WordPress adapters' contrast check.
 - **Accessibility, AA everywhere.** Contrast (RULES.md B9), a visible focus ring, every field labelled, every icon and
   image described, nothing that only works on hover, nothing that moves when reduced motion is asked for.
 
@@ -205,7 +207,8 @@ blocks together; it never writes HTML (RULES.md B6):
 
 - No street address unless they want it: the city only.
 - No years-in-business or other claims that can't be checked.
-- (WordPress only) Brand colors pass WCAG contrast wherever they're used (RULES.md B9; `bin/contrast <site>`), shifting a shade if needed.
+- Brand colors pass WCAG contrast wherever they're used (RULES.md B9; `bin/contrast <site>`), shifting a shade if needed.
+  - (WordPress only) `bin/contrast <site>` is the WordPress adapters' contrast check.
 
 ## Keeping the settings in git
 
