@@ -39,7 +39,7 @@ Status and unknowns (to confirm before any use on a site):
 ### Rules for using it
 
 1. **A design is a draft, not a site.** Anything exported from Paper (HTML, JSX or CSS) is reference only. It is never pasted into a site: that is a copied component or custom CSS, which PRODUCT-LINE.md section 4 forbids. The developer builds the page from the theme's components and settings (`developer.md`, step 4).
-2. **Tokens: the theme is the source.** The idea, to confirm: Paper's tokens map to marccent-theme's tokens (`styles/tokens/`), in both directions. A sync would need a `ticket` issue in marccent-theme before any work. It is not built. Recommended: the theme's tokens are the source, and Paper reads them, not the other way round, because a design tool that writes the theme's values would add values the theme does not have (this file, "Scope").
+2. **Tokens: the theme is the source (decided, Marcos, 2026-12-01).** Paper reads the theme's tokens; it never writes them. The idea behind it: Paper's tokens map to marccent-theme's tokens (`styles/tokens/`), in both directions. A sync would need a `ticket` issue in marccent-theme before any work. It is not built. Recommended: the theme's tokens are the source, and Paper reads them, not the other way round, because a design tool that writes the theme's values would add values the theme does not have (this file, "Scope").
 3. **No new values.** A colour, size or font in a Paper file that is not a theme token is a finding for the designer to raise, not a value to keep.
 
 Give to: Marcos (answer the token-source question in rule 2 and confirm pricing and exports before any site uses Paper).
