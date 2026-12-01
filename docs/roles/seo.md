@@ -47,12 +47,12 @@ If the business's own search terms are unknown, SEO asks Marcos. SEO does not gu
 1. One title per page, unique across the site.
 2. The page's subject comes first, then the business name, once: `WordPress care plans for small shops | Marccent`.
 3. Describe the page. Google may rewrite the title link; it does not use a title that is stuffed with keywords or does not match the page.
-4. Yoast's model (section 5): Yoast measures the title in **pixels**, not characters, and turns its indicator red when the title is too long ([Yoast, how to improve the title width](https://yoast.com/how-to-improve-the-title-width/)). The Yoast page gives no pixel number. Until one is confirmed from Yoast's own code, the check is a PROPOSED character count of 60 or fewer. It is a stand-in, not Yoast's limit.
+4. Naming follows Yoast (section 5); the wp plugin in the stack is Rank Math. Yoast measures the title in **pixels**, not characters, and turns its indicator red when the title is too long ([Yoast, how to improve the title width](https://yoast.com/how-to-improve-the-title-width/)). The Yoast page gives no pixel number. Until one is confirmed from Yoast's own code, the check is a PROPOSED character count of 60 or fewer. It is a stand-in, not Yoast's limit.
 
 ### 2.4 Meta description
 
 1. One per page, unique, one or two sentences that say what the visitor gets.
-2. Yoast's model: Yoast's own description limit is **320 characters**, from its 2017 article ([Yoast, Google's snippets and the length of your meta description](https://yoast.com/meta-description/)). That article is dated: its own update note says Google shortened descriptions in May 2018. The PROPOSED check here is 160 characters or fewer, a stricter stand-in until Marcos sets the value (section 7).
+2. Yoast's description limit is **320 characters**, from its 2017 article ([Yoast, Google's snippets and the length of your meta description](https://yoast.com/meta-description/)). That article is dated: its own update note says Google shortened descriptions in May 2018. The PROPOSED check here is 160 characters or fewer, a stricter stand-in until Marcos sets the value (section 7).
 3. Google may show a different snippet taken from the page. Write the description anyway, because it is used when the page text does not answer the query well.
 
 ### 2.5 Indexing controls
@@ -112,8 +112,8 @@ If the business's own search terms are unknown, SEO asks Marcos. SEO does not gu
 - [ ] URLs: lowercase, hyphens, descriptive, one per page; canonical is the page itself
 - [ ] One host form; the other redirects with a 301; HTTP redirects to HTTPS
 - [ ] Every page is linked from at least one other page
-- [ ] Each page has a unique title, subject first, within the PROPOSED check (60 characters; Yoast measures pixels, section 2.3)
-- [ ] Each page has a unique meta description, within the PROPOSED check (160 characters; Yoast's 2017 limit is 320, section 2.4)
+- [ ] Each page has a unique title, subject first, within the PROPOSED check (60 characters; Yoast measures pixels, section 2.3; neither Yoast nor Rank Math states a limit we can cite)
+- [ ] Each page has a unique meta description, within the PROPOSED check (160 characters; Yoast's 2017 limit is 320, section 2.4; Rank Math states no limit)
 - [ ] One h1 per page, with the topic; headings in order
 - [ ] `robots.txt` allows the pages, does not block CSS or JS, lists the sitemap
 - [ ] `noindex` appears only on pages meant to be hidden
@@ -131,32 +131,34 @@ If the business's own search terms are unknown, SEO asks Marcos. SEO does not gu
 - **To the Content writer:** the topic and the search intent for each page, and the words the searchers use (from Search Console or the hand check), so the copy uses them.
 - **To the Marketing role:** the pages that rank, the pages that do not, and the local listing data (name, address, phone), so the profiles match the site.
 
-## 5. Settings map: Yoast as the model
+## 5. Settings map: Yoast names, Rank Math in wp
 
-Yoast SEO is the most-used SEO plugin for WordPress. We use its settings as the **model** for our names and behaviour, so a site owner who knows Yoast finds the same things. Yoast is **not a dependency**: the template has to work for every adapter (html, django, and wp), and Yoast only exists in WordPress. Where a row says "WP only", the setting exists for WordPress; the other adapters need their own version of the same job.
+Yoast SEO is the naming model: the names and behaviour we copy are Yoast's, so a site owner who knows Yoast finds the same things. **The SEO plugin already in the wp stack is Rank Math, not Yoast** (per the coordinator's check of `wp/wp-content/plugins/seo-by-rank-math/rank-math.php` and `wp/bin/seed`, lines 63 to 66, which install and activate it on every site; not verified from this workspace, because the `wp` repo is out of scope here). So for the WordPress-only rows, the question is whether wp uses Rank Math, which is already there, rather than Yoast or a rebuild.
 
-Sources: Yoast's own help pages (links in each row). Where Yoast's pages do not say a thing, the row says "not confirmed" and the setting is not built on a guess.
+Neither Yoast nor our template is a dependency: the template must work for html, django and wp. Where a row says "WP only", the setting exists for WordPress; the other adapters need their own version of the same job.
 
-| Yoast group | Where it lives in Yoast | Our field or setting | Needed by | WP only? | Issue |
-|---|---|---|---|---|---|
-| Site basics | Settings > General > Site basics: website name, alternate name, tagline, title separator, site image ([Yoast](https://yoast.com/help/yoast-seo-settings-site-basics/)) | Site name, tagline, title separator in the site settings | all | no | (site settings, existing) |
-| Titles and meta templates | Settings > Content types, Categories & tags, Archives, Special pages > Search appearance: SEO title and meta description templates with `%%variables%%` ([Yoast](https://yoast.com/help/how-to-modify-default-snippet-templates-in-yoast-seo/)) | `seo_title`, `meta_description` fields per page (variables become field references) | content (fields), wp, html, django (each its own output) | the `%%variables%%` syntax is WP only | #247 |
-| Canonical URL | Per-content advanced setting. Not confirmed on Yoast's pages read | `canonical` field per page | content, wp | the Yoast control: WP only | #248 |
-| Noindex | Per content type and per archive (Settings > Archives, "Enable archives"). The per-post control is not confirmed on Yoast's pages read ([Yoast configuration guide](https://yoast.com/help/configuration-guide-for-yoast-seo/)) | `noindex` field per page | content, wp | Yoast's control: WP only | #248 |
-| XML sitemaps | Settings > Site features > Technical SEO > "XML sitemaps". Published at `/sitemap_index.xml`, split at 1,000 URLs per sitemap, noindex pages left out ([Yoast](https://yoast.com/features/xml-sitemaps/)). The content types included by default are not stated | A generated sitemap of the site's canonical, indexable URLs | wp (built by Yoast or WordPress core), html and django each need their own | yes | (none; check first) |
-| Breadcrumbs | Settings > Advanced > Breadcrumbs: enable, separator, homepage label, per post type and per taxonomy ([Yoast](https://yoast.com/help/yoast-seo-settings-breadcrumbs/)). Template variables not on that page | A breadcrumb trail from the page's parent pages, from the fields | wp (needs theme support), others their own | yes, the toggle | (none yet) |
-| Schema | Settings > Advanced > Schema: "Enable Schema Framework", keep on ([Yoast](https://yoast.com/help/yoast-seo-settings-schema/)). The default state and the output format (JSON-LD) are not stated on that page | JSON-LD from each field group's schema (marccent-content `inc/schema.php`, #84) | content | the Yoast framework: WP only | #84 (existing) |
-| Social and Open Graph | Social media appearance (the templates page says it needs Yoast Premium) | `og:` fields per page | blocks, content (SITE-BUILD.md section 7 lists it as after 1.0) | no for the fields; the Yoast control is WP only | #75 (after 1.0, existing) |
-| Redirects | No redirect manager found on Yoast's pages. The only redirect setting found is "redirect attachment URLs", off by default (Settings > Advanced > Media pages) | A redirect list: old address, new address, 301 | wp, and the launch role for every output | the list format is ours; the WP side is WP only | #250 |
-| robots.txt | Tools > File Editor > "Create robots.txt file". Yoast writes `User-agent: *`, an empty `Disallow:`, and a `Sitemap:` line for `sitemap_index.xml`, between Yoast's marker lines ([Yoast](https://yoast.com/help/how-to-edit-robots-txt-through-yoast-seo/)). The page does not say whether it is free | A robots.txt generated from the site's settings: allow the site, link the sitemap | wp, and each output its own file | yes | (check first) |
-| Special pages | Advanced > Special pages: internal search results and the 404 page ([Yoast](https://yoast.com/help/yoast-seo-settings-special-pages/)) | A real 404 page and a search results template (SITE-BUILD.md section 9) | all | no | (existing in SITE-BUILD.md section 9) |
+Sources: Yoast's help pages, and Rank Math's knowledge base (links in each row). Where a page does not say a thing, the row says "not confirmed" and nothing is built on a guess.
 
-**Decision for Marcos: should wp use Yoast itself, or rebuild these?** Two options, neither chosen:
+| Our name (Yoast's model) | Yoast, where it lives | Rank Math, where it lives (wp's plugin) | Our field or setting | Needed by | WP only? | Issue |
+|---|---|---|---|---|---|---|
+| Site basics | Settings > General > Site basics: website name, tagline, title separator ([Yoast](https://yoast.com/help/yoast-seo-settings-site-basics/)) | Titles & Meta > Homepage: Homepage Title and Homepage Meta Description ([Rank Math](https://rankmath.com/kb/homepage-meta-title-and-description/)) | Site name, tagline, title separator in site settings | all | no | (site settings, existing) |
+| SEO title and meta description | Search appearance templates with `%%variables%%` ([Yoast](https://yoast.com/help/how-to-modify-default-snippet-templates-in-yoast-seo/)) | Titles & Meta: Global, Post Types, Taxonomies, Homepage. Per-post title and description in the snippet editor. Schema uses `%seo_title%` and `%seo_description%` ([Rank Math](https://rankmath.com/kb/different-meta-title-and-description)) | `seo_title`, `meta_description` fields per page | content (fields), wp, html, django | the variable syntax is WP only | #247 |
+| Canonical URL | Per-content control, not confirmed on the Yoast pages read | Not stated on the Rank Math pages read | `canonical` field per page | content, wp | the control: WP only | #248 |
+| Noindex | Per content type and per archive (Settings > Archives). Per-post control not confirmed ([Yoast](https://yoast.com/help/configuration-guide-for-yoast-seo/)) | Not stated on the Rank Math pages read | `noindex` field per page | content, wp | the control: WP only | #248 |
+| XML sitemaps | Settings > Site features: "XML sitemaps" toggle; `/sitemap_index.xml`; 1,000 URLs per sitemap; noindex pages left out ([Yoast](https://yoast.com/features/xml-sitemaps/)) | `/sitemap_index.xml` and `local-sitemap.xml`; Google's limit is 50,000 URLs per sitemap; Rank Math recommends 200 links per sitemap ([Rank Math](https://rankmath.com/kb/configure-sitemaps/)). Enabled by default and noindex exclusion not stated on the page read | A generated sitemap of canonical, indexable URLs | wp (Rank Math, or core as a fallback), html and django each their own | yes | (none; check first) |
+| Breadcrumbs | Settings > Advanced > Breadcrumbs ([Yoast](https://yoast.com/help/yoast-seo-settings-breadcrumbs/)) | General Settings > Breadcrumbs, off by default, no PRO tag ([Rank Math](https://rankmath.com/kb/general-settings/)) | A breadcrumb trail from the page's parents | wp (needs theme support), others their own | yes | (none yet) |
+| Schema | Settings > Advanced > Schema: "Enable Schema Framework" ([Yoast](https://yoast.com/help/yoast-seo-settings-schema/)) | Schema module; its Blocks settings need it enabled. Free or Pro not stated on the page read ([Rank Math](https://rankmath.com/kb/general-settings/)) | JSON-LD from each field group's schema (marccent-content `inc/schema.php`, #84) | content | the framework: WP only | #84 (existing) |
+| Social and Open Graph | Social media appearance (Premium per the Yoast templates page) | Social Meta section in Titles & Meta; not read in detail | `og:` fields per page | blocks, content (SITE-BUILD.md section 7 lists it as after 1.0) | the controls: WP only | #75 (existing) |
+| Redirects | No redirect manager found on Yoast's pages | Redirections module: 301, 302, 307; match types Exact, Contains, Start With, End With, Regex; 410 and 451 maintenance codes. Free: add, status, 404 monitor. **Bulk CSV import is PRO** ([Rank Math](https://rankmath.com/kb/setting-up-redirections/)) | A redirect list: old address, new address, status 301 | wp, and the launch role for every output | the list format is ours; the wp side is WP only | #250 |
+| robots.txt | Tools > File Editor > "Create robots.txt file". Yoast writes `User-agent: *`, an empty `Disallow:`, and a `Sitemap:` line ([Yoast](https://yoast.com/help/how-to-edit-robots-txt-through-yoast-seo/)) | General Settings > Edit Robots.txt. Free users get the default settings; PRO has a fuller editor ([Rank Math](https://rankmath.com/kb/general-settings/)) | A robots.txt from the site's settings: allow the site, link the sitemap | wp, and each output its own file | yes | (check first) |
+| Special pages (404, search) | Advanced > Special pages ([Yoast](https://yoast.com/help/yoast-seo-settings-special-pages/)) | 404 Monitor, in the Redirections module | A real 404 page and a search results template (SITE-BUILD.md section 9) | all | no | (existing in SITE-BUILD.md section 9) |
 
-- **A) wp uses Yoast** for the WP-only rows (titles, canonical, noindex, sitemaps, breadcrumbs, schema, robots.txt). Our fields feed Yoast where its templates allow. This adds a third-party plugin to the wp stack, which PRODUCT-LINE.md does not forbid, but which makes wp depend on a product we do not control. It is a rule question (section 9 of PRODUCT-LINE.md), so it needs Marcos's answer.
-- **B) wp rebuilds them** with our fields and our output. Nothing else is needed, but it is more work and it must match Yoast's behaviour by test.
+**Decision for Marcos: should wp use Rank Math as it is, or rebuild these rows?** Two options, neither chosen:
 
-I recommend A for the WP-only rows, because Yoast is mature and used by most WordPress sites, so the rebuild would be a copy of a copy. The shared rows (site basics, the field names, the redirect list, the sitemap rules) stay ours in every case, because they must work for html and django too.
+- **A) wp uses Rank Math** for the WP-only rows. It is already in the stack. Our fields feed Rank Math where its templates allow. One cost to decide: the bulk CSV redirect import is PRO, so option A needs a Pro decision for the redirect list (#250), or the list is entered by hand.
+- **B) wp rebuilds them** with our fields and our output. No plugin dependency, but more work, and it must match the names above by test.
+
+I recommend A for the WP-only rows, because Rank Math is already installed on every wp site, so a rebuild would duplicate it. The shared rows (site basics, field names, the redirect list format, sitemap rules) stay ours in every case, because they must work for html and django too. This is a rule-level question, so Marcos decides.
 
 ## 6. What marccent-theme and its adapters can do for this
 
@@ -178,7 +180,7 @@ The table is a snapshot from 2026-11-30. When an issue closes, update its row he
 ## 7. Open points for Marcos
 
 1. **Length values.** Title: Yoast measures pixels; we need a pixel number confirmed from Yoast's code, or a character stand-in (PROPOSED 60). Description: Yoast's 2017 figure is 320 characters; the PROPOSED stand-in is 160. Pick one value for each, or keep the stand-ins.
-2. **wp and Yoast** (section 5): use Yoast for the WP-only rows (A), or rebuild them (B).
+2. **wp and Rank Math** (section 5): use Rank Math, already in the stack, for the WP-only rows (A), or rebuild them (B). Pro decision for the redirect CSV import, if A.
 
 
 This file and [SITE-BUILD.md](../SITE-BUILD.md) both cover search. Section 7 of SITE-BUILD.md is the short version. The length values live in this file only (sections 2.3 and 2.4, PROPOSED). SITE-BUILD.md does not state them. The overlap with PR #231 is settled: its security, analytics, hosting and launch sections are in SITE-BUILD.md, sections 11 to 14 (see [README.md](README.md)).
