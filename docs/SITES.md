@@ -1,8 +1,8 @@
 # Sites
 
 The products: every site built on Marccent, its output, what builds it and where it stands (the Sites stage,
-PRODUCT-LINE.md). One row per site; a new site is one more row, built from the site template (wp/new-site-template) or the
-Next app. Status: **building**, **test** (a site for testing the product line, never live), **live**, **frozen** (no
+PRODUCT-LINE.md). One row per site; a new site is one more row, built from the site template (its rules are in [site-template/](site-template/README.md); the template itself is
+`wp/new-site-template`) or the Next app. Status: **building**, **test** (a site for testing the product line, never live), **live**, **frozen** (no
 work until 1.0, then brought up to it once: PRODUCT-LINE.md 3.5).
 
 | Site | Output | Built with | Address | Status | Notes |
