@@ -14,6 +14,7 @@ import { toastSI } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { setupAtom, setupSolarSystem, setupCountdown, setupParallax } from './effects';
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
 
@@ -203,6 +204,16 @@ define('consent', watchConsent);
 
 // CountUp: its number counts up from 0 the first time it scrolls into view (core/count-up.js).
 define('count-up', countUp);
+
+// Atom and SolarSystem: their layers turn (core/effects.js).
+define('atom', setupAtom);
+define('solar-system', setupSolarSystem);
+
+// Countdown: a goo-digit named "countdown" (its React Countdown is a GooDigit); any other goo-digit is only markup.
+define('goo-digit', (el) => (el.dataset.name === 'countdown' ? setupCountdown(el) : undefined));
+
+// Parallax: a box that lags the scroll by its data-speed (Scenery's layers are Parallax boxes too; core/effects.js).
+define('parallax', setupParallax);
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
