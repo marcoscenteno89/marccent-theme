@@ -14,6 +14,7 @@ import { toastSI } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { stepBar } from './step-bar';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -328,6 +329,9 @@ define('inverse-mode', watchInverseMode);
 
 // Typeset: the text inside set the way print sets it (core/typeset.js), once.
 define('typeset', (el) => { typesetElement(el); });
+
+// StepBar (widgets/nav.js): the picked step moves; the rest is CSS (core/step-bar.js).
+define('step-bar', stepBar);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
