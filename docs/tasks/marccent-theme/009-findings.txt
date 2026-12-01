@@ -1,0 +1,563 @@
+Task 009 findings: npm run css-duplicates, one section per check. Generated; do not edit.
+
+## Rendered scan (R): dup-rule (FAIL), 2
+FAIL dup-rule .pe-none | styles/utilities.css:232 = styles/utilities.css:273
+FAIL dup-rule .pe-auto | styles/utilities.css:233 = styles/utilities.css:274
+
+## Rendered scan (R): dup-class (FAIL), 6
+FAIL dup-class .toast in styles/base/animations.css, styles/components/toast.css
+FAIL dup-class .spinner in styles/base/animations.css, styles/components/loading.css
+FAIL dup-class .loader-dots in styles/base/animations.css, styles/components/loading.css
+FAIL dup-class .loader-bars in styles/base/animations.css, styles/components/loading.css
+FAIL dup-class .loader-bar in styles/base/animations.css, styles/components/loading.css
+FAIL dup-class .loader-flip in styles/base/animations.css, styles/components/loading.css
+
+## Rendered scan (R): class-duplicates-utility (FAIL), 4
+FAIL class-duplicates-utility .calendar = .content-start
+FAIL class-duplicates-utility .menu-dropdown = .position-relative
+FAIL class-duplicates-utility .menu-link-text = .d-grid
+FAIL class-duplicates-utility .orbit-hub = .w-50
+
+## Rendered scan (R): class-undefined (FAIL), 5
+FAIL class-undefined .hero
+FAIL class-undefined .price
+FAIL class-undefined .swiper-slide
+FAIL class-undefined .swiper-wrapper
+FAIL class-undefined .tags
+
+## Source scan (S): src-static (WARN), 131
+WARN src-static components/theme/designs.js:24 | background:none
+WARN src-static components/theme/designs.js:24 | border:0
+WARN src-static components/theme/designs.js:24 | color:inherit
+WARN src-static components/theme/designs.js:24 | font:inherit
+WARN src-static components/theme/designs.js:24 | cursor:pointer
+WARN src-static components/theme/designs.js:38 | grid-template-rows:auto 1fr auto
+WARN src-static components/theme/designs.js:41 | display:-webkit-box
+WARN src-static components/theme/designs.js:41 | -webkit-line-clamp:2
+WARN src-static components/theme/designs.js:41 | -webkit-box-orient:vertical
+WARN src-static components/theme/designs.js:41 | overflow:hidden
+WARN src-static components/theme/editor.js:11 | align-content:center
+WARN src-static components/theme/editor.js:30 | grid-auto-rows:minmax(5rem, auto)
+WARN src-static components/theme/editor.js:30 | grid-auto-flow:dense
+WARN src-static components/theme/editor.js:31 | grid-row:span 2
+WARN src-static components/theme/editor.js:31 | align-content:center
+WARN src-static components/theme/editor.js:38 | grid-row:span 2
+WARN src-static components/theme/editor.js:39 | grid-row:span 2
+WARN src-static components/theme/mini-editor.js:30 | grid-template-columns:auto auto auto minmax(min-content, max-content) auto
+WARN src-static components/theme/palette-cards.js:72 | grid-template-rows:1fr auto
+WARN src-static components/theme/palette-cards.js:73 | aspect-ratio:2 / 1
+WARN src-static components/theme/palette-cards.js:79 | width:1em
+WARN src-static components/theme/palette-cards.js:79 | aspect-ratio:1
+WARN src-static components/theme/palette-swatches.js:21 | aspect-ratio:1
+WARN src-static components/theme/palette-swatches.js:21 | padding:0
+WARN src-static components/theme/palette-swatches.js:27 | padding:4px
+WARN src-static components/theme/palette-swatches.js:64 | padding:4px
+WARN src-static components/theme/palette-swatches.js:66 | width:auto
+WARN src-static components/theme/palette-swatches.js:68 | margin-top:0
+WARN src-static components/ui/expand-button.js:61 | transition:none
+WARN src-static components/ui/expand-button.js:62 | max-width:none
+WARN src-static components/ui/goo.js:9 | position:absolute
+WARN src-static components/visuals/animations.js:34 | aspect-ratio:16 / 9
+WARN src-static components/visuals/animations.js:39 | margin:0
+WARN src-static components/visuals/animations.js:40 | margin:0
+WARN src-static components/visuals/animations.js:47 | padding:3.5rem
+WARN src-static components/visuals/animations.js:61 | height:160px
+WARN src-static components/visuals/effects.js:158 | color:inherit
+WARN src-static components/visuals/effects.js:182 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:185 | width:100%
+WARN src-static components/visuals/effects.js:187 | width:72%
+WARN src-static components/visuals/effects.js:189 | width:50%
+WARN src-static components/visuals/effects.js:190 | z-index:1
+WARN src-static components/visuals/effects.js:190 | font-size:3.5cqi
+WARN src-static components/visuals/effects.js:278 | place-items:center
+WARN src-static components/visuals/effects.js:279 | width:16cqi
+WARN src-static components/visuals/effects.js:279 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:279 | background:radial-gradient(circle at 40% 40%, #fff6a8, #ffcc33 40%, #ff8c00 80%)
+WARN src-static components/visuals/effects.js:280 | box-shadow:0 0 4cqi 1cqi rgb(255 170 0 / .6)
+WARN src-static components/visuals/effects.js:281 | pointer-events:none
+WARN src-static components/visuals/effects.js:287 | pointer-events:none
+WARN src-static components/visuals/effects.js:289 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:289 | pointer-events:none
+WARN src-static components/visuals/effects.js:292 | place-self:center end
+WARN src-static components/visuals/effects.js:292 | translate:50% 0
+WARN src-static components/visuals/effects.js:292 | place-items:center
+WARN src-static components/visuals/effects.js:292 | padding:0
+WARN src-static components/visuals/effects.js:293 | border:0
+WARN src-static components/visuals/effects.js:293 | background:none
+WARN src-static components/visuals/effects.js:293 | cursor:pointer
+WARN src-static components/visuals/effects.js:293 | pointer-events:auto
+WARN src-static components/visuals/effects.js:294 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:296 | aspect-ratio:2.6
+WARN src-static components/visuals/effects.js:297 | background:#cdb47c
+WARN src-static components/visuals/effects.js:297 | rotate:-20deg
+WARN src-static components/visuals/effects.js:328 | place-items:center
+WARN src-static components/visuals/effects.js:332 | width:92cqi
+WARN src-static components/visuals/effects.js:332 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:333 | grid-area:1 / 1
+WARN src-static components/visuals/effects.js:333 | width:100%
+WARN src-static components/visuals/effects.js:334 | grid-area:1 / 1
+WARN src-static components/visuals/effects.js:334 | width:100%
+WARN src-static components/visuals/effects.js:334 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:336 | width:6cqi
+WARN src-static components/visuals/effects.js:336 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:336 | place-self:center end
+WARN src-static components/visuals/effects.js:336 | translate:50% 0
+WARN src-static components/visuals/effects.js:342 | width:16cqi
+WARN src-static components/visuals/effects.js:342 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:342 | place-items:center
+WARN src-static components/visuals/effects.js:344 | width:8cqi
+WARN src-static components/visuals/effects.js:344 | aspect-ratio:1
+WARN src-static components/visuals/effects.js:344 | box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)
+WARN src-static components/visuals/scenery.js:46 | display:block
+WARN src-static components/visuals/scenery.js:51 | height:8rem
+WARN src-static components/visuals/scenery.js:51 | margin-top:-1px
+WARN src-static components/visuals/scenery.js:51 | margin-bottom:-8rem
+WARN src-static components/visuals/scenery.js:51 | background:currentColor
+WARN src-static components/visuals/scenery.js:79 | position:relative
+WARN src-static components/widgets/carousel.js:30 | height:auto
+WARN src-static components/widgets/layout.js:26 | grid-auto-rows:1fr
+WARN src-static components/widgets/layout.js:51 | transform-style:preserve-3d
+WARN src-static components/widgets/layout.js:52 | cursor:pointer
+WARN src-static components/widgets/layout.js:54 | transform:rotateY(180deg)
+WARN src-static components/widgets/layout.js:80 | grid-template-columns:2.5rem auto minmax(0, 1fr)
+WARN src-static components/widgets/layout.js:83 | width:2px
+WARN src-static components/widgets/layout.js:83 | justify-self:center
+WARN src-static components/widgets/layout.js:85 | width:2.5rem
+WARN src-static components/widgets/layout.js:86 | font-size:.8em
+WARN src-static components/widgets/layout.js:89 | width:.75rem
+WARN src-static components/widgets/layout.js:89 | margin-top:.85rem
+WARN src-static components/widgets/layout.js:89 | margin-left:.5rem
+WARN src-static components/widgets/layout.js:117 | min-height:7rem
+WARN src-static components/widgets/layout.js:117 | grid-template-rows:1fr auto
+WARN src-static components/widgets/layout.js:122 | width:min(70%, 12rem)
+WARN src-static components/widgets/layout.js:122 | aspect-ratio:1
+WARN src-static components/widgets/layout.js:122 | place-items:center
+WARN src-static components/widgets/layout.js:125 | font-size:31cqi
+WARN src-static components/widgets/nav.js:33 | aspect-ratio:1
+WARN src-static components/widgets/nav.js:33 | place-items:center
+WARN src-static components/widgets/nav.js:37 | aspect-ratio:1
+WARN src-static components/widgets/nav.js:37 | padding:0
+WARN src-static components/widgets/nav.js:37 | border:0
+WARN src-static components/widgets/nav.js:37 | cursor:pointer
+WARN src-static components/widgets/nav.js:58 | aspect-ratio:1
+WARN src-static components/widgets/nav.js:58 | padding:0
+WARN src-static components/widgets/nav.js:58 | color:inherit
+WARN src-static components/widgets/nav.js:58 | cursor:pointer
+WARN src-static components/widgets/nav.js:82 | column-gap:.2rem
+WARN src-static components/widgets/nav.js:95 | grid-row:1
+WARN src-static components/widgets/nav.js:95 | aspect-ratio:auto
+WARN src-static components/widgets/nav.js:95 | min-height:3rem
+WARN src-static components/widgets/nav.js:95 | border:0
+WARN src-static components/widgets/nav.js:96 | cursor:pointer
+WARN src-static components/widgets/nav.js:96 | padding-inline:25%
+WARN src-static components/widgets/nav.js:132 | height:3px
+WARN src-static components/widgets/nav.js:133 | border-radius:3px
+WARN src-static components/widgets/slider-pager.js:62 | justify-self:center
+WARN src-static components/widgets/slider-pager.js:62 | margin-top:-2rem
+WARN src-static components/widgets/slider-pager.js:62 | border-radius:99px
+WARN src-static components/widgets/slider-pager.js:62 | position:relative
+WARN src-static components/widgets/slider-pager.js:62 | z-index:2
+
+## Source scan (S): src-unknown (WARN), 53
+WARN src-unknown components/theme/palette-cards.js:73 | bg
+WARN src-unknown components/theme/palette-cards.js:79 | c.hex
+WARN src-unknown components/theme/palette-swatches.js:21 | `linear-gradient(to bottom, ${t.primary.hex}, ${t.secondary.hex})`
+WARN src-unknown components/ui/expand-button.js:63 | width
+WARN src-unknown components/ui/toggle-button.js:87 | `${top}px`
+WARN src-unknown components/ui/toggle-button.js:88 | `min(60vh, calc(100dvh - ${top}px - 1rem))`
+WARN src-unknown components/visuals/effects.js:129 | `${turn}deg`
+WARN src-unknown components/visuals/effects.js:130 | turning
+WARN src-unknown components/visuals/effects.js:133 | `${turn}deg`
+WARN src-unknown components/visuals/effects.js:133 | turning
+WARN src-unknown components/visuals/effects.js:286 | `${p.radius * 2}cqi`
+WARN src-unknown components/visuals/effects.js:289 | `${p.radius * 2}cqi`
+WARN src-unknown components/visuals/effects.js:289 | `${from}deg`
+WARN src-unknown components/visuals/effects.js:292 | `${-from}deg`
+WARN src-unknown components/visuals/effects.js:294 | `${p.size}cqi`
+WARN src-unknown components/visuals/effects.js:294 | p.color
+WARN src-unknown components/visuals/effects.js:296 | `${p.size * 2.2}cqi`
+WARN src-unknown components/visuals/effects.js:332 | `${i * 60 - 30}deg`
+WARN src-unknown components/visuals/effects.js:332 | `1 ${squash}`
+WARN src-unknown components/visuals/effects.js:334 | `${from}deg`
+WARN src-unknown components/visuals/effects.js:336 | `${-from}deg`
+WARN src-unknown components/visuals/effects.js:336 | `1 ${1 / squash}`
+WARN src-unknown components/visuals/effects.js:344 | `${x}cqi ${y}cqi`
+WARN src-unknown components/visuals/effects.js:365 | `url(#${filter})`
+WARN src-unknown components/visuals/effects.js:454 | this.motion.matches ? '' : `0 ${offset.toFixed(1)}px`
+WARN src-unknown components/visuals/scenery.js:40 | color ?? tone(far)
+WARN src-unknown components/visuals/scenery.js:40 | ground ? 'end' : 'start'
+WARN src-unknown components/visuals/scenery.js:41 | ground ? `0 -${LIFT(far).toFixed(1)}%` : undefined
+WARN src-unknown components/visuals/scenery.js:46 | flip ? '-1 1' : undefined
+WARN src-unknown components/visuals/scenery.js:69 | height
+WARN src-unknown components/widgets/carousel.js:30 | slideWidth
+WARN src-unknown components/widgets/divider.js:34 | l.opacity })
+WARN src-unknown components/widgets/layout.js:30 | `${row * 3 + 1} / span 4`
+WARN src-unknown components/widgets/layout.js:30 | `${col + 1} / span 2`
+WARN src-unknown components/widgets/layout.js:30 | gap
+WARN src-unknown components/widgets/layout.js:51 | `perspective(40rem) rotateY(${flipped ? 180 : 0}deg)`
+WARN src-unknown components/widgets/layout.js:83 | '1.25rem' })
+WARN src-unknown components/widgets/layout.js:84 | '1.25rem' })
+WARN src-unknown components/widgets/layout.js:124 | `conic-gradient(currentColor ${fill}%, transparent 0)`
+WARN src-unknown components/widgets/nav.js:33 | `calc(${radius} * 2 + ${itemSize})`
+WARN src-unknown components/widgets/nav.js:37 | `calc(${itemSize} * 1.25)`
+WARN src-unknown components/widgets/nav.js:37 | open ? '135deg' : '0deg'
+WARN src-unknown components/widgets/nav.js:38 | `rotate ${ease}`
+WARN src-unknown components/widgets/nav.js:58 | itemSize
+WARN src-unknown components/widgets/nav.js:58 | open ? `rotate(${angle}deg) translate(${radius}) rotate(${-angle}deg)` : 'none'
+WARN src-unknown components/widgets/nav.js:59 | open ? 1 : 0
+WARN src-unknown components/widgets/nav.js:60 | open ? 'auto' : 'none'
+WARN src-unknown components/widgets/nav.js:95 | `${index * 3 + 1} / span 4`
+WARN src-unknown components/widgets/nav.js:96 | index === 0 ? point : undefined
+WARN src-unknown components/widgets/nav.js:132 | `${100 / tabs.length}%`
+WARN src-unknown components/widgets/nav.js:132 | `${active * 100}% 0`
+WARN src-unknown components/widgets/nav.js:133 | `translate ${ease}`
+WARN src-unknown components/widgets/section.js:42 | `rgb(0 0 0 / ${shade}%)`
+
+## Rendered scan (R): inline-static (WARN), 274
+WARN inline-static section / a least height | min-height:60vh
+WARN inline-static section / a least height | display:grid
+WARN inline-static section / a least height | grid-template-columns:minmax(0, 1fr)
+WARN inline-static section / a least height | align-content:center
+WARN inline-static section / over an image | min-height:80vh
+WARN inline-static section / over an image | background:rgb(0 0 0 / 40%)
+WARN inline-static section / over an image | position:relative
+WARN inline-static section / over an image | align-content:center
+WARN inline-static section / over an image | color:#fff
+WARN inline-static carousel / three slides | width:17rem
+WARN inline-static carousel / three slides | height:auto
+WARN inline-static carousel / three slides | width:17rem
+WARN inline-static carousel / three slides | height:auto
+WARN inline-static carousel / three slides | width:17rem
+WARN inline-static carousel / three slides | height:auto
+WARN inline-static carousel / three slides | justify-self:center
+WARN inline-static carousel / three slides | margin-top:-2rem
+WARN inline-static carousel / three slides | border-radius:99px
+WARN inline-static carousel / three slides | position:relative
+WARN inline-static carousel / three slides | z-index:2
+WARN inline-static carousel / three slides | border:0
+WARN inline-static carousel / three slides | background:none
+WARN inline-static carousel / three slides | color:inherit
+WARN inline-static carousel / three slides | cursor:pointer
+WARN inline-static carousel / three slides | border:0
+WARN inline-static carousel / three slides | background:none
+WARN inline-static carousel / three slides | color:inherit
+WARN inline-static carousel / three slides | cursor:pointer
+WARN inline-static clock / the flip face, 24-hour | filter:url(#gooid-1)
+WARN inline-static clock / the flip face, 24-hour | filter:url(#gooid-2)
+WARN inline-static clock / the flip face, 24-hour | filter:url(#gooid-3)
+WARN inline-static clock / the flip face, 24-hour | filter:url(#gooid-4)
+WARN inline-static clock / the flip face, 24-hour | filter:url(#gooid-5)
+WARN inline-static clock / the flip face, 24-hour | filter:url(#gooid-6)
+WARN inline-static codeTabs / HTML, CSS and JS | height:3px
+WARN inline-static codeTabs / HTML, CSS and JS | width:33.333333333333336%
+WARN inline-static codeTabs / HTML, CSS and JS | translate:0% 0
+WARN inline-static codeTabs / HTML, CSS and JS | border-radius:3px
+WARN inline-static codeTabs / HTML, CSS and JS | min-height:12em
+WARN inline-static countdown / from 5 | filter:url(#gooid-1)
+WARN inline-static divider / mountains at the bottom, large, mirrored | opacity:0.3
+WARN inline-static divider / mountains at the bottom, large, mirrored | opacity:0.6
+WARN inline-static goo / the filter | position:absolute
+WARN inline-static hexFlip / a person | transform-style:preserve-3d
+WARN inline-static hexFlip / a person | transform:perspective(40rem) rotateY(0deg)
+WARN inline-static hexFlip / a person | cursor:pointer
+WARN inline-static hexFlip / a person | backface-visibility:hidden
+WARN inline-static hexFlip / a person | grid-area:1 / 1
+WARN inline-static hexFlip / a person | backface-visibility:hidden
+WARN inline-static hexFlip / a person | grid-area:1 / 1
+WARN inline-static hexFlip / a person | transform:rotateY(180deg)
+WARN inline-static hexGrid / five, three a row | grid-auto-rows:1fr
+WARN inline-static hexGrid / five, three a row | grid-row:1 / span 4
+WARN inline-static hexGrid / five, three a row | grid-column:1 / span 2
+WARN inline-static hexGrid / five, three a row | scale:0.94
+WARN inline-static hexGrid / five, three a row | grid-row:1 / span 4
+WARN inline-static hexGrid / five, three a row | grid-column:3 / span 2
+WARN inline-static hexGrid / five, three a row | scale:0.94
+WARN inline-static hexGrid / five, three a row | grid-row:1 / span 4
+WARN inline-static hexGrid / five, three a row | grid-column:5 / span 2
+WARN inline-static hexGrid / five, three a row | scale:0.94
+WARN inline-static hexGrid / five, three a row | grid-row:4 / span 4
+WARN inline-static hexGrid / five, three a row | grid-column:2 / span 2
+WARN inline-static hexGrid / five, three a row | scale:0.94
+WARN inline-static hexGrid / five, three a row | grid-row:4 / span 4
+WARN inline-static hexGrid / five, three a row | grid-column:4 / span 2
+WARN inline-static hexGrid / five, three a row | scale:0.94
+WARN inline-static miniThemeEditor / the site's | grid-template-columns:auto auto auto minmax(min-content, max-content) auto
+WARN inline-static themeEditor / the site's | grid-auto-rows:minmax(5rem, auto)
+WARN inline-static themeEditor / the site's | grid-auto-flow:dense
+WARN inline-static themeEditor / the site's | grid-row:span 2
+WARN inline-static themeEditor / the site's | align-content:center
+WARN inline-static themeEditor / the site's | grid-row:span 2
+WARN inline-static themeEditor / the site's | grid-row:span 2
+WARN inline-static themeEditor / the site's | align-content:center
+WARN inline-static themeEditor / the site's | align-content:center
+WARN inline-static themeEditor / the site's | align-content:center
+WARN inline-static orbit / three items | rotate:0deg
+WARN inline-static orbit / three items | color:inherit
+WARN inline-static orbit / three items | color:inherit
+WARN inline-static orbit / three items | color:inherit
+WARN inline-static radialMenu / three items | width:calc(5rem * 2 + 3rem)
+WARN inline-static radialMenu / three items | aspect-ratio:1
+WARN inline-static radialMenu / three items | place-items:center
+WARN inline-static radialMenu / three items | width:3rem
+WARN inline-static radialMenu / three items | aspect-ratio:1
+WARN inline-static radialMenu / three items | padding:0
+WARN inline-static radialMenu / three items | color:inherit
+WARN inline-static radialMenu / three items | cursor:pointer
+WARN inline-static radialMenu / three items | transform:none
+WARN inline-static radialMenu / three items | opacity:0
+WARN inline-static radialMenu / three items | pointer-events:none
+WARN inline-static radialMenu / three items | width:3rem
+WARN inline-static radialMenu / three items | aspect-ratio:1
+WARN inline-static radialMenu / three items | padding:0
+WARN inline-static radialMenu / three items | color:inherit
+WARN inline-static radialMenu / three items | cursor:pointer
+WARN inline-static radialMenu / three items | transform:none
+WARN inline-static radialMenu / three items | opacity:0
+WARN inline-static radialMenu / three items | pointer-events:none
+WARN inline-static radialMenu / three items | width:3rem
+WARN inline-static radialMenu / three items | aspect-ratio:1
+WARN inline-static radialMenu / three items | padding:0
+WARN inline-static radialMenu / three items | color:inherit
+WARN inline-static radialMenu / three items | cursor:pointer
+WARN inline-static radialMenu / three items | transform:none
+WARN inline-static radialMenu / three items | opacity:0
+WARN inline-static radialMenu / three items | pointer-events:none
+WARN inline-static radialMenu / three items | width:calc(3rem * 1.25)
+WARN inline-static radialMenu / three items | aspect-ratio:1
+WARN inline-static radialMenu / three items | padding:0
+WARN inline-static radialMenu / three items | border:0
+WARN inline-static radialMenu / three items | cursor:pointer
+WARN inline-static radialMenu / three items | rotate:0deg
+WARN inline-static scenery / three layers | height:16rem
+WARN inline-static scenery / three layers | align-self:start
+WARN inline-static scenery / three layers | display:block
+WARN inline-static scenery / three layers | height:22.2222cqi
+WARN inline-static scenery / three layers | align-self:end
+WARN inline-static scenery / three layers | translate:0 -11.0%
+WARN inline-static scenery / three layers | display:block
+WARN inline-static scenery / three layers | height:8rem
+WARN inline-static scenery / three layers | margin-top:-1px
+WARN inline-static scenery / three layers | margin-bottom:-8rem
+WARN inline-static scenery / three layers | background:currentColor
+WARN inline-static scenery / three layers | align-self:end
+WARN inline-static scenery / three layers | translate:0 -0.0%
+WARN inline-static scenery / three layers | display:block
+WARN inline-static scenery / three layers | height:8rem
+WARN inline-static scenery / three layers | margin-top:-1px
+WARN inline-static scenery / three layers | margin-bottom:-8rem
+WARN inline-static scenery / three layers | background:currentColor
+WARN inline-static statCard / a progress ring | min-height:7rem
+WARN inline-static statCard / a progress ring | grid-template-rows:1fr auto
+WARN inline-static statCard / a progress ring | width:min(70%, 12rem)
+WARN inline-static statCard / a progress ring | aspect-ratio:1
+WARN inline-static statCard / a progress ring | place-items:center
+WARN inline-static statCard / a progress ring | background:color-mix(in srgb, currentColor 25%, transparent)
+WARN inline-static statCard / a progress ring | background:conic-gradient(currentColor 60%, transparent 0)
+WARN inline-static statCard / a progress ring | font-size:31cqi
+WARN inline-static stepBar / the second of four | column-gap:.2rem
+WARN inline-static stepBar / the second of four | grid-row:1
+WARN inline-static stepBar / the second of four | grid-column:1 / span 4
+WARN inline-static stepBar / the second of four | aspect-ratio:auto
+WARN inline-static stepBar / the second of four | min-height:3rem
+WARN inline-static stepBar / the second of four | border:0
+WARN inline-static stepBar / the second of four | cursor:pointer
+WARN inline-static stepBar / the second of four | padding-inline:25%
+WARN inline-static stepBar / the second of four | clip-path:polygon(0 0, 75% 0, 100% 50%, 75% 100%, 0 100%)
+WARN inline-static stepBar / the second of four | grid-row:1
+WARN inline-static stepBar / the second of four | grid-column:4 / span 4
+WARN inline-static stepBar / the second of four | aspect-ratio:auto
+WARN inline-static stepBar / the second of four | min-height:3rem
+WARN inline-static stepBar / the second of four | border:0
+WARN inline-static stepBar / the second of four | cursor:pointer
+WARN inline-static stepBar / the second of four | padding-inline:25%
+WARN inline-static stepBar / the second of four | grid-row:1
+WARN inline-static stepBar / the second of four | grid-column:7 / span 4
+WARN inline-static stepBar / the second of four | aspect-ratio:auto
+WARN inline-static stepBar / the second of four | min-height:3rem
+WARN inline-static stepBar / the second of four | border:0
+WARN inline-static stepBar / the second of four | color:inherit
+WARN inline-static stepBar / the second of four | cursor:pointer
+WARN inline-static stepBar / the second of four | padding-inline:25%
+WARN inline-static stepBar / the second of four | grid-row:1
+WARN inline-static stepBar / the second of four | grid-column:10 / span 4
+WARN inline-static stepBar / the second of four | aspect-ratio:auto
+WARN inline-static stepBar / the second of four | min-height:3rem
+WARN inline-static stepBar / the second of four | border:0
+WARN inline-static stepBar / the second of four | color:inherit
+WARN inline-static stepBar / the second of four | cursor:pointer
+WARN inline-static stepBar / the second of four | padding-inline:25%
+WARN inline-static tabBar / three tabs | height:3px
+WARN inline-static tabBar / three tabs | width:33.333333333333336%
+WARN inline-static tabBar / three tabs | translate:0% 0
+WARN inline-static tabBar / three tabs | border-radius:3px
+WARN inline-static timeline / three events | grid-template-columns:2.5rem auto minmax(0, 1fr)
+WARN inline-static timeline / three events | width:2px
+WARN inline-static timeline / three events | justify-self:center
+WARN inline-static timeline / three events | margin-top:1.25rem
+WARN inline-static timeline / three events | width:2.5rem
+WARN inline-static timeline / three events | font-size:.8em
+WARN inline-static timeline / three events | width:.75rem
+WARN inline-static timeline / three events | margin-top:.85rem
+WARN inline-static timeline / three events | margin-left:.5rem
+WARN inline-static timeline / three events | grid-template-columns:2.5rem auto minmax(0, 1fr)
+WARN inline-static timeline / three events | width:2px
+WARN inline-static timeline / three events | justify-self:center
+WARN inline-static timeline / three events | width:2.5rem
+WARN inline-static timeline / three events | font-size:.8em
+WARN inline-static timeline / three events | width:.75rem
+WARN inline-static timeline / three events | margin-top:.85rem
+WARN inline-static timeline / three events | margin-left:.5rem
+WARN inline-static timeline / three events | grid-template-columns:2.5rem auto minmax(0, 1fr)
+WARN inline-static timeline / three events | width:2px
+WARN inline-static timeline / three events | justify-self:center
+WARN inline-static timeline / three events | height:1.25rem
+WARN inline-static timeline / three events | width:2.5rem
+WARN inline-static timeline / three events | font-size:.8em
+WARN inline-static timeline / three events | width:.75rem
+WARN inline-static timeline / three events | margin-top:.85rem
+WARN inline-static timeline / three events | margin-left:.5rem
+WARN inline-static atom / the default speed | place-items:center
+WARN inline-static atom / the default speed | width:92cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | rotate:-30deg
+WARN inline-static atom / the default speed | scale:1 0.38
+WARN inline-static atom / the default speed | grid-area:1 / 1
+WARN inline-static atom / the default speed | width:100%
+WARN inline-static atom / the default speed | grid-area:1 / 1
+WARN inline-static atom / the default speed | width:100%
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | rotate:0deg
+WARN inline-static atom / the default speed | width:6cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | place-self:center end
+WARN inline-static atom / the default speed | translate:50% 0
+WARN inline-static atom / the default speed | rotate:0deg
+WARN inline-static atom / the default speed | scale:1 2.6315789473684212
+WARN inline-static atom / the default speed | width:92cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | rotate:30deg
+WARN inline-static atom / the default speed | scale:1 0.38
+WARN inline-static atom / the default speed | grid-area:1 / 1
+WARN inline-static atom / the default speed | width:100%
+WARN inline-static atom / the default speed | grid-area:1 / 1
+WARN inline-static atom / the default speed | width:100%
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | rotate:120deg
+WARN inline-static atom / the default speed | width:6cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | place-self:center end
+WARN inline-static atom / the default speed | translate:50% 0
+WARN inline-static atom / the default speed | rotate:-120deg
+WARN inline-static atom / the default speed | scale:1 2.6315789473684212
+WARN inline-static atom / the default speed | width:92cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | rotate:90deg
+WARN inline-static atom / the default speed | scale:1 0.38
+WARN inline-static atom / the default speed | grid-area:1 / 1
+WARN inline-static atom / the default speed | width:100%
+WARN inline-static atom / the default speed | grid-area:1 / 1
+WARN inline-static atom / the default speed | width:100%
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | rotate:240deg
+WARN inline-static atom / the default speed | width:6cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | place-self:center end
+WARN inline-static atom / the default speed | translate:50% 0
+WARN inline-static atom / the default speed | rotate:-240deg
+WARN inline-static atom / the default speed | scale:1 2.6315789473684212
+WARN inline-static atom / the default speed | width:16cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | place-items:center
+WARN inline-static atom / the default speed | width:8cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | translate:-2cqi -2cqi
+WARN inline-static atom / the default speed | box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)
+WARN inline-static atom / the default speed | width:8cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | translate:2cqi -1.5cqi
+WARN inline-static atom / the default speed | box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)
+WARN inline-static atom / the default speed | width:8cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | translate:-1.5cqi 2cqi
+WARN inline-static atom / the default speed | box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)
+WARN inline-static atom / the default speed | width:8cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | translate:2cqi 2cqi
+WARN inline-static atom / the default speed | box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)
+WARN inline-static atom / the default speed | width:8cqi
+WARN inline-static atom / the default speed | aspect-ratio:1
+WARN inline-static atom / the default speed | translate:0cqi 0cqi
+WARN inline-static atom / the default speed | box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)
+
+## Rendered scan (R): inline-repeated (WARN), 54
+WARN inline-repeated align-content:center
+WARN inline-repeated position:relative
+WARN inline-repeated width:17rem
+WARN inline-repeated height:auto
+WARN inline-repeated justify-self:center
+WARN inline-repeated border:0
+WARN inline-repeated background:none
+WARN inline-repeated color:inherit
+WARN inline-repeated cursor:pointer
+WARN inline-repeated filter:url(#gooid-1)
+WARN inline-repeated height:3px
+WARN inline-repeated width:33.333333333333336%
+WARN inline-repeated translate:0% 0
+WARN inline-repeated border-radius:3px
+WARN inline-repeated backface-visibility:hidden
+WARN inline-repeated grid-area:1 / 1
+WARN inline-repeated grid-row:1 / span 4
+WARN inline-repeated scale:0.94
+WARN inline-repeated grid-row:4 / span 4
+WARN inline-repeated grid-row:span 2
+WARN inline-repeated rotate:0deg
+WARN inline-repeated aspect-ratio:1
+WARN inline-repeated place-items:center
+WARN inline-repeated width:3rem
+WARN inline-repeated padding:0
+WARN inline-repeated transform:none
+WARN inline-repeated opacity:0
+WARN inline-repeated pointer-events:none
+WARN inline-repeated display:block
+WARN inline-repeated align-self:end
+WARN inline-repeated height:8rem
+WARN inline-repeated margin-top:-1px
+WARN inline-repeated margin-bottom:-8rem
+WARN inline-repeated background:currentColor
+WARN inline-repeated grid-row:1
+WARN inline-repeated aspect-ratio:auto
+WARN inline-repeated min-height:3rem
+WARN inline-repeated padding-inline:25%
+WARN inline-repeated grid-template-columns:2.5rem auto minmax(0, 1fr)
+WARN inline-repeated width:2px
+WARN inline-repeated width:2.5rem
+WARN inline-repeated font-size:.8em
+WARN inline-repeated width:.75rem
+WARN inline-repeated margin-top:.85rem
+WARN inline-repeated margin-left:.5rem
+WARN inline-repeated width:92cqi
+WARN inline-repeated scale:1 0.38
+WARN inline-repeated width:100%
+WARN inline-repeated width:6cqi
+WARN inline-repeated place-self:center end
+WARN inline-repeated translate:50% 0
+WARN inline-repeated scale:1 2.6315789473684212
+WARN inline-repeated width:8cqi
+WARN inline-repeated box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)
+
+## Rendered scan (R): inline-duplicates-utility (WARN), 15
+WARN inline-duplicates-utility display:grid = .center
+WARN inline-duplicates-utility align-content:center = .col-center
+WARN inline-duplicates-utility position:relative = .position-relative
+WARN inline-duplicates-utility justify-self:center = .justify-self-center
+WARN inline-duplicates-utility border:0 = .visually-hidden
+WARN inline-duplicates-utility position:absolute = .position-absolute
+WARN inline-duplicates-utility grid-auto-flow:dense = .dense
+WARN inline-duplicates-utility grid-row:span 2 = .row-span-2
+WARN inline-duplicates-utility place-items:center = .center
+WARN inline-duplicates-utility padding:0 = .pad-0
+WARN inline-duplicates-utility pointer-events:none = .pe-none
+WARN inline-duplicates-utility align-self:start = .self-start
+WARN inline-duplicates-utility display:block = .d-block
+WARN inline-duplicates-utility align-self:end = .self-end
+WARN inline-duplicates-utility width:100% = .fixed-layer

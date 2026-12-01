@@ -1,0 +1,9 @@
+{
+  "box": [
+    {
+      "case": "dirty",
+      "fields": {},
+      "html": "<div class=\"three\" style=\"width: 40px\"><p style=\"width: 40px\">a</p><span class=\"ghost\">b</span></div>"
+    }
+  ]
+}
