@@ -20,7 +20,7 @@ The theme ships no React. `react/index.js` and the `./react` export are removed,
 
 ## Steps (when unblocked)
 
-1. Confirm: every component in `components/` with hooks has a vanilla twin in `core/` (list in the PR).
+1. Confirm: every component in `components/` with hooks has a vanilla twin in `core/` (list in the PR). Files that already have a core define and no task line, check and delete their React file here: `components/ui/code.js`, `components/ui/consent.js`, `components/ui/modal.js`, `components/ui/popover.js`, `components/widgets/divider.js`, `components/widgets/map.js`, `components/widgets/sidebar.js`. The `lib/` helpers that import React (`lib/store.js`, `lib/context.js`, `lib/close-menus.js`, `lib/scrolled.js`, `lib/in-view.js`, `lib/media.js`, `lib/link.js`, `lib/inverse-mode.js`) are rewritten as plain JS or deleted with their last user. Files with no task and no twin (`components/ui/calendar.js`, `components/ui/compare.js`, `components/ui/data-table.js`, `components/ui/tag-input.js`, `components/widgets/layout.js`) block this task: see the issues opened on 2026-12-01.
 2. Delete `react/index.js` and the `./react` export in `package.json`. Nothing else imports `react/`.
 3. Remove the `'use client'` directives and the `react` peer dependency from `package.json`.
 4. `npm test` and `npm run build`. Paste the outputs.
