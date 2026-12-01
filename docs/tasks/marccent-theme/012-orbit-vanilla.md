@@ -1,5 +1,5 @@
 # Task 012: Orbit's behavior in plain JS, in core and dist, to today's markup
-Status: open
+Status: done (PR #268, merge f6262fe; refs #192, #194)
 Repo: marccent-theme
 Issue: #194 (Orbit and OrbitClock not in dist: Fixes #194); refs #192 (center slot: its design is parked, not in this task)
 Branch base: master
