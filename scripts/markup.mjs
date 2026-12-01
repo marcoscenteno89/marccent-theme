@@ -50,6 +50,9 @@ import { LinkPreview } from './components/ui/popover';
 import { Loading } from './components/ui/loading';
 import { MiniThemeEditor } from './components/theme/mini-editor';
 import { ThemeEditor } from './components/theme/editor';
+import { PaletteCards } from './components/theme/palette-cards';
+import { PaletteSwatches } from './components/theme/palette-swatches';
+import { ModeToggle, GlassToggle, RainbowToggle, ThemeReset } from './components/theme/toggles';
 import { ThemeProvider } from './lib/context';
 import { Orbit, OrbitItem, Countdown, Parallax } from './components/visuals/effects';
 import { Pagination } from './components/ui/pagination';
@@ -67,7 +70,7 @@ import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
 export { createElement, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar };
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, ModeToggle, GlassToggle, RainbowToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -88,7 +91,7 @@ writeFileSync(out, outputFiles[0].text);
 const {
   createElement: h, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar,
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, ModeToggle, GlassToggle, RainbowToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -179,6 +182,10 @@ const RENDER = {
   // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
   miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
+  paletteCards: (f) => h(ThemeProvider, { path: '/' }, h(PaletteCards, { scope: f.scope })),
+  paletteSwatches: (f) => h(ThemeProvider, { path: '/' }, h(PaletteSwatches, { scope: f.scope, slider: f.slider || undefined })),
+  toggles: (f) => h(ThemeProvider, { path: '/' }, h('div', { className: 'row-wrap gap-sm' },
+    h(ModeToggle, { scope: f.scope }), h(GlassToggle, { scope: f.scope }), h(RainbowToggle, { scope: f.scope }), h(ThemeReset, { scope: f.scope }))),
   orbit: (f) => h(Orbit, {}, f.items.map((item) => h(OrbitItem, { key: item.title, ...item }))),
   pagination: (f) => h(Pagination, { total: f.total, pageSize: f.pageSize, current: f.current, update: () => {}, label: f.label }),
   parallax: (f) => h(Parallax, { speed: f.speed }, html(f.content)),

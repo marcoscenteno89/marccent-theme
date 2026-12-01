@@ -1376,5 +1376,36 @@
         "weekStart": 1
       }
     }
+  ],
+  "paletteCards": [
+    {
+      "case": "the site's",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
+  "paletteSwatches": [
+    {
+      "case": "the site's",
+      "fields": {
+        "scope": "site"
+      }
+    },
+    {
+      "case": "in a slider (the mini editor's)",
+      "fields": {
+        "scope": "site",
+        "slider": true
+      }
+    }
+  ],
+  "toggles": [
+    {
+      "case": "the site's",
+      "fields": {
+        "scope": "site"
+      }
+    }
   ]
 }

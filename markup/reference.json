@@ -1479,5 +1479,40 @@
       },
       "html": "<div data-component=\"calendar\" class=\"calendar bg border round shadow pad grid cols-1 gap-sm\"></div>"
     }
+  ],
+  "paletteCards": [
+    {
+      "case": "the site's",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+    }
+  ],
+  "paletteSwatches": [
+    {
+      "case": "the site's",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "in a slider (the mini editor's)",
+      "fields": {
+        "scope": "site",
+        "slider": true
+      },
+      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+    }
+  ],
+  "toggles": [
+    {
+      "case": "the site's",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div class=\"row-wrap gap-sm\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+    }
   ]
 }
