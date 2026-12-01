@@ -1,5 +1,5 @@
 # Task 019: vanilla JS for the canvas and off-screen visuals
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master

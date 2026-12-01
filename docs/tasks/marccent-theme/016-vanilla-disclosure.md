@@ -1,5 +1,5 @@
 # Task 016: vanilla JS for disclosure and nav
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -40,3 +40,7 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 - Every component in the list has a plain-JS setup in `core/` and is in `dist/marccent.js`.
 - The PR body lists each component and how it was checked.
+
+## Parallel start (Hub, 2026-12-01)
+
+This task may start now from master, in its own worktree (docs/PARALLEL.md). It does not need 014 or 015 merged. It touches `core/components.js` and the generated files (`dist/marccent.js`, `markup/reference.json`): rebase on master before the PR, then run `npm run build` and `npm run markup` again, and commit the regenerated files. Never resolve those generated files by hand.

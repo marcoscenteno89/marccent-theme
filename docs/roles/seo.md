@@ -47,12 +47,12 @@ If the business's own search terms are unknown, SEO asks Marcos. SEO does not gu
 1. One title per page, unique across the site.
 2. The page's subject comes first, then the business name, once: `WordPress care plans for small shops | Marccent`.
 3. Describe the page. Google may rewrite the title link; it does not use a title that is stuffed with keywords or does not match the page.
-4. Naming follows Yoast (section 5); the wp plugin in the stack is Rank Math. Yoast measures the title in **pixels**, not characters, and turns its indicator red when the title is too long ([Yoast, how to improve the title width](https://yoast.com/how-to-improve-the-title-width/)). The Yoast page gives no pixel number. Until one is confirmed from Yoast's own code, the check is a PROPOSED character count of 60 or fewer. It is a stand-in, not Yoast's limit.
+4. Naming follows Yoast (section 5); the wp plugin in the stack is Rank Math. Yoast measures the title in **pixels**, not characters, and turns its indicator red when the title is too long ([Yoast, how to improve the title width](https://yoast.com/how-to-improve-the-title-width/)). The Yoast page gives no pixel number. Marcos decided (2026-12-01): the title check is a character count of 60 or fewer. It is the team's limit, not Yoast's pixel limit; Yoast gives no pixel number.
 
 ### 2.4 Meta description
 
 1. One per page, unique, one or two sentences that say what the visitor gets.
-2. Yoast's description limit is **320 characters**, from its 2017 article ([Yoast, Google's snippets and the length of your meta description](https://yoast.com/meta-description/)). That article is dated: its own update note says Google shortened descriptions in May 2018. The PROPOSED check here is 160 characters or fewer, a stricter stand-in until Marcos sets the value (section 7).
+2. Yoast's description limit is **320 characters**, from its 2017 article ([Yoast, Google's snippets and the length of your meta description](https://yoast.com/meta-description/)). That article is dated: its own update note says Google shortened descriptions in May 2018. Marcos decided (2026-12-01): the description check is 160 characters or fewer (section 7).
 3. Google may show a different snippet taken from the page. Write the description anyway, because it is used when the page text does not answer the query well.
 
 ### 2.5 Indexing controls
@@ -112,8 +112,8 @@ If the business's own search terms are unknown, SEO asks Marcos. SEO does not gu
 - [ ] URLs: lowercase, hyphens, descriptive, one per page; canonical is the page itself
 - [ ] One host form; the other redirects with a 301; HTTP redirects to HTTPS
 - [ ] Every page is linked from at least one other page
-- [ ] Each page has a unique title, subject first, within the PROPOSED check (60 characters; Yoast measures pixels, section 2.3; neither Yoast nor Rank Math states a limit we can cite)
-- [ ] Each page has a unique meta description, within the PROPOSED check (160 characters; Yoast's 2017 limit is 320, section 2.4; Rank Math states no limit)
+- [ ] Each page has a unique title, subject first, within the check (60 characters, Marcos's decision of 2026-12-01; Yoast measures pixels, section 2.3)
+- [ ] Each page has a unique meta description, within the check (160 characters, Marcos's decision of 2026-12-01; Yoast's 2017 limit is 320, section 2.4)
 - [ ] One h1 per page, with the topic; headings in order
 - [ ] `robots.txt` allows the pages, does not block CSS or JS, lists the sitemap
 - [ ] `noindex` appears only on pages meant to be hidden
@@ -179,8 +179,8 @@ The table is a snapshot from 2026-11-30. When an issue closes, update its row he
 
 ## 7. Open points for Marcos
 
-1. **Length values.** Title: Yoast measures pixels; we need a pixel number confirmed from Yoast's code, or a character stand-in (PROPOSED 60). Description: Yoast's 2017 figure is 320 characters; the PROPOSED stand-in is 160. Pick one value for each, or keep the stand-ins.
+1. **Length values.** Decided (Marcos, 2026-12-01): title 60 characters, description 160 characters. Recorded in sections 2.3 and 2.4 and in the checklist.
 2. **wp and Rank Math** (section 5): use Rank Math, already in the stack, for the WP-only rows (A), or rebuild them (B). Pro decision for the redirect CSV import, if A.
 
 
-This file and [SITE-BUILD.md](../SITE-BUILD.md) both cover search. Section 7 of SITE-BUILD.md is the short version. The length values live in this file only (sections 2.3 and 2.4, PROPOSED). SITE-BUILD.md does not state them. The overlap with PR #231 is settled: its security, analytics, hosting and launch sections are in SITE-BUILD.md, sections 11 to 14 (see [README.md](README.md)).
+This file and [SITE-BUILD.md](../SITE-BUILD.md) both cover search. Section 7 of SITE-BUILD.md is the short version. The length values live in this file only (sections 2.3 and 2.4, decided 2026-12-01). SITE-BUILD.md does not state them. The overlap with PR #231 is settled: its security, analytics, hosting and launch sections are in SITE-BUILD.md, sections 11 to 14 (see [README.md](README.md)).
