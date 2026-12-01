@@ -1482,39 +1482,37 @@
   ],
   "graph": [
     {
-      "case": "a short ticker, a tick every second",
+      "case": "five days, a hundred price steps",
       "fields": {
-        "interval": 1000,
-        "base": 40,
-        "pts": 0.01,
-        "ticker": {
-          "min": 1.02,
-          "max": 1.19,
+        "data": {
+          "min": 100.2,
+          "max": 119.4,
           "data": [
             {
               "Date": "2026-11-02",
-              "Close": 1.05
+              "Close": 105.1
             },
             {
               "Date": "2026-11-03",
-              "Close": 1.11
+              "Close": 111.3
             },
             {
               "Date": "2026-11-04",
-              "Close": 1.08
+              "Close": 108.8
             },
             {
               "Date": "2026-11-05",
-              "Close": 1.16
+              "Close": 116
             },
             {
               "Date": "2026-11-06",
-              "Close": 1.13
+              "Close": 113.4
             }
           ]
-        }
+        },
+        "base": 100
       },
-      "html": "<div data-component=\"graph\" data-interval=\"1000\"><div class=\"graph-readout order-first\"></div><script type=\"application/json\">{\"base\":40,\"pts\":0.01,\"ticker\":{\"min\":1.02,\"max\":1.19,\"data\":[{\"Date\":\"2026-11-02\",\"Close\":1.05},{\"Date\":\"2026-11-03\",\"Close\":1.11},{\"Date\":\"2026-11-04\",\"Close\":1.08},{\"Date\":\"2026-11-05\",\"Close\":1.16},{\"Date\":\"2026-11-06\",\"Close\":1.13}]}}</script></div>"
+      "html": "<div data-component=\"graph\" class=\"graph\"><div class=\"grid cols-1 gap-0\"><div class=\"graph-readout order-first\"></div></div><div class=\"graph-prices\" aria-hidden=\"true\"><div>117</div><div>115</div><div>113</div><div>111</div><div>109</div><div>107</div><div>105</div><div>104</div><div>102</div><div>100</div></div><div class=\"graph-dates\" aria-hidden=\"true\"><div><div>02</div><div>11</div></div><div><div>03</div><div>11</div></div><div><div>04</div><div>11</div></div><div><div>05</div><div>11</div></div><div><div>06</div><div>11</div></div></div><script type=\"application/json\">{\"base\":100,\"data\":{\"min\":100.2,\"max\":119.4,\"data\":[{\"Date\":\"2026-11-02\",\"Close\":105.1},{\"Date\":\"2026-11-03\",\"Close\":111.3},{\"Date\":\"2026-11-04\",\"Close\":108.8},{\"Date\":\"2026-11-05\",\"Close\":116},{\"Date\":\"2026-11-06\",\"Close\":113.4}]}}</script></div>"
     }
   ],
   "animations": [

@@ -145,10 +145,21 @@ const RENDER = {
   // The canvas animation element: no React component, the attributes are the contract (visuals/canvas-scanner.js).
   animation: (f) => h('div', { 'data-component': 'animation', 'data-name': f.name, 'data-frame-rate': f.frameRate, 'data-colors': f.colors || undefined,
     className: f.classes || undefined }),
-  // The graph (components/visuals/graph.js): its readout, and its ticker as one JSON script child (no inline JS).
-  graph: (f) => h('div', { 'data-component': 'graph', 'data-interval': f.interval, className: f.classes || undefined },
-    h('div', { className: 'graph-readout order-first' }),
-    h('script', { type: 'application/json', dangerouslySetInnerHTML: { __html: JSON.stringify({ base: f.base, pts: f.pts, ticker: f.ticker }) } })),
+  // The graph (components/visuals/graph.js, React's Graph): the frame with the graph class, the chart's wrapper (its
+  // readout; the canvas is drawn by the setup), a column of prices and a row of dates (both aria-hidden). The data is
+  // also one JSON script child for the plain-JS setup (no inline JS). Dates: ISO strings, DD and MM cut from them.
+  graph: (f) => {
+    const { data, base = 100 } = f;
+    const step = (data.max - data.min) / base;
+    const labels = Math.floor(base / 10);
+    const prices = Array.from({ length: labels }, (_, i) => data.min + (labels - 1 - i) * step * 10);
+    return h('div', { 'data-component': 'graph', className: ['graph', f.classes].filter(Boolean).join(' ') },
+      h('div', { className: 'grid cols-1 gap-0' }, h('div', { className: 'graph-readout order-first' })),
+      h('div', { className: 'graph-prices', 'aria-hidden': 'true' }, prices.map((p, i) => h('div', { key: i }, String(Math.trunc(p))))),
+      h('div', { className: 'graph-dates', 'aria-hidden': 'true' }, data.data.map((day, i) => h('div', { key: i },
+        h('div', null, day.Date.slice(8, 10)), h('div', null, day.Date.slice(5, 7))))),
+      h('script', { type: 'application/json', dangerouslySetInnerHTML: { __html: JSON.stringify({ base, data }) } }));
+  },
   // The animation player (components/visuals/animations.js): the picked animation large, then every one as a card with
   // its Play button (aria-pressed on the picked one). No Swiper in the markup: the cards are a plain row.
   animations: (f) => {
