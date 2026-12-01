@@ -1,5 +1,5 @@
 # Task 006: Playwright and screenshot harness for the cases page (CI gate)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: none
 Branch base: master
@@ -108,3 +108,10 @@ F. **Report the job's run time.** Give the `e2e` job's duration from its CI log.
 
 - Fixing the bugs this task's harness finds, inside this task, is a one-time exception to the one-goal rule (WORKING.md rule 3). The PR body records it.
 - The plain-JS carousel stays in PR #183. Swiper loads only on pages with a carousel, not on every page. Task 017 and #221 are unchanged.
+
+### Done (Hub, 2026-12-01)
+
+- Merged as `00eb07a` (PR #183, squash). The gate: CI green on head `9f15454` (`check` and `e2e`, 672 tests each run), Chrome PASS on `9f15454` (footer, pager marker, carousel by pager, modal and drawer), base `f8cef15` current.
+- Fixed in this task (one-time exception, PRODUCT-LINE section 9): #206, #207, #225, #226 (on-demand Swiper), and the carousel's pager test. #227 (plain-JS modal focus) and #211 to #220 remain open with the allowlist.
+- Still open after this task: task 022 (`radialMenu`, `tagInput`).
+- Downstream: marccent-blocks, marccent-patterns and marccent-kits pin the theme and need their pin updated after a release is tagged (see their issues).
