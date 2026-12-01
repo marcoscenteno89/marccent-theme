@@ -67,16 +67,6 @@
       "reason": "components/widgets/nav.js has no case in markup/cases.json"
     },
     {
-      "component": "palette-cards",
-      "issue": "#215",
-      "reason": "components/theme/palette-cards.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
-      "component": "palette-swatches",
-      "issue": "#216",
-      "reason": "components/theme/palette-swatches.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
       "component": "pause-offscreen",
       "issue": "#211",
       "reason": "components/pause-offscreen.js has no case in markup/cases.json and no test file under tests/"
@@ -100,11 +90,6 @@
       "component": "toast",
       "issue": "#199",
       "reason": "components/ui/toast.js has no case in markup/cases.json"
-    },
-    {
-      "component": "toggles",
-      "issue": "#217",
-      "reason": "components/theme/toggles.js has no case in markup/cases.json and no test file under tests/"
     }
   ]
 }
