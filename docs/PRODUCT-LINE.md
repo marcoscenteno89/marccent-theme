@@ -331,6 +331,11 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-01: a parent's children in `markup/cases.json` (Orbit `items`, Timeline `events`, Dock `items`, Radial menu
+  `items`, Tab bar `tabs`, Accordion `items`, Step bar `steps`) and the settings key `content` (#193): both stay, for
+  different things. The case's list is the input the markup generator passes to the component, and `reference.json` is
+  rendered from it. `content` is the WordPress form (a Loop of children, or HTML). No change to the cases, settings,
+  adapters or reference. Revisit when task 021 removes the React generator (`scripts/markup.mjs`). Closes #193 as intended.
 - 2026-11-28: React in marccent-theme (Marcos, #221): the theme is vanilla JS only, no React in it. Adapters and sites may use React. Written as section 4, rule 11 (checked by task 021).
 - 2026-11-28: the `host` field in markup/outputs.json (Marcos, after Hub's question: does an output have a host or a platform?): remove it, since no script reads it and the output id already says wp, html or django. Done by task 008.
 - 2026-11-28: the terms (Marcos, after Hub's list). Each word means only this from now on:
