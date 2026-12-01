@@ -158,6 +158,35 @@ Each feedback also carries the issue link for the problem. If there is no issue 
 
 Every problem Hub finds, in any repo, becomes a GitHub issue in the repo that owns the fix. Hub writes it with the template in [ISSUE-TEMPLATE.md](ISSUE-TEMPLATE.md). Use the labels `code` or `chrome` when the repo has them. If it does not, put the owner in the body's `Give to:` line. Creating an issue changes no file (see "Issues are not code" above).
 
+## Progress: never stall on Marcos (Marcos, 2026-12-01)
+
+Progress is not all or nothing. Work moves a little at a time. When a step needs an answer or an action from Marcos, do not wait for it. Every instance (Hub, Code, Chrome) does these five things, in order:
+
+1. **Save.** Commit and push the work done so far to its branch (Code, Hub) or leave the file state written down (Chrome). Never leave work only in the working tree.
+2. **Write a todo.** Add one line per need to a file in `docs/todo/` in marccent-theme (for example `docs/todo/overnight-for-marcos.md`, or a file named for the task). Each line has four parts: (a) what is needed, in one sentence; (b) who gives it: `Marcos`, `Chrome`, or `Code in <repo>`; (c) the task or PR link; (d) where the work is saved: the branch name and the head commit.
+3. **Move on at once.** Pick the next part of the same task that does not need the answer. If there is none, pick the next open task whose files do not depend on it. Do not wait for a reply in the session.
+4. **Report at the end.** One report when the work stops, or sooner on a failure. Not one report per todo. The report lists the todos with their Give to lines.
+5. **Resume from the saved branch.** When the answer comes (in a todo file or a message), continue from the saved branch and head commit. Do not start the task again from master.
+
+The gate does not change. A PR is merged only when it passes the merge gate (AGENTS.md, "Merging"). A PR that waits on Marcos or on a Chrome PASS stays open, and its todo says so.
+
+## Browser verifier: the built-in browser (Marcos, 2026-12-01)
+
+Marcos approved this rule. It adds a second browser verifier for checks on the cases page, so the queue does not wait on Chrome.
+
+- **Who runs it:** a remote Code session on Marcos's PC "mc" that has the built-in browser tools (`mcp__Claude_Browser__*`, or `mcp__remote-devices__Claude_Browser__*`). Call it the browser verifier. It is read-only.
+- **Which checks:** only the cases-page steps written for a PR (the PR's "Chrome steps" comment, or a file in `docs/todo/`). Checks that need Marcos's sign-ins, or wp-admin, stay with real Chrome.
+- **How:**
+  1. Make a worktree of the exact PR head, as `docs/PARALLEL.md` section 1 says. Check the head SHA; the run is for that SHA only.
+  2. Start the cases server from that worktree on a free port: `npm run cases -- --port <PORT>`. Never use 4173 or 4321 if another session may be using them. Pick a port no session has in use (for example 4400 to 4499), and record it in the report.
+  3. Walk the steps in order. For each step, report PASS, FAIL or UNCLEAR, with the head SHA and the port.
+  4. Stop the server when done.
+- **Read-only:** no code, file, setting or data changes. Reading and clicking on the page only. A console listener is allowed; nothing is saved.
+- **Cannot do:** resize the window to a given width, or emulate reduced motion. Those steps come from the Playwright e2e runs (3 widths, light and dark) and are marked "from the harness" in the report.
+- **A PASS counts only on its SHA.** If the head changes, the PASS is void until run again.
+- **Merge:** the gate still applies (AGENTS.md, "Merging"). Hub merges one PR per call, after CI is green and the PASS is on the head.
+- **Still real Chrome:** anything that needs Marcos's logins, wp-admin, or the wp.localhost site. Those are written as `Give to: Chrome` in the todo file.
+
 ## Open questions for Marcos (not settled by these rules)
 
 1. **Which projects are active?** Working answer (Hub's, from project memory of Marcos's 2026-11-10 decision; Marcos may override): **only marccent-theme and the WordPress side are active**: marccent-wp, marccent-blocks and marccent-content, with marccent-patterns and marccent-kits as they feed the WordPress site. django-marccent, marccent.com and the HTML site wait. 1.0 is the template (theme plus adapters); site instances are out of 1.0.

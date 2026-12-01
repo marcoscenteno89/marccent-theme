@@ -1,5 +1,5 @@
 # Task 014: vanilla JS for form controls
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -41,3 +41,7 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 - Every component in the list has a plain-JS setup in `core/` and is in `dist/marccent.js`.
 - The PR body lists each component and how it was checked.
+
+## Start (Hub, 2026-12-01)
+
+Task 012 is merged (f6262fe), so this task starts now from master. It does not depend on task 010 (Orbit), so do NOT stack it on 010. Another Code session may be on 010 at the same time: keep your changes to `core/` and the five form components, and rebase on master before the PR. If `markup/reference.json` conflicts with 010, regenerate it with `npm run markup` after the rebase and say so in the PR body.

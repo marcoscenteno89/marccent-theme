@@ -183,3 +183,18 @@ Examples:
 - `8. Loop where on private field | UNCLEAR | Loop shows 2 posts for revenue>1000000; not sure of the intended behaviour`
 
 Keep it to what you saw. Do not guess at the cause. Send the report to Marcos.
+
+## Progress rule (Marcos, 2026-12-01)
+
+If a check cannot run (Marcos is away, the window cannot be resized, reduced motion cannot be emulated), do not stop:
+
+1. Write the check as a todo in `docs/todo/` in marccent-theme: the PR, its head commit, the exact steps, and `Give to: Chrome`.
+2. Report what you could check, with PASS, FAIL or UNCLEAR for each step, and the head commit you checked.
+3. Move on to the next check in the queue.
+
+A PASS counts only on the exact head commit it names. The full rule is in `docs/AGENTS.md` ("Progress: never stall on Marcos").
+
+## Browser verifier (Marcos, 2026-12-01)
+
+A second browser verifier exists: a remote Code session on PC "mc" using the built-in browser tools. It runs the cases-page steps for a PR, read-only, on the PR's exact head, with its own cases server on a free port. The full rule is in `docs/AGENTS.md` ("Browser verifier: the built-in browser"). Real Chrome keeps anything that needs logins, wp-admin or wp.localhost.
+

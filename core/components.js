@@ -16,6 +16,8 @@ import { watchConsent } from './consent';
 import { countUp } from './count-up';
 import { setupClock } from './clock';
 import { setupCounter, setupStopwatch } from './counter';
+import { stepBar } from './step-bar';
+import { radialMenu } from './radial';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -348,6 +350,12 @@ define('inverse-mode', watchInverseMode);
 
 // Typeset: the text inside set the way print sets it (core/typeset.js), once.
 define('typeset', (el) => { typesetElement(el); });
+
+// StepBar (widgets/nav.js): the picked step moves; the rest is CSS (core/step-bar.js).
+define('step-bar', stepBar);
+
+// RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
+define('radial-menu', radialMenu);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
