@@ -194,3 +194,7 @@ If a check cannot run (Marcos is away, the window cannot be resized, reduced mot
 
 A PASS counts only on the exact head commit it names. The full rule is in `docs/AGENTS.md` ("Progress: never stall on Marcos").
 
+## Browser verifier (Marcos, 2026-12-01)
+
+A second browser verifier exists: a remote Code session on PC "mc" using the built-in browser tools. It runs the cases-page steps for a PR, read-only, on the PR's exact head, with its own cases server on a free port. The full rule is in `docs/AGENTS.md` ("Browser verifier: the built-in browser"). Real Chrome keeps anything that needs logins, wp-admin or wp.localhost.
+
