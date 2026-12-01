@@ -16,6 +16,8 @@ import { watchConsent } from './consent';
 import { countUp } from './count-up';
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
+import { setupGraph } from './graph';
+import { setupAnimPlayer } from './anim-player';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -336,6 +338,12 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+
+// Graph (visuals/graph.js): the chart on its canvas under the readout (core/graph.js).
+define('graph', setupGraph);
+
+// AnimPlayer (visuals/animations.js): the picked animation on the stage (core/anim-player.js).
+define('anim-player', setupAnimPlayer);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;

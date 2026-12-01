@@ -2,11 +2,6 @@
   "_about": "Public components with no case in markup/cases.json, or no test file under tests/, that are known and tracked. scripts/public-coverage.mjs reads this list. It may only shrink: a new public component not listed here fails npm test, and a listed one that is now covered fails until it is removed. Every entry names its issue number.",
   "gaps": [
     {
-      "component": "animations",
-      "issue": "#218",
-      "reason": "components/visuals/animations.js has a case in markup/cases.json; no test file under tests/"
-    },
-    {
       "component": "canvas",
       "issue": "#211",
       "reason": "components/visuals/canvas.js has no case in markup/cases.json and no test file under tests/"
@@ -40,11 +35,6 @@
       "component": "effects",
       "issue": "#220",
       "reason": "components/visuals/effects.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
-      "component": "graph",
-      "issue": "#219",
-      "reason": "components/visuals/graph.js has a case in markup/cases.json; no test file under tests/"
     },
     {
       "component": "hoc",
