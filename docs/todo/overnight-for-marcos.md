@@ -49,4 +49,6 @@ The merge tool was denied by the auto-mode check, so these are not merged. Each 
 | #291 | This file and the Chrome queue | e758c15 | see PR |
 | #292 | Progress rule in AGENTS.md, code.md and chrome.md. Marcos asked for this rule in his own message on 2026-12-01 (03:34). The merge needs only his go. | bdaa0ac | see PR |
 
+**Claimed by Marcos (2026-12-01):** Orbit and SolarSystem (#192, #270, #341). Agents leave them alone.
+
 Give to: Marcos (merge the six, or give the merge permission back; #292 is already approved by his message).
