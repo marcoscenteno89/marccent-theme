@@ -1,4 +1,5 @@
 import { define } from './enhance';
+import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
 import { tooltip } from './tooltip';
@@ -109,14 +110,80 @@ define('popover', (panel) => {
  */
 const dialog = (el) => all([
   listen(document, 'click', (e) => {
-    if (el.id && e.target.closest?.(`[data-opens="${CSS.escape(el.id)}"]`) && !el.open) el.showModal();
+    if (el.id && e.target.closest?.(`[data-opens="${CSS.escape(el.id)}"]`) && !el.open) {
+      rememberOpener(el);
+      el.showModal();
+    }
   }),
   listen(el, 'click', (e) => {
     if (e.target === el || e.target.closest('[data-close]')) el.close();
   }),
+  // APG dialog pattern: focus stays inside while it is open, and returns to the opener on close (lib/dialog-focus.js).
+  listen(el, 'keydown', (e) => keepTabInside(el, e)),
+  listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
 define('drawer', dialog);
+
+/*
+ * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
+ * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
+ */
+// Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
+const startCarousel = (root, Swiper, { A11y }) => {
+  const container = root.querySelector(':scope > .swiper');
+  if (!container) return () => {};
+  // Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
+  root.dataset.pager = 'positions';
+  const pager = root.querySelector(':scope > [data-component="slider-pager"]');
+  const count = pager?.querySelector('span');
+  const swiper = new Swiper(container, {
+    modules: [ A11y ],
+    slidesPerView: 'auto',
+    spaceBetween: 24,
+    a11y: { containerMessage: 'Carousel' },
+  });
+  // With slidesPerView 'auto' the track can stop short of the last slide (its last position is the track's end), and Swiper's
+  // active slide stays on the slide at the left edge there. So the pager counts positions (snaps), not slides, and Next and
+  // Previous step one position at a time. Each slide is one position here (slidesPerGroup 1).
+  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
+  swiper.on('snapIndexChange', show);
+  swiper.on('slideChange', show);
+  swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
+  show();
+  const onPrev = () => swiper.slideTo(Math.max(swiper.snapIndex - 1, 0));
+  const onNext = () => swiper.slideTo(Math.min(swiper.snapIndex + 1, swiper.snapGrid.length - 1));
+  // The arrow keys, while the carousel is on screen (the same test Swiper's Keyboard module made).
+  const onKey = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const box = container.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
+    (e.key === 'ArrowRight' ? onNext : onPrev)();
+  };
+  const prev = pager?.querySelector('[data-name="prev"]');
+  const next = pager?.querySelector('[data-name="next"]');
+  prev?.addEventListener('click', onPrev);
+  next?.addEventListener('click', onNext);
+  window.addEventListener('keydown', onKey);
+  return () => {
+    prev?.removeEventListener('click', onPrev);
+    next?.removeEventListener('click', onNext);
+    window.removeEventListener('keydown', onKey);
+    swiper.destroy(true, true);
+  };
+};
+
+define('carousel', (root) => {
+  let stop = () => {};
+  let gone = false;
+  Promise.all([ import('swiper'), import('swiper/modules') ]).then(([ { default: Swiper }, modules ]) => {
+    if (!gone) stop = startCarousel(root, Swiper, modules);
+  });
+  return () => {
+    gone = true;
+    stop();
+  };
+});
 
 // FileDrop: drop zone, checks and the list of chosen files (core/file-drop.js).
 define('file-drop', fileDrop);

@@ -9,7 +9,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname, isAbsolute, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,31 +34,51 @@ const title = (key) => Object.keys(settings).find((n) => n.toLowerCase() === key
 // A component that fills its parent's height (an Animation's canvas) gets a box with one to fill: a grid stretches it.
 const FILLS = new Set([ 'animation' ]);
 const box = (key) => `bg border round pad${FILLS.has(key) ? ' grid cols-1 ratio-16x9' : ''}`;
+// markup.mjs numbers a case's ids id-1, id-2… (React's useId), so every case repeats them on this one page. Each article
+// gets its own prefix, and the references to an id (aria-describedby, popovertarget, list…) follow it.
+const scopeIds = (html, prefix) => String(html).replace(/\bid-(\d+)/g, `${prefix}-id-$1`);
+// A modal or drawer case gets an opener button, wired the way a page wires one: data-opens names the dialog's id, and the
+// engine (core/components.js) shows the dialog on that button's click. Only the theme copy gets one.
+const OPENABLE = new Set([ 'modal', 'drawer' ]);
+const opener = (key, i, html) => {
+  if (!OPENABLE.has(key)) return { html, button: '' };
+  const id = `${key}-${i}-dialog`;
+  return {
+    html: String(html).replace(/<dialog /, `<dialog id="${id}" `),
+    button: `<button type="button" class="btn" data-opens="${id}">Open the ${key}</button>`,
+  };
+};
+// The commit the page was built from, so a check can say which head it tested.
+const head = (() => {
+  const run = spawnSync('git', [ 'rev-parse', '--short', 'HEAD' ], { cwd: ROOT, encoding: 'utf8' });
+  return run.status === 0 ? run.stdout.trim() : 'no git';
+})();
 
 const sections = Object.entries(reference).map(([ key, cases ]) => `
   <section id="${key}" class="grid cols-1 gap pad-y border-top">
     <h2>${esc(title(key))} <small class="opacity-75 fs-sm">${esc(settings[title(key)]?.kind ?? '')}</small></h2>
-    ${cases.map((c) => `
+    ${cases.map((c, i) => `
     <article class="grid cols-1 gap-sm">
       <h3 class="h6">${esc(c.case)}</h3>
       <div class="grid gap" style="--cols:${1 + adapters.length};--min:18rem">
-        <div class="grid cols-1 gap-sm content-start"><small class="text-muted">theme (reference)</small><div class="${box(key)}">${c.html}</div></div>
+        ${(({ html, button }) => `<div class="grid cols-1 gap-sm content-start"><small class="text-muted">theme (reference)</small>${button}<div class="${box(key)}">${html}</div></div>`)(opener(key, i, scopeIds(c.html, `${key}-${i}`)))}
         ${adapters.map(([ name, out ]) => {
           const html = out[key]?.[c.case];
           const state = html === undefined ? 'not covered' : differs.has(`${name}|${key}|${c.case}`) ? 'different' : 'same';
-          return `<div class="grid cols-1 gap-sm content-start"><small class="${state === 'same' ? 'text-success' : state === 'different' ? 'text-danger' : 'text-muted'}">${esc(name)}: ${state}</small>${html === undefined ? '' : `<div class="${box(key)}">${html}</div>`}</div>`;
+          return `<div class="grid cols-1 gap-sm content-start"><small class="${state === 'same' ? 'text-success' : state === 'different' ? 'text-danger' : 'text-muted'}">${esc(name)}: ${state}</small>${html === undefined ? '' : `<div class="${box(key)}">${scopeIds(html, `${key}-${i}-${name}`)}</div>`}</div>`;
         }).join('')}
       </div>
       <details><summary class="fs-sm">Fields and markup</summary><pre class="fs-xs font-mono pad-sm bg border round overflow-auto">${esc(JSON.stringify(c.fields, null, 2))}\n\n${esc(c.html)}</pre></details>
     </article>`).join('')}
   </section>`).join('');
 
+mkdirSync(join(ROOT, 'node_modules/.cache'), { recursive: true });
 writeFileSync(join(ROOT, 'node_modules/.cache/cases.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marccent cases</title><link rel="stylesheet" href="/dist/marccent.css"></head>
 <body class="bg"><main class="wrap pad-y-lg grid cols-1 gap">
   <h1>Marccent cases</h1>
-  <p>Every component's markup cases (markup/reference.json), live${adapters.length ? `, beside ${adapters.map(([ n ]) => n).join(', ')}` : ''}. ${Object.values(reference).flat().length} cases.</p>
+  <p>Every component's markup cases (markup/reference.json), live${adapters.length ? `, beside ${adapters.map(([ n ]) => n).join(', ')}` : ''}. ${Object.values(reference).flat().length} cases. Built from commit ${head}.</p>
   <nav class="row-wrap gap-sm fs-sm">${Object.keys(reference).map((k) => `<a href="#${k}">${esc(title(k))}</a>`).join(' ')}</nav>
   ${sections}
 </main><script type="module" src="/dist/marccent.js"></script></body></html>`);
@@ -71,8 +91,11 @@ const MEDIA = join(ROOT, 'markup/media');
 const inside = (folder, file) => !relative(folder, file).startsWith('..') && !isAbsolute(relative(folder, file));
 createServer((req, res) => {
   const path = decodeURIComponent(req.url.split('?')[0]);
+  // Browsers ask for a favicon on their own; the cases page has none, so answer with no content.
+  if (path === '/favicon.ico') { res.writeHead(204).end(); return; }
   const file = path === '/' ? join(ROOT, 'node_modules/.cache/cases.html')
     : path.startsWith('/media/') ? normalize(join(MEDIA, path.slice('/media/'.length))) : normalize(join(ROOT, path));
   if ((path !== '/' && !inside(DIST, file) && !inside(MEDIA, file)) || !existsSync(file)) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
+  // no-store: a browser must fetch the page and its script again on every load, so an open tab cannot keep an old copy.
+  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(readFileSync(file));
 }).listen(port, '127.0.0.1', () => console.log(`The cases page: http://localhost:${port}/ (Ctrl+C to stop)`));
