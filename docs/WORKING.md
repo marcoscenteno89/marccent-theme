@@ -18,7 +18,7 @@ labeled with your project (`project: <repo>`, the label your `CLAUDE.md` names),
 2. **Issues follow PRODUCT-LINE.md section 8 strictly:** a `project:` label and one kind label each, the 1.0
    milestone for bugs and features. Work the theme fixes is one `ticket` issue; a project waiting on it gets its
    label and a line under "Waiting on this", never a copy. Move the card to In progress when you start (at most 3
-   there), close it with `Fixes #N` (Done, not released) and move it to Released with the tag; the stopgaps go in the same round.
+   there), close it with `Closes #N` (Done, not released) and move it to Released with the tag; the stopgaps go in the same round.
 3. **Don't run on your own.** Do what was asked and nothing more. Anything else you find (a bug, a cleanup, a
    missing component) becomes an issue and is named in your reply; it isn't fixed in the same change.
 4. **No custom assets; adapters only translate** (section 4). When marccent-theme can't do something, open a `ticket`
@@ -28,7 +28,7 @@ labeled with your project (`project: <repo>`, the label your `CLAUDE.md` names),
    the theme's part (its code, its docs, its issues) is done, checked and released or pinned first; only then
    is each project that uses it moved to it, in the order of `npm run affected`. Never change a project first and
    bring the theme in after.
-6. **Every change keeps the issues in sync.** A change that ships a `ticket` issue closes it (`Fixes #N`) and removes its
+6. **Every change keeps the issues in sync.** A change that ships a `ticket` issue closes it (`Closes #N`) and removes its
    stopgaps in every project it names, in the same round. Before you finish, run marccent-theme's checks from the
    workspace: `npm test` (conformance included).
 7. **Tell Marcos when he's wrong.** If a request breaks these rules, the current structure or a common
