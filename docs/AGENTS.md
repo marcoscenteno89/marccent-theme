@@ -158,6 +158,18 @@ Each feedback also carries the issue link for the problem. If there is no issue 
 
 Every problem Hub finds, in any repo, becomes a GitHub issue in the repo that owns the fix. Hub writes it with the template in [ISSUE-TEMPLATE.md](ISSUE-TEMPLATE.md). Use the labels `code` or `chrome` when the repo has them. If it does not, put the owner in the body's `Give to:` line. Creating an issue changes no file (see "Issues are not code" above).
 
+## Progress: never stall on Marcos (Marcos, 2026-12-01)
+
+Progress is not all or nothing. Work moves a little at a time. When a step needs an answer or an action from Marcos, do not wait for it. Every instance (Hub, Code, Chrome) does these five things, in order:
+
+1. **Save.** Commit and push the work done so far to its branch (Code, Hub) or leave the file state written down (Chrome). Never leave work only in the working tree.
+2. **Write a todo.** Add one line per need to a file in `docs/todo/` in marccent-theme (for example `docs/todo/overnight-for-marcos.md`, or a file named for the task). Each line has four parts: (a) what is needed, in one sentence; (b) who gives it: `Marcos`, `Chrome`, or `Code in <repo>`; (c) the task or PR link; (d) where the work is saved: the branch name and the head commit.
+3. **Move on at once.** Pick the next part of the same task that does not need the answer. If there is none, pick the next open task whose files do not depend on it. Do not wait for a reply in the session.
+4. **Report at the end.** One report when the work stops, or sooner on a failure. Not one report per todo. The report lists the todos with their Give to lines.
+5. **Resume from the saved branch.** When the answer comes (in a todo file or a message), continue from the saved branch and head commit. Do not start the task again from master.
+
+The gate does not change. A PR is merged only when it passes the merge gate (AGENTS.md, "Merging"). A PR that waits on Marcos or on a Chrome PASS stays open, and its todo says so.
+
 ## Browser verifier: the built-in browser (Marcos, 2026-12-01)
 
 Marcos approved this rule. It adds a second browser verifier for checks on the cases page, so the queue does not wait on Chrome.
