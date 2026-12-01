@@ -95,6 +95,23 @@ test('orbit autoPlay: stays still for visitors who ask for reduced motion', asyn
   await context.close();
 });
 
+// Reduced motion (core/orbit.js, task 012): the pointer turns at once. Build is the second item, at 120deg, so the short
+// way round from 0deg is 120deg. Read straight after the click, with no wait: nothing animates it.
+test('orbit: reduced motion turns the pointer at once, with no transition', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/#orbit');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]').first();
+  await orbit.locator('[data-component="orbit-item"] button[aria-label="Build"]').click();
+  const pointer = await orbit.locator('.stack > .circle').first().evaluate((el) => ({
+    duration: getComputedStyle(el).transitionDuration,
+    inlineRotate: el.style.rotate,
+  }));
+  expect(pointer.duration).toBe('0s');
+  expect(pointer.inlineRotate).toBe('120deg');
+  await context.close();
+});
+
 test('orbit autoPlay: a click on an item starts the wait over from that item', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = await addAutoPlayOrbit(page, { interval: 2000 });
