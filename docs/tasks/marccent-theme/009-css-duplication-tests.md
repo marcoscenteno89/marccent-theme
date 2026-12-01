@@ -1,5 +1,5 @@
 # Task 009: a script that finds duplicate CSS, inline styles and classes that duplicate a utility, in component source and in rendered markup
-Status: open
+Status: blocked
 Repo: marccent-theme
 Issue: the full cleanup and the source scan are tracked in a GitHub issue (opened with this change; link in the PR body)
 Branch base: master
@@ -151,3 +151,7 @@ Do NOT edit any file in `styles/`, `components/`, `markup/reference.json`, `mark
 2. **Scan component source too, and start there.** Choice 3 of the earlier list, now answered.
 3. **Plain inline styles warn only.**
 4. **Run in `npm test`, and TESTING.md section 3c.** Done: section 3c is in master (#197). Wiring is task 011.
+
+## Queue note (Hub, 2026-12-01)
+
+Queued behind the vanilla JS migration (Marcos, 2026-12-01: "give vanilla js priority"). Resume only after task 021 merges. Hub changes this Status line. Task 010 does not need 009: its step 1 can parse the case.

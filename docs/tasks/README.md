@@ -11,6 +11,8 @@ The channel between Hub and Code is the docs. Hub writes each task for Code as a
 
 Chrome has its own folder on the same channel, `docs/tasks/chrome/`, for browser checks only. Chrome reads it on github.com, not from a clone. Its format and its "check docs" steps are in `docs/tasks/chrome/README.md` and `docs/handoffs/chrome.md`. Everything in this README about the lifecycle applies to Chrome's tasks too, with two differences: the header says `Give to: Chrome`, and the header has an `Install:` line in place of `Branch base:`.
 
+> **ORDER (Marcos, 2026-12-01).** Vanilla JS migration first: task 012, then 010 and 014 to 021, then 022. Tasks 003, 007, 008 and 009 are queued behind it (`Status: blocked`). The full order and the React inventory are in `docs/VANILLA-MIGRATION.md`.
+
 ## Where tasks live
 
 `docs/tasks/<repo>/<NNN>-<slug>.md`, one folder per repo, and `docs/tasks/chrome/<NNN>-<slug>.md` for Chrome. `NNN` is a three-digit number, counted per folder from `001`. Never reuse a number.

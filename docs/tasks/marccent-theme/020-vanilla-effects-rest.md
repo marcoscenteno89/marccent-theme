@@ -15,7 +15,7 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 ## Components in this task
 
-019
+- `components/visuals/effects.js (Countdown, Parallax, Atom, SolarSystem only)`
 
 ## Steps (for each component, one PR per component or per small group)
 
