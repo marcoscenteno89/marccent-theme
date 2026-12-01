@@ -211,10 +211,15 @@ define('clock', setupClock);
 define('counter', setupCounter);
 define('stopwatch', setupStopwatch);
 
-// Blur: the goo filter's blur, sized to its parent once (components/ui/blur.js: 5 + the parent's width / 75).
+// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
+// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
 define('blur', (svg) => {
   const blur = svg.querySelector('feGaussianBlur');
-  if (blur) blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
+  if (!blur) return;
+  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
+  const observer = new ResizeObserver(size);
+  observer.observe(svg.parentNode);
+  return () => observer.disconnect();
 });
 
 /*
