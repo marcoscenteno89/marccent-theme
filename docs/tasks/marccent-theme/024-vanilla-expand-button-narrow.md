@@ -1,7 +1,7 @@
 # Task 024: vanilla JS for the Expand button (narrow-screen swap)
 Status: blocked
 Repo: marccent-theme
-Issue: #287 (opened with this task)
+Issue: #288 (opened with this task)
 Branch base: master
 Give to: Code in marccent-theme
 

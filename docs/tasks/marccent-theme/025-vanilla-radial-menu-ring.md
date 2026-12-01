@@ -1,7 +1,7 @@
 # Task 025: vanilla JS for the Radial menu ring (positions from inline styles)
 Status: blocked
 Repo: marccent-theme
-Issue: #288 (opened with this task)
+Issue: #289 (opened with this task)
 Branch base: master
 Give to: Code in marccent-theme
 
