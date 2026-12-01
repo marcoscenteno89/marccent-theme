@@ -14,6 +14,8 @@ import { toastSI } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { setupClock } from './clock';
+import { setupCounter, setupStopwatch } from './counter';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -201,6 +203,19 @@ define('consent', watchConsent);
 
 // CountUp: its number counts up from 0 the first time it scrolls into view (core/count-up.js).
 define('count-up', countUp);
+
+// Clock: a live clock, digital, analog or flip (core/clock.js).
+define('clock', setupClock);
+
+// Counter, and a Stopwatch with its own Start / Stop (core/counter.js).
+define('counter', setupCounter);
+define('stopwatch', setupStopwatch);
+
+// Blur: the goo filter's blur, sized to its parent once (components/ui/blur.js: 5 + the parent's width / 75).
+define('blur', (svg) => {
+  const blur = svg.querySelector('feGaussianBlur');
+  if (blur) blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
+});
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
