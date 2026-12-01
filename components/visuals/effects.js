@@ -432,7 +432,7 @@ const Countdown = ({ from = 5, onDone, className, style }) => {
     const timer = new CountdownTimer(ref.current, from, () => done.current?.());
     return () => timer.destroy();
   }, [from]);
-  return <GooDigit ref={ref} data-name="countdown" digit={null} className={className} style={style} role="timer" />;
+  return <GooDigit ref={ref} data-name="countdown" data-from={from} digit={null} className={className} style={style} role="timer" />;
 }
 
 /* ---------- parallax ---------- */
@@ -500,7 +500,7 @@ const useParallax = (speed = 0.2) => {
  */
 const Parallax = ({ speed = 0.2, as: Tag = 'div', className, children }) => {
   const ref = useParallax(speed);
-  return <Tag ref={ref} data-component="parallax" className={cx('parallax', className)}>{children}</Tag>;
+  return <Tag ref={ref} data-component="parallax" data-speed={speed} className={cx('parallax', className)}>{children}</Tag>;
 }
 
 export {
