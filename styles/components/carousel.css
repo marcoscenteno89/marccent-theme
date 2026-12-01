@@ -1,6 +1,9 @@
 /* CAROUSEL: Swiper inside the theme's grids (Carousel, components/widgets/carousel.js; the palette swatches and
    animation pickers, which share its pager). Unlayered on purpose: Swiper's own CSS is unlayered, and a layered rule
    would always lose to it. */
+/* Swiper's base rules (the wrapper's flex row, the slides' sizing). The plain-JS carousel (core/components.js) and the
+   React one both need them; the React one imports them itself. */
+@import "swiper/css";
 
 /* Swiper sizes its slides from its own width, so as a grid item it must be allowed to shrink: with the default
    min-width: auto it grows to fit its slides, Swiper measures again, and the page locks up in a resize loop. */

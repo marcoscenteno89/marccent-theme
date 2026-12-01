@@ -11,7 +11,7 @@
       "output": "wp",
       "stage": "active",
       "path": "wp/wp-content/plugins/marccent-blocks",
-      "pins": "package.json, marccent-theme by release tag (npm run theme:update; or a commit between releases)",
+      "pins": "package.json, marccent-theme by commit (github:…#<sha>)",
       "pin": {
         "file": "package.json",
         "match": "marccent-theme#([^\"]+)",

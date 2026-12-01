@@ -1,0 +1,110 @@
+{
+  "_about": "Public components with no case in markup/cases.json, or no test file under tests/, that are known and tracked. scripts/public-coverage.mjs reads this list. It may only shrink: a new public component not listed here fails npm test, and a listed one that is now covered fails until it is removed. Every entry names its issue number.",
+  "gaps": [
+    {
+      "component": "animations",
+      "issue": "#218",
+      "reason": "components/visuals/animations.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "canvas",
+      "issue": "#211",
+      "reason": "components/visuals/canvas.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "canvas-scanner",
+      "issue": "#211",
+      "reason": "components/visuals/canvas-scanner.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "card-button",
+      "issue": "#200",
+      "reason": "components/widgets/card-button.js has no case in markup/cases.json"
+    },
+    {
+      "component": "core",
+      "issue": "#211",
+      "reason": "components/theme/core.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "designs",
+      "issue": "#212",
+      "reason": "components/theme/designs.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "editor",
+      "issue": "#213",
+      "reason": "components/theme/editor.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "effects",
+      "issue": "#220",
+      "reason": "components/visuals/effects.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "graph",
+      "issue": "#219",
+      "reason": "components/visuals/graph.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "hoc",
+      "issue": "#211",
+      "reason": "components/theme/hoc.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "layout",
+      "issue": "#201",
+      "reason": "components/widgets/layout.js has no case in markup/cases.json"
+    },
+    {
+      "component": "mini-editor",
+      "issue": "#214",
+      "reason": "components/theme/mini-editor.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "nav",
+      "issue": "#202",
+      "reason": "components/widgets/nav.js has no case in markup/cases.json"
+    },
+    {
+      "component": "palette-cards",
+      "issue": "#215",
+      "reason": "components/theme/palette-cards.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "palette-swatches",
+      "issue": "#216",
+      "reason": "components/theme/palette-swatches.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "pause-offscreen",
+      "issue": "#211",
+      "reason": "components/pause-offscreen.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "scenery-paths",
+      "issue": "#211",
+      "reason": "components/visuals/scenery-paths.js has no case in markup/cases.json and no test file under tests/"
+    },
+    {
+      "component": "sidebar",
+      "issue": "#203",
+      "reason": "components/widgets/sidebar.js has no case in markup/cases.json"
+    },
+    {
+      "component": "slider-pager",
+      "issue": "#204",
+      "reason": "components/widgets/slider-pager.js has no case in markup/cases.json"
+    },
+    {
+      "component": "toast",
+      "issue": "#199",
+      "reason": "components/ui/toast.js has no case in markup/cases.json"
+    },
+    {
+      "component": "toggles",
+      "issue": "#217",
+      "reason": "components/theme/toggles.js has no case in markup/cases.json and no test file under tests/"
+    }
+  ]
+}

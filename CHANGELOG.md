@@ -5,7 +5,24 @@ README (Versions → What a version promises).
 
 ## Unreleased
 
+## 1.0.0-rc.26
+
 ### Added
+- The sites' widgets in the theme (#17, T-018), each sized by its parent (PRODUCT-LINE.md 4.9), with its settings and
+  cases:
+  - Clock's `face` (settings version 2): `digital` (as before), `analog` (a face with hour marks and three hands,
+    turned by `--clock-time`) and `flip` (hh:mm:ss in GooDigits; 24-hour when the format has an H). `clock.css`.
+  - Gauge: one value on a dial, `face` `ring` (fills round the number) or `speedometer` (a half dial and a needle).
+    Markup and CSS only: `--gauge-value` on the root, animated from 0 by a registered `--gauge-fill`. `gauge.css`.
+  - Radar: values on three or more axes as an SVG, the values' shape grown from the middle. `axes` are admin rows,
+    as DataTable's. `radar.css`.
+  - CountUp: a number that counts up from 0 the first time it scrolls into view; the markup holds the final number.
+    Its plain-JS twin is `core/count-up.js`, wired by the markup engine (`data-component="count-up"`).
+  - Atom: a nucleus and three electrons on tilted orbits, built like SolarSystem (`useSpins`).
+  - CardFan: its Cards stacked, fanned out on hover or focus. Markup and CSS only (`--i`, `--cards`). `card-fan.css`.
+  - Calendar: a month to pick a day or a range from, year and decade views, events as dots (admin rows), limits,
+    keyboard moves and a details line. Its states in the markup (`aria-selected`, `aria-current`, `.is-end`),
+    its look `calendar.css`.
 - Text formats (#26, T-028): `markup/formats.json` lists Raised (`sup`), Muted (`span.text-muted`) and Badge
   (`span.chip.bg-primary-tint`), styles for part of a line that an editor offers on selected text; conformance fails
   when a format names a class the theme doesn't have.
@@ -53,6 +70,14 @@ README (Versions → What a version promises).
   for a site that styled it; marccent.com moves to Graph when it's brought up to 1.0.
 
 ### Fixed
+- A style's fonts load without a host setting `marccentFontsBase`: `dist/marccent.js` finds `fonts/` beside itself (its
+  own URL), and the global still overrides it (a relative path works too). `npm run build` checks that every font a design
+  style names, and every registry font, has its `dist/fonts/<id>.css` (#156).
+- Typeset sets text once: setting it again (WordPress sets a block, then the block around it) no longer joins one
+  more word each time when the last one is already joined, as before a raised ™. `npm test` sets every markup case
+  twice in PHP and Python.
+- HexGrid's `gap` setting is the number it is (each hexagon's scale, default 0.94), not a list of gap classes, so an
+  admin can offer it (Marccent Blocks' Hex grid).
 - README's Price markup is the component's (from `markup/reference.json`), and `.raised`, removed in rc.15, is no
   longer named in README or PRODUCT-LINE.md (#145).
 - `styles/components.css` (and so `dist/marccent.css`) now has compare, rating and table, which it left out (#139);

@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useEffect, useId } from 'react';
 import { cx } from '../../lib/cx';
+import { keepTabInside, rememberOpener, returnFocus } from '../../lib/dialog-focus';
 import { Button } from './button';
 import '../../styles/components/modal.css';
 
@@ -38,12 +39,16 @@ const ModalPanel = ({ title, titleId, onClose, footer, variant, children }) => {
   );
 };
 
-// Opens the <dialog> (as a modal: backdrop, focus kept inside, Esc closes it) while show is true.
+// Opens the <dialog> (as a modal: backdrop, Esc closes it) while show is true. Focus stays inside (keepTabInside) and
+// returns to the opener on close (lib/dialog-focus.js).
 const useDialog = (show) => {
   const ref = useRef(null);
   useEffect(() => {
     const dialog = ref.current;
-    if (show && !dialog.open) dialog.showModal();
+    if (show && !dialog.open) {
+      rememberOpener(dialog);
+      dialog.showModal();
+    }
     if (!show && dialog.open) dialog.close();
   }, [show]);
   return ref;
@@ -60,7 +65,8 @@ const Modal = ({ title, show, setShow, footer, variant, children }) => {
   const titleId = useId();
   // The dialog has no padding, so a click whose target is the dialog itself landed on the backdrop.
   return (
-    <dialog ref={ref} data-component="modal" className={cx('modal', variant === 'ticket' ? 'ticket' : 'bg-page border round shadow')} aria-labelledby={titleId} onClose={() => setShow(false)}
+    <dialog ref={ref} data-component="modal" className={cx('modal', variant === 'ticket' ? 'ticket' : 'bg-page border round shadow')} aria-labelledby={titleId}
+      onClose={() => { returnFocus(ref.current); setShow(false); }} onKeyDown={(e) => keepTabInside(ref.current, e)}
       onClick={(e) => e.target === ref.current && setShow(false)}>
       <ModalPanel title={title} titleId={titleId} onClose={() => setShow(false)} footer={footer} variant={variant}>{children}</ModalPanel>
     </dialog>
@@ -81,7 +87,8 @@ const Drawer = ({ title, show, setShow, side = 'end', footer, className, childre
   const titleId = useId();
   return (
     <dialog ref={ref} data-component="drawer" data-side={side} className={cx('modal drawer bg-page shadow', side === 'start' ? 'border-end' : 'border-start', className)} aria-labelledby={titleId}
-      onClose={() => setShow(false)} onClick={(e) => e.target === ref.current && setShow(false)}>
+      onClose={() => { returnFocus(ref.current); setShow(false); }} onKeyDown={(e) => keepTabInside(ref.current, e)}
+      onClick={(e) => e.target === ref.current && setShow(false)}>
       <div className="grid cols-1 rows-body gap-0 divide h-100">
         <div className="header pad">
           <h2 id={titleId} className="h5">{title}</h2>

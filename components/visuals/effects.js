@@ -121,29 +121,26 @@ const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true
   const [ still, setStill ] = useState(false);
   useEffect(() => setStill(reducedMotion()), []);
   const turning = still ? 'none' : 'rotate calc(var(--duration-slow) * 3) ease-in-out';
-  // The ring, the pointer and the items all sit on one circle, --orbit-radius from the center.
-  const circle = { width: 'calc(var(--orbit-radius) * 2)', aspectRatio: 1, placeSelf: 'center' };
   return (
-    <div ref={box} data-component="orbit" className={cx('cq', className)} style={{ '--orbit-radius': '40cqi', ...style }}>
-      <div className="stack square circle" style={{ placeItems: 'center' }}>
+    <div ref={box} data-component="orbit" data-autoplay={autoPlay && !sync ? 'true' : undefined} data-interval={autoPlay && !sync ? interval : undefined}
+      className={cx('cq orbit', className)} style={style}>
+      <div className="stack square circle orbit-stack">
         {/* The pointer: a wedge aimed at the picked item, fading in from the middle so the hub's text stays clear. */}
-        <div className="circle" style={{ ...circle,
+        <div className="circle orbit-pointer" style={{
           background: `conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0)`,
-          mask: 'radial-gradient(closest-side, transparent var(--pointer-fade, 55%), #000 var(--pointer-solid, 100%))',
           rotate: `${turn}deg`, transition: turning }} />
         {/* The track: a thin ring in the theme gradient. */}
-        <div className="shape-ring" style={{ ...circle, '--ring-hole': 'calc(100% - .25rem)',
-          background: 'conic-gradient(var(--primary), var(--secondary), var(--primary))' }} />
-        {wheel && <img src={wheel} alt="" className="w-100 h-100" style={{ objectFit: 'contain', rotate: `${turn}deg`, transition: turning }} />}
-        {center && <img src={center} alt="" style={{ width: '35%' }} />}
+        <div className="shape-ring orbit-ring" />
+        {wheel && <img src={wheel} alt="" className="w-100 h-100 orbit-wheel" style={{ rotate: `${turn}deg`, transition: turning }} />}
+        {center && <img src={center} alt="" className="orbit-center" />}
         {!center && hub && items.length > 0 && (
-          <div className="grid cols-1 gap-sm text-center" style={{ width: '50%' }} aria-live="polite">
+          <div className="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite">
             <strong className="fs-lg">{items[active].props.title}</strong>
             <p>{items[active].props.text}</p>
           </div>
         )}
         {items.length > 0 && (
-          <ul className="stack w-100 h-100" style={{ placeItems: 'center', margin: 0, padding: 0, listStyle: 'none' }}>
+          <ul className="stack w-100 h-100 orbit-list">
             {items.map((item, i) => cloneElement(item, { angle: angleOf(i), size: itemSize, picked: i === active, sync, onSelect: () => player.select(i) }))}
           </ul>
         )}
@@ -164,13 +161,12 @@ const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = 
   // A circle on the track, the picked one filled with the gradient. --icon-size: a Font Awesome icon fills it instead
   // of keeping its own minimum size, so a small button on a crowded ring stays round.
   const button = {
-    className: cx('circle border bg', picked && 'bg-gradient'),
-    style: { display: 'grid', placeItems: 'center', width: '70%', aspectRatio: 1, padding: 0, color: 'inherit',
-      fontSize: 'min(var(--text-lg), calc(var(--item) * .3))', '--icon-size': '100%', cursor: sync ? 'default' : 'pointer',
-      borderColor: picked ? 'var(--primary)' : undefined },
+    className: cx('circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced'),
+    // color: inherit stays inline: the utilities .bg and .bg-gradient are unlayered, so a layered class can't beat them.
+    style: { color: 'inherit', borderColor: picked ? 'var(--primary)' : undefined },
   };
   return (
-    <li data-component="orbit-item" className="stack" style={{ '--item': size, width: 'var(--item)', aspectRatio: 1, placeItems: 'center',
+    <li data-component="orbit-item" data-text={typeof text === 'string' ? text : undefined} className="stack orbit-item" style={{ '--item': size,
       transform: `rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)` }}>
       {sync
         ? <span {...button} aria-hidden="true">{glyph}</span>
@@ -326,6 +322,46 @@ const SolarSystem = ({ className, style }) => {
   );
 }
 
+/* ---------- atom ---------- */
+
+/**
+ * Atom: a nucleus and three electrons, each on its own tilted orbit. Built like SolarSystem (layers and inline styles,
+ * no CSS of its own): each orbit is a ring squashed and tilted into an ellipse; its electron rides an arm that
+ * useSpins turns, turning back and un-squashing itself so it stays round. Square, as wide as its parent; waits while the
+ * pointer is over it, and stays still for visitors who ask for reduced motion.
+ * @param {number} [speed=3] - Seconds per lap of the inner orbit; the others take a third and two thirds longer.
+ * @param {string} [label='An atom'] - What screen readers hear.
+ */
+const Atom = ({ speed = 3, label = 'An atom', className }) => {
+  const box = useRef(null);
+  useSpins(box);
+  const squash = .38;
+  return (
+    <div ref={box} data-component="atom" className={cx('cq', className)} role="img" aria-label={label}>
+      <div className="stack square" style={{ placeItems: 'center' }}>
+        {[ 3, 4, 5 ].map((n, i) => {
+          const from = i * 120, lap = Number((speed * n / 3).toFixed(2));
+          return (
+            <div key={i} className="stack" style={{ width: '92cqi', aspectRatio: 1, rotate: `${i * 60 - 30}deg`, scale: `1 ${squash}` }}>
+              <div className="shape-ring" style={{ gridArea: '1 / 1', width: '100%', '--ring-hole': 'calc(100% - 3px)', background: 'var(--primary)' }} />
+              <div className="stack" data-lap={lap} data-from={from} style={{ gridArea: '1 / 1', width: '100%', aspectRatio: 1, rotate: `${from}deg` }}>
+                <div className="circle bg-secondary" data-lap={lap} data-from={-from} data-direction={-1}
+                  style={{ width: '6cqi', aspectRatio: 1, placeSelf: 'center end', translate: '50% 0', rotate: `${-from}deg`,
+                    scale: `1 ${1 / squash}`, boxShadow: '0 0 2cqi var(--secondary)' }} />
+              </div>
+            </div>
+          );
+        })}
+        <div className="stack" style={{ width: '16cqi', aspectRatio: 1, placeItems: 'center' }}>
+          {[ [ -2, -2, 'bg-danger' ], [ 2, -1.5, 'bg-primary' ], [ -1.5, 2, 'bg-primary' ], [ 2, 2, 'bg-danger' ], [ 0, 0, 'bg-gradient' ] ].map(([ x, y, c ], i) => (
+            <div key={i} className={cx('circle', c)} style={{ width: '8cqi', aspectRatio: 1, translate: `${x}cqi ${y}cqi`, boxShadow: 'inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)' }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- countdown ---------- */
 
 // How long the bars sit collapsed in the middle between digits, then how long each digit holds (ms).
@@ -468,6 +504,6 @@ const Parallax = ({ speed = 0.2, as: Tag = 'div', className, children }) => {
 }
 
 export {
-  Orbit, OrbitItem, OrbitPlayer, OrbitClock, SolarSystem, Spins, useSpins, GooDigit, Countdown, CountdownTimer, Parallax, useParallax,
+  Orbit, OrbitItem, OrbitPlayer, OrbitClock, SolarSystem, Atom, Spins, useSpins, GooDigit, Countdown, CountdownTimer, Parallax, useParallax,
   ParallaxMotion, reducedMotion
 };
