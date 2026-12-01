@@ -1354,6 +1354,12 @@
       }
     }
   ],
+  "solarSystem": [
+    {
+      "case": "the sun and eight planets",
+      "fields": {}
+    }
+  ],
   "cardFan": [
     {
       "case": "three cards",
