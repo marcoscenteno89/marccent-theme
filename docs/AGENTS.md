@@ -47,7 +47,7 @@ Every change follows these steps, in this order. Do not skip a step.
 
 1. **Hub plans.** Hub reads the issue (`project: <repo>` label, kind label, the 1.0 milestone for bugs and features). Hub writes a short task: the issue number, the repo, the exact change, the files, and what "done" looks like. Hub gives the task to Marcos.
 2. **Marcos opens Code** in VS Code on the one repo named in the task, and pastes the task.
-3. **Code changes.** Code makes a branch, makes one change (one goal per change), runs the checks for that repo, commits, pushes the branch, and opens a PR that says `Fixes #N`. Code reports the PR link to Marcos.
+3. **Code changes.** Code makes a branch, makes one change (one goal per change), runs the checks for that repo, commits, pushes the branch, and opens a PR that says `Closes #N`. Code reports the PR link to Marcos.
 4. **Hub verifies the code.** Hub reads the diff and the CI result. Hub checks it against the task, `PRODUCT-LINE.md`, `WORKING.md` and the issue. If something is wrong, Hub writes the fix as a new task for Code (step 2).
 5. **Chrome verifies the front end.** For changes that show on wp.localhost, Marcos (or Code, on request) installs the branch on wp.localhost. Then Marcos gives Chrome the browser checks for that change. Chrome reports each check.
 6. **Hub reports.** Hub tells Marcos the result: what passed in the code, what passed in the browser, what is still open. Hub merges once the merge gate below is met. Marcos decides any open question first.
@@ -61,7 +61,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 3. **Do only what was asked.** Anything else found becomes an issue and is named in the reply. It is not fixed in the same change.
 4. **No custom assets.** When marccent-theme cannot do something, open a `ticket` issue in marccent-theme. Never work around it with CSS, JS or a copied component.
 5. **Every change to a SHARED piece (tokens, components, utility classes, the markup reference) starts in marccent-theme**, then moves downstream in the order `npm run affected` gives. A fix that lives only in one plugin or theme (e.g. marccent-content #6) is made in that repo.
-6. **Keep the issues in sync.** A change that ships a `ticket` issue says `Fixes #N` and removes its stopgaps in every project it names, in the same round.
+6. **Keep the issues in sync.** A change that ships a `ticket` issue says `Closes #N` and removes its stopgaps in every project it names, in the same round.
 7. **Tell Marcos when he is wrong.** If a request breaks these rules or the current structure, say so first and plainly: "That's wrong, because…", with the rule, the file or the standard.
 8. **When no rule covers it, stop and ask** (`PRODUCT-LINE.md` section 9). Ask in the form: the situation, the options, your recommendation and why, and whether it is a rule or a one-off.
 9. **No claim without output.** Say a check passed only after running it. Name the command and what it printed. Say what was not run.
@@ -79,6 +79,9 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Run the repo's checks before every push. In marccent-theme: `npm test`, then `npm run build`, then confirm `dist/` has no changes it did not expect (CI fails if `dist/` is out of date).
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
+- **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.
+- **Claim the task.** To start a task, assign its issue to yourself (`gh issue edit <N> -R marcoscenteno89/marccent-theme --add-assignee marcoscenteno89`) and set it In Progress on the board. Do this before the first commit.
+- **The PR says `Closes #N`.** The PR body names the task's issue as `Closes #N`, so merging the PR closes it.
 
 ## Rules for Hub specifically
 
@@ -157,6 +160,35 @@ Each feedback also carries the issue link for the problem. If there is no issue 
 ## Hub creates an issue for every problem it finds
 
 Every problem Hub finds, in any repo, becomes a GitHub issue in the repo that owns the fix. Hub writes it with the template in [ISSUE-TEMPLATE.md](ISSUE-TEMPLATE.md). Use the labels `code` or `chrome` when the repo has them. If it does not, put the owner in the body's `Give to:` line. Creating an issue changes no file (see "Issues are not code" above).
+
+## Progress: never stall on Marcos (Marcos, 2026-12-01)
+
+Progress is not all or nothing. Work moves a little at a time. When a step needs an answer or an action from Marcos, do not wait for it. Every instance (Hub, Code, Chrome) does these five things, in order:
+
+1. **Save.** Commit and push the work done so far to its branch (Code, Hub) or leave the file state written down (Chrome). Never leave work only in the working tree.
+2. **Write a todo.** Add one line per need to a file in `docs/todo/` in marccent-theme (for example `docs/todo/overnight-for-marcos.md`, or a file named for the task). Each line has four parts: (a) what is needed, in one sentence; (b) who gives it: `Marcos`, `Chrome`, or `Code in <repo>`; (c) the task or PR link; (d) where the work is saved: the branch name and the head commit.
+3. **Move on at once.** Pick the next part of the same task that does not need the answer. If there is none, pick the next open task whose files do not depend on it. Do not wait for a reply in the session.
+4. **Report at the end.** One report when the work stops, or sooner on a failure. Not one report per todo. The report lists the todos with their Give to lines.
+5. **Resume from the saved branch.** When the answer comes (in a todo file or a message), continue from the saved branch and head commit. Do not start the task again from master.
+
+The gate does not change. A PR is merged only when it passes the merge gate (AGENTS.md, "Merging"). A PR that waits on Marcos or on a Chrome PASS stays open, and its todo says so.
+
+## Browser verifier: the built-in browser (Marcos, 2026-12-01)
+
+Marcos approved this rule. It adds a second browser verifier for checks on the cases page, so the queue does not wait on Chrome.
+
+- **Who runs it:** a remote Code session on Marcos's PC "mc" that has the built-in browser tools (`mcp__Claude_Browser__*`, or `mcp__remote-devices__Claude_Browser__*`). Call it the browser verifier. It is read-only.
+- **Which checks:** only the cases-page steps written for a PR (the PR's "Chrome steps" comment, or a file in `docs/todo/`). Checks that need Marcos's sign-ins, or wp-admin, stay with real Chrome.
+- **How:**
+  1. Make a worktree of the exact PR head, as `docs/PARALLEL.md` section 1 says. Check the head SHA; the run is for that SHA only.
+  2. Start the cases server from that worktree on a free port: `npm run cases -- --port <PORT>`. Never use 4173 or 4321 if another session may be using them. Pick a port no session has in use (for example 4400 to 4499), and record it in the report.
+  3. Walk the steps in order. For each step, report PASS, FAIL or UNCLEAR, with the head SHA and the port.
+  4. Stop the server when done.
+- **Read-only:** no code, file, setting or data changes. Reading and clicking on the page only. A console listener is allowed; nothing is saved.
+- **Cannot do:** resize the window to a given width, or emulate reduced motion. Those steps come from the Playwright e2e runs (3 widths, light and dark) and are marked "from the harness" in the report.
+- **A PASS counts only on its SHA.** If the head changes, the PASS is void until run again.
+- **Merge:** the gate still applies (AGENTS.md, "Merging"). Hub merges one PR per call, after CI is green and the PASS is on the head.
+- **Still real Chrome:** anything that needs Marcos's logins, wp-admin, or the wp.localhost site. Those are written as `Give to: Chrome` in the todo file.
 
 ## Open questions for Marcos (not settled by these rules)
 

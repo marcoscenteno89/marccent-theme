@@ -105,3 +105,8 @@ These are listed in `docs/AGENTS.md` too. Raise them once each, then keep workin
 - `WORKING.md` is the only copy of how Claude works. Every repo's `CLAUDE.md` imports it.
 - Other repos' `docs/` are symlinks to `marccent-theme/docs/` (checked in marccent-wp).
 - Chrome's checks are for wp.localhost (the local WordPress site). The Chrome handoff is `docs/handoffs/chrome.md`.
+
+## Browser verifier (Marcos, 2026-12-01)
+
+Hub queues cases-page checks for the browser verifier (the built-in browser on PC "mc"). For each PR that needs one, Hub writes the steps in a `docs/todo/` file with the exact head SHA, and says `Give to: browser verifier` (or `Give to: Chrome` for anything needing logins). Hub merges only after a PASS on that SHA. Rule: `docs/AGENTS.md`, "Browser verifier".
+

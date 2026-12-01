@@ -59,6 +59,8 @@ Two rules come first:
 - A sitemap and a robots file. Do not block the pages the site wants found.
 - Social image per page from its fields (issue #75, after 1.0).
 
+Lengths, the Yoast settings map and the search role: `docs/roles/seo.md`.
+
 ## 8. Content
 
 - Plain words. Numbers in a consistent format (the theme's price and date components, issues #23 and #24).

@@ -1,0 +1,56 @@
+@import "../layers.css";
+/* ORBIT (Orbit in components/visuals/effects.js, and the vanilla player in core/orbit.js): the static parts of its
+   markup. Dynamic values stay inline: the pointer's and the wheel's turn, each item's angle and size, and the
+   pointer's wedge (its background). */
+@layer components {
+/* The ring's radius: 40% of the box by default; a style prop on the Orbit can set its own. */
+.orbit { --orbit-radius: 40cqi; }
+
+.orbit-stack { place-items: center; }
+
+.orbit-pointer {
+  width: calc(var(--orbit-radius) * 2);
+  aspect-ratio: 1;
+  place-self: center;
+  mask: radial-gradient(closest-side, transparent var(--pointer-fade, 55%), #000 var(--pointer-solid, 100%));
+}
+
+.orbit-ring {
+  width: calc(var(--orbit-radius) * 2);
+  aspect-ratio: 1;
+  place-self: center;
+  --ring-hole: calc(100% - .25rem);
+  background: conic-gradient(var(--primary), var(--secondary), var(--primary));
+}
+
+.orbit-wheel { object-fit: contain; }
+.orbit-center { width: 35%; }
+.orbit-hub { width: 50%; }
+
+.orbit-list {
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orbit-item {
+  width: var(--item);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.orbit-button {
+  display: grid;
+  place-items: center;
+  width: 70%;
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: min(var(--text-lg), calc(var(--item) * .3));
+  --icon-size: 100%;
+  cursor: pointer;
+}
+
+/* A synced Orbit (a clock's hand) is a display: its items can't be clicked. */
+.orbit-synced { cursor: default; }
+}
