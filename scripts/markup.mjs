@@ -180,7 +180,7 @@ const RENDER = {
   // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
   miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
-  orbit: (f) => h(Orbit, {}, f.items.map((item) => h(OrbitItem, { key: item.title, ...item }))),
+  orbit: (f) => h(Orbit, { period: f.period, direction: f.direction }, f.items.map((item) => h(OrbitItem, { key: item.title, ...item }))),
   pagination: (f) => h(Pagination, { total: f.total, pageSize: f.pageSize, current: f.current, update: () => {}, label: f.label }),
   parallax: (f) => h(Parallax, { speed: f.speed }, html(f.content)),
   'date-time': (f) => h(DateTime, { value: f.value, end: f.end || undefined, show: f.show, locale: f.locale, timeZone: f.timeZone, now: f.now }),

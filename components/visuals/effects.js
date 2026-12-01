@@ -101,12 +101,17 @@ class OrbitPlayer extends Store {
  *   minute, hour… of local time) and the item is worked out from the time at each tick, so it never drifts, even when
  *   the browser slows timers in a background tab. A synced orbit is a display: its items can't be clicked and it
  *   never pauses.
+ * @param {number} [period=0] - Seconds per full turn. Above 0 the ring turns on its own, smoothly and continuously (its
+ *   items keep upright faces); it pauses while the pointer is over it or focus is inside it, while it is off screen, and
+ *   it stays still for visitors who ask for reduced motion. The pointer doesn't move; a click still picks an item. With
+ *   period, autoPlay is not used. 0 (the default): still.
+ * @param {number} [direction=1] - With period: 1 clockwise, -1 counter-clockwise.
  * @param {Object} [style] - On the orbit's box; it can set --orbit-radius (the ring's radius, default 40cqi: 40% of
  *   the box), --wedge (the pointer's width, default up to 40deg), --pointer (its color) and --pointer-fade /
  *   --pointer-solid (where it fades in, default 55% / 100% of the radius; 0% / 0% is solid from the center, a hand).
  */
 const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true, offset = 0, autoPlay = false, interval = 4000,
-  sync = false, className, style, children }) => {
+  sync = false, period = 0, direction = 1, className, style, children }) => {
   const items = Children.toArray(children);
   const count = items.length || positions;
   const angleOf = (i) => i * (360 / count) + startAngle;
@@ -122,7 +127,8 @@ const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true
   useEffect(() => setStill(reducedMotion()), []);
   const turning = still ? 'none' : 'rotate calc(var(--duration-slow) * 3) ease-in-out';
   return (
-    <div ref={box} data-component="orbit" data-autoplay={autoPlay && !sync ? 'true' : undefined} data-interval={autoPlay && !sync ? interval : undefined}
+    <div ref={box} data-component="orbit" data-autoplay={autoPlay && !sync && !period ? 'true' : undefined} data-interval={autoPlay && !sync && !period ? interval : undefined}
+      data-period={period > 0 && !sync ? period : undefined} data-direction={period > 0 && direction === -1 ? -1 : undefined}
       className={cx('cq orbit', className)} style={style}>
       <div className="stack square circle orbit-stack">
         {/* The pointer: a wedge aimed at the picked item, fading in from the middle so the hub's text stays clear. */}

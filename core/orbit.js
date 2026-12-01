@@ -10,7 +10,10 @@
  * autoPlay: the root carries data-autoplay and data-interval (ms) when the Orbit plays by itself (not synced). It moves
  * on to the next item every interval, and waits while the Orbit is off screen, while the pointer is over it or focus
  * is inside it, and while visitors ask for reduced motion. A click on an item starts the wait over from that item.
- * Not here: the synced clock (sync), which stays React-only (OrbitClock).
+ * period: the root carries data-period (seconds per full turn) and data-direction (-1 for counter-clockwise) when the ring
+ * turns on its own, smoothly, with the Web Animations API (the items' faces stay upright). It pauses like autoPlay and
+ * stays still for reduced motion; with period, autoPlay is not used. Not here: the synced clock (sync), which stays
+ * React-only (OrbitClock).
  */
 
 import { watchInView } from './in-view';
@@ -64,38 +67,68 @@ const setupOrbit = (root) => {
     });
   };
 
-  // Turns to item i by the shortest way round (-180..180), so it never spins the long way.
+  // Turns to item i by the shortest way round (-180..180), so it never spins the long way. With period the ring turns on
+  // its own and the pointer stays put: a pick only marks the item and shows it.
   const select = (i) => {
-    const delta = ((angles[i] - turn) % 360 + 540) % 360 - 180;
-    turn += delta;
-    pointer.style.rotate = `${turn}deg`;
-    if (wheel) wheel.style.rotate = `${turn}deg`;
+    if (!period) {
+      const delta = ((angles[i] - turn) % 360 + 540) % 360 - 180;
+      turn += delta;
+      pointer.style.rotate = `${turn}deg`;
+      if (wheel) wheel.style.rotate = `${turn}deg`;
+    }
     active = i;
     show(i);
     schedule(); // any pick, by click or by the timer, starts the wait over
   };
 
+  // A listener on the Orbit, removed when it is undone.
+  const cleanup = [];
+  const listen = (type, fn) => { root.addEventListener(type, fn); cleanup.push(() => root.removeEventListener(type, fn)); };
+  let hovered = false; // the pointer is over it, or focus is inside it: both pause the motion
+  const pausedByVisitor = (on) => { hovered = on; scheduleOrTurn(); };
+  listen('mouseenter', () => pausedByVisitor(true));
+  listen('mouseleave', () => pausedByVisitor(false));
+  listen('focusin', () => pausedByVisitor(true));
+  listen('focusout', (e) => !root.contains(e.relatedTarget) && pausedByVisitor(false));
+
+  // period (data-period: seconds per full turn; data-direction -1: counter-clockwise). The ring turns on its own: each
+  // item's li animates its transform from its angle to a full turn, the same rotate, translate and counter-rotate at
+  // every moment, so its face stays upright. It pauses while the pointer is over it, focus is inside it or it is off
+  // screen, like Spins; for visitors who ask for reduced motion it doesn't turn at all.
+  const period = parseFloat(root.dataset.period) || 0;
+  const direction = Number(root.dataset.direction) === -1 ? -1 : 1;
+  const turns = period > 0 && !reducedMotion()
+    ? lis.map((li, i) => {
+      const at = (deg) => `rotate(${deg}deg) translate(var(--orbit-radius)) rotate(${-deg}deg)`;
+      const anim = li.animate([ { transform: at(angles[i]) }, { transform: at(angles[i] + 360 * direction) } ],
+        { duration: period * 1000, iterations: Infinity, easing: 'linear' });
+      anim.pause(); // starts once on screen and not hovered
+      return anim;
+    })
+    : [];
+  let onScreen = false;
+  const scheduleOrTurn = () => {
+    if (turns.length) turns.forEach((anim) => (onScreen && !hovered ? anim.play() : anim.pause()));
+    schedule();
+  };
+  if (turns.length) {
+    cleanup.push(() => turns.forEach((anim) => anim.cancel()));
+    cleanup.push(watchInView(root, (on) => { onScreen = on; scheduleOrTurn(); }));
+  }
+
   // autoPlay: one timer per pick, and only while the Orbit is on screen, not hovered or focused, and motion is allowed.
-  const autoPlay = root.hasAttribute('data-autoplay');
+  // Not with period: a turning Orbit doesn't also step.
+  const autoPlay = root.hasAttribute('data-autoplay') && !period;
   const interval = parseFloat(root.dataset.interval) || 4000;
   let timer = null;
   let inView = false;
-  let paused = false;
   const schedule = () => {
     clearTimeout(timer);
-    if (!autoPlay || !inView || paused || reducedMotion()) return;
+    if (!autoPlay || !inView || hovered || reducedMotion()) return;
     timer = setTimeout(() => select((active + 1) % lis.length), interval);
   };
-  const cleanup = [ () => clearTimeout(timer) ];
-  if (autoPlay) {
-    cleanup.push(watchInView(root, (on) => { inView = on; schedule(); }));
-    const pause = (on) => { paused = on; schedule(); };
-    const listen = (type, fn) => { root.addEventListener(type, fn); cleanup.push(() => root.removeEventListener(type, fn)); };
-    listen('mouseenter', () => pause(true));
-    listen('mouseleave', () => pause(false));
-    listen('focusin', () => pause(true));
-    listen('focusout', (e) => !root.contains(e.relatedTarget) && pause(false));
-  }
+  cleanup.push(() => clearTimeout(timer));
+  if (autoPlay) cleanup.push(watchInView(root, (on) => { inView = on; schedule(); }));
 
   const picked = Math.max(0, lis.findIndex((li) => li.querySelector('button')?.getAttribute('aria-pressed') === 'true'));
   active = picked;
