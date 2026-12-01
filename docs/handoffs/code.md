@@ -174,3 +174,15 @@ When Marcos or Hub asks for a release, you prepare the release PR (version in `p
 - A rule here, `WORKING.md`, `PRODUCT-LINE.md` or the task conflict: stop, and ask Marcos in this shape: the situation in one line, the options, your recommendation and why, and whether it is a rule or a one-off.
 - A check fails and you cannot see why: report the output and stop. Do not disable a test.
 - Something needs a browser check: write it as a check for Chrome, and say so. Do not run it yourself unless the task says so.
+
+## Progress rule (Marcos, 2026-12-01)
+
+If a step needs Marcos (a decision, a tag, a missing fact), do not stop the session to wait:
+
+1. Commit and push what you have, on your task branch.
+2. Add a line to a file in `docs/todo/` in marccent-theme: what is needed, `Give to: Marcos`, the task path, and your branch and head commit.
+3. Go on to the next part of the same task that does not need the answer. If none is left, take the next open task that does not depend on it.
+4. Report once, when you stop: the PR links, the todo lines, and the `Give to:` lines.
+
+The full rule is in `docs/AGENTS.md` ("Progress: never stall on Marcos").
+
