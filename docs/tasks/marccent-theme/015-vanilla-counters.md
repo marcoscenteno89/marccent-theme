@@ -1,5 +1,5 @@
 # Task 015: vanilla JS for counters, clocks and toasts
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
