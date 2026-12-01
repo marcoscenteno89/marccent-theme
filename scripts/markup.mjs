@@ -28,6 +28,7 @@ import { Blur } from './components/ui/blur';
 import { Board } from './components/ui/board';
 import { Grid as BoardGrid } from './lib/grid_helper';
 import { Carousel } from './components/widgets/carousel';
+import { SliderPager, usePager } from './components/widgets/slider-pager';
 import { Clock } from './components/ui/clock';
 import { Code } from './components/ui/code';
 import { CodeTabs } from './components/ui/code-tabs';
@@ -67,7 +68,7 @@ import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
 export { createElement, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar };
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -88,7 +89,7 @@ writeFileSync(out, outputFiles[0].text);
 const {
   createElement: h, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar,
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -149,6 +150,8 @@ const RENDER = {
   board: (f) => h(Board, { grid: new BoardGrid(f.rows, f.cols, () => ({})), gap: f.gap },
     (cell, i) => h('button', { key: i, type: 'button', className: 'btn-plain square bg border', 'aria-label': `Cell ${i + 1}` })),
   carousel: (f) => h(Carousel, { slideWidth: f.slideWidth, label: f.label }, f.slides.map((t, i) => h('div', { key: i, className: 'bg border round pad' }, t))),
+  // The pager on its own: usePager is a hook, so it runs inside a component (on a page, the Carousel's). No Swiper here.
+  sliderPager: (f) => h(({ compact }) => h(SliderPager, { pager: usePager(), compact }), { compact: f.compact || undefined }),
   clock: (f) => h(Clock, { face: f.face, format: f.format }),
   countUp: (f) => h(CountUp, { to: f.to, decimals: f.decimals, prefix: f.prefix, suffix: f.suffix }),
   gauge: (f) => h(Gauge, { value: f.value, maximum: f.maximum, face: f.face, unit: f.unit, label: f.label }),

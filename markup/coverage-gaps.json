@@ -92,11 +92,6 @@
       "reason": "components/widgets/sidebar.js has no case in markup/cases.json"
     },
     {
-      "component": "slider-pager",
-      "issue": "#204",
-      "reason": "components/widgets/slider-pager.js has no case in markup/cases.json"
-    },
-    {
       "component": "toast",
       "issue": "#199",
       "reason": "components/ui/toast.js has no case in markup/cases.json"

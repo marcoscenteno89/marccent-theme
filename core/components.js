@@ -16,6 +16,7 @@ import { watchConsent } from './consent';
 import { countUp } from './count-up';
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
+import { connectPager, setupSliderPager } from './slider-pager';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -143,42 +144,23 @@ const startCarousel = (root, Swiper, { A11y }) => {
   // Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
   root.dataset.pager = 'positions';
   const pager = root.querySelector(':scope > [data-component="slider-pager"]');
-  const count = pager?.querySelector('span');
   const swiper = new Swiper(container, {
     modules: [ A11y ],
     slidesPerView: 'auto',
     spaceBetween: 24,
+    watchSlidesProgress: true,
     a11y: { containerMessage: 'Carousel' },
   });
-  // With slidesPerView 'auto' the track can stop short of the last slide (its last position is the track's end), and Swiper's
-  // active slide stays on the slide at the left edge there. So the pager counts positions (snaps), not slides, and Next and
-  // Previous step one position at a time. Each slide is one position here (slidesPerGroup 1).
-  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
-  swiper.on('snapIndexChange', show);
-  swiper.on('slideChange', show);
-  swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
-  show();
-  const onPrev = () => swiper.slideTo(Math.max(swiper.snapIndex - 1, 0));
-  const onNext = () => swiper.slideTo(Math.min(swiper.snapIndex + 1, swiper.snapGrid.length - 1));
-  // The arrow keys, while the carousel is on screen (the same test Swiper's Keyboard module made).
-  const onKey = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const box = container.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
-    (e.key === 'ArrowRight' ? onNext : onPrev)();
-  };
-  const prev = pager?.querySelector('[data-name="prev"]');
-  const next = pager?.querySelector('[data-name="next"]');
-  prev?.addEventListener('click', onPrev);
-  next?.addEventListener('click', onNext);
-  window.addEventListener('keydown', onKey);
+  // The pager's count, prev and next (core/slider-pager.js, shared with the pager on its own).
+  const undo = connectPager(swiper, { container, pager });
   return () => {
-    prev?.removeEventListener('click', onPrev);
-    next?.removeEventListener('click', onNext);
-    window.removeEventListener('keydown', onKey);
+    undo();
     swiper.destroy(true, true);
   };
 };
+
+// SliderPager on its own: the Swiper before it is the slider it pages (core/slider-pager.js). Inside a carousel, the carousel's.
+define('slider-pager', setupSliderPager);
 
 define('carousel', (root) => {
   let stop = () => {};
