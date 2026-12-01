@@ -1,5 +1,5 @@
 # Task 009: a script that finds duplicate CSS, inline styles and classes that duplicate a utility, in component source and in rendered markup
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: the full cleanup and the source scan are tracked in a GitHub issue (opened with this change; link in the PR body)
 Branch base: master
