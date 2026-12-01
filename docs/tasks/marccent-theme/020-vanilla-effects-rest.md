@@ -1,5 +1,5 @@
 # Task 020: vanilla JS for Countdown, Parallax and the rest of effects.js
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -37,3 +37,9 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 - Every component in the list has a plain-JS setup in `core/` and is in `dist/marccent.js`.
 - The PR body lists each component and how it was checked.
+
+## Scope added (Hub, 2026-12-01)
+
+- Also `ParallaxMotion` for the scenery (`components/visuals/scenery.js` uses it; its code is in `components/visuals/effects.js`). Port it with Parallax, not as a separate task: one `core/` module for both. Task 017 is closed with no code and points here.
+- Does not overlap task 019 (canvas, scanner, animations, off-screen pause).
+- Starts from master now. Rebase before the PR (`docs/PARALLEL.md`).

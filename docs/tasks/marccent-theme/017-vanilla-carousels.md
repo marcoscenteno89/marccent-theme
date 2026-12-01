@@ -1,5 +1,5 @@
 # Task 017: vanilla JS for carousel, card fan and scenery
-Status: blocked
+Status: done (no code needed, Hub 2026-12-01)
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -41,3 +41,15 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 - Every component in the list has a plain-JS setup in `core/` and is in `dist/marccent.js`.
 - The PR body lists each component and how it was checked.
+
+## Done (Hub, 2026-12-01): no code needed
+
+Checked on master (badc12d) by Code, reviewed by Hub:
+
+- **Carousel:** already a plain-JS setup in `core/components.js` (line 181, `define('carousel')`), built into `dist/marccent.js`, covered by `tests/e2e/carousel.spec.mjs`.
+- **Typeset:** already wired in `core/components.js` (line 330).
+- **Card fan:** CSS-only (`styles/components/card-fan.css`). It needs no `define()` and is not in `markup/reference.json`.
+- **Price:** formatted when the server writes the markup. No runtime behaviour to add.
+- **Scenery:** its layers are static markup. Its only behaviour is the parallax (`ParallaxMotion` in `components/visuals/effects.js`). That moves in task 020, which already covers Parallax; see 020's scope.
+
+`npm run markup` regenerated `markup/reference.json` with no diff. `npm test` exited 0.
