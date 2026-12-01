@@ -1,4 +1,5 @@
 import { define } from './enhance';
+import { setupOrbit, setupOrbitItem } from './orbit';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
@@ -97,6 +98,10 @@ define('tooltip', (tip) => {
   trigger.removeAttribute('title');
   return tooltip(tip, trigger, { side: tip.dataset.placement, interactive: tip.classList.contains('tooltip-card') });
 });
+
+// Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
+define('orbit', setupOrbit);
+define('orbit-item', setupOrbitItem);
 
 // Popover: the panel beside its button (popovertarget naming it); the browser opens and closes it.
 define('popover', (panel) => {

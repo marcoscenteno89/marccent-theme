@@ -170,7 +170,7 @@ const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = 
       borderColor: picked ? 'var(--primary)' : undefined },
   };
   return (
-    <li data-component="orbit-item" className="stack" style={{ '--item': size, width: 'var(--item)', aspectRatio: 1, placeItems: 'center',
+    <li data-component="orbit-item" data-text={typeof text === 'string' ? text : undefined} className="stack" style={{ '--item': size, width: 'var(--item)', aspectRatio: 1, placeItems: 'center',
       transform: `rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)` }}>
       {sync
         ? <span {...button} aria-hidden="true">{glyph}</span>
