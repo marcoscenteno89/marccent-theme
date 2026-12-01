@@ -47,6 +47,6 @@ The merge tool was denied by the auto-mode check, so these are not merged. Each 
 | #287 | Tasks 024 and 025 (follow-ups from 016), issue numbers corrected | ee2d46e | see PR |
 | #290 | Task 017 done (no code), task 020 open with scenery parallax | 5a6cd7c | see PR |
 | #291 | This file and the Chrome queue | e758c15 | see PR |
-| #292 | Progress rule in AGENTS.md, code.md and chrome.md. Marcos asked for this rule in his own message on 2026-12-01 (03:34). The merge needs only his go. | (open) | see PR |
+| #292 | Progress rule in AGENTS.md, code.md and chrome.md. Marcos asked for this rule in his own message on 2026-12-01 (03:34). The merge needs only his go. | bdaa0ac | see PR |
 
 Give to: Marcos (merge the six, or give the merge permission back; #292 is already approved by his message).
