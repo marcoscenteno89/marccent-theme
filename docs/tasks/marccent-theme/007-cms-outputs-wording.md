@@ -1,5 +1,5 @@
 # Task 007: Say "CMS Outputs" in code and code comments
-Status: open
+Status: blocked
 Repo: marccent-theme
 Issue: none (wording only; Hub opens one if Marcos wants it tracked)
 Branch base: master
@@ -61,3 +61,7 @@ Do NOT change:
 - This is wording only: it is inside the feature freeze (PRODUCT-LINE.md section 3), and it changes no behavior.
 - If a step is unclear, stop and ask Marcos. Do not guess.
 - Report in the PR body with `Give to: Hub`.
+
+## Queue note (Hub, 2026-12-01)
+
+Queued behind the vanilla JS migration (Marcos, 2026-12-01: "give vanilla js priority"). Resume only after task 021 merges. Hub changes this Status line.

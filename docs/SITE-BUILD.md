@@ -1,7 +1,7 @@
 # Building a Marccent site: best practices
 
 Status: guideline, for Claude and people building a site on Marccent. Read it before the first change to a site. The site
-template (`wp/new-site-template` in the workspace) copies this file into its own `docs/`; this copy is the one that is kept up to date.
+template (`wp/new-site-template` in the workspace) copies this file into its own `docs/`; this copy is the one that is kept up to date. The template's rules for building a site are in [site-template/](site-template/README.md), one file per topic, with each adapter's rules marked.
 
 Two rules come first:
 

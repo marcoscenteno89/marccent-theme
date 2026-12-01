@@ -15,7 +15,11 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 ## Components in this task
 
-017
+- `components/theme/core.js`
+- `components/theme/hoc.js`
+- `components/theme/palette-cards.js`
+- `components/theme/palette-swatches.js`
+- `components/theme/toggles.js`
 
 ## Steps (for each component, one PR per component or per small group)
 

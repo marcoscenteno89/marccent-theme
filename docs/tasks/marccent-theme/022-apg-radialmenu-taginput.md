@@ -1,5 +1,5 @@
 # Task 022: APG keyboard tests for radialMenu and tagInput
-Status: open
+Status: blocked
 Repo: marccent-theme
 Issue: none (follow-up to task 006)
 Branch base: master
@@ -36,3 +36,7 @@ Start this task after task 006 (PR #183) has merged, because it uses the harness
 
 - Both types have the APG tests named in their pattern, and the PR body says which pattern each follows.
 - Task 006's carve-out (its Done-when list) is closed, with the link to this task's PR.
+
+## Queue note (Hub, 2026-12-01)
+
+Queued behind the vanilla JS migration (Marcos, 2026-12-01: "give vanilla js priority"). Resume only after task 021 merges. Hub changes this Status line. Task 022: the tagInput test also waits for the tagInput vanilla twin (see the issue on unassigned React components); the radialMenu part can run after 021.

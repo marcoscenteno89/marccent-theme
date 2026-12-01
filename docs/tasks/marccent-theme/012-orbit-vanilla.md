@@ -51,3 +51,7 @@ with the transform on the `li`, and a `<button>` (or a `<span>` when synced) ins
 
 - Orbit's inline styles are NOT moved to classes here. That is task 010 (#195), which runs after this task.
 - Do not touch `react/` or `components/visuals/effects.js` here.
+
+## Order (Hub, 2026-12-01)
+
+This is the first task Code takes. Tasks 014 to 021 follow in number order, then 010 and 022. See docs/VANILLA-MIGRATION.md.

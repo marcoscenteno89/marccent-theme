@@ -1,5 +1,5 @@
 # Task 008: the code-side names from the 2026-11-28 term decision
-Status: open
+Status: blocked
 Repo: marccent-theme
 Issue: none (wording and key renames only; Hub opens one if Marcos wants it tracked)
 Branch base: master
@@ -90,3 +90,7 @@ do it under 007, not here.
 - This is naming only and sits inside the feature freeze (PRODUCT-LINE.md section 3). If a step is unclear, stop and ask Hub.
   Do not guess.
 - Report in the PR body with `Give to: Hub`.
+
+## Queue note (Hub, 2026-12-01)
+
+Queued behind the vanilla JS migration (Marcos, 2026-12-01: "give vanilla js priority"). Resume only after task 021 merges. Hub changes this Status line.
