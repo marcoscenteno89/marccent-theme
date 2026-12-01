@@ -124,7 +124,8 @@ const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true
   // The ring, the pointer and the items all sit on one circle, --orbit-radius from the center.
   const circle = { width: 'calc(var(--orbit-radius) * 2)', aspectRatio: 1, placeSelf: 'center' };
   return (
-    <div ref={box} data-component="orbit" className={cx('cq', className)} style={{ '--orbit-radius': '40cqi', ...style }}>
+    <div ref={box} data-component="orbit" data-autoplay={autoPlay && !sync ? 'true' : undefined} data-interval={autoPlay && !sync ? interval : undefined}
+      className={cx('cq', className)} style={{ '--orbit-radius': '40cqi', ...style }}>
       <div className="stack square circle" style={{ placeItems: 'center' }}>
         {/* The pointer: a wedge aimed at the picked item, fading in from the middle so the hub's text stays clear. */}
         <div className="circle" style={{ ...circle,

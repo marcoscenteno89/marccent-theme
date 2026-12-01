@@ -7,9 +7,13 @@
  * Each item carries its angle on the ring in its inline transform, its title in its button's data-name, and its text
  * in data-text. Picking an item turns the pointer (and the wheel) the short way round to it.
  *
- * Not here yet: autoPlay, the synced clock (sync). The markup has no attributes for them, so they stay with the React
- * Orbit until a markup change adds them.
+ * autoPlay: the root carries data-autoplay and data-interval (ms) when the Orbit plays by itself (not synced). It moves
+ * on to the next item every interval, and waits while the Orbit is off screen, while the pointer is over it or focus
+ * is inside it, and while visitors ask for reduced motion. A click on an item starts the wait over from that item.
+ * Not here: the synced clock (sync), which stays React-only (OrbitClock).
  */
+
+import { watchInView } from './in-view';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -20,8 +24,9 @@ const angleOf = (li) => parseFloat((li.style.transform.match(/rotate\(([-\d.]+)d
 const orbits = new WeakMap();
 
 /**
- * The orbit setup: turns the pointer, the wheel and the hub to the picked item, and marks it.
+ * The orbit setup: turns the pointer, the wheel and the hub to the picked item, marks it, and plays it on autoPlay.
  * @param {HTMLElement} root - [data-component="orbit"]
+ * @returns {() => void} undoes the setup
  */
 const setupOrbit = (root) => {
   const stack = root.querySelector(':scope > .stack');
@@ -33,6 +38,7 @@ const setupOrbit = (root) => {
 
   const angles = lis.map(angleOf);
   let turn = parseFloat(pointer.style.rotate) || 0;
+  let active = 0;
   // Turning is off for visitors who ask for reduced motion (as the React Orbit does).
   if (reducedMotion()) {
     pointer.style.transition = 'none';
@@ -64,12 +70,41 @@ const setupOrbit = (root) => {
     turn += delta;
     pointer.style.rotate = `${turn}deg`;
     if (wheel) wheel.style.rotate = `${turn}deg`;
+    active = i;
     show(i);
+    schedule(); // any pick, by click or by the timer, starts the wait over
   };
 
+  // autoPlay: one timer per pick, and only while the Orbit is on screen, not hovered or focused, and motion is allowed.
+  const autoPlay = root.hasAttribute('data-autoplay');
+  const interval = parseFloat(root.dataset.interval) || 4000;
+  let timer = null;
+  let inView = false;
+  let paused = false;
+  const schedule = () => {
+    clearTimeout(timer);
+    if (!autoPlay || !inView || paused || reducedMotion()) return;
+    timer = setTimeout(() => select((active + 1) % lis.length), interval);
+  };
+  const cleanup = [ () => clearTimeout(timer) ];
+  if (autoPlay) {
+    cleanup.push(watchInView(root, (on) => { inView = on; schedule(); }));
+    const pause = (on) => { paused = on; schedule(); };
+    const listen = (type, fn) => { root.addEventListener(type, fn); cleanup.push(() => root.removeEventListener(type, fn)); };
+    listen('mouseenter', () => pause(true));
+    listen('mouseleave', () => pause(false));
+    listen('focusin', () => pause(true));
+    listen('focusout', (e) => !root.contains(e.relatedTarget) && pause(false));
+  }
+
   const picked = Math.max(0, lis.findIndex((li) => li.querySelector('button')?.getAttribute('aria-pressed') === 'true'));
+  active = picked;
   show(picked);
   orbits.set(root, { lis, select });
+  return () => {
+    cleanup.forEach((fn) => fn());
+    orbits.delete(root);
+  };
 };
 
 /**
