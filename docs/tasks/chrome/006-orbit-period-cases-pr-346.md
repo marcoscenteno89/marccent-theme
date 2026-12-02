@@ -1,11 +1,11 @@
-# Task 006: Orbit period on the cases page (PR #346; start only after Hub sets it open)
-Status: blocked
+# Task 006: Orbit period on the cases page (PR #346)
+Status: open
 Repo: marccent-theme
 Issue: #270 (Orbit period; PR #346)
-Install: the cases server from the final head commit of PR #346 (at review time the head was e2acae2e0dbeb96338809fbc0d8d164ead0af0b4, which fails CI; Hub writes the final head here when CI is green)
+Install: the cases server from head commit 24e989b8afb6cf2ad13b84be0863116f00e77603 (PR #346, after the dist rebuild; Hub confirms CI green before Marcos starts the server)
 Give to: Chrome
 
-Notes: blocked. PR #346 failed CI at e2acae2 (check: "dist/ is up to date"). Hub sets this to `open` and writes the final head in the Install line once CI is green. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+Notes: open. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 
 Goal: check that the Orbit ring with `period` turns smoothly, its items keep upright faces, it pauses on hover and focus, and the existing Orbit case looks unchanged.
 
