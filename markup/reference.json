@@ -993,6 +993,30 @@
         ]
       },
       "html": "<div data-component=\"orbit\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "turning, a full turn every 12 seconds",
+      "fields": {
+        "period": 12,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      },
+      "html": "<div data-component=\"orbit\" data-period=\"12\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
     }
   ],
   "parallax": [
