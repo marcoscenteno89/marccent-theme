@@ -1,8 +1,8 @@
-# Task 004: expand button, wide row, on the cases page (PR #297, head ffc9e0b02)
+# Task 004: expand button, wide row, on the cases page (PR #297, head 7f3fe5710)
 Status: open
 Repo: marccent-theme
 Issue: #288 (task 024)
-Install: the cases server from head commit ffc9e0b02e12c160e0b730d3f3442fbd3629f450 (none needed on wp.localhost)
+Install: the cases server from head commit 7f3fe5710903b7ccf866d0a5b867b4ce61eeb859 (none needed on wp.localhost)
 Give to: Chrome
 
 Notes: open, re-issued by Hub after the run on head 744fa2b (2026-12-02 18:47 UTC). The head is now 3b639d3c5 after a merge-master step, which is expected; the Install line is the head to test. Chrome checks only steps 1 to 4 on the wide row. Steps 2 to 6 need a narrow window or a timer, which Chrome cannot do: they are in the Playwright harness (see "Not in Chrome" below). Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
