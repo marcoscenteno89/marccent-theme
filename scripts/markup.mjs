@@ -60,7 +60,7 @@ import { Scenery } from './components/visuals/scenery';
 import { TagInput } from './components/ui/tag-input';
 import { Trace } from './components/ui/trace';
 import { Typeset } from './components/ui/typeset';
-import { Atom } from './components/visuals/effects';
+import { Atom, SolarSystem } from './components/visuals/effects';
 import { Calendar } from './components/ui/calendar';
 import { CardFan } from './components/widgets/card-fan';
 import { CountUp } from './components/ui/count-up';
@@ -68,7 +68,7 @@ import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
 export { createElement, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar };
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, SolarSystem, Calendar, CardFan, CountUp, Gauge, Radar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -89,7 +89,7 @@ writeFileSync(out, outputFiles[0].text);
 const {
   createElement: h, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, Calendar, CardFan, CountUp, Gauge, Radar,
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, SolarSystem, Calendar, CardFan, CountUp, Gauge, Radar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -157,6 +157,7 @@ const RENDER = {
   gauge: (f) => h(Gauge, { value: f.value, maximum: f.maximum, face: f.face, unit: f.unit, label: f.label }),
   radar: (f) => h(Radar, { axes: f.axes, label: f.label }),
   atom: (f) => h(Atom, { speed: f.speed }),
+  solarSystem: () => h(SolarSystem, {}),
   // Its cards: the theme's Card with a title in it.
   cardFan: (f) => h(CardFan, { spread: f.spread, label: f.label }, f.cards.map((title) => h(Card, { key: title, center: true }, h('strong', null, title)))),
   calendar: (f) => h(Calendar, { mode: f.mode, weekStart: f.weekStart }),
@@ -182,7 +183,7 @@ const RENDER = {
   // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
   miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
-  orbit: (f) => h(Orbit, {}, f.items.map((item) => h(OrbitItem, { key: item.title, ...item }))),
+  orbit: (f) => h(Orbit, { period: f.period, direction: f.direction }, f.items.map((item) => h(OrbitItem, { key: item.title, ...item }))),
   pagination: (f) => h(Pagination, { total: f.total, pageSize: f.pageSize, current: f.current, update: () => {}, label: f.label }),
   parallax: (f) => h(Parallax, { speed: f.speed }, html(f.content)),
   'date-time': (f) => h(DateTime, { value: f.value, end: f.end || undefined, show: f.show, locale: f.locale, timeZone: f.timeZone, now: f.now }),

@@ -94,7 +94,7 @@ From the repo layout and Marcos's notes. **Not verified in this container. Confi
 - Make a new branch for each change. Name it after the issue, for example `issue-62-private-field`. (Proposed naming; not written down elsewhere yet.)
 - Never commit to `main` or `master`. Never force-push. Never rewrite someone else's history.
 - Commit messages: say what changed and why, in the imperative. End with the attribution lines the session gives. The `Co-Authored-By: Claude …` trailer stays (the one exception). No other model name in them.
-- PR body: say what changed, which issue it closes (`Fixes #N`), how it was checked (the commands you ran and what they printed), and what is still open.
+- PR body: say what changed, which issue it closes (`Closes #N`), how it was checked (the commands you ran and what they printed), and what is still open.
 - marccent-theme has **no PR template** today (`.github/` holds only `workflows/ci.yml`). Use the body above.
 - After you open the PR, tell Marcos the link. Hub verifies it next.
 
