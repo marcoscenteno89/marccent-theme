@@ -64,6 +64,27 @@
       "html": "<a href=\"/quote\" class=\"btn justify-self-start primary\" aria-label=\"Get a quote\" title=\"Get a quote\" data-component=\"button\"><i data-component=\"icon\" class=\"fa-solid fa-file-lines btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Get a quote</span></a>"
     }
   ],
+  "cardButton": [
+    {
+      "case": "filled, a link",
+      "fields": {
+        "label": "Book a call",
+        "href": "/contact",
+        "look": "filled"
+      },
+      "html": "<a href=\"/contact\" class=\"btn-link\" data-component=\"button\" style=\"background-color:var(--body-color);color:var(--body-bg);border-color:var(--body-color)\">Book a call</a>"
+    },
+    {
+      "case": "outlined, with an icon",
+      "fields": {
+        "label": "Read the plan",
+        "href": "/plan",
+        "icon": "file-lines",
+        "look": "outline"
+      },
+      "html": "<a href=\"/plan\" class=\"btn\" aria-label=\"Read the plan\" title=\"Read the plan\" data-component=\"button\" style=\"border-color:currentColor;color:inherit;--muted-bg:color-mix(in srgb, currentColor 15%, transparent)\"><i data-component=\"icon\" class=\"fa-solid fa-file-lines btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Read the plan</span></a>"
+    }
+  ],
   "icon": [
     {
       "case": "a solid icon",
