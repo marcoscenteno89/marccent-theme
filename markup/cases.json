@@ -58,6 +58,25 @@
       }
     }
   ],
+  "cardButton": [
+    {
+      "case": "filled, a link",
+      "fields": {
+        "label": "Book a call",
+        "href": "/contact",
+        "look": "filled"
+      }
+    },
+    {
+      "case": "outlined, with an icon",
+      "fields": {
+        "label": "Read the plan",
+        "href": "/plan",
+        "icon": "file-lines",
+        "look": "outline"
+      }
+    }
+  ],
   "icon": [
     {
       "case": "a solid icon",

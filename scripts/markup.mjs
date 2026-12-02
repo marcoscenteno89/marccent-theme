@@ -15,6 +15,7 @@ const entry = `
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Button } from './components/ui/button';
+import { CARD_BUTTON } from './components/widgets/card-button';
 import { Icon } from './components/ui/icon';
 import { Section, Grid, Card } from './components/widgets/section';
 import { Menu } from './components/ui/menu';
@@ -64,7 +65,7 @@ import { CardFan } from './components/widgets/card-fan';
 import { CountUp } from './components/ui/count-up';
 import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
-export { createElement, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
+export { createElement, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
   Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar };
 `;
@@ -85,7 +86,7 @@ mkdirSync(join(ROOT, 'node_modules/.cache'), { recursive: true });
 const out = join(ROOT, 'node_modules/.cache/marccent-markup.mjs');
 writeFileSync(out, outputFiles[0].text);
 const {
-  createElement: h, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
+  createElement: h, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
   Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar,
 } = await import(pathToFileURL(out).href);
@@ -112,6 +113,12 @@ const RENDER = {
     align: f.align || undefined,
     className: f.classes || undefined,
     ...(f.newTab && { target: '_blank', rel: 'noopener noreferrer' }),
+  }, f.label),
+  // The two looks of a StatCard's button (components/widgets/card-button.js), as inline styles on the Button.
+  cardButton: (f) => h(Button, {
+    href: f.href,
+    icon: f.icon || false,
+    style: CARD_BUTTON[f.look],
   }, f.label),
   icon: (f) => h(Icon, { name: f.name, family: f.family, className: f.classes || undefined }),
   section: (f) => h(Section, {
