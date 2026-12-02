@@ -1,13 +1,13 @@
-# Task 004: expand button on the cases page (PR #297, head 2f3d8db; start only after Hub sets it open)
-Status: blocked
+# Task 004: expand button, wide row, on the cases page (PR #297, head 744fa2b31)
+Status: open
 Repo: marccent-theme
 Issue: #288 (task 024)
-Install: the cases server from head commit 2f3d8db391da975585d409c0b4b1336a2b8d65a2 (none needed on wp.localhost)
+Install: the cases server from head commit 744fa2b31c27c3b775609899ce38046965a8bb8a (none needed on wp.localhost)
 Give to: Chrome
 
-Notes: blocked. The verifier's earlier swap-back result on this PR was a FAIL in the pane, which throttles timing, so the timing check needs real Chrome (this task). Hub sets this to `open` once the head is final and the merge gate for PR #297 is checked. Start only after the head commit is the one in the Install line.
+Notes: open, re-issued by Hub after the run on head 744fa2b (2026-12-02 18:47 UTC). Chrome checks only steps 1 and the console on the wide row. Steps 2 to 6 need a narrow window or a timer, which Chrome cannot do: they are in the Playwright harness (see "Not in Chrome" below). Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 
-Goal: check the plain-JS Expand button narrows to a toggle with a panel, and returns to the wide row when the window is widened.
+Goal: check the plain-JS Expand button's wide row on the cases page: its icon, and its search field appearing on hover. The narrow toggle, its panel and the return timing are not checked here (see "Not in Chrome").
 
 ## Where
 
@@ -17,34 +17,29 @@ Goal: check the plain-JS Expand button narrows to a toggle with a panel, and ret
 
 ## Steps
 
-1. Open `#expand` at its normal width. Look at the button.
-2. Narrow the window below about 40rem (about 640px). Look at the button.
-3. Press the toggle. Look at the panel.
-4. Press the toggle again. The panel closes.
-5. Widen the window back above 40rem. Count how long it takes for the wide row to return, from when the window reaches that width to when the wide row is back. Stop counting when the row is back.
-6. Repeat steps 2 and 5 once more.
+1. Open `#expand` at its normal width. Look at the button. Write down its icon (a magnifier) and whether any text shows.
+2. Move the pointer over the wide row. Write down whether the search field appears.
+3. Move the pointer away. Write down whether the field goes away.
+4. Open the browser console on the page, then reload the page, then look for errors. Report whether the console was open during the reload.
 
 ## Pass when
 
-1. The wide row shows its icon and text.
-2. The wide row becomes a toggle button with the same icon.
-3. The panel opens and shows the content.
-4. The panel closes.
-5. The wide row returns within 500 ms, each time.
-6. The second run also returns within 500 ms.
+1. The wide row shows its icon (a magnifier) at normal width.
+2. The search field appears on hover.
+3. The field goes away when the pointer leaves.
+4. No console errors appear during the reload, apart from a favicon 404.
 
 ## Fail when
 
-1. The row does not show its icon and text.
-2. The toggle does not appear in a narrow window.
-3. The panel does not open or does not close.
-4. The panel content is missing.
-5. The wide row takes longer than 500 ms, or never returns.
-6. The second run shows a different result from the first.
+1. The wide row shows no icon.
+2. The search field does not appear on hover, or appears in the wrong place.
+3. The field stays open after the pointer leaves.
+4. Any console error appears during the reload, other than a favicon 404.
 
 ## Not known
 
-- The exact millisecond value if it is close to 500: report the number you measured.
+- Not in Chrome (Chrome cannot resize the window or time a return): the narrow toggle at below 40rem, its panel opening and closing, and the return within 500 ms. These are checked by the Playwright harness on head 744fa2b, at 375, 768 and 1280 px. Hub asks Marcos for the harness result; Chrome does not run these steps.
+- Anything about the field's width: report what you see.
 
 ## Report to
 

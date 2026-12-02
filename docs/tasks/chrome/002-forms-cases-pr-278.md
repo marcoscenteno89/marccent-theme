@@ -1,9 +1,12 @@
-# Task 002: forms on the cases page (PR #278, head 45fb177; start only after the head commit is final)
-Status: blocked
+# Task 002: forms on the cases page (PR #278, head a8ed4a7b1)
+Status: open
 Repo: marccent-theme
 Issue: #221 (vanilla JS only; task 014)
-Install: the cases server from the final head commit of PR #278 (none needed on wp.localhost)
+Install: the cases server from head commit a8ed4a7b121ba1f4984071df5be2d6617e0cbb73 (none needed on wp.localhost)
 Give to: Chrome
+
+Notes: open. Check the forms cases: form "name and email" and stepForm "two steps". Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+
 
 Notes: blocked. PR #278 has a merge conflict with master at 45fb177, so its head is not final. Hub changes this to `open` and writes the final head commit here once the conflict is fixed and reviewed. Start only after the head commit is the one written in this file's Install line.
 
