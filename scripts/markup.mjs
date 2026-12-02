@@ -179,6 +179,8 @@ const RENDER = {
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
   orbit: (f) => h(Orbit, { period: f.period, direction: f.direction, sync: f.sync, autoPlay: f.autoPlay, interval: f.interval, tilt: f.tilt,
     positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
+  // The solar system: one Orbit of the planets; the picked planet's name and fact show in its hub.
+  solarSystem: (f) => h(Orbit, {}, f.planets.map((planet) => h(OrbitItem, { key: planet.title, ...planet }))),
   pagination: (f) => h(Pagination, { total: f.total, pageSize: f.pageSize, current: f.current, update: () => {}, label: f.label }),
   parallax: (f) => h(Parallax, { speed: f.speed }, html(f.content)),
   'date-time': (f) => h(DateTime, { value: f.value, end: f.end || undefined, show: f.show, locale: f.locale, timeZone: f.timeZone, now: f.now }),

@@ -1427,6 +1427,47 @@
       }
     }
   ],
+  "solarSystem": [
+    {
+      "case": "the sun and eight planets, each named and described in the hub",
+      "fields": {
+        "planets": [
+          {
+            "title": "Mercury",
+            "text": "The smallest planet, and the closest to the Sun."
+          },
+          {
+            "title": "Venus",
+            "text": "The hottest planet: its thick clouds trap the heat."
+          },
+          {
+            "title": "Earth",
+            "text": "Home: the only planet known to have life."
+          },
+          {
+            "title": "Mars",
+            "text": "The red planet, home of the tallest volcano known."
+          },
+          {
+            "title": "Jupiter",
+            "text": "The biggest planet: over a thousand Earths would fit inside."
+          },
+          {
+            "title": "Saturn",
+            "text": "Its rings are ice and rock, most of them smaller than a house."
+          },
+          {
+            "title": "Uranus",
+            "text": "It spins on its side, rolling round the Sun."
+          },
+          {
+            "title": "Neptune",
+            "text": "The windiest planet: storms faster than the speed of sound."
+          }
+        ]
+      }
+    }
+  ],
   "cardFan": [
     {
       "case": "three cards",

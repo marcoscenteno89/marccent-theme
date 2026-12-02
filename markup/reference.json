@@ -1531,6 +1531,48 @@
       "html": "<svg data-component=\"radar\" class=\"radar\" viewBox=\"-12 -6 124 112\" role=\"img\" aria-label=\"Account health: Usage 86, Seats 70, Support 62, Billing 94, NPS 77\"><polygon class=\"radar-web\" points=\"50,10 88.04,37.64 73.51,82.36 26.49,82.36 11.96,37.64\"></polygon><polygon class=\"radar-web\" points=\"50,20 78.53,40.73 67.63,74.27 32.37,74.27 21.47,40.73\"></polygon><polygon class=\"radar-web\" points=\"50,30 69.02,43.82 61.76,66.18 38.24,66.18 30.98,43.82\"></polygon><polygon class=\"radar-web\" points=\"50,40 59.51,46.91 55.88,58.09 44.12,58.09 40.49,46.91\"></polygon><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"50\" y2=\"10\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"88.04\" y2=\"37.64\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"73.51\" y2=\"82.36\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"26.49\" y2=\"82.36\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"11.96\" y2=\"37.64\"></line><polygon class=\"radar-area\" points=\"50,15.6 76.63,41.35 64.58,70.06 27.9,80.42 20.71,40.48\"></polygon><text class=\"radar-label\" x=\"50\" y=\"2\" text-anchor=\"middle\" dominant-baseline=\"middle\" aria-hidden=\"true\">Usage<tspan class=\"radar-value\" dx=\"1.5\">86</tspan></text><text class=\"radar-label\" x=\"95.65\" y=\"35.17\" text-anchor=\"start\" dominant-baseline=\"middle\" aria-hidden=\"true\">Seats<tspan class=\"radar-value\" dx=\"1.5\">70</tspan></text><text class=\"radar-label\" x=\"78.21\" y=\"88.83\" text-anchor=\"start\" dominant-baseline=\"middle\" aria-hidden=\"true\">Support<tspan class=\"radar-value\" dx=\"1.5\">62</tspan></text><text class=\"radar-label\" x=\"21.79\" y=\"88.83\" text-anchor=\"end\" dominant-baseline=\"middle\" aria-hidden=\"true\">Billing<tspan class=\"radar-value\" dx=\"1.5\">94</tspan></text><text class=\"radar-label\" x=\"4.35\" y=\"35.17\" text-anchor=\"end\" dominant-baseline=\"middle\" aria-hidden=\"true\">NPS<tspan class=\"radar-value\" dx=\"1.5\">77</tspan></text></svg>"
     }
   ],
+  "solarSystem": [
+    {
+      "case": "the sun and eight planets, each named and described in the hub",
+      "fields": {
+        "planets": [
+          {
+            "title": "Mercury",
+            "text": "The smallest planet, and the closest to the Sun."
+          },
+          {
+            "title": "Venus",
+            "text": "The hottest planet: its thick clouds trap the heat."
+          },
+          {
+            "title": "Earth",
+            "text": "Home: the only planet known to have life."
+          },
+          {
+            "title": "Mars",
+            "text": "The red planet, home of the tallest volcano known."
+          },
+          {
+            "title": "Jupiter",
+            "text": "The biggest planet: over a thousand Earths would fit inside."
+          },
+          {
+            "title": "Saturn",
+            "text": "Its rings are ice and rock, most of them smaller than a house."
+          },
+          {
+            "title": "Uranus",
+            "text": "It spins on its side, rolling round the Sun."
+          },
+          {
+            "title": "Neptune",
+            "text": "The windiest planet: storms faster than the speed of sound."
+          }
+        ]
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Mercury</strong><p>The smallest planet, and the closest to the Sun.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"The smallest planet, and the closest to the Sun.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 0.8625));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Mercury\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Mercury\" aria-pressed=\"true\"></button></li><li data-component=\"orbit-item\" data-text=\"The hottest planet: its thick clouds trap the heat.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 0.8625));transform:rotate(45deg) translate(var(--orbit-radius)) rotate(-45deg)\"><button data-component=\"button\" data-name=\"Venus\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Venus\" aria-pressed=\"false\"></button></li><li data-component=\"orbit-item\" data-text=\"Home: the only planet known to have life.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 0.8625));transform:rotate(90deg) translate(var(--orbit-radius)) rotate(-90deg)\"><button data-component=\"button\" data-name=\"Earth\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Earth\" aria-pressed=\"false\"></button></li><li data-component=\"orbit-item\" data-text=\"The red planet, home of the tallest volcano known.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 0.8625));transform:rotate(135deg) translate(var(--orbit-radius)) rotate(-135deg)\"><button data-component=\"button\" data-name=\"Mars\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Mars\" aria-pressed=\"false\"></button></li><li data-component=\"orbit-item\" data-text=\"The biggest planet: over a thousand Earths would fit inside.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 0.8625));transform:rotate(180deg) translate(var(--orbit-radius)) rotate(-180deg)\"><button data-component=\"button\" data-name=\"Jupiter\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Jupiter\" aria-pressed=\"false\"></button></li><li data-component=\"orbit-item\" data-text=\"Its rings are ice and rock, most of them smaller than a house.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 0.8625));transform:rotate(225deg) translate(var(--orbit-radius)) rotate(-225deg)\"><button data-component=\"button\" data-name=\"Saturn\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Saturn\" aria-pressed=\"false\"></button></li><li data-component=\"orbit-item\" data-text=\"It spins on its side, rolling round the Sun.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 0.8625));transform:rotate(270deg) translate(var(--orbit-radius)) rotate(-270deg)\"><button data-component=\"button\" data-name=\"Uranus\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Uranus\" aria-pressed=\"false\"></button></li><li data-component=\"orbit-item\" data-text=\"The windiest planet: storms faster than the speed of sound.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 0.8625));transform:rotate(315deg) translate(var(--orbit-radius)) rotate(-315deg)\"><button data-component=\"button\" data-name=\"Neptune\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Neptune\" aria-pressed=\"false\"></button></li></ul></div></div>"
+    }
+  ],
   "cardFan": [
     {
       "case": "three cards",
