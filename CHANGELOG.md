@@ -11,6 +11,20 @@ README (Versions → What a version promises).
   reduced motion. `direction` (1, or -1 for counter-clockwise). The default 0 is still, so existing Orbits don't change.
   With `period`, `autoPlay` is not used; a pick only marks and shows the item (the pointer doesn't move).
 
+### Changed
+- Orbit `sync` in the plain-JS engine (core/orbit.js), as the React Orbit's: a synced Orbit's pick is the clock's (item
+  floor(local time / `interval`) mod the count), it moves on at each boundary, never pauses, and its items aren't
+  clickable. Without items, `positions` and `startAngle` give a ring and a pointer alone (a clock's minutes). Cases:
+  "synced to the clock" (#270, refs #194).
+- Orbit `tilt` (settings version 5): degrees. The ring is squashed to 38% of its height and turned by the angle (an atom's
+  orbit); each item un-squashes itself, so it stays round. 0 (the default): a flat ring. Case: "tilted, like an atom's ring".
+
+### Removed
+- OrbitClock and SolarSystem, in React and in the plain-JS engine (core/solar-system.js), and the React Spins and
+  useSpins. The Atom component and core/spins.js (Atom is a pattern now: docs/PATTERNS.md, Atom, built on Orbit's
+  `period` and `tilt`; its speed and label settings are gone). The clock and the solar system are patterns now: docs/PATTERNS.md, their
+  markup in marccent-patterns (#270).
+
 ## 1.0.0-rc.26
 
 ### Added

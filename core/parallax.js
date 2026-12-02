@@ -1,4 +1,4 @@
-import { reducedMotion } from './spins';
+import { reducedMotion } from './motion';
 
 /*
  * Parallax: the element moves along y as the page scrolls: 0 when its parent is centered in the window, then (how far
