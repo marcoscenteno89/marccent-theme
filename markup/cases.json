@@ -600,13 +600,23 @@
     {
       "case": "in a bar",
       "fields": {
-        "compact": false
+        "compact": false,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
       }
     },
     {
       "case": "compact",
       "fields": {
-        "compact": true
+        "compact": true,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
       }
     }
   ],

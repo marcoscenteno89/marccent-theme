@@ -641,16 +641,26 @@
     {
       "case": "in a bar",
       "fields": {
-        "compact": false
+        "compact": false,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
       },
-      "html": "<div data-component=\"slider-pager\" class=\"center gap-0 bg border shadow-sm hover-holographic\" style=\"justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2\"><button data-component=\"button\" data-name=\"prev\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer\" aria-label=\"Previous slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-left\" aria-hidden=\"true\"></i></button><span class=\"fs-sm fw-bold pad-x-sm\"></span><button data-component=\"button\" data-name=\"next\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer\" aria-label=\"Next slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></button></div>"
+      "html": "<div class=\"swiper w-100\" style=\"padding-block:var(--space) 2.25rem\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">One</div></div><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">Two</div></div><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">Three</div></div></div></div><div data-component=\"slider-pager\" class=\"center gap-0 bg border shadow-sm hover-holographic\" style=\"justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2\"><button data-component=\"button\" data-name=\"prev\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer\" aria-label=\"Previous slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-left\" aria-hidden=\"true\"></i></button><span class=\"fs-sm fw-bold pad-x-sm\"></span><button data-component=\"button\" data-name=\"next\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer\" aria-label=\"Next slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></button></div>"
     },
     {
       "case": "compact",
       "fields": {
-        "compact": true
+        "compact": true,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
       },
-      "html": "<div data-component=\"slider-pager\" class=\"center gap-0 bg border shadow-sm hover-holographic\" style=\"justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2;font-size:var(--text-sm)\"><button data-component=\"button\" data-name=\"prev\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em\" aria-label=\"Previous slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-left\" aria-hidden=\"true\" style=\"width:1.75em\"></i></button><span class=\"fw-bold\" style=\"white-space:nowrap\"></span><button data-component=\"button\" data-name=\"next\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em\" aria-label=\"Next slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\" style=\"width:1.75em\"></i></button></div>"
+      "html": "<div class=\"swiper w-100\" style=\"padding-block:var(--space) 2.25rem\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">One</div></div><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">Two</div></div><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">Three</div></div></div></div><div data-component=\"slider-pager\" class=\"center gap-0 bg border shadow-sm hover-holographic\" style=\"justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2;font-size:var(--text-sm)\"><button data-component=\"button\" data-name=\"prev\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em\" aria-label=\"Previous slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-left\" aria-hidden=\"true\" style=\"width:1.75em\"></i></button><span class=\"fw-bold\" style=\"white-space:nowrap\"></span><button data-component=\"button\" data-name=\"next\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em\" aria-label=\"Next slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\" style=\"width:1.75em\"></i></button></div>"
     }
   ],
   "clock": [
