@@ -1,9 +1,12 @@
-# Task 005: slider pager on the cases page (PR #321, head de31104; start only after Hub sets it open)
-Status: blocked
+# Task 005: slider pager on the cases page (PR #321, head ea17b6dd9)
+Status: open
 Repo: marccent-theme
 Issue: #204 (no case for slider-pager); #319 (task 026)
-Install: the cases server from head commit de311041f34e9c34b496b5783790fcaf17747cf7 (none needed on wp.localhost)
+Install: the cases server from head commit ea17b6dd97c5003a1c664aa904f37966c399290f (none needed on wp.localhost)
 Give to: Chrome
+
+Notes: open. Check the slider pager cases: sliderPager "in a bar" and "compact". Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+
 
 Notes: blocked. PR #321 has a merge conflict with master at de31104, so its head is not final. Hub sets this to `open` and writes the final head in the Install line once the conflict is fixed and the head is reviewed. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 

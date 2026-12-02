@@ -1,9 +1,12 @@
-# Task 004: expand button on the cases page (PR #297, head 2f3d8db; start only after Hub sets it open)
-Status: blocked
+# Task 004: expand button on the cases page (PR #297, head 744fa2b31)
+Status: open
 Repo: marccent-theme
 Issue: #288 (task 024)
-Install: the cases server from head commit 2f3d8db391da975585d409c0b4b1336a2b8d65a2 (none needed on wp.localhost)
+Install: the cases server from head commit 744fa2b31c27c3b775609899ce38046965a8bb8a (none needed on wp.localhost)
 Give to: Chrome
+
+Notes: open. Check the expand button case: expandButton "an icon that opens". Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+
 
 Notes: blocked. The verifier's earlier swap-back result on this PR was a FAIL in the pane, which throttles timing, so the timing check needs real Chrome (this task). Hub sets this to `open` once the head is final and the merge gate for PR #297 is checked. Start only after the head commit is the one in the Install line.
 
