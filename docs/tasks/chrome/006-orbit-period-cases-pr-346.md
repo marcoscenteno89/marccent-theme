@@ -1,11 +1,11 @@
 # Task 006: Orbit period on the cases page (PR #346)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #270 (Orbit period; PR #346)
 Install: the cases server from head commit 24e989b8afb6cf2ad13b84be0863116f00e77603 (PR #346, after the dist rebuild; Hub confirms CI green before Marcos starts the server)
 Give to: Chrome
 
-Notes: open. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+Notes: done. Chrome PASS on head 24e989b, merged as PR #346 (762e824). Result: turn, upright items, hover pause, restart, click, three-items case all PASS. Keyboard: focus set by script; Tab alone did not reach the ring in Chrome's run (not yet confirmed as a gap). 375, 768, 1280 and reduced motion not checked by Chrome.
 
 Goal: check that the Orbit ring with `period` turns smoothly, its items keep upright faces, it pauses on hover and focus, and the existing Orbit case looks unchanged.
 
