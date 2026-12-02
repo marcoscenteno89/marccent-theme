@@ -1,5 +1,6 @@
 import { define } from './enhance';
 import { setupOrbit, setupOrbitItem } from './orbit';
+import { setupExpand } from './expand';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
@@ -109,6 +110,9 @@ define('tooltip', (tip) => {
 // Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
 define('orbit', setupOrbit);
 define('orbit-item', setupOrbitItem);
+
+// Expand button: a wide row, or the toggle and its panel on a narrow screen or where the row has no room (core/expand.js, task 024).
+define('expand-button', setupExpand);
 
 // Popover: the panel beside its button (popovertarget naming it); the browser opens and closes it.
 define('popover', (panel) => {
