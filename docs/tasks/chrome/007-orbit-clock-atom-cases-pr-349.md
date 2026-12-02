@@ -1,11 +1,11 @@
 # Task 007: Orbit clock, atom ring and synced ticks on the cases page (PR #349; start only after Hub sets it open)
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: #270 (PR #349 stacks on PR #346)
-Install: the cases server from head commit 6100359fd727370dd0c53630ac2d5a11f3a6fdbd (at review time; Hub writes the final head here when CI is green)
+Install: the cases server from head commit 6100359fd727370dd0c53630ac2d5a11f3a6fdbd (PR #349, CI green on this head)
 Give to: Chrome
 
-Notes: blocked. PR #349 CI has not finished on this head. Hub sets this to `open` and writes the final head in the Install line once CI is green. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+Notes: open. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 
 Planets are NOT on the cases page at this head: PR #349 removes the solar system cases. Do not check planets here. Hub asks Marcos whether a solar system case should be added before the planets can be checked.
 
