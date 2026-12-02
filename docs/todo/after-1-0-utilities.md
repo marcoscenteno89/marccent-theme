@@ -45,14 +45,19 @@ the hovers are one file (`styles/hovers.css`, about 40 `.hover-*` classes). Marc
 - The group setting uses the settings system (`markup/settings.json`, `markup/tunes.json`), with its `choices` from A and B.
 - The adapters only offer the setting and write the class (PRODUCT-LINE.md rule 6). No adapter copies a group's CSS.
 
-## D. Every site ships two of each (docs, site template)
+## D. Every site ships two of each: basic and cta (docs, site template)
 
-- Rule for the site template: a new site starts with two of each kind, a primary and a secondary. The kinds are
+- Rule for the site template: a new site starts with two of each kind, a **basic** mode and a **cta** mode. The kinds are
   buttons, hovers, scroll animations, and the other utility groups from A to C.
+- Meaning (Marcos, 2026-12-02): the basic mode is the default look. The cta mode is the one that draws more attention
+  than the default (for a call to action). Within each kind, the site has many choices available; these two are the
+  defaults it starts with (reading A, confirmed by Marcos).
+- Open naming question for Marcos: keep the names basic and cta, or use primary and secondary. Until he decides, the
+  names in the template are a placeholder and nothing is renamed.
 - Write this in `docs/site-template/` (the template's README and `content-rules.md`) and in `docs/SITES.md`, so every
   adapter and site reads it.
 - It changes nothing in the code. The template and the settings it writes follow from C.
-- Done when: the template's README lists the two-of-each rule, each kind has a primary and a secondary value, and
+- Done when: the template's README lists the two-of-each rule, each kind has a basic and a cta value, and
   `npm run conformance` still passes.
 
 ## Order
