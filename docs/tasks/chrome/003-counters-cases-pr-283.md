@@ -1,9 +1,12 @@
-# Task 003: counters, clock and blur on the cases page (PR #283, head 51df3bc)
+# Task 003: counters, clock and blur on the cases page (PR #283, head 96fe3110c)
 Status: open
 Repo: marccent-theme
 Issue: #221 (vanilla JS only; task 015); #294 (blur defect)
-Install: the cases server from head commit 51df3bcb385eef218b87514bcc79227dcb60dfe8 (none needed on wp.localhost)
+Install: the cases server from head commit 96fe3110c08d3062220c1748cad24bcacdc1eb7c (none needed on wp.localhost)
 Give to: Chrome
+
+Notes: open. Check re-run: the earlier PASS was on 51df3bc, and the fixer pushed a new head. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+
 
 Notes: the blur fix for #294 is in this head: the stdDeviation is set after the first ResizeObserver callback and again on each resize, not at init. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL.
 
