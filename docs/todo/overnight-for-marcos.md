@@ -50,3 +50,8 @@ The merge tool was denied by the auto-mode check, so these are not merged. Each 
 | #292 | Progress rule in AGENTS.md, code.md and chrome.md. Marcos asked for this rule in his own message on 2026-12-01 (03:34). The merge needs only his go. | bdaa0ac | see PR |
 
 Give to: Marcos (merge the six, or give the merge permission back; #292 is already approved by his message).
+
+## Task 019 (vanilla visuals): audit, 2026-12-01
+
+- **Close task 019 without a code PR?** Canvas scanner (`watchCanvases`) and pause-offscreen (`watchOffscreen`) already run from `core/browser.js`, and the named canvas animations run from markup through `core/canvas-background.js`. Graph and AnimPlayer are in #301 and #303 (another session's work). Give: Marcos. Work saved: branch `claude/vanilla-visuals-019-audit`, head `3fae943`. PR: the audit PR (docs only).
+- **Cases for the step-5 check** (375, 768, 1280 px): `canvas`, `canvas-scanner`, `pause-offscreen` and `animations` have no markup case (gaps #211, #218). Adding cases changes `markup/cases.json`, so it needs your go, like item 4. Give: Marcos. Work saved: branch `claude/vanilla-visuals-019-audit`, head `3fae943`.
