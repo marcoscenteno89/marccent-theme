@@ -55,6 +55,8 @@ The merge tool was denied by the auto-mode check, so these are not merged. Each 
 
 - **Todo (2026-12-02): Parallax takes child items.** Today Parallax has one speed for the whole element; each layer can't have its own. Wanted: a Parallax holding Parallax item children (an image and its speed), so an admin builds a section by adding images. In Blocks: a Parallax block holding item blocks. After 1.0. Issue #354, claimed by Marcos.
 
+- **Todo (2026-12-02): wrapped libraries.** Wrap JS libraries (dayjs, Swiper, calendar, maps) behind our own settings, one file each. Eight proposed rules (licence, pinning, vanilla, fallback, exit plan) need Marcos's OK before docs/LIBRARIES.md. After 1.0. Issue #357, claimed by Marcos.
+
 **Claimed by Marcos (2026-12-01):** Orbit and SolarSystem (#192, #270, #341). Agents leave them alone.
 
 Give to: Marcos (merge the six, or give the merge permission back; #292 is already approved by his message).
