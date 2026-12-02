@@ -4,7 +4,7 @@
     {
       "component": "animations",
       "issue": "#218",
-      "reason": "components/visuals/animations.js has no case in markup/cases.json and no test file under tests/"
+      "reason": "components/visuals/animations.js has a case in markup/cases.json; no test file under tests/"
     },
     {
       "component": "canvas",
@@ -44,7 +44,7 @@
     {
       "component": "graph",
       "issue": "#219",
-      "reason": "components/visuals/graph.js has no case in markup/cases.json and no test file under tests/"
+      "reason": "components/visuals/graph.js has a case in markup/cases.json; no test file under tests/"
     },
     {
       "component": "hoc",
