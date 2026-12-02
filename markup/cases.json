@@ -958,6 +958,29 @@
           }
         ]
       }
+    },
+    {
+      "case": "turning, a full turn every 12 seconds",
+      "fields": {
+        "period": 12,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
     }
   ],
   "parallax": [
@@ -1384,6 +1407,12 @@
       "fields": {
         "speed": 3
       }
+    }
+  ],
+  "solarSystem": [
+    {
+      "case": "the sun and eight planets",
+      "fields": {}
     }
   ],
   "cardFan": [

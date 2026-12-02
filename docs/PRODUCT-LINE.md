@@ -135,8 +135,9 @@ changed deliberately, here first.
    4. It only changes how one item looks (its shape, its frame), and could do it to other items → a **variant**: one
       class, the theme's tokens only, scoped to the item, one at a time (the theme issue; T-030 in TICKETS.md). A component or
       container that takes variants has a `variant` setting (as Modal's).
-   5. It only changes one property (spacing, color, size, placement) → a **CSS utility class** (`.pad-lg`, `.text-muted`,
-      `.fs-50`); the theme is classes that combine, so no component when classes already do it.
+   5. It only changes one property (spacing, color, size, placement), or adds one behavior any item can take (a
+      hover, sticky) → a **class**, a utility (rule 12: `.pad-lg`, `.text-muted`, `.fs-50`, `.hover-rise`,
+      `.sticky-top`); the theme is classes that combine, so no component when classes already do it.
    6. It arranges several specific parts, each of which works on its own → a **pattern** (a header, which was the
       NavBar; a footer, a stat card, a hero, a call to action): listed in [PATTERNS.md](PATTERNS.md) with its parts, its markup a file in marccent-patterns, never a component; in WordPress a
       block pattern of Marccent blocks, never a block. One that needs a kit's data lives in that kit.
@@ -186,6 +187,22 @@ changed deliberately, here first.
     the adapter or the site and calls the theme's vanilla core, never a React copy inside the theme. Checked by task 021
     (once it ships, nothing in the theme imports React); until then, Claude's review. Tasks 012 to 021 in
     `docs/tasks/marccent-theme/` move the existing React components out.
+12. **Tokens, components and utilities** (2026-11-13): the theme ships three kinds of thing, and everything a site
+    uses is one of them.
+    - **Tokens** are values (colors, fonts, sizes, spacing, timing): custom properties in `styles/tokens`, the one
+      thing a site sets for itself (rule 3).
+    - **Components** have markup (and containers, patterns: rule 5).
+    - **Utilities** are classes that go on any component without being one, each doing one thing: a property
+      (`utilities.css`: text, color, size, sticky, visibility), a hover (`hovers.css`). One that needs JS gets it
+      from the theme, started by its class (`core/pointer.js` for `.hover-tilt`, `.hover-spotlight`, `.hover-magnet`).
+
+    Utilities follow the components' rules: they live in the theme only; they draw from tokens; an adapter offers
+    them as a setting's `choices` or the extra classes tune (5.3) and writes the class, nothing else (rule 6); and a
+    site's own taste is a choice among them or its tokens, never a `site.css` rule (rule 1). One the theme lacks is a
+    ticket (rule 2), like rc-imp's hovers (#18). **A new kind of utility** (a behavior not mapped yet) is one more
+    family: its own stylesheet or section, its class prefix (as `hover-`), its list in the `choices` of the
+    settings that offer it (`markup/settings.json`, as Card's `hover`) and a line here; it isn't a component unless
+    rule 5 says so.
 
 ## 5. Settings: one standard everywhere
 
@@ -270,7 +287,7 @@ keep no list: their `CLAUDE.md` names their label.
 5. **The board's columns are the issue's status:** After 1.0 → Open for 1.0 → In progress → Done, not released →
    Released. A new issue starts in Open for 1.0 (a bug or request) or After 1.0 (`after 1.0`, `idea`), and moves
    from After 1.0 only when the freeze ends. It goes to In progress when work starts on it, and **In progress holds
-   at most 3** (Kanban's work-in-progress limit: finish before starting). A commit or PR that says `Fixes #N` closes
+   at most 3** (Kanban's work-in-progress limit: finish before starting). A commit or PR that says `Closes #N` closes
    it into Done, not released; when a release is tagged, its issues move to Released.
 6. **A closed issue is the record.** The CHANGELOG names the issue (`#N`) for each change it ships; nothing is
    ticked or deleted by hand.
@@ -350,6 +367,9 @@ everywhere becomes a rule above and its line goes.
   and going-live sections are after 1.0.
 - 2026-11-13: 1.0's outputs are html (not a CMS Output) and wp (a CMS Output); django leaves 1.0, its issues after 1.0 (#38,
   #129, #130, #133, #144). wp's admin is the template the later CMS Outputs follow.
+- 2026-11-13: what to call hovers, animations and other behaviors that aren't components (raised by rc-imp's
+  hovers, #18): **utilities**, the theme's third kind beside tokens and components; a new behavior is a new family
+  of them (4.12).
 - 2026-11-11: the theme's open requests in the 1.0 milestone (#6–#27, T-002 to T-029) are mostly new components and
   looks, which section 3 freezes: Marcos needs them for 1.0, so they are 1.0's scope and get built before 1.0.0. The
   freeze holds for everything else new: it goes to `after 1.0` (3.3).
