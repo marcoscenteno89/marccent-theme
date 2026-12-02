@@ -61,27 +61,13 @@ Do the steps in this order. Record the result of each step in the site's row in 
 1. List every third-party script (analytics, maps, embeds, chat). Each one loads only after consent, and only on pages that use it.
 2. Cookies and consent use the theme's banner (issue #6, marccent-wp). Do not write a second banner.
 
-**Step 8. Test.** Follow TESTING.md section 3 (the standard checks) and section 2 (the widths).
-1. Each page at 375, 768 and 1280 px, in light and dark mode. No horizontal scroll at 375 px.
-2. Keyboard only: reach every control in a logical order, and see the focus on each one.
-3. axe, with no serious or critical violation, on every page. Record the axe output.
-4. Console: no error on any page.
-5. Links and assets: every internal link and asset returns 200. Every page returns the status in the URL map.
-6. Logged in and logged out (incognito): private content does not appear to a logged-out visitor.
+**Step 8. Test.** QA tests the build. Follow [qa.md](qa.md): the widths, keyboard, axe, console, links, private content,
+speed and the pre-launch checks. The Developer does not run QA's checks as a sign-off; QA signs off.
 
-**Step 9. Performance.**
-1. Measure each key page on mobile and desktop with Lighthouse or PageSpeed Insights. Record the scores in the reply.
-2. Field data (real visitors) is the goal: the 75th percentile must meet the Core Web Vitals "good" thresholds: LCP at most 2.5 s, INP at most 200 ms, CLS at most 0.1 ([web.dev: Core Web Vitals thresholds](https://web.dev/articles/defining-core-web-vitals-thresholds)).
-3. If a page misses a threshold, find the cause (the largest image, a blocking script, a late font) and fix it in the site or open a ticket. Do not add a workaround.
+**Developer's part:** fix every item QA reports, in the site's repo, with no workaround. A fix that changes a check's result
+is re-tested by QA, not by the Developer alone.
 
-**Step 10. Pre-launch.** Before a site goes live:
-1. SEO checklist (seo.md, section 3) is complete.
-2. The 404 page is real, and a 500 shows no detail.
-3. `robots.txt` and the sitemap are correct, and no page is `noindex` by mistake (seo.md, section 2.5).
-4. Every redirect in the URL map works (test each one; do not assume).
-5. Backups exist before the change (the launch role, [launch-ops.md](launch-ops.md)).
-
-**Step 11. Hand off.** Send to the launch role and to SEO (section 3 below).
+**Step 11. Hand off.** Send to Site DevOps (after QA passes) and to SEO (section 4 below).
 
 ## 3. Checklist
 
@@ -104,12 +90,12 @@ Copy this into the site's notes and tick each line with a date.
 - [ ] Every link and asset returns 200; every redirect tested
 - [ ] Logged-out view shows no private content
 - [ ] Lighthouse or PageSpeed recorded on mobile and desktop
-- [ ] Pre-launch steps (section 2, step 10) done
+- [ ] QA pre-launch checks done (qa.md, section 3, step 8)
 
 ## 4. What it hands to the next role
 
 - **To SEO:** the built URLs, the page list with each page's title and main heading, the schema types used, and the axe and Lighthouse output.
-- **To the launch role:** the URL map, the list of redirects, the third-party scripts and their consent rule, the backup location, and the open `Waiting on` issues.
+- **To Site DevOps:** the URL map, the list of redirects, the third-party scripts and their consent rule, the backup location, and the open `Waiting on` issues.
 - **To marketing:** the live URLs and the forms, so the analytics and the lead flow can be checked.
 
 ## 5. What marccent-theme and its adapters can do for this
@@ -123,7 +109,7 @@ These are needs, not built. Each one is a question to check before relying on it
 | Thank-you after a form | Tracked (#15) | marccent-theme |
 | Turnstile on forms | Tracked (#54) | marccent-blocks |
 | Image sizes and lazy loading from the field | To confirm | marccent-theme (ticket) |
-| A check that every URL in the map returns the right status | Not tracked | a script in marccent-theme or the launch role (idea) |
+| A check that every URL in the map returns the right status | Not tracked | a script in marccent-theme or Site DevOps (idea) |
 | Automated axe and width checks for every component | Tracked (PR #183, task 006) | marccent-theme |
 
 The table is a snapshot from 2026-11-30. When an issue closes, update its row here.
