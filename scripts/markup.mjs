@@ -41,6 +41,7 @@ import { DateTime } from './components/ui/date-time';
 import { Contact } from './components/ui/contact';
 import { Consent } from './components/ui/consent';
 import { Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab } from './components/widgets/nav';
+import { Sidebar } from './components/widgets/sidebar';
 import { ExpandButton } from './components/ui/expand-button';
 import { Field } from './components/ui/field';
 import { FileDrop } from './components/ui/file-drop';
@@ -67,7 +68,7 @@ import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
 export { createElement, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar };
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -88,7 +89,7 @@ writeFileSync(out, outputFiles[0].text);
 const {
   createElement: h, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar,
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -139,6 +140,9 @@ const RENDER = {
   }, f.label),
   modal: (f) => h(Modal, { title: f.title, show: false, setShow: () => {}, variant: f.variant || undefined }, html(f.content)),
   drawer: (f) => h(Drawer, { title: f.title, show: false, setShow: () => {}, side: f.side }, html(f.content)),
+  // Its brand (a link, when the case has one) and a column of links; the wide layout is what the server renders.
+  sidebar: (f) => h(Sidebar, { label: f.label, brand: f.brand ? h('a', { href: f.brand.href }, f.brand.name) : undefined },
+    h(Menu, { items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical' })),
   accordion: (f) => h(Accordion, { defaultOpen: f.open, multiple: f.multiple },
     f.items.map((item, i) => h(AccordionItem, { key: i, header: item.header }, html(item.content)))),
   // The trigger is a button with this label.

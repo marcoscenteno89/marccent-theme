@@ -474,6 +474,67 @@
       "html": "<dialog data-component=\"modal\" class=\"modal ticket\" aria-labelledby=\"id-1\"><div data-component=\"modal-panel\" class=\"grid cols-1 gap-0\"><div class=\"header pad bg-gradient text-center\"><h2 id=\"id-1\" class=\"h4\">You’re in</h2></div><div class=\"notch-bottom bg-gradient\"></div><div class=\"notch-top bg\"></div><div class=\"bg pad-x grid cols-1\"><p>Inside</p></div><div class=\"bg pad grid auto-cols cols-center gap-sm\"><button type=\"button\" class=\"btn gradient\" aria-label=\"Close\" title=\"Close\" data-component=\"button\" data-close=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-xmark btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Close</span></button></div></div></dialog>"
     }
   ],
+  "sidebar": [
+    {
+      "case": "a brand and links, one with a dropdown",
+      "fields": {
+        "label": "Docs",
+        "brand": {
+          "name": "Marccent docs",
+          "href": "/docs/"
+        },
+        "items": [
+          {
+            "name": "Getting started",
+            "href": "/docs/start/"
+          },
+          {
+            "name": "Components",
+            "href": "/docs/components/",
+            "children": [
+              {
+                "name": "Button",
+                "href": "/docs/components/button/"
+              },
+              {
+                "name": "Menu",
+                "href": "/docs/components/menu/"
+              }
+            ]
+          },
+          {
+            "name": "Changelog",
+            "href": "/changelog/"
+          }
+        ]
+      },
+      "html": "<aside data-component=\"sidebar\" aria-label=\"Docs\" class=\"sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end\"><div class=\"header\"><a href=\"/docs/\">Marccent docs</a><button type=\"button\" class=\"btn\" data-component=\"button\" aria-label=\"Collapse sidebar\" aria-expanded=\"true\" data-collapse=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-angles-left btn-icon\" aria-hidden=\"true\"></i></button></div><nav data-component=\"menu\" class=\"menu grid gap-sm cols-1 menu-vertical\" aria-label=\"Docs\"><a data-component=\"menu-link\" href=\"/docs/start/\" class=\"menu-link\"><span class=\"text-truncate\">Getting started</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">Components</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/docs/components/button/\" class=\"menu-link\"><span class=\"text-truncate\">Button</span></a><a data-component=\"menu-link\" href=\"/docs/components/menu/\" class=\"menu-link\"><span class=\"text-truncate\">Menu</span></a></div></details><a data-component=\"menu-link\" href=\"/changelog/\" class=\"menu-link\"><span class=\"text-truncate\">Changelog</span></a></nav></aside>"
+    },
+    {
+      "case": "icon links, no brand",
+      "fields": {
+        "label": "App",
+        "items": [
+          {
+            "name": "Home",
+            "href": "/",
+            "icon": "fa-solid fa-house"
+          },
+          {
+            "name": "Messages",
+            "href": "/messages/",
+            "icon": "fa-solid fa-envelope"
+          },
+          {
+            "name": "Settings",
+            "href": "/settings/",
+            "icon": "fa-solid fa-gear"
+          }
+        ]
+      },
+      "html": "<aside data-component=\"sidebar\" aria-label=\"App\" class=\"sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end\"><div class=\"header\"><button type=\"button\" class=\"btn\" data-component=\"button\" aria-label=\"Collapse sidebar\" aria-expanded=\"true\" data-collapse=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-angles-left btn-icon\" aria-hidden=\"true\"></i></button></div><nav data-component=\"menu\" class=\"menu grid gap-sm cols-1 menu-vertical\" aria-label=\"App\"><a data-component=\"menu-link\" href=\"/\" class=\"menu-link\"><i class=\"fa-solid fa-house\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Home</span></a><a data-component=\"menu-link\" href=\"/messages/\" class=\"menu-link\"><i class=\"fa-solid fa-envelope\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Messages</span></a><a data-component=\"menu-link\" href=\"/settings/\" class=\"menu-link\"><i class=\"fa-solid fa-gear\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Settings</span></a></nav></aside>"
+    }
+  ],
   "drawer": [
     {
       "case": "from the start",

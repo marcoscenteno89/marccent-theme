@@ -444,6 +444,65 @@
       }
     }
   ],
+  "sidebar": [
+    {
+      "case": "a brand and links, one with a dropdown",
+      "fields": {
+        "label": "Docs",
+        "brand": {
+          "name": "Marccent docs",
+          "href": "/docs/"
+        },
+        "items": [
+          {
+            "name": "Getting started",
+            "href": "/docs/start/"
+          },
+          {
+            "name": "Components",
+            "href": "/docs/components/",
+            "children": [
+              {
+                "name": "Button",
+                "href": "/docs/components/button/"
+              },
+              {
+                "name": "Menu",
+                "href": "/docs/components/menu/"
+              }
+            ]
+          },
+          {
+            "name": "Changelog",
+            "href": "/changelog/"
+          }
+        ]
+      }
+    },
+    {
+      "case": "icon links, no brand",
+      "fields": {
+        "label": "App",
+        "items": [
+          {
+            "name": "Home",
+            "href": "/",
+            "icon": "fa-solid fa-house"
+          },
+          {
+            "name": "Messages",
+            "href": "/messages/",
+            "icon": "fa-solid fa-envelope"
+          },
+          {
+            "name": "Settings",
+            "href": "/settings/",
+            "icon": "fa-solid fa-gear"
+          }
+        ]
+      }
+    }
+  ],
   "drawer": [
     {
       "case": "from the start",
