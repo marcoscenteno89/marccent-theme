@@ -4,6 +4,8 @@ import { cx } from '../../lib/cx';
 import { Button } from './button';
 import '../../styles/components/form.css';
 
+// The plain-JS twin of Form and StepForm (their submit state, steps, events) is core/forms.js, on the same markup.
+
 // Values of a form as a plain object: { name: value }. Several fields with one name (checkboxes) keep the last.
 const formValues = (form) => Object.fromEntries(new FormData(form));
 

@@ -16,6 +16,7 @@ import { watchConsent } from './consent';
 import { countUp } from './count-up';
 import { setupClock } from './clock';
 import { setupCounter, setupStopwatch } from './counter';
+import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
 import { watchParallax } from './parallax';
