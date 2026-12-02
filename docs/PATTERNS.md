@@ -204,6 +204,23 @@ last line.
 
 Markup: [call-bar.html](https://github.com/marcoscenteno89/marccent-patterns/blob/main/patterns/call-bar.html) (marccent-patterns).
 
+## Atom
+
+A nucleus of five balls with three electrons, each on its own tilted ring: the rings are squashed to 38% of their height
+and turned by -30, 30 and 90 degrees, so they cross, and each electron turns on its ring (periods of 3, 4 and 5
+seconds) and stays round. It waits while the pointer is over it, and stays still for reduced motion. Built on Orbit's
+`period` and `tilt`.
+
+- **Parts:** a Stack (`stack square cq`, `role="img"` and an `aria-label` such as "An atom") holding, back to front: three
+  Orbits (`period` 3, 4 and 5, `tilt` -30, 30 and 90 as the Orbit's rotation and squash, `--pointer` transparent, one
+  Orbit item each, a span that isn't a button, so it can't be clicked, and each electron starts at 0, 120 and 240 degrees
+  so the three start apart), then the nucleus: a Stack of five circles (`bg-danger`, `bg-primary`, `bg-gradient`).
+- **Admin data:** none.
+- **Built in:** wp: a block pattern of Marccent blocks (Orbit, with its period and tilt); html: its markup. Its speed
+  and label were settings of the Atom component; in the pattern they are the periods and the `aria-label`.
+
+Markup: [atom.html](https://github.com/marcoscenteno89/marccent-patterns/blob/main/patterns/atom.html) (marccent-patterns).
+
 ## Orbit clock
 
 A clock in three rings, each synced to the clock so it never drifts: the hours outside (12 numbers, the current hour

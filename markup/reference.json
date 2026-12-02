@@ -1054,6 +1054,30 @@
         "interval": 60000
       },
       "html": "<div data-component=\"orbit\" data-sync=\"true\" data-interval=\"60000\" data-positions=\"60\" data-start-angle=\"-90\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 5.333333333333333deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 5.333333333333333deg), transparent 0);rotate:-90deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div></div></div>"
+    },
+    {
+      "case": "tilted, like an atom's ring: squashed, then turned 30 degrees",
+      "fields": {
+        "tilt": 30,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\" style=\"rotate:30deg;scale:1 0.38\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary);scale:1 2.6315789473684212\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit;scale:1 2.6315789473684212\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit;scale:1 2.6315789473684212\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
     }
   ],
   "parallax": [
@@ -1505,15 +1529,6 @@
         ]
       },
       "html": "<svg data-component=\"radar\" class=\"radar\" viewBox=\"-12 -6 124 112\" role=\"img\" aria-label=\"Account health: Usage 86, Seats 70, Support 62, Billing 94, NPS 77\"><polygon class=\"radar-web\" points=\"50,10 88.04,37.64 73.51,82.36 26.49,82.36 11.96,37.64\"></polygon><polygon class=\"radar-web\" points=\"50,20 78.53,40.73 67.63,74.27 32.37,74.27 21.47,40.73\"></polygon><polygon class=\"radar-web\" points=\"50,30 69.02,43.82 61.76,66.18 38.24,66.18 30.98,43.82\"></polygon><polygon class=\"radar-web\" points=\"50,40 59.51,46.91 55.88,58.09 44.12,58.09 40.49,46.91\"></polygon><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"50\" y2=\"10\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"88.04\" y2=\"37.64\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"73.51\" y2=\"82.36\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"26.49\" y2=\"82.36\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"11.96\" y2=\"37.64\"></line><polygon class=\"radar-area\" points=\"50,15.6 76.63,41.35 64.58,70.06 27.9,80.42 20.71,40.48\"></polygon><text class=\"radar-label\" x=\"50\" y=\"2\" text-anchor=\"middle\" dominant-baseline=\"middle\" aria-hidden=\"true\">Usage<tspan class=\"radar-value\" dx=\"1.5\">86</tspan></text><text class=\"radar-label\" x=\"95.65\" y=\"35.17\" text-anchor=\"start\" dominant-baseline=\"middle\" aria-hidden=\"true\">Seats<tspan class=\"radar-value\" dx=\"1.5\">70</tspan></text><text class=\"radar-label\" x=\"78.21\" y=\"88.83\" text-anchor=\"start\" dominant-baseline=\"middle\" aria-hidden=\"true\">Support<tspan class=\"radar-value\" dx=\"1.5\">62</tspan></text><text class=\"radar-label\" x=\"21.79\" y=\"88.83\" text-anchor=\"end\" dominant-baseline=\"middle\" aria-hidden=\"true\">Billing<tspan class=\"radar-value\" dx=\"1.5\">94</tspan></text><text class=\"radar-label\" x=\"4.35\" y=\"35.17\" text-anchor=\"end\" dominant-baseline=\"middle\" aria-hidden=\"true\">NPS<tspan class=\"radar-value\" dx=\"1.5\">77</tspan></text></svg>"
-    }
-  ],
-  "atom": [
-    {
-      "case": "the default speed",
-      "fields": {
-        "speed": 3
-      },
-      "html": "<div data-component=\"atom\" class=\"cq\" role=\"img\" aria-label=\"An atom\"><div class=\"stack square\" style=\"place-items:center\"><div class=\"stack\" style=\"width:92cqi;aspect-ratio:1;rotate:-30deg;scale:1 0.38\"><div class=\"shape-ring\" style=\"grid-area:1 / 1;width:100%;--ring-hole:calc(100% - 3px);background:var(--primary)\"></div><div class=\"stack\" data-lap=\"3\" data-from=\"0\" style=\"grid-area:1 / 1;width:100%;aspect-ratio:1;rotate:0deg\"><div class=\"circle bg-secondary\" data-lap=\"3\" data-from=\"0\" data-direction=\"-1\" style=\"width:6cqi;aspect-ratio:1;place-self:center end;translate:50% 0;rotate:0deg;scale:1 2.6315789473684212;box-shadow:0 0 2cqi var(--secondary)\"></div></div></div><div class=\"stack\" style=\"width:92cqi;aspect-ratio:1;rotate:30deg;scale:1 0.38\"><div class=\"shape-ring\" style=\"grid-area:1 / 1;width:100%;--ring-hole:calc(100% - 3px);background:var(--primary)\"></div><div class=\"stack\" data-lap=\"4\" data-from=\"120\" style=\"grid-area:1 / 1;width:100%;aspect-ratio:1;rotate:120deg\"><div class=\"circle bg-secondary\" data-lap=\"4\" data-from=\"-120\" data-direction=\"-1\" style=\"width:6cqi;aspect-ratio:1;place-self:center end;translate:50% 0;rotate:-120deg;scale:1 2.6315789473684212;box-shadow:0 0 2cqi var(--secondary)\"></div></div></div><div class=\"stack\" style=\"width:92cqi;aspect-ratio:1;rotate:90deg;scale:1 0.38\"><div class=\"shape-ring\" style=\"grid-area:1 / 1;width:100%;--ring-hole:calc(100% - 3px);background:var(--primary)\"></div><div class=\"stack\" data-lap=\"5\" data-from=\"240\" style=\"grid-area:1 / 1;width:100%;aspect-ratio:1;rotate:240deg\"><div class=\"circle bg-secondary\" data-lap=\"5\" data-from=\"-240\" data-direction=\"-1\" style=\"width:6cqi;aspect-ratio:1;place-self:center end;translate:50% 0;rotate:-240deg;scale:1 2.6315789473684212;box-shadow:0 0 2cqi var(--secondary)\"></div></div></div><div class=\"stack\" style=\"width:16cqi;aspect-ratio:1;place-items:center\"><div class=\"circle bg-danger\" style=\"width:8cqi;aspect-ratio:1;translate:-2cqi -2cqi;box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)\"></div><div class=\"circle bg-primary\" style=\"width:8cqi;aspect-ratio:1;translate:2cqi -1.5cqi;box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)\"></div><div class=\"circle bg-primary\" style=\"width:8cqi;aspect-ratio:1;translate:-1.5cqi 2cqi;box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)\"></div><div class=\"circle bg-danger\" style=\"width:8cqi;aspect-ratio:1;translate:2cqi 2cqi;box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)\"></div><div class=\"circle bg-gradient\" style=\"width:8cqi;aspect-ratio:1;translate:0cqi 0cqi;box-shadow:inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)\"></div></div></div></div>"
     }
   ],
   "cardFan": [

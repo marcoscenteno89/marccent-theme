@@ -1,4 +1,4 @@
-import { reducedMotion } from './spins';
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /*
  * Parallax: the element moves along y as the page scrolls: 0 when its parent is centered in the window, then (how far

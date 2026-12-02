@@ -984,6 +984,29 @@
         "autoPlay": true,
         "interval": 60000
       }
+    },
+    {
+      "case": "tilted, like an atom's ring: squashed, then turned 30 degrees",
+      "fields": {
+        "tilt": 30,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
     }
   ],
   "parallax": [
@@ -1401,14 +1424,6 @@
             "value": 77
           }
         ]
-      }
-    }
-  ],
-  "atom": [
-    {
-      "case": "the default speed",
-      "fields": {
-        "speed": 3
       }
     }
   ],

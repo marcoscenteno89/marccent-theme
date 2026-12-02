@@ -108,7 +108,7 @@ const setupOrbit = (root) => {
   // period (data-period: seconds per full turn; data-direction -1: counter-clockwise). The ring turns on its own: each
   // item's li animates its transform from its angle to a full turn, the same rotate, translate and counter-rotate at
   // every moment, so its face stays upright. It pauses while the pointer is over it, focus is inside it or it is off
-  // screen, like Spins; for visitors who ask for reduced motion it doesn't turn at all.
+  // screen; for visitors who ask for reduced motion it doesn't turn at all.
   const period = sync ? 0 : parseFloat(root.dataset.period) || 0;
   const direction = Number(root.dataset.direction) === -1 ? -1 : 1;
   const turns = period > 0 && !reducedMotion()

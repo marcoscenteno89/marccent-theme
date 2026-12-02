@@ -16,7 +16,6 @@ import { watchConsent } from './consent';
 import { countUp } from './count-up';
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
-import { spin } from './spins';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 
@@ -206,9 +205,6 @@ define('consent', watchConsent);
 
 // CountUp: its number counts up from 0 the first time it scrolls into view (core/count-up.js).
 define('count-up', countUp);
-
-// Atom: its electrons' arms spin (core/spins.js; the orbits and the nucleus are the markup's).
-define('atom', (el) => spin(el));
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));

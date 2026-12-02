@@ -29,7 +29,7 @@ Each task waits for the one before it. Code starts a task only after the previou
 | 017 carousels | widgets/carousel, card-fan, visuals/scenery, ui/price, ui/typeset | "Take docs/tasks/marccent-theme/017-vanilla-carousels.md." | Carousel: next and previous move the slide; the card fan spreads; prices and typeset show as before. |
 | 018 theme editors | theme/core, hoc, palette-cards, palette-swatches, toggles | "Take docs/tasks/marccent-theme/018-vanilla-theme-editors.md." | Theme editor: a palette card or swatch can be picked, and a toggle flips the preview. |
 | 019 visuals | visuals/canvas, canvas-scanner, animations, pause-offscreen | "Take docs/tasks/marccent-theme/019-vanilla-visuals.md." | The canvas animates on screen, and stops when scrolled away (check with DevTools paused on that case). |
-| 020 effects | visuals/effects (Countdown, Parallax, Atom) | "Take docs/tasks/marccent-theme/020-vanilla-effects-rest.md." | Each effect moves on its case; the countdown counts down; parallax moves on scroll. |
+| 020 effects | visuals/effects (Countdown, Parallax) | "Take docs/tasks/marccent-theme/020-vanilla-effects-rest.md." | Each effect moves on its case; the countdown counts down; parallax moves on scroll. |
 | 021 remove React | react/, all React files, lib/ helpers | "Take docs/tasks/marccent-theme/021-remove-react-kit.md. Run the grep it names and paste the output." | Every case on the cases page still renders and works at 375, 768, 1280 px. |
 
 For 014 to 020, a component that is not in the task's list has no task yet (see the issues opened on 2026-12-01: #261 calendar,

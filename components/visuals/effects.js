@@ -4,19 +4,20 @@ import { cx } from '../../lib/cx';
 import { Icon } from '../ui/icon';
 import { watchInView } from '../../lib/in-view';
 import { Store, useStore } from '../../lib/store';
-import { spin } from '../../core/spins';
 
 /*
  * Motion effects ported from the anthem site: Orbit (the ag page's click-to-rotate circle), Countdown (the gooey
  * 5..0 counter) and Parallax / useParallax (scroll parallax). Countdown's look is in animations.css.
  * All three respect prefers-reduced-motion. The motion itself is plain-JS classes (OrbitPlayer, CountdownTimer,
- * ParallaxMotion; Atom's spin is core/spins.js); the components only mount them and render.
+ * ParallaxMotion); the components only mount them and render.
  */
 
 /* ---------- orbit ---------- */
 
 const localMs = () => Date.now() - new Date().getTimezoneOffset() * 60000; // ms since 1970 in local time
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// A tilted Orbit's ring is squashed to this share of its height, then turned (the tilt setting).
+const ORBIT_SQUASH = 0.38;
 
 /**
  * OrbitPlayer: which Orbit item is picked and how far the pointer has turned, plus autoPlay's timers, in plain JS.
@@ -106,12 +107,14 @@ class OrbitPlayer extends Store {
  *   it stays still for visitors who ask for reduced motion. The pointer doesn't move; a click still picks an item. With
  *   period, autoPlay is not used. 0 (the default): still.
  * @param {number} [direction=1] - With period: 1 clockwise, -1 counter-clockwise.
+ * @param {number} [tilt=0] - Degrees: the ring is squashed to 38% of its height, then turned by this (an atom's orbit,
+ *   crossed with others). Each item un-squashes itself, so it stays round. 0 (the default): a flat ring.
  * @param {Object} [style] - On the orbit's box; it can set --orbit-radius (the ring's radius, default 40cqi: 40% of
  *   the box), --wedge (the pointer's width, default up to 40deg), --pointer (its color) and --pointer-fade /
  *   --pointer-solid (where it fades in, default 55% / 100% of the radius; 0% / 0% is solid from the center, a hand).
  */
 const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true, offset = 0, autoPlay = false, interval = 4000,
-  sync = false, period = 0, direction = 1, className, style, children }) => {
+  sync = false, period = 0, direction = 1, tilt = 0, className, style, children }) => {
   const items = Children.toArray(children);
   const count = items.length || positions;
   const angleOf = (i) => i * (360 / count) + startAngle;
@@ -131,7 +134,7 @@ const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true
       data-sync={autoPlay && sync ? 'true' : undefined} data-interval={autoPlay && !period ? interval : undefined}
       data-period={period > 0 && !sync ? period : undefined} data-direction={period > 0 && direction === -1 ? -1 : undefined}
       data-positions={!items.length ? positions : undefined} data-start-angle={!items.length && startAngle ? startAngle : undefined}
-      className={cx('cq orbit', className)} style={style}>
+      className={cx('cq orbit', className)} style={tilt ? { rotate: `${tilt}deg`, scale: `1 ${ORBIT_SQUASH}`, ...style } : style}>
       <div className="stack square circle orbit-stack">
         {/* The pointer: a wedge aimed at the picked item, fading in from the middle so the hub's text stays clear. */}
         <div className="circle orbit-pointer" style={{
@@ -149,7 +152,8 @@ const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true
         )}
         {items.length > 0 && (
           <ul className="stack w-100 h-100 orbit-list">
-            {items.map((item, i) => cloneElement(item, { angle: angleOf(i), size: itemSize, picked: i === active, sync, onSelect: () => player.select(i) }))}
+            {items.map((item, i) => cloneElement(item, { angle: angleOf(i), size: itemSize, picked: i === active, sync, onSelect: () => player.select(i),
+              unsquash: tilt ? 1 / ORBIT_SQUASH : undefined }))}
           </ul>
         )}
       </div>
@@ -164,14 +168,15 @@ const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true
  * @param {React.ReactNode} [text]
  */
 // text: its Orbit shows it in the middle once it's picked.
-const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = false, onSelect }) => {
+const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = false, onSelect, unsquash }) => {
   const glyph = typeof icon !== 'string' ? icon : icon.startsWith('fa-') ? <Icon family={false} className={icon} /> : <Icon name={icon} />;
   // A circle on the track, the picked one filled with the gradient. --icon-size: a Font Awesome icon fills it instead
   // of keeping its own minimum size, so a small button on a crowded ring stays round.
   const button = {
     className: cx('circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced'),
     // color: inherit stays inline: the utilities .bg and .bg-gradient are unlayered, so a layered class can't beat them.
-    style: { color: 'inherit', borderColor: picked ? 'var(--primary)' : undefined },
+    // unsquash (a tilted Orbit): the item stretches back against its ring's squash, so it stays round.
+    style: { color: 'inherit', borderColor: picked ? 'var(--primary)' : undefined, scale: unsquash ? `1 ${unsquash}` : undefined },
   };
   return (
     <li data-component="orbit-item" data-text={typeof text === 'string' ? text : undefined} className="stack orbit-item" style={{ '--item': size,
@@ -185,46 +190,6 @@ const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = 
 
 // The clock's hour numbers, 12 first so it sits at the top (startAngle -90).
 const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => <OrbitItem key={n} icon={<span>{n}</span>} title={`${n} o'clock`} />);
-
-/* ---------- atom ---------- */
-
-/**
- * Atom: a nucleus and three electrons, each on its own tilted orbit (layers and inline styles, no CSS of its own): each
- * orbit is a ring squashed and tilted into an ellipse; its electron rides an arm that the plain-JS spin (core/spins.js)
- * turns, turning back and un-squashing itself so it stays round. Square, as wide as its parent; waits while the
- * pointer is over it, and stays still for visitors who ask for reduced motion.
- * @param {number} [speed=3] - Seconds per lap of the inner orbit; the others take a third and two thirds longer.
- * @param {string} [label='An atom'] - What screen readers hear.
- */
-const Atom = ({ speed = 3, label = 'An atom', className }) => {
-  const box = useRef(null);
-  useEffect(() => spin(box.current), []);
-  const squash = .38;
-  return (
-    <div ref={box} data-component="atom" className={cx('cq', className)} role="img" aria-label={label}>
-      <div className="stack square" style={{ placeItems: 'center' }}>
-        {[ 3, 4, 5 ].map((n, i) => {
-          const from = i * 120, lap = Number((speed * n / 3).toFixed(2));
-          return (
-            <div key={i} className="stack" style={{ width: '92cqi', aspectRatio: 1, rotate: `${i * 60 - 30}deg`, scale: `1 ${squash}` }}>
-              <div className="shape-ring" style={{ gridArea: '1 / 1', width: '100%', '--ring-hole': 'calc(100% - 3px)', background: 'var(--primary)' }} />
-              <div className="stack" data-lap={lap} data-from={from} style={{ gridArea: '1 / 1', width: '100%', aspectRatio: 1, rotate: `${from}deg` }}>
-                <div className="circle bg-secondary" data-lap={lap} data-from={-from} data-direction={-1}
-                  style={{ width: '6cqi', aspectRatio: 1, placeSelf: 'center end', translate: '50% 0', rotate: `${-from}deg`,
-                    scale: `1 ${1 / squash}`, boxShadow: '0 0 2cqi var(--secondary)' }} />
-              </div>
-            </div>
-          );
-        })}
-        <div className="stack" style={{ width: '16cqi', aspectRatio: 1, placeItems: 'center' }}>
-          {[ [ -2, -2, 'bg-danger' ], [ 2, -1.5, 'bg-primary' ], [ -1.5, 2, 'bg-primary' ], [ 2, 2, 'bg-danger' ], [ 0, 0, 'bg-gradient' ] ].map(([ x, y, c ], i) => (
-            <div key={i} className={cx('circle', c)} style={{ width: '8cqi', aspectRatio: 1, translate: `${x}cqi ${y}cqi`, boxShadow: 'inset -1cqi -1cqi 2cqi rgb(0 0 0 / .3)' }} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /* ---------- countdown ---------- */
 
@@ -368,6 +333,6 @@ const Parallax = ({ speed = 0.2, as: Tag = 'div', className, children }) => {
 }
 
 export {
-  Orbit, OrbitItem, OrbitPlayer, Atom, GooDigit, Countdown, CountdownTimer, Parallax, useParallax,
+  Orbit, OrbitItem, OrbitPlayer, GooDigit, Countdown, CountdownTimer, Parallax, useParallax,
   ParallaxMotion, reducedMotion
 };
