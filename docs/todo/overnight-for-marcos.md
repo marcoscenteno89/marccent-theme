@@ -53,6 +53,8 @@ The merge tool was denied by the auto-mode check, so these are not merged. Each 
 
 - **Todo (2026-12-02): planet names and facts.** A click on a planet showed its name and fact before the rebuild. In #349 nothing shows. Marcos's recommendation: a tooltip or popover on the planet button, which needs no link between the separate Orbits. Recommended fix (Claude): each Orbit dispatches a bubbling `orbit:pick` event, and one listener on the solar-system pattern's shared `.stack` container fills a centre readout (aria-live). The Orbits don't talk to each other; the event bubbles up. This keeps today's behaviour. Fallback: a native popover per planet. Marcos is doing it with Code in #349.
 
+- **Todo (2026-12-02): Parallax takes child items.** Today Parallax has one speed for the whole element; each layer can't have its own. Wanted: a Parallax holding Parallax item children (an image and its speed), so an admin builds a section by adding images. In Blocks: a Parallax block holding item blocks. After 1.0. Issue #354, claimed by Marcos.
+
 **Claimed by Marcos (2026-12-01):** Orbit and SolarSystem (#192, #270, #341). Agents leave them alone.
 
 Give to: Marcos (merge the six, or give the merge permission back; #292 is already approved by his message).
