@@ -21,8 +21,7 @@
  */
 
 import { watchInView } from './in-view';
-
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from './motion';
 
 // Local time in ms since 1970: its boundaries are the clock's (every whole second, minute, hour… of local time).
 const localMs = () => Date.now() - new Date().getTimezoneOffset() * 60000;
@@ -55,21 +54,24 @@ const setupOrbit = (root) => {
   const clockIndex = () => Math.floor(localMs() / interval) % count;
   let turn = parseFloat(pointer.style.rotate) || 0;
   let active = 0;
+  let picked = -1; // the item marked picked (-1: none)
   // Turning is off for visitors who ask for reduced motion (as the React Orbit does).
   if (reducedMotion()) {
     pointer.style.transition = 'none';
     if (wheel) wheel.style.transition = 'none';
   }
 
-  // Marks item i as picked, and shows its title and text in the hub. A synced item is a span (not clickable), marked the same.
+  // Marks item i as picked, and shows its name and text in the hub (i -1: none marked, the hub empty). A synced item is a
+  // span (not clickable), marked the same.
   const show = (i) => {
     if (!lis.length) return;
+    picked = i;
     if (hub) {
-      const btn = lis[i].querySelector('button');
+      const btn = i >= 0 ? lis[i].querySelector('button') : null;
       const strong = hub.querySelector('strong');
       const p = hub.querySelector('p');
-      if (strong) strong.textContent = btn?.dataset.name ?? '';
-      if (p) p.textContent = lis[i].dataset.text ?? '';
+      if (strong) strong.textContent = i >= 0 ? (btn?.dataset.name ?? '') : '';
+      if (p) p.textContent = i >= 0 ? (lis[i].dataset.text ?? '') : '';
     }
     lis.forEach((li, j) => {
       const target = li.querySelector('.orbit-button');
@@ -148,13 +150,25 @@ const setupOrbit = (root) => {
   cleanup.push(() => clearTimeout(timer));
   if (autoPlay) cleanup.push(watchInView(root, (on) => { inView = on; schedule(); }));
 
-  orbits.set(root, { lis, select });
+  // A click on an item picks it here and clears the picked item in the other Orbits of the same group (the parent: a
+  // stack of planets, one picked at a time).
+  const pick = (i) => {
+    select(i);
+    const group = root.parentElement;
+    if (group) [ ...group.querySelectorAll(':scope > [data-component="orbit"]') ]
+      .filter((other) => other !== root).forEach((other) => orbits.get(other)?.clear());
+  };
+  orbits.set(root, { lis, select, pick, clear: () => show(-1) });
   if (sync) {
     select(clockIndex()); // the clock's pick now (it moves the pointer there and starts the boundaries)
   } else {
-    const picked = Math.max(0, lis.findIndex((li) => li.querySelector('button')?.getAttribute('aria-pressed') === 'true'));
-    active = picked;
-    show(picked);
+    // Only an item the markup marks as picked (aria-pressed) starts picked: a ring of plain items (a planet, an electron)
+    // starts unmarked, and a click on one picks it.
+    const pressed = lis.findIndex((li) => li.querySelector('button')?.getAttribute('aria-pressed') === 'true');
+    if (pressed >= 0) {
+      active = pressed;
+      show(pressed);
+    }
   }
   return () => {
     cleanup.forEach((fn) => fn());
@@ -172,7 +186,7 @@ const setupOrbitItem = (li) => {
   if (!btn || !root) return;
   const onClick = () => {
     const api = orbits.get(root);
-    if (api) api.select(api.lis.indexOf(li));
+    if (api) api.pick(api.lis.indexOf(li));
   };
   btn.addEventListener('click', onClick);
   return () => btn.removeEventListener('click', onClick);

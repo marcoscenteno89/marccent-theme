@@ -211,3 +211,45 @@ test('orbit period: pauses while it is off screen', async ({ page }) => {
   await page.locator('#far-wrap').evaluate((el) => el.scrollIntoView());
   await expect.poll(state, { timeout: 3000 }).toBe('running');
 });
+
+// Planets (the Solar system pattern, docs/PATTERNS.md): each planet is its own Orbit with one item and a hub; a pick names
+// it in its hub (its name, then its fact) and clears the picked item in the other Orbits of the same stack. Two planets are
+// added to the page after load (as the autoPlay test does), so the engine wires them as it would any Orbit from the server.
+test('orbit group: a pick names its planet in its own hub and clears the others in the same stack', async ({ page }) => {
+  await page.goto('/#orbit');
+  await page.evaluate(() => {
+    const planet = (name, fact, angle) => `<div data-component="orbit" data-period="30" class="cq orbit" style="place-self:center;width:60%">`
+      + `<div class="stack square circle orbit-stack"><div class="circle orbit-pointer" style="rotate:0deg"></div><div class="shape-ring orbit-ring"></div>`
+      + `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg"></strong><p></p></div>`
+      + `<ul class="stack w-100 h-100 orbit-list"><li data-component="orbit-item" data-text="${fact}" class="stack orbit-item" `
+      + `style="--item:10cqi;transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">`
+      + `<button data-component="button" data-name="${name}" type="button" class="circle border bg orbit-button" aria-label="${name}" aria-pressed="false" style="color:inherit"></button>`
+      + `</li></ul></div></div>`;
+    const group = document.createElement('section');
+    group.id = 'planets-test';
+    group.className = 'stack square cq';
+    group.innerHTML = planet('Mercury', 'The smallest planet, and the closest to the Sun.', 0)
+      + planet('Venus', 'The hottest planet: its thick clouds trap the heat.', 90);
+    document.querySelector('section[id="orbit"]').after(group);
+  });
+  const mercury = page.locator('#planets-test [data-component="orbit"]').nth(0);
+  const venus = page.locator('#planets-test [data-component="orbit"]').nth(1);
+  const mercuryButton = mercury.locator('[data-component="orbit-item"] button');
+  const venusButton = venus.locator('[data-component="orbit-item"] button');
+
+  // The planets turn all the time, so a mouse click would wait for them to hold still: the click event the engine listens
+  // for is dispatched instead.
+  await mercuryButton.dispatchEvent('click');
+  await expect(mercuryButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(mercury.locator('[aria-live] strong')).toHaveText('Mercury');
+  await expect(mercury.locator('[aria-live] p')).toHaveText('The smallest planet, and the closest to the Sun.');
+
+  await venusButton.dispatchEvent('click');
+  await expect(venusButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(venus.locator('[aria-live] strong')).toHaveText('Venus');
+  await expect(venus.locator('[aria-live] p')).toHaveText('The hottest planet: its thick clouds trap the heat.');
+  // Picking Venus clears Mercury: its button is unmarked and its hub is empty again.
+  await expect(mercuryButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(mercury.locator('[aria-live] strong')).toHaveText('');
+  await expect(mercury.locator('[aria-live] p')).toHaveText('');
+});

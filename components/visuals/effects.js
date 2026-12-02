@@ -15,7 +15,7 @@ import { Store, useStore } from '../../lib/store';
 /* ---------- orbit ---------- */
 
 const localMs = () => Date.now() - new Date().getTimezoneOffset() * 60000; // ms since 1970 in local time
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from '../../core/motion';
 // A tilted Orbit's ring is squashed to this share of its height, then turned (the tilt setting).
 const ORBIT_SQUASH = 0.38;
 
