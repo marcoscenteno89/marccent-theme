@@ -14,6 +14,8 @@ import { toastSI } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { setupClock } from './clock';
+import { setupCounter, setupStopwatch } from './counter';
 import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
@@ -188,6 +190,24 @@ define('consent', watchConsent);
 
 // CountUp: its number counts up from 0 the first time it scrolls into view (core/count-up.js).
 define('count-up', countUp);
+
+// Clock: a live clock, digital, analog or flip (core/clock.js).
+define('clock', setupClock);
+
+// Counter, and a Stopwatch with its own Start / Stop (core/counter.js).
+define('counter', setupCounter);
+define('stopwatch', setupStopwatch);
+
+// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
+// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
+define('blur', (svg) => {
+  const blur = svg.querySelector('feGaussianBlur');
+  if (!blur) return;
+  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
+  const observer = new ResizeObserver(size);
+  observer.observe(svg.parentNode);
+  return () => observer.disconnect();
+});
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));

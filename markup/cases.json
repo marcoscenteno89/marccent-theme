@@ -58,6 +58,25 @@
       }
     }
   ],
+  "cardButton": [
+    {
+      "case": "filled, a link",
+      "fields": {
+        "label": "Book a call",
+        "href": "/contact",
+        "look": "filled"
+      }
+    },
+    {
+      "case": "outlined, with an icon",
+      "fields": {
+        "label": "Read the plan",
+        "href": "/plan",
+        "icon": "file-lines",
+        "look": "outline"
+      }
+    }
+  ],
   "icon": [
     {
       "case": "a solid icon",
@@ -422,6 +441,65 @@
         "title": "You’re in",
         "variant": "ticket",
         "content": "<p>Inside</p>"
+      }
+    }
+  ],
+  "sidebar": [
+    {
+      "case": "a brand and links, one with a dropdown",
+      "fields": {
+        "label": "Docs",
+        "brand": {
+          "name": "Marccent docs",
+          "href": "/docs/"
+        },
+        "items": [
+          {
+            "name": "Getting started",
+            "href": "/docs/start/"
+          },
+          {
+            "name": "Components",
+            "href": "/docs/components/",
+            "children": [
+              {
+                "name": "Button",
+                "href": "/docs/components/button/"
+              },
+              {
+                "name": "Menu",
+                "href": "/docs/components/menu/"
+              }
+            ]
+          },
+          {
+            "name": "Changelog",
+            "href": "/changelog/"
+          }
+        ]
+      }
+    },
+    {
+      "case": "icon links, no brand",
+      "fields": {
+        "label": "App",
+        "items": [
+          {
+            "name": "Home",
+            "href": "/",
+            "icon": "fa-solid fa-house"
+          },
+          {
+            "name": "Messages",
+            "href": "/messages/",
+            "icon": "fa-solid fa-envelope"
+          },
+          {
+            "name": "Settings",
+            "href": "/settings/",
+            "icon": "fa-solid fa-gear"
+          }
+        ]
       }
     }
   ],
