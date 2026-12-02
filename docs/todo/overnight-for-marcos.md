@@ -51,6 +51,8 @@ The merge tool was denied by the auto-mode check, so these are not merged. Each 
 
 - **Todo (2026-12-02):** the OrbitClock pattern's time text is blank in html until a vanilla Clock exists: #348, which PR #283 provides (open, not merged). Both are in 1.0. Check the pattern on the cases page after #283 merges.
 
+- **Todo (2026-12-02): planet names and facts.** A click on a planet showed its name and fact before the rebuild. In #349 nothing shows. Marcos's recommendation: a tooltip or popover on the planet button, which needs no link between the separate Orbits. Note (Claude): the planned fix is a centre readout (aria-live), filled by one `orbit:pick` event listener on the solar-system pattern's container, with a native popover per planet as the fallback. That readout needs the Orbits to talk to each other, which Marcos said is more work. Marcos decides which to build in #349; Marcos is doing it with Code.
+
 **Claimed by Marcos (2026-12-01):** Orbit and SolarSystem (#192, #270, #341). Agents leave them alone.
 
 Give to: Marcos (merge the six, or give the merge permission back; #292 is already approved by his message).
