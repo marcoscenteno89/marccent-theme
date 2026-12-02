@@ -5,6 +5,12 @@ README (Versions → What a version promises).
 
 ## Unreleased
 
+### Added
+- Orbit `period` (#270; settings version 4): seconds per full turn. Above 0 the ring turns on its own, smoothly (Web
+  Animations API, as Spins), each item's face upright; it pauses on hover, focus and off screen and stays still for
+  reduced motion. `direction` (1, or -1 for counter-clockwise). The default 0 is still, so existing Orbits don't change.
+  With `period`, `autoPlay` is not used; a pick only marks and shows the item (the pointer doesn't move).
+
 ## 1.0.0-rc.26
 
 ### Added
