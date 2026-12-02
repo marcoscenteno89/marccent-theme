@@ -5,7 +5,7 @@ import { watchInView } from './in-view';
  * a full turn every data-lap seconds, starting at data-from degrees, clockwise (data-direction="1") or back
  * (data-direction="-1": a child that turns back as its parent turns stays upright). They all wait while the pointer is
  * over the box or focus is inside it (pause: false keeps them going), only move while on screen (watchInView), and hold
- * still for visitors who ask for reduced motion. The plain-JS twin of effects.js's Spins (Atom, SolarSystem).
+ * still for visitors who ask for reduced motion. The plain-JS spin of the Atom (its electrons' arms; effects.js's Atom calls it too).
  */
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

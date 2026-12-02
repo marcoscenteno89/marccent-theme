@@ -204,6 +204,42 @@ last line.
 
 Markup: [call-bar.html](https://github.com/marcoscenteno89/marccent-patterns/blob/main/patterns/call-bar.html) (marccent-patterns).
 
+## Orbit clock
+
+A clock in three rings, each synced to the clock so it never drifts: the hours outside (12 numbers, the current hour
+lit), the minutes and seconds inside, each with its pointer as a hand, and the time on a panel in the middle. Synced
+rings are displays: their items are not buttons and can't be clicked. Built on Orbit's `sync` (core/orbit.js).
+
+- **Parts:** a Stack (`stack square cq`) holding, back to front: an Orbit for the hours (`sync`, `autoPlay`,
+  `interval` 3600000, `startAngle` -90 so 12 is at the top, `hub` false, 12 Orbit items, each a numbered span), an
+  Orbit for the minutes and one for the seconds (`sync`, `autoPlay`, `positions` 60, `startAngle` -90, `interval`
+  60000 and 1000, their rings at 72% and 50% of the box, `--wedge` 10deg and 6deg for the hands); then a panel (`bg
+  border round shadow-sm pad-sm`) with a Clock.
+- **Admin data:** none.
+- **Built in:** wp: a block pattern of Marccent blocks (Orbit, Clock); html: its markup, once the Clock has a vanilla
+  port (the time is blank until then: the Clock has no vanilla engine yet, #348).
+
+Markup: [orbit-clock.html](https://github.com/marcoscenteno89/marccent-patterns/blob/main/patterns/orbit-clock.html) (marccent-patterns).
+
+## Solar system
+
+The Sun in the middle and eight planets, each going round its own track at its own speed: one Orbit per planet, with
+`period` (seconds per turn: Mercury 5, Neptune 131, the rest slower by the square root of their orbital period). A
+click on a planet picks it (the Orbit's pick: its outline in the theme gradient); the rings pause on hover and focus,
+and stay still for reduced motion.
+
+- **Parts:** a Stack (`stack square cq`) holding, back to front: the Sun (a `circle bg-gradient pe-none`, in the
+  middle, so the planets pass over it), then one Orbit per planet: `period`, `--orbit-radius` 50cqi (the track is the
+  Orbit's full box), its width twice its track's radius (a percentage of the Stack), `--pointer` transparent (no
+  wedge), `hub` false, and one Orbit item: the planet, a button (`circle orbit-button`, `--item` its size, `aria-label`
+  and `data-name` its name, `data-text` its fact). Saturn's ring is a shape-ring inside its planet.
+- **Admin data:** none.
+- **Built in:** wp: a block pattern of Marccent blocks (Orbit, one per planet); html: its markup. Its facts are kept
+  in `data-text`, shown only by an Orbit with a hub, which these don't have (one hub per planet would overlap in the
+  middle).
+
+Markup: [solar-system.html](https://github.com/marcoscenteno89/marccent-patterns/blob/main/patterns/solar-system.html) (marccent-patterns).
+
 ## To check: components that may be patterns (TICKETS.md T-033)
 
 The audit of 2026-11-09 (every component in `markup/settings.json`): these only arrange other components and classes.

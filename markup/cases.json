@@ -949,6 +949,41 @@
           }
         ]
       }
+    },
+    {
+      "case": "synced to the clock, a tick every second",
+      "fields": {
+        "sync": true,
+        "autoPlay": true,
+        "interval": 1000,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "a clock's minutes: sixty positions, synced, from 12 o'clock",
+      "fields": {
+        "positions": 60,
+        "startAngle": -90,
+        "sync": true,
+        "autoPlay": true,
+        "interval": 60000
+      }
     }
   ],
   "parallax": [
@@ -1375,12 +1410,6 @@
       "fields": {
         "speed": 3
       }
-    }
-  ],
-  "solarSystem": [
-    {
-      "case": "the sun and eight planets",
-      "fields": {}
     }
   ],
   "cardFan": [

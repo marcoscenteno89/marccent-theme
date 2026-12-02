@@ -19,7 +19,6 @@ import { radialMenu } from './radial';
 import { spin } from './spins';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
-import { setupSolarSystem } from './solar-system';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -216,9 +215,6 @@ define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 
 // Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
 define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
-
-// SolarSystem: the planets spin and a click names one (core/solar-system.js).
-define('solar-system', setupSolarSystem);
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into

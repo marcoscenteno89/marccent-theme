@@ -45,7 +45,7 @@ master on 2026-12-01). Column "Task" is the task that writes the vanilla twin. "
 | components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js | 018 | |
 | components/visuals/canvas.js, canvas-scanner.js, animations.js | 019 | core/canvas-background.js exists: check |
 | components/pause-offscreen.js | 019 | core/offscreen.js exists: check |
-| components/visuals/effects.js (Countdown, Parallax, Atom, SolarSystem) | 020 | |
+| components/visuals/effects.js (Countdown, Parallax, Atom) | 020 | |
 | components/ui/code.js, consent.js, modal.js, popover.js | 021 | core twin exists (define). Check and delete. |
 | components/widgets/divider.js, map.js, sidebar.js | 021 | core twin exists. Check and delete. |
 | lib/store.js, context.js, close-menus.js, scrolled.js, in-view.js, media.js, link.js, inverse-mode.js | 021 | shared helpers that import React. Rewrite as plain JS or delete with their last user. |
