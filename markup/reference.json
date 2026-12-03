@@ -909,6 +909,33 @@
       "html": "<nav data-component=\"dock\" aria-label=\"Dock\" class=\"d-grid w-max justify-self-center pad-xs bg border pill shadow\"><ul class=\"dock-items list-plain d-grid auto-cols items-end gap-xs\"><li data-component=\"dock-item\"><a href=\"/\" class=\"dock-item btn-plain bg-muted circle col-center\" aria-label=\"Home\" id=\"id-1-anchor\" aria-describedby=\"id-1\"><i data-component=\"icon\" class=\"fa-solid fa-house\" aria-hidden=\"true\"></i></a><div id=\"id-1\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow-sm\">Home</div></li><li data-component=\"dock-item\"><a href=\"mailto:hello@example.com\" class=\"dock-item btn-plain bg-muted circle col-center\" aria-label=\"Email\" id=\"id-2-anchor\" aria-describedby=\"id-2\"><i data-component=\"icon\" class=\"fa-solid fa-envelope\" aria-hidden=\"true\"></i></a><div id=\"id-2\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow-sm\">Email</div></li><li data-component=\"dock-item\"><a href=\"https://github.com\" class=\"dock-item btn-plain bg-muted circle col-center\" aria-label=\"GitHub\" target=\"_blank\" rel=\"noopener noreferrer\" id=\"id-3-anchor\" aria-describedby=\"id-3\"><i data-component=\"icon\" class=\"fa-brands fa-github\" aria-hidden=\"true\"></i></a><div id=\"id-3\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow-sm\">GitHub</div></li></ul></nav>"
     }
   ],
+  "nav": [
+    {
+      "case": "a site's links as icons, one external",
+      "fields": {
+        "label": "Site",
+        "items": [
+          {
+            "icon": "house",
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "icon": "wrench",
+            "label": "Services",
+            "href": "/services/"
+          },
+          {
+            "icon": "fa-brands fa-github",
+            "label": "GitHub",
+            "href": "https://github.com",
+            "external": true
+          }
+        ]
+      },
+      "html": "<nav data-component=\"dock\" aria-label=\"Site\" class=\"d-grid w-max justify-self-center pad-xs bg border pill shadow\"><ul class=\"dock-items list-plain d-grid auto-cols items-end gap-xs\"><li data-component=\"dock-item\"><a href=\"/\" class=\"dock-item btn-plain bg-muted circle col-center\" aria-label=\"Home\" id=\"id-1-anchor\" aria-describedby=\"id-1\"><i data-component=\"icon\" class=\"fa-solid fa-house\" aria-hidden=\"true\"></i></a><div id=\"id-1\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow-sm\">Home</div></li><li data-component=\"dock-item\"><a href=\"/services/\" class=\"dock-item btn-plain bg-muted circle col-center\" aria-label=\"Services\" id=\"id-2-anchor\" aria-describedby=\"id-2\"><i data-component=\"icon\" class=\"fa-solid fa-wrench\" aria-hidden=\"true\"></i></a><div id=\"id-2\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow-sm\">Services</div></li><li data-component=\"dock-item\"><a href=\"https://github.com\" class=\"dock-item btn-plain bg-muted circle col-center\" aria-label=\"GitHub\" target=\"_blank\" rel=\"noopener noreferrer\" id=\"id-3-anchor\" aria-describedby=\"id-3\"><i data-component=\"icon\" class=\"fa-brands fa-github\" aria-hidden=\"true\"></i></a><div id=\"id-3\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow-sm\">GitHub</div></li></ul></nav>"
+    }
+  ],
   "expandButton": [
     {
       "case": "an icon that opens",

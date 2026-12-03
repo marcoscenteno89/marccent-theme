@@ -177,6 +177,8 @@ const RENDER = {
   marquee: (f) => h(Marquee, { duration: f.duration, reverse: f.reverse, label: f.label || undefined, className: f.classes || undefined }, html(f.content)),
   divider: (f) => h(Divider, { shape: f.shape, edge: f.edge, size: f.size, motion: f.motion || undefined, scroll: f.scroll || undefined, flip: f.flip }),
   dock: (f) => h(Dock, { label: f.label }, f.items.map((item) => h(DockItem, { key: item.label, ...item }))),
+  // The nav widget (components/widgets/nav.js) as a site's nav: a Dock, the one of its widgets that is a row of links.
+  nav: (f) => h(Dock, { label: f.label }, f.items.map((item) => h(DockItem, { key: item.label, ...item }))),
   expandButton: (f) => h(ExpandButton, { icon: f.icon, label: f.label }, html(f.content)),
   field: (f) => h(Field, { name: f.name, label: f.label, type: f.type, required: f.required, as: f.as || undefined }),
   fileDrop: (f) => h(FileDrop, { name: f.name, label: f.label, hint: f.hint, accept: f.accept, multiple: f.multiple }),
