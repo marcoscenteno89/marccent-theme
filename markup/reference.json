@@ -688,9 +688,10 @@
     {
       "case": "a filter",
       "fields": {
-        "id": "goo-filter"
+        "id": "goo-filter",
+        "content": "<div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div>"
       },
-      "html": "<svg data-component=\"blur\" class=\"d-none\"><defs><filter id=\"goo-filter\"><feGaussianBlur in=\"SourceGraphic\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" result=\"filter\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"filter\" operator=\"atop\"></feComposite></filter></defs></svg>"
+      "html": "<div><svg data-component=\"blur\" class=\"d-none\"><defs><filter id=\"goo-filter\"><feGaussianBlur in=\"SourceGraphic\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" result=\"filter\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"filter\" operator=\"atop\"></feComposite></filter></defs></svg><div style=\"filter:url(#goo-filter)\"><div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div></div></div>"
     }
   ],
   "board": [
