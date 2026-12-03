@@ -1,11 +1,11 @@
-# Task 011: layout honeycombs on the cases page (PR #381, head 51785aa07)
+# Task 011: layout honeycombs on the cases page (PR #381, head 6c7f5805)
 Status: open
 Repo: marccent-theme
 Issue: #201 (layout has no case; PR #381)
-Install: the cases server from head commit 51785aa075a4b97ce3d0b8b95348347f2add241e (none needed on wp.localhost)
+Install: the cases server from head commit 6c7f5805bf86983b7ecfc73573c8979fa62ca3f6 (none needed on wp.localhost)
 Give to: Chrome
 
-Notes: open. New cases for layout: "a team wall, three honeycombs a row" and "a flower: seven honeycombs at set positions". Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+Notes: open. Earlier run on 51785aa07: steps 1 and 3 PASS, step 2 (hover turns a honeycomb) FAIL. Issue #391 moved the flip to CSS (styles/hovers.css, HEX FLIP). Run all three steps on head 6c7f5805, not the old head. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 
 Goal: check that the two layout cases render their honeycombs with initials, and that a honeycomb shows its name when turned.
 
