@@ -155,7 +155,8 @@ const RENDER = {
   // The canvas animation element: no React component, the attributes are the contract (visuals/canvas-scanner.js).
   animation: (f) => h('div', { 'data-component': 'animation', 'data-name': f.name, 'data-frame-rate': f.frameRate, 'data-colors': f.colors || undefined,
     className: f.classes || undefined }),
-  blur: (f) => h(Blur, { id: f.id }),
+  // The filter, then the shapes it melts: the content goes in the element that uses the filter (filter: url(#id)).
+  blur: (f) => h('div', null, h(Blur, { id: f.id }), h('div', { style: { filter: `url(#${f.id})` } }, html(f.content))),
   board: (f) => h(Board, { grid: new BoardGrid(f.rows, f.cols, () => ({})), gap: f.gap },
     (cell, i) => h('button', { key: i, type: 'button', className: 'btn-plain square bg border', 'aria-label': `Cell ${i + 1}` })),
   carousel: (f) => h(Carousel, { slideWidth: f.slideWidth, label: f.label }, f.slides.map((t, i) => h('div', { key: i, className: 'bg border round pad' }, t))),

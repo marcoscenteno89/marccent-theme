@@ -646,7 +646,8 @@
     {
       "case": "a filter",
       "fields": {
-        "id": "goo-filter"
+        "id": "goo-filter",
+        "content": "<div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div>"
       }
     }
   ],
