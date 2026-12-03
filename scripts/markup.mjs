@@ -167,7 +167,8 @@ const RENDER = {
     const pager = usePager();
     return h(Fragment, null,
       h(Swiper, { ...pager.swiperProps, slidesPerView: 'auto', spaceBetween: 24, className: 'w-100', style: { paddingBlock: 'var(--space) 2.25rem' } },
-        slides.map((t, i) => h(SwiperSlide, { key: i, style: { width: '17rem', height: 'auto' } }, h('div', { className: 'bg border round pad' }, t)))),
+        // Wider than the cases row, so the track has at least two pages (#389).
+        slides.map((t, i) => h(SwiperSlide, { key: i, style: { width: '30rem', height: 'auto' } }, h('div', { className: 'bg border round pad' }, t)))),
       h(SliderPager, { pager, compact }));
   }, { compact: f.compact || undefined, slides: f.slides }),
   clock: (f) => h(Clock, { face: f.face, format: f.format }),
