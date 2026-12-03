@@ -185,6 +185,18 @@ Chrome is the browser verifier for the cases-page checks of a PR, as well as for
 - **A PASS counts only on its SHA.** If the head changes, the PASS is void until run again.
 - **Merge:** the gate still applies (AGENTS.md, "Merging"). Hub merges one PR per call, after CI is green and the PASS is on the head.
 
+## Idle agents: work on after-freeze issues (Marcos, 2026-12-03)
+
+When an agent slot is waiting or idle, it may take work from issues due after the freeze, under these rules:
+
+1. **In-freeze core work comes first.** Any eligible core task (a `bug`, `ticket` or freeze-scope issue in the 1.0 milestone, with no open PR on it) is always given to a slot before after-freeze work.
+2. **Only when no eligible core task remains.** After-freeze work is written as a docs plan, or as a **draft PR** on a branch, labeled `after freeze`. It is never merged before the unfreeze (1.0 released). At the unfreeze, the branch is rebased on master, then the gate applies as usual.
+3. **Never downstream of open core.** An after-freeze item that depends on an open core task (PRODUCT-LINE.md section 4.4, core first) waits until that task is merged.
+4. **Same guard rails as any agent.** One agent per worktree and per PR; never merge; never force-push; no model name in a commit or PR; a PR says what it closes, or that it does not close anything.
+5. **Hub's hourly report** names idle slots and the next after-freeze candidate, under the rules above.
+
+The `after freeze` label is created in marccent-theme before the first draft PR uses it. It is a label only: it does not change the 1.0 milestone or the `after 1.0` label, which still marks an issue as after the release.
+
 ## Open questions for Marcos (not settled by these rules)
 
 1. **Which projects are active?** Working answer (Hub's, from project memory of Marcos's 2026-11-10 decision; Marcos may override): **only marccent-theme and the WordPress side are active**: marccent-wp, marccent-blocks and marccent-content, with marccent-patterns and marccent-kits as they feed the WordPress site. django-marccent, marccent.com and the HTML site wait. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
