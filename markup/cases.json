@@ -675,6 +675,30 @@
       }
     }
   ],
+  "sliderPager": [
+    {
+      "case": "in a bar",
+      "fields": {
+        "compact": false,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    },
+    {
+      "case": "compact",
+      "fields": {
+        "compact": true,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    }
+  ],
   "clock": [
     {
       "case": "the default format",
