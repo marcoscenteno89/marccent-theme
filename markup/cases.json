@@ -850,6 +850,32 @@
       }
     }
   ],
+  "nav": [
+    {
+      "case": "a site's links as icons, one external",
+      "fields": {
+        "label": "Site",
+        "items": [
+          {
+            "icon": "house",
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "icon": "wrench",
+            "label": "Services",
+            "href": "/services/"
+          },
+          {
+            "icon": "fa-brands fa-github",
+            "label": "GitHub",
+            "href": "https://github.com",
+            "external": true
+          }
+        ]
+      }
+    }
+  ],
   "expandButton": [
     {
       "case": "an icon that opens",
