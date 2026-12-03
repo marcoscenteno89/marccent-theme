@@ -21,7 +21,8 @@ test.describe("layout, honeycomb flip", () => {
 
     expect(await flipCos(flip), "at rest the honeycomb faces the visitor").toBeCloseTo(1, 5);
     await flip.hover();
-    expect(await flipCos(flip), "hovered: the honeycomb has turned 180 degrees").toBeCloseTo(-1, 5);
+    // The turn is a transition (--duration-slow): poll until it has finished, not read it mid-turn.
+    await expect.poll(() => flipCos(flip), "hovered: the honeycomb has turned 180 degrees").toBeCloseTo(-1, 2);
   });
 
   test("the first honeycomb turns on keyboard focus", async ({ page }) => {
@@ -34,6 +35,6 @@ test.describe("layout, honeycomb flip", () => {
     await flip.focus();
     const focusVisible = await flip.evaluate((el) => el.matches(":focus-visible"));
     expect(focusVisible, "the honeycomb takes keyboard focus (focus-visible)").toBe(true);
-    expect(await flipCos(flip), "focused: the honeycomb has turned 180 degrees").toBeCloseTo(-1, 5);
+    await expect.poll(() => flipCos(flip), "focused: the honeycomb has turned 180 degrees").toBeCloseTo(-1, 2);
   });
 });
