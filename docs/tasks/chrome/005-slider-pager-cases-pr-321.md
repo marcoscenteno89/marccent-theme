@@ -1,11 +1,11 @@
-# Task 005: slider pager on the cases page (PR #321, head 71a78f9ca)
-Status: blocked
+# Task 005: slider pager on the cases page (PR #321, head 7da7a726)
+Status: open
 Repo: marccent-theme
 Issue: #204 (no case for slider-pager); #319 (task 026); #389 (the case gives one page, so Next does nothing)
-Install: the cases server from head commit 71a78f9ca8535d8e7cf02ac78ce520916b1c5dcb (none needed on wp.localhost)
-Give to: Code in marccent-theme (issue #389, branch claude/026-slider-pager), then Marcos
+Install: the cases server from head commit 7da7a72652bdb4cb5a4d1c073f572f3fe0a945cc (none needed on wp.localhost)
+Give to: Chrome
 
-Notes: blocked. Chrome ran this task on 71a78f9ca and got FAIL: the count read "1 / 1" and Next did not move. The cause is the case, not the pager logic: the three one-word slides fit the cases-page row, so the pager has one position. Issue #389 tracks the fix. Chrome does not run this task again until Hub sets Status to open and gives a new head in the Install line. Until then, do not start it; if Marcos gives you this file, report `BLOCKED | waiting on #389` and stop.
+Notes: open. Issue #389 fixed the case: the slides are 30rem wide, so the track has more than one page. The head 7da7a726 is the one to run. Earlier runs on 71a78f9ca (FAIL, "1 / 1") do not count for this head. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 
 Goal: check the new plain-JS slider pager on the cases page: its count, and its previous and next buttons.
 
@@ -25,7 +25,7 @@ Goal: check the new plain-JS slider pager on the cases page: its count, and its 
 
 ## Pass when
 
-These apply only once the fixed case shows two or more pages (the count's second number is 2 or more). On the head in the Install line, the count reads "1 / 1" and that is not a pass.
+The fixed case has three slides at 30rem each, so the count's second number should be 2 or more. If it reads "1 / 1", that is a FAIL of the case, report it as such.
 
 1. The count text shows a position (for example "1 / 3"), and the next button is enabled.
 2. The count text moves forward by one.
