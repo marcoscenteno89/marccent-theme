@@ -1,14 +1,11 @@
 # Task 005: slider pager on the cases page (PR #321, head 71a78f9ca)
-Status: open
+Status: blocked
 Repo: marccent-theme
-Issue: #204 (no case for slider-pager); #319 (task 026)
+Issue: #204 (no case for slider-pager); #319 (task 026); #389 (the case gives one page, so Next does nothing)
 Install: the cases server from head commit 71a78f9ca8535d8e7cf02ac78ce520916b1c5dcb (none needed on wp.localhost)
-Give to: Chrome
+Give to: Code in marccent-theme (issue #389, branch claude/026-slider-pager), then Marcos
 
-Notes: open. Check the slider pager cases: sliderPager "in a bar" and "compact". Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
-
-
-Notes: blocked. PR #321 has a merge conflict with master at de31104, so its head is not final. Hub sets this to `open` and writes the final head in the Install line once the conflict is fixed and the head is reviewed. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+Notes: blocked. Chrome ran this task on 71a78f9ca and got FAIL: the count read "1 / 1" and Next did not move. The cause is the case, not the pager logic: the three one-word slides fit the cases-page row, so the pager has one position. Issue #389 tracks the fix. Chrome does not run this task again until Hub sets Status to open and gives a new head in the Install line. Until then, do not start it; if Marcos gives you this file, report `BLOCKED | waiting on #389` and stop.
 
 Goal: check the new plain-JS slider pager on the cases page: its count, and its previous and next buttons.
 
@@ -27,6 +24,8 @@ Goal: check the new plain-JS slider pager on the cases page: its count, and its 
 5. Open the browser console on the page. Look for errors.
 
 ## Pass when
+
+These apply only once the fixed case shows two or more pages (the count's second number is 2 or more). On the head in the Install line, the count reads "1 / 1" and that is not a pass.
 
 1. The count text shows a position (for example "1 / 3"), and the next button is enabled.
 2. The count text moves forward by one.
