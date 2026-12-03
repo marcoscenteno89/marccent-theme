@@ -1,8 +1,8 @@
-# Task 005: slider pager on the cases page (PR #321, head 8e0097526)
+# Task 005: slider pager on the cases page (PR #321, head 71a78f9ca)
 Status: open
 Repo: marccent-theme
 Issue: #204 (no case for slider-pager); #319 (task 026)
-Install: the cases server from head commit 8e009752611f9fdfc02acd82ed16eeb2b87212f2 (none needed on wp.localhost)
+Install: the cases server from head commit 71a78f9ca8535d8e7cf02ac78ce520916b1c5dcb (none needed on wp.localhost)
 Give to: Chrome
 
 Notes: open. Check the slider pager cases: sliderPager "in a bar" and "compact". Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
