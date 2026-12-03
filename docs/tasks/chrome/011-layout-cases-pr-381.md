@@ -1,0 +1,42 @@
+# Task 011: layout honeycombs on the cases page (PR #381, head 51785aa07)
+Status: open
+Repo: marccent-theme
+Issue: #201 (layout has no case; PR #381)
+Install: the cases server from head commit 51785aa075a4b97ce3d0b8b95348347f2add241e (none needed on wp.localhost)
+Give to: Chrome
+
+Notes: open. New cases for layout: "a team wall, three honeycombs a row" and "a flower: seven honeycombs at set positions". Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+
+Goal: check that the two layout cases render their honeycombs with initials, and that a honeycomb shows its name when turned.
+
+## Where
+
+- http://localhost:<port>/#layout
+
+`<port>` is the port Marcos gives you. Use a real Chrome window, not the pane.
+
+## Steps
+
+1. On `#layout`, look at both cases. Count the honeycombs in each, and write down the initials you see.
+2. Move the pointer over one honeycomb in the first case. Write down whether it turns and shows a name, and which name.
+3. Open the browser console, reload the page, then look for errors. Report whether the console was open during the reload.
+
+## Pass when
+
+1. The first case shows five honeycombs in three columns; the second shows seven, in the flower's positions. Each shows initials.
+2. Hover (or focus) turns a honeycomb and shows its name.
+3. No console errors appear during the reload, apart from a favicon 404.
+
+## Fail when
+
+1. A case shows only a grey loading placeholder, is blank, or has the wrong number of honeycombs.
+2. A honeycomb does not turn, or shows no name when turned.
+3. Any console error appears during the reload, other than a favicon 404.
+
+## Not known
+
+- The exact turn style and timing: report what you see; no PASS or FAIL for style.
+
+## Report to
+
+Marcos. Always.
