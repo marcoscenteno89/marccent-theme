@@ -15,6 +15,7 @@ import { toastSI } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { calendar } from './calendar';
 import { setupClock } from './clock';
 import { setupCounter, setupStopwatch } from './counter';
 import './forms'; // Form and StepForm: define() in core/forms.js
@@ -106,6 +107,9 @@ define('tooltip', (tip) => {
   trigger.removeAttribute('title');
   return tooltip(tip, trigger, { side: tip.dataset.placement, interactive: tip.classList.contains('tooltip-card') });
 });
+
+// Calendar: the month grid in its element (core/calendar.js); data-mode, data-week-start… are its options.
+define('calendar', (el) => calendar(el));
 
 // Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
 define('orbit', setupOrbit);
