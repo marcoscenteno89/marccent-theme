@@ -4,6 +4,7 @@
 // use it. The styles are all loaded (styles/designs.css); the one in use is data-design on <html> (core.js), or on an
 // element with a style of its own (a theme editor scoped to it).
 import { withTheme } from './hoc';
+import '../../styles/components/theme-editor.css';
 import { ToggleButton } from '../ui/toggle-button';
 import { ExpandButton } from '../ui/expand-button';
 import { Carousel } from '../widgets/carousel';
@@ -21,7 +22,7 @@ const Select = ({ theme, update, className }) => {
   return (
     <ExpandButton data-name="design-style" icon="swatchbook" label="Design Style" className={className}>
       <select aria-label="Design Style" value={current} onChange={(e) => update({ design: e.target.value })}
-        style={{ background: 'none', border: 0, color: 'inherit', font: 'inherit', cursor: 'pointer' }}>
+        className="theme-design-select">
         {/* The list in the page's colors: the select's inherited light text would otherwise sit on a white list. */}
         {OPTIONS.map(d => <option key={d.id} value={d.id} style={{ color: 'var(--body-color)', background: 'var(--body-bg)' }}>{d.title}</option>)}
       </select>
@@ -35,11 +36,10 @@ const Select = ({ theme, update, className }) => {
 // (written for a [data-theme] inside it) apply and the text takes them (color: --body-color).
 const DesignCard = ({ design, active, dark, use }) => (
   <div data-component="design-card" data-design={design.id} className="grid h-100">
-    <article data-theme={dark ? 'dark' : 'light'} className="bg border round shadow pad-sm grid cols-1 gap-sm h-100 hover-holographic"
-      style={{ gridTemplateRows: 'auto 1fr auto', color: 'var(--body-color)' }}>
+    <article data-theme={dark ? 'dark' : 'light'} className="bg border round shadow pad-sm grid cols-1 gap-sm h-100 hover-holographic theme-design-card"
+      style={{ color: 'var(--body-color)' }}>
       <h4 className="h6">{design.title}</h4>
-      <p className="fs-sm opacity-75 self-start" title={design.description}
-        style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+      <p className="fs-sm opacity-75 self-start theme-design-text" title={design.description}>
         {design.description}
       </p>
       <ToggleButton icon="swatchbook" activeIcon="check" activeLabel="In use" className={active ? 'success w-100' : 'primary w-100'}

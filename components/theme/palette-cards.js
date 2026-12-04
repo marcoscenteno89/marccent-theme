@@ -10,6 +10,7 @@ import { ToggleButton } from '../ui/toggle-button';
 import { Icon } from '../ui/icon';
 import { Carousel } from '../widgets/carousel';
 import { withTheme } from "./hoc";
+import '../../styles/components/theme-editor.css';
 
 const Palettes = (props) => {
   const [ modal, setModal ] = useState(false);
@@ -70,14 +71,14 @@ const ThemeCard = (props) => {
   const bg = `linear-gradient(to bottom, ${data.primary.hex}, ${data.secondary.hex})`;
   const colors = [ { name: 'primary', hex: data.primary.hex }, { name: 'secondary', hex: data.secondary.hex } ];
   return (
-    <div data-component="palette-card" className="bg border round shadow grid cols-1 gap-0 h-100 overflow-hidden hover-holographic" style={{ gridTemplateRows: '1fr auto' }}>
-      <div className="w-100" style={{ aspectRatio: '2 / 1', backgroundImage: bg }} role="img" aria-label={`palette ${id} colors`} />
+    <div data-component="palette-card" className="bg border round shadow grid cols-1 gap-0 h-100 overflow-hidden hover-holographic theme-palette-card">
+      <div className="w-100 theme-palette-gradient" style={{ backgroundImage: bg }} role="img" aria-label={`palette ${id} colors`} />
       {/* The colors, then the buttons under them: side by side they're wider than an 11rem slide. */}
       <div className="pad-sm grid cols-1 gap-sm">
         <ul className="grid cols-1 text-uppercase" style={{ '--gap': 'var(--space-xs)', fontSize: 'var(--text-xs)' }}>
           {colors.map(c => (
             <li key={c.name} className="grid auto-cols items-center gap-sm" title={c.name}>
-              <span className="circle" style={{ width: '1em', aspectRatio: 1, backgroundColor: c.hex }} />
+              <span className="circle theme-palette-dot" style={{ backgroundColor: c.hex }} />
               {c.hex}
             </li>
           ))}
