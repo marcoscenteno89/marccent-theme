@@ -5,6 +5,7 @@
 import { ModeToggle, GlassToggle, ThemeReset } from './toggles';
 import { PaletteSwatches } from './palette-swatches';
 import { DesignSelect } from './designs';
+import '../../styles/components/theme-editor.css';
 
 /**
  * MiniThemeEditor: just the row of controls, so it fits anywhere: under a section, in a header, beside a page's own
@@ -25,9 +26,9 @@ const MiniThemeEditor = ({ scope }) => {
 
   return (
     // design | mode | glass | palette squares | reset. A tighter gap than usual, so the row fits beside text.
-    <div data-component="mini-theme-editor" data-scope={scope} className="grid items-center" role="group"
+    <div data-component="mini-theme-editor" data-scope={scope} className="grid items-center mini-theme-editor" role="group"
       aria-label={site ? 'Site theme' : 'Section theme'}
-      style={{ '--gap': 'var(--space-xs)', gridTemplateColumns: 'auto auto auto minmax(min-content, max-content) auto' }}
+      style={{ '--gap': 'var(--space-xs)' }}
       onPointerEnter={() => mark(true)} onPointerLeave={() => mark(false)}>
       <DesignSelect scope={scope} />
       <ModeToggle scope={scope} className="hover-expand" />
