@@ -7,6 +7,7 @@ The one home for the product line's rules. The other projects keep none of their
 - [WORKING.md](WORKING.md): how Claude works in every project; each project's `CLAUDE.md` imports it and names
   only its issue label, so a change to how Claude works is one edit here.
 - [PRODUCT-LINE.md](PRODUCT-LINE.md): the rules (stages, the freeze, components, settings, issues, how Claude works).
+- [PRIORITY.md](PRIORITY.md): the order the agent queue takes issues in (the 1.0 work first, then the rest).
 - [TICKETS.md](TICKETS.md): the old ticket IDs (T-, B-, P-) and the issues they became, and the tickets done before.
 - [PATTERNS.md](PATTERNS.md): the patterns, with their parts; their markup is in marccent-patterns.
 - [KITS.md](KITS.md): the kits, their file and their check; the kits themselves are in marccent-kits.
