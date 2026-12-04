@@ -185,6 +185,8 @@ const RENDER = {
   form: (f) => h(Form, { onSubmit: () => {}, submitLabel: f.submitLabel }, f.fields.map((x) => h(Field, { key: x.name, ...x }))),
   goo: () => h(Goo),
   hexFlip: (f) => h(HexFlip, { front: f.front, back: f.back, label: f.label }),
+  // The layout file as a page uses it: a HexGrid of HexFlip people (a team wall).
+  layout: (f) => h(HexGrid, { perRow: f.perRow }, f.people.map((person) => h(HexFlip, { key: person.label, front: person.front, back: person.back, label: person.label }))),
   hexGrid: (f) => h(HexGrid, { perRow: f.perRow }, f.cells.map((t, i) => h('div', { key: i, className: 'shape-hexagon bg-gradient col-center' }, t))),
   linkPreview: (f) => h(LinkPreview, { title: f.title, text: f.text, side: f.side }, h('a', { href: f.href }, f.link)),
   loading: (f) => h(Loading, { require: [ null ], kind: f.kind }),

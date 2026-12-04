@@ -1221,6 +1221,36 @@
       }
     }
   ],
+  "layout": [
+    {
+      "case": "a team wall, four people, three a row",
+      "fields": {
+        "perRow": 3,
+        "people": [
+          {
+            "front": "AH",
+            "back": "Ava Hansen, Owner",
+            "label": "Ava Hansen, Owner"
+          },
+          {
+            "front": "BO",
+            "back": "Ben Okafor, Builder",
+            "label": "Ben Okafor, Builder"
+          },
+          {
+            "front": "CR",
+            "back": "Chloe Ruiz, Designer",
+            "label": "Chloe Ruiz, Designer"
+          },
+          {
+            "front": "DL",
+            "back": "Dev Lal, Engineer",
+            "label": "Dev Lal, Engineer"
+          }
+        ]
+      }
+    }
+  ],
   "statCard": [
     {
       "case": "a progress ring",
