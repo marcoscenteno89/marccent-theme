@@ -215,9 +215,13 @@ const RENDER = {
   typeset: (f) => h(Typeset, { as: f.as }, f.text),
 };
 
+// The components pass popoverTarget (React's name for the prop; React would warn on popovertarget). Server rendering writes
+// that name as it is, so it's put back as the HTML attribute, popovertarget, which is what a page carries.
+const POPOVER_TARGET = / popoverTarget=/g;
+
 const render = (name, fields) => {
   pieces = [];
-  const markup = renderToStaticMarkup(RENDER[name](fields)).replace(PRELOADS, '');
+  const markup = renderToStaticMarkup(RENDER[name](fields)).replace(PRELOADS, '').replace(POPOVER_TARGET, ' popovertarget=');
   return ids(markup).replace(TOKENS, (_, i) => pieces[i]);
 };
 
