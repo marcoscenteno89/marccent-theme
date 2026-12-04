@@ -10,8 +10,8 @@
  * 4.5); the patterns and variants still listed are reported, waiting to leave.
  *
  * Admin: every kind of admin data a component needs (markup/settings.json) is one of outputs.json's kinds, and every
- * output with an admin says which of its tools provides each kind. Fails on a kind that isn't defined; reports (and
- * with --strict fails on) a kind an admin output has no tool for yet, and components whose settings aren't written.
+ * CMS Output says which of its tools provides each kind. Fails on a kind that isn't defined; reports (and
+ * with --strict fails on) a kind a CMS Output has no tool for yet, and components whose settings aren't written.
  *
  * Sizing (PRODUCT-LINE.md section 4, rule 9): no component in styles/components sets its own width or outer margin.
  * Fails on a width, max-width, min-width or margin on a component's root (the selector is the root itself, with no
@@ -127,7 +127,7 @@ if (option('--render')) {
     }
   }
 
-  // The admin pattern: what each component needs, and which tool gives it on each output that has an admin.
+  // The admin pattern: what each component needs, and which tool gives it on each CMS Output.
   if (!option('--adapter')) {
     const settings = JSON.parse(readFileSync(join(ROOT, 'markup/settings.json'), 'utf8'));
     const needs = {};
