@@ -1,5 +1,5 @@
 {
-  "about": "Every project that builds on marccent-theme: what it reads from the theme, how it pins it, and its stage. `npm run affected` reads this to say which projects to check after a theme change; `npm run status` reads each project's pin (`pin`: the file, the pattern, a commit, tag or version) from its checkout (`path` in the workspace, or a folder of its repo's name next to the theme) and lists what changed in the theme since, in what the project uses. A new project is one more entry. Stages: active (worked on now), frozen (no work until 1.0, PRODUCT-LINE.md 3.5), retired (being removed).",
+  "about": "Every project that builds on marccent-theme: what it reads from the theme, how it pins it, and its status. `npm run affected` reads this to say which projects to check after a theme change; `npm run status` reads each project's pin (`pin`: the file, the pattern, a commit, tag or version) from its checkout (`path` in the workspace, or a folder of its repo's name next to the theme) and lists what changed in the theme since, in what the project uses. A new project is one more entry. Statuses: active (worked on now), frozen (no work until 1.0, PRODUCT-LINE.md 3.5), retired (being removed).",
   "projects": [
     {
       "repo": "marccent-blocks",
@@ -9,7 +9,7 @@
       ],
       "role": "WordPress plugin: the WordPress adapter (blocks, runtime, styles)",
       "output": "wp",
-      "stage": "active",
+      "status": "active",
       "path": "wp/wp-content/plugins/marccent-blocks",
       "pins": "package.json, marccent-theme by commit (github:…#<sha>)",
       "pin": {
@@ -27,7 +27,7 @@
         "markup/reference.json",
         "markup/cases.json",
         "markup/settings.json",
-        "markup/tunes.json",
+        "markup/common-settings.json",
         "scripts/conformance.mjs"
       ]
     },
@@ -39,7 +39,7 @@
       ],
       "role": "WordPress plugin: field groups, post types, Loop, schema",
       "output": "wp",
-      "stage": "active",
+      "status": "active",
       "path": "wp/wp-content/plugins/marccent-content",
       "pins": "nothing of its own: through Marccent Blocks (Requires Plugins)",
       "uses": [],
@@ -55,7 +55,7 @@
       ],
       "role": "WordPress block theme: the page frame, patterns",
       "output": "wp",
-      "stage": "active",
+      "status": "active",
       "path": "wp/wp-content/themes/marccent-wp",
       "pins": "nothing of its own: through Marccent Blocks (Requires Plugins)",
       "uses": [
@@ -74,7 +74,7 @@
       ],
       "role": "the patterns (PATTERNS.md): each one's markup, checked against the theme's classes and components",
       "output": "every",
-      "stage": "active",
+      "status": "active",
       "path": "marccent-patterns",
       "pins": "package.json, marccent-theme by commit (github:…#<sha>)",
       "pin": {
@@ -96,7 +96,7 @@
       ],
       "role": "the kits (KITS.md): field groups, post types, patterns and starter pages a site imports",
       "output": "wp",
-      "stage": "active",
+      "status": "active",
       "path": "marccent-kits",
       "pins": "package.json, marccent-theme by commit (github:…#<sha>)",
       "pin": {
@@ -119,7 +119,7 @@
       ],
       "role": "Django app + django CMS plugins: the Django adapter",
       "output": "django",
-      "stage": "frozen",
+      "status": "frozen",
       "path": "django-marccent",
       "pins": "marccent.THEME_VERSION, a release tag (scripts/sync_theme.py copies dist/ and markup/reference.json)",
       "pin": {
@@ -142,7 +142,7 @@
       ],
       "role": "marccent.com: the Next app, on the theme's React components",
       "output": "html",
-      "stage": "frozen",
+      "status": "frozen",
       "path": "marccent",
       "pins": "package.json, marccent-theme by tag",
       "pin": {
@@ -166,7 +166,7 @@
       ],
       "role": "plain HTML sites, on the theme's components",
       "output": "html",
-      "stage": "frozen",
+      "status": "frozen",
       "path": "marccent-html",
       "pins": "to confirm",
       "uses": [

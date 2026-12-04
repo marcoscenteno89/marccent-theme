@@ -54,22 +54,22 @@ for (const p of projects.filter((p) => p.pin)) {
 
 let failing = 0;
 for (const p of projects) {
-  if (p.stage === 'retired') continue;
+  if (p.status === 'retired') continue;
   let s = state.get(p.repo);
   if (!s && p.via?.length) {
     const from = state.get(p.via[0]);
     s = from ? { ...from, via: p.via[0] } : { behind: null, note: 'gets the theme through a project not listed' };
   }
   if (!s) s = { behind: null, note: 'no pin in projects.json yet' };
-  const tag = p.stage === 'frozen' ? ' (frozen)' : '';
+  const tag = p.status === 'frozen' ? ' (frozen)' : '';
   const through = s.via ? ` through ${s.via}` : '';
   if (s.behind === null) {
     console.log(`?    ${p.repo}${tag}${through}: ${s.note}`);
   } else if (s.behind === 0) {
     console.log(`ok   ${p.repo}${tag}${through}: current with ${against} (pins ${s.pin})`);
   } else {
-    if (p.stage === 'active' && !s.via) failing++;
-    console.log(`${p.stage === 'active' ? 'BEHIND' : 'behind'} ${p.repo}${tag}${through}: pins ${s.pin}, ${s.behind} theme commit(s) since touch what it uses`);
+    if (p.status === 'active' && !s.via) failing++;
+    console.log(`${p.status === 'active' ? 'BEHIND' : 'behind'} ${p.repo}${tag}${through}: pins ${s.pin}, ${s.behind} theme commit(s) since touch what it uses`);
     if (!s.via) for (const c of s.commits.slice(0, 5)) console.log(`       ${c}`);
     if (!s.via && s.commits.length > 5) console.log(`       … ${s.commits.length - 5} more`);
   }
