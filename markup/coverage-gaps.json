@@ -85,11 +85,6 @@
       "component": "toast",
       "issue": "#199",
       "reason": "components/ui/toast.js has no case in markup/cases.json"
-    },
-    {
-      "component": "toggles",
-      "issue": "#217",
-      "reason": "components/theme/toggles.js has no case in markup/cases.json and no test file under tests/"
     }
   ]
 }
