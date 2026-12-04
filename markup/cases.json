@@ -801,6 +801,22 @@
       }
     }
   ],
+  "designs": [
+    {
+      "case": "the select, as the mini theme editor's row shows it",
+      "fields": {
+        "view": "select",
+        "design": "modern"
+      }
+    },
+    {
+      "case": "the cards, as the theme editor shows them",
+      "fields": {
+        "view": "cards",
+        "design": "modern"
+      }
+    }
+  ],
   "divider": [
     {
       "case": "a wave on top",

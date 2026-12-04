@@ -22,11 +22,6 @@
       "reason": "components/theme/core.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "designs",
-      "issue": "#212",
-      "reason": "components/theme/designs.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
       "component": "editor",
       "issue": "#213",
       "reason": "components/theme/editor.js has no case in markup/cases.json and no test file under tests/"
