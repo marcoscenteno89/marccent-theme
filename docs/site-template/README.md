@@ -12,12 +12,12 @@ The files are copied as written. The only changes are these:
 
 | File | Topic | Applies to |
 |---|---|---|
-| [BUILD.md](BUILD.md) | The steps to build a site: new, or a clone of one already on the web. Sections 2, 3, 4b.4 to 4b.6, 5, 6 and 8 are WordPress-only; the marked items in the intro's step list, 4a, 4b.3, 4b.5, 7, Monitoring and "When it goes live" are too. | Every adapter for the process; the marked parts for the WordPress adapters (and marccent-wp where marked) |
+| [BUILD.md](BUILD.md) | The steps to build a site: new, or a clone of one already on the web. Section 3 (the content folder) is for every adapter, with each adapter's path listed in it; its WordPress details are marked. Sections 2, 4b.4 to 4b.6, 5, 6 and 8 are WordPress-only; the marked items in the intro's step list, 4a, 4b.3, 4b.5, 7, Monitoring and "When it goes live" are too. | Every adapter for the process; the marked parts for the WordPress adapters (and marccent-wp where marked) |
 | [content-rules.md](content-rules.md) | The rules for the content: the content folder, fields and the Loop, pages, the look and feel, search, tracking and consent, the business rules. Renamed from the template's `README.md`, which would clash with this index. | Every site; the marked parts for the WordPress adapters |
 
-## Other adapters need their own content-folder step
+## Every adapter's content folder
 
-The content folder described in `BUILD.md` step 3 (`sites/<key>/content`, with `spec.js`, `business.json`, `types.json` and `import.php`) is the WordPress adapters' layout. The other adapters need their own content-folder step, which is not written yet; it is tracked in issue #259. Until it is written, a non-WordPress site follows the other steps of `BUILD.md` and does not use step 3 as written.
+`BUILD.md` step 3 ("Content folder") lists, for each adapter, the path it reads, its files, and where the site's own styling is kept. The WordPress layout (`sites/<key>/content`, with `spec.js`, `business.json`, `types.json` and `import.php`) is marked `(WordPress only)`; the other adapters are listed there with their own path or "none" (issue #259).
 
 ## Not moved
 
