@@ -49,6 +49,8 @@ const setupOrbit = (root) => {
   // Each position's angle: an item's from its transform, a position's from the ring (data-start-angle).
   const startAngle = Number(root.dataset.startAngle) || 0;
   const angles = Array.from({ length: count }, (_, i) => (lis[i] ? angleOf(lis[i]) : i * (360 / count) + startAngle));
+  // offset (data-offset): degrees added to where the pointer and wheel turn to, as the React Orbit's offset.
+  const offset = Number(root.dataset.offset) || 0;
   const sync = root.hasAttribute('data-sync');
   const interval = parseFloat(root.dataset.interval) || 4000;
   const clockIndex = () => Math.floor(localMs() / interval) % count;
@@ -87,7 +89,7 @@ const setupOrbit = (root) => {
   // on its own and the pointer stays put: a pick only marks the item and shows it. A synced Orbit turns to the clock's.
   const select = (i) => {
     if (!period) {
-      const delta = ((angles[i] - turn) % 360 + 540) % 360 - 180;
+      const delta = ((angles[i] + offset - turn) % 360 + 540) % 360 - 180;
       turn += delta;
       pointer.style.rotate = `${turn}deg`;
       if (wheel) wheel.style.rotate = `${turn}deg`;
