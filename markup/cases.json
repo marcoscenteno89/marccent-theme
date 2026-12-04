@@ -1009,6 +1009,21 @@
       }
     }
   ],
+  "paletteSwatches": [
+    {
+      "case": "the site's palettes",
+      "fields": {
+        "scope": "site"
+      }
+    },
+    {
+      "case": "the site's palettes in a slider, as the mini editor shows them",
+      "fields": {
+        "scope": "site",
+        "slider": true
+      }
+    }
+  ],
   "orbit": [
     {
       "case": "three items",
