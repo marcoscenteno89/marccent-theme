@@ -374,7 +374,7 @@ define('radial-menu', radialMenu);
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
  * Google's embed without a key. data-key (or the page's window.marccentMapsKey), data-latitude, data-longitude, data-zoom;
  * data-marker for a pin on the center (data-title, data-link: a Google Maps address its click opens); data-markers,
- * pins as JSON ([{ "lat", "lng", "title", "link" }]), clustered unless data-cluster="false", the map fitting them
+ * pins as JSON ([{ "lat", "long", "title", "link" }]), clustered unless data-cluster="false", the map fitting them
  * unless data-fit="false"; data-embed for the fallback. What's in the box until then (a no-script link) stays when
  * nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
  */
@@ -382,7 +382,7 @@ define('radial-menu', radialMenu);
 const places = (json) => {
   try {
     const list = JSON.parse(json ?? '[]');
-    return Array.isArray(list) ? list.filter((p) => Number.isFinite(Number(p?.lat)) && Number.isFinite(Number(p?.lng))) : [];
+    return Array.isArray(list) ? list.filter((p) => Number.isFinite(Number(p?.lat)) && Number.isFinite(Number(p?.long))) : [];
   } catch {
     return [];
   }
@@ -395,7 +395,7 @@ define('map', (box) => {
     stopWatching();
     stopWatching = null;
     map = await drawMap(box, {
-      key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
+      key: d.key || undefined, center: { lat: Number(d.latitude), long: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
       marker: 'marker' in d ? { title: d.title, link: d.link } : undefined, markers: places(d.markers),
       cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
     });
