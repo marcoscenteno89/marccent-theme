@@ -38,6 +38,16 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 - Every component in the list has a plain-JS setup in `core/` and is in `dist/marccent.js`.
 - The PR body lists each component and how it was checked.
 
+## State on master (checked 2026-12-04, issue #338)
+
+Read in the code, and `npm test` ends with `ok public components` (all checks in the chain passed). Not checked by eye in Chrome yet.
+
+- Countdown: already in `core/`. `define('goo-digit', …)` in `core/components.js` runs `watchCountdown` for `data-name="countdown"`. Done.
+- Parallax: already in `core/`. `define('parallax', …)` runs `core/parallax.js`. Done.
+- ParallaxMotion for the scenery: same `core/parallax.js`. The scenery case in `markup/reference.json` has 3 `data-component="parallax"` wrappers, so the core define covers it. Done.
+- Atom and SolarSystem: no longer in `effects.js` as components. Moved to patterns (commit b48365b, #270). Nothing left to port here.
+- Left in this task: none in code. Still to do: look at the cases at 375, 768 and 1280 px (Countdown, Parallax, Scenery), then set Status to done.
+
 ## Scope added (Hub, 2026-12-01)
 
 - Also `ParallaxMotion` for the scenery (`components/visuals/scenery.js` uses it; its code is in `components/visuals/effects.js`). Port it with Parallax, not as a separate task: one `core/` module for both. Task 017 is closed with no code and points here.
