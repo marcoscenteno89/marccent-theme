@@ -189,7 +189,9 @@ const RENDER = {
   linkPreview: (f) => h(LinkPreview, { title: f.title, text: f.text, side: f.side }, h('a', { href: f.href }, f.link)),
   loading: (f) => h(Loading, { require: [ null ], kind: f.kind }),
   // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
-  miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
+  // A section's editor sits in a wrapper with the section's id, as on a page: the editor themes that element.
+  miniEditor: (f) => h(ThemeProvider, { path: '/' }, f.scope === 'site' ? h(MiniThemeEditor, { scope: 'site' }) :
+    h('div', { id: f.scope }, h('h3', null, 'Section'), h(MiniThemeEditor, { scope: f.scope }))),
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
   orbit: (f) => h(Orbit, { period: f.period, direction: f.direction, sync: f.sync, autoPlay: f.autoPlay, interval: f.interval, tilt: f.tilt,
     positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
