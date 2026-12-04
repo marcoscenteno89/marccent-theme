@@ -116,8 +116,8 @@ const extras = new WeakMap(); // map → { el, g, pins, clusterer }: what restyl
  * Google refuses (another site's, the API off) shows the embed instead. Without key, the page's
  * window.marccentMapsKey (a host sets it once, so the key stays out of the content); without either, the embed.
  * @param {HTMLElement} el
- * @param {{ key?: string, center: { lat: number, lng: number }, zoom?: number,
- *   marker?: { title?: string, link?: string }, markers?: { lat: number, lng: number, title?: string, link?: string }[],
+ * @param {{ key?: string, center: { lat: number, long: number }, zoom?: number,
+ *   marker?: { title?: string, link?: string }, markers?: { lat: number, long: number, title?: string, link?: string }[],
  *   cluster?: boolean, fit?: boolean, embed?: string, title?: string }} options - marker: one pin on the center.
  *   markers: pins anywhere; cluster (default true) groups them.
  * @returns {Promise<google.maps.Map | undefined>}
@@ -139,7 +139,7 @@ const drawMap = async (el, { key = window.marccentMapsKey, center, zoom = 10, ma
   });
   const places = [ ...(marker ? [ { ...center, ...marker } ] : []), ...markers ];
   const pins = places.map((p) => {
-    const pin = new g.Marker({ position: { lat: Number(p.lat), lng: Number(p.lng) }, title: p.title, icon: pinIcon(el, g) });
+    const pin = new g.Marker({ position: { lat: Number(p.lat), long: Number(p.long) }, title: p.title, icon: pinIcon(el, g) });
     const link = mapsUrl(p.link);
     if (link) pin.addListener('click', () => window.open(link, '_blank', 'noopener'));
     return pin;

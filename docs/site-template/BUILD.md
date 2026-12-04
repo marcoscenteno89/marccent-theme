@@ -222,7 +222,7 @@ back to the client, not a placeholder that ships.
    schema.org type, phone, email, city, state, service area in one line, profiles (Google, Facebook…), specialties.
 2. (WordPress only) **Services** (`services.js`): each one's name, a one-line summary, what it covers, and for its own page: who it's
    for, the process, materials or options, price range if they share one, 4–6 real questions customers ask.
-3. (WordPress only) **Areas** (`cities.js`), only if they serve several towns: each town's name, county, state, lat/lng, and two or three
+3. (WordPress only) **Areas** (`cities.js`), only if they serve several towns: each town's name, county, state, lat/long, and two or three
    local facts (neighborhoods, ground, weather, permits) so no two pages read alike.
 4. **Proof**: photos of real jobs (with what and where each one is), reviews they can quote, licenses, insurance.
 5. **Hours** and the days that differ; **locations** if there's more than one place customers visit.

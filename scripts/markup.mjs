@@ -149,7 +149,7 @@ const RENDER = {
   tooltip: (f) => h(Tooltip, { content: f.content, side: f.side }, h('button', { type: 'button', className: 'btn-link' }, f.trigger)),
   popover: (f) => h(Popover, { label: f.label, side: f.side, content: html(f.content) }, h('button', { type: 'button', className: 'btn' }, f.trigger)),
   alert: (f) => h(Alert, { tone: f.tone }, html(f.content)),
-  map: (f) => h(MapView, { apiKey: f.key || undefined, center: { lat: f.latitude, lng: f.longitude }, zoom: f.zoom,
+  map: (f) => h(MapView, { apiKey: f.key || undefined, center: { lat: f.latitude, long: f.longitude }, zoom: f.zoom,
     marker: f.marker ? { title: f.title, link: f.link || undefined } : undefined, title: f.title, embed: f.embed || undefined,
     markers: f.markers, cluster: f.cluster }),
   // The canvas animation element: no React component, the attributes are the contract (visuals/canvas-scanner.js).
