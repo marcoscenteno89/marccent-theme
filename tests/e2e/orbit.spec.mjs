@@ -16,6 +16,17 @@ test('orbit: a click on an item marks it picked and shows its title and text in 
   await expect(orbit.locator('[aria-live] p')).toHaveText('Then we make it.');
 });
 
+// offset (core/orbit.js): the pointer turns to the item's angle plus data-offset. The last case has offset 90: item 0
+// starts at 90deg, and a click on item 1 (at 120deg on a ring of three) turns it to 210deg.
+test('orbit offset: a pick turns the pointer to the item angle plus the offset', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"][data-offset]').last();
+  const pointer = orbit.locator(':scope > .stack > .orbit-pointer');
+  await expect(pointer).toHaveAttribute('style', /rotate:\s*90deg/);
+  await orbit.locator('[data-component="orbit-item"] button').nth(1).click();
+  await expect(pointer).toHaveAttribute('style', /rotate:\s*210deg/);
+});
+
 // autoPlay (core/orbit.js, task 012): a copy of the Orbit case with data-autoplay and data-interval (ms), added to the page
 // after load, so the engine wires it as it would any Orbit from the server. Items: Plan, Build, Launch.
 const addAutoPlayOrbit = async (page, { interval = 300, offscreen = false, autoPlay = true, hoverable = false } = {}) => {
