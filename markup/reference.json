@@ -1306,6 +1306,37 @@
       "html": "<span data-component=\"stars\" role=\"img\" aria-label=\"8 out of 10\" class=\"stack d-inline-grid w-max text-nowrap justify-self-start\" style=\"--value:80%\"><span class=\"stars-empty\"><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i></span><span class=\"stars-fill\"><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i></span></span>"
     }
   ],
+  "layout": [
+    {
+      "case": "a team wall, four people, three a row",
+      "fields": {
+        "perRow": 3,
+        "people": [
+          {
+            "front": "AH",
+            "back": "Ava Hansen, Owner",
+            "label": "Ava Hansen, Owner"
+          },
+          {
+            "front": "BO",
+            "back": "Ben Okafor, Builder",
+            "label": "Ben Okafor, Builder"
+          },
+          {
+            "front": "CR",
+            "back": "Chloe Ruiz, Designer",
+            "label": "Chloe Ruiz, Designer"
+          },
+          {
+            "front": "DL",
+            "back": "Dev Lal, Engineer",
+            "label": "Dev Lal, Engineer"
+          }
+        ]
+      },
+      "html": "<div data-component=\"hex-grid\" class=\"grid fixed gap-0\" style=\"--cols:7;grid-auto-rows:1fr\"><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:1 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Ava Hansen, Owner\" style=\"transform-style:preserve-3d;transform:perspective(40rem) rotateY(0deg);transition:transform var(--duration-slow) ease-in-out;cursor:pointer\"><div class=\"shape-hexagon col-center text-center bg-gradient\" style=\"backface-visibility:hidden;grid-area:1 / 1\">AH</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\" style=\"backface-visibility:hidden;grid-area:1 / 1;transform:rotateY(180deg)\">Ava Hansen, Owner</div></div></div><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:3 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Ben Okafor, Builder\" style=\"transform-style:preserve-3d;transform:perspective(40rem) rotateY(0deg);transition:transform var(--duration-slow) ease-in-out;cursor:pointer\"><div class=\"shape-hexagon col-center text-center bg-gradient\" style=\"backface-visibility:hidden;grid-area:1 / 1\">BO</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\" style=\"backface-visibility:hidden;grid-area:1 / 1;transform:rotateY(180deg)\">Ben Okafor, Builder</div></div></div><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:5 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Chloe Ruiz, Designer\" style=\"transform-style:preserve-3d;transform:perspective(40rem) rotateY(0deg);transition:transform var(--duration-slow) ease-in-out;cursor:pointer\"><div class=\"shape-hexagon col-center text-center bg-gradient\" style=\"backface-visibility:hidden;grid-area:1 / 1\">CR</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\" style=\"backface-visibility:hidden;grid-area:1 / 1;transform:rotateY(180deg)\">Chloe Ruiz, Designer</div></div></div><div class=\"grid\" style=\"grid-row:4 / span 4;grid-column:2 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Dev Lal, Engineer\" style=\"transform-style:preserve-3d;transform:perspective(40rem) rotateY(0deg);transition:transform var(--duration-slow) ease-in-out;cursor:pointer\"><div class=\"shape-hexagon col-center text-center bg-gradient\" style=\"backface-visibility:hidden;grid-area:1 / 1\">DL</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\" style=\"backface-visibility:hidden;grid-area:1 / 1;transform:rotateY(180deg)\">Dev Lal, Engineer</div></div></div></div>"
+    }
+  ],
   "statCard": [
     {
       "case": "a progress ring",
