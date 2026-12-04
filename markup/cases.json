@@ -1009,6 +1009,14 @@
       }
     }
   ],
+  "toggles": [
+    {
+      "case": "the site's",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
   "orbit": [
     {
       "case": "three items",
