@@ -607,12 +607,18 @@
         "latitude": 43.49,
         "longitude": -112.034,
         "zoom": 12,
-        "marker": true,
         "title": "Our shop",
-        "link": "https://maps.google.com/?q=43.49,-112.034",
-        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed"
+        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed",
+        "rows": [
+          {
+            "latitude": 43.49,
+            "longitude": -112.034,
+            "title": "Our shop",
+            "link": "https://maps.google.com/?q=43.49,-112.034"
+          }
+        ]
       },
-      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"12\" data-marker=\"\" data-title=\"Our shop\" data-link=\"https://maps.google.com/?q=43.49,-112.034\" data-embed=\"https://www.google.com/maps?q=43.49,-112.034&amp;output=embed\"></div>"
+      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"12\" data-title=\"Our shop\" data-rows=\"[{&quot;latitude&quot;:43.49,&quot;longitude&quot;:-112.034,&quot;title&quot;:&quot;Our shop&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=43.49,-112.034&quot;}]\" data-embed=\"https://www.google.com/maps?q=43.49,-112.034&amp;output=embed\"></div>"
     },
     {
       "case": "no key: the embed only",
@@ -621,9 +627,7 @@
         "latitude": 40.7128,
         "longitude": -74.006,
         "zoom": 10,
-        "marker": false,
         "title": "New York",
-        "link": "",
         "embed": "https://www.google.com/maps?q=New+York&output=embed"
       },
       "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-latitude=\"40.7128\" data-longitude=\"-74.006\" data-zoom=\"10\" data-title=\"New York\" data-embed=\"https://www.google.com/maps?q=New+York&amp;output=embed\"></div>"
@@ -635,31 +639,29 @@
         "latitude": 43.49,
         "longitude": -112.034,
         "zoom": 8,
-        "marker": false,
         "title": "Our locations",
-        "link": "",
         "embed": "",
-        "markers": [
+        "rows": [
           {
-            "lat": 43.4917,
-            "lng": -112.0339,
+            "latitude": 43.4917,
+            "longitude": -112.0339,
             "title": "Idaho Falls"
           },
           {
-            "lat": 43.6135,
-            "lng": -116.2034,
+            "latitude": 43.6135,
+            "longitude": -116.2034,
             "title": "Boise",
             "link": "https://maps.google.com/?q=Boise"
           },
           {
-            "lat": 42.8713,
-            "lng": -112.4455,
+            "latitude": 42.8713,
+            "longitude": -112.4455,
             "title": "Pocatello"
           }
         ],
         "cluster": true
       },
-      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"8\" data-title=\"Our locations\" data-markers=\"[{&quot;lat&quot;:43.4917,&quot;lng&quot;:-112.0339,&quot;title&quot;:&quot;Idaho Falls&quot;},{&quot;lat&quot;:43.6135,&quot;lng&quot;:-116.2034,&quot;title&quot;:&quot;Boise&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=Boise&quot;},{&quot;lat&quot;:42.8713,&quot;lng&quot;:-112.4455,&quot;title&quot;:&quot;Pocatello&quot;}]\"></div>"
+      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"8\" data-title=\"Our locations\" data-rows=\"[{&quot;latitude&quot;:43.4917,&quot;longitude&quot;:-112.0339,&quot;title&quot;:&quot;Idaho Falls&quot;},{&quot;latitude&quot;:43.6135,&quot;longitude&quot;:-116.2034,&quot;title&quot;:&quot;Boise&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=Boise&quot;},{&quot;latitude&quot;:42.8713,&quot;longitude&quot;:-112.4455,&quot;title&quot;:&quot;Pocatello&quot;}]\"></div>"
     }
   ],
   "animation": [

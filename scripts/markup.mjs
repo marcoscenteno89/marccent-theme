@@ -150,8 +150,7 @@ const RENDER = {
   popover: (f) => h(Popover, { label: f.label, side: f.side, content: html(f.content) }, h('button', { type: 'button', className: 'btn' }, f.trigger)),
   alert: (f) => h(Alert, { tone: f.tone }, html(f.content)),
   map: (f) => h(MapView, { apiKey: f.key || undefined, center: { lat: f.latitude, lng: f.longitude }, zoom: f.zoom,
-    marker: f.marker ? { title: f.title, link: f.link || undefined } : undefined, title: f.title, embed: f.embed || undefined,
-    markers: f.markers, cluster: f.cluster }),
+    title: f.title, embed: f.embed || undefined, rows: f.rows, cluster: f.cluster }),
   // The canvas animation element: no React component, the attributes are the contract (visuals/canvas-scanner.js).
   animation: (f) => h('div', { 'data-component': 'animation', 'data-name': f.name, 'data-frame-rate': f.frameRate, 'data-colors': f.colors || undefined,
     className: f.classes || undefined }),
