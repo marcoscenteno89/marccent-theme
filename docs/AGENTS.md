@@ -16,7 +16,7 @@ Scope: this is Marcos's Marccent work only. It is not a personal lookup. If a re
 - **All shared docs live in `marccent-theme/docs/`** (the repo `marcoscenteno89/marccent-theme` on GitHub. The planned rename to an organisation is not done.)
 - Every other repo has a `docs/` folder that is a **symlink** to `../../../../marccent-theme/docs`. Read and edit the docs in marccent-theme only. Never create a second copy of a doc.
 - Each repo's `CLAUDE.md` imports `docs/WORKING.md`, which is the only copy of how Claude works. Changes to how Claude works happen in `docs/WORKING.md`, in marccent-theme, in one commit.
-- The rules of the product line are in `docs/PRODUCT-LINE.md`. `docs/projects.json` lists every project. `docs/TICKETS.md` maps old ticket IDs to GitHub issues. `docs/SITES.md` lists every site and its stage.
+- The rules of the product line are in `docs/PRODUCT-LINE.md`. `docs/projects.json` lists every project. `docs/TICKETS.md` maps old ticket IDs to GitHub issues. `docs/SITES.md` lists every site and its status.
 - Handoff docs for each instance are in `docs/handoffs/`: `hub.md`, `code.md`, `chrome.md`.
 - How Marccent is tested (the standard checks for admin and incognito, the widths, the Playwright, wp-env and Chrome steps): `docs/TESTING.md`.
 
@@ -140,10 +140,10 @@ Hub is in charge of every change's downstream effect, and Hub makes none of the 
 3. **Check each dependent's pin**: run `npm run status` in marccent-theme. It shows which projects are behind the theme and by how much.
 4. **Sort the dependents**:
    - An **active** dependent that is behind, or that the change breaks: one issue in that project's repo, labeled `project: <repo>`, that says what to bump and what to fix. Give it to Code in that repo.
-   - A **frozen** dependent (see `docs/projects.json` `stage`): no issue, one line in the report saying it was checked and is frozen. Marcos decides when it moves.
+   - A **frozen** dependent (see `docs/projects.json` `status`): no issue, one line in the report saying it was checked and is frozen. Marcos decides when it moves.
    - A dependent the change does not affect: one line in the report, saying why.
 5. **Stopgaps and tickets**: if the change ships a `ticket` issue, every project waiting on it gets its own issue to remove its stopgap, and a "Waiting on this" line on the ticket, per `PRODUCT-LINE.md` section 8.
-6. **Report the full list** to Marcos: every dependent, its stage, its pin, and the issue for it (or why there is none). Marcos gives each issue to the person or instance named in its `Give to:` line.
+6. **Report the full list** to Marcos: every dependent, its status, its pin, and the issue for it (or why there is none). Marcos gives each issue to the person or instance named in its `Give to:` line.
 
 Hub never fixes a dependent itself. The issue is the handoff.
 
@@ -204,6 +204,6 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 ## Open questions for Marcos (not settled by these rules)
 
 1. **Which projects are active?** Working answer (Hub's, from project memory of Marcos's 2026-11-10 decision; Marcos may override): **only marccent-theme and the WordPress side are active**: marccent-wp, marccent-blocks and marccent-content, with marccent-patterns and marccent-kits as they feed the WordPress site. django-marccent, marccent.com and the HTML site wait. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
-   The lines that disagree with this are: `docs/WORKING.md` rule 9 (says only wp and marccent-theme), `docs/PRODUCT-LINE.md` section 3.5 (says only marccent.com and the wp site), and `docs/projects.json` (marks patterns and kits active, and lists marccent.com and django by stage). Marcos decides whether to align them; until he does, this paragraph is the working rule.
+   The lines that disagree with this are: `docs/WORKING.md` rule 9 (says only wp and marccent-theme), `docs/PRODUCT-LINE.md` section 3.5 (says only marccent.com and the wp site), and `docs/projects.json` (marks patterns and kits active, and lists marccent.com and django by status). Marcos decides whether to align them; until he does, this paragraph is the working rule.
 2. **Can Hub and threads create issues?** Working answer: yes, when Marcos asks. Issues are not code (see "The docs exception" above).
 3. **The WSL workspace.** Working answer: only the Ubuntu distro was removed on 2026-11-19. The repos live in Debian WSL under `~/app`, and `~/app/wp` holds the WordPress submodules. Marcos to confirm if this is wrong.
