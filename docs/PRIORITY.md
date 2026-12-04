@@ -8,9 +8,10 @@ section 2 to decide each project's next item. Humans read section 1 for the rule
 
 ## 1. The rules, in order
 
-1. **Freeze first.** Until marccent-theme 1.0.0 is released, only fix and finish what exists (PRODUCT-LINE.md section 3).
-   Items labeled `after 1.0` are never picked up by the queue. While `freeze` below is `until-1.0`, they may be written
-   up only as docs, plans or draft PRs, and a draft PR is never merged.
+1. **Freeze first, for merges.** Until marccent-theme 1.0.0 is released, only fix and finish what exists in what is merged
+   (PRODUCT-LINE.md section 3). Items labeled `after 1.0` may be worked on, but only as the lowest-priority lane
+   (`post-freeze`, last in section 2). Their PRs are opened as drafts and are never merged while `freeze` below is
+   `until-1.0`. At the unfreeze they are rebased on master, then the merge gate applies (AGENTS.md, "Idle agents").
 2. **Core before adapters before sites.** Work in marccent-theme (the shared core) comes first. Then the adapters
    (marccent-blocks, marccent-content, marccent-wp, marccent-patterns, marccent-kits). Then the sites. A downstream item
    is `blocked` while a related core item is open. Exception: a bug that lives only in one downstream repo and touches
@@ -97,19 +98,23 @@ lanes:
       labels_none: [needs-input, needs-human, agent-running, agent-review, after 1.0, idea]
       order: issue-number-ascending
     note: "Issues with no task. Taken only after every item above is done or blocked."
-post_freeze:                    # never taken while freeze is until-1.0; docs or plans only
-  - {issue: 387, note: "shape that takes children"}
-  - {issue: 372, note: "primary and secondary per kind"}
-  - {issue: 371, note: "settings switch per utility group"}
-  - {issue: 370, note: "scroll-animation utility family"}
-  - {issue: 369, note: "group the hovers"}
-  - {issue: 357, note: "wrap JS libraries behind our settings"}
-  - {issue: 354, note: "Parallax child items"}
-  - {issue: 353, note: "egg-shaped Orbit ring"}
-  - {issue: 352, note: "moons on planets"}
-  - {issue: 341, note: "Orbit takes child components"}
-  - {issue: 233, note: "component outputs into form fields"}
-  - {issue: 232, note: "end-user admin panel"}
+  - id: post-freeze
+    rank: 6                     # lowest priority: taken only when no lane above has an eligible item
+    repo: marccent-theme
+    merge_gate: after-unfreeze  # PRs are drafts; never merged while freeze is until-1.0
+    items:
+      - {rank: 1, issue: 387, status: open, note: "shape that takes children"}
+      - {rank: 2, issue: 372, status: open, note: "primary and secondary per kind"}
+      - {rank: 3, issue: 371, status: open, note: "settings switch per utility group"}
+      - {rank: 4, issue: 370, status: open, note: "scroll-animation utility family"}
+      - {rank: 5, issue: 369, status: open, note: "group the hovers"}
+      - {rank: 6, issue: 357, status: open, note: "wrap JS libraries behind our settings"}
+      - {rank: 7, issue: 354, status: open, note: "Parallax child items"}
+      - {rank: 8, issue: 353, status: open, note: "egg-shaped Orbit ring"}
+      - {rank: 9, issue: 352, status: open, note: "moons on planets"}
+      - {rank: 10, issue: 341, status: open, note: "Orbit takes child components"}
+      - {rank: 11, issue: 233, status: open, note: "component outputs into form fields"}
+      - {rank: 12, issue: 232, status: open, note: "end-user admin panel"}
 ```
 
 ## 3. Format: what each field means
@@ -118,7 +123,8 @@ The parser must follow these rules exactly.
 
 - The file has exactly one fenced block tagged `yaml`. Its first line is `format: marccent-priority/1`. A parser that
   reads any other value stops and reports it.
-- `freeze`: `until-1.0` or `released`. While it is `until-1.0`, no item with `after 1.0` is taken.
+- `freeze`: `until-1.0` or `released`. While it is `until-1.0`, a PR for an item in a lane with `merge_gate: after-unfreeze`
+  is opened as a draft and is never merged. Such items are still taken, from the last lane only.
 - `lanes`: a list, read top to bottom. A lane with a lower `rank` is taken first. Within a lane, `items` are taken by
   ascending `rank`.
 - A lane with `blocked_by: core` means: skip every item in it while any item in the `core` lane is `open` or `in progress`.
@@ -128,11 +134,13 @@ The parser must follow these rules exactly.
 - `issue` is a GitHub issue number in marccent-theme, or `null` when the task has none.
 - `queued-issues.selector` is read as: every open issue in marccent-theme that has all `labels_all`, none of
   `labels_none`, in ascending issue number. Labels are matched exactly, including the spaces in `project: marccent-theme`.
-- `post_freeze` lists issues that are never taken while `freeze` is `until-1.0`.
+- The `post-freeze` lane is the last lane. Its items are taken only when every lane above has no eligible item. Its
+  `merge_gate: after-unfreeze` means: draft PR, no merge until `freeze` is `released`.
 - Every value is a plain scalar: numbers, `null`, `open`, `blocked`, or a quoted string. No anchors, no multi-line strings.
 
 ## 4. Open questions for Marcos (to confirm, not blocking)
 
+- Post-freeze PRs: they may be opened now as drafts and are merged only after the unfreeze (1.0.0 released). The one point to confirm: is that right? (Marcos, 2026-12-04: agents may work on them, as the lowest priority.)
 - Tasks 007 and 009: the migration doc queues them as blocked, but their task files say `Status: open`. Which is right?
 - Tasks 024 and 025 are blocked, but VANILLA-MIGRATION.md does not list them. Where do they go?
 - VANILLA-MIGRATION.md still lists task 012 as `open`, but its file says `done` (PR #268). It is treated as done here.
