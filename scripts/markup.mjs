@@ -52,7 +52,9 @@ import { LinkPreview } from './components/ui/popover';
 import { Loading } from './components/ui/loading';
 import { MiniThemeEditor } from './components/theme/mini-editor';
 import { ThemeEditor } from './components/theme/editor';
-import { ThemeProvider } from './lib/context';
+import { PaletteCards } from './components/theme/palette-cards';
+import { ThemeProvider, ThemeContext } from './lib/context';
+import { themeSI } from './lib/singleton';
 import { Orbit, OrbitItem, Countdown, Parallax } from './components/visuals/effects';
 import { Pagination } from './components/ui/pagination';
 import { Price } from './components/ui/price';
@@ -68,7 +70,7 @@ import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
 export { createElement, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, ThemeProvider, ThemeContext, themeSI, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -89,8 +91,18 @@ writeFileSync(out, outputFiles[0].text);
 const {
   createElement: h, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, ThemeProvider, ThemeContext, themeSI, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
 } = await import(pathToFileURL(out).href);
+
+// The theme as a first visit loads it (lib/theme.defaults.json: its palettes), for the cases that show a component
+// once the theme is in, as a visitor sees it. Node has no localStorage, so the theme's saves go to a throwaway one here.
+if (typeof globalThis.localStorage?.getItem !== 'function') {
+  const saved = new Map();
+  globalThis.localStorage = { getItem: (k) => saved.get(k) ?? null, setItem: (k, v) => saved.set(k, String(v)), removeItem: (k) => saved.delete(k) };
+}
+const loadedTheme = await themeSI();
+// A component under the provider with the theme loaded: what ThemeProvider hands down after its effect has run.
+const withLoadedTheme = (child) => h(ThemeContext.Provider, { value: { theme: loadedTheme, version: loadedTheme.version, path: '/', notify: () => {} } }, child);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
 let pieces = [];
@@ -191,6 +203,9 @@ const RENDER = {
   // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
   miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
+  // The palette cards as the theme editor shows them once the theme has loaded: Add palette, then a card per saved
+  // palette (the defaults' palettes), in their own grid cell.
+  paletteCards: (f) => withLoadedTheme(h('div', { className: 'grid cols-1' }, h(PaletteCards, { scope: f.scope }))),
   orbit: (f) => h(Orbit, { period: f.period, direction: f.direction, sync: f.sync, autoPlay: f.autoPlay, interval: f.interval, tilt: f.tilt,
     positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
   // The solar system: one Orbit of the planets; the picked planet's name and fact show in its hub.
