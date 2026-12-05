@@ -960,9 +960,9 @@
       "fields": {
         "icon": "circle-info",
         "label": "About this site",
-        "content": "<span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years</span>"
+        "content": "<span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years, with the awards it has won, the partners it works with, the offices it keeps and the way it approaches every new project it takes on</span>"
       },
-      "html": "<div data-component=\"expand-button\" id=\"id-1\" role=\"group\" aria-label=\"About this site\" title=\"About this site\" class=\"btn hover-expand\"><i data-component=\"icon\" class=\"fa-solid fa-circle-info btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\"><span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years</span></span></div>"
+      "html": "<div data-component=\"expand-button\" id=\"id-1\" role=\"group\" aria-label=\"About this site\" title=\"About this site\" class=\"btn hover-expand\"><i data-component=\"icon\" class=\"fa-solid fa-circle-info btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\"><span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years, with the awards it has won, the partners it works with, the offices it keeps and the way it approaches every new project it takes on</span></span></div>"
     }
   ],
   "field": [
