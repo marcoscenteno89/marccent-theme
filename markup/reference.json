@@ -1021,7 +1021,7 @@
         "back": "Ava Hansen, Owner",
         "label": "Ava Hansen, Owner"
       },
-      "html": "<div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Ava Hansen, Owner\" style=\"transform-style:preserve-3d;transform:perspective(40rem) rotateY(0deg);transition:transform var(--duration-slow) ease-in-out;cursor:pointer\"><div class=\"shape-hexagon col-center text-center bg-gradient\" style=\"backface-visibility:hidden;grid-area:1 / 1\">AH</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\" style=\"backface-visibility:hidden;grid-area:1 / 1;transform:rotateY(180deg)\">Ava Hansen, Owner</div></div>"
+      "html": "<div data-component=\"hex-flip\" class=\"hex-flip\" tabindex=\"0\" aria-label=\"Ava Hansen, Owner\"><div class=\"shape-hexagon col-center text-center bg-gradient\">AH</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Ava Hansen, Owner</div></div>"
     }
   ],
   "hexGrid": [
