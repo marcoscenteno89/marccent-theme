@@ -6,10 +6,11 @@
 import { ModeToggle, GlassToggle, ThemeReset } from './toggles';
 import { PaletteCards } from './palette-cards';
 import { DesignCards } from './designs';
+import '../../styles/components/theme-editor.css';
 
 // A small tile: a label over its one control.
-const Tile = ({ label, className = '', style, children }) => (
-  <div className={`bg border round shadow pad grid cols-1 gap-sm justify-center text-center ${className}`} style={{ alignContent: 'center', ...style }}>
+const Tile = ({ label, className = '', children }) => (
+  <div className={`bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center ${className}`}>
     <h3 className="h6 text-uppercase">{label}</h3>
     {children}
   </div>
@@ -28,16 +29,16 @@ const ThemeEditor = ({ scope }) => {
   const site = scope === 'site';
   return (
     <div data-component="theme-editor" data-scope={scope} role="group" aria-label={site ? 'Site theme' : 'Section theme'}
-      className="grid" style={{ '--cols': 6, '--min': 'max(9rem, (60rem - 100%) * 999)', gridAutoRows: 'minmax(5rem, auto)', gridAutoFlow: 'dense' }}>
-      <div className="bg-gradient round shadow pad grid cols-1 gap-sm span-2" style={{ gridRow: 'span 2', alignContent: 'center' }}>
+      className="grid theme-editor dense" style={{ '--cols': 6, '--min': 'max(9rem, (60rem - 100%) * 999)' }}>
+      <div className="bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 content-center">
         <h2 className="h4">{site ? 'Theme editor' : 'Section theme'}</h2>
         <p className="fs-sm">
           {site ? 'Pick a palette and a design style; every page changes with you. Saved in this browser.'
             : 'Changes only this section.'}
         </p>
       </div>
-      <div className="span-4" style={{ gridRow: 'span 2' }}><PaletteCards scope={scope} /></div>
-      <div className="span-4" style={{ gridRow: 'span 2' }}><DesignCards scope={scope} /></div>
+      <div className="span-4 row-span-2"><PaletteCards scope={scope} /></div>
+      <div className="span-4 row-span-2"><DesignCards scope={scope} /></div>
       <Tile label="Mode"><ModeToggle scope={scope} className="hover-expand" /></Tile>
       <Tile label="Glass"><GlassToggle scope={scope} className="hover-expand" /></Tile>
       <Tile label="Start over" className="span-2"><ThemeReset scope={scope} className="hover-expand" /></Tile>

@@ -22,3 +22,8 @@
   gap: var(--space-md);
   overflow: hidden;
 }
+
+/* ANIMATION PICKER (components/visuals/animations.js): the slider of animations under the player. Its padding leaves room
+   for a hovered card (its glow reaches 2.5rem out, hovers.css, and it grows 5%). Each card's animation is 160px tall. */
+.animation-picker { padding: 3.5rem; }
+.animation-picker-art { height: 160px; }
