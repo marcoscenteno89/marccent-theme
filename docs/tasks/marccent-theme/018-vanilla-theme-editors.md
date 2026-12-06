@@ -17,16 +17,16 @@ Do not change its API in this task.
 
 ## Blocked until
 
-1. Task 017 is merged. The editors use these React pieces that are not vanilla yet (imports checked on master, 2026-12-06):
+1. Tasks 014 and 016 are merged. The editors use these React pieces that are not vanilla yet (imports checked on master, 2026-12-06):
    - `components/ui/form.js`, `field.js`, `toggle-button.js` (task 014): used by `palette-cards.js` (the Add palette form) and `designs.js` (ToggleButton).
    - `components/ui/expand-button.js`, `components/widgets/slider-pager.js` (task 016): used by `designs.js` and `palette-swatches.js`.
-   - `components/widgets/carousel.js` (task 017): used by `palette-cards.js` and `designs.js`. Carousel also imports `swiper/react`.
+   - `components/widgets/carousel.js`: used by `palette-cards.js` and `designs.js`. Its vanilla twin already exists (`define('carousel')` in `core/components.js`, task 017 done with no code needed), so this task only switches those two files to the twin. Carousel also imports `swiper/react`.
    - `components/ui/modal.js` (task 021 has the core twin `define('modal')`; check it covers the Add palette dialog).
    - `lib/media.js` (task 021 list): used by `palette-swatches.js` and `expand-button.js`.
 2. The Swiper decision is made. `palette-swatches.js` (SwatchSlider) and `carousel.js` use `swiper/react`. Marcos has not
    decided this yet (project memory, 2026-12-02). If Marcos decides to drop Swiper, the slider in this task changes with it: stop and ask him first.
 
-Hub sets `Status: open` when task 017 merges and the Swiper decision is written down. Do not start before that.
+Hub sets `Status: open` when tasks 014 and 016 merge and the Swiper decision is written down. Do not start before that.
 
 ## Files (React today, vanilla in core/ after this task)
 
@@ -77,12 +77,12 @@ Read each React file before writing its twin. The comments at the top of each fi
 ## What not to touch
 
 - `components/theme/hoc.js` `withCanvas` and `withThemeRead` (task 019).
-- `components/ui/*` and `components/widgets/*` (tasks 014, 016, 017).
+- `components/ui/*` and `components/widgets/*` (tasks 014, 016 and the carousel twin from 017).
 - `lib/singleton.js`, `core/apply.js`, `core/pointer.js` (only read them).
 - Visual design, colors, spacing and copy. Only what the React code does today.
 
 ## Notes
 
 - Issues #446 (018c, swatches) and #447 (018d, toggles) overlap #453 (swatches) and #451 (toggles). Marcos decides which set stays. Until he does, the PR names the issue it closes.
-- Task 018 was written before its sub-issues. Its earlier "Parallel start" note (Hub, 2026-12-01) said this task does not need 014 or 015. That was wrong: the imports above need 014, 016 and 017. The order in `docs/VANILLA-MIGRATION.md` (blocked until 017) is the one that holds.
+- Task 018 was written before its sub-issues. Its earlier "Parallel start" note (Hub, 2026-12-01) said this task does not need 014 or 015. That was wrong: the imports above need 014, 016 and 017. The order in `docs/VANILLA-MIGRATION.md` (blocked until 016, with 017 done) is the one that holds.
 - Code reports in its PR body: this task's path, `Give to: Hub`, and each check with its output.
