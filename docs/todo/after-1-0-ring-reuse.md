@@ -24,7 +24,7 @@ use Orbit, and can the helpers and utilities be shared? Code-level facts were re
 | Speedometer | same, face `speedometer` | Needle `rotate(-90deg + fill * 180deg)`; half dial, CSS ticks | No |
 | Progress ring | no file. `components/widgets/layout.js` StatCard (inline conic-gradient, `fill`); `styles/components/loading.css` (conic) | Percent into a conic-gradient | No |
 | Radar | `components/ui/radar.js` (50), `styles/components/radar.css` (23) | Polar point per axis (sin, cos), value into a radius | No |
-| Orbit | `core/orbit.js` (195), `styles/components/orbit.css` (56), React `components/visuals/effects.js` lines 15-190 | Ring placement by `rotate, translate, rotate`; pointer turns the short way; pick; autoPlay; period; sync | Is Orbit |
+| Orbit | `core/orbit.js` (195), `styles/components/orbit.css` (56), React `components/visuals/effects.js` lines 15-190 | Ring placement by `rotate, translate, rotate`; pointer turns the short way; pick; autoPlay; period; sync | — |
 | RadialMenu | `core/radial.js` (57), `components/widgets/nav.js` (182, React) | Ring placement at `i * 360 / n - 90` with the same transform | Own ring |
 
 ## Where the overlap really is
