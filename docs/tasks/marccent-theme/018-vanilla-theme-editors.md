@@ -1,5 +1,6 @@
 # Task 018: the theme editors in vanilla JS (core/), all their child components
-Status: blocked
+Status: open
+Dependency: Prefer after tasks 014 (PR #489) and 016. If either is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #313 (task issue), under #336 and #221 (subtasks #446, #447, #449, #451, #453, #454, #455, #456, #457)
 Branch base: master
