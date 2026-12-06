@@ -1,6 +1,6 @@
 # After 1.0: one helper for items and values that move by angle (decision pending)
 
-Status: decision pending. After 1.0 (the freeze, PRODUCT-LINE.md section 3). No queue task. Marcos decides. Nothing is built until he does.
+Status: decided 2026-12-06 (Marcos: option C, "lets do it"). Helper now, after 1.0. Queue tasks: 033 (`core/ring.js`, issue #522) and 034 (Orbit and radial switch, issue #523), both `blocked` until 1.0.0 is released; 034 also waits for 033 and PR #323. Task 030 (radar, gauge) uses the helper. The thin `data-component="ring"` (layered option) stays a later decision, not in any task.
 Found 2026-12-06. First draft (Orbit as the base) was wrong: Marcos (2026-12-06) meant a generic helper for "items that move in
 circles", which Orbit, the radial menu, the radar, the gauge and the clock could all use. Orbit is one consumer, not the base.
 Code facts read on master 2010fb7.
