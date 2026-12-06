@@ -1,5 +1,5 @@
 # Task 015: vanilla JS for counters, clocks and toasts
-Status: open
+Status: done (PR #283, merge 5e985dd; toast is core/toasts.js)
 Dependency: Prefer after task 014 (PR #489). If 014 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only, no React in the theme)
