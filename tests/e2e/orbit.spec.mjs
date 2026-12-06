@@ -89,10 +89,12 @@ test('orbit autoPlay: waits while an item has focus, and goes on when focus leav
   await page.goto('/#orbit');
   const orbit = await addAutoPlayOrbit(page, { interval: 300 });
   await orbit.locator('[data-component="orbit-item"] button').nth(2).focus();
+  // The item lit when focus lands is the one held (with a 300 ms interval the first step can come before focus does).
+  const held = await picked(orbit).getAttribute('aria-label');
   await page.waitForTimeout(1200);
-  await expect(picked(orbit)).toHaveAttribute('aria-label', 'Plan');
+  await expect(picked(orbit)).toHaveAttribute('aria-label', held);
   await page.evaluate(() => document.activeElement.blur());
-  await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
+  await expect(picked(orbit)).toHaveAttribute('aria-label', held === 'Plan' ? 'Build' : held === 'Build' ? 'Launch' : 'Plan', { timeout: 3000 });
 });
 
 test('orbit autoPlay: stays still for visitors who ask for reduced motion', async ({ browser }) => {
@@ -262,4 +264,101 @@ test('orbit group: a pick names its planet in its own hub and clears the others 
   await expect(mercuryButton).toHaveAttribute('aria-pressed', 'false');
   await expect(mercury.locator('[aria-live] strong')).toHaveText('');
   await expect(mercury.locator('[aria-live] p')).toHaveText('');
+});
+
+// The cases page's own autoPlay case ("turning by itself, a pick every 4 seconds", issue #529): checked at its real 4 second
+// interval, not a fast copy. Its items are Plan, Build, Launch. Timing is read from the page itself (a MutationObserver), so
+// the test's own waits don't skew it.
+const ITEMS = [ 'Plan', 'Build', 'Launch' ];
+const casePlaying = (page) => page.locator('section[id="orbit"] [data-component="orbit"][data-autoplay]').first();
+const pickedName = (orbit) => picked(orbit).getAttribute('aria-label');
+const nextName = (name) => ITEMS[(ITEMS.indexOf(name) + 1) % ITEMS.length];
+// Records every change of the picked item, with the time (ms, from the page's clock), into window.__picks.
+const recordPicks = (orbit) => orbit.evaluate((root) => {
+  window.__picks = [];
+  const log = () => {
+    const on = root.querySelector('[data-component="orbit-item"] button[aria-pressed="true"]');
+    const name = on ? on.getAttribute('aria-label') : null;
+    if (name && (!window.__picks.length || window.__picks.at(-1).name !== name)) window.__picks.push({ name, t: performance.now() });
+  };
+  log();
+  new MutationObserver(log).observe(root, { attributes: true, attributeFilter: [ 'aria-pressed' ], subtree: true });
+});
+// Moves the pointer to a spot outside the Orbit (so it is no longer over it).
+const pointerOutside = async (page, orbit) => {
+  const spot = await orbit.evaluate((root) => {
+    for (let y = 2; y < innerHeight; y += 40) for (let x = 2; x < innerWidth; x += 40) {
+      const hit = document.elementFromPoint(x, y);
+      if (hit && !root.contains(hit)) return { x, y };
+    }
+    return null;
+  });
+  await page.mouse.move(spot.x, spot.y);
+};
+// Scrolls the page until the Orbit is wholly out of the viewport.
+const scrollOrbitOffScreen = (orbit) => orbit.evaluate((root) => {
+  const top = root.getBoundingClientRect().top + scrollY;
+  const h = root.getBoundingClientRect().height;
+  window.scrollTo(0, top + h + 50 <= document.documentElement.scrollHeight - innerHeight ? top + h + 50 : Math.max(0, top - innerHeight - 50));
+  const r = root.getBoundingClientRect();
+  return r.bottom <= 0 || r.top >= innerHeight;
+});
+
+test.describe('orbit autoPlay case on the cases page (issue #529)', () => {
+  test.setTimeout(90_000);
+
+  test('timing: a pick every 4 seconds, Plan, Build, Launch, Plan', async ({ page }) => {
+    await page.goto('/#orbit');
+    const orbit = casePlaying(page);
+    await expect(orbit).toHaveAttribute('data-interval', '4000');
+    await orbit.scrollIntoViewIfNeeded();
+    await recordPicks(orbit);
+    await page.waitForFunction(() => window.__picks.length >= 4, null, { timeout: 20_000 });
+    const picks = await page.evaluate(() => window.__picks);
+    expect(picks.slice(0, 4).map((p) => p.name)).toEqual([ 'Plan', 'Build', 'Launch', 'Plan' ]);
+    // Each step is 4 seconds, within 1 second. (The first step is counted from the moment the Orbit came on screen.)
+    for (let i = 1; i < 4; i++) {
+      const gap = picks[i].t - picks[i - 1].t;
+      expect(gap).toBeGreaterThan(3000);
+      expect(gap).toBeLessThan(5000);
+    }
+  });
+
+  test('hover: stays put for 9 seconds while the pointer is over it, then moves on within 5 seconds', async ({ page }) => {
+    await page.goto('/#orbit');
+    const orbit = casePlaying(page);
+    await orbit.scrollIntoViewIfNeeded();
+    await orbit.hover();
+    const held = await pickedName(orbit);
+    await page.waitForTimeout(9000);
+    await expect(picked(orbit)).toHaveAttribute('aria-label', held);
+    await pointerOutside(page, orbit);
+    await expect(picked(orbit)).toHaveAttribute('aria-label', nextName(held), { timeout: 5000 });
+  });
+
+  test('focus: stays put for 9 seconds while an item has focus, then moves on within 5 seconds after focus leaves', async ({ page }) => {
+    await page.goto('/#orbit');
+    const orbit = casePlaying(page);
+    await orbit.scrollIntoViewIfNeeded();
+    // Keyboard focus on an item (no pointer over the Orbit).
+    await orbit.locator('[data-component="orbit-item"] button').nth(0).focus();
+    const held = await pickedName(orbit);
+    await page.waitForTimeout(9000);
+    await expect(picked(orbit)).toHaveAttribute('aria-label', held);
+    await page.evaluate(() => document.activeElement.blur());
+    await expect(picked(orbit)).toHaveAttribute('aria-label', nextName(held), { timeout: 5000 });
+  });
+
+  test('off screen: stays put for 9 seconds while the Orbit is off screen, then moves on within 5 seconds once back', async ({ page }) => {
+    await page.goto('/#orbit');
+    const orbit = casePlaying(page);
+    await orbit.scrollIntoViewIfNeeded();
+    await pointerOutside(page, orbit);
+    expect(await scrollOrbitOffScreen(orbit)).toBe(true);
+    const held = await pickedName(orbit);
+    await page.waitForTimeout(9000);
+    await expect(picked(orbit)).toHaveAttribute('aria-label', held);
+    await orbit.scrollIntoViewIfNeeded();
+    await expect(picked(orbit)).toHaveAttribute('aria-label', nextName(held), { timeout: 5000 });
+  });
 });
