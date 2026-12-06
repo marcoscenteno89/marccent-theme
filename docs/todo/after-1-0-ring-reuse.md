@@ -77,7 +77,7 @@ Vanilla, in task 030 (its port uses the helper, no new behavior):
 | 11 | `components/ui/radar.js:36` | `Math.min(Math.max(a.value / maximum, 0), 1)` | `fraction(a.value, maximum)` |
 | 12 | `components/ui/gauge.js:10` | `clamp` | `fraction(value, maximum)`. Gauge has no other JS. The needle stays CSS. |
 
-Not a consumer: `components/ui/clock.js` and `core/clock.js` (the clock's time math is CSS, #stays out).
+Not a consumer: `components/ui/clock.js` and `core/clock.js` (the clock's time math is CSS, see "Stays out").
 
 ## Test impact
 
@@ -94,15 +94,53 @@ Not a consumer: `components/ui/clock.js` and `core/clock.js` (the clock's time m
 - C. (recommended) `core/ring.js` after 1.0, written with its first consumers (orbit, radial) after task 021 and the radial ring
   (PR #323) land. Radar and gauge use it in their task 030 port.
 
-## Recommendation
+## Three shapes compared
 
-C, after 1.0. Honest cons: the gain is small (about 15 lines removed, one place for the angle rule), it touches Orbit and the
-radial menu (both have Chrome checks), and the bundle size is not measured. Pros: one rule for "where an item sits on a ring",
-so a fix happens once, and the radar and gauge ports get the helper for free. Not in 1.0: it changes Orbit and radial while
-they are in active PRs, and the freeze allows finishing, not refactoring.
+1. **Helper only (`core/ring.js`, functions).** Consumers keep their own markup and DOM and call the math.
+   - Makes sense for: gauge and clock (a value or a time, not items), and StatCard and loading rings (CSS only, nothing to call).
+   - Pros: no markup change, no new `data-component`, works for CSS-only parts. Cons: each consumer still repeats the DOM glue
+     (the loop that sets each item's transform, the radius read, the reduced-motion check).
+2. **Generic component only (`data-component="ring"`).** One component places its children on a ring and every consumer is a
+   configuration of it: Orbit (ring + pointer + hub), radial menu (ring + open state), gauge (one child, a needle), clock (one
+   child, a time source).
+   - Does not make sense as a whole. The gauge and the clock are not rings of children. Their props would be a union of modes
+     (`value` or `time`, `needle` or `hands`), which is a sign the abstraction is wrong. The gauge is CSS-only today and would
+     gain JS it does not need. Orbit's markup contract is fixed by task 012 (markup unchanged), and the WordPress blocks and
+     content sites read it. A new component is a new settings entry, new cases, a new Chrome check, and an extra markup
+     contract every site must keep (PRODUCT-LINE.md section 6).
+3. **Both, layered.** The helper is the math under. A thin generic ring component is built only on top, for children that sit on
+   a ring. This is what Orbit's `positions` mode already is: a ring alone with no items, `data-positions` and
+   `data-start-angle` (core/orbit.js header). The radial menu is the second user of that shape.
+   - Makes sense: yes, for the ring part only. Gauge, clock and the conic rings stay helper-only (no component).
+
+**Recommendation: 3, but with the component kept thin and only where two ring users need the same markup.** Build the helper
+first (after 1.0). Add the generic ring component only if the radial menu's ring and Orbit's `positions` mode end up with the
+same markup, and only then. Until then, the helper alone (1) is enough.
+
+Props of the generic ring component (`data-component="ring"`, markup-engine attributes, all optional):
+
+| Prop (attribute) | Default | Meaning |
+|---|---|---|
+| `radius` | `5rem` (Orbit: `var(--orbit-radius)`) | A CSS length, set as `--ring-radius` |
+| `start` | `0` | Degrees of child 0 (radial menu: `-90`, the top) |
+| `sweep` | `360` | Degrees the children share. `180` for a half ring |
+| `direction` | `1` | `-1` for counter-clockwise (Orbit's period) |
+| `period` | none | Seconds per full turn; the ring turns on its own (Orbit) |
+
+Not props: picked or open state (the consumer owns it), timers (autoPlay stays in Orbit), sync to the clock (Orbit's `sync`),
+reduced motion (`core/motion.js`), the pointer and hub (Orbit).
+
+## Recommendation summary
+
+- After 1.0: `core/ring.js` (helper), first with its two vanilla users, orbit and radial, after task 021 and PR #323 land.
+- The generic component is a second step, only if option 3's condition holds. Not in 1.0.
+- Radar and gauge use the helper in their task 030 port. Gauge and clock do not become components.
+- Honest cons: the gain is small (about 15 lines and one angle rule), it touches Orbit and the radial menu (both have Chrome
+  checks), and bundle size is not measured. Not in 1.0: the freeze allows finishing, not refactoring, and both files are in
+  active PRs.
 
 ## Decision for Marcos
 
-Option C after 1.0 (recommended), or option A (no helper). One answer on this file's status line.
+Option C after 1.0 (helper now, component later only if the condition holds), option A (no helper), or option 2 (component only, which I advise against). One answer on this file's status line.
 
 Give to: Marcos
