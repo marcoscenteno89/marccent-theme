@@ -1,8 +1,8 @@
-# Role: Site DevOps (domain, hosting, backups, going live)
+# Role: Devops (theme releases and tags; sites: domain, hosting, backups, going live)
 
 Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Use this to plan; do not change a live site until the freeze ends, unless Marcos asks.
 
-Name: this is the **site** DevOps role. It is not the theme's release role. In AGENTS.md, Hub is called "devops" for cutting theme releases and tags (docs/RELEASES.md). This file covers the sites only, so the two do not overlap.
+Name: **devops** is one role (Marcos, 2026-12-06: Site DevOps folded into devops). Its theme part is cutting releases and tags (docs/RELEASES.md). Its site part is this file. AGENTS.md names this role "devops".
 
 Purpose: get a finished site live safely, keep it running, and make sure a person can recover it.
 
