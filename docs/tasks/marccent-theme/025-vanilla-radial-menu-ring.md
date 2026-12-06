@@ -1,5 +1,5 @@
 # Task 025: vanilla JS for the Radial menu ring (positions from inline styles)
-Status: open
+Status: done (PR #296, merge 7ef5311)
 Repo: marccent-theme
 Issue: #289 (opened with this task)
 Branch base: master
