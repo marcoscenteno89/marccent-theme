@@ -2,7 +2,7 @@
 Status: open
 Repo: marccent-theme
 Issue: #485 (builds on PR #442, the autoPlay case, commit 2de3142, cherry-picked as 499bd81 on branch agentq/issue-485)
-Install: the cases server from branch agentq/issue-485 (commit 499bd81 or later). Marcos starts it with `npm run cases` and gives you the URL.
+Install: the cases server from branch agentq/issue-507 (the commit that adds this line, or later). Marcos starts it with `npm run cases` and gives you the URL (http://localhost:4321/ unless he says otherwise).
 Give to: Chrome
 
 Notes: open. Start only on the commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop. The built-in browser slows timers when the page is not focused: if a timing looks late, say so and stop there.
