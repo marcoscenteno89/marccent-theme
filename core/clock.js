@@ -33,21 +33,19 @@ class LiveClock {
       this.el.textContent = time.format(this.format);
     }
   };
-  // Ticks land on whole seconds: the first tick waits for the next second boundary, then the interval runs every 1000 ms.
-  start() {
-    if (this.interval || this.aligning) return;
+  // Each tick re-arms itself for the next whole second, so the display changes on the boundary: a timer that fires
+  // early (at 999 ms) just re-arms for the last millisecond, and a late one never drifts the phase.
+  advance = () => {
     this.tick();
-    this.aligning = setTimeout(() => {
-      this.aligning = null;
-      this.tick();
-      this.interval = setInterval(this.tick, 1000);
-    }, 1000 - (Date.now() % 1000));
+    this.timer = setTimeout(this.advance, 1000 - (Date.now() % 1000));
+  };
+  start() {
+    if (this.timer) return;
+    this.advance();
   }
   stop() {
-    clearTimeout(this.aligning);
-    clearInterval(this.interval);
-    this.aligning = null;
-    this.interval = null;
+    clearTimeout(this.timer);
+    this.timer = null;
   }
   destroy() {
     this.stop();
