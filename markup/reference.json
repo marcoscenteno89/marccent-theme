@@ -945,6 +945,24 @@
         "content": "<input class=\"input\" aria-label=\"Search\">"
       },
       "html": "<div data-component=\"expand-button\" id=\"id-1\" role=\"group\" aria-label=\"Search\" title=\"Search\" class=\"btn hover-expand\"><i data-component=\"icon\" class=\"fa-solid fa-magnifying-glass btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\"><input class=\"input\" aria-label=\"Search\"></span></div>"
+    },
+    {
+      "case": "a short text that fits beside the icon",
+      "fields": {
+        "icon": "circle-info",
+        "label": "About",
+        "content": "<span>Plain text</span>"
+      },
+      "html": "<div data-component=\"expand-button\" id=\"id-1\" role=\"group\" aria-label=\"About\" title=\"About\" class=\"btn hover-expand\"><i data-component=\"icon\" class=\"fa-solid fa-circle-info btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\"><span>Plain text</span></span></div>"
+    },
+    {
+      "case": "a long text that doesn't fit beside the icon",
+      "fields": {
+        "icon": "circle-info",
+        "label": "About this site",
+        "content": "<span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years, with the awards it has won, the partners it works with, the offices it keeps and the way it approaches every new project it takes on</span>"
+      },
+      "html": "<div data-component=\"expand-button\" id=\"id-1\" role=\"group\" aria-label=\"About this site\" title=\"About this site\" class=\"btn hover-expand\"><i data-component=\"icon\" class=\"fa-solid fa-circle-info btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\"><span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years, with the awards it has won, the partners it works with, the offices it keeps and the way it approaches every new project it takes on</span></span></div>"
     }
   ],
   "field": [
