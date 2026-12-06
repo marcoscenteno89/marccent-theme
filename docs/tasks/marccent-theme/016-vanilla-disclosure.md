@@ -7,7 +7,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Give nav and expand button a plain-JS setup in `core/`, where core does not already have one, so that they work without React. Accordion is not part of this task: it stays native `<details>` (Marcos, 2026-12-06). Slider pager is not written here: it is in PR #321 (task 026).
 
 ## Why blocked
 
@@ -15,10 +15,12 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 ## Components in this task
 
-- `components/ui/accordion.js`
 - `components/ui/expand-button.js`
 - `components/widgets/nav.js`
-- `components/widgets/slider-pager.js`
+
+Not in this task:
+- `components/ui/accordion.js`: skip. It stays native `<details>` and gets no vanilla twin (Marcos, 2026-12-06).
+- `components/widgets/slider-pager.js`: skip until PR #321 (task 026) merges. Do not write a second setup for it. After #321 merges, rebase and confirm it is in `core/`; write nothing more for it.
 
 ## Steps (for each component, one PR per component or per small group)
 
