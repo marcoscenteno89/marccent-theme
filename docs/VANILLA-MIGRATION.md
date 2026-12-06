@@ -19,7 +19,8 @@ Code takes the lowest-numbered task with `Status: open`. This is the order the t
 | 7 | 018 | blocked until 017 | Theme editors |
 | 8 | 019 | blocked until 018 | Visuals: canvas, scanner, animations, off-screen pause |
 | 9 | 020 | blocked until 019 | Countdown, parallax, atom, solar system |
-| 10 | 021 | blocked until 020 | Delete React from the theme |
+| 9b | 030 | blocked until 020 | Leftovers with Needs migration: yes (calendar, gauge, radar, code-tabs, contact, date-time, pagination, graph, layout) |
+| 10 | 021 | blocked until 020 and 030 | Delete React from the theme |
 | 11 | 022 | blocked until 021 | APG keyboard tests (radialMenu, tagInput) |
 | queued | 003, 007, 008, 009 | blocked | Behind the migration (Marcos, 2026-12-01) |
 | done | 023 | done once PR #257 merges | Site template move |
@@ -42,18 +43,19 @@ master on 2026-12-01). Column "Task" is the task that writes the vanilla twin. "
 | components/widgets/nav.js, slider-pager.js | 016 | |
 | components/widgets/carousel.js, card-fan.js | 017 | carousel has a core twin |
 | components/visuals/scenery.js, ui/price.js, ui/typeset.js | 017 | typeset has a core twin |
-| components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js, editor.js | 018 | editor.js added 2026-12-06 (Marcos) |
+| components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js, editor.js, designs.js, mini-editor.js | 018 | editor.js, designs.js, mini-editor.js added 2026-12-06 (Marcos) |
 | components/visuals/canvas.js, canvas-scanner.js, animations.js | 019 | core/canvas-background.js exists: check |
 | components/pause-offscreen.js | 019 | core/offscreen.js exists: check |
 | components/visuals/effects.js (Countdown, Parallax) | 020 | |
 | components/ui/code.js, consent.js, modal.js, popover.js | 021 | core twin exists (define). Check and delete. |
 | components/widgets/divider.js, map.js, sidebar.js | 021 | core twin exists. Check and delete. |
 | lib/store.js, context.js, close-menus.js, scrolled.js, in-view.js, media.js, link.js, inverse-mode.js | 021 | shared helpers that import React. Rewrite as plain JS or delete with their last user. |
-| components/ui/calendar.js | issue | no task |
+| components/ui/calendar.js | 030 | built in 002, no twin |
 | components/ui/compare.js | issue | no task |
 | components/ui/data-table.js | issue | no task |
 | components/ui/tag-input.js | issue | no task; task 022 writes only its tests |
-| components/widgets/layout.js | issue | no task; also #201 (no case, no test file) |
+| components/widgets/layout.js | 030 | also #201 (no case, no test file) |
+| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js; components/visuals/graph.js | 030 | found by the Behavior tag (2026-12-06); not in the scan above |
 
 ## Behavior tag (Marcos, 2026-12-06)
 
@@ -150,9 +152,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Not in any task yet.** Several `yes` rows above (for example `designs`, `mini-editor`, `gauge`, `radar`, `graph`, `scenery`,
-`date-time`, `contact`, `toast`, `pagination`) are not in any migration task's component list. This table marks them; it does not
-add them to a task. Hub writes the tasks.
+**Every `Needs migration: yes` row is in a task now.** Designs and mini-editor are in task 018. The rest are in task 030, plus the 021 deletion. Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 
