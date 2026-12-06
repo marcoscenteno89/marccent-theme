@@ -1,5 +1,5 @@
 # Task 016: vanilla JS for disclosure and nav
-Status: open
+Status: blocked until 015 merges
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master

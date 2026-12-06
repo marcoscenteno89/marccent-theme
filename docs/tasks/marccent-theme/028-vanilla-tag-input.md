@@ -1,5 +1,5 @@
 # Task 028: vanilla JS for TagInput (typed text becomes tags)
-Status: open
+Status: blocked until 027 merges
 Repo: marccent-theme
 Issue: #264 (marccent-theme: React tag-input has no task, vanilla JS migration; part of #221)
 Branch base: master

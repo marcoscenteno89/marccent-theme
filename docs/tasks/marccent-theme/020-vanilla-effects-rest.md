@@ -1,5 +1,5 @@
 # Task 020: vanilla JS for Countdown, Parallax and the rest of effects.js
-Status: open
+Status: blocked until 019 merges
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
