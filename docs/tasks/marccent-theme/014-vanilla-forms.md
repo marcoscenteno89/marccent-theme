@@ -42,7 +42,7 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 - Every component that has behavior (form, step-form, file-drop, toggle-button) has a plain-JS setup in `core/` and is in `dist/marccent.js`. Field and Rating are native markup/CSS and need none.
 - The PR body lists each component and how it was checked.
 
-Components marked `Behavior: none` in `docs/VANILLA-MIGRATION.md` are passed over by behavior tasks like this one.
+Components marked `Needs migration: none` in `docs/VANILLA-MIGRATION.md` are passed over by behavior tasks like this one.
 
 ## Start (Hub, 2026-12-01)
 

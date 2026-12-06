@@ -14,7 +14,7 @@ Code takes the lowest-numbered task with `Status: open`. This is the order the t
 | 2 | 010 | blocked until 012 merges | Orbit's static inline styles to classes (#195) |
 | 3 | 014 | done | Form controls (#310) |
 | 4 | 015 | blocked until 014 | Counters, clock, blur, toast |
-| 5 | 016 | blocked until 015 | Accordion, expand button, nav, slider pager |
+| 5 | 016 | blocked until 015 | Expand button, nav, slider pager (accordion: none, see the Behavior tag) |
 | 6 | 017 | blocked until 016 | Carousel, card fan, scenery, price, typeset |
 | 7 | 018 | blocked until 017 | Theme editors |
 | 8 | 019 | blocked until 018 | Visuals: canvas, scanner, animations, off-screen pause |
@@ -38,11 +38,11 @@ master on 2026-12-01). Column "Task" is the task that writes the vanilla twin. "
 | components/visuals/effects.js (Orbit) | 012 | |
 | components/ui/form.js, field.js, file-drop.js, toggle-button.js, rating.js | 014 | file-drop and toggle-button have a core twin. Rating is assigned here by Hub; check it. |
 | components/ui/counter.js, count-up.js, clock.js, blur.js, toast.js | 015 | count-up has a core twin |
-| components/ui/accordion.js, expand-button.js | 016 | |
+| components/ui/expand-button.js | 016 | accordion.js is not in 016 (native details, Marcos 2026-12-06) |
 | components/widgets/nav.js, slider-pager.js | 016 | |
 | components/widgets/carousel.js, card-fan.js | 017 | carousel has a core twin |
 | components/visuals/scenery.js, ui/price.js, ui/typeset.js | 017 | typeset has a core twin |
-| components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js | 018 | |
+| components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js, editor.js | 018 | editor.js added 2026-12-06 (Marcos) |
 | components/visuals/canvas.js, canvas-scanner.js, animations.js | 019 | core/canvas-background.js exists: check |
 | components/pause-offscreen.js | 019 | core/offscreen.js exists: check |
 | components/visuals/effects.js (Countdown, Parallax) | 020 | |
@@ -57,93 +57,102 @@ master on 2026-12-01). Column "Task" is the task that writes the vanilla twin. "
 
 ## Behavior tag (Marcos, 2026-12-06)
 
-Every component under `components/` has a **Behavior** mark: `yes` or `none`, with a reason. Behavior tasks and issues
-(a vanilla twin, "move to vanilla JS", "work on behavior") skip every `none` component.
+Each file under `components/` has two marks, `Has JS` and `Needs migration`, with a reason.
 
-How the mark is decided, for each file, in this order (first match wins):
+**Has JS** (`yes` or `none`) means the component needs JavaScript at runtime. Decided in this order, first match wins:
 
 1. `yes` if `core/` has a `define()` for the component's name, or a file `core/<name>.js`.
 2. `yes` if the React file uses state (`useState`, `useReducer`, `useContext`), effects or timers (`useEffect`, `setTimeout`,
    `setInterval`), observers, event handlers that run code (`onChange`, `onClick`, `onToggle`, `onPointerEnter`, …), or
    computes or formats a value in JS (`Intl`, `toFixed`, `Date` formatting, `.replace()` on a value).
-3. `none` otherwise: the file is static markup or CSS (native elements such as `<details>`, `<input>`, `<svg>`; a `.map()`
-   that only lists items does not count).
+3. `none` otherwise: static markup or CSS (native elements such as `<details>`, `<input>`, `<svg>`; a `.map()` that only lists
+   items does not count).
 4. Exception: `rating` is `none` because task 014 says its inputs are native radios.
 
+**Needs migration** (`yes` or `none`) means the component still has React JS to port to `core/`:
+
+- `yes` if `Has JS` is `yes` and no core twin exists (no `define()`, no `core/<name>.js`).
+- `none` otherwise.
+- Marcos's decisions of 2026-12-06 override the rule: `theme/editor` is `yes` (its React port is task 018); `ui/accordion` is `none` (native
+  `<details>`, no vanilla twin in task 016).
+
 Method (Code or Hub can repeat it): `grep -cE "useState|useEffect|useRef|useMemo|useCallback|useReducer|useContext|on[A-Z][A-Za-z]+=|addEventListener|setInterval|setTimeout|Observer|requestAnimationFrame|dispatch|Intl\.|toFixed|new Date|Date\." <file>`
-counts the signals; the `define()` check is `grep -rhoE "define\(['\"][a-z0-9-]+['\"]" core`. Checked on master on 2026-12-06.
-Only the React files are marked here; `none` does not mean the component is deleted (task 021 deletes React files).
+counts the signals; the twin check is `grep -rhoE "define\(['\"][a-z0-9-]+['\"]" core` and `ls core/<name>.js`. Checked on master on 2026-12-06.
+A mark does not delete anything: `components/` files are still deleted by task 021.
 
-| File | Behavior | Reason |
-|---|---|---|
-| theme/core.js | yes | state and effects |
-| theme/designs.js | yes | select's onChange sets the design |
-| theme/editor.js | none | no state, effects or handlers in the file |
-| theme/hoc.js | yes | state and effects |
-| theme/mini-editor.js | yes | pointer handlers |
-| theme/palette-cards.js | yes | state and handlers |
-| theme/palette-swatches.js | yes | state and handlers |
-| theme/toggles.js | yes | state and handlers |
-| ui/accordion.js | none | native details and summary |
-| ui/alert.js | none | static markup |
-| ui/blur.js | yes | core define('blur') |
-| ui/board.js | none | list of markup, no state |
-| ui/button.js | none | link or button markup, no state |
-| ui/calendar.js | yes | state |
-| ui/clock.js | yes | core define('clock'), timer |
-| ui/code-tabs.js | yes | onChange handlers |
-| ui/code.js | yes | core define('code') |
-| ui/compare.js | yes | core/compare.js |
-| ui/consent.js | yes | core define('consent') |
-| ui/contact.js | yes | formats the tel or mailto value (replace) |
-| ui/count-up.js | yes | core define('count-up') |
-| ui/counter.js | yes | core define('counter') |
-| ui/data-table.js | yes | core/data-table.js |
-| ui/date-time.js | yes | formats dates (Intl, Date) |
-| ui/expand-button.js | yes | core define('expand-button') |
-| ui/field.js | none | native input markup (task 014) |
-| ui/file-drop.js | yes | core define('file-drop') |
-| ui/form.js | yes | core define('form') |
-| ui/gauge.js | yes | computes the value (clamp, toFixed) |
-| ui/goo.js | none | SVG filter markup, no state (file says so) |
-| ui/icon.js | none | static markup |
-| ui/loading.js | none | static markup |
-| ui/menu.js | yes | core define('menu') |
-| ui/modal.js | yes | core define('modal') |
-| ui/pagination.js | yes | onClick sets the page |
-| ui/popover.js | yes | core define('popover') |
-| ui/price.js | yes | formats the amount (Intl). OPEN: see the note below the table |
-| ui/radar.js | yes | computes values (toFixed rounding) |
-| ui/rating.js | none | native radio inputs (task 014) |
-| ui/tag-input.js | yes | core/tag-input.js |
-| ui/toast.js | yes | useEffect timer |
-| ui/toggle-button.js | yes | core define('toggle-button') |
-| ui/trace.js | none | static markup |
-| ui/typeset.js | yes | core define('typeset') |
-| visuals/animations.js | yes | state |
-| visuals/canvas-scanner.js | yes | state, effects |
-| visuals/canvas.js | yes | core/canvas.js |
-| visuals/effects.js | yes | state and effects |
-| visuals/graph.js | yes | formats day labels (Date) |
-| visuals/scenery-paths.js | none | path data, no logic |
-| visuals/scenery.js | yes | computes style values (toFixed) |
-| widgets/card-button.js | none | static markup |
-| widgets/card-fan.js | none | markup and CSS only (file says so) |
-| widgets/carousel.js | yes | core define('carousel') |
-| widgets/divider.js | yes | core define('divider') |
-| widgets/layout.js | yes | state (hex flip) |
-| widgets/map.js | yes | core define('map') |
-| widgets/marquee.js | none | static markup, no state |
-| widgets/nav.js | yes | state and handlers |
-| widgets/section.js | none | container markup |
-| widgets/sidebar.js | yes | core define('sidebar') |
-| widgets/slider-pager.js | yes | state and handlers |
-| pause-offscreen.js | yes | useEffect and context |
+| File | Has JS | Needs migration | Reason |
+|---|---|---|---|
+| theme/core.js | yes | yes | state and effects |
+| theme/designs.js | yes | yes | select's onChange sets the design |
+| theme/editor.js | none | yes | this file adds no behavior of its own; its children carry it. Port in task 018 (Marcos, 2026-12-06) |
+| theme/hoc.js | yes | yes | state and effects |
+| theme/mini-editor.js | yes | yes | pointer handlers |
+| theme/palette-cards.js | yes | yes | state and handlers |
+| theme/palette-swatches.js | yes | yes | state and handlers |
+| theme/toggles.js | yes | yes | state and handlers |
+| ui/accordion.js | none | none | native details and summary (Marcos, 2026-12-06: skip, no twin in 016) |
+| ui/alert.js | none | none | static markup |
+| ui/blur.js | yes | none | core define('blur') |
+| ui/board.js | none | none | list of markup, no state |
+| ui/button.js | none | none | link or button markup, no state |
+| ui/calendar.js | yes | yes | state |
+| ui/clock.js | yes | none | core define('clock') |
+| ui/code-tabs.js | yes | yes | onChange handlers |
+| ui/code.js | yes | none | core define('code') |
+| ui/compare.js | yes | none | core/compare.js |
+| ui/consent.js | yes | none | core define('consent') |
+| ui/contact.js | yes | yes | formats the tel or mailto value (replace) |
+| ui/count-up.js | yes | none | core define('count-up') |
+| ui/counter.js | yes | none | core define('counter') |
+| ui/data-table.js | yes | none | core/data-table.js |
+| ui/date-time.js | yes | yes | formats dates (Intl, Date) |
+| ui/expand-button.js | yes | none | core define('expand-button') |
+| ui/field.js | none | none | native input markup (task 014) |
+| ui/file-drop.js | yes | none | core define('file-drop') |
+| ui/form.js | yes | none | core define('form') |
+| ui/gauge.js | yes | yes | computes the value (clamp, toFixed) |
+| ui/goo.js | none | none | SVG filter markup, no state (file says so) |
+| ui/icon.js | none | none | static markup |
+| ui/loading.js | none | none | static markup |
+| ui/menu.js | yes | none | core define('menu') |
+| ui/modal.js | yes | none | core define('modal') |
+| ui/pagination.js | yes | yes | onClick sets the page |
+| ui/popover.js | yes | none | core define('popover') |
+| ui/price.js | yes | yes | formats the amount (Intl). OPEN: Marcos's decision says `no`; see the note below the table |
+| ui/radar.js | yes | yes | computes values (toFixed rounding) |
+| ui/rating.js | none | none | native radio inputs (task 014) |
+| ui/tag-input.js | yes | none | core/tag-input.js |
+| ui/toast.js | yes | yes | useEffect timer |
+| ui/toggle-button.js | yes | none | core define('toggle-button') |
+| ui/trace.js | none | none | static markup |
+| ui/typeset.js | yes | none | core define('typeset') |
+| visuals/animations.js | yes | yes | state |
+| visuals/canvas-scanner.js | yes | yes | state, effects |
+| visuals/canvas.js | yes | none | core/canvas.js |
+| visuals/effects.js | yes | yes | state and effects |
+| visuals/graph.js | yes | yes | formats day labels (Date) |
+| visuals/scenery-paths.js | none | none | path data, no logic |
+| visuals/scenery.js | yes | yes | computes style values (toFixed) |
+| widgets/card-button.js | none | none | static markup |
+| widgets/card-fan.js | none | none | markup and CSS only (file says so) |
+| widgets/carousel.js | yes | none | core define('carousel') |
+| widgets/divider.js | yes | none | core define('divider') |
+| widgets/layout.js | yes | yes | state (hex flip) |
+| widgets/map.js | yes | none | core define('map') |
+| widgets/marquee.js | none | none | static markup, no state |
+| widgets/nav.js | yes | yes | state and handlers |
+| widgets/section.js | none | none | container markup |
+| widgets/sidebar.js | yes | none | core define('sidebar') |
+| widgets/slider-pager.js | yes | yes | state and handlers |
+| pause-offscreen.js | yes | yes | useEffect and context. Check core/offscreen.js (task 019) |
 
-**Open for Marcos: Price.** Marcos said price has no behavior. But `docs/PRODUCT-LINE.md` section 5, rule 1, names Price as a
-component because it has formatting ("formatting, data turned into markup"), and `ui/price.js` formats with `Intl.NumberFormat`.
-This table follows the rule, so Price is `yes`. If Marcos wants Price to be `none`, the rule in PRODUCT-LINE.md section 5 changes
-first (a rule change, Marcos's OK). Until then Price is `yes`.
+**Open for Marcos: Price.** Marcos's decision of 2026-12-06 was "Needs migration: no, its JS is already vanilla." The file does not
+support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
+table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
+
+**Not in any task yet.** Several `yes` rows above (for example `designs`, `mini-editor`, `gauge`, `radar`, `graph`, `scenery`,
+`date-time`, `contact`, `toast`, `pagination`) are not in any migration task's component list. This table marks them; it does not
+add them to a task. Hub writes the tasks.
 
 ## Tasks that will be redone
 
