@@ -19,7 +19,7 @@ Code takes the lowest-numbered task with `Status: open`. This is the order the t
 | 7 | 018 | blocked until 017 | Theme editors |
 | 8 | 019 | blocked until 018 | Visuals: canvas, scanner, animations, off-screen pause |
 | 9 | 020 | blocked until 019 | Countdown, parallax, atom, solar system |
-| 9b | 030 | blocked until 020 | Leftovers with Needs migration: yes (calendar, gauge, radar, code-tabs, contact, date-time, pagination, graph, layout) |
+| 9b | 030 | open (prefer after 020; rebase if not merged) | Leftovers with Needs migration: yes (calendar, gauge, radar, code-tabs, contact, date-time, pagination, graph, layout) |
 | 10 | 021 | blocked until 020 and 030 | Delete React from the theme |
 | 11 | 022 | blocked until 021 | APG keyboard tests (radialMenu, tagInput) |
 | queued | 003, 007, 008, 009 | blocked | Behind the migration (Marcos, 2026-12-01) |

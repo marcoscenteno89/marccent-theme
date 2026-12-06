@@ -1,5 +1,5 @@
 # Task 030: vanilla JS for the leftover components with Needs migration: yes
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -12,8 +12,9 @@ one is listed as `Needs migration: yes` in `docs/VANILLA-MIGRATION.md` ("Behavio
 
 ## Why blocked
 
-Task 020 (vanilla JS for the rest of effects) and the tasks before it must merge first. This is the last task in the vanilla
-order before 021 (delete React). Hub changes this to `Status: open` when 020 merges.
+Dependency (Marcos, 2026-12-06): prefer after task 020; if 020 is not merged yet, rebase onto master when it is. Start from master now.
+
+This is the last task in the vanilla order before 021 (delete React).
 
 ## Components in this task
 
