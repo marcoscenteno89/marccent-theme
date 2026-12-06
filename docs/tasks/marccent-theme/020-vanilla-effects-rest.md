@@ -1,5 +1,6 @@
 # Task 020: vanilla JS for Countdown, Parallax and the rest of effects.js
 Status: open
+Dependency: Prefer after task 019. If 019 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
