@@ -12,7 +12,7 @@ Code takes the lowest-numbered task with `Status: open`. This is the order the t
 |---|---|---|---|
 | 1 | 012 | open | Orbit in vanilla JS (`core/`, `dist/`) |
 | 2 | 010 | blocked until 012 merges | Orbit's static inline styles to classes (#195) |
-| 3 | 014 | blocked until 012 | Form controls |
+| 3 | 014 | done | Form controls (#310) |
 | 4 | 015 | blocked until 014 | Counters, clock, blur, toast |
 | 5 | 016 | blocked until 015 | Accordion, expand button, nav, slider pager |
 | 6 | 017 | blocked until 016 | Carousel, card fan, scenery, price, typeset |
@@ -54,6 +54,96 @@ master on 2026-12-01). Column "Task" is the task that writes the vanilla twin. "
 | components/ui/data-table.js | issue | no task |
 | components/ui/tag-input.js | issue | no task; task 022 writes only its tests |
 | components/widgets/layout.js | issue | no task; also #201 (no case, no test file) |
+
+## Behavior tag (Marcos, 2026-12-06)
+
+Every component under `components/` has a **Behavior** mark: `yes` or `none`, with a reason. Behavior tasks and issues
+(a vanilla twin, "move to vanilla JS", "work on behavior") skip every `none` component.
+
+How the mark is decided, for each file, in this order (first match wins):
+
+1. `yes` if `core/` has a `define()` for the component's name, or a file `core/<name>.js`.
+2. `yes` if the React file uses state (`useState`, `useReducer`, `useContext`), effects or timers (`useEffect`, `setTimeout`,
+   `setInterval`), observers, event handlers that run code (`onChange`, `onClick`, `onToggle`, `onPointerEnter`, …), or
+   computes or formats a value in JS (`Intl`, `toFixed`, `Date` formatting, `.replace()` on a value).
+3. `none` otherwise: the file is static markup or CSS (native elements such as `<details>`, `<input>`, `<svg>`; a `.map()`
+   that only lists items does not count).
+4. Exception: `rating` is `none` because task 014 says its inputs are native radios.
+
+Method (Code or Hub can repeat it): `grep -cE "useState|useEffect|useRef|useMemo|useCallback|useReducer|useContext|on[A-Z][A-Za-z]+=|addEventListener|setInterval|setTimeout|Observer|requestAnimationFrame|dispatch|Intl\.|toFixed|new Date|Date\." <file>`
+counts the signals; the `define()` check is `grep -rhoE "define\(['\"][a-z0-9-]+['\"]" core`. Checked on master on 2026-12-06.
+Only the React files are marked here; `none` does not mean the component is deleted (task 021 deletes React files).
+
+| File | Behavior | Reason |
+|---|---|---|
+| theme/core.js | yes | state and effects |
+| theme/designs.js | yes | select's onChange sets the design |
+| theme/editor.js | none | no state, effects or handlers in the file |
+| theme/hoc.js | yes | state and effects |
+| theme/mini-editor.js | yes | pointer handlers |
+| theme/palette-cards.js | yes | state and handlers |
+| theme/palette-swatches.js | yes | state and handlers |
+| theme/toggles.js | yes | state and handlers |
+| ui/accordion.js | none | native details and summary |
+| ui/alert.js | none | static markup |
+| ui/blur.js | yes | core define('blur') |
+| ui/board.js | none | list of markup, no state |
+| ui/button.js | none | link or button markup, no state |
+| ui/calendar.js | yes | state |
+| ui/clock.js | yes | core define('clock'), timer |
+| ui/code-tabs.js | yes | onChange handlers |
+| ui/code.js | yes | core define('code') |
+| ui/compare.js | yes | core/compare.js |
+| ui/consent.js | yes | core define('consent') |
+| ui/contact.js | yes | formats the tel or mailto value (replace) |
+| ui/count-up.js | yes | core define('count-up') |
+| ui/counter.js | yes | core define('counter') |
+| ui/data-table.js | yes | core/data-table.js |
+| ui/date-time.js | yes | formats dates (Intl, Date) |
+| ui/expand-button.js | yes | core define('expand-button') |
+| ui/field.js | none | native input markup (task 014) |
+| ui/file-drop.js | yes | core define('file-drop') |
+| ui/form.js | yes | core define('form') |
+| ui/gauge.js | yes | computes the value (clamp, toFixed) |
+| ui/goo.js | none | SVG filter markup, no state (file says so) |
+| ui/icon.js | none | static markup |
+| ui/loading.js | none | static markup |
+| ui/menu.js | yes | core define('menu') |
+| ui/modal.js | yes | core define('modal') |
+| ui/pagination.js | yes | onClick sets the page |
+| ui/popover.js | yes | core define('popover') |
+| ui/price.js | yes | formats the amount (Intl). OPEN: see the note below the table |
+| ui/radar.js | yes | computes values (toFixed rounding) |
+| ui/rating.js | none | native radio inputs (task 014) |
+| ui/tag-input.js | yes | core/tag-input.js |
+| ui/toast.js | yes | useEffect timer |
+| ui/toggle-button.js | yes | core define('toggle-button') |
+| ui/trace.js | none | static markup |
+| ui/typeset.js | yes | core define('typeset') |
+| visuals/animations.js | yes | state |
+| visuals/canvas-scanner.js | yes | state, effects |
+| visuals/canvas.js | yes | core/canvas.js |
+| visuals/effects.js | yes | state and effects |
+| visuals/graph.js | yes | formats day labels (Date) |
+| visuals/scenery-paths.js | none | path data, no logic |
+| visuals/scenery.js | yes | computes style values (toFixed) |
+| widgets/card-button.js | none | static markup |
+| widgets/card-fan.js | none | markup and CSS only (file says so) |
+| widgets/carousel.js | yes | core define('carousel') |
+| widgets/divider.js | yes | core define('divider') |
+| widgets/layout.js | yes | state (hex flip) |
+| widgets/map.js | yes | core define('map') |
+| widgets/marquee.js | none | static markup, no state |
+| widgets/nav.js | yes | state and handlers |
+| widgets/section.js | none | container markup |
+| widgets/sidebar.js | yes | core define('sidebar') |
+| widgets/slider-pager.js | yes | state and handlers |
+| pause-offscreen.js | yes | useEffect and context |
+
+**Open for Marcos: Price.** Marcos said price has no behavior. But `docs/PRODUCT-LINE.md` section 5, rule 1, names Price as a
+component because it has formatting ("formatting, data turned into markup"), and `ui/price.js` formats with `Intl.NumberFormat`.
+This table follows the rule, so Price is `yes`. If Marcos wants Price to be `none`, the rule in PRODUCT-LINE.md section 5 changes
+first (a rule change, Marcos's OK). Until then Price is `yes`.
 
 ## Tasks that will be redone
 
