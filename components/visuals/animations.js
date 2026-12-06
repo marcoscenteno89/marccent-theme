@@ -54,10 +54,9 @@ const AnimPlayer = () => {
           return (
             <SwiperSlide key={anim.key}>
               {/* A card like the theme cards (theme/palette-cards.js): the animation edge to edge, a line, then a .header bar
-                  with its name, what it does and the button. The picked card is outlined in the primary color, with a
-                  gradient button. */}
-              <div className={cx('bg border round grid cols-1 gap-0 overflow-hidden hover-holographic', picked ? 'shadow-lg' : 'shadow')}
-                style={picked ? { borderColor: 'var(--primary)' } : undefined}>
+                  with its name, what it does and the button. The picked card is outlined in the primary color (.animation-picked),
+                  with a gradient button. */}
+              <div className={cx('bg border round grid cols-1 gap-0 overflow-hidden hover-holographic', picked ? 'shadow-lg animation-picked' : 'shadow')}>
                 <div data-component="animation" data-name={anim.key} data-frame-rate="20" className="border-bottom animation-picker-art" />
                 <div className="header pad">
                   <div className="grid cols-1 gap-0">
