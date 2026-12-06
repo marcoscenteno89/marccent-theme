@@ -1,5 +1,6 @@
 # Task 016: vanilla JS for disclosure and nav
 Status: open
+Dependency: Prefer after task 015. If 015 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -11,11 +12,10 @@ x
 
 ## Why blocked
 
-Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: Accordion, expand button, nav and slider pager work from `core/` alone (menu and sidebar already have core twins: check nav.js against them)..
+Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: Expand button, nav and slider pager work from `core/` alone (menu and sidebar already have core twins: check nav.js against them)..
 
 ## Components in this task
 
-- `components/ui/accordion.js`
 - `components/ui/expand-button.js`
 - `components/widgets/nav.js`
 - `components/widgets/slider-pager.js`

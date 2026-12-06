@@ -1,5 +1,6 @@
 # Task 024: vanilla JS for the Expand button (narrow-screen swap)
-Status: blocked
+Status: open
+Dependency: Prefer after task 016. If 016 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #288 (opened with this task)
 Branch base: master

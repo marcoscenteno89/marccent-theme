@@ -1,5 +1,5 @@
 # Task 007: Say "CMS Outputs" in code and code comments
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: none (wording only; Hub opens one if Marcos wants it tracked)
 Branch base: master

@@ -165,30 +165,41 @@ Every problem Hub finds, in any repo, becomes a GitHub issue in the repo that ow
 
 Progress is not all or nothing. Work moves a little at a time. When a step needs an answer or an action from Marcos, do not wait for it. Every instance (Hub, Code, Chrome) does these five things, in order:
 
-1. **Save.** Commit and push the work done so far to its branch (Code, Hub) or leave the file state written down (Chrome). Never leave work only in the working tree.
-2. **Write a todo.** Add one line per need to a file in `docs/todo/` in marccent-theme (for example `docs/todo/overnight-for-marcos.md`, or a file named for the task). Each line has four parts: (a) what is needed, in one sentence; (b) who gives it: `Marcos`, `Chrome`, or `Code in <repo>`; (c) the task or PR link; (d) where the work is saved: the branch name and the head commit.
+1. **Save.** Commit and push the work done so far to its branch (Code, Hub). Chrome never edits files: it reports the state in its report to Marcos. Never leave work only in the working tree.
+2. **Write a todo.** Add one line per need to a file in `docs/todo/` in marccent-theme (for example `docs/todo/overnight-for-marcos.md`, or a file named for the task). Each line has four parts: (a) what is needed, in one sentence; (b) who gives it: `Marcos`, `Chrome`, or `Code in <repo>`; (c) the task or PR link; (d) where the work is saved: the branch name and the head commit. Code and Hub write these lines. Chrome does not: Chrome lists each need in its report to Marcos, and Hub writes the line.
 3. **Move on at once.** Pick the next part of the same task that does not need the answer. If there is none, pick the next open task whose files do not depend on it. Do not wait for a reply in the session.
 4. **Report at the end.** One report when the work stops, or sooner on a failure. Not one report per todo. The report lists the todos with their Give to lines.
 5. **Resume from the saved branch.** When the answer comes (in a todo file or a message), continue from the saved branch and head commit. Do not start the task again from master.
 
 The gate does not change. A PR is merged only when it passes the merge gate (AGENTS.md, "Merging"). A PR that waits on Marcos or on a Chrome PASS stays open, and its todo says so.
 
-## Browser verifier: the built-in browser (Marcos, 2026-12-01)
+## Browser verifier: Chrome on the cases page (Marcos, 2026-12-01)
 
-Marcos approved this rule. It adds a second browser verifier for checks on the cases page, so the queue does not wait on Chrome.
+Chrome is the browser verifier for the cases-page checks of a PR, as well as for wp.localhost. The cases page is served locally by `npm run cases`, from the PR's exact head, so Chrome needs Marcos to start it.
 
-- **Who runs it:** a remote Code session on Marcos's PC "mc" that has the built-in browser tools (`mcp__Claude_Browser__*`, or `mcp__remote-devices__Claude_Browser__*`). Call it the browser verifier. It is read-only.
-- **Which checks:** only the cases-page steps written for a PR (the PR's "Chrome steps" comment, or a file in `docs/todo/`). Checks that need Marcos's sign-ins, or wp-admin, stay with real Chrome.
-- **How:**
-  1. Make a worktree of the exact PR head, as `docs/PARALLEL.md` section 1 says. Check the head SHA; the run is for that SHA only.
-  2. Start the cases server from that worktree on a free port: `npm run cases -- --port <PORT>`. Never use 4173 or 4321 if another session may be using them. Pick a port no session has in use (for example 4400 to 4499), and record it in the report.
-  3. Walk the steps in order. For each step, report PASS, FAIL or UNCLEAR, with the head SHA and the port.
-  4. Stop the server when done.
+- **Who runs it:** Chrome. Marcos starts the cases server on the head commit (`npm run cases -- --port <PORT>`) and gives Chrome the URL. The built-in browser pane may run function checks when a session has it. It does not judge timing: it throttles to about one frame per second when unfocused. Timing, animation and reduced-motion checks belong to the Playwright harness, or to real Chrome.
+- **Which checks:** the cases-page steps written for a PR, in its `docs/tasks/chrome/` file. Checks that need Marcos's sign-ins, wp-admin or wp.localhost are Chrome's too, in the same way.
 - **Read-only:** no code, file, setting or data changes. Reading and clicking on the page only. A console listener is allowed; nothing is saved.
-- **Cannot do:** resize the window to a given width, or emulate reduced motion. Those steps come from the Playwright e2e runs (3 widths, light and dark) and are marked "from the harness" in the report.
+- **Report:** PASS, FAIL or UNCLEAR for each step, with the head SHA and the port, to Marcos. Chrome never writes a todo file; Hub does.
+- **Cannot do:** resize the window to a given width, or emulate reduced motion. Those steps come from the Playwright e2e runs (3 widths, light and dark), and are marked "from the harness" in the report.
 - **A PASS counts only on its SHA.** If the head changes, the PASS is void until run again.
 - **Merge:** the gate still applies (AGENTS.md, "Merging"). Hub merges one PR per call, after CI is green and the PASS is on the head.
-- **Still real Chrome:** anything that needs Marcos's logins, wp-admin, or the wp.localhost site. Those are written as `Give to: Chrome` in the todo file.
+
+## Idle agents: work on after-freeze issues (Marcos, 2026-12-03)
+
+When an agent slot is waiting or idle, it may take work from issues due after the freeze, under these rules:
+
+1. **In-freeze core work comes first.** Any eligible core task (a `bug`, `ticket` or freeze-scope issue in the 1.0 milestone, with no open PR on it) is always given to a slot before after-freeze work.
+2. **Only when no eligible core task remains.** After-freeze work is in marccent-theme (the core) only. Adapters, sites and kits wait for the release.
+3. **Any kind of work, lowest priority.** After-freeze work may be code, docs, a plan or a design. It is the lowest-priority lane: an agent takes it only when no in-freeze work is eligible (`docs/PRIORITY.md`, the `post-freeze` lane). Docs PRs follow the docs exception (this file, "The docs exception").
+4. **A PR for after-freeze work is a draft**, opened on a branch and labeled `after freeze`. It is never merged before the unfreeze (1.0 released). At the unfreeze, the branch is rebased on master, then the gate applies as usual.
+5. **Never downstream of open core.** An after-freeze item that depends on an open core task (PRODUCT-LINE.md section 4.4, core first) waits until that task is merged.
+6. **Roadblock: save and move.** If an agent hits a roadblock, it saves its work (a commit and push to its branch, or a note on the issue) and moves to another task. It does not stall. This is the same rule as "never stall" (#292, #317).
+7. **Unfreeze task opens: save and go back.** When an in-freeze task opens up, the agent saves its post-freeze work the same way (rule 6), and goes back to the in-freeze task.
+8. **Same guard rails as any agent.** One agent per worktree and per PR; never merge; never force-push; no model name in a commit or PR; a PR says what it closes, or that it does not close anything.
+9. **Hub's hourly report** names idle slots and the next after-freeze candidate, under the rules above.
+
+The `after freeze` label is created in marccent-theme before the first draft PR uses it. It is a label only: it does not change the 1.0 milestone or the `after 1.0` label, which still marks an issue as after the release.
 
 ## Open questions for Marcos (not settled by these rules)
 

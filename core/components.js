@@ -1,5 +1,6 @@
 import { define } from './enhance';
 import { setupOrbit, setupOrbitItem } from './orbit';
+import { setupExpand } from './expand';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
@@ -14,8 +15,13 @@ import { toastSI } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { setupClock } from './clock';
+import { setupCounter, setupStopwatch } from './counter';
+import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
+import { watchParallax } from './parallax';
+import { watchCountdown } from './countdown';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -104,6 +110,9 @@ define('tooltip', (tip) => {
 // Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
 define('orbit', setupOrbit);
 define('orbit-item', setupOrbitItem);
+
+// Expand button: a wide row, or the toggle and its panel on a narrow screen or where the row has no room (core/expand.js, task 024).
+define('expand-button', setupExpand);
 
 // Popover: the panel beside its button (popovertarget naming it); the browser opens and closes it.
 define('popover', (panel) => {
@@ -203,6 +212,30 @@ define('consent', watchConsent);
 
 // CountUp: its number counts up from 0 the first time it scrolls into view (core/count-up.js).
 define('count-up', countUp);
+
+// Clock: a live clock, digital, analog or flip (core/clock.js).
+define('clock', setupClock);
+
+// Counter, and a Stopwatch with its own Start / Stop (core/counter.js).
+define('counter', setupCounter);
+define('stopwatch', setupStopwatch);
+
+// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
+// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
+define('blur', (svg) => {
+  const blur = svg.querySelector('feGaussianBlur');
+  if (!blur) return;
+  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
+  const observer = new ResizeObserver(size);
+  observer.observe(svg.parentNode);
+  return () => observer.disconnect();
+});
+
+// Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
+define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
+
+// Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
+define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
