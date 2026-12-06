@@ -1,7 +1,7 @@
 # Task 032: add `npm run affected` to marccent-patterns and marccent-kits
 Status: open
 Repo: marccent-patterns and marccent-kits (one PR in each repo)
-Issue: #TBD (one issue per repo, labeled code and project: <repo>)
+Issue: #504 (one issue for both repos)
 Branch base: master
 Give to: Code in each repo
 
@@ -20,4 +20,4 @@ Give to: Code in each repo
 ## Done when
 
 - Each repo has `npm run affected` and its output is in its PR body.
-- Each PR says `Refs #TBD`. Code stops at the PR; Hub merges.
+- Each PR says `Refs #504`. Code stops at the PR; Hub merges.

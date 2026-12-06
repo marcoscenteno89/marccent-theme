@@ -1,7 +1,7 @@
 # Task 031: stop committing dist/ (build it in CI and on release)
 Status: open
 Repo: marccent-theme
-Issue: #TBD (created with this task; see the PR body)
+Issue: #503
 Branch base: master
 Give to: Code in marccent-theme
 
@@ -26,4 +26,4 @@ Give to: Code in marccent-theme
 - `git ls-files dist` prints nothing on the PR head.
 - A downstream consumer list is in the PR body, with the check result for each.
 - `docs/RELEASES.md` and `AGENTS.md` say the new rule.
-- The PR says `Refs #TBD`. Code stops at the PR; Hub merges.
+- The PR says `Refs #503`. Code stops at the PR; Hub merges.
