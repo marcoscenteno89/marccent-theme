@@ -1,5 +1,6 @@
 # Task 028: vanilla JS for TagInput (typed text becomes tags)
-Status: blocked until 027 merges
+Status: open
+Dependency: Prefer after task 027. If 027 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #264 (marccent-theme: React tag-input has no task, vanilla JS migration; part of #221)
 Branch base: master
