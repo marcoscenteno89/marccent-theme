@@ -1,5 +1,5 @@
 # Task 020: vanilla JS for Countdown, Parallax and the rest of effects.js
-Status: open
+Status: done (PR #300, merge d83576f; Atom and SolarSystem went to patterns in PR #359, merge b48365b)
 Dependency: Prefer after task 019. If 019 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: none (part of #221)
@@ -14,10 +14,9 @@ x
 
 Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: Countdown, Parallax, Atom and SolarSystem in components/visuals/effects.js work from `core/` alone. Orbit is task 012..
 
-## Components in this task (LEFT ONLY)
+## Components in this task
 
-- Countdown and Parallax: DONE (PR #300, merge d83576f; core/parallax.js, define('parallax'); countdown.js on master). Do not redo.
-- Atom and SolarSystem: NOT in core. PR #359 (merge b48365b) moved them to patterns, and PR #459 is open with a different route. Marcos must decide which route. Do not write either one until he does (ask with a decision card).
+None left. Countdown and Parallax are done (PR #300). Atom and SolarSystem moved to patterns (PR #359, decided by Marcos on 2026-12-06). Do not redo any of them.
 
 ## Steps (for each component, one PR per component or per small group)
 
