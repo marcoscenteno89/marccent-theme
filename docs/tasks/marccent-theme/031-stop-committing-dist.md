@@ -1,9 +1,10 @@
 # Task 031: stop committing dist/ (build it in CI and on release)
-Status: open
+Status: blocked
 Repo: marccent-theme
 Issue: #503
 Branch base: master
 Give to: Code in marccent-theme
+Notes: blocked until the tag v1.0.0-rc.27 exists. dist/ must stay committed for the rc.27 release PR (Marcos, 2026-12-06: cut rc.27 first, then run this task).
 
 ## Goal
 
