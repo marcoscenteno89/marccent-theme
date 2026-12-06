@@ -1,106 +1,108 @@
-# After 1.0: reuse Orbit for rings, clocks and gauges (decision pending)
+# After 1.0: one helper for items and values that move by angle (decision pending)
 
-Status: decision pending. After 1.0 (the freeze, PRODUCT-LINE.md section 3). No queue task. Nothing is built until Marcos
-decides. Found 2026-12-06 from Marcos's question: could the analog clock, the progress ring, the gauge and the speedometer
-use Orbit, and can the helpers and utilities be shared? Code-level facts were read on master 2010fb7.
+Status: decision pending. After 1.0 (the freeze, PRODUCT-LINE.md section 3). No queue task. Marcos decides. Nothing is built until he does.
+Found 2026-12-06. First draft (Orbit as the base) was wrong: Marcos (2026-12-06) meant a generic helper for "items that move in
+circles", which Orbit, the radial menu, the radar, the gauge and the clock could all use. Orbit is one consumer, not the base.
+Code facts read on master 2010fb7.
 
 ## Short answer
 
-- Not as Marcos framed it. Orbit places discrete items on a circle and lets one be picked. A gauge maps one value to an
-  arc or a needle angle. A clock hand is a rotation driven by time. They share one thing: placing an item on a circle.
-- The gauge and the speedometer are one component (`Gauge`, faces `ring` and `speedometer`). There is no progress-ring
-  file. The ring is Gauge's ring face, and StatCard's `fill` ring.
-- Recommendation: option C now (leave them alone, they are in the vanilla migration). After 1.0, option B1 only if Marcos
-  wants it: one small `core/ring.js` that Orbit and RadialMenu share. No shared arc or value helper is worth it.
+- Yes, a small generic helper is doable and worth it, but only as a sequenced change after 1.0.
+- The helper is five pure functions in `core/ring.js`: a fraction from a value, an angle from a fraction, a shortest turn,
+  a transform string for a point on a ring, and a polar point for SVG. No DOM, no timers, no state.
+- Today the same angle rules are written in six places. Two are duplicates of each other (the shortest-turn line), and the
+  rest are per-component. Four of the six are React and go away with task 021.
+- Recommendation: after 1.0, write `core/ring.js` with its first two consumers, the vanilla Orbit and radial menu, after task
+  021 and after the radial ring in PR #323 lands. Radar and gauge use it when their vanilla ports (task 030) happen.
+  The clock, the progress rings and the speedometer keep their CSS math (see "Stays out").
 
-## What each one computes by itself (master 2010fb7)
+## Convention
 
-| Component | Files (lines) | What it computes itself | Uses Orbit? |
+Angles are degrees. 0 is 3 o'clock, clockwise, the way CSS `rotate` and SVG use it. The top is -90. Everything below uses this.
+
+## API sketch (`core/ring.js`)
+
+```js
+// 0 = 3 o'clock, clockwise (CSS and SVG). Angles in degrees.
+export const fraction = (value, max = 1, min = 0) => Math.min(Math.max((value - min) / (max - min), 0), 1); // max > min
+export const angle = (f, start = 0, sweep = 360) => start + f * sweep;     // a fraction on an arc
+export const turn = (from, to) => ((to - from) % 360 + 540) % 360 - 180;   // shortest signed turn, -180..180
+export const ringTransform = (deg, radius) =>                               // an item on a ring, its face upright
+  `rotate(${deg}deg) translate(${radius}) rotate(${-deg}deg)`;             // radius: a CSS length or var()
+export const polar = (r, deg, c = 50) =>                                    // [x, y] in a 100-unit SVG box
+  [ c + r * Math.cos(deg * Math.PI / 180), c + r * Math.sin(deg * Math.PI / 180) ];
+```
+
+Examples: a radial item i of n is `ringTransform(angle(i / n, -90), radius)`. A needle over 180 degrees is
+`angle(fraction(value, max), -90, 180)`.
+
+## What it owns, and what stays out
+
+Owns: the math only, the same in every consumer.
+
+Stays out:
+- Timers, sync to the clock, reduced motion, watchInView (already in `core/in-view.js` and `core/motion.js`).
+- Pick and selection state, pointer wedge width (`effects.js` line 121, Orbit only).
+- CSS math. Clock hands (`styles/components/clock.css` lines 28-30, `calc(... / 120)`, `/ 10`, `* 6`) and the gauge needle
+  (`gauge.css`, `calc(-90deg + var(--gauge-fill) * 180deg)`) already turn values into angles in CSS. Moving that into JS would
+  move styles out of CSS, which the markup engine does not allow (PRODUCT-LINE.md section 4).
+- Conic rings (StatCard fill in `components/widgets/layout.js`, `loading.css`, `gauge.css`). Percent to conic is CSS.
+
+## Consumers: exactly what each replaces
+
+Vanilla (stays after task 021):
+
+| # | File and line | Today | Replaced by | Note |
+|---|---|---|---|---|
+| 1 | `core/orbit.js:51` | `i * (360 / count) + startAngle` | `angle(i / count, startAngle)` | |
+| 2 | `core/orbit.js:90` | `((angles[i] - turn) % 360 + 540) % 360 - 180` | `turn(turn, angles[i])` | Same line as #6 |
+| 3 | `core/orbit.js:118` | the `at()` string `rotate(...) translate(var(--orbit-radius)) rotate(...)` | `ringTransform(deg, 'var(--orbit-radius)')` | Used by the period animation |
+| 4 | `core/orbit.js:30` | `angleOf` reads the angle back out of the inline transform | Stays while the markup carries the angle in its transform | Removing it changes markup. Task 012 says markup stays. Out of scope for the first pass. |
+| 5 | `core/radial.js:28-29` | `(i * 360) / n - 90` and its transform string | `ringTransform(angle(i / n, -90), radius)` | |
+
+React (removed by task 021, nothing to port):
+
+| # | File and line | Today | Note |
 |---|---|---|---|
-| Analog clock | `components/ui/clock.js` (103, React), `core/clock.js` (61, vanilla), `styles/components/clock.css` (61) | Seconds since midnight into `--clock-time`; hands turn by CSS `calc`; 60 marks as SVG lines | No. Hands are CSS rotation. |
-| Digital and flip clock | same | Text, or one digit per `.countdown` | No |
-| Clock as a ring (OrbitClock) | `core/orbit.js` sync mode; OrbitClock is React-only (overnight-for-marcos.md, #194, #270) | Item index = floor(local ms / interval) mod count | Yes, already |
-| Gauge (ring face) | `components/ui/gauge.js` (40, no JS), `styles/components/gauge.css` (74) | value / maximum, clamped to 0..1, into `--gauge-value`; conic-gradient ring | No |
-| Speedometer | same, face `speedometer` | Needle `rotate(-90deg + fill * 180deg)`; half dial, CSS ticks | No |
-| Progress ring | no file. `components/widgets/layout.js` StatCard (inline conic-gradient, `fill`); `styles/components/loading.css` (conic) | Percent into a conic-gradient | No |
-| Radar | `components/ui/radar.js` (50), `styles/components/radar.css` (23) | Polar point per axis (sin, cos), value into a radius | No |
-| Orbit | `core/orbit.js` (195), `styles/components/orbit.css` (56), React `components/visuals/effects.js` lines 15-190 | Ring placement by `rotate, translate, rotate`; pointer turns the short way; pick; autoPlay; period; sync | — |
-| RadialMenu | `core/radial.js` (57), `components/widgets/nav.js` (182, React) | Ring placement at `i * 360 / n - 90` with the same transform | Own ring |
+| 6 | `components/visuals/effects.js:42` | same shortest-turn line as #2 | Goes with 021 |
+| 7 | `components/visuals/effects.js:31`, `:120` | `this.step = 360 / count`, `angleOf` | Goes with 021 |
+| 8 | `components/visuals/effects.js:183` | Orbit item transform string | Goes with 021 |
+| 9 | `components/widgets/nav.js:34`, `:59` | radial item angle and transform | Goes with 021 |
 
-## Where the overlap really is
+Vanilla, in task 030 (its port uses the helper, no new behavior):
 
-1. **Ring placement (real).** The transform `rotate(a) translate(r) rotate(-a)` is written in four places: `core/orbit.js`
-   (`at`, in the period animation), `components/visuals/effects.js` line 183 (OrbitItem), `components/widgets/nav.js`
-   line 59 (RadialMenuItem), and `core/radial.js` (`paint`). The two React copies go when task 021 deletes React.
-2. **Clock as a ring (already shared).** Orbit's sync mode is the clock's ring. Nothing more is needed for it.
-3. **LiveClock class (true duplicate).** `components/ui/clock.js` and `core/clock.js` hold the same class. It ends when task
-   021 deletes the React file.
-4. **Value clamp (trivial).** `clamp` in `components/ui/gauge.js` and `Math.min(Math.max(...), 1)` in `components/ui/radar.js`.
-5. **Ring fill (CSS, not JS).** Three conic-gradient rings (gauge.css, StatCard inline, loading.css). They are CSS, and
-   a shared JS helper would not remove any of them.
-6. **Already shared:** `core/in-view.js` (`watchInView`) and `core/motion.js` (reduced motion). Clock, Orbit and the
-   animations use them. No change needed.
+| # | File and line | Today | Replaced by |
+|---|---|---|---|
+| 10 | `components/ui/radar.js:14` | `(i * 360 / n - 90) * Math.PI / 180`, cos and sin | `polar(R * fraction(v, max), angle(i / n, -90))` |
+| 11 | `components/ui/radar.js:36` | `Math.min(Math.max(a.value / maximum, 0), 1)` | `fraction(a.value, maximum)` |
+| 12 | `components/ui/gauge.js:10` | `clamp` | `fraction(value, maximum)`. Gauge has no other JS. The needle stays CSS. |
 
-## Where they differ (why one Orbit cannot do all)
+Not a consumer: `components/ui/clock.js` and `core/clock.js` (the clock's time math is CSS, #stays out).
 
-- Orbit: discrete items, one picked, the pointer turns to it. A value or a time has no item to pick.
-- Gauge: one continuous value, drawn as an arc or a needle angle. Orbit has no arc and no needle.
-- Clock hands: continuous rotation from the time. No items.
-- Radar: a polygon of values on axes. No ring at all.
+## Test impact
 
-## Premise check (where Marcos's idea does not match the code)
-
-1. The analog clock does not use Orbit. Its hands and marks are CSS and SVG. Only the clock as a ring (OrbitClock) does.
-2. There is no "progress ring" component. The ring is in Gauge's ring face and in StatCard's `fill`.
-3. The speedometer is not its own component. It is the `speedometer` face of Gauge.
-4. The helpers are not duplicated much. Shared code already exists for in-view and motion. The duplicates are the LiveClock
-   class (ends with task 021) and one transform string (four copies, two of them React).
+- Unit tests for `core/ring.js` (pure, cheap): `turn` wraps across ±180, `angle` with start and sweep, `polar` at 0 gives (r + 50, 50).
+- `tests/e2e/orbit.spec.mjs` and the orbit and radial cases on the cases page (Chrome, on the head commit). Expect no visual change.
+- `tests/e2e/radar.spec.mjs` and `gauge.spec.mjs` when task 030 ports them. Clock spec untouched.
+- No markup change, no settings change, no `dist/` commit (task 031).
 
 ## Options
 
-- **A. Each component uses Orbit as it is.** Not possible for the gauge, the speedometer or the analog clock. Making Orbit
-  draw arcs, needles and hands would grow `core/orbit.js` (195 lines) to serve three components. Not recommended.
-- **B. Extract a small shared primitive.**
-  - B1: `core/ring.js` with one function that places an element on a ring (angle, radius, the transform string). Orbit and
-    RadialMenu call it. Two files change, plus the cases and the Orbit and radial specs.
-  - B2: B1 plus a `clamp01` helper for the gauge and radar. Adds a third file for one line.
-  - Gauges and radar keep their own code. Nothing else is shared.
-- **C. Leave as is.** The vanilla port (tasks 015, 021, 030) removes the React duplicates. Gauge, radar and the clock keep
-  their own small code.
+- A. Keep as is. The duplicates die with React (#6-#9). Vanilla keeps #1-#3 and #5 as separate copies. Lowest risk, no gain beyond 021.
+- B. `core/ring.js` now, with all consumers. Not recommended: it adds a file to a migration that is still moving (tasks 010, 022,
+  025, 030), so the same files change twice.
+- C. (recommended) `core/ring.js` after 1.0, written with its first consumers (orbit, radial) after task 021 and the radial ring
+  (PR #323) land. Radar and gauge use it in their task 030 port.
 
-## Recommendation: C now, B1 after 1.0 if Marcos wants it
+## Recommendation
 
-- Why C now: tasks 010, 015, 020, 021 and 030 all touch clock.js, gauge, radar, nav.js and effects.js. A shared helper
-  now means the same files are changed twice. Clock vanilla (PR #460, #461) is in flight.
-- Why not A: wrong data model (see above).
-- Pros of B1: one transform rule instead of two vanilla copies. Small change.
-- Cons of B1: the gain is a few lines. It touches Orbit, so it needs the Orbit and radial cases on the cases page (Chrome
-  PASS on the head commit), and `tests/e2e/orbit.spec.mjs`. Bundle size: not measured. The helper is a few lines, so it is
-  expected to be small, but I have not built it to check.
-- Freeze: a refactor. Not a feature, but after 1.0 under the rule for finishing existing work. Do not start before 1.0.
-- Do not do: merge Gauge into Orbit. Do not add an arc helper for two arc users (both are CSS).
-
-## Helpers that could be removed (exact)
-
-1. The LiveClock class in `components/ui/clock.js`. Removed by task 021, with the React file.
-2. The transform string in `components/visuals/effects.js` line 183 and `components/widgets/nav.js` line 59. Removed by task 021.
-3. The transform string in `core/orbit.js` and `core/radial.js`. Kept, or replaced by `core/ring.js` under B1.
-4. `clamp` in `components/ui/gauge.js` and the inline clamp in `components/ui/radar.js`. Only under B2, as one `clamp01`.
-5. Nothing else. The `point` helper in `components/ui/radar.js` has one user; keep it.
-
-## Later task (only if Marcos picks B1, after 1.0 and after task 021)
-
-Issue, labeled `project: marccent-theme`, `after 1.0`, `idea`. Steps for Code:
-1. Add `core/ring.js` exporting `placeOnRing(el, angle, radius)`, setting `el.style.transform` to
-   `rotate(${angle}deg) translate(${radius}) rotate(${-angle}deg)`.
-2. In `core/orbit.js`, use it for the position and the period animation's frames (the animation keeps its own keyframes).
-3. In `core/radial.js`, use it in `paint`.
-4. Run `npm test`. Run the Orbit and radial menu cases in a browser (Chrome verifies on the cases page). Expect no
-   visual change.
-5. No markup change. No settings change. Do not touch `dist/` (task 031).
+C, after 1.0. Honest cons: the gain is small (about 15 lines removed, one place for the angle rule), it touches Orbit and the
+radial menu (both have Chrome checks), and the bundle size is not measured. Pros: one rule for "where an item sits on a ring",
+so a fix happens once, and the radar and gauge ports get the helper for free. Not in 1.0: it changes Orbit and radial while
+they are in active PRs, and the freeze allows finishing, not refactoring.
 
 ## Decision for Marcos
 
-Choose C now and B1 later (recommended), or C only. The answer goes in this file's status line.
+Option C after 1.0 (recommended), or option A (no helper). One answer on this file's status line.
 
 Give to: Marcos
