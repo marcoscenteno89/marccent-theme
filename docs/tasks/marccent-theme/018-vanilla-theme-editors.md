@@ -20,6 +20,9 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 - `components/theme/palette-cards.js`
 - `components/theme/palette-swatches.js`
 - `components/theme/toggles.js`
+- `components/theme/editor.js` (added 2026-12-06, Marcos: its children are ported here)
+- `components/theme/designs.js` (added 2026-12-06: the theme editor's design cards)
+- `components/theme/mini-editor.js` (added 2026-12-06: the one-row editor under a section)
 
 ## Steps (for each component, one PR per component or per small group)
 

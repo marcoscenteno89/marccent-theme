@@ -12,11 +12,10 @@ x
 
 ## Why blocked
 
-Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: Accordion, expand button, nav and slider pager work from `core/` alone (menu and sidebar already have core twins: check nav.js against them)..
+Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: Expand button, nav and slider pager work from `core/` alone (menu and sidebar already have core twins: check nav.js against them)..
 
 ## Components in this task
 
-- `components/ui/accordion.js`
 - `components/ui/expand-button.js`
 - `components/widgets/nav.js`
 - `components/widgets/slider-pager.js`
