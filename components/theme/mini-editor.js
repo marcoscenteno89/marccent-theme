@@ -26,9 +26,8 @@ const MiniThemeEditor = ({ scope }) => {
 
   return (
     // design | mode | glass | palette squares | reset. A tighter gap than usual, so the row fits beside text.
-    <div data-component="mini-theme-editor" data-scope={scope} className="grid items-center mini-theme-editor" role="group"
+    <div data-component="mini-theme-editor" data-scope={scope} className="grid items-center gap-xs mini-theme-editor" role="group"
       aria-label={site ? 'Site theme' : 'Section theme'}
-      style={{ '--gap': 'var(--space-xs)' }}
       onPointerEnter={() => mark(true)} onPointerLeave={() => mark(false)}>
       <DesignSelect scope={scope} />
       <ModeToggle scope={scope} className="hover-expand" />

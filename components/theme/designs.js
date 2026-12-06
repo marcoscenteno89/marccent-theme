@@ -24,7 +24,7 @@ const Select = ({ theme, update, className }) => {
       <select aria-label="Design Style" value={current} onChange={(e) => update({ design: e.target.value })}
         className="theme-design-select">
         {/* The list in the page's colors: the select's inherited light text would otherwise sit on a white list. */}
-        {OPTIONS.map(d => <option key={d.id} value={d.id} style={{ color: 'var(--body-color)', background: 'var(--body-bg)' }}>{d.title}</option>)}
+        {OPTIONS.map(d => <option key={d.id} value={d.id}>{d.title}</option>)}
       </select>
     </ExpandButton>
   );
@@ -36,8 +36,7 @@ const Select = ({ theme, update, className }) => {
 // (written for a [data-theme] inside it) apply and the text takes them (color: --body-color).
 const DesignCard = ({ design, active, dark, use }) => (
   <div data-component="design-card" data-design={design.id} className="grid h-100">
-    <article data-theme={dark ? 'dark' : 'light'} className="bg border round shadow pad-sm grid cols-1 gap-sm h-100 hover-holographic theme-design-card"
-      style={{ color: 'var(--body-color)' }}>
+    <article data-theme={dark ? 'dark' : 'light'} className="bg border round shadow pad-sm grid cols-1 gap-sm h-100 hover-holographic theme-design-card">
       <h4 className="h6">{design.title}</h4>
       <p className="fs-sm opacity-75 self-start theme-design-text" title={design.description}>
         {design.description}

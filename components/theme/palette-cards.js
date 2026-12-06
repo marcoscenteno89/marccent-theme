@@ -75,7 +75,7 @@ const ThemeCard = (props) => {
       <div className="w-100 theme-palette-gradient" style={{ backgroundImage: bg }} role="img" aria-label={`palette ${id} colors`} />
       {/* The colors, then the buttons under them: side by side they're wider than an 11rem slide. */}
       <div className="pad-sm grid cols-1 gap-sm">
-        <ul className="grid cols-1 text-uppercase" style={{ '--gap': 'var(--space-xs)', fontSize: 'var(--text-xs)' }}>
+        <ul className="grid cols-1 gap-xs fs-xs text-uppercase">
           {colors.map(c => (
             <li key={c.name} className="grid auto-cols items-center gap-sm" title={c.name}>
               <span className="circle theme-palette-dot" style={{ backgroundColor: c.hex }} />
@@ -83,7 +83,7 @@ const ThemeCard = (props) => {
             </li>
           ))}
         </ul>
-        <div className="grid auto-cols" style={{ '--gap': 'var(--space-xs)' }}>
+        <div className="grid auto-cols gap-xs">
           <ToggleButton icon="fill-drip" className="success" aria-label={`Use palette ${id}`}
             title={active ? 'Current palette' : 'Use this palette'} open={active} onToggle={(on) => on && update()} />
           <Button icon="trash-can" className="outline-danger" aria-label={`Delete palette #${id}`} title="Delete this palette"

@@ -73,8 +73,8 @@ const SwatchSlider = ({ squares, current }) => {
     return () => observer.disconnect();
   }, []);
   return (
-    <div data-component="palette-swatches" className="grid items-center" role="group" aria-label="Theme colors"
-      style={{ '--gap': 'var(--space-xs)', gridTemplateColumns: `minmax(calc(var(--icon-size) + 8px), max-content)${more ? ' max-content' : ''}` }}>
+    <div data-component="palette-swatches" className="grid items-center gap-xs" role="group" aria-label="Theme colors"
+      style={{ gridTemplateColumns: `minmax(calc(var(--icon-size) + 8px), max-content)${more ? ' max-content' : ''}` }}>
       <Swiper {...pager.swiperProps} onSwiper={(s) => { pager.swiperProps.onSwiper(s); swiper.current = s; }}
         initialSlide={current ?? 0} slidesPerView="auto" spaceBetween={8} className="w-100 theme-swatch-pad"
         onLock={() => setMore(false)} onUnlock={() => setMore(true)}>

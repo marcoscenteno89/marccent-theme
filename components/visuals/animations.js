@@ -35,7 +35,7 @@ const AnimPlayer = () => {
       <article className="bg border round shadow overflow-hidden stack ratio-16x9">
         <div data-component="animation" data-name={current.key} role="img" aria-label={`${current.name} animation`} className="w-100 h-100" />
         <div className="overlay overlay-sm" />
-        <div className="grid cols-1 gap-sm pad self-end" style={{ color: 'var(--light)' }}>
+        <div className="grid cols-1 gap-sm pad self-end animation-caption">
           <small className="text-uppercase fw-bold tracking-wide opacity-75">{`Now playing · ${active + 1} / ${ANIMATIONS.length}`}</small>
           <h3 className="display-sm">{current.name}</h3>
           <p>{current.about}</p>

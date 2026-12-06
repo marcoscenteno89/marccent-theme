@@ -1068,7 +1068,7 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div data-component=\"mini-theme-editor\" data-scope=\"site\" class=\"grid items-center mini-theme-editor\" role=\"group\" aria-label=\"Site theme\" style=\"--gap:var(--space-xs)\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+      "html": "<div data-component=\"mini-theme-editor\" data-scope=\"site\" class=\"grid items-center gap-xs mini-theme-editor\" role=\"group\" aria-label=\"Site theme\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "themeEditor": [
