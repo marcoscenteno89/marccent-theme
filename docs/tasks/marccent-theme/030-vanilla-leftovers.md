@@ -7,7 +7,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-Nine React components still have JavaScript and no vanilla twin in `core/`, and no other task writes one. Write the twins. Each
+Seven React components still have JavaScript and no vanilla twin in `core/`, and no other task writes one. Write the twins. Each
 one is listed as `Needs migration: yes` in `docs/VANILLA-MIGRATION.md` ("Behavior tag"), with the reason.
 
 ## Why blocked
@@ -18,7 +18,6 @@ This is the last task in the vanilla order before 021 (delete React).
 
 ## Components in this task
 
-- `components/ui/calendar.js`: state. Built in task 002 (done), no vanilla twin yet. Reason in the table: state.
 - `components/ui/gauge.js`: computes the value (clamp, toFixed). Built in task 002.
 - `components/ui/radar.js`: computes values (toFixed rounding). Built in task 002.
 - `components/ui/code-tabs.js`: onChange handlers.
@@ -26,9 +25,8 @@ This is the last task in the vanilla order before 021 (delete React).
 - `components/ui/date-time.js`: formats dates (Intl, Date).
 - `components/ui/pagination.js`: onClick sets the page.
 - `components/visuals/graph.js`: formats day labels (Date).
-- `components/widgets/layout.js`: state (hex flip). Issue #201 (no case, no test file) is also open for it.
 
-Not in this task: `components/ui/price.js` (task 017), `components/ui/toast.js` (task 015), and the theme editor files (task 018).
+Not in this task: `components/ui/calendar.js` (PR #469, issue #434), `components/widgets/layout.js` (task 029), `components/ui/data-table.js` (task 027), `components/ui/tag-input.js` (task 028), `components/ui/price.js` (task 017), `components/ui/toast.js` (task 015), and the theme editor files (task 018).
 
 ## Steps (one PR per component or per small group)
 
@@ -54,4 +52,4 @@ Not in this task: `components/ui/price.js` (task 017), `components/ui/toast.js` 
 ## Notes
 
 - Do not write a twin for a component marked `Needs migration: none` in `docs/VANILLA-MIGRATION.md`.
-- Task 022 and issue #201 may also touch `layout.js`. Check the open PRs before you start; if one is open, say so in your PR and stop there.
+- Check the open PRs before you start (PR #469 touches calendar). If one of your files has an open PR, say so in your PR and stop there.

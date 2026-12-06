@@ -1,5 +1,6 @@
 # Task 024: vanilla JS for the Expand button (narrow-screen swap)
 Status: open
+Dependency: Prefer after task 016. If 016 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #288 (opened with this task)
 Branch base: master
@@ -13,10 +14,8 @@ Port the Expand button (`components/ui/expand-button.js`) to plain JS in `core/`
 
 ## Why blocked
 
-Dependency (Marcos, 2026-12-06): prefer after task 016; if 016 is not merged yet, rebase onto master when it is.
-
-Task 016 (#286) is preferred first, so the Expand button is written on the same `core/` file layout. If #286 is not merged
-yet, rebase onto master when it merges.
+Task 016 (#286) must merge first, so the Expand button is written on the same `core/` file layout. Hub changes `Status:` to
+`open` when #286 merges.
 
 ## Files
 

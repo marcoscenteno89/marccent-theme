@@ -1,5 +1,6 @@
 # Task 016: vanilla JS for disclosure and nav
 Status: open
+Dependency: Prefer after task 015. If 015 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
