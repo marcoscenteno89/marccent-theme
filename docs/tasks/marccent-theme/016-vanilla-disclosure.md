@@ -1,5 +1,6 @@
 # Task 016: vanilla JS for disclosure and nav
 Status: open
+Dependency: Prefer after task 015. If 015 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -7,20 +8,18 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-Give nav and expand button a plain-JS setup in `core/`, where core does not already have one, so that they work without React. Accordion is not part of this task: it stays native `<details>` (Marcos, 2026-12-06). Slider pager is not written here: it is in PR #321 (task 026).
+Give nav a plain-JS setup in `core/`, where core does not already have one, so it works without React. Accordion is not part of this task: it stays native `<details>` (Marcos, 2026-12-06). Slider pager is not written here: it is in PR #321 (task 026).
 
 ## Why blocked
 
-Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: Accordion, expand button, nav and slider pager work from `core/` alone (menu and sidebar already have core twins: check nav.js against them)..
+Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: Expand button, nav and slider pager work from `core/` alone (menu and sidebar already have core twins: check nav.js against them)..
 
-## Components in this task
+## Components in this task (LEFT ONLY; the rest is done)
 
-- `components/ui/expand-button.js`
-- `components/widgets/nav.js`
-
-Not in this task:
-- `components/ui/accordion.js`: skip. It stays native `<details>` and gets no vanilla twin (Marcos, 2026-12-06).
+- `components/widgets/nav.js`: not yet checked against core/menu.js, sidebar.js, tab-bar.js, step-bar.js and drawer.js. Check each part; write a setup only for what is missing.
 - `components/widgets/slider-pager.js`: skip until PR #321 (task 026) merges. Do not write a second setup for it. After #321 merges, rebase and confirm it is in `core/`; write nothing more for it.
+
+Done and not to be redone: expand-button (task 024, PR #297; define in core/components.js), accordion (native details, skipped by Marcos 2026-12-06).
 
 ## Steps (for each component, one PR per component or per small group)
 
