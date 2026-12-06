@@ -33,7 +33,10 @@ const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const title = (key) => Object.keys(settings).find((n) => n.toLowerCase() === key.toLowerCase()) ?? key;
 // A component that fills its parent's height (an Animation's canvas) gets a box with one to fill: a grid stretches it.
 const FILLS = new Set([ 'animation' ]);
-const box = (key) => `bg border round pad${FILLS.has(key) ? ' grid cols-1 ratio-16x9' : ''}`;
+// A scenery's ground meets the box's bottom edge, so the box has no padding for it (a padded box would show a band of its
+// own background under the ground, the card padding, between the ground and the border).
+const FLUSH = new Set([ 'scenery' ]);
+const box = (key) => `bg border round ${FLUSH.has(key) ? 'overflow-hidden' : 'pad'}${FILLS.has(key) ? ' grid cols-1 ratio-16x9' : ''}`;
 // markup.mjs numbers a case's ids id-1, id-2… (React's useId), so every case repeats them on this one page. Each article
 // gets its own prefix, and the references to an id (aria-describedby, popovertarget, list…) follow it.
 const scopeIds = (html, prefix) => String(html).replace(/\bid-(\d+)/g, `${prefix}-id-$1`);
