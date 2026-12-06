@@ -1,13 +1,13 @@
 # Task 034: Orbit and the vanilla radial menu use core/ring.js (no behavior change)
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: #523
 Branch base: master (after task 033 has merged; start from its branch if it has not, and say so in the PR body)
 Give to: Code in marccent-theme
 
-## Why blocked
+## Order
 
-Notes at the end: blocked until (a) 1.0.0 is released (feature freeze, `docs/PRODUCT-LINE.md` section 3.3), (b) task 033 (`core/ring.js`) has merged, and (c) PR #323 (task 025, the radial ring) has merged, because both PRs change `core/radial.js`. Hub changes this line to `Status: open` when all three hold.
+Freeze exception (Marcos, 2026-12-06, decision card: "Open now as a freeze exception"). This task runs during the feature freeze. Prefer to do this after task 033 has merged. If 033 has not merged when you start, start from 033's branch, and say so in the PR body; rebase after 033 merges. PR #323 (task 025, the radial ring) also changes `core/radial.js`: if #323 has not merged, rebase onto it once it merges, and say so in the PR body.
 
 ## Goal
 
@@ -68,5 +68,5 @@ Do not change: `components/` (React, removed by task 021), `markup/`, `styles/`,
 
 ## Notes
 
-- Blocked until task 033 and PR #323 have merged, and 1.0.0 is released.
+- Opened on 2026-12-06 as a freeze exception (Marcos). Prefer after 033; rebase if 033 or #323 is not merged.
 - The React copies of the same math (`components/visuals/effects.js`, `components/widgets/nav.js`) are not touched here. Task 021 deletes them.

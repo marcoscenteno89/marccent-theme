@@ -1,13 +1,13 @@
 # Task 033: core/ring.js, five pure functions for angles and rings
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: #522
 Branch base: master
 Give to: Code in marccent-theme
 
-## Why blocked
+## Freeze exception
 
-Notes at the end: blocked until 1.0.0 is released (the feature freeze, `docs/PRODUCT-LINE.md` section 3.3). Hub changes this line to `Status: open` when 1.0.0 is released. Do not take this task before then.
+Freeze exception (Marcos, 2026-12-06, decision card: "Open now as a freeze exception"). This task runs during the feature freeze. The feature freeze (`docs/PRODUCT-LINE.md` section 3.3) would normally hold this until 1.0.0. Marcos opened it on 2026-12-06. Code: say in the PR body that the task was opened under this exception.
 
 ## Goal
 
@@ -110,6 +110,6 @@ test('polar: a point on a 100-unit box, 0 = 3 o\'clock', () => {
 
 ## Notes
 
-- Blocked by the feature freeze (1.0.0 not released). Hub sets `Status: open` when 1.0.0 is released.
+- Opened on 2026-12-06 as a freeze exception (Marcos).
 - Once this merges, task 034 may start (it needs this file).
 - The request "in dist" from the 2026-12-06 decision: `dist/` is no longer committed (task 031). The bundle is built by CI and on release, so this task adds no `dist/` change.
