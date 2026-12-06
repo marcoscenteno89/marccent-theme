@@ -1,0 +1,24 @@
+@import "../layers.css";
+/* HEX FLIP (HexFlip in components/widgets/layout.js): a hexagon that turns over on hover or keyboard focus, its front
+   face to its back (a card flip in 3D). Pure CSS: the turn is :hover / :focus-visible, never React state, so a server
+   render (markup/reference.json, the cases page) turns the same as the component. The two faces share one grid cell;
+   the back one is turned half a turn so it faces the reader once the whole thing has turned. */
+@layer components {
+.hex-flip {
+  display: grid;
+  transform-style: preserve-3d;
+  transform: perspective(40rem) rotateY(0deg);
+  transition: transform var(--duration-slow) ease-in-out;
+  cursor: pointer;
+}
+.hex-flip:is(:hover, :focus-visible) {
+  transform: perspective(40rem) rotateY(180deg);
+}
+.hex-flip > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.hex-flip > :last-child {
+  transform: rotateY(180deg);
+}
+}
