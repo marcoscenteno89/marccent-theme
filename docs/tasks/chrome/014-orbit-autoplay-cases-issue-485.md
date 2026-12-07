@@ -1,7 +1,8 @@
 # Task 014: Orbit autoPlay on the cases page: cadence, hover, focus, off screen (issues #485, #546)
 Status: open
 Repo: marccent-theme
-Issue: #546 (follows #529, #507, #485, #271)
+Issue: #561 (follows #553, #546, #529, #507, #485, #271)
+Last run: the Chrome check of #553 ran only one untimed reading (lightbulb lit, hub text 'Plan'). Steps 1 to 4 were not run, so run every step again, in order.
 Install: none needed. Marcos runs `npm run cases` from the marccent-theme repo on `master` and gives you the URL (http://localhost:4321/ unless he says otherwise).
 Give to: Chrome
 
@@ -12,6 +13,8 @@ Goal: check that the Orbit case "turning by itself, a pick every 4 seconds" move
 - http://localhost:4321/  then find the case by its name: "turning by itself, a pick every 4 seconds". Its Orbit is the one with three items: Plan, Build, Launch.
 
 The lit item is the one whose button has the border colour and the filled background. At first view it is "Plan". Its hub (the text in the middle of the ring) shows the lit item's name and text. Read the hub's name at each time you note.
+
+The three items and their icons: Plan (lightbulb), Build (hammer), Launch (rocket). Write the hub's name, not the icon, in your notes. Only the hub's name counts.
 
 ## Steps
 
