@@ -162,7 +162,18 @@ const startCarousel = (root, Swiper, { A11y }) => {
   // With slidesPerView 'auto' the track can stop short of the last slide (its last position is the track's end), and Swiper's
   // active slide stays on the slide at the left edge there. So the pager counts positions (snaps), not slides, and Next and
   // Previous step one position at a time. Each slide is one position here (slidesPerGroup 1).
-  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
+  // At either end the button fades (opacity-25) and is disabled, as the React pager does (usePager's disabledClass).
+  const prev = pager?.querySelector('[data-name="prev"]');
+  const next = pager?.querySelector('[data-name="next"]');
+  const show = () => {
+    if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`;
+    const last = swiper.snapGrid.length - 1;
+    for (const [ button, off ] of [ [ prev, swiper.snapIndex <= 0 ], [ next, swiper.snapIndex >= last ] ]) {
+      if (!button) continue;
+      button.disabled = off;
+      button.classList.toggle('opacity-25', off);
+    }
+  };
   swiper.on('snapIndexChange', show);
   swiper.on('slideChange', show);
   swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
@@ -176,8 +187,6 @@ const startCarousel = (root, Swiper, { A11y }) => {
     if (box.bottom <= 0 || box.top >= window.innerHeight) return;
     (e.key === 'ArrowRight' ? onNext : onPrev)();
   };
-  const prev = pager?.querySelector('[data-name="prev"]');
-  const next = pager?.querySelector('[data-name="next"]');
   prev?.addEventListener('click', onPrev);
   next?.addEventListener('click', onNext);
   window.addEventListener('keydown', onKey);

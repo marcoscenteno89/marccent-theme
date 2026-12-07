@@ -79,14 +79,25 @@ for (const config of CONFIGS) {
         return s.left >= b.left - 1 && s.right <= b.right + 1;
       });
       await expect(count).toHaveText(`1 / ${total}`);
+      // At the first position Previous is disabled and faded; Next is enabled.
+      await expect(root.locator('[data-name="prev"]')).toBeDisabled();
+      await expect(root.locator('[data-name="prev"]')).toHaveClass(/opacity-25/);
+      await expect(root.locator('[data-name="next"]')).toBeEnabled();
+      await expect(root.locator('[data-name="next"]')).not.toHaveClass(/opacity-25/);
       for (let i = 2; i <= total; i++) {
         await root.locator('[data-name="next"]').click();
         await expect(count).toHaveText(`${i} / ${total}`);
       }
-      await expect.poll(lastInside).toBe(true);
-      await root.locator('[data-name="next"]').click();
       await expect(count).toHaveText(`${total} / ${total}`);
       await expect.poll(lastInside).toBe(true);
+      // At the last position Next is disabled and faded (so a click can't go further); Previous is enabled again.
+      await expect(root.locator('[data-name="next"]')).toBeDisabled();
+      await expect(root.locator('[data-name="next"]')).toHaveClass(/opacity-25/);
+      await expect(root.locator('[data-name="prev"]')).toBeEnabled();
+      await expect(root.locator('[data-name="prev"]')).not.toHaveClass(/opacity-25/);
+      // The arrow key at the last position stays there.
+      await page.keyboard.press('ArrowRight');
+      await expect(count).toHaveText(`${total} / ${total}`);
       for (let i = total - 1; i >= 1; i--) {
         await root.locator('[data-name="prev"]').click();
         await expect(count).toHaveText(`${i} / ${total}`);
