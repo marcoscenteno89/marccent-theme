@@ -20,6 +20,7 @@ import { setupCounter, setupStopwatch } from './counter';
 import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
+import { tagInput } from './tag-input';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 
@@ -369,6 +370,9 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+
+// TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
+define('tag-input', tagInput);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
