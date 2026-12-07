@@ -11,18 +11,17 @@ Goal: check that a honeycomb (HexFlip) turns and shows its name on the back when
 
 ## Where
 
-- http://localhost:<port>/#layout, then find this case by name:
-  - "a team wall, three honeycombs a row"
-- Also the case "a person" (hexFlip), on the same page.
+- http://localhost:<port>/#layout, then find this case by name: "a person" (the hex-flip case: front "AH", back "Ava Hansen, Owner"). This is the only hex-flip case on the page.
+- Also check the case "a team wall, three honeycombs a row" on the same page, which holds the same honeycomb (AH).
 
 `<port>` is the port Marcos gives you.
 
 ## Steps
 
-1. On "a team wall, three honeycombs a row", find the honeycomb with the letters "AH". Write down its front text.
-2. Move the mouse over the "AH" honeycomb. Wait 1 second. Write down whether it turns, and whether "Ava Hansen, Owner" shows.
-3. Move the mouse away. Wait 1 second. Write down whether it turns back.
-4. Press Tab until the "AH" honeycomb has focus (it has tabindex 0). Wait 1 second. Write down whether it turns, and whether "Ava Hansen, Owner" shows.
+1. On the case "a person", find the honeycomb whose front text is "AH". Write down its front text (expected: AH) and its back text when it is turned (expected: Ava Hansen, Owner).
+2. Hover: move the mouse over the "AH" honeycomb on the case "a person". Wait 1 second. Expected: the honeycomb turns and "Ava Hansen, Owner" shows. Write down what you see.
+3. Move the mouse away. Wait 1 second. Expected: the honeycomb turns back and "AH" shows again. Write down what you see.
+4. Focus: click on an empty part of the page, then press Tab until the "AH" honeycomb has focus (it has tabindex 0). Wait 1 second. Expected: the honeycomb turns and "Ava Hansen, Owner" shows. Write down what you see.
 5. Open the browser console, reload the page, and look for errors. Say whether the console was open during the reload.
 
 ## Pass when
