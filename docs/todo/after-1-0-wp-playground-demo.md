@@ -1,7 +1,7 @@
 # After 1.0: WordPress Playground demo, so visitors can try the Marccent blocks
 
 Status: open (after 1.0, not blocking the theme work). Found 2026-12-07 (Marcos: "todo wp install wordpress playground in wp demo site so users get to use the custom marccent blocks").
-Issue: marccent-blocks #<see the issue line below>. Code work: the Code agent in marccent-blocks, once 1.0 is released.
+Issue: marccent-blocks #19 (for Code, labelled `project: marccent-blocks` and `feature`). Starts once 1.0 is released.
 Hosting of the demo site is still Marcos's open decision (see Open questions).
 
 ## Goal
