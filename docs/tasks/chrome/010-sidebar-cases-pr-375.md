@@ -1,5 +1,5 @@
 # Task 010: sidebar on the cases page (PR #375, head ba10f54ab)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #203 (sidebar has no case; PR #375)
 Install: the cases server from head commit ba10f54ab359840f5169e4f04ffff96f79e0e144 (none needed on wp.localhost)
