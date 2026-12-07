@@ -1,7 +1,7 @@
 # Task 026: vanilla slider-pager, with its own cases and tests
 Status: open
 Repo: marccent-theme
-Issue: #319 (task 026); gap #204
+Issue: #569 (closes #204; refs #319)
 Branch base: master (start from the branch of task 025 or 024 if either is unmerged, and say so in the PR body)
 Give to: Code in marccent-theme
 

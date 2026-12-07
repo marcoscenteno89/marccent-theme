@@ -1,7 +1,7 @@
 # Task 036: every internal helper and utility gets its own unit tests
 Status: open
 Repo: marccent-theme
-Issue: none yet (Hub creates it before Code takes the task; replace this line with the number)
+Issue: #570
 Branch base: master
 Give to: Code in marccent-theme
 
