@@ -66,9 +66,21 @@ import { CardFan } from './components/widgets/card-fan';
 import { CountUp } from './components/ui/count-up';
 import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
+import { Swiper as PagerSwiper, SwiperSlide } from 'swiper/react';
+import { usePager, SliderPager } from './components/widgets/slider-pager';
+// The pager as the sliders use it: a Swiper wired by usePager(), with SliderPager under it (no Carousel wrapper).
+const PagedSlider = ({ slides, slideWidth }) => {
+  const pager = usePager();
+  return createElement('div', { className: 'grid cols-1 gap-sm' },
+    createElement(PagerSwiper, { ...pager.swiperProps, className: 'w-100', style: { paddingBlock: 'var(--space) 2.25rem' },
+      slidesPerView: 'auto', spaceBetween: 24 },
+      slides.map((text, i) => createElement(SwiperSlide, { key: i, style: { width: slideWidth, height: 'auto' } },
+        createElement('div', { className: 'bg border round pad' }, text)))),
+    createElement(SliderPager, { pager }));
+};
 export { createElement, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar, PagedSlider };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -89,7 +101,7 @@ writeFileSync(out, outputFiles[0].text);
 const {
   createElement: h, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar, PagedSlider,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -159,6 +171,7 @@ const RENDER = {
   blur: (f) => h('div', null, h(Blur, { id: f.id }), h('div', { style: { filter: `url(#${f.id})` } }, html(f.content))),
   board: (f) => h(Board, { grid: new BoardGrid(f.rows, f.cols, () => ({})), gap: f.gap },
     (cell, i) => h('button', { key: i, type: 'button', className: 'btn-plain square bg border', 'aria-label': `Cell ${i + 1}` })),
+  sliderPager: (f) => h(PagedSlider, { slides: f.slides, slideWidth: f.slideWidth }),
   carousel: (f) => h(Carousel, { slideWidth: f.slideWidth, label: f.label }, f.slides.map((t, i) => h('div', { key: i, className: 'bg border round pad' }, t))),
   clock: (f) => h(Clock, { face: f.face, format: f.format }),
   countUp: (f) => h(CountUp, { to: f.to, decimals: f.decimals, prefix: f.prefix, suffix: f.suffix }),
