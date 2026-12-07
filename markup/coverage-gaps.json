@@ -52,11 +52,6 @@
       "reason": "components/theme/mini-editor.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "nav",
-      "issue": "#202",
-      "reason": "components/widgets/nav.js has no case in markup/cases.json"
-    },
-    {
       "component": "palette-cards",
       "issue": "#215",
       "reason": "components/theme/palette-cards.js has no case in markup/cases.json and no test file under tests/"
