@@ -64,7 +64,7 @@ Each row is a gap that is still open after this task. Hub tracks them. Code does
 | toast | #199 | task 015 done; React file removed by task 021 | 021 blocked | `core/toasts.js` is the vanilla toast; `components/ui/toast.js` is React and waits for 021 |
 | effects | #220 | task 020 done; React file removed by task 021 | 021 blocked | Orbit, Countdown and Parallax have cases; the React file waits for 021 |
 | layout | #201 | task 029 | open (after #381 and #482) | React import |
-| slider-pager | #204 | task 026 (vanilla slider-pager) | **file missing on master**: issue #319 cites `docs/tasks/marccent-theme/026-vanilla-slider-pager.md`, and it does not exist. Hub writes it (task 026 file in this PR) | React import |
+| slider-pager | #204 | task 026 (vanilla slider-pager) | on master (#320); issue #319 | React import |
 | toggles | #217 | task 018 | open | React import; Marcos decided 2026-12-07 |
 | palette-swatches | #216 | task 018 | open | React import; theme editor family |
 | editor | #213 | task 018 | open | Theme editor family |

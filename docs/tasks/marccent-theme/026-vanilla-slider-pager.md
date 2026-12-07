@@ -1,51 +1,92 @@
-# Task 026: vanilla slider-pager, with its own cases and tests
+# Task 026: vanilla slider-pager, and the 375, 768 and 1280 checks for accordion and nav
 Status: open
 Repo: marccent-theme
-Issue: #569 (closes #204; refs #319)
-Branch base: master (start from the branch of task 025 or 024 if either is unmerged, and say so in the PR body)
+Issue: #319 (opened with this task); closes #204 (no case for slider-pager)
+Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-The slider pager (previous | "2 / 8" | next) already works in plain JS for carousels: `core/components.js`, function `startCarousel`, reads `[data-component="slider-pager"]` and wires its buttons and count. What is missing is the standalone part: a case on the cases page, a test file, and the allowlist entry removed. Do that. Do not delete the React `usePager` or `SliderPager` in `components/widgets/slider-pager.js`: task 021 deletes React.
+Finish what task 016 (PR #286, #312) left open, in three parts:
+
+1. **Slider-pager** (`components/widgets/slider-pager.js`): give the standalone pager a markup case and a test file, which
+   closes #204, and replace the React `usePager` hook with a plain-JS setup in `core/`. Task 016 left the standalone
+   pager with no owner: its own text says it belongs with the carousel work (task 017), but 017 is done with no code.
+   This task takes it.
+2. **The 375, 768 and 1280 px checks** for accordion, nav (TabBar, StepBar, RadialMenu, Dock) and slider-pager, run on
+   the cases page, with the result recorded in the PR body.
+3. Remove slider-pager from `markup/coverage-gaps.json`.
+
+This task replaces the leftover part of task 016 (#312). Task 016 closes when this task lands. The expand button stays with
+task 024 (#288).
 
 ## Files
 
-- `markup/cases.json` (add a `sliderPager` key, one or two cases, fields as the component's props name them: see `components/widgets/slider-pager.js`)
-- `scripts/markup.mjs` (add `SliderPager` to the entry module so `npm run markup` renders it)
-- `markup/reference.json` (generated)
-- `tests/e2e/slider-pager.spec.mjs` (new)
-- `markup/coverage-gaps.json` (remove `slider-pager`)
-
-Do not change: `components/` (React), `core/components.js` unless a test shows a real bug (then stop and say so in the PR body; do not fix it here).
+- `core/slider-pager.js` (new): the setup for `[data-component="slider-pager"]` that is **not** inside a carousel. It
+  finds its Swiper as the `.swiper` right before it (the same `:scope > .swiper` rule the carousel uses).
+- `core/components.js`: one `define('slider-pager', …)` line. The carousel's pager code (`startCarousel`) moves its
+  counting, prev and next wiring into a helper that both use. Keep the helper in one place.
+- `markup/cases.json`: a new key `sliderPager` with cases (see Exact steps).
+- `markup/coverage-gaps.json`: remove the `slider-pager` entry (#204).
+- `tests/e2e/slider-pager.spec.mjs` (new): calls `checkComponent("sliderPager")`.
+- `markup/reference.json`, `dist/marccent.js`: regenerated, not edited by hand.
+- Do not change `components/widgets/slider-pager.js` or `components/widgets/carousel.js` here (task 021 removes React).
 
 ## Exact steps
 
-1. Run `node scripts/public-coverage.mjs` and keep the last line.
-2. Read `components/widgets/slider-pager.js` (lines 62-82: the `SliderPager` component and its props `compact`, `className`, `style`, `pager`).
-3. Add to `markup/cases.json` a key `sliderPager` with two cases: a default pager and a `compact` pager. Use the field names the component takes.
-4. Add the entry in `scripts/markup.mjs`, then run `npm run markup` and paste its last 3 lines.
-5. Write `tests/e2e/slider-pager.spec.mjs`, modelled on `tests/e2e/carousel.spec.mjs`. For each case: loads; no console errors; no horizontal scroll at 375, 768, 1280; light and dark; no serious or critical axe violation; the previous and next buttons have their accessible names ("Previous slide", "Next slide"); the count reads "1 / N" on load. Name the source in each test title (`docs/TESTING.md` section 3a).
-6. Remove `slider-pager` from `markup/coverage-gaps.json`.
-7. Run `npm test`. Paste the last 3 lines.
-8. Run `npx playwright test tests/e2e/slider-pager.spec.mjs tests/e2e/carousel.spec.mjs --trace off`. Paste the summary line.
-9. `git checkout -- dist` if `dist/` changed. Do not commit `dist/`.
+1. Read `components/widgets/slider-pager.js` in full, especially `usePager` (the inert rule for slides out of view, the
+   `navigation` and `pagination` wiring). Read `core/components.js` `startCarousel`. Read `tests/e2e/carousel.spec.mjs`.
+2. **Shared helper.** Move the pager part of `startCarousel` (the position count with `snapGrid`, the prev and next
+   handlers, the keyboard test) into one helper in `core/`, used by the carousel and by the new setup. Add the inert rule
+   from `usePager` (slides out of view are `inert` until they are in view) to that helper, so both match React. This
+   changes the carousel's behavior only in that inert rule: say so in the PR body.
+3. **Standalone setup.** In `core/slider-pager.js`, `define('slider-pager')` does nothing when the pager is inside
+   `[data-component="carousel"]` (the carousel owns it; a second binding would double each click). Otherwise it looks for
+   the `.swiper` before it, imports Swiper the way the carousel does (a dynamic import), and connects the helper. With no
+   `.swiper` before it, it does nothing and does not throw.
+4. **Markup case.** Look at `scripts/cases.mjs` and how `carousel` is rendered. Add a `sliderPager` key to
+   `markup/cases.json` with two cases: `"in a bar"` (`compact` off) and `"compact"` (`compact` on), fields from
+   `markup/settings.json` (`SliderPager`). If the case generator cannot render `SliderPager` on its own, stop and ask
+   Marcos (see Notes). Do not invent a wrapper that is not in the React markup.
+5. **Coverage.** Check how `scripts/public-coverage.mjs` maps the component name `slider-pager` to the case key
+   `sliderPager`. Remove the `slider-pager` entry from `markup/coverage-gaps.json` only after `npm test` passes with the
+   case in place.
+6. **Test file.** `tests/e2e/slider-pager.spec.mjs` calls `checkComponent("sliderPager")`, like `tests/e2e/step-bar.spec.mjs`.
+7. Run `npm run markup`, `npm run build`, `npm test`. Paste the output into the PR body.
+8. **The 375, 768 and 1280 px checks.** Run the specs for each part, at all three widths, in light and dark:
+   - accordion: `tests/e2e/accordion.spec.mjs`
+   - nav: `tests/e2e/tab-bar.spec.mjs`, `tests/e2e/step-bar.spec.mjs`, `tests/e2e/radial-menu.spec.mjs`, `tests/e2e/dock.spec.mjs`
+   - slider-pager: `tests/e2e/slider-pager.spec.mjs`, and `tests/e2e/carousel.spec.mjs` (the carousel's pager counting must
+     still pass; this is the regression check for step 2)
+   Run `npx playwright test <those files> --trace off`. Record each spec's pass count per width in the PR body. Anything
+   that fails is reported as a failure, not fixed here.
+9. Run `npm run cases` and open `/#sliderPager` and `/#accordion` at 375, 768 and 1280 px. Note what you saw.
 
 ## Checks
 
-- `node scripts/public-coverage.mjs` shows one fewer allowlisted gap.
-- `npm test` exits 0.
-- The two Playwright specs pass.
-- Chrome, after merge: the sliderPager cases on the cases page, on the PR head commit (Hub gives this to Chrome).
+- `npm test` passes, including the public-component gate (the `slider-pager` gap is gone, and the new case has a test file).
+- `npx playwright test tests/e2e/slider-pager.spec.mjs tests/e2e/carousel.spec.mjs` passes at all three widths.
+- The check list in step 8 is run and its pass counts are in the PR body.
 
 ## Done when
 
-- `markup/reference.json` has `sliderPager` with two cases.
-- `tests/e2e/slider-pager.spec.mjs` exists and passes.
-- `slider-pager` is not in `markup/coverage-gaps.json`.
-- The PR body says it closes #204 and #319 (`Closes #204`, and refs #319).
+- `core/slider-pager.js` is registered, and the standalone pager has a plain-JS setup in `dist/marccent.js`.
+- `markup/coverage-gaps.json` no longer lists slider-pager, and #204 is closed by the PR.
+- The carousel's pager counting still passes (`tests/e2e/carousel.spec.mjs`).
+- The PR body records the 375, 768 and 1280 px results for accordion, nav and slider-pager, with the commands and output.
+- The PR body says `Closes #319` and `Closes #204`.
 
 ## Notes
 
-- #364 reports the cases-page slider has no slider to page (count and buttons never wire on the cases page). Fixing that is part of this task only if the test shows it. Name it in the PR body either way.
-- Task 016 (#312) owned this part; this file replaces what is left of it (#319 says so).
+- **Open choice for Marcos (rule 8).** The React `SliderPager` only renders inside `Carousel` (`components/widgets/carousel.js`),
+  and the Swiper comes from `Carousel` too. A standalone case therefore renders the pager alone, with no Swiper, so its
+  case checks markup, console errors, horizontal scroll and axe only. The counting and the prev and next behavior are
+  tested by `tests/e2e/carousel.spec.mjs`. If Marcos wants a standalone case that counts on its own, it needs a case page
+  with a Swiper and a pager after it: a decision, not a fix in this task.
+- Task 016's "Not done" list (PR #286): the expand button (task 024, #288), the radial menu (done in #296, task 025), and
+  the checks in step 8. The standalone pager is the one piece with no owner until this task.
+- Parallel rules: `docs/PARALLEL.md`. Start from `origin/master` in its own worktree. Rebase before the PR. If `dist/` or
+  `markup/reference.json` conflict, run `npm run build` and `npm run markup` again and commit the regenerated files. Never
+  resolve them by hand.
+- Feature freeze (PRODUCT-LINE section 3): this adds no new feature. It gives an existing public component its case and
+  finishes its plain-JS setup.
