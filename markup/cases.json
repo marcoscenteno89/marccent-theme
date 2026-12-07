@@ -1595,5 +1595,18 @@
         "weekStart": 1
       }
     }
+  ],
+  "sliderPager": [
+    {
+      "case": "three slides, a pager under them",
+      "fields": {
+        "slideWidth": "17rem",
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    }
   ]
 }
