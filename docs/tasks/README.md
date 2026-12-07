@@ -3,6 +3,9 @@
 > **WORK FLOWS DOWNSTREAM** (Marcos, 2026-11-20). Before any downstream work (adapters: marccent-blocks, marccent-content, marccent-wp, marccent-patterns, marccent-kits; then the sites), check for open core issues in marccent-theme that the work depends on, and do those first. If there are none, go straight to the downstream repo and do not touch core. Core means the shared pieces only: tokens, components, utilities and the markup reference. A change to a shared piece starts in marccent-theme, then moves downstream. A plugin-only fix (no shared piece involved, for example marccent-content #6 and #7) goes straight to its own repo. Hub orders `docs/tasks` so that open core tasks come first, and marks a downstream task `blocked` while a related core task is open.
 
 
+> **BEHAVIOR TAG (Marcos, 2026-12-06).** Each component in `docs/VANILLA-MIGRATION.md` (section "Behavior tag") has two marks: `Has JS` and `Needs migration`, each `yes` or `none`, with a reason. Any task or issue that says "work on behavior" or "move to vanilla JS" skips every component marked `Needs migration: none`. A "Done when" that says "every component" means every component marked `Needs migration: yes`. Do not write a vanilla twin for a `none` component.
+
+
 > **CODE: COMMIT, PUSH, PR, STOP.** Every change Code makes ends with: commit on a branch, `git push -u origin <branch>`, open a PR, report the PR link with a "Give to: Hub" line. Code NEVER merges any PR, even if asked; if asked, reply "Hub merges; I've stopped at the PR." Code never ends a session with uncommitted or unpushed work; if work can't be finished, commit it as WIP on its own branch and push it.
 >
 > **Why:** PR #155 (fonts per style) was merged to master at 2026-11-20 01:02 UTC with no review, one minute after it was opened. Hub's review after the merge found issue #156 (fonts never load unless `window.marccentFontsBase` is set). #155 also added a new site-level setting, `theme.fonts` (body, heading, display and mono roles), read in `core/apply.js`, during the feature freeze (PRODUCT-LINE.md 3.1 and 3.3). Under the merge gate, Hub reviews and merges, so Code should have stopped at the PR.
@@ -40,6 +43,9 @@ Then these sections, in this order: **Goal**, **Files**, **Exact steps**, **Chec
 4. **Code reports in its PR body**: the task path, a `Give to:` line, each check it ran with what it printed, and the dependents Hub must check (see `docs/handoffs/code.md`).
 5. **Hub verifies the PR** against the task and AGENTS.md, merges it under the merge gate, and then sets the task's `Status:` to `done` in a docs PR.
 6. **Blocked tasks are skipped.** Only Hub changes a `Status:` line. Code never edits a task file's status.
+   **Exception (Marcos, 2026-12-06, decision on PR #491):** vanilla tasks 015 to 029 are `open`. A task whose earlier task in
+   `docs/VANILLA-MIGRATION.md` has not merged starts from that task's branch, and Code says so in its PR body. It rebases
+   after the earlier PR merges. Tasks 021 and 022 stay `blocked` until everything before them has merged.
 
 ## The "check docs" command
 
