@@ -157,7 +157,8 @@ const RENDER = {
   // The canvas animation element: no React component, the attributes are the contract (visuals/canvas-scanner.js).
   animation: (f) => h('div', { 'data-component': 'animation', 'data-name': f.name, 'data-frame-rate': f.frameRate, 'data-colors': f.colors || undefined,
     className: f.classes || undefined }),
-  blur: (f) => h(Blur, { id: f.id }),
+  // The filter, then the shapes it melts: the content goes in the element that uses the filter (filter: url(#id)).
+  blur: (f) => h('div', null, h(Blur, { id: f.id }), h('div', { style: { filter: `url(#${f.id})` } }, html(f.content))),
   board: (f) => h(Board, { grid: new BoardGrid(f.rows, f.cols, () => ({})), gap: f.gap },
     (cell, i) => h('button', { key: i, type: 'button', className: 'btn-plain square bg border', 'aria-label': `Cell ${i + 1}` })),
   carousel: (f) => h(Carousel, { slideWidth: f.slideWidth, label: f.label }, f.slides.map((t, i) => h('div', { key: i, className: 'bg border round pad' }, t))),
@@ -188,6 +189,8 @@ const RENDER = {
   marquee: (f) => h(Marquee, { duration: f.duration, reverse: f.reverse, label: f.label || undefined, className: f.classes || undefined }, html(f.content)),
   divider: (f) => h(Divider, { shape: f.shape, edge: f.edge, size: f.size, motion: f.motion || undefined, scroll: f.scroll || undefined, flip: f.flip }),
   dock: (f) => h(Dock, { label: f.label }, f.items.map((item) => h(DockItem, { key: item.label, ...item }))),
+  // The nav widget (components/widgets/nav.js) as a site's nav: a Dock, the one of its widgets that is a row of links.
+  nav: (f) => h(Dock, { label: f.label }, f.items.map((item) => h(DockItem, { key: item.label, ...item }))),
   expandButton: (f) => h(ExpandButton, { icon: f.icon, label: f.label }, html(f.content)),
   field: (f) => h(Field, { name: f.name, label: f.label, type: f.type, required: f.required, as: f.as || undefined }),
   fileDrop: (f) => h(FileDrop, { name: f.name, label: f.label, hint: f.hint, accept: f.accept, multiple: f.multiple }),
