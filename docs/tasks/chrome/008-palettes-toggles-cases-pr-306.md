@@ -56,4 +56,4 @@ Marcos. Always.
 ## Playwright, not Chrome
 
 - Playwright, not Chrome: 375, 768 and 1280 px, light and dark. Chrome cannot resize the window or change the colour scheme. Check whether the Playwright run covers this PR before you rely on it (see the Notes below).
-Notes: tests/e2e/palette-cards, palette-swatches and toggles specs come with PR #306 (its body says "the three tests/e2e/*.spec.mjs files call checkComponent"). They run at 375, 768 and 1280 px, so Playwright covers #306 once it merges and task 037 has merged.
+Notes: PR #306 adds three tests/e2e spec files that call checkComponent at 375, 768 and 1280 px, light and dark (per its PR body; their file names are not on master yet). Playwright covers #306 only after #306 and task 037 have merged.
