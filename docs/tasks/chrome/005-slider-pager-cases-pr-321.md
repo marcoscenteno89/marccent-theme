@@ -1,11 +1,11 @@
-# Task 005: slider pager on the cases page (PR #321, head de31104; start only after Hub sets it open)
-Status: blocked
+# Task 005: slider pager on the cases page (PR #321, head 7da7a726)
+Status: open
 Repo: marccent-theme
-Issue: #204 (no case for slider-pager); #319 (task 026)
-Install: the cases server from head commit de311041f34e9c34b496b5783790fcaf17747cf7 (none needed on wp.localhost)
+Issue: #204 (no case for slider-pager); #319 (task 026); #389 (the case gives one page, so Next does nothing)
+Install: the cases server from head commit 7da7a72652bdb4cb5a4d1c073f572f3fe0a945cc (none needed on wp.localhost)
 Give to: Chrome
 
-Notes: blocked. PR #321 has a merge conflict with master at de31104, so its head is not final. Hub sets this to `open` and writes the final head in the Install line once the conflict is fixed and the head is reviewed. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+Notes: open. Issue #389 fixed the case: the slides are 30rem wide, so the track has more than one page. The head 7da7a726 is the one to run. Earlier runs on 71a78f9ca (FAIL, "1 / 1") do not count for this head. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 
 Goal: check the new plain-JS slider pager on the cases page: its count, and its previous and next buttons.
 
@@ -24,6 +24,8 @@ Goal: check the new plain-JS slider pager on the cases page: its count, and its 
 5. Open the browser console on the page. Look for errors.
 
 ## Pass when
+
+The fixed case has three slides at 30rem each, so the count's second number should be 2 or more. If it reads "1 / 1", that is a FAIL of the case, report it as such.
 
 1. The count text shows a position (for example "1 / 3"), and the next button is enabled.
 2. The count text moves forward by one.
