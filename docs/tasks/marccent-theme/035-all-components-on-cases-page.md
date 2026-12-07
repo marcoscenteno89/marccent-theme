@@ -53,25 +53,31 @@ Do not change: `components/` (not one line), `styles/`, `dist/`, any other test,
 
 ## Other gaps (not in this task; do not change them here)
 
+Marcos's answers (2026-12-07): wait on the React-only gaps, but keep their port tasks open and moving. Core, designs, hoc and pause-offscreen are internal helpers, not public components. Toggles goes to task 018. Every helper and utility gets its own unit tests: see task 036.
+
 Each row is a gap that is still open after this task. Hub tracks them. Code does not start them.
 
-| Component | Issue | Owner task | Why it waits |
-|---|---|---|---|
-| animations | #218 | task 019 (#314) | React import; visuals in the vanilla queue |
-| canvas-scanner | #211 | task 019 (#314) | React import |
-| effects | #220 | task 020 (#315) | Orbit, Countdown and Parallax already have cases; the file itself is the gap |
-| toast | #199 | task 015 (#311) | React import |
-| layout | #201 | task 029 | React import |
-| slider-pager | #204 | task 026 (#319) | React import; #364 says its cases do not wire |
-| toggles | #217 | Marcos decides | React import; no task names it yet |
-| palette-swatches | #216 | task 018 (#313) | React import; theme editor family |
-| editor | #213 | task 018 (#313) | Theme editor family |
-| mini-editor | #214 | task 018 (#313) | Theme editor family |
-| palette-cards | #215 | task 018 (#313) | Theme editor family |
-| core | #211 | Marcos decides | Not a UI component (`components/theme/core.js`); may be internal |
-| designs | #212 | Marcos decides | Not a UI component (`components/theme/designs.js`); may be internal |
-| hoc | #211 | Marcos decides | React higher-order helper; may be internal |
-| pause-offscreen | #211 | Marcos decides | React helper; may be internal |
+| Component | Issue | Owner task | Status of owner | Why it waits |
+|---|---|---|---|---|
+| animations | #218 | task 019 | open | React import; visuals port |
+| canvas-scanner | #211 | task 019 | open | React import; visuals port |
+| toast | #199 | task 015 done; React file removed by task 021 | 021 blocked | `core/toasts.js` is the vanilla toast; `components/ui/toast.js` is React and waits for 021 |
+| effects | #220 | task 020 done; React file removed by task 021 | 021 blocked | Orbit, Countdown and Parallax have cases; the React file waits for 021 |
+| layout | #201 | task 029 | open (after #381 and #482) | React import |
+| slider-pager | #204 | task 026 (vanilla slider-pager) | **file missing on master**: issue #319 cites `docs/tasks/marccent-theme/026-vanilla-slider-pager.md`, and it does not exist. Hub writes it (task 026 file in this PR) | React import |
+| toggles | #217 | task 018 | open | React import; Marcos decided 2026-12-07 |
+| palette-swatches | #216 | task 018 | open | React import; theme editor family |
+| editor | #213 | task 018 | open | Theme editor family |
+| mini-editor | #214 | task 018 | open | Theme editor family |
+| palette-cards | #215 | task 018 | open | Theme editor family |
+| core | #211 | internal (Marcos 2026-12-07) | n/a | Helper, not a UI component; excluded from public list |
+| designs | #212 | internal (Marcos 2026-12-07) | n/a | Helper; excluded from public list |
+| hoc | #211 | internal (Marcos 2026-12-07) | n/a | Helper; excluded from public list |
+| pause-offscreen | #211 | internal (Marcos 2026-12-07) | n/a | Helper; excluded from public list |
+
+Notes on the table:
+- React files are removed by task 021 (blocked until all vanilla tasks merge). A React file's gap closes when 021 deletes it.
+- The four internal helpers leave the public list only after Marcos's OK is written in `docs/AGENTS.md` or `docs/PRODUCT-LINE.md` section 9, because that changes what counts as public (a rule). Until then they stay allowlisted.
 
 ## Notes
 
