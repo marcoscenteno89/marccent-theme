@@ -58,6 +58,25 @@
       }
     }
   ],
+  "cardButton": [
+    {
+      "case": "filled, a link",
+      "fields": {
+        "label": "Book a call",
+        "href": "/contact",
+        "look": "filled"
+      }
+    },
+    {
+      "case": "outlined, with an icon",
+      "fields": {
+        "label": "Read the plan",
+        "href": "/plan",
+        "icon": "file-lines",
+        "look": "outline"
+      }
+    }
+  ],
   "icon": [
     {
       "case": "a solid icon",
@@ -425,6 +444,65 @@
       }
     }
   ],
+  "sidebar": [
+    {
+      "case": "a brand and links, one with a dropdown",
+      "fields": {
+        "label": "Docs",
+        "brand": {
+          "name": "Marccent docs",
+          "href": "/docs/"
+        },
+        "items": [
+          {
+            "name": "Getting started",
+            "href": "/docs/start/"
+          },
+          {
+            "name": "Components",
+            "href": "/docs/components/",
+            "children": [
+              {
+                "name": "Button",
+                "href": "/docs/components/button/"
+              },
+              {
+                "name": "Menu",
+                "href": "/docs/components/menu/"
+              }
+            ]
+          },
+          {
+            "name": "Changelog",
+            "href": "/changelog/"
+          }
+        ]
+      }
+    },
+    {
+      "case": "icon links, no brand",
+      "fields": {
+        "label": "App",
+        "items": [
+          {
+            "name": "Home",
+            "href": "/",
+            "icon": "fa-solid fa-house"
+          },
+          {
+            "name": "Messages",
+            "href": "/messages/",
+            "icon": "fa-solid fa-envelope"
+          },
+          {
+            "name": "Settings",
+            "href": "/settings/",
+            "icon": "fa-solid fa-gear"
+          }
+        ]
+      }
+    }
+  ],
   "drawer": [
     {
       "case": "from the start",
@@ -568,7 +646,8 @@
     {
       "case": "a filter",
       "fields": {
-        "id": "goo-filter"
+        "id": "goo-filter",
+        "content": "<div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div>"
       }
     }
   ],
@@ -772,6 +851,32 @@
       }
     }
   ],
+  "nav": [
+    {
+      "case": "a site's links as icons, one external",
+      "fields": {
+        "label": "Site",
+        "items": [
+          {
+            "icon": "house",
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "icon": "wrench",
+            "label": "Services",
+            "href": "/services/"
+          },
+          {
+            "icon": "fa-brands fa-github",
+            "label": "GitHub",
+            "href": "https://github.com",
+            "external": true
+          }
+        ]
+      }
+    }
+  ],
   "expandButton": [
     {
       "case": "an icon that opens",
@@ -908,6 +1013,87 @@
     {
       "case": "three items",
       "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "turning, a full turn every 12 seconds",
+      "fields": {
+        "period": 12,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "synced to the clock, a tick every second",
+      "fields": {
+        "sync": true,
+        "autoPlay": true,
+        "interval": 1000,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "a clock's minutes: sixty positions, synced, from 12 o'clock",
+      "fields": {
+        "positions": 60,
+        "startAngle": -90,
+        "sync": true,
+        "autoPlay": true,
+        "interval": 60000
+      }
+    },
+    {
+      "case": "tilted, like an atom's ring: squashed, then turned 30 degrees",
+      "fields": {
+        "tilt": 30,
         "items": [
           {
             "title": "Plan",
@@ -1346,18 +1532,45 @@
       }
     }
   ],
-  "atom": [
-    {
-      "case": "the default speed",
-      "fields": {
-        "speed": 3
-      }
-    }
-  ],
   "solarSystem": [
     {
-      "case": "the sun and eight planets",
-      "fields": {}
+      "case": "the sun and eight planets, each named and described in the hub",
+      "fields": {
+        "planets": [
+          {
+            "title": "Mercury",
+            "text": "The smallest planet, and the closest to the Sun."
+          },
+          {
+            "title": "Venus",
+            "text": "The hottest planet: its thick clouds trap the heat."
+          },
+          {
+            "title": "Earth",
+            "text": "Home: the only planet known to have life."
+          },
+          {
+            "title": "Mars",
+            "text": "The red planet, home of the tallest volcano known."
+          },
+          {
+            "title": "Jupiter",
+            "text": "The biggest planet: over a thousand Earths would fit inside."
+          },
+          {
+            "title": "Saturn",
+            "text": "Its rings are ice and rock, most of them smaller than a house."
+          },
+          {
+            "title": "Uranus",
+            "text": "It spins on its side, rolling round the Sun."
+          },
+          {
+            "title": "Neptune",
+            "text": "The windiest planet: storms faster than the speed of sound."
+          }
+        ]
+      }
     }
   ],
   "cardFan": [

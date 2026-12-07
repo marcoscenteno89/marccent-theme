@@ -1,17 +1,27 @@
 # Task 015: vanilla JS for counters, clocks and toasts
-Status: open
+Status: done (PR #283, merge 5e985dd; toast is core/toasts.js)
+Dependency: Prefer after task 014 (PR #489). If 014 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: #221 (tracking: vanilla JS only, no React in the theme)
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Each React component in the list gets a plain-JS setup in `core/`, wired with `define()`, so the cases page and the built
+bundle work without the React file. The React files stay in place until task 021 deletes them.
 
 ## Why blocked
 
-Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11 (2026-11-28, #221). Earlier tasks in this list must merge first: Counters, the clock, blur and toast work from `core/` alone..
+Task 014 (forms) must merge first. Its PR is #489 (docs: task 014 done), which is open and not yet merged. Task 012
+(Orbit) is already done (PR #268). The vanilla-only rule is ruled and written: PRODUCT-LINE section 4, rule 11
+(2026-11-28, #221).
+
+Notes for Code:
+- The clock port is merged (PR #283, merge 5e985dd: `core/clock.js`, `define('clock')`). Do not redo it. PR #460 is open and only adds a date-format case (issue #348); PR #461 is open (ticks aligned to the second, issue #373). Leave both to their PRs.
+- Blur (`components/ui/blur.js`): the case circles are being fixed in PR #462 (issue #392). Do not change the case.
+- Toast (`components/ui/toast.js`): keep its current props (the success prop question, #279, is not decided). Default: do
+  not change the props. A change to them is a new task.
 
 ## Components in this task
 
