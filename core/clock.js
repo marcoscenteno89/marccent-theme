@@ -33,14 +33,19 @@ class LiveClock {
       this.el.textContent = time.format(this.format);
     }
   };
-  start() {
-    if (this.interval) return;
+  // Each tick re-arms itself for the next whole second, so the display changes on the boundary: a timer that fires
+  // early (at 999 ms) just re-arms for the last millisecond, and a late one never drifts the phase.
+  advance = () => {
     this.tick();
-    this.interval = setInterval(this.tick, 1000);
+    this.timer = setTimeout(this.advance, 1000 - (Date.now() % 1000));
+  };
+  start() {
+    if (this.timer) return;
+    this.advance();
   }
   stop() {
-    clearInterval(this.interval);
-    this.interval = null;
+    clearTimeout(this.timer);
+    this.timer = null;
   }
   destroy() {
     this.stop();
