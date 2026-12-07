@@ -361,4 +361,17 @@ test.describe('orbit autoPlay case on the cases page (issue #529)', () => {
     await orbit.scrollIntoViewIfNeeded();
     await expect(picked(orbit)).toHaveAttribute('aria-label', nextName(held), { timeout: 5000 });
   });
+
+  test('reduced motion: stays put for 9 seconds for visitors who ask for reduced motion', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto('/#orbit');
+    const orbit = casePlaying(page);
+    await orbit.scrollIntoViewIfNeeded();
+    await pointerOutside(page, orbit);
+    const held = await pickedName(orbit);
+    await page.waitForTimeout(9000);
+    await expect(picked(orbit)).toHaveAttribute('aria-label', held);
+    await context.close();
+  });
 });
