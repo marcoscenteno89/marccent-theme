@@ -23,7 +23,16 @@ const inertHidden = (s) => {
  */
 export const connectPager = (swiper, { container, pager }) => {
   const count = pager?.querySelector('span');
-  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
+  const prev = pager?.querySelector('[data-name="prev"]');
+  const next = pager?.querySelector('[data-name="next"]');
+  const show = () => {
+    if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`;
+    const last = swiper.snapGrid.length - 1;
+    const atStart = swiper.snapIndex <= 0;
+    const atEnd = swiper.snapIndex >= last;
+    if (prev) { prev.disabled = atStart; prev.classList.toggle('opacity-25', atStart); }
+    if (next) { next.disabled = atEnd; next.classList.toggle('opacity-25', atEnd); }
+  };
   swiper.on('snapIndexChange', show);
   swiper.on('slideChange', show);
   swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
@@ -37,8 +46,6 @@ export const connectPager = (swiper, { container, pager }) => {
     if (box.bottom <= 0 || box.top >= window.innerHeight) return;
     (e.key === 'ArrowRight' ? onNext : onPrev)();
   };
-  const prev = pager?.querySelector('[data-name="prev"]');
-  const next = pager?.querySelector('[data-name="next"]');
   prev?.addEventListener('click', onPrev);
   next?.addEventListener('click', onNext);
   window.addEventListener('keydown', onKey);
@@ -51,6 +58,8 @@ export const connectPager = (swiper, { container, pager }) => {
     prev?.removeEventListener('click', onPrev);
     next?.removeEventListener('click', onNext);
     window.removeEventListener('keydown', onKey);
+    if (prev) { prev.disabled = false; prev.classList.remove('opacity-25'); }
+    if (next) { next.disabled = false; next.classList.remove('opacity-25'); }
   };
 };
 
