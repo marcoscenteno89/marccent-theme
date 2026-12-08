@@ -1,13 +1,14 @@
 # Task 019: vanilla JS for the canvas and off-screen visuals
 Status: open
+Dependency: Prefer after task 018 (PR #490). If 018 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: marccent-theme#337
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Plain-JS setups in `core/` for Canvas, CanvasScanner, Animations (Graph, AnimPlayer) and PauseOffscreen. Part of #221.
 
 ## Why blocked
 

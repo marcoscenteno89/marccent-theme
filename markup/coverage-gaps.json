@@ -17,11 +17,6 @@
       "reason": "components/visuals/canvas-scanner.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "card-button",
-      "issue": "#200",
-      "reason": "components/widgets/card-button.js has no case in markup/cases.json"
-    },
-    {
       "component": "core",
       "issue": "#211",
       "reason": "components/theme/core.js has no case in markup/cases.json and no test file under tests/"
@@ -62,11 +57,6 @@
       "reason": "components/theme/mini-editor.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "nav",
-      "issue": "#202",
-      "reason": "components/widgets/nav.js has no case in markup/cases.json"
-    },
-    {
       "component": "pause-offscreen",
       "issue": "#211",
       "reason": "components/pause-offscreen.js has no case in markup/cases.json and no test file under tests/"
@@ -75,11 +65,6 @@
       "component": "scenery-paths",
       "issue": "#211",
       "reason": "components/visuals/scenery-paths.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
-      "component": "sidebar",
-      "issue": "#203",
-      "reason": "components/widgets/sidebar.js has no case in markup/cases.json"
     },
     {
       "component": "slider-pager",

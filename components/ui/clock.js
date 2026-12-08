@@ -92,12 +92,12 @@ const Clock = ({ face = 'digital', format = 'h:mm:ss A', className = '' }) => {
     const digit = <GooDigit digit={null} aria-hidden="true" style={{ '--countdown-size': 'inherit' }} />;
     const pair = () => <div className="clock-flip-pair">{digit}{digit}</div>;
     return (
-      <div ref={ref} data-component="clock" data-face="flip" className={cx('clock-flip', className)} role="timer" aria-label="Clock">
+      <div ref={ref} data-component="clock" data-face="flip" data-format={format === 'h:mm:ss A' ? undefined : format} className={cx('clock-flip', className)} role="timer" aria-label="Clock">
         {pair()}<Colon />{pair()}<Colon />{pair()}
       </div>
     );
   }
-  return <time ref={ref} data-component="clock" className={cx('nums-tabular text-nowrap', className)}>{' '}</time>;
+  return <time ref={ref} data-component="clock" data-format={format === 'h:mm:ss A' ? undefined : format} className={cx('nums-tabular text-nowrap', className)}>{' '}</time>;
 }
 
 export { Clock, LiveClock };
