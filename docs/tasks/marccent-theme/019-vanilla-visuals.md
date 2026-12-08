@@ -41,3 +41,7 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 - Every component in the list has a plain-JS setup in `core/` and is in `dist/marccent.js`.
 - The PR body lists each component and how it was checked.
+
+## Added 2026-12-08 (Marcos, decision on #565, recommendation taken)
+
+Canvas and graph move to this task from task 035. For each of them, this task adds: a case in `markup/cases.json` and `markup/reference.json` (as the `scenery` case shows), the render entry in `scripts/markup.mjs`, a Playwright spec copied from `tests/e2e/scenery.spec.mjs`, and the removal of their entries from `markup/coverage-gaps.json`. Scenery-paths has no render function and is not part of this task.
