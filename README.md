@@ -29,8 +29,8 @@ npm install github:marcoscenteno89/marccent-theme#v1.0.0-rc.4
 ```
 
 A tag's `dist/` is on jsDelivr, pinned to it: `https://cdn.jsdelivr.net/gh/marcoscenteno89/marccent-theme@v1.0.0-rc.4/dist/marccent.css`.
-To release: set the version in `package.json`, add it to `CHANGELOG.md`, `npm run build`, commit (dist/ included), tag
-`v<version>` and push the tag. Then move the adapters to it: Marccent Blocks' `package.json` and django-marccent's
+To release: set the version in `package.json`, add it to `CHANGELOG.md`, merge to `master`, tag `v<version>` and push the
+tag. The release workflow builds `dist/` and attaches it to the tag's GitHub release (`docs/RELEASES.md`, "Build output"). Then move the adapters to it: Marccent Blocks' `package.json` and django-marccent's
 `THEME_VERSION`.
 
 ### What a version promises

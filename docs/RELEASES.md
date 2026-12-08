@@ -10,9 +10,18 @@ Read this with `docs/AGENTS.md`. It says where code is built, where it is releas
 
 ## Who does what
 
-- **Code** prepares a release in a PR, when Marcos or Hub asks. The release PR does the steps in `README.md` "Versions", up to but not including the tag: set `version` in `package.json`, add the CHANGELOG entry, `npm run build`, and commit `dist/`. Code never tags.
+- **Code** prepares a release in a PR, when Marcos or Hub asks. The release PR does the steps in `README.md` "Versions", up to but not including the tag: set `version` in `package.json`, add the CHANGELOG entry. Code does not commit `dist/` (it is not in git; see "Build output" below). Code never tags.
 - **Hub** merges the release PR under the merge gate (`docs/AGENTS.md`), then **cuts the tag**: `git tag v<version>` on the merge commit on `master`, then `git push origin v<version>`. Hub cuts tags only from `master`, and only after the merge gate passes and the downstream check is done.
 - **Marcos** decides when a release is needed, and approves any rule change to this file.
+
+## Build output (`dist/`) is not committed
+
+- `dist/` is not in git on any branch, `master` included. `.gitignore` lists it.
+- **CI** (`.github/workflows/ci.yml`) runs `npm run build` on every push and pull request, after `npm ci`, and before `npm test` (the conformance check reads `dist/marccent.css`). It keeps `dist/` as the `dist` build artifact. It never commits it.
+- **Release** (`.github/workflows/release.yml`) runs when a `v*` tag is pushed. It runs `npm run build`, packs `dist/` into `marccent-theme-<version>-dist.tar.gz`, and attaches that file to the GitHub release for the tag.
+- **Git installs** (`github:marcoscenteno89/marccent-theme#v<version>`, used by Marccent Blocks and fernway) get `dist/` from the `prepare` script in `package.json`, which runs `npm run build` after the install.
+- **Tags made before this rule** (`v1.0.0-rc.27` and earlier) carry `dist/` in git. jsDelivr and `scripts/sync_theme.py` read it from there, so they keep working for those tags only.
+- **Open (Marcos to decide):** django-marccent reads `dist/` from git at its pinned tag (`scripts/sync_theme.py` and the jsDelivr CDN in `marccent/conf.py`). A tag made after this change has no `dist/` in git, so those two readers cannot use it. Options are in issue #503.
 
 ## What a dependent does
 
@@ -38,7 +47,7 @@ Use this only when a released tag needs a fix and `master` already has changes t
 ## Checks before a tag
 
 - The release PR is merged, CI is green on the merge commit on `master`.
-- `npm test` and `npm run build` on that commit, and `git diff --exit-code -- dist` shows nothing.
+- `npm test` and `npm run build` on that commit pass. `git ls-files dist` prints nothing.
 - The tag name equals `v` plus the `version` in `package.json`.
 
 ## Open points (not settled here)
