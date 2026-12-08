@@ -1,5 +1,5 @@
 # Task 005: slider pager on the cases page (PR #321, head be78c15)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #204 (no case for slider-pager); #319 (task 026); #389 (the case gives one page, so Next does nothing)
 Install: the cases server from head commit be78c150c90d577a47a6466ac2cf3637a0347c83 (none needed on wp.localhost)
@@ -50,3 +50,8 @@ The fixed case has three slides at 30rem each, so the count's second number shou
 ## Report to
 
 Marcos. Always.
+
+## Record
+
+- PASS on head `be78c150c90d577a47a6466ac2cf3637a0347c83` (PR #321, task 038), reported by Marcos from Chrome on 2026-12-08. The footer read "Built from commit be78c15". Both cases start at "1 / 2" with Previous disabled. Next moves "1 / 2" to "2 / 2" and back. Next is disabled at "2 / 2" in both cases. Console clean with tracking on before the first click.
+- This PASS covers only that head. Any later head of PR #321 needs its own Chrome run.
