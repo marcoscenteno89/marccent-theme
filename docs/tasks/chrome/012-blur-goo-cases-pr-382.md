@@ -1,5 +1,5 @@
 # Task 012: the goo blur on the cases page (PR #382, head 5393ce767)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #362 (blur case has no shapes)
 Install: the cases server from head commit 5393ce7671e34a4043be383a919413451efbba06 (none needed on wp.localhost)

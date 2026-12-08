@@ -2,9 +2,9 @@
 
 Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). These files tell Claude, and the people working with it, how each job is done, so a new site or a remake follows the same steps.
 
-Scope now: **Developer**, **SEO**, **QA** and **Site DevOps** are full guidelines. **Designer**, **Content writer** and **Marketing** are stubs: each says its scope and what will be covered, and is filled in later.
+Scope now: **Developer**, **SEO**, **QA** and **Devops** are full guidelines. **Designer**, **Content writer** and **Marketing** are stubs: each says its scope and what will be covered, and is filled in later.
 
-Naming: **Site DevOps** is the role that runs sites (domain, hosting, backups, going live). It is not the theme's release role. AGENTS.md calls Hub "devops" for theme releases and tags; that role is not a site role.
+Naming: **Devops** is one role (Marcos, 2026-12-06: Site DevOps folded into devops). It cuts theme releases and tags (docs/RELEASES.md) and it runs sites (domain, hosting, backups, going live). AGENTS.md calls it "devops".
 
 ## The roles
 
@@ -13,7 +13,7 @@ Naming: **Site DevOps** is the role that runs sites (domain, hosting, backups, g
 | Developer | [developer.md](developer.md) | Full | Building a site from the theme and adapters; the freeze check; migration; tests; hand-off |
 | SEO | [seo.md](seo.md) | Full | Topics per page, URLs, titles, descriptions, indexing controls, structured data, measurement |
 | QA | [qa.md](qa.md) | Full | Testing: widths, keyboard, axe, console, links, private content, speed, pre-launch checks, the reports |
-| Site DevOps | [devops.md](devops.md) | Full | Domain, DNS, mail, TLS, hosting (Marcos's open decision), backups, uptime, launch day |
+| Devops | [devops.md](devops.md) | Full | Theme releases and tags; domain, DNS, mail, TLS, hosting (Marcos's open decision), backups, uptime, launch day |
 | Marketing | [marketing.md](marketing.md) | Stub | Finding and keeping clients; local listings; partner and referral channels |
 | Designer | [designer.md](designer.md) | Stub | Choosing a style from the theme's tokens; layout and review against the widths |
 | Content writer | [content-writer.md](content-writer.md) | Stub | Copy, headings, alt text, and the words the SEO role gives |
@@ -26,7 +26,7 @@ Marketing (brief, client)
    -> Content writer (copy, alt text)  <->  SEO (topics, titles, schema)
    -> Developer (build, fixes)
    -> QA (test at every width, axe, speed, pre-launch checks)
-   -> Site DevOps (domain, hosting, backups, go live)
+   -> Devops (domain, hosting, backups, go live)
    -> SEO (Search Console, indexing checks, 90-day review)
    -> Marketing (leads, listings)
 ```
