@@ -1,5 +1,5 @@
 # Task 001: effects on the cases page (PR #300, head 46d389e)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #221 (vanilla JS only; task 020)
 Install: the cases server running from head commit 46d389ebac9c8c97f2ad2093dedacffad539c69a (none needed on wp.localhost)
