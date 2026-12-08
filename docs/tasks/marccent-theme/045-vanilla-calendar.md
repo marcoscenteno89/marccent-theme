@@ -1,4 +1,4 @@
-# Task 028: plain-JS Calendar in core
+# Task 045: plain-JS Calendar in core
 Status: blocked
 Repo: marccent-theme
 Issue: marccent-theme#261
@@ -11,7 +11,7 @@ Write a plain-JS Calendar in `core/` that does what `components/ui/calendar.js` 
 
 ## Why blocked
 
-Blocked until task 027 merges (order in `docs/VANILLA-MIGRATION.md`). Hub sets this to `open` when 027 merges.
+Blocked until task 027 (vanilla-data-table, PR #551) merges (order in `docs/VANILLA-MIGRATION.md`). Hub sets this to `open` when that merge lands.
 
 ## What the React file does (components/ui/calendar.js, 237 lines)
 
