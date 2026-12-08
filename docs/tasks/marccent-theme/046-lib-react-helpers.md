@@ -1,4 +1,4 @@
-# Task 030: delete the React wrappers in lib/
+# Task 046: delete the React wrappers in lib/
 Status: blocked
 Repo: marccent-theme
 Issue: marccent-theme#266

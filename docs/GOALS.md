@@ -6,7 +6,7 @@ Tasks created today with new issues: 007 (#332), 008 (#333), 014 (#334), 015 (#3
 
 | 1.0 goal (PRODUCT-LINE.md) | Issue(s) | Task(s) | Status |
 |---|---|---|---|
-| Vanilla JS only: no React in the theme (section 4, rule 11) | #221 (tracking) | 010 done, 012 done, 016 done, 017 done, 014 / 015 / 018 / 019 in progress, 020 open (4 of 5 merged), 024 in progress, 025 (merged, header fix in #323), 027 to 030 blocked, 021 and 022 blocked | in progress |
+| Vanilla JS only: no React in the theme (section 4, rule 11) | #221 (tracking) | 010 done, 012 done, 016 done, 017 done, 014 / 015 / 018 / 019 in progress, 020 open (4 of 5 merged), 024 in progress, 025 (merged, header fix in #323), 027 (PR #551) and 028 (PR #603) open, 030 open (#607), 044 to 046 blocked (renumbered from the duplicate 027, 028 and 030 files), 029 unchanged, 021 and 022 blocked | in progress |
 | Orbit works from `dist/` alone (html output) | #194 (closed), #270 (open), #271 (autoPlay case) | 012 done | partly: OrbitClock is React (decided: stays until the Orbit-with-children work) |
 | Settings panel generated from settings | #21 | 003 blocked (waits for React removal) | blocked |
 | CSS duplicates and inline styles removed | #198, #195 | 009 in progress (PR #328), 010 done | in progress |

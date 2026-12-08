@@ -1,4 +1,4 @@
-# Task 027: plain-JS setup for Compare, DataTable and TagInput
+# Task 044: plain-JS setup for Compare, DataTable and TagInput
 Status: blocked
 Repo: marccent-theme
 Issue: marccent-theme#262 (also #263 for data-table and #264 for tag-input)
@@ -50,4 +50,4 @@ Blocked until task 020 is done (order in `docs/VANILLA-MIGRATION.md`). Hub sets 
 
 ## Notes
 
-Task 022 (tag-input keyboard test) follows this task. Task 021 deletes the React files after 027 to 030 are merged.
+Task 022 (tag-input keyboard test) follows this task. Task 021 deletes the React files after tasks 027, 028, 029, 030, 045 and 046 are merged.
