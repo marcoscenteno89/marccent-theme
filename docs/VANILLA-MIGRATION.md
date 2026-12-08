@@ -1,12 +1,16 @@
 # Vanilla JS migration: order and inventory
 
-Set by Marcos on 2026-12-01: the theme is vanilla JS only (PRODUCT-LINE section 4, rule 11), so the React components are
-moved to vanilla JS first. Testing a React component is testing the wrong language, so new test work on those components
-waits until its vanilla twin exists.
+Set by Marcos on 2026-12-01: the theme is vanilla JS only (PRODUCT-LINE section 4, rule 11), so the React components are moved to vanilla JS first. Testing a React component is testing the wrong language, so new test work on those components waits until its vanilla twin exists.
+
+This file was regenerated from the task headers on master (commit of this PR). The table below is the header of each task file. A task with an open PR is marked `in progress` in its header, and the PR is named here.
+
+## Orbit and SolarSystem: claimed by Marcos (2026-12-01)
+
+Marcos is working on Orbit and SolarSystem himself, in Code (#192, #270, #341). Agents do not take them: no Orbit task, PR or issue, and no runner or fixer on them, until he releases them.
 
 ## Order
 
-Code takes the lowest-numbered task with `Status: open`. This is the order the tasks are in now:
+Code takes the lowest-numbered task with `Status: open`. Tasks in order (the number is the step in the plan, not the task number):
 
 Status as of 2026-12-06, read from master (`docs/tasks/marccent-theme/*.md`). This table replaces the 2026-12-01 table,
 which still said 012 was open. Task 012 is done (PR #268, merge f6262fe).
@@ -35,8 +39,9 @@ which still said 012 was open. Task 012 is done (PR #268, merge f6262fe).
 Also 025 (radial menu ring) is done in PR #323, which is open and not merged. 026 (slider pager) is in PR #320 (task file)
 and PR #321 (code, waiting on the Chrome PASS). Master does not show them yet.
 
-Hub changes a task to `open` when the task before it merges. Tasks 007 to 009 can wait: none of them blocks a vanilla task.
-Task 010 can read the case instead of 009's scan (its step 1 allows that).
+The old table here listed 012 as open, 010 and 016 as blocked, and 017 as blocked. The headers said otherwise on the merged tasks. Those headers are fixed in this PR: 010 and 016 are done (merged), 017 is done. 020 is partly merged (#300): its header says open, and its Notes say what is left.
+
+Hub changes a task to `open` when the task before it merges. Tasks 003, 007, 008 and 009 are queued behind the migration (Marcos, 2026-12-01); 009 has an open PR (#328).
 
 ### Work that is already in flight (not a new task)
 
@@ -103,9 +108,7 @@ Hub reads these defaults each time the queue reports. Marcos's answer replaces t
 
 ## Components still on React
 
-Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl "from 'react'" components lib`, run on
-master on 2026-12-01). Column "Task" is the task that writes the vanilla twin. "Core twin" means `core/` already has a
-`define()` for it; the React file is still deleted by 021.
+Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl "from 'react'" components lib`, run on master on 2026-12-01). That is 46 files. Column "Task" is the task that writes the vanilla twin. "Core twin" means `core/` already has a plain-JS setup for it; the React file is still deleted by task 021.
 
 | React file | Task | Note |
 |---|---|---|
@@ -229,13 +232,9 @@ table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say whe
 
 ## Tasks that will be redone
 
-- **006 harness specs** run against the rendered DOM. Markup stays the same, so the specs stay, unless a component's
-  behavior is rewritten (e.g. modal and drawer focus, #227).
-- **022 tagInput keyboard test** is written against the React markup. Once tag-input has a vanilla twin, re-check it.
-- **#227** (modal and drawer focus) is fixed in the React code today. The vanilla modal (`core/`, define 'modal') replaces it, so
-  #227 closes with task 021, not before.
-- **Any test added now** for a React component (for example a new spec for layout, calendar or data-table) is redone
-  when the component moves. Write those tests after the vanilla twin exists.
+- **006 harness specs** run against the rendered DOM. Markup stays the same, so the specs stay, unless a component's behavior is rewritten (e.g. modal and drawer focus, #227).
+- **022 tagInput keyboard test** is written against the React markup. Once tag-input has a vanilla twin (task 027), re-check it.
+- **#227** (modal and drawer focus) is fixed in the React code today. The vanilla modal (`core/`, define 'modal') replaces it, so #227 closes with task 021, not before.
+- **Any test added now** for a React component is redone when the component moves. Write those tests after the vanilla twin exists.
 
-Give to: Code in marccent-theme (tasks 012 onward, in the order above). Marcos: the decision to block 003 and 007 to 009 is his
-to confirm.
+Give to: Code in marccent-theme (tasks in the order above). Marcos: the decisions in `docs/todo/review-for-marcos.md`.
