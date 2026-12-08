@@ -56,6 +56,11 @@ for (const item of components.values()) {
   item.tests = match ? relative(ROOT, join(ROOT, match)) : null;
 }
 
+// Components that are internal, not public (issue #637; PRODUCT-LINE Decisions log, 2026-12-08). They are dropped
+// from the public list, so they need no case, no test file and no allowlist entry.
+const INTERNAL = [ 'scenery-paths' ];
+for (const name of INTERNAL) components.delete(name);
+
 const allowed = new Map(allowlist.gaps.map((gap) => [ gap.component, gap ]));
 const problems = [];
 const listed = [];
