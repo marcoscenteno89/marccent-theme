@@ -15,6 +15,7 @@ const entry = `
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Button } from './components/ui/button';
+import { CARD_BUTTON } from './components/widgets/card-button';
 import { Icon } from './components/ui/icon';
 import { Section, Grid, Card } from './components/widgets/section';
 import { Menu } from './components/ui/menu';
@@ -40,6 +41,7 @@ import { DateTime } from './components/ui/date-time';
 import { Contact } from './components/ui/contact';
 import { Consent } from './components/ui/consent';
 import { Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab } from './components/widgets/nav';
+import { Sidebar } from './components/widgets/sidebar';
 import { ExpandButton } from './components/ui/expand-button';
 import { Field } from './components/ui/field';
 import { FileDrop } from './components/ui/file-drop';
@@ -59,15 +61,14 @@ import { Scenery } from './components/visuals/scenery';
 import { TagInput } from './components/ui/tag-input';
 import { Trace } from './components/ui/trace';
 import { Typeset } from './components/ui/typeset';
-import { Atom, SolarSystem } from './components/visuals/effects';
 import { Calendar } from './components/ui/calendar';
 import { CardFan } from './components/widgets/card-fan';
 import { CountUp } from './components/ui/count-up';
 import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
-export { createElement, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
+export { createElement, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, SolarSystem, Calendar, CardFan, CountUp, Gauge, Radar };
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -86,9 +87,9 @@ mkdirSync(join(ROOT, 'node_modules/.cache'), { recursive: true });
 const out = join(ROOT, 'node_modules/.cache/marccent-markup.mjs');
 writeFileSync(out, outputFiles[0].text);
 const {
-  createElement: h, renderToStaticMarkup, Button, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
+  createElement: h, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Atom, SolarSystem, Calendar, CardFan, CountUp, Gauge, Radar,
+  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -114,6 +115,12 @@ const RENDER = {
     className: f.classes || undefined,
     ...(f.newTab && { target: '_blank', rel: 'noopener noreferrer' }),
   }, f.label),
+  // The two looks of a StatCard's button (components/widgets/card-button.js), as inline styles on the Button.
+  cardButton: (f) => h(Button, {
+    href: f.href,
+    icon: f.icon || false,
+    style: CARD_BUTTON[f.look],
+  }, f.label),
   icon: (f) => h(Icon, { name: f.name, family: f.family, className: f.classes || undefined }),
   section: (f) => h(Section, {
     as: f.tag, width: f.width, verticalPadding: f.verticalPadding, gap: f.gap, surface: f.surface, mode: f.mode, center: f.center,
@@ -133,6 +140,9 @@ const RENDER = {
   }, f.label),
   modal: (f) => h(Modal, { title: f.title, show: false, setShow: () => {}, variant: f.variant || undefined }, html(f.content)),
   drawer: (f) => h(Drawer, { title: f.title, show: false, setShow: () => {}, side: f.side }, html(f.content)),
+  // Its brand (a link, when the case has one) and a column of links; the wide layout is what the server renders.
+  sidebar: (f) => h(Sidebar, { label: f.label, brand: f.brand ? h('a', { href: f.brand.href }, f.brand.name) : undefined },
+    h(Menu, { items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical' })),
   accordion: (f) => h(Accordion, { defaultOpen: f.open, multiple: f.multiple },
     f.items.map((item, i) => h(AccordionItem, { key: i, header: item.header }, html(item.content)))),
   // The trigger is a button with this label.
@@ -145,7 +155,8 @@ const RENDER = {
   // The canvas animation element: no React component, the attributes are the contract (visuals/canvas-scanner.js).
   animation: (f) => h('div', { 'data-component': 'animation', 'data-name': f.name, 'data-frame-rate': f.frameRate, 'data-colors': f.colors || undefined,
     className: f.classes || undefined }),
-  blur: (f) => h(Blur, { id: f.id }),
+  // The filter, then the shapes it melts: the content goes in the element that uses the filter (filter: url(#id)).
+  blur: (f) => h('div', null, h(Blur, { id: f.id }), h('div', { style: { filter: `url(#${f.id})` } }, html(f.content))),
   board: (f) => h(Board, { grid: new BoardGrid(f.rows, f.cols, () => ({})), gap: f.gap },
     (cell, i) => h('button', { key: i, type: 'button', className: 'btn-plain square bg border', 'aria-label': `Cell ${i + 1}` })),
   carousel: (f) => h(Carousel, { slideWidth: f.slideWidth, label: f.label }, f.slides.map((t, i) => h('div', { key: i, className: 'bg border round pad' }, t))),
@@ -153,8 +164,6 @@ const RENDER = {
   countUp: (f) => h(CountUp, { to: f.to, decimals: f.decimals, prefix: f.prefix, suffix: f.suffix }),
   gauge: (f) => h(Gauge, { value: f.value, maximum: f.maximum, face: f.face, unit: f.unit, label: f.label }),
   radar: (f) => h(Radar, { axes: f.axes, label: f.label }),
-  atom: (f) => h(Atom, { speed: f.speed }),
-  solarSystem: () => h(SolarSystem, {}),
   // Its cards: the theme's Card with a title in it.
   cardFan: (f) => h(CardFan, { spread: f.spread, label: f.label }, f.cards.map((title) => h(Card, { key: title, center: true }, h('strong', null, title)))),
   calendar: (f) => h(Calendar, { mode: f.mode, weekStart: f.weekStart }),
@@ -168,6 +177,8 @@ const RENDER = {
   marquee: (f) => h(Marquee, { duration: f.duration, reverse: f.reverse, label: f.label || undefined, className: f.classes || undefined }, html(f.content)),
   divider: (f) => h(Divider, { shape: f.shape, edge: f.edge, size: f.size, motion: f.motion || undefined, scroll: f.scroll || undefined, flip: f.flip }),
   dock: (f) => h(Dock, { label: f.label }, f.items.map((item) => h(DockItem, { key: item.label, ...item }))),
+  // The nav widget (components/widgets/nav.js) as a site's nav: a Dock, the one of its widgets that is a row of links.
+  nav: (f) => h(Dock, { label: f.label }, f.items.map((item) => h(DockItem, { key: item.label, ...item }))),
   expandButton: (f) => h(ExpandButton, { icon: f.icon, label: f.label }, html(f.content)),
   field: (f) => h(Field, { name: f.name, label: f.label, type: f.type, required: f.required, as: f.as || undefined }),
   fileDrop: (f) => h(FileDrop, { name: f.name, label: f.label, hint: f.hint, accept: f.accept, multiple: f.multiple }),
@@ -180,7 +191,10 @@ const RENDER = {
   // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
   miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
-  orbit: (f) => h(Orbit, {}, f.items.map((item) => h(OrbitItem, { key: item.title, ...item }))),
+  orbit: (f) => h(Orbit, { period: f.period, direction: f.direction, sync: f.sync, autoPlay: f.autoPlay, interval: f.interval, tilt: f.tilt,
+    positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
+  // The solar system: one Orbit of the planets; the picked planet's name and fact show in its hub.
+  solarSystem: (f) => h(Orbit, {}, f.planets.map((planet) => h(OrbitItem, { key: planet.title, ...planet }))),
   pagination: (f) => h(Pagination, { total: f.total, pageSize: f.pageSize, current: f.current, update: () => {}, label: f.label }),
   parallax: (f) => h(Parallax, { speed: f.speed }, html(f.content)),
   'date-time': (f) => h(DateTime, { value: f.value, end: f.end || undefined, show: f.show, locale: f.locale, timeZone: f.timeZone, now: f.now }),
