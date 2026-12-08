@@ -49,4 +49,19 @@ The merge tool was denied by the auto-mode check, so these are not merged. Each 
 | #291 | This file and the Chrome queue | e758c15 | see PR |
 | #292 | Progress rule in AGENTS.md, code.md and chrome.md. Marcos asked for this rule in his own message on 2026-12-01 (03:34). The merge needs only his go. | bdaa0ac | see PR |
 
+- **Todo (2026-12-02):** the OrbitClock pattern's time text is blank in html until a vanilla Clock exists: #348, which PR #283 provides (open, not merged). Both are in 1.0. Check the pattern on the cases page after #283 merges.
+
+- **Todo (2026-12-02): planet names and facts.** A click on a planet showed its name and fact before the rebuild. In #349 nothing shows. Marcos's recommendation: a tooltip or popover on the planet button, which needs no link between the separate Orbits. Recommended fix (Claude): each Orbit dispatches a bubbling `orbit:pick` event, and one listener on the solar-system pattern's shared `.stack` container fills a centre readout (aria-live). The Orbits don't talk to each other; the event bubbles up. This keeps today's behaviour. Fallback: a native popover per planet. Marcos is doing it with Code in #349.
+
+- **Todo (2026-12-02): Parallax takes child items.** Today Parallax has one speed for the whole element; each layer can't have its own. Wanted: a Parallax holding Parallax item children (an image and its speed), so an admin builds a section by adding images. In Blocks: a Parallax block holding item blocks. After 1.0. Issue #354, claimed by Marcos.
+
+- **Todo (2026-12-02): wrapped libraries.** Wrap JS libraries (dayjs, Swiper, calendar, maps) behind our own settings, one file each. Eight proposed rules (licence, pinning, vanilla, fallback, exit plan) need Marcos's OK before docs/LIBRARIES.md. After 1.0. Issue #357, claimed by Marcos.
+
+**Claimed by Marcos (2026-12-01):** Orbit and SolarSystem (#192, #270, #341). Agents leave them alone.
+
 Give to: Marcos (merge the six, or give the merge permission back; #292 is already approved by his message).
+
+## Task 019 (vanilla visuals): audit, 2026-12-01
+
+- **Close task 019 without a code PR?** Canvas scanner (`watchCanvases`) and pause-offscreen (`watchOffscreen`) already run from `core/browser.js`, and the named canvas animations run from markup through `core/canvas-background.js`. Graph and AnimPlayer are in #301 and #303 (another session's work). Give: Marcos. Work saved: branch `claude/vanilla-visuals-019-audit`, head `3fae943`. PR: the audit PR (docs only).
+- **Cases for the step-5 check** (375, 768, 1280 px): `canvas`, `canvas-scanner`, `pause-offscreen` and `animations` have no markup case (gaps #211, #218). Adding cases changes `markup/cases.json`, so it needs your go, like item 4. Give: Marcos. Work saved: branch `claude/vanilla-visuals-019-audit`, head `3fae943`.

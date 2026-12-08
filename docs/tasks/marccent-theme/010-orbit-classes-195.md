@@ -1,5 +1,5 @@
 # Task 010: Orbit's static inline styles to classes (#195)
-Status: done (PR #295, merge 9058884; refs #195)
+Status: done (PR #295, merge 9058884)
 Repo: marccent-theme
 Issue: #195 (decided: "fix all existing violations", from task 009)
 Branch base: master

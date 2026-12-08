@@ -1,5 +1,5 @@
 # Task 025: vanilla JS for the Radial menu ring (positions from inline styles)
-Status: blocked
+Status: done (PR #296, merge 7ef5311)
 Repo: marccent-theme
 Issue: #289 (opened with this task)
 Branch base: master
@@ -13,9 +13,10 @@ left this out.
 
 ## Why blocked
 
-Task 016 (#286) must merge first. Also task 022 (APG keyboard tests) covers the radialMenu pattern: its Menu Button tests
-(Decided 2026-11-29) must run against this vanilla twin, so 022 waits for this task. Hub changes `Status:` to `open` when #286
-merges.
+Dependency (Marcos, 2026-12-06): prefer after task 016; if 016 is not merged yet, rebase onto master when it is.
+
+Task 016 (#286) is preferred first. If it is not merged yet, rebase onto master when it merges. Task 022 (APG keyboard
+tests) covers the radialMenu pattern: its Menu Button tests (Decided 2026-11-29) must run against this vanilla twin, so 022 waits for this task.
 
 ## Files
 
