@@ -1,8 +1,8 @@
-# Task 014: Chrome check of PR #301 on head a8ea3d44f07ad571feb1feb55ab651f73f6b6d07
+# Task 014: Chrome check of PR #301 on head e1c9e86df9b0a5698b1461d7a7b0c98058f94e0e
 Status: open
 Repo: marccent-theme
 Issue: #314
-Install: the cases server from head commit a8ea3d44f07ad571feb1feb55ab651f73f6b6d07 (PR #301, branch vanilla-visuals-019-markup). Start it in the worktree named in the PR body, with `npm run cases`.
+Install: the cases server from head commit e1c9e86df9b0a5698b1461d7a7b0c98058f94e0e (PR #301, branch vanilla-visuals-019-markup). Start it in the worktree named in the PR body, with `npm run cases`.
 Give to: Chrome
 
 Notes: open. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
