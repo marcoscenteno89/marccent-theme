@@ -72,11 +72,6 @@
       "reason": "components/pause-offscreen.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "scenery-paths",
-      "issue": "#211",
-      "reason": "components/visuals/scenery-paths.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
       "component": "slider-pager",
       "issue": "#204",
       "reason": "components/widgets/slider-pager.js has no case in markup/cases.json"
