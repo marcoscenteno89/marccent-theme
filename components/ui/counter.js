@@ -82,7 +82,7 @@ const Count = ({ active, getTime, className }) => {
     if (time) getTime?.(time);
   }, [ active ]);
   return (
-    <small data-component="counter" className={cx('nums-tabular text-nowrap', className)}>
+    <small data-component="counter" data-active={active || undefined} className={cx('nums-tabular text-nowrap', className)}>
       <Icon name="stopwatch" /> <span ref={ref}>{format(splitTime(0))}</span>
     </small>
   );

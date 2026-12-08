@@ -1,13 +1,16 @@
 # Task 020: vanilla JS for Countdown, Parallax and the rest of effects.js
-Status: open
+Status: done (PR #300, merge d83576f; Atom and SolarSystem went to patterns in PR #359, merge b48365b)
+Dependency: Prefer after task 019. If 019 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: marccent-theme#338
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Plain-JS setups in `core/` for the components of `components/visuals/effects.js` that are still React. Part of #221.
+
+PROGRESS (Hub, 2026-12-01): PR #300 (merge d83576f) ported Countdown, Parallax, Atom and SolarSystem. Still open in this task: the scenery parallax item that PR #290 added to this task's scope. Hub has asked Marcos to confirm that (docs/todo/review-for-marcos.md). OrbitClock is NOT in this task: it stays React until Marcos finishes the Orbit-with-children work (decided 2026-12-01).
 
 ## Why blocked
 
@@ -15,7 +18,7 @@ Task 012 (Orbit). The vanilla-only rule is ruled and written: PRODUCT-LINE secti
 
 ## Components in this task
 
-- `components/visuals/effects.js (Countdown, Parallax, Atom, SolarSystem only)`
+None left. Countdown and Parallax are done (PR #300). Atom and SolarSystem moved to patterns (PR #359, decided by Marcos on 2026-12-06). Do not redo any of them.
 
 ## Steps (for each component, one PR per component or per small group)
 

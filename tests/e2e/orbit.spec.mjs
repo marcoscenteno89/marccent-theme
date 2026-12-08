@@ -123,3 +123,133 @@ test('orbit autoPlay: a click on an item starts the wait over from that item', a
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build');
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Launch', { timeout: 3000 });
 });
+
+// period (core/orbit.js, #270): the ring turns on its own, smoothly, with each face upright. The turning case is the
+// Orbit with data-period="12" (a full turn every 12 seconds), the second case on the cases page.
+const turningOrbit = (page) => page.locator('section[id="orbit"] [data-component="orbit"]').nth(1);
+const firstItemMatrix = (orbit) => orbit.locator('[data-component="orbit-item"]').first().evaluate((li) => {
+  const m = new DOMMatrix(getComputedStyle(li).transform);
+  return { a: m.a, b: m.b, x: m.e, y: m.f };
+});
+
+test('orbit period: the ring turns on its own, and each face stays upright', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = turningOrbit(page);
+  await orbit.scrollIntoViewIfNeeded();
+  const before = await firstItemMatrix(orbit);
+  await page.waitForTimeout(1000);
+  const after = await firstItemMatrix(orbit);
+  // It moved round the ring (the item's position changed) ...
+  expect(Math.hypot(after.x - before.x, after.y - before.y)).toBeGreaterThan(5);
+  // ... and its face is still upright: a rotation of 0 (the matrix's a and b are 1 and 0) at every moment.
+  expect(after.a).toBeCloseTo(1, 3);
+  expect(after.b).toBeCloseTo(0, 3);
+});
+
+test('orbit period: pauses while the pointer is over it', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = turningOrbit(page);
+  await orbit.scrollIntoViewIfNeeded();
+  await orbit.hover();
+  await page.waitForTimeout(300);
+  const first = await firstItemMatrix(orbit);
+  await page.waitForTimeout(800);
+  const second = await firstItemMatrix(orbit);
+  expect(second.x).toBeCloseTo(first.x, 1);
+  expect(second.y).toBeCloseTo(first.y, 1);
+});
+
+test('orbit period: stays still for visitors who ask for reduced motion', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/#orbit');
+  const orbit = turningOrbit(page);
+  await orbit.scrollIntoViewIfNeeded();
+  const running = await orbit.locator('[data-component="orbit-item"]').first().evaluate((li) => li.getAnimations().length);
+  expect(running).toBe(0);
+  await context.close();
+});
+
+test('orbit period: data-direction -1 turns counter-clockwise', async ({ page }) => {
+  await page.goto('/#orbit');
+  // A copy of the turning Orbit with data-direction="-1", added after load so the engine sets it up as it would any Orbit.
+  await page.evaluate(() => {
+    const copy = document.querySelectorAll('section[id="orbit"] [data-component="orbit"]')[1].cloneNode(true);
+    copy.id = 'ccw-orbit';
+    copy.setAttribute('data-direction', '-1');
+    const wrap = document.createElement('section');
+    wrap.style.pointerEvents = 'none';
+    wrap.append(copy);
+    document.body.append(wrap);
+  });
+  const ccw = page.locator('#ccw-orbit');
+  await ccw.scrollIntoViewIfNeeded();
+  // A full turn the other way: the item's keyframes end at -360 degrees (clockwise is +360).
+  const keyframes = await ccw.locator('[data-component="orbit-item"]').first().evaluate((li) =>
+    li.getAnimations()[0]?.effect.getKeyframes().map((k) => k.transform));
+  expect(keyframes?.[1]).toContain('rotate(-360deg)');
+});
+
+test('orbit period: pauses while it is off screen', async ({ page }) => {
+  await page.goto('/#orbit');
+  // A copy of the turning Orbit far below the page's end, so it is off screen from the start.
+  await page.evaluate(() => {
+    const copy = document.querySelectorAll('section[id="orbit"] [data-component="orbit"]')[1].cloneNode(true);
+    copy.id = 'far-orbit';
+    const wrap = document.createElement('section');
+    wrap.id = 'far-wrap';
+    wrap.style.marginTop = '20000px';
+    wrap.style.pointerEvents = 'none'; // the pointer passing over it isn't a hover
+    wrap.append(copy);
+    document.body.append(wrap);
+  });
+  const far = page.locator('#far-orbit');
+  const state = () => far.locator('[data-component="orbit-item"]').first().evaluate((li) => li.getAnimations()[0]?.playState);
+  await page.waitForTimeout(500);
+  expect(await state()).toBe('paused');
+  // Brought on screen, it starts turning.
+  await page.locator('#far-wrap').evaluate((el) => el.scrollIntoView());
+  await expect.poll(state, { timeout: 3000 }).toBe('running');
+});
+
+// Planets (the Solar system pattern, docs/PATTERNS.md): each planet is its own Orbit with one item and a hub; a pick names
+// it in its hub (its name, then its fact) and clears the picked item in the other Orbits of the same stack. Two planets are
+// added to the page after load (as the autoPlay test does), so the engine wires them as it would any Orbit from the server.
+test('orbit group: a pick names its planet in its own hub and clears the others in the same stack', async ({ page }) => {
+  await page.goto('/#orbit');
+  await page.evaluate(() => {
+    const planet = (name, fact, angle) => `<div data-component="orbit" data-period="30" class="cq orbit" style="place-self:center;width:60%">`
+      + `<div class="stack square circle orbit-stack"><div class="circle orbit-pointer" style="rotate:0deg"></div><div class="shape-ring orbit-ring"></div>`
+      + `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg"></strong><p></p></div>`
+      + `<ul class="stack w-100 h-100 orbit-list"><li data-component="orbit-item" data-text="${fact}" class="stack orbit-item" `
+      + `style="--item:10cqi;transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">`
+      + `<button data-component="button" data-name="${name}" type="button" class="circle border bg orbit-button" aria-label="${name}" aria-pressed="false" style="color:inherit"></button>`
+      + `</li></ul></div></div>`;
+    const group = document.createElement('section');
+    group.id = 'planets-test';
+    group.className = 'stack square cq';
+    group.innerHTML = planet('Mercury', 'The smallest planet, and the closest to the Sun.', 0)
+      + planet('Venus', 'The hottest planet: its thick clouds trap the heat.', 90);
+    document.querySelector('section[id="orbit"]').after(group);
+  });
+  const mercury = page.locator('#planets-test [data-component="orbit"]').nth(0);
+  const venus = page.locator('#planets-test [data-component="orbit"]').nth(1);
+  const mercuryButton = mercury.locator('[data-component="orbit-item"] button');
+  const venusButton = venus.locator('[data-component="orbit-item"] button');
+
+  // The planets turn all the time, so a mouse click would wait for them to hold still: the click event the engine listens
+  // for is dispatched instead.
+  await mercuryButton.dispatchEvent('click');
+  await expect(mercuryButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(mercury.locator('[aria-live] strong')).toHaveText('Mercury');
+  await expect(mercury.locator('[aria-live] p')).toHaveText('The smallest planet, and the closest to the Sun.');
+
+  await venusButton.dispatchEvent('click');
+  await expect(venusButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(venus.locator('[aria-live] strong')).toHaveText('Venus');
+  await expect(venus.locator('[aria-live] p')).toHaveText('The hottest planet: its thick clouds trap the heat.');
+  // Picking Venus clears Mercury: its button is unmarked and its hub is empty again.
+  await expect(mercuryButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(mercury.locator('[aria-live] strong')).toHaveText('');
+  await expect(mercury.locator('[aria-live] p')).toHaveText('');
+});
