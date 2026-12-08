@@ -4,6 +4,10 @@ Set by Marcos on 2026-12-01: the theme is vanilla JS only (PRODUCT-LINE section 
 moved to vanilla JS first. Testing a React component is testing the wrong language, so new test work on those components
 waits until its vanilla twin exists.
 
+## Orbit and SolarSystem: claimed by Marcos (2026-12-01)
+
+Marcos is working on Orbit and SolarSystem himself, in Code (#192, #270, #341). Agents do not take them: no Orbit task, PR or issue, and no runner or fixer on them, until he releases them.
+
 ## Order
 
 Code takes the lowest-numbered task with `Status: open`. This is the order the tasks are in now:
