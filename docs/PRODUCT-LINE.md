@@ -334,6 +334,11 @@ everywhere becomes a rule above and its line goes.
 - 2026-12-08: the four internal helpers (`core`, `designs`, `hoc`, `pause-offscreen`) leave the public component list on the cases page (Marcos, in his own message, relayed 2026-12-08): they are helpers, not components. Task 035 and the allowlist in `markup/coverage-gaps.json` follow this ruling.
 - 2026-12-08: the WordPress Playground demo (`docs/todo/after-1-0-wp-playground-demo.md`, PR #602): not part of marccent-theme. It is a plugin for one specific site. Its todo is removed from the theme docs; marccent-blocks issue #19 stays open unless Marcos says otherwise.
 - 2026-12-08: Chrome gate not met for PRs #300, #374, #375 and #384 (tasks 001, 009, 010 and 013): they merged without a recorded Chrome PASS, and Marcos does not remember one.
+- 2026-12-01: a parent's children in `markup/cases.json` (Orbit `items`, Timeline `events`, Dock `items`, Radial menu
+  `items`, Tab bar `tabs`, Accordion `items`, Step bar `steps`) and the settings key `content` (#193): both stay, for
+  different things. The case's list is the input the markup generator passes to the component, and `reference.json` is
+  rendered from it. `content` is the WordPress form (a Loop of children, or HTML). No change to the cases, settings,
+  adapters or reference. Revisit when task 021 removes the React generator (`scripts/markup.mjs`). Closes #193 as intended.
 - 2026-11-28: React in marccent-theme (Marcos, #221): the theme is vanilla JS only, no React in it. Adapters and sites may use React. Written as section 4, rule 11 (checked by task 021).
 - 2026-11-28: the `host` field in markup/outputs.json (Marcos, after Hub's question: does an output have a host or a platform?): remove it, since no script reads it and the output id already says wp, html or django. Done by task 008.
 - 2026-11-28: the terms (Marcos, after Hub's list). Each word means only this from now on:
