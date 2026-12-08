@@ -25,10 +25,10 @@ const Contact = ({ kind, value, label, icon = true, className }) => {
   const cls = cx(icon && 'layout-icon d-inline-grid', className) || undefined;
   const inner = <>{icon && <Icon name={ICONS[kind]} />}{icon ? <span>{text}</span> : text}</>;
   if (kind === 'address') {
-    return <address data-component="contact" className={cls}>{inner}</address>;
+    return <address data-component="contact" data-kind={kind} data-value={value} className={cls}>{inner}</address>;
   }
   const href = kind === 'phone' ? `tel:${value.replace(/(?!^\+)[^\d]/g, '')}` : `mailto:${value.trim()}`;
-  return <a data-component="contact" href={href} className={cls}>{inner}</a>;
+  return <a data-component="contact" data-kind={kind} data-value={value} href={href} className={cls}>{inner}</a>;
 };
 
 export { Contact };

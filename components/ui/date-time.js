@@ -41,14 +41,16 @@ const DateTime = ({ value, end, show = 'date', locale = 'en-US', timeZone = 'UTC
   const start = new Date(value);
   const zone = dateOnly(value) ? 'UTC' : timeZone;
   const format = new Intl.DateTimeFormat(locale, { ...(STYLES[show] ?? STYLES.date), timeZone: zone });
+  // The data the vanilla twin (core/date-time.js) formats from.
+  const data = { 'data-value': value, 'data-end': end, 'data-show': show, 'data-locale': locale, 'data-time-zone': timeZone, 'data-now': now };
   if (show === 'relative') {
     return (
-      <time data-component="date-time" dateTime={value} title={format.format(start)} className={className}>
+      <time data-component="date-time" {...data} dateTime={value} title={format.format(start)} className={className}>
         {relative(start, now != null ? new Date(now) : new Date(), locale)}
       </time>
     );
   }
-  if (!end) return <time data-component="date-time" dateTime={value} className={className}>{format.format(start)}</time>;
+  if (!end) return <time data-component="date-time" {...data} dateTime={value} className={className}>{format.format(start)}</time>;
   // A range: each end's own parts in its <time>, the parts both share around them.
   const out = [];
   for (const part of format.formatRangeToParts(start, new Date(end))) {
@@ -57,7 +59,7 @@ const DateTime = ({ value, end, show = 'date', locale = 'en-US', timeZone = 'UTC
     else out.push({ source: part.source, text: part.value });
   }
   return (
-    <span data-component="date-time" className={className}>
+    <span data-component="date-time" {...data} className={className}>
       {out.map((p, i) => p.source === 'shared' ? p.text
         : <time key={i} dateTime={p.source === 'startRange' ? value : end}>{p.text}</time>)}
     </span>
