@@ -646,7 +646,8 @@
     {
       "case": "a filter",
       "fields": {
-        "id": "goo-filter"
+        "id": "goo-filter",
+        "content": "<div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div>"
       }
     }
   ],
@@ -863,6 +864,32 @@
             "icon": "envelope",
             "label": "Email",
             "href": "mailto:hello@example.com"
+          },
+          {
+            "icon": "fa-brands fa-github",
+            "label": "GitHub",
+            "href": "https://github.com",
+            "external": true
+          }
+        ]
+      }
+    }
+  ],
+  "nav": [
+    {
+      "case": "a site's links as icons, one external",
+      "fields": {
+        "label": "Site",
+        "items": [
+          {
+            "icon": "house",
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "icon": "wrench",
+            "label": "Services",
+            "href": "/services/"
           },
           {
             "icon": "fa-brands fa-github",
