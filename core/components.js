@@ -22,6 +22,8 @@ import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { setupGauge } from './gauge';
+import { setupRadar } from './radar';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -235,6 +237,8 @@ define('blur', (svg) => {
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 
 // Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
+define('gauge', setupGauge);
+define('radar', setupRadar);
 define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
 
 /*
