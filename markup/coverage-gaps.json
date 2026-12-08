@@ -37,11 +37,6 @@
       "reason": "components/visuals/effects.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "graph",
-      "issue": "#219",
-      "reason": "components/visuals/graph.js has a case in markup/cases.json; no test file under tests/"
-    },
-    {
       "component": "hoc",
       "issue": "#211",
       "reason": "components/theme/hoc.js has no case in markup/cases.json and no test file under tests/"
