@@ -132,6 +132,18 @@ export default function RootLayout({ children }) {
 
 To put your own styles between the theme's (overrides after the defaults, custom styles after the layout), import the files listed in `styles/core.css` one by one instead, in the same order, then `styles/designs.css`.
 
+## Testing
+
+`npm test` runs these checks, in order, and stops at the first one that fails:
+
+- `markup.mjs --check`: fails when `markup/reference.json` is not what the components render now.
+- `conformance.mjs --theme`: the theme's own Settings and Adapters checks (kinds, admin data, sizing, styles, breakpoints).
+- `typeset.mjs --check`: the typesetting cases in `core/typeset.js` still match, and PHP and Python set the same text.
+- `patterns.mjs`: runs the patterns' check against this theme (skipped, and said so, without a `marccent-patterns` checkout).
+- `public-coverage.mjs`: every public component has a case in `markup/cases.json` and a test file under `tests/`.
+
+`npm run e2e` runs the Playwright tests under `tests/e2e/`. It needs the Playwright browsers installed once, with `npx playwright install --with-deps chromium`.
+
 ## WordPress and Django
 
 - **WordPress**: the [Marccent Blocks](https://github.com/marcoscenteno89/marccent-blocks) plugin builds the theme from this source (pinned to a tag) and registers its CSS and JS once; the Marccent WP theme and the Local and Content plugins depend on it rather than bundling a copy, so a site loads the theme once, at one version.

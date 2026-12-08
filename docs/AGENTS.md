@@ -102,7 +102,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 
 ## Releases
 
-Master is the default branch; production is a semver tag. Hub cuts tags, Code prepares release PRs, nothing is production from a branch. The rules and the hotfix flow are in [RELEASES.md](RELEASES.md).
+Master is the default branch; production is a semver tag. Marcos cuts tags, Hub merges release PRs, Code prepares them, nothing is production from a branch. The rules and the hotfix flow are in [RELEASES.md](RELEASES.md).
 
 ## Read the docs first, and the tasks channel
 
@@ -129,7 +129,7 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 
 After a merge, Hub runs the downstream steps for the change (see "Downstream" below) in the same round.
 
-**Hub cuts the tag.** When a merge is a release (see `docs/RELEASES.md`), Hub also cuts the tag on `master` after the gate and the downstream check pass. Code never tags.
+**Marcos cuts the tag** (decided 2026-12-01). When a merge is a release (see `docs/RELEASES.md`), Hub tells Marcos the merge commit after the gate and the downstream check pass, and Marcos cuts the tag. Code never tags.
 
 ## Downstream: a change reaches every project that uses it
 
