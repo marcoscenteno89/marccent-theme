@@ -40,3 +40,7 @@ Goal: check that the nav case renders three icon links, and that the external on
 ## Report to
 
 Marcos. Always.
+
+## Record (2026-12-08)
+
+Marcos does not remember a Chrome PASS for this PR. Its PR merged without the Chrome gate (PRODUCT-LINE.md Decisions, 2026-12-08).
