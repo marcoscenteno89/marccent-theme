@@ -1,5 +1,5 @@
 # Task 011: layout honeycombs on the cases page (PR #381, head 2a44290a)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #201 (layout has no case; PR #381)
 Install: the cases server from head commit 2a44290a877bf2545b8b3c34df56f4eeb0d4fdc7 (none needed on wp.localhost)
@@ -40,3 +40,8 @@ Goal: check that the two layout cases render their honeycombs with initials, and
 ## Report to
 
 Marcos. Always.
+
+## Record
+
+- PASS on head `2a44290a877bf2545b8b3c34df56f4eeb0d4fdc7` (PR #381), reported by Marcos from Chrome on 2026-12-08. The footer read "Built from commit 2a44290". Five honeycombs in three columns, with initials, in the first case. Seven in the second case (the flower was checked at its top only). Hover on the first honeycomb turns it and shows its name. Tab to the same honeycomb shows a focus ring, turns it and shows the name. Console clean with tracking on.
+- Merged to master as PR #381 (pinned to 2a44290). This PASS covers only that head.
