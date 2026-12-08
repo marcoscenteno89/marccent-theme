@@ -11,8 +11,8 @@ Read this with `docs/AGENTS.md`. It says where code is built, where it is releas
 ## Who does what
 
 - **Code** prepares a release in a PR, when Marcos or Hub asks. The release PR does the steps in `README.md` "Versions", up to but not including the tag: set `version` in `package.json`, add the CHANGELOG entry, `npm run build`, and commit `dist/`. Code never tags.
-- **Hub** merges the release PR under the merge gate (`docs/AGENTS.md`), then **cuts the tag**: `git tag v<version>` on the merge commit on `master`, then `git push origin v<version>`. Hub cuts tags only from `master`, and only after the merge gate passes and the downstream check is done.
-- **Marcos** decides when a release is needed, and approves any rule change to this file.
+- **Hub** merges the release PR under the merge gate (`docs/AGENTS.md`), runs the downstream check, then tells Marcos the merge commit. **Marcos cuts the tag** (decided 2026-12-01): `git tag v<version>` on that commit on `master`, then `git push origin v<version>`. Hub does not tag.
+- **Marcos** decides when a release is needed, cuts the tag, and approves any rule change to this file.
 
 ## What a dependent does
 

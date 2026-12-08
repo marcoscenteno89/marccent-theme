@@ -1,7 +1,7 @@
 # Task 008: the code-side names from the 2026-11-28 term decision
 Status: blocked
 Repo: marccent-theme
-Issue: none (wording and key renames only; Hub opens one if Marcos wants it tracked)
+Issue: marccent-theme#333
 Branch base: master
 Give to: Code in marccent-theme
 
