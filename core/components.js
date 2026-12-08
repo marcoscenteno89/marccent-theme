@@ -22,6 +22,7 @@ import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { setupPagination } from './pagination';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -369,6 +370,9 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+
+// Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
+define('pagination', setupPagination);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
