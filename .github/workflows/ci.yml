@@ -18,7 +18,40 @@ jobs:
       - name: dist/ is up to date
         run: |
           git diff --exit-code -- dist || { echo "dist/ is out of date: run npm run build and commit it."; exit 1; }
+  # Decides whether the e2e job is needed. A change counts as docs-only when every changed
+  # file is under docs/ or ends in .md. Anything else (components/, core/, scripts/, tests/,
+  # dist/, package.json, ...) runs e2e. If the diff cannot be read, e2e runs.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          code=true
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ] && files=$(git diff --name-only "$BASE...$HEAD"); then
+            code=false
+            while IFS= read -r file; do
+              [ -z "$file" ] && continue
+              case "$file" in
+                docs/*|*.md) ;;
+                *) code=true; break ;;
+              esac
+            done <<< "$files"
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "code changed: $code"
+  # Skipped (not missing) when the change is docs-only, so the check still reports and a
+  # required-check rule is satisfied. The check job runs on every change.
   e2e:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
