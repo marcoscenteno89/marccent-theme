@@ -85,3 +85,7 @@ Notes on the table:
 - Task 019 (#314) also covers the canvas and visuals family. If 019 is in progress on a branch when you start, start from that branch and say so in the PR body. Rebase after it merges.
 - If any file named above has changed shape since this task was written (for example it now imports React), stop and say so in the PR body. Do not guess.
 - Give to: Code in marccent-theme. Report the PR link in your reply.
+
+## Ruling on scenery-paths (Marcos, 2026-12-08, issue #637: "Make it internal")
+
+Scenery-paths is internal, like the four helpers (core, designs, hoc, pause-offscreen). It is not a public component. Code: move it off the public list in `scripts/public-coverage.mjs` and `markup/coverage-gaps.json`, and write the ruling in the PRODUCT-LINE Decisions log (already recorded there by PR #639). No case and no spec are needed for it.
