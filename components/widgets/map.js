@@ -20,12 +20,11 @@ const DEFAULT_CENTER = { lat: 43.49, lng: -112.034 }; // Idaho Falls
  *   window.marccentMapsKey when left out.
  * @param {{ lat: number, lng: number }} [props.center] - Idaho Falls when left out.
  * @param {number} [props.zoom=10]
- * @param {{ title?: string, link?: string }} [props.marker] - A pin on the center; link: a Google Maps address it opens.
- * @param {{ lat: number, lng: number, title?: string, link?: string }[]} [props.markers] - Pins anywhere (stores, jobs,
- *   locations). Set when the map is made.
+ * @param {{ latitude: number, longitude: number, title?: string, link?: string }[]} [props.rows] - The places: one pin
+ *   each (a field group's rows, read whole). link: a Google Maps address the pin's click opens. Set when the map is made.
  * @param {boolean} [props.cluster=true] - Pins close together at the zoom shown merge into one numbered disc in the
  *   theme's primary; a click on it zooms in on them.
- * @param {boolean} [props.fit=true] - With markers, the map starts fitting them all (else at center and zoom).
+ * @param {boolean} [props.fit=true] - With rows, the map starts fitting them all (else at center and zoom).
  * @param {string} [props.embed] - A Google Maps embed URL, shown when there's no key or Google refuses it.
  * @param {string} [props.title] - The embed's title.
  * @param {number} [props.recenter] - Change it to put the map back on center and zoom (a Reset button), after the
@@ -34,10 +33,10 @@ const DEFAULT_CENTER = { lat: 43.49, lng: -112.034 }; // Idaho Falls
  *   Changing it swaps the layer; none: just the map.
  * @param {(map: google.maps.Map) => void} [props.onLoad] - Called once with the map when it's made, to draw on it.
  *
- * @example <Map apiKey={key} center={{ lat: 40.7, lng: -74 }} zoom={12} marker={{ title: 'Our shop' }} />
- * @example <Map apiKey={key} markers={stores.map((s) => ({ lat: s.lat, lng: s.lng, title: s.name }))} />
+ * @example <Map apiKey={key} center={{ lat: 40.7, lng: -74 }} zoom={12} rows={[ { latitude: 40.7, longitude: -74, title: 'Our shop' } ]} />
+ * @example <Map apiKey={key} rows={stores.map((s) => ({ latitude: s.latitude, longitude: s.longitude, title: s.name }))} />
  */
-const Map = ({ apiKey, center = DEFAULT_CENTER, zoom = 10, marker, markers, cluster = true, fit = true, embed, title, recenter, overlay, onLoad, theme, className, style }) => {
+const Map = ({ apiKey, center = DEFAULT_CENTER, zoom = 10, rows, cluster = true, fit = true, embed, title, recenter, overlay, onLoad, theme, className, style }) => {
   const ref = useRef(null);
   const map = useRef(null);
   const [ ready, setReady ] = useState(false);
@@ -45,7 +44,7 @@ const Map = ({ apiKey, center = DEFAULT_CENTER, zoom = 10, marker, markers, clus
 
   useEffect(() => {
     let cancelled = false;
-    drawMap(ref.current, { key: apiKey || undefined, center: position, zoom, marker, markers, cluster, fit, embed, title }).then((m) => {
+    drawMap(ref.current, { key: apiKey || undefined, center: position, zoom, rows, cluster, fit, embed, title }).then((m) => {
       if (cancelled || !m) return;
       map.current = m;
       onLoad?.(m);
@@ -76,9 +75,9 @@ const Map = ({ apiKey, center = DEFAULT_CENTER, zoom = 10, marker, markers, clus
   // The settings as data-*, the markup the engine draws from (a host writes the same), though React draws this one.
   return (
     <div data-component="map" ref={ref} className={cx('map col-center round overflow-hidden', className)} style={style} data-key={apiKey || undefined}
-      data-latitude={center.lat} data-longitude={center.lng} data-zoom={zoom} data-marker={marker ? '' : undefined}
-      data-title={marker?.title ?? title} data-link={marker?.link} data-markers={markers?.length ? JSON.stringify(markers) : undefined}
-      data-cluster={markers?.length && !cluster ? 'false' : undefined} data-fit={markers?.length && !fit ? 'false' : undefined}
+      data-latitude={center.lat} data-longitude={center.lng} data-zoom={zoom} data-title={title}
+      data-rows={rows?.length ? JSON.stringify(rows) : undefined}
+      data-cluster={rows?.length && !cluster ? 'false' : undefined} data-fit={rows?.length && !fit ? 'false' : undefined}
       data-embed={embed} />
   );
 };
