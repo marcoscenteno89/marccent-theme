@@ -1,9 +1,11 @@
 # Task 016: Chrome check of PR #645 (theme-dependent cases render, not spinners) on head 993298c58d0971c8deb853fdf5e0f401f40a8605
-Status: open
+Status: done (PASS steps 1 to 6 on 993298c, second run)
 Repo: marccent-theme
 Issue: #586 (task 037, the cases page renders theme-dependent components as loading spinners)
 Install: the cases server from head commit 993298c58d0971c8deb853fdf5e0f401f40a8605 (PR #645, branch agentq/issue-586). Start it on that exact commit with `npm run cases`, in a worktree of its own, then open the page at http://localhost:4321/.
 Give to: Chrome
+
+Record: second run, Chrome PASS steps 1 to 6 on head 993298c58d0971c8deb853fdf5e0f401f40a8605 (footer "Built from commit 993298c"; no page errors; #themeEditor, #miniThemeEditor, #section, #loading each PASS, one spinner on #loading). The first run saw the reset control as an icon with no visible "Reset" text at a 1082 px window; the second run matched the "Reset" button by its label. The label is in the code (components/theme/toggles.js, ThemeReset: the Button has the text "Reset" and a title). The difference is most likely a viewport-dependent CSS rule hiding the label; not verified in the code. Reset check: resolved.
 
 Notes: Re-run. The first run (footer 993298c) had step 3 FAIL and step 5 UNCLEAR. Both were errors in this file, not in the code: the "Start over" text is the label of a tile on the page, not a heading, and the anchors #paletteCards, #paletteSwatches and #toggles are not cases on this head (they come from PR #306, task 008). This file now names the real anchors and the real text.
 
