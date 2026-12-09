@@ -76,7 +76,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Open VS Code on **one repo** per session. The repo is the one named in the task.
 - Before a change: read `docs/WORKING.md`, `CLAUDE.md` in that repo, and the issue.
 - Use a new branch for each change. Never commit to `main` or `master`.
-- Run the repo's checks before every push. In marccent-theme: `npm test`, then `npm run build`, then confirm `dist/` has no changes it did not expect (CI fails if `dist/` is out of date).
+- Run the repo's checks before every push. In marccent-theme: `npm test` (it builds `dist/` first). Do not commit `dist/`: it is not in git, and CI builds it (`docs/RELEASES.md`, "Build output").
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
 - **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.
@@ -102,7 +102,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 
 ## Releases
 
-Master is the default branch; production is a semver tag. Hub cuts tags, Code prepares release PRs, nothing is production from a branch. The rules and the hotfix flow are in [RELEASES.md](RELEASES.md).
+Master is the default branch; production is a semver tag. Marcos cuts tags, Hub merges release PRs, Code prepares them, nothing is production from a branch. The rules and the hotfix flow are in [RELEASES.md](RELEASES.md).
 
 ## Read the docs first, and the tasks channel
 
@@ -127,9 +127,22 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
 
+### Speed-ups (Marcos, 2026-12-08)
+
+Marcos approved these four changes to how PRs move, on 2026-12-08. They change item 3 above only where stated.
+
+1. **Stop committing `dist/`.** `dist/` is built by CI and attached to each release (task 031, `docs/RELEASES.md`). Code never commits `dist/`. Most merge conflicts came from it.
+2. **Chrome rerun waived after a master merge.** A Chrome PASS on a head still holds for a later head of the same PR, when all of these are true:
+   - the only change to the PR is a merge of `master` into its branch, with no other commit;
+   - the PR's own diff against `master` is identical before and after the merge: the same file list, and each file's patch text is the same (Hub compares the `gh api repos/<repo>/pulls/<N>/files` output before and after, and writes both results in the merge note);
+   - `e2e` and `check` are green on the new head.
+   Hub writes the waiver in the PR and in the task file for the check. Any other new commit voids the PASS. This waiver does not apply to a PR whose diff changed, or to a rule change.
+3. **Chrome last.** Chrome runs only on the final head, right before the merge, in the order the PRs will merge. A PR is not updated again after its Chrome PASS (a PASS covers one head, so a later update voids it).
+4. **Fewer PRs open at once.** Each open PR costs one update for every merge ahead of it. Code keeps the number of open PRs small: one open PR per task, and a new task waits for the PR it depends on to merge.
+
 After a merge, Hub runs the downstream steps for the change (see "Downstream" below) in the same round.
 
-**Hub cuts the tag.** When a merge is a release (see `docs/RELEASES.md`), Hub also cuts the tag on `master` after the gate and the downstream check pass. Code never tags.
+**Marcos cuts the tag** (decided 2026-12-01). When a merge is a release (see `docs/RELEASES.md`), Hub tells Marcos the merge commit after the gate and the downstream check pass, and Marcos cuts the tag. Code never tags.
 
 ## Downstream: a change reaches every project that uses it
 
@@ -191,8 +204,8 @@ When an agent slot is waiting or idle, it may take work from issues due after th
 
 1. **In-freeze core work comes first.** Any eligible core task (a `bug`, `ticket` or freeze-scope issue in the 1.0 milestone, with no open PR on it) is always given to a slot before after-freeze work.
 2. **Only when no eligible core task remains.** After-freeze work is in marccent-theme (the core) only. Adapters, sites and kits wait for the release.
-3. **Documentation first.** After-freeze work starts with docs: a plan, a design, or a todo in `docs/todo/`. Draft code comes after the docs are merged. Docs PRs follow the docs exception (this file, "The docs exception").
-4. **Draft code is a draft PR** on a branch, labeled `after freeze`. It is never merged before the unfreeze (1.0 released). At the unfreeze, the branch is rebased on master, then the gate applies as usual.
+3. **Any kind of work, lowest priority.** After-freeze work may be code, docs, a plan or a design. It is the lowest-priority lane: an agent takes it only when no in-freeze work is eligible (`docs/PRIORITY.md`, the `post-freeze` lane). Docs PRs follow the docs exception (this file, "The docs exception").
+4. **A PR for after-freeze work is a draft**, opened on a branch and labeled `after freeze`. It is never merged before the unfreeze (1.0 released). At the unfreeze, the branch is rebased on master, then the gate applies as usual.
 5. **Never downstream of open core.** An after-freeze item that depends on an open core task (PRODUCT-LINE.md section 4.4, core first) waits until that task is merged.
 6. **Roadblock: save and move.** If an agent hits a roadblock, it saves its work (a commit and push to its branch, or a note on the issue) and moves to another task. It does not stall. This is the same rule as "never stall" (#292, #317).
 7. **Unfreeze task opens: save and go back.** When an in-freeze task opens up, the agent saves its post-freeze work the same way (rule 6), and goes back to the in-freeze task.
