@@ -4,7 +4,7 @@ Guidelines for building a new site's content on Marccent, taken from how rc-imp 
 organized and built, not what it says: each site writes its own copy and uses its own photos.
 
 The step-by-step process (a new site, or a clone of one already on the web: infrastructure, content folder, import,
-settings, QA, commit) is in [BUILD.md](BUILD.md).
+settings, QA, commit) is in [BUILD.md](../processes/site-template-build.md).
 
 ## Rules
 
