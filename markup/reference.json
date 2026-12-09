@@ -722,6 +722,32 @@
       "html": "<div data-component=\"carousel\" class=\"grid cols-1 gap-sm\"><div class=\"swiper w-100\" style=\"padding-block:var(--space) 2.25rem\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">One</div></div><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">Two</div></div><div class=\"swiper-slide\" style=\"width:17rem;height:auto\"><div class=\"bg border round pad\">Three</div></div></div></div><div data-component=\"slider-pager\" class=\"center gap-0 bg border shadow-sm hover-holographic\" style=\"justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2\"><button data-component=\"button\" data-name=\"prev\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer\" aria-label=\"Previous slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-left\" aria-hidden=\"true\"></i></button><span class=\"fs-sm fw-bold pad-x-sm\"></span><button data-component=\"button\" data-name=\"next\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer\" aria-label=\"Next slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></button></div></div>"
     }
   ],
+  "sliderPager": [
+    {
+      "case": "in a bar",
+      "fields": {
+        "compact": false,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      },
+      "html": "<div class=\"swiper w-100\" style=\"padding-block:var(--space) 2.25rem\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\" style=\"width:30rem;height:auto\"><div class=\"bg border round pad\">One</div></div><div class=\"swiper-slide\" style=\"width:30rem;height:auto\"><div class=\"bg border round pad\">Two</div></div><div class=\"swiper-slide\" style=\"width:30rem;height:auto\"><div class=\"bg border round pad\">Three</div></div></div></div><div data-component=\"slider-pager\" class=\"center gap-0 bg border shadow-sm hover-holographic\" style=\"justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2\"><button data-component=\"button\" data-name=\"prev\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer\" aria-label=\"Previous slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-left\" aria-hidden=\"true\"></i></button><span class=\"fs-sm fw-bold pad-x-sm\"></span><button data-component=\"button\" data-name=\"next\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer\" aria-label=\"Next slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></button></div>"
+    },
+    {
+      "case": "compact",
+      "fields": {
+        "compact": true,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      },
+      "html": "<div class=\"swiper w-100\" style=\"padding-block:var(--space) 2.25rem\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\" style=\"width:30rem;height:auto\"><div class=\"bg border round pad\">One</div></div><div class=\"swiper-slide\" style=\"width:30rem;height:auto\"><div class=\"bg border round pad\">Two</div></div><div class=\"swiper-slide\" style=\"width:30rem;height:auto\"><div class=\"bg border round pad\">Three</div></div></div></div><div data-component=\"slider-pager\" class=\"center gap-0 bg border shadow-sm hover-holographic\" style=\"justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2;font-size:var(--text-sm)\"><button data-component=\"button\" data-name=\"prev\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em\" aria-label=\"Previous slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-left\" aria-hidden=\"true\" style=\"width:1.75em\"></i></button><span class=\"fw-bold\" style=\"white-space:nowrap\"></span><button data-component=\"button\" data-name=\"next\" type=\"button\" class=\"col-center\" style=\"border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em\" aria-label=\"Next slide\"><i data-component=\"icon\" class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\" style=\"width:1.75em\"></i></button></div>"
+    }
+  ],
   "clock": [
     {
       "case": "the default format",
@@ -1023,7 +1049,7 @@
         "back": "Ava Hansen, Owner",
         "label": "Ava Hansen, Owner"
       },
-      "html": "<div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Ava Hansen, Owner\" style=\"transform-style:preserve-3d;transform:perspective(40rem) rotateY(0deg);transition:transform var(--duration-slow) ease-in-out;cursor:pointer\"><div class=\"shape-hexagon col-center text-center bg-gradient\" style=\"backface-visibility:hidden;grid-area:1 / 1\">AH</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\" style=\"backface-visibility:hidden;grid-area:1 / 1;transform:rotateY(180deg)\">Ava Hansen, Owner</div></div>"
+      "html": "<div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Ava Hansen, Owner\"><div class=\"shape-hexagon col-center text-center bg-gradient\">AH</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Ava Hansen, Owner</div></div>"
     }
   ],
   "hexGrid": [
@@ -1040,6 +1066,115 @@
         ]
       },
       "html": "<div data-component=\"hex-grid\" class=\"grid fixed gap-0\" style=\"--cols:7;grid-auto-rows:1fr\"><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:1 / span 2;scale:0.94\"><div class=\"shape-hexagon bg-gradient col-center\">1</div></div><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:3 / span 2;scale:0.94\"><div class=\"shape-hexagon bg-gradient col-center\">2</div></div><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:5 / span 2;scale:0.94\"><div class=\"shape-hexagon bg-gradient col-center\">3</div></div><div class=\"grid\" style=\"grid-row:4 / span 4;grid-column:2 / span 2;scale:0.94\"><div class=\"shape-hexagon bg-gradient col-center\">4</div></div><div class=\"grid\" style=\"grid-row:4 / span 4;grid-column:4 / span 2;scale:0.94\"><div class=\"shape-hexagon bg-gradient col-center\">5</div></div></div>"
+    }
+  ],
+  "layout": [
+    {
+      "case": "a team wall, three honeycombs a row",
+      "fields": {
+        "perRow": 3,
+        "people": [
+          {
+            "front": "AH",
+            "back": "Ava Hansen, Owner",
+            "label": "Ava Hansen, Owner"
+          },
+          {
+            "front": "LO",
+            "back": "Leo Ortiz, Designer",
+            "label": "Leo Ortiz, Designer"
+          },
+          {
+            "front": "MK",
+            "back": "Mina Kato, Developer",
+            "label": "Mina Kato, Developer"
+          },
+          {
+            "front": "JR",
+            "back": "Jules Reyes, Editor",
+            "label": "Jules Reyes, Editor"
+          },
+          {
+            "front": "SP",
+            "back": "Sam Park, Support",
+            "label": "Sam Park, Support"
+          }
+        ]
+      },
+      "html": "<div data-component=\"hex-grid\" class=\"grid fixed gap-0\" style=\"--cols:7;grid-auto-rows:1fr\"><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:1 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Ava Hansen, Owner\"><div class=\"shape-hexagon col-center text-center bg-gradient\">AH</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Ava Hansen, Owner</div></div></div><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:3 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Leo Ortiz, Designer\"><div class=\"shape-hexagon col-center text-center bg-gradient\">LO</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Leo Ortiz, Designer</div></div></div><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:5 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Mina Kato, Developer\"><div class=\"shape-hexagon col-center text-center bg-gradient\">MK</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Mina Kato, Developer</div></div></div><div class=\"grid\" style=\"grid-row:4 / span 4;grid-column:2 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Jules Reyes, Editor\"><div class=\"shape-hexagon col-center text-center bg-gradient\">JR</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Jules Reyes, Editor</div></div></div><div class=\"grid\" style=\"grid-row:4 / span 4;grid-column:4 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Sam Park, Support\"><div class=\"shape-hexagon col-center text-center bg-gradient\">SP</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Sam Park, Support</div></div></div></div>"
+    },
+    {
+      "case": "a flower: seven honeycombs at set positions",
+      "fields": {
+        "at": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "people": [
+          {
+            "front": "AH",
+            "back": "Ava Hansen, Owner",
+            "label": "Ava Hansen, Owner"
+          },
+          {
+            "front": "LO",
+            "back": "Leo Ortiz, Designer",
+            "label": "Leo Ortiz, Designer"
+          },
+          {
+            "front": "MK",
+            "back": "Mina Kato, Developer",
+            "label": "Mina Kato, Developer"
+          },
+          {
+            "front": "JR",
+            "back": "Jules Reyes, Editor",
+            "label": "Jules Reyes, Editor"
+          },
+          {
+            "front": "SP",
+            "back": "Sam Park, Support",
+            "label": "Sam Park, Support"
+          },
+          {
+            "front": "TB",
+            "back": "Tara Bloom, Sales",
+            "label": "Tara Bloom, Sales"
+          },
+          {
+            "front": "NW",
+            "back": "Noah Wells, Finance",
+            "label": "Noah Wells, Finance"
+          }
+        ]
+      },
+      "html": "<div data-component=\"hex-grid\" class=\"grid fixed gap-0\" style=\"--cols:6;grid-auto-rows:1fr\"><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:2 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Ava Hansen, Owner\"><div class=\"shape-hexagon col-center text-center bg-gradient\">AH</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Ava Hansen, Owner</div></div></div><div class=\"grid\" style=\"grid-row:1 / span 4;grid-column:4 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Leo Ortiz, Designer\"><div class=\"shape-hexagon col-center text-center bg-gradient\">LO</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Leo Ortiz, Designer</div></div></div><div class=\"grid\" style=\"grid-row:4 / span 4;grid-column:1 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Mina Kato, Developer\"><div class=\"shape-hexagon col-center text-center bg-gradient\">MK</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Mina Kato, Developer</div></div></div><div class=\"grid\" style=\"grid-row:4 / span 4;grid-column:3 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Jules Reyes, Editor\"><div class=\"shape-hexagon col-center text-center bg-gradient\">JR</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Jules Reyes, Editor</div></div></div><div class=\"grid\" style=\"grid-row:4 / span 4;grid-column:5 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Sam Park, Support\"><div class=\"shape-hexagon col-center text-center bg-gradient\">SP</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Sam Park, Support</div></div></div><div class=\"grid\" style=\"grid-row:7 / span 4;grid-column:2 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Tara Bloom, Sales\"><div class=\"shape-hexagon col-center text-center bg-gradient\">TB</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Tara Bloom, Sales</div></div></div><div class=\"grid\" style=\"grid-row:7 / span 4;grid-column:4 / span 2;scale:0.94\"><div data-component=\"hex-flip\" class=\"grid\" tabindex=\"0\" aria-label=\"Noah Wells, Finance\"><div class=\"shape-hexagon col-center text-center bg-gradient\">NW</div><div class=\"shape-hexagon col-center text-center pad-x-sm bg-primary-darker\">Noah Wells, Finance</div></div></div></div>"
     }
   ],
   "linkPreview": [

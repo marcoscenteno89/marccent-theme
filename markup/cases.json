@@ -677,6 +677,30 @@
       }
     }
   ],
+  "sliderPager": [
+    {
+      "case": "in a bar",
+      "fields": {
+        "compact": false,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    },
+    {
+      "case": "compact",
+      "fields": {
+        "compact": true,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    }
+  ],
   "clock": [
     {
       "case": "the default format",
@@ -971,6 +995,36 @@
           "3",
           "4",
           "5"
+        ]
+      }
+    }
+  ],
+  "layout": [
+    {
+      "case": "a team wall, three honeycombs a row",
+      "fields": {
+        "perRow": 3,
+        "people": [
+          { "front": "AH", "back": "Ava Hansen, Owner", "label": "Ava Hansen, Owner" },
+          { "front": "LO", "back": "Leo Ortiz, Designer", "label": "Leo Ortiz, Designer" },
+          { "front": "MK", "back": "Mina Kato, Developer", "label": "Mina Kato, Developer" },
+          { "front": "JR", "back": "Jules Reyes, Editor", "label": "Jules Reyes, Editor" },
+          { "front": "SP", "back": "Sam Park, Support", "label": "Sam Park, Support" }
+        ]
+      }
+    },
+    {
+      "case": "a flower: seven honeycombs at set positions",
+      "fields": {
+        "at": [ [ 0, 1 ], [ 0, 3 ], [ 1, 0 ], [ 1, 2 ], [ 1, 4 ], [ 2, 1 ], [ 2, 3 ] ],
+        "people": [
+          { "front": "AH", "back": "Ava Hansen, Owner", "label": "Ava Hansen, Owner" },
+          { "front": "LO", "back": "Leo Ortiz, Designer", "label": "Leo Ortiz, Designer" },
+          { "front": "MK", "back": "Mina Kato, Developer", "label": "Mina Kato, Developer" },
+          { "front": "JR", "back": "Jules Reyes, Editor", "label": "Jules Reyes, Editor" },
+          { "front": "SP", "back": "Sam Park, Support", "label": "Sam Park, Support" },
+          { "front": "TB", "back": "Tara Bloom, Sales", "label": "Tara Bloom, Sales" },
+          { "front": "NW", "back": "Noah Wells, Finance", "label": "Noah Wells, Finance" }
         ]
       }
     }
