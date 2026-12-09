@@ -1,5 +1,5 @@
 # Task 017: vanilla JS for carousel, card fan and scenery
-Status: done (no code needed, Hub 2026-12-01)
+Status: done
 Repo: marccent-theme
 Issue: none (part of #221)
 Branch base: master
@@ -53,3 +53,6 @@ Checked on master (badc12d) by Code, reviewed by Hub:
 - **Scenery:** its layers are static markup. Its only behaviour is the parallax (`ParallaxMotion` in `components/visuals/effects.js`). That moves in task 020, which already covers Parallax; see 020's scope.
 
 `npm run markup` regenerated `markup/reference.json` with no diff. `npm test` exited 0.
+
+## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): no code needed, Hub 2026-12-01.
