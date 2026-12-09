@@ -1,8 +1,9 @@
-# Task 014: Chrome check of PR #301 on head a8ea3d44f07ad571feb1feb55ab651f73f6b6d07
+# Task 014: Chrome check of PR #301 on head ad235ea73b6ea8e5862e5763b6b402a8b3c362d7
 Status: open
 Repo: marccent-theme
 Issue: #314
-Install: the cases server from head commit a8ea3d44f07ad571feb1feb55ab651f73f6b6d07 (PR #301, branch vanilla-visuals-019-markup). Start it in the worktree named in the PR body, with `npm run cases`.
+Install: the cases server from head commit ad235ea73b6ea8e5862e5763b6b402a8b3c362d7 (PR #301, branch vanilla-visuals-019-markup). Start it in the worktree named in the PR body, with `npm run cases`.
+Notes: open on head ad235ea73b6ea8e5862e5763b6b402a8b3c362d7 (task 047, issue #652: the graph setup). This head replaces e1c9e86df, which the FAIL below was recorded on. Its CI fails only in the old dist/ up-to-date step (ci.yml), which task 048 removes; Chrome may run on the head regardless.
 Give to: Chrome
 
 Notes: open. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
@@ -56,3 +57,15 @@ Notes: PR #301 (PR A) has no test file yet: `markup/coverage-gaps.json` lists `a
 ## Report to
 
 Marcos. Always.
+
+## Record
+
+- Run on head `e1c9e86df9b0a5698b1461d7a7b0c98058f94e0e` (PR #301), reported by Marcos on 2026-12-08. The footer read "Built from commit e1c9e86". Hard reload before the checks. Console clean.
+- Step 1, the graph draws 5 points: FAIL. Axes, dates 02 to 06 and prices 100 to 117 show; no points or line in the plot area.
+- Step 2, the readout has text: FAIL. `.graph-readout` exists but is empty before and after hovering.
+- Steps 3 to 6 (AnimPlayer cards Blob, Wave, Snow; Blob picked and played; stage reads "NOW PLAYING · 1 / 3"; console on reload): PASS.
+- Cause (Hub, read on the head): no plain-JS setup draws `Chart` for the graph, and the markup's dates are ISO strings. Fix: task 047 (issue #652). This file is blocked until 047 merges.
+
+## Re-run
+
+- Head `ad235ea73b6ea8e5862e5763b6b402a8b3c362d7` is the fix for #652 (core/graph.js, the graph spec, master merged in). Chrome runs task 014 on it. A PASS on e1c9e86df does not count for this head.

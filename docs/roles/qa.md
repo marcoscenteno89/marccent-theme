@@ -93,3 +93,18 @@ Copy this into the site's notes and tick each line with a date.
 - Do not fix the site yourself. QA finds and reports; the Developer fixes.
 - Do not mark a check PASS without the output. Name the command or the page and what it showed.
 - Do not change the thresholds in this file. A new threshold is a rule change, and it needs Marcos's OK (TESTING.md section 10).
+
+## Tools
+
+The tools this role uses. Section 2 above has the detail from TESTING.md. The full table with cost and status is [TOOLS.md](TOOLS.md).
+
+| Tool | What QA uses it for | Cost | Status |
+|---|---|---|---|
+| `npm run cases` (marccent-theme) | Every component shown in its case, first check | Free | In use |
+| `npm test` (marccent-theme) | Static checks, including the CSS check | Free | In use |
+| Playwright | Width checks at 375, 768 and 1280 px; use `--trace off` | Free | In use |
+| axe | Accessibility scan on every page | Free | In use |
+| Lighthouse or PageSpeed Insights | Speed and field data, mobile and desktop | Free | Documented; in use to confirm |
+| GitHub Actions (CI) | Check results on the head commit before a merge | Free for public repos | In use |
+| Chrome (Claude in Chrome extension) | Browser checks a person can see, reported as PASS or FAIL with the commit | To confirm (depends on the Claude plan) | In use (AGENTS.md) |
+| curl, dig, openssl | Status codes, redirects, DNS and TLS checks | Free (standard on Linux and WSL) | In use (devops.md) |
