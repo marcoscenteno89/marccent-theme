@@ -1,7 +1,7 @@
 # Task 030: vanilla JS for the leftover components with Needs migration: yes
 Status: open
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: #607 (part of #221)
 Branch base: master
 Give to: Code in marccent-theme
 

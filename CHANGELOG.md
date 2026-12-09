@@ -3,7 +3,7 @@
 Each release, newest first. From 1.0 the versions are semantic: what a patch, a minor and a major may change is in the
 README (Versions → What a version promises).
 
-## Unreleased
+## 1.0.0-rc.27
 
 ### Added
 - Orbit `period` (#270; settings version 4): seconds per full turn. Above 0 the ring turns on its own, smoothly (Web
