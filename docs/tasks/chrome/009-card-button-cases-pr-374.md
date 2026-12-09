@@ -1,5 +1,5 @@
 # Task 009: card-button on the cases page (PR #374, head 0fd1eabcc)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #200 (card-button has no case; PR #374)
 Install: the cases server from head commit 0fd1eabccdb72990cfbc2ed80c8519fcb5b60b60 (none needed on wp.localhost)
@@ -41,3 +41,7 @@ Goal: check that the two card-button cases render on the cases page as link butt
 ## Report to
 
 Marcos. Always.
+
+## Record (2026-12-08)
+
+Marcos does not remember a Chrome PASS for this PR. Its PR merged without the Chrome gate (PRODUCT-LINE.md Decisions, 2026-12-08).
