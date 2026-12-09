@@ -199,7 +199,11 @@ changed deliberately, here first.
     Utilities follow the components' rules: they live in the theme only; they draw from tokens; an adapter offers
     them as a setting's `choices` or the extra classes tune (5.3) and writes the class, nothing else (rule 6); and a
     site's own taste is a choice among them or its tokens, never a `site.css` rule (rule 1). One the theme lacks is a
-    ticket (rule 2), like rc-imp's hovers (#18). **A new kind of utility** (a behavior not mapped yet) is one more
+    ticket (rule 2), like rc-imp's hovers (#18). **All hovers live in `styles/hovers.css`** (Marcos, 2026-12-09): no
+    per-component hover CSS file. A hover that is generic (a flip, a tilt, a glow) is a class or a generic rule there, never
+    a rule named after one component; the shape a hover-ed element has (`shape-hexagon`) comes from `utilities.css`, not
+    from the hover. **Shapes** (Marcos, 2026-12-09): every shape class is named `shape-[full name]`, with full names and no abbreviations (`shape-hexagon`, not `shape-hex`). The shapes live in `styles/utilities.css`, and a new shape is one more `shape-*` rule there. The 39 shapes today are: `shape-arrow-left`, `shape-arrow-right`, `shape-bevel`, `shape-blob`, `shape-bookmark`, `shape-bubble`, `shape-chevron-left`, `shape-chevron-right`, `shape-circle`, `shape-cross`, `shape-diamond`, `shape-egg`, `shape-ellipse`, `shape-frame`, `shape-heart`, `shape-hexagon`, `shape-hexagon-flat`, `shape-leaf`, `shape-moon`, `shape-octagon`, `shape-parallelogram`, `shape-pentagon`, `shape-pill`, `shape-quarter`, `shape-ribbon`, `shape-ring`, `shape-semicircle`, `shape-slant`, `shape-squircle`, `shape-star`, `shape-tag`, `shape-teardrop`, `shape-ticket`, `shape-trapezoid`, `shape-triangle`, `shape-triangle-down`, `shape-triangle-left`, `shape-triangle-right`, `shape-wave`. None breaks the rule (checked 2026-12-09 against master). A shape on a component's face is a utility class, never a rule in the component's own CSS.
+    **A new kind of utility** that is not a hover (a behavior not mapped yet) is one more
     family: its own stylesheet or section, its class prefix (as `hover-`), its list in the `choices` of the
     settings that offer it (`markup/settings.json`, as Card's `hover`) and a line here; it isn't a component unless
     rule 5 says so.
