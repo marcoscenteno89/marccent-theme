@@ -3,6 +3,16 @@
 Each release, newest first. From 1.0 the versions are semantic: what a patch, a minor and a major may change is in the
 README (Versions → What a version promises).
 
+## 1.0.0-rc.28
+
+### Added
+- #651: the release workflow builds `dist/` and attaches it to the tag's release (task 031, part 1).
+- #381: Layout markup cases and an e2e test (refs #201).
+
+### Changed
+- #657: `dist/` is no longer committed. CI builds it and uploads it as an artifact, `npm test` and the `prepare` script
+  build it first, and the release workflow attaches it (task 048, #503).
+
 ## 1.0.0-rc.27
 
 ### Added
