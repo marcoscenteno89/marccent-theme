@@ -40,7 +40,7 @@ for (const p of projects) {
   if (through.length && !hits.has(p.repo)) hits.set(p.repo, Object.assign([], { via: through }));
 }
 
-const show = (stage) => projects.filter((p) => p.stage === stage && hits.has(p.repo));
+const show = (status) => projects.filter((p) => p.status === status && hits.has(p.repo));
 const active = show('active');
 const frozen = show('frozen');
 if (!active.length && !frozen.length) {

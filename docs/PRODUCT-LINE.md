@@ -44,7 +44,7 @@ changed deliberately, here first.
 |---|---|---|---|---|---|
 | 1 | **Wanted** | GitHub Issues in marccent-theme, on the Marccent board (section 8) | an issue: what, where, its `project:` and kind labels, the 1.0 milestone or none | its labels and milestone (section 8); then a decision to build it (none before 1.0 but product-line work) | moved to GitHub Issues (2026-11-11) |
 | 2 | **Component** | `markup/cases.json` → `markup/reference.json` | its markup cases (the HTML for each set of inputs) | `npm test` (reference up to date) | every component with a case in `markup/cases.json` (64 entries); the pending ones once built |
-| 3 | **Settings** | `markup/settings.json`, `markup/tunes.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 75 entries in `markup/settings.json` (72 components, 3 containers, 295 settings); Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
+| 3 | **Settings** | `markup/settings.json`, `markup/common-settings.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 75 entries in `markup/settings.json` (72 components, 3 containers, 295 settings); Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
 | 4 | **Adapters** | `markup/outputs.json` (each output's adapters) | its output, its folder, the command that renders the cases (or that it uses the components) | `npm run conformance` (`npm test` runs it with `--theme`, without the adapters): every adapter's markup against the reference, and what it doesn't cover (`--strict` fails on it); the kitchen-sink page's "Not shown yet" for the rest of Marccent Blocks | automatic: Marccent Blocks 29 of 33 cases (no menu, toggleButton), django-marccent 19 of 33; marccent/next and marccent-html use the components |
 | 5 | **Kits** | [KITS.md](KITS.md) (the list); each kit a folder in marccent-kits | a Marccent export file with a `kit` header (name, output, about, version, components, needs) and its parts: field groups and post types (added to a site's, never replacing them), patterns, starter pages, sample rows | `npm run kits` (marccent-kits): the shape, every component, class and block it uses exists, full-word names; then it imports cleanly into a fresh WordPress (once Marccent Content's import adds) | the format and check settled (2026-11-10); Local business being built; eight more in Wanted |
 | 6 | **Sites** | [SITES.md](SITES.md) | site, output, built with, address, status (building, test, live, frozen), notes | built from `wp/new-site-template` or the Next app; `bin/contrast`, images, schema pass | 8 sites listed: one building (marccent.com), one test (the wp site), six frozen |
@@ -114,7 +114,7 @@ changed deliberately, here first.
 
    When the markup (`markup/reference.json`) or a component's props change, update the adapters that translate them
    in the same pass; `npm run affected` lists which projects read what changed (every project, what it uses from
-   the theme and its stage: [projects.json](projects.json)), and `npm run status` which ones are still behind the theme
+   the theme and its status: [projects.json](projects.json)), and `npm run status` which ones are still behind the theme
    (their pin against what changed since in what they use; an active project behind fails it). When a change ships a theme issue, remove that issue's stopgap. A project that can't take the change
    yet gets a line in the theme issue's "Waiting on this" saying why.
 5. **Component, container, variant, class or pattern** (provisional, 2026-11-09: kept under watch, changed here
@@ -213,7 +213,7 @@ changed deliberately, here first.
    paddings, sides, variants), `sanitize` (what it may hold, the same in every output: text, html, url, class,
    number, boolean, each item, each field) and `validate` (`required`). Each component has a `version`; after 1.0 its
    settings change only by adding (2.5), and a version up says so, so saved content can be upgraded.
-3. **Common settings:** settings every component and container takes, listed once in `markup/tunes.json`, not per component:
+3. **Common settings:** settings every component and container takes, listed once in `markup/common-settings.json`, not per component:
    extra classes (a variant class, a utility class), an anchor, Show if (on a CMS Output).
 4. **Full words.** `{{ question }}`, not `{{ q }}`. The settings use full words (`padding`, `verticalPadding`, `columns`,
    `minimumColumnWidth`, `minimumHeight`, `maximum`, `language`), and so do the components' props: a setting's name is its
@@ -349,12 +349,12 @@ everywhere becomes a rule above and its line goes.
   - **Component**: any unit of the theme's markup. **Container**: a component that only holds content (Section, Grid, Card). **Pattern**: several parts arranged into a page frame (PATTERNS.md). **Widget**: retired (folder names such as `components/widgets` keep their path). **Block**: only a WordPress block; CSS "block" is the layout word.
   - **Core**: marccent-theme and its adapters, the thing 1.0 releases (it was called "the template"). **Site template**: the rules for building a new site, such as renaming images and adding alt text (`wp/new-site-template`).
   - **Output**: the kind of site a product is built for: wp, html, django (`markup/outputs.json`). **CMS Output**: an output with an admin (wp, django); html has none (Marcos, 2026-11-28). **Adapter**: the code that turns the theme's markup into one output (Marccent Blocks for wp). **Host** is not used: the `host` field in outputs.json is removed (decided 2026-11-28, task 008).
-  - **Setting**: a component's prop (`markup/settings.json`). **Common setting**: a setting every component takes (`markup/tunes.json`; the filename is a Code task).
-  - **Stage**: one of the seven steps of the product line (section 1). **Status**: a site's or project's state (building, test, live, frozen; active or frozen). The `stage` key in projects.json is a Code task to rename it `status`. **Phase** is retired; the 1.0 order's parts are steps.
+  - **Setting**: a component's prop (`markup/settings.json`). **Common setting**: a setting every component takes (`markup/common-settings.json`).
+  - **Stage**: one of the seven steps of the product line (section 1). **Status**: a site's or project's state (building, test, live, frozen; active or frozen). **Phase** is retired; the 1.0 order's parts are steps.
   - **Released**: a tagged version, what production runs. **Live**: a site serving visitors. The freeze ends at "1.0 is released" (section 3).
   - **CSS utility class**: a class that sets one property (`.pad-lg`). **Variant class**: a class that gives a component one of its styles. **JS class**: a class in the JavaScript code. A bare "class" or "utility" is not used.
   - **Default branch**: `master` in marccent-theme. Not called "integration". marccent-content's default branch is `main`; renaming it is a separate decision.
-  - Decided here, not yet done: the projects.json `stage` key, the `tunes.json` filename, and the 1.0 checklist count lines (dated 2026-11-09) need Code or GitHub work.
+  - Decided here, not yet done: the 1.0 checklist count lines (dated 2026-11-09) need Code or GitHub work.
 - 2026-11-20: the work flows downstream (section 4.4; the rule is at the top of docs/AGENTS.md): before downstream work, the open
   core issues it depends on come first; if there are none, the work goes straight to its repo and core is not touched. Core is the
   shared pieces only (tokens, components, utility classes, the markup reference); a plugin-only fix goes straight to its own repo.
@@ -434,7 +434,7 @@ belongs to a later step waits, and Claude says so when it's asked for early.
   The six children of T-034 (Timeline item, Dock item, Radial menu item, Step bar step, Orbit item, Tab) are covered
   by their parents' cases (2026-11-10). StatCard's case is without its box (2026-11-10). None for what's left (Collage, ImageCard, HexWall). AppShell is gone (2026-11-10): Sidebar and the App frame pattern.
 - [x] **Settings stage, written (T-029):** every component and container that stays (75: 72 components, 3 containers) has its settings in `markup/settings.json`,
-  295 in all, with sanitize, validate and a version (written 2026-11-09; recounted 2026-11-30 from the file); the common settings in `markup/tunes.json`.
+  295 in all, with sanitize, validate and a version (written 2026-11-09; recounted 2026-11-30 from the file); the common settings in `markup/common-settings.json`.
 - [x] **Settings stage, used by Marccent Blocks** (2026-11-10): its block.json attributes are written from
   settings.json (`npm run test:settings` fails on any difference without a reason in `tools/settings-map.json`), the
   short names are the settings' full words there (padding, columns, verticalPadding, language; content saved before is

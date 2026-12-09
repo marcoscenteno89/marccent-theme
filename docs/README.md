@@ -11,7 +11,7 @@ The one home for the product line's rules. The other projects keep none of their
 - [TICKETS.md](TICKETS.md): the old ticket IDs (T-, B-, P-) and the issues they became, and the tickets done before.
 - [PATTERNS.md](PATTERNS.md): the patterns, with their parts; their markup is in marccent-patterns.
 - [KITS.md](KITS.md): the kits, their file and their check; the kits themselves are in marccent-kits.
-- [SITES.md](SITES.md): every site and its stage.
+- [SITES.md](SITES.md): every site and its status.
 - [projects.json](projects.json): every project built on the theme (Blocks, Content, WP, the patterns, the kits, Django,
   marccent.com, marccent-html), what each reads from the theme, how it pins it and whether it's active, frozen or retired.
   `npm run affected` reads it to say which projects to check after a theme change.

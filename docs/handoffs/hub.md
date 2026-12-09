@@ -58,7 +58,7 @@ You are in charge of every change's downstream effect. You make none of the chan
 4. For each **active** dependent that is behind or broken: one issue in its repo (`project: <repo>`), saying what to bump and what to fix. Give it to Code in that repo.
 5. For each **frozen** dependent: one line in your report. No issue, unless Marcos asks.
 6. For any `ticket` the change ships: one issue per waiting project to remove its stopgap, and a "Waiting on this" line on the ticket.
-7. Report the full list to Marcos: each dependent, its stage, its pin, its issue or the reason for none.
+7. Report the full list to Marcos: each dependent, its status, its pin, its issue or the reason for none.
 
 Every feedback you write starts with one of these lines, then the issue link:
 

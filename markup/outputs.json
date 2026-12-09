@@ -33,7 +33,6 @@
   },
   "outputs": {
     "wp": {
-      "host": "WordPress",
       "admin": true,
       "adapters": {
         "marccent-blocks": {
@@ -43,7 +42,6 @@
       }
     },
     "html": {
-      "host": "plain HTML and Next (React)",
       "admin": false,
       "adapters": {
         "marccent-html": { "path": "../marccent-html", "uses": "the theme's React components, so its markup is the reference's" },
@@ -51,9 +49,8 @@
       }
     },
     "django": {
-      "host": "Django (django CMS)",
       "admin": true,
-      "frozen": "until 1.0 is live: no work on it, its gaps aren't counted",
+      "frozen": "until 1.0 is released: no work on it, its gaps aren't counted",
       "adapters": {
         "django-marccent": {
           "path": "../django-marccent",

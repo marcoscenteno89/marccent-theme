@@ -48,9 +48,9 @@ Marccent is a product line. **marccent-theme** is the shared core: design tokens
 
 ## The repos
 
-From `docs/projects.json` (the list is the source of truth; stages may change):
+From `docs/projects.json` (the list is the source of truth; statuses may change):
 
-| Repo | Role | Stage (per projects.json) | Notes |
+| Repo | Role | Status (per projects.json) | Notes |
 |---|---|---|---|
 | `marccent-theme` | Shared core: tokens, components, utility classes, `dist/`, `docs/` | core | All shared docs live here. |
 | `marccent-blocks` | WordPress plugin: blocks, runtime, styles, Forms, export | active | Pins marccent-theme by tag. |
@@ -59,7 +59,7 @@ From `docs/projects.json` (the list is the source of truth; stages may change):
 | `marccent-patterns` | Pattern markup reference (HTML in `patterns/`) | active per projects.json | Pins marccent-theme by commit. |
 | `marccent-kits` | Kits: bundles a site imports (`kits/local-business/`) | active per projects.json | Pins marccent-theme by commit. |
 | `django-marccent` | Django adapter | frozen | Do not work on it unless Marcos asks. |
-| `marccent` (marccent.com) | Next.js site | per SITES.md: building | Confirm stage with Marcos before any work. |
+| `marccent` (marccent.com) | Next.js site | per SITES.md: building | Confirm status with Marcos before any work. |
 
 **Open conflict (ask Marcos before acting on it):** `docs/WORKING.md` rule 9 says only wp and marccent-theme are active. `docs/PRODUCT-LINE.md` section 3.5 says only marccent.com and the wp site are worked on. `projects.json` marks patterns and kits as active. Until Marcos answers, work only on the repo your task names, and say which stage you assumed.
 
