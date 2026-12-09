@@ -1,4 +1,5 @@
 # Task 018: the theme editors in vanilla JS (core/), all their child components
+Status note (2026-12-07): split into smaller issues (approved by Marcos on #313); subtasks 018b to 018d start now from master, in parallel with PR #306, and rebase on #306 once it merges (decision on #448). designs.js (DesignCards and DesignSelect) is in scope (decision on #456).
 Status: open
 Dependency: Prefer after tasks 014 (PR #489) and 016. If either is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
@@ -87,3 +88,4 @@ Read each React file before writing its twin. The comments at the top of each fi
 - Issues #446 (018c, swatches) and #447 (018d, toggles) overlap #453 (swatches) and #451 (toggles). Marcos decides which set stays. Until he does, the PR names the issue it closes.
 - Task 018 was written before its sub-issues. Its earlier "Parallel start" note (Hub, 2026-12-01) said this task does not need 014 or 015. That was wrong: the imports above need 014, 016 and 017. The order in `docs/VANILLA-MIGRATION.md` (blocked until 016, with 017 done) is the one that holds.
 - Code reports in its PR body: this task's path, `Give to: Hub`, and each check with its output.
+- withTheme is removed with these components, not before (Marcos, 2026-12-06). The palette cards, palette swatches and toggles cases on the markup reference show a loading spinner until this task merges (issue #366, closed as superseded by this task). Those cases need PR #306 merged first, because the cases are defined there; this task checks them only after #306 is on master.

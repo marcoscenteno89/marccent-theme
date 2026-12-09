@@ -4,6 +4,7 @@ Repo: marccent-theme
 Issue: #503
 Branch base: master
 Give to: Code in marccent-theme
+Notes: unblocked 2026-12-07. The tag v1.0.0-rc.27 exists on origin at 237f335 (pushed by Marcos). dist/ may now stop being committed.
 
 ## Goal
 
