@@ -1,5 +1,5 @@
 # Task 020: vanilla JS for Countdown, Parallax and the rest of effects.js
-Status: done (PR #300, merge d83576f; Atom and SolarSystem went to patterns in PR #359, merge b48365b)
+Status: done
 Dependency: Prefer after task 019. If 019 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: marccent-theme#338
@@ -46,3 +46,6 @@ None left. Countdown and Parallax are done (PR #300). Atom and SolarSystem moved
 - Also `ParallaxMotion` for the scenery (`components/visuals/scenery.js` uses it; its code is in `components/visuals/effects.js`). Port it with Parallax, not as a separate task: one `core/` module for both. Task 017 is closed with no code and points here.
 - Does not overlap task 019 (canvas, scanner, animations, off-screen pause).
 - Starts from master now. Rebase before the PR (`docs/PARALLEL.md`).
+
+## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #300, merge d83576f; Atom and SolarSystem went to patterns in PR #359, merge b48365b.

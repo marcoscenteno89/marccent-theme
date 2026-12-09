@@ -17,7 +17,7 @@ The theme ships no React. `react/index.js` and the `./react` export are removed,
    written after the ruling.
 3. Marccent Blocks' React islands (`src/runtime/islands/theme-button.js`, `src/runtime/index.js`) and the Next sites
    import `react/`. Their move is a downstream task, after this one lands, per AGENTS.md (core first). The Blocks task is
-   `docs/tasks/marccent-blocks/003-react-islands-after-021.md`.
+   `docs/tasks/marccent-blocks/004-react-islands-after-021.md`.
 4. The tasks that write the vanilla twins this task needs must be merged first: 027 (data-table, #263), 028 (tag-input, #264),
    029 (layout, #201), 044 (compare, #262), 045 (calendar, #261) and 046 (`lib/` helpers, #266). Each lists its issue in its header.
 5. OrbitClock (`components/visuals/effects.js`, issue #270) stays React until Marcos finishes the Orbit-with-children work

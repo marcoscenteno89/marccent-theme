@@ -1,5 +1,5 @@
 # Task 023: move the site template into marccent-theme docs, for every adapter
-Status: done (PR #257, merge fb9eceb; Issue #241)
+Status: done
 Repo: marccent-theme
 Issue: #241
 Branch base: master
@@ -37,6 +37,7 @@ that every adapter and every site reads the same rules. Rules that only one adap
 - The PR lists every dependent from `npm run affected` and says what each needs.
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #257, merge fb9eceb; Issue #241.
 
 Blocked until Marcos gives access to the `wp` repo or pastes the template's files (step 1). Hub changes the status to `open` then.
 Location `docs/site-template/` is Hub's choice; Code follows it unless the template's files show a reason not to, and then stops and asks.
