@@ -134,6 +134,7 @@ const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true
       data-sync={autoPlay && sync ? 'true' : undefined} data-interval={autoPlay && !period ? interval : undefined}
       data-period={period > 0 && !sync ? period : undefined} data-direction={period > 0 && direction === -1 ? -1 : undefined}
       data-positions={!items.length ? positions : undefined} data-start-angle={!items.length && startAngle ? startAngle : undefined}
+      data-offset={offset || undefined}
       className={cx('cq orbit', className)} style={tilt ? { rotate: `${tilt}deg`, scale: `1 ${ORBIT_SQUASH}`, ...style } : style}>
       <div className="stack square circle orbit-stack">
         {/* The pointer: a wedge aimed at the picked item, fading in from the middle so the hub's text stays clear. */}

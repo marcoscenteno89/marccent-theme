@@ -206,7 +206,8 @@ const RENDER = {
   miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
   orbit: (f) => h(Orbit, { period: f.period, direction: f.direction, sync: f.sync, autoPlay: f.autoPlay, interval: f.interval, tilt: f.tilt,
-    positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
+    positions: f.positions, startAngle: f.startAngle, start: f.start, wheel: f.wheel, center: f.center, hub: f.hub, offset: f.offset },
+    (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
   // The solar system: one Orbit of the planets; the picked planet's name and fact show in its hub.
   solarSystem: (f) => h(Orbit, {}, f.planets.map((planet) => h(OrbitItem, { key: planet.title, ...planet }))),
   pagination: (f) => h(Pagination, { total: f.total, pageSize: f.pageSize, current: f.current, update: () => {}, label: f.label }),
