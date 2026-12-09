@@ -7,6 +7,8 @@ Give to: Chrome
 Blocked by: none
 Needs Marcos: run the Install command above on his computer, and say whether port 4321 is serving.
 
+Notes (revised 2026-12-09 after the UNCLEAR run on 019): Coverage moved to Playwright: tests/e2e/carousel.spec.mjs in PR #584 has the test "apg carousel: the Next button, operated with Enter, shows the next slide" (it sets the carousel to 600 px, so the slides overflow, then checks the active slide). Chrome cannot make the slides overflow at its window width, so movement is not a Chrome pass condition.
+
 Notes: Task order is core first, one PR at a time (Chrome takes the lowest-numbered open task). A master-only merge-in after this PASS does not void it, under the waiver in AGENTS.md ("Speed-ups", item 2, #654), as long as the PR's own diff is unchanged and e2e is green. The Install head is the PR's head; the PR body names Closes #574.
 
 ## Goal
@@ -23,27 +25,27 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 
 ## Steps
 
-1. Open http://localhost:4321/#carousel. Find the case "three slides". Write down which controls the carousel shows (buttons, dots, or both) and which slide is visible.
-2. Use the carousel's next control once. Write down the visible slide.
-3. Use the previous control once. Write down the visible slide.
-4. If dots are shown, click the third dot. Write down the visible slide.
-5. Open the console, reload the page, and write down any error.
+1. Open http://localhost:4321/#carousel. Find the case "three slides". Write down the controls shown (the Previous and Next buttons, and the counter) and the counter text.
+2. Do not judge the slides moving. Write down whether the three slides are shown side by side (all visible) or one at a time.
+3. Click Next once. Write down the counter text after the click, and whether any error appears. Do not judge whether the slide moved: at the window width it may not be able to move (the slides fit), and that is expected.
+4. Open the console, reload the page, and write down any error.
 
 ## Pass when
 
-1. Each control moves the carousel exactly one slide and the visible slide matches the control.
-2. The dots, if shown, go to the slide they are labelled for.
+1. The Previous and Next buttons are shown, with a counter.
+2. The Next click causes no page error, and the counter text is shown (its value is written down, not judged).
 3. No page error on reload (a favicon 404 does not count).
 
 ## Fail when
 
-1. A control does nothing, or moves more than one slide.
-2. A dot goes to the wrong slide.
+1. The Previous or Next button is missing, or the counter is missing.
+2. The Next click causes a page error.
 3. A page error on reload.
 
 ## Not known
 
-- Timing and the animation speed are not judged. Playwright covers the carousel e2e.
+- Whether the slides move on a click at the Chrome window width (not checkable here; see the Playwright test named above).
+- Which head the cases server is serving: this page shows no commit footer on this head (the footer is on PR #645, not on master). Marcos confirms the head by his command (see Install), not Chrome.
 - Chrome cannot resize the window or change the colour scheme: those are Playwright's (375, 768, 1280 px; light and dark).
 
 ## Report to
