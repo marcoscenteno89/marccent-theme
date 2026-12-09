@@ -1,5 +1,5 @@
 # Task 048: remove dist/ from git (task 031, part 2; Closes #503)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #503 (Stop committing dist/: build it in CI and on release). Part 1, the release workflow, is merged (PR #651).
 Branch base: master
