@@ -1,4 +1,4 @@
-# Task 051: the agent queue takes PR maintenance jobs (merge master in, drop dist/, record the head)
+# Task 051: the agent queue is ticket-driven and takes PR maintenance jobs (merge master in, drop dist/, record the head)
 Status: open
 Repo: marccent-theme (the runner is in ~/app/tools/loop on Marcos's computer, not in a repo; see "Where the runner lives")
 Issue: none yet (Hub opens one if Marcos wants it tracked)
@@ -41,17 +41,61 @@ File: `~/app/tools/loop/logs/pr-maintenance-table.md` on Marcos's computer, and 
 - Two lanes. Lane A takes odd PR numbers, lane B even. Each lane runs one job at a time.
 - Never two agents on one PR. Before starting a job, check that no `claude -p` process is running in that PR's worktree.
 - One log file per PR: `~/app/tools/loop/logs/pr-<number>.log`.
-- The runner does not need a board item for these jobs. It reads `docs/tasks/pr-maintenance/jobs.md` from master.
+
+
+## Ticket-driven loop (Marcos, 2026-12-09: "if there is an open ticket there should be a loop triggering the agent script")
+
+The board is no longer the gate. The runner works from GitHub issues, not from project-board items.
+
+### Each cycle
+
+1. List open issues in each code repo: `gh issue list --repo <owner>/<repo> --state open --limit 200 --json number,title,labels,milestone`. Repos: marccent-theme, marccent-blocks, marccent-content, marccent-wp, marccent-patterns, marccent-kits, django-marccent.
+2. Skip an issue when ANY of these is true:
+   - it has the label `blocked`, `needs-decision`, or `after 1.0`;
+   - it has an assignee that is a person (not a runner lane);
+   - it has an open PR that says `Closes #N` (the PR is the work now);
+   - its task file in `docs/tasks/<repo>/` has `Status:` other than `open` (for example `done`, `blocked`, `parked`), or no task file exists and the issue has no `ready` label.
+3. Order the rest core-first (AGENTS.md "Downstream"): marccent-theme first, then adapters (marccent-blocks, marccent-content, marccent-wp, marccent-patterns, marccent-kits), then sites (django-marccent). A downstream issue waits while a related core issue is open.
+4. Start one agent per issue, in its own worktree, through the existing launch guard. Never two agents on one issue or one PR. Lanes: `N` is set in `~/app/tools/loop/config` (default 2; Marcos can change it). Each lane takes the next eligible item.
+5. Stale, dirty or dist-carrying open PRs with no open issue go to the maintenance queue (the steps above, from `docs/tasks/pr-maintenance/jobs.md`) automatically.
+6. Write one row per agent to the status table (step 7 below).
+
+### Skip labels (documented here; Hub or Marcos sets them, the runner only reads them)
+
+| Label | Meaning | Runner |
+|---|---|---|
+| `blocked` | waits on something else | skip |
+| `needs-decision` | Marcos must decide first | skip |
+| `after 1.0` | frozen until 1.0 (PRODUCT-LINE section 3) | skip |
+| `ready` | task file is complete and the issue may start | start, even without a task file |
+
+### The 1.0 list
+
+The first source of "needed for 1.0 versus parked" is the triage output `docs/triage/2026-12-09.md` (written by the triage thread). At the time of writing that file is NOT on master, nor on any remote branch or open PR. Until it appears, the runner uses the issue label `after 1.0` and the milestone `1.0` as the only signal. When the file is on master, the runner reads it and treats an issue listed there as parked as skipped, and an issue listed as 1.0 as eligible.
+
+### Status table Hub reads
+
+File: `docs/tasks/pr-maintenance/status.md` in marccent-theme, written by the runner after each change (a docs PR; the runner does not merge it). One row per item:
+
+    | item (issue or PR) | repo | agent | started | result | new head |
+
+`result` is one of: `started`, `PR opened #N`, `CONFLICT`, `FAILED: <step>`, `done`, `skipped: <reason>`.
+
+## Auto-merge
+
+Open decision for Marcos, NOT part of this task. Auto-merge changes the merge rule (AGENTS.md "Merging"). Until Marcos gives a written OK, the runner never merges. Hub merges by hand, pinned to the head in the table.
 
 ## Do not
 
 - Do not merge anything. Merging stays with Hub under the merge gate (AGENTS.md). Auto-merge is not part of this task.
+- Do not treat the board as the gate. Issues decide what runs.
 - Do not touch a PR's code beyond steps 2 to 4. Do not fix a failing test by skipping it.
 - Do not use `gh pr merge`, `git push --force` or `git push origin master`.
 
-## Open decision for Marcos (not in this task)
+## Open decisions for Marcos
 
-Auto-merge of PRs that pass the waiver. This changes the merge rule, so it needs Marcos's OK in writing. Until then Hub merges by hand, pinned to the head in the table.
+1. Auto-merge of PRs that pass the waiver (changes the merge rule; needs Marcos's written OK).
+2. Whether the triage file, once it exists, may override labels (recommended: yes, for parked items only).
 
 ## Done when
 
@@ -59,3 +103,4 @@ Auto-merge of PRs that pass the waiver. This changes the merge rule, so it needs
 - The runner takes a job from `jobs.md`, runs steps 1 to 7 on one PR, and writes its table row.
 - A test run on one PR with no dist change and one with dist change shows both rows.
 - Hub reads the table and the PR comment, and decides the waiver.
+- With one open issue that has no task file and label `ready`, the loop starts one agent on it and writes its row.
