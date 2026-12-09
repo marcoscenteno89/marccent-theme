@@ -1,10 +1,11 @@
 # Task 004: move the marccent-theme pin from a commit to the rc.28 tag (after the tag exists)
-Status: open
+Status: blocked
 Repo: marccent-blocks
 Issue: marccent-theme#503 (the consumers of dist/)
 Branch base: master
 Give to: Code in marccent-blocks
-Blocked by: none (tag v1.0.0-rc.28 is on 5970b98 and its release asset is attached; unblocked 2026-12-09)
+Blocked by: core tasks 052 to 058 (docs/tasks/marccent-theme/052-*.md to 058-*.md, all Status open on master) and the open core PRs listed as "needed for 1.0" in docs/triage/2026-12-09.md, List 1. Do not start until those are done.
+Needs Marcos: none
 
 ## Why
 

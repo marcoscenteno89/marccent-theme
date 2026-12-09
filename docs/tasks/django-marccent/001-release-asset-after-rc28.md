@@ -1,10 +1,11 @@
 # Task 001: django-marccent reads the theme's release asset, not dist/ from a tag (after rc.28)
-Status: open
+Status: blocked
 Repo: django-marccent
 Issue: marccent-theme#503 (open point: the consumers that read dist/ from git)
 Branch base: master
 Give to: Code in django-marccent
-Blocked by: none (tag v1.0.0-rc.28 is on 5970b98 and its release asset is attached; unblocked 2026-12-09)
+Blocked by: core tasks 052 to 058 (docs/tasks/marccent-theme/052-*.md to 058-*.md, all Status open on master) and the open core PRs listed as "needed for 1.0" in docs/triage/2026-12-09.md, List 1. Do not start until those are done.
+Needs Marcos: none
 
 ## Why
 
