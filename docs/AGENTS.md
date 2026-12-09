@@ -76,7 +76,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Open VS Code on **one repo** per session. The repo is the one named in the task.
 - Before a change: read `docs/WORKING.md`, `CLAUDE.md` in that repo, and the issue.
 - Use a new branch for each change. Never commit to `main` or `master`.
-- Run the repo's checks before every push. In marccent-theme: `npm test`, then `npm run build`, then confirm `dist/` has no changes it did not expect (CI fails if `dist/` is out of date).
+- Run the repo's checks before every push. In marccent-theme: `npm test` (it builds `dist/` first). Do not commit `dist/`: it is not in git, and CI builds it (`docs/RELEASES.md`, "Build output").
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
 - **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.
@@ -126,6 +126,19 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
+
+### Speed-ups (Marcos, 2026-12-08)
+
+Marcos approved these four changes to how PRs move, on 2026-12-08. They change item 3 above only where stated.
+
+1. **Stop committing `dist/`.** `dist/` is built by CI and attached to each release (task 031, `docs/RELEASES.md`). Code never commits `dist/`. Most merge conflicts came from it.
+2. **Chrome rerun waived after a master merge.** A Chrome PASS on a head still holds for a later head of the same PR, when all of these are true:
+   - the only change to the PR is a merge of `master` into its branch, with no other commit;
+   - the PR's own diff against `master` is identical before and after the merge: the same file list, and each file's patch text is the same (Hub compares the `gh api repos/<repo>/pulls/<N>/files` output before and after, and writes both results in the merge note);
+   - `e2e` and `check` are green on the new head.
+   Hub writes the waiver in the PR and in the task file for the check. Any other new commit voids the PASS. This waiver does not apply to a PR whose diff changed, or to a rule change.
+3. **Chrome last.** Chrome runs only on the final head, right before the merge, in the order the PRs will merge. A PR is not updated again after its Chrome PASS (a PASS covers one head, so a later update voids it).
+4. **Fewer PRs open at once.** Each open PR costs one update for every merge ahead of it. Code keeps the number of open PRs small: one open PR per task, and a new task waits for the PR it depends on to merge.
 
 After a merge, Hub runs the downstream steps for the change (see "Downstream" below) in the same round.
 
