@@ -1,12 +1,12 @@
 'use client';
-import { useState, Children, cloneElement } from 'react';
+import { Children, cloneElement } from 'react';
 import { cx } from '../../lib/cx';
 import { Icon } from '../ui/icon';
 
 /*
  * Layout widgets: honeycombs (HexGrid with HexFlip children: a team wall), a timeline and StatCard. No CSS of
  * their own: the theme's classes (grid, stack, shape, color: bg-primary-tint, glass-dark), and inline styles for what
- * only the component knows (positions, sizes, turns).
+ * only the component knows (positions, sizes). The flip is CSS (styles/hovers.css, HEX FLIP), so it works without JS.
  */
 
 /**
@@ -42,19 +42,12 @@ const HexGrid = ({ perRow = 5, at, gap = .94, className, style, children, 'data-
  * @param {string} [frontClass='bg-gradient'] @param {string} [backClass='bg-primary-darker'] - Their colors.
  * @param {string} [label] - Its name for screen readers (a person's name and role): what both faces say, read once.
  */
-const HexFlip = ({ front, back, frontClass = 'bg-gradient', backClass = 'bg-primary-darker', label }) => {
-  const [ flipped, setFlipped ] = useState(false);
-  const face = { backfaceVisibility: 'hidden', gridArea: '1 / 1' };
-  return (
-    <div data-component="hex-flip" className="grid" tabIndex={0} aria-label={label} onMouseEnter={() => setFlipped(true)} onMouseLeave={() => setFlipped(false)}
-      onFocus={() => setFlipped(true)} onBlur={() => setFlipped(false)}
-      style={{ transformStyle: 'preserve-3d', transform: `perspective(40rem) rotateY(${flipped ? 180 : 0}deg)`,
-        transition: 'transform var(--duration-slow) ease-in-out', cursor: 'pointer' }}>
-      <div className={cx('shape-hexagon col-center text-center', frontClass)} style={face}>{front}</div>
-      <div className={cx('shape-hexagon col-center text-center pad-x-sm', backClass)} style={{ ...face, transform: 'rotateY(180deg)' }}>{back}</div>
-    </div>
-  );
-}
+const HexFlip = ({ front, back, frontClass = 'bg-gradient', backClass = 'bg-primary-darker', label }) => (
+  <div data-component="hex-flip" className="grid" tabIndex={0} aria-label={label}>
+    <div className={cx('shape-hexagon col-center text-center', frontClass)}>{front}</div>
+    <div className={cx('shape-hexagon col-center text-center pad-x-sm', backClass)}>{back}</div>
+  </div>
+);
 
 /**
  * Timeline: events down a gradient line, each marked by a hexagon with its icon and told in a card that points at it.
