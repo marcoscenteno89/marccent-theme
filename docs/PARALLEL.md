@@ -27,7 +27,7 @@ suite locally in one session at a time. CI on GitHub runs each PR on its own run
 
 Many tasks change these. Two PRs that both change them conflict. The rule:
 
-- Whoever merges second rebases on master, then runs `npm run build` and `npm run markup`, and commits the output.
+- Whoever merges second rebases on master, then runs `npm run markup` and commits `markup/reference.json`. Until task 048 has merged, it also runs `npm run build` and commits `dist/`. After task 048, `dist/` is not in git and is not committed (`docs/RELEASES.md`).
 - Never resolve a conflict in `dist/` or `markup/reference.json` by hand.
 - The PR body says the files were regenerated after the rebase.
 

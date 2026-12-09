@@ -1,7 +1,7 @@
 # Task 022: APG keyboard tests for radialMenu and tagInput
 Status: blocked
 Repo: marccent-theme
-Issue: none (follow-up to task 006)
+Issue: marccent-theme#339
 Branch base: master
 Give to: Code in marccent-theme
 

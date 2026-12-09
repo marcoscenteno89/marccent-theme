@@ -1,5 +1,5 @@
 # Task 002: forms on the cases page (PR #278, head 64f569dc9)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #221 (vanilla JS only; task 014)
 Install: the cases server from head commit 64f569dc9c207ad652390c54c5e6f30c3d4bfb2f (none needed on wp.localhost)
