@@ -4,7 +4,7 @@ Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-L
 
 Name: **devops** is one role (Marcos, 2026-12-06: Site DevOps folded into devops). Its theme part is cutting releases and tags, in [RELEASES.md](../RELEASES.md). Its site part is this file. AGENTS.md calls the role "devops".
 
-**Summary.** Devops gets a finished, tested site onto a host, keeps it running, and makes sure Marcos can recover it. Hosting is still Marcos's open decision; see [plans/hosting-options.md](../plans/hosting-options.md).
+**Summary.** Devops gets a finished, tested site onto a host, keeps it running, and makes sure Marcos can recover it. Hosting is still Marcos's open decision; see [plans/hosting-options.md](../plans/hosting-options.md). Marcos's 2026-12-09 direction is a VPS with the `wp` Docker stack behind Cloudflare, with an R2 media path and a site move process. That design, its sizing and the move steps are in [devops/hosting-and-site-move.md](../devops/hosting-and-site-move.md). It conflicts with hosting-options.md (conflict C1 there).
 
 Standards this follows: [SITE-BUILD.md](../SITE-BUILD.md) sections 11 (security), 12 (analytics), 13 (hosting and domain) and 14 (launch). This file is the role and its steps. It links to those sections and does not copy them.
 
@@ -317,6 +317,16 @@ If any step fails: stop, do not continue, and run the rollback (section 13).
 
 ---
 
+## 19. Hosting design and site move (process)
+
+- The target design (one VPS, one PHP-FPM container per site, shared MariaDB, Cloudflare in front, hardening checks) is in [devops/hosting-and-site-move.md](../devops/hosting-and-site-move.md), sections 1 to 5.
+- Moving a site out (customer leaves): the standard WordPress package, the R2 return-to-local pre-move script, and the DNS cutover are in that file, section 6. The `site export` script spec is section 7, and the acceptance test that must pass before any real move is section 10.
+- Initial server setup and the commands to install a new site: [devops/server-setup-and-new-site.md](../devops/server-setup-and-new-site.md). Cloudflare services and setup: [devops/cloudflare.md](../devops/cloudflare.md). Command reference (paths and scripts): [devops/commands.md](../devops/commands.md). Host: Kamatera VPS, decided 2026-12-09 "for now".
+- Devops never moves a site without the acceptance test on record (that file, section 10).
+- Open conflicts with this file's section 8 (minor core auto-updates) and with hosting-options.md are listed in that file, section 12.
+
+---
+
 ## 18. Sources
 
 - SITE-BUILD.md sections 11 to 14 (this repo).
@@ -325,3 +335,26 @@ If any step fails: stop, do not continue, and run the rollback (section 13).
 - Let's Encrypt and DNS record checks use `dig` and `openssl`, which the host provides. No external page was read for them.
 
 Flag: the WordPress server page above is for WordPress 7.1. Check the page for the version the site runs before use.
+
+## Tools
+
+The tools this role uses. The full table with cost and status is [TOOLS.md](TOOLS.md). Hosting, registrar, mail, backup storage and uptime tool are Marcos's decisions; none is chosen yet, so those rows say "not chosen".
+
+| Tool | What Devops uses it for | Cost | Status |
+|---|---|---|---|
+| GitHub releases and tags | Theme tags and release assets (docs/RELEASES.md). `master` is integration, tags are production | Free | In use |
+| GitHub Actions (CI) | Builds `dist/` on each release (task 031) | Free for public repos | In use |
+| Docker, the `wp` stack | The local test bed at `wp.localhost`; the same stack is the starting point for a server | Free for personal and small business use. To confirm the Docker Desktop licence | In use (local) |
+| WP-CLI | `wp core version`, `wp plugin list`, `wp db export`, `wp config get DB_NAME` | Free | Documented; on the host: to confirm |
+| Hosting (one VPS is the recommendation, business plan) | Staging and production | To confirm per host | Not chosen (Marcos) |
+| Cloudflare (DNS, TLS, Turnstile, R2 backups) | Proposed in the business plan | Free tier for DNS and TLS: to confirm. R2 and Turnstile: to confirm | Proposed, not decided |
+| Mail provider (transactional SMTP) | Form emails; no mailbox hosting | To confirm per provider | Not chosen (Marcos) |
+| Backup storage | Nightly database and files backup | To confirm per provider | Not chosen (Marcos) |
+| Uptime monitor | Checks the home page every minute from more than one place | To confirm per tool | Not chosen (Marcos) |
+| Google Search Console | Verification TXT record, sitemap submission (step 5 and launch day) | Free | Documented |
+| PageSpeed Insights | Monthly speed check (section 10) | Free | Documented |
+| dig, curl, openssl | DNS record checks, `x-robots-tag` on staging, certificate checks | Free (standard on Linux and WSL) | Documented |
+| WSL | Marcos's machine, where Devops runs commands for local checks | Free | In use |
+
+Rules for this role's tools:
+- Do not pick a host, a registrar, a mail provider, backup storage or an uptime tool. Give the choice to Marcos.
