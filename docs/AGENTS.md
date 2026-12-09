@@ -127,6 +127,17 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
 
+### Duplicate PRs: keep the original (Marcos, 2026-12-09)
+
+Marcos made this rule on 2026-12-09, in the project chat ("keep originals but add specifics if the new one has something the original does not", and "that is a rule, so write it down in rule"). It is a rule for every instance.
+
+When two PRs do the same job:
+
+1. Keep the original: the PR that already has review or a Chrome PASS. Close the newer one with a comment that links the original.
+2. Before closing the newer one, compare the two on the source files only, with `git diff <original-head> <newer-head> -- . ':!dist' ':!docs'`, and write the result in the close comment.
+3. If the newer PR has anything the original lacks (code, tests, cases, docs), write a task file in `docs/tasks/<repo>/` for the original PR, with explicit steps: the files, what to carry over, and the branch to start from. Do not copy the newer PR into the original by hand.
+4. If the comparison finds nothing, say so in one line in the close comment.
+
 ### Speed-ups (Marcos, 2026-12-08)
 
 Marcos approved these four changes to how PRs move, on 2026-12-08. They change item 3 above only where stated.
