@@ -4,6 +4,8 @@ Status: plan (docs only). Hosting is Marcos's open decision. Nothing is chosen h
 
 **Summary.** For 5 small WordPress sites run as a care-plan business, a managed multi-site plan costs about $115 a month (about $96 billed yearly) for all 5 sites, and it leaves the server work to the host. A VPS with the `wp` Docker stack costs about $12 to $24 a month, but Marcos then runs the backups, updates, uptime and security for every site.
 
+**Conflict (2026-12-09).** Marcos's direction is now option C (a VPS with the `wp` Docker stack behind Cloudflare). Section 6 below still recommends B and says not to choose C. Both cannot stand; see [devops/hosting-and-site-move.md](../devops/hosting-and-site-move.md), section 12, conflict C1. Give to: Marcos. Until he confirms, B stays the recommendation on file.
+
 **Give to: Marcos.** Decide the host (section 6). Until it is written in the site's row in [SITES.md](../SITES.md), no site is built for launch.
 
 ---
