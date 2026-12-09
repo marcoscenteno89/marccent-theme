@@ -8,6 +8,28 @@ The rules already live in `docs/AGENTS.md` (who may do what), `docs/WORKING.md` 
 
 Name: `processes` (not `workflows`) because each file is one repeatable process with numbered steps. Other folders stay as they are.
 
+## Process docs moved in here (2026-12-09)
+
+| Moved file | Old path (stub stays) | Why it is a process |
+|---|---|---|
+| [new-site-launch.md](new-site-launch.md) | `docs/plans/new-site-launch.md` | Steps from intake to launch and the first 90 days for a new site |
+| [site-template-build.md](site-template-build.md) | `docs/site-template/BUILD.md` | The eight steps to build a site, new or cloned. Its rules stay in `docs/site-template/`. |
+
+## Process docs that stay where they are
+
+These also describe a process, but another rule keeps them in place (`docs/REORGANIZATION-PLAN.md`, PR #659, or a fixed reader). This index links to them.
+
+| File | Why it stays |
+|---|---|
+| [../AGENTS.md](../AGENTS.md) | Rule file. Cited by every `CLAUDE.md`. Rule changes need Marcos's OK. |
+| [../WORKING.md](../WORKING.md) | Imported by every `CLAUDE.md` (`@docs/WORKING.md`). |
+| [../RELEASES.md](../RELEASES.md) | Plan keeps it in place. Cited by AGENTS. |
+| [../TESTING.md](../TESTING.md) | Plan keeps it in place (89 citations). |
+| [../tasks/README.md](../tasks/README.md) | `tasks/` stays: the queue reads `tasks/<repo>/`. |
+| [../PARALLEL.md](../PARALLEL.md) | Plan moves it later, after the queue app's path is checked (step 5). |
+| [../handoffs/chrome.md](../handoffs/chrome.md) | Chrome's pasted URL points here. |
+| [../roles/README.md](../roles/README.md) | Role briefs are read as a set. They say how each job is done; they are not moved. |
+
 ## Status of these files
 
 Written 2026-12-08 from the docs at `master` (commit `2024a1d`) and the task and handoff files, not from a run of each process. Each step says whether it was seen in a file or confirmed by a run. Anything not confirmed is marked **(not confirmed)**.
