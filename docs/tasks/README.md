@@ -43,6 +43,9 @@ Then these sections, in this order: **Goal**, **Files**, **Exact steps**, **Chec
 4. **Code reports in its PR body**: the task path, a `Give to:` line, each check it ran with what it printed, and the dependents Hub must check (see `docs/handoffs/code.md`).
 5. **Hub verifies the PR** against the task and AGENTS.md, merges it under the merge gate, and then sets the task's `Status:` to `done` in a docs PR.
 6. **Blocked tasks are skipped.** Only Hub changes a `Status:` line. Code never edits a task file's status.
+   **Exception (Marcos, 2026-12-06, decision on PR #491):** vanilla tasks 015 to 029 are `open`. A task whose earlier task in
+   `docs/VANILLA-MIGRATION.md` has not merged starts from that task's branch, and Code says so in its PR body. It rebases
+   after the earlier PR merges. Tasks 021 and 022 stay `blocked` until everything before them has merged.
 
 ## The "check docs" command
 
