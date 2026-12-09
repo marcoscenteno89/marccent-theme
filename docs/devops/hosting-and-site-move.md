@@ -4,7 +4,7 @@ Status: process (docs only, 2026-12-09). This describes a target design and a mo
 
 **Summary.** Marcos's direction (2026-12-09): run the sites on one Debian VPS with the existing `wp` Docker and Caddy stack, behind Cloudflare, one PHP-FPM container per site and one shared MariaDB. Images either stay in local uploads (path A, the simpler fallback) or go to Cloudflare R2 (path B, Marcos's chosen direction, to confirm). Before any site leaves the server, a pre-move script returns R2 media to local uploads and fixes the URLs, and the site is handed over as a standard WordPress package.
 
-**Give to: Marcos** for every open decision in section 12. Server setup from zero and the commands to install a new site are in [server-setup-and-new-site.md](server-setup-and-new-site.md).
+**Give to: Marcos** for every open decision in section 12. Server setup from zero and the commands to install a new site are in [server-setup-and-new-site.md](server-setup-and-new-site.md). Cloudflare services and their setup: [cloudflare.md](cloudflare.md). Command reference (paths and scripts): [commands.md](commands.md).
 
 Give to: Code in marccent-theme or a new tools repo for the `site export` script (section 7), once the decision in section 12 is made.
 
@@ -239,16 +239,16 @@ No move goes ahead until this passes once.
 
 ### Conflicts found (stated plainly)
 
-- **C1. Hosting plan says the opposite of this direction.** `docs/plans/hosting-options.md` recommends option B (managed multi-site, $115 a month) and says "Do not choose option C now". This process is built on option C (VPS). Both cannot stand. Give to: Marcos. Recommendation: confirm C in writing, then update section 6 and 7 of hosting-options.md in a new docs PR. Until then B is the recommendation on file.
+- **C1. RESOLVED 2026-12-09 (Marcos): option C, a VPS, on Kamatera (for now).** `docs/plans/hosting-options.md` now says so at the top. Its section 6 recommendation of option B is superseded for the host choice; the managed-host numbers remain as comparison.
 - **C2. Minor WordPress core updates.** The planning note says minor updates are automatic. `docs/roles/devops.md` section 8 says core updates go to staging first and `wp core update` is never run on production directly. Both cannot hold for production. Give to: Marcos. Recommendation: keep devops.md section 8 as written. Auto-update of minor core only if Marcos accepts the risk, in writing.
-- **C3. Host is not written in SITES.md.** `docs/SITE-BUILD.md` section 13 says the host must be written in the site's row before a build starts. The VPS design is Marcos's direction, but no row says so. Give to: Marcos. Recommendation: write the host in SITES.md once he confirms it.
+- **C3. RESOLVED 2026-12-09 (Marcos): host is the Kamatera VPS ("for now").** A host line is added under the SITES.md table. Each site row still names its server in `sites.json`.
 
 ### Decisions for Marcos
 
 | Question | Options | Recommendation |
 |---|---|---|
 | Path A or path B for media | A: local uploads (simpler). B: R2 with a return-to-local script before any move | B, as the planning note says Marcos chose. Keep A as the fallback. Give to: Marcos |
-| Hosting provider for the VPS | Not chosen. The design needs a provider and a region | Choose one, then write it in SITES.md. Give to: Marcos |
+| Hosting provider for the VPS | Decided: Kamatera, "for now" (Marcos, 2026-12-09) | Done. Kamatera specifics in server-setup-and-new-site.md, section 0. Give to: Marcos to confirm size and region |
 | Backup storage off the server | Not chosen | Choose one, and a second provider if the VPS is the only copy. Give to: Marcos |
 | Inventory format | `sites.json` or the SITES.md table | `sites.json`, read by scripts, with SITES.md linking to it. Give to: Marcos |
 | Is `site export` and `site new` frozen? | They are devops tooling, not theme features. The freeze (PRODUCT-LINE.md section 3) names theme features | Not frozen, because they do not change the theme. Marcos to confirm. Give to: Marcos |

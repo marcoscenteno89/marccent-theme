@@ -10,6 +10,19 @@ Design: [hosting-and-site-move.md](hosting-and-site-move.md). This file is the c
 
 ---
 
+## 0a. Kamatera (decided 2026-12-09, "for now")
+
+Marcos chose Kamatera as the VPS provider. Everything below is to confirm in the Kamatera console; no price is written here.
+
+- **Server size.** Estimate for 20 sites (hosting-and-site-move.md section 2): 4 to 8 GB RAM and 40 to 50 GB disk. Start at **4 vCPU, 8 GB RAM, 100 GB disk** and measure (`free -h`, `df -h /`, `docker stats --no-stream`) after the first 5 sites. Resize in the console if needed (to confirm Kamatera allows resize without a rebuild).
+- **Image.** A plain Debian image (current stable, to confirm the name shown in the console). Do not pick a pre-built WordPress or Docker image.
+- **Region.** Pick the region nearest to most visitors. Record it in the notes (to confirm the list of regions).
+- **SSH key at creation.** Add Marcos's public key in the console when the server is created (to confirm the field is offered). If the console sends a root password by email or shows one, change it on first login, then do step 7 of this doc so password login is off.
+- **Firewall.** Kamatera offers a network firewall in the console (to confirm the name and whether it is on by default). Use it as a second layer: allow 22, 80 and 443 only, and allow 80 and 443 only from Cloudflare IP ranges (step 11b). ufw on the server is still the first layer (step 8). Both must agree.
+- **Snapshots.** Kamatera snapshots are a whole-server copy kept at Kamatera (to confirm the schedule and the price). A snapshot is **not** an off-server backup for this design: it is the same provider. Nightly dumps and uploads still go to a second provider (R2 is a candidate, Marcos's decision). Take one snapshot after step 19 passes, and label it with the date.
+- **IP address.** Kamatera gives a public IPv4 address. Write it in `sites.json` and in `SERVER_IP` (step 1). Check whether the server has IPv6 before using the `ip6tables` lines in step 11b (to confirm).
+- **Give to: Marcos** for: the server size and region choice, the snapshot schedule, and the second backup provider.
+
 ## 0. Two conflicts to settle before step 9 (read first)
 
 - **C4. Let's Encrypt cannot reach a locked origin.** The design locks ports 80 and 443 to Cloudflare IPs only. Caddy's automatic Let's Encrypt certificates use the HTTP-01 check, which comes from the open internet, so it fails behind that lock. **Fix used here:** Cloudflare Origin CA certificates, with Cloudflare SSL mode **Full (strict)**. Caddy then needs no outside check. Alternative: Let's Encrypt DNS-01 through the Cloudflare API, which needs a Caddy build with the Cloudflare DNS plugin (to confirm). Give to: Marcos (choose; this doc uses Origin CA).
