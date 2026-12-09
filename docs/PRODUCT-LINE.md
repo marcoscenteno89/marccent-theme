@@ -199,7 +199,10 @@ changed deliberately, here first.
     Utilities follow the components' rules: they live in the theme only; they draw from tokens; an adapter offers
     them as a setting's `choices` or the extra classes tune (5.3) and writes the class, nothing else (rule 6); and a
     site's own taste is a choice among them or its tokens, never a `site.css` rule (rule 1). One the theme lacks is a
-    ticket (rule 2), like rc-imp's hovers (#18). **A new kind of utility** (a behavior not mapped yet) is one more
+    ticket (rule 2), like rc-imp's hovers (#18). **All hovers live in `styles/hovers.css`** (Marcos, 2026-12-09): no
+    per-component hover CSS file. A hover that is generic (a flip, a tilt, a glow) is a class or a generic rule there, never
+    a rule named after one component; the shape a hover-ed element has (`shape-hexagon`) comes from `utilities.css`, not
+    from the hover. **A new kind of utility** that is not a hover (a behavior not mapped yet) is one more
     family: its own stylesheet or section, its class prefix (as `hover-`), its list in the `choices` of the
     settings that offer it (`markup/settings.json`, as Card's `hover`) and a line here; it isn't a component unless
     rule 5 says so.
