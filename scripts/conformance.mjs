@@ -259,6 +259,48 @@ const ALLOWED = {
 };
 // Open tickets that excuse a declaration until they ship: "root property" → ticket. Delete the line with the fix.
 const SIZING_EXCEPTIONS = {};
+// Component hovers still outside styles/hovers.css on master (38 rules, checked 2026-12-09 at 059), as "file | selector"
+// (see the hovers check below). Each moves into hovers.css in its own change; no new one may be added.
+const HOVER_EXCEPTIONS = [
+  'styles/components/button.css | .btn-link:hover',
+  'styles/components/button.css | .btn:hover, .btn[aria-pressed="true"]',
+  'styles/components/card-fan.css | .card-fan:is(:hover, :focus-within) .card-fan-item',
+  'styles/components/dock.css | .dock-items > li:has(> .dock-item:is(:hover, :focus-visible))',
+  'styles/components/dock.css | .dock-items > li:has(+ li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li',
+  'styles/components/dock.css | .dock-items > li:has(+ li + li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li + li',
+  'styles/components/marquee.css | .marquee:is(:hover, :focus-within) > .marquee-track',
+  'styles/components/menu.css | .menu-link:hover',
+  'styles/components/menu.css | .menu-quiet > :is(.menu-link, .menu-dropdown > summary):is(:hover, :focus-visible)',
+  'styles/components/menu.css | .btn.menu-fold-toggle:hover',
+  'styles/components/rating.css | .rating-star:hover',
+  'styles/components/rating.css | .rating:not(:disabled):hover .rating-star',
+  'styles/components/rating.css | .rating:not(:disabled) .rating-star:hover, .rating:not(:disabled) .rating-star:has(~ .rating-star:hover)',
+  'styles/components/table.css | .table tbody tr:hover > *',
+  'styles/designs.css | main a:not(.btn):hover',
+  'styles/designs.css | .btn:hover .btn-icon',
+  'styles/designs.css | .btn:hover',
+  'styles/designs.css | :where(:scope)[data-theme=light] .btn:is(:hover, [aria-pressed="true"]), [data-theme=light] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/designs.css | :where(:scope)[data-theme=dark] .btn:is(:hover, [aria-pressed="true"]), [data-theme=dark] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/designs/kinetic.css | main a:not(.btn):hover',
+  'styles/designs/kinetic.css | .btn:hover .btn-icon',
+  'styles/designs/liquid-glass.css | .btn:hover',
+  'styles/designs/modern.css | .btn:hover',
+  'styles/designs/neumorphism.css | :where(:scope)[data-theme=light] .btn:is(:hover, [aria-pressed="true"]), [data-theme=light] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/designs/neumorphism.css | :where(:scope)[data-theme=dark] .btn:is(:hover, [aria-pressed="true"]), [data-theme=dark] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/designs/playful.css | .btn:hover',
+  'styles/themes/kinetic.css | main a:not(.btn):hover',
+  'styles/themes/kinetic.css | .btn:hover .btn-icon',
+  'styles/themes/liquid-glass.css | .btn:hover',
+  'styles/themes/modern.css | .btn:hover',
+  'styles/themes/neumorphism.css | [data-theme=light] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/themes/neumorphism.css | [data-theme=dark] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/themes/playful.css | .btn:hover',
+  'styles/tokens/colors.css | .btn:is(.primary, .secondary, .danger, .success, .info):is(:hover, [aria-pressed="true"])',
+  'styles/tokens/colors.css | .btn.light:is(:hover, [aria-pressed="true"])',
+  'styles/tokens/colors.css | .btn.dark:is(:hover, [aria-pressed="true"])',
+  'styles/tokens/colors.css | .btn.gradient:is(:hover, [aria-pressed="true"])',
+  'styles/tokens/colors.css | .btn:is(.outline-primary, .outline-secondary, .outline-danger, .outline-success, .outline-info):is(:hover, [aria-pressed="true"])',
+];
 
 if (!option('--adapter') && !option('--render')) {
   const kindOf = Object.fromEntries(Object.entries(ROOTS).flatMap(([kind, roots]) => roots.map((r) => [r, kind])));
@@ -393,6 +435,34 @@ if (!option('--adapter') && !option('--render')) {
   for (const f of left) console.log(`FAIL imports: styles/components/${f} isn't in styles/components.css, so dist/ and server-rendered pages lack it`);
   failed += left.length;
   if (!left.length) console.log('ok   imports: every component stylesheet is in components.css');
+}
+
+// Hovers (PRODUCT-LINE.md section 4, rule 12, 2026-12-09): every hover lives in styles/hovers.css. A :hover rule in
+// another file of styles/ fails when its selector names a component: a data-component, or a class of a component in
+// styles/components (.btn, .rating-star). HOVER_EXCEPTIONS lists the ones already on master, to move into hovers.css;
+// a new one fails. Delete a line when its rule moves.
+if (!option('--adapter') && !option('--render')) {
+  const COMPONENT_CLASSES = { button: [ 'btn' ] }; // a component whose class isn't its file's name
+  const components = readdirSync(join(ROOT, 'styles/components')).filter((f) => f.endsWith('.css')).map((f) => f.slice(0, -4))
+    .flatMap((n) => [ n, ...(COMPONENT_CLASSES[n] ?? []) ]);
+  const namesComponent = (selector) => /\[data-component[=\]]/.test(selector)
+    || [ ...selector.matchAll(/\.([a-z][\w-]*)/g) ].some(([ , c ]) => components.some((n) => c === n || c.startsWith(`${ n }-`)));
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.css') ? [ join(d, e.name) ] : []));
+  const before = failed;
+  for (const file of walk(join(ROOT, 'styles'))) {
+    const rel = file.slice(ROOT.length + 1);
+    if (rel === 'styles/hovers.css') continue;
+    const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+      const selector = m[1].replace(/\s+/g, ' ').trim();
+      if (!/:hover\b/.test(selector) || !namesComponent(selector)) continue;
+      const key = `${ rel } | ${ selector }`;
+      if (HOVER_EXCEPTIONS.includes(key)) continue;
+      console.log(`FAIL hovers: ${ key }: a component's hover belongs in styles/hovers.css (PRODUCT-LINE.md 4, rule 12)`);
+      failed++;
+    }
+  }
+  if (failed === before) console.log('ok   hovers: every component hover is in styles/hovers.css');
 }
 
 // Text formats (#26): each names an element and classes the theme has, so an editor's format gets the theme's look.
