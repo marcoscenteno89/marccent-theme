@@ -43,6 +43,8 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 
 ## Not known
 
+- A control that shows no visible change at the Chrome window width is UNCLEAR, with what you saw. It is FAIL only when a control is missing or a page error appears (added 2026-12-09 after the UNCLEAR run on 019).
+- Which head the cases server is serving: the page shows no commit footer on this head, so Marcos confirms the head by his command (see Install), not Chrome.
 - PR #604's body says the orbit Playwright spec was not run. Its check is Playwright's, not Chrome's; Hub asks Code to run it before merge.
 - Chrome cannot resize the window or change the colour scheme: those are Playwright's (375, 768, 1280 px; light and dark).
 

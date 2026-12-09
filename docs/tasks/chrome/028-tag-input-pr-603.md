@@ -46,6 +46,8 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 
 ## Not known
 
+- A control that shows no visible change at the Chrome window width is UNCLEAR, with what you saw. It is FAIL only when a control is missing or a page error appears (added 2026-12-09 after the UNCLEAR run on 019).
+- Which head the cases server is serving: the page shows no commit footer on this head, so Marcos confirms the head by his command (see Install), not Chrome.
 - Warning: the diff includes a dist/ file (the bundle), same as #551: Code drops it before merge.
 - Chrome cannot resize the window or change the colour scheme: those are Playwright's (375, 768, 1280 px; light and dark).
 
