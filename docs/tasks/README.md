@@ -22,7 +22,7 @@ Chrome has its own folder on the same channel, `docs/tasks/chrome/`, for browser
 
 Example: `docs/tasks/marccent-content/001-content-61-editor-preview.md`.
 
-## The header (the first five lines, exactly)
+## The header (the lines below, exactly)
 
 ```
 # Task NNN: <title>
@@ -31,7 +31,11 @@ Repo: <repo>
 Issue: <repo>#<N>   (or: none)
 Branch base: <the branch to start from>
 Give to: Code in <repo>
+Blocked by: #N (or none)
+Needs Marcos: <the exact question or action, or none>
 ```
+
+`Blocked by` names the ticket that must merge first, or `none`. `Needs Marcos` names what only Marcos can answer or do, or `none`. Both are required on every task file, from 2026-12-09.
 
 Then these sections, in this order: **Goal**, **Files**, **Exact steps**, **Checks**, **Done when**, and **Notes** (the reason for `blocked`, and anything else the owner needs).
 

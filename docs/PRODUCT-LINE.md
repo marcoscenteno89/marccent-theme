@@ -331,6 +331,8 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-09: what "1.0" and "unfreeze" mean (Marcos, in the project chat, 2026-12-09: "also 1.0 or unfreeze, what it means it the starting point of a released product. that is why i call it 1.0"): the unfreeze and 1.0 are the same moment, the start of a released product. Before it the theme is in release candidates (`v1.0.0-rc.N`) and the freeze holds (section 3). At the 1.0.0 tag the freeze ends and new work resumes. Section 3's "until 1.0 is released" means this tag.
+- 2026-12-09: where live WordPress sites are hosted (Marcos, in the project chat): a VPS with the `wp` Docker stack behind Cloudflare, on Kamatera, "for now". Setup in docs/devops/server-setup-and-new-site.md. Hosting is not a rule, and the choice can change.
 - 2026-12-08: the four internal helpers (`core`, `designs`, `hoc`, `pause-offscreen`) leave the public component list on the cases page (Marcos, in his own message, relayed 2026-12-08): they are helpers, not components. Task 035 and the allowlist in `markup/coverage-gaps.json` follow this ruling.
 - 2026-12-08: the WordPress Playground demo (`docs/todo/after-1-0-wp-playground-demo.md`, PR #602): not part of marccent-theme. It is a plugin for one specific site. Its todo is removed from the theme docs; marccent-blocks issue #19 stays open unless Marcos says otherwise.
 - 2026-12-08: Chrome gate not met for PRs #300, #374, #375 and #384 (tasks 001, 009, 010 and 013): they merged without a recorded Chrome PASS, and Marcos does not remember one.

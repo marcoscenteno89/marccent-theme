@@ -1,9 +1,11 @@
 # Task 015: Chrome check of PR #482 on head 58709ad75b26a604ea04a5eabef205b462773232
-Status: open
+Status: done (PASS steps 1-5 on 58709ad; step 6 is not in this task)
 Repo: marccent-theme
 Issue: #391
 Install: the cases server from head commit 58709ad75b26a604ea04a5eabef205b462773232 (PR #482, branch agentq/issue-391). Start it in the worktree named in the PR body, with `npm run cases`.
 Give to: Chrome
+
+Record: Chrome PASS steps 1 to 5 on head 58709ad75b26a604ea04a5eabef205b462773232 (footer "Built from commit 58709ad"; hover, mouse-away, Tab focus each PASS; console clean on reload). Step 6 ("a team wall") is not a numbered step in this task; Chrome reported UNCLEAR for it, and it is not part of the pass. Playwright (hex-flip.spec.mjs) covers the flip in the same PR.
 
 Notes: open. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 

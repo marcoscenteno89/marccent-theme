@@ -12,7 +12,8 @@ const REFERENCE = join(ROOT, 'markup/reference.json');
 
 // The components in one module (React from node_modules), their stylesheets left out.
 const entry = `
-import { createElement } from 'react';
+import { createElement, Fragment } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Button } from './components/ui/button';
 import { CARD_BUTTON } from './components/widgets/card-button';
@@ -29,6 +30,7 @@ import { Blur } from './components/ui/blur';
 import { Board } from './components/ui/board';
 import { Grid as BoardGrid } from './lib/grid_helper';
 import { Carousel } from './components/widgets/carousel';
+import { SliderPager, usePager } from './components/widgets/slider-pager';
 import { Clock } from './components/ui/clock';
 import { Code } from './components/ui/code';
 import { CodeTabs } from './components/ui/code-tabs';
@@ -66,9 +68,9 @@ import { CardFan } from './components/widgets/card-fan';
 import { CountUp } from './components/ui/count-up';
 import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
-export { createElement, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
+export { createElement, Fragment, Swiper, SwiperSlide, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -87,9 +89,9 @@ mkdirSync(join(ROOT, 'node_modules/.cache'), { recursive: true });
 const out = join(ROOT, 'node_modules/.cache/marccent-markup.mjs');
 writeFileSync(out, outputFiles[0].text);
 const {
-  createElement: h, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
+  createElement: h, Fragment, Swiper, SwiperSlide, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -200,6 +202,16 @@ const RENDER = {
   board: (f) => h(Board, { grid: new BoardGrid(f.rows, f.cols, () => ({})), gap: f.gap },
     (cell, i) => h('button', { key: i, type: 'button', className: 'btn-plain square bg border', 'aria-label': `Cell ${i + 1}` })),
   carousel: (f) => h(Carousel, { slideWidth: f.slideWidth, label: f.label }, f.slides.map((t, i) => h('div', { key: i, className: 'bg border round pad' }, t))),
+  // The pager on its own: usePager is a hook, so it runs inside a component (on a page, the Carousel's). No Swiper here.
+  // A .swiper with its slides directly before the pager, as the cases page needs (core/slider-pager.js pages the .swiper before it).
+  sliderPager: (f) => h(({ compact, slides }) => {
+    const pager = usePager();
+    return h(Fragment, null,
+      h(Swiper, { ...pager.swiperProps, slidesPerView: 'auto', spaceBetween: 24, className: 'w-100', style: { paddingBlock: 'var(--space) 2.25rem' } },
+        // Wider than the cases row, so the track has at least two pages (#389).
+        slides.map((t, i) => h(SwiperSlide, { key: i, style: { width: '30rem', height: 'auto' } }, h('div', { className: 'bg border round pad' }, t)))),
+      h(SliderPager, { pager, compact }));
+  }, { compact: f.compact || undefined, slides: f.slides }),
   clock: (f) => h(Clock, { face: f.face, format: f.format }),
   countUp: (f) => h(CountUp, { to: f.to, decimals: f.decimals, prefix: f.prefix, suffix: f.suffix }),
   gauge: (f) => h(Gauge, { value: f.value, maximum: f.maximum, face: f.face, unit: f.unit, label: f.label }),

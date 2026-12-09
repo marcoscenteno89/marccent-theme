@@ -67,11 +67,6 @@
       "reason": "components/visuals/scenery-paths.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "slider-pager",
-      "issue": "#204",
-      "reason": "components/widgets/slider-pager.js has no case in markup/cases.json"
-    },
-    {
       "component": "toast",
       "issue": "#199",
       "reason": "components/ui/toast.js has no case in markup/cases.json"
