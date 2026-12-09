@@ -137,6 +137,21 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
 
+### Duplicates in code: read the code first (Marcos, 2026-12-09)
+
+Marcos's rule, for every instance (Hub, Code, Chrome, every thread): **read the code before you call anything a duplicate.** A name that looks the same is not a duplicate.
+
+Before you write "duplicate" about two classes, functions, components, or files:
+
+1. Open both, at their exact file and line (`file:line`).
+2. Compare what each one does: the properties (or the logic), the behavior (what a user sees or what a function returns), and the uses (where each one is used, by `git grep`).
+3. Show the two code blocks side by side in the note, and say plainly where they differ. If they differ, they are not duplicates, whatever their names say.
+4. Only when the code is the same in effect, call it a duplicate, and name what is the same.
+
+Example (2026-12-09): `.pill` and `.circle` in `styles/utilities.css` looked like the duplicates of `.shape-pill` and `.shape-circle`. They are not: `.pill` only rounds the ends (`border-radius: 100vmax`), while `.shape-pill` also sets a 5:2 box and clips its children (`overflow: clip`). `.circle` only rounds the corners, while `.shape-circle` cuts the shape with `clip-path`, which also cuts borders and shadows. Both pairs look the same by name and differ in effect.
+
+This applies to duplicate PRs too: the duplicate rule (above) compares the code in the two PRs, not their titles.
+
 ### Duplicate PRs: keep the original (Marcos, 2026-12-09)
 
 Marcos made this rule on 2026-12-09, in the project chat ("keep originals but add specifics if the new one has something the original does not", and "that is a rule, so write it down in rule"). It is a rule for every instance.
