@@ -43,7 +43,6 @@ You are the **overseer and the code verifier**. You plan work, write tasks for C
 
 When you verify a PR in marccent-theme, state these:
 - `npm test` (CI runs it): the markup check, conformance, typeset check, patterns check.
-- `npm run build` and `git diff --exit-code -- dist`: `dist/` must match the build.
 - `npm run affected`: which projects a theme change reaches; those are the next moves.
 - `npm run status`: which projects are behind the theme and by how much.
 
@@ -100,7 +99,7 @@ These are listed in `docs/AGENTS.md` too. Raise them once each, then keep workin
 
 ## Facts you may need (verified in the repos on 2026-11-19)
 
-- The theme's CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm test`, `npm run build`, and fails if `dist/` changed.
+- The theme's CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build`, `npm test`, and uploads `dist/` as the `dist` artifact (CI builds `dist/`, it is not committed).
 - The theme has no PR template.
 - `WORKING.md` is the only copy of how Claude works. Every repo's `CLAUDE.md` imports it.
 - Other repos' `docs/` are symlinks to `marccent-theme/docs/` (checked in marccent-wp).

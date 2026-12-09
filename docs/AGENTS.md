@@ -76,7 +76,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Open VS Code on **one repo** per session. The repo is the one named in the task.
 - Before a change: read `docs/WORKING.md`, `CLAUDE.md` in that repo, and the issue.
 - Use a new branch for each change. Never commit to `main` or `master`.
-- Run the repo's checks before every push. In marccent-theme: `npm test`, then `npm run build`, then confirm `dist/` has no changes it did not expect (CI fails if `dist/` is out of date).
+- Run the repo's checks before every push. In marccent-theme: `npm test` (it builds `dist/` first). Do not commit `dist/`: it is not in git, and CI builds it (`docs/RELEASES.md`, "Build output").
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
 - **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.

@@ -20,6 +20,15 @@ Read this with `docs/AGENTS.md`. It says where code is built, where it is releas
 - `v1.0.0-rc.27` was tagged before this workflow existed, so it has no asset unless the workflow was run for it by hand (not confirmed in the repo). `v1.0.0-rc.28` (task 049) is the first release that uses the workflow.
 - Dependents that need `dist/` download the asset from the release, not from git.
 
+## Build output (`dist/`) is not committed
+
+- `dist/` is not in git on any branch, and `.gitignore` lists it.
+- CI builds it on every push and pull request and keeps it as the `dist` artifact.
+- The release workflow builds it on each `v*` tag and attaches `marccent-theme-<version>-dist.tar.gz` to the release.
+- Git installs get `dist/` from the `prepare` script in `package.json`.
+- Tags made before this rule (`v1.0.0-rc.27` and earlier) carry `dist/` in git.
+- Open point: django-marccent reads `dist/` from git at its pinned tag, so a tag made after this change cannot serve it. Issue #503 has the options.
+
 ## What a dependent does
 
 - Dependents pin by tag. `marccent-blocks` already does (`package.json`, `#v<version>`). `marccent-patterns` and `marccent-kits` pin by commit today; they move to a tag pin. Each move is a task in `docs/tasks/<repo>/`, with `Give to: Code in <repo>`. The task says: pin to the latest tag that exists when Code starts, rebuild, run the repo's checks.
