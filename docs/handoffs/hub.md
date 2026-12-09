@@ -71,7 +71,7 @@ Every problem you find becomes a GitHub issue in the repo that owns the fix, wri
 
 ## Releases
 
-You cut tags, from `master`, only after the merge gate and the downstream check pass (see `docs/RELEASES.md`). You also create a `release/<major>.x` branch from a tag when a hotfix needs one. Code never tags.
+Marcos cuts the tags (decided 2026-12-01). You merge the release PR under the gate, run the downstream check, and tell Marcos the merge commit (see `docs/RELEASES.md`). You also create a `release/<major>.x` branch from a tag when a hotfix needs one. Code never tags.
 
 ## The rules that matter most for you
 
@@ -108,5 +108,5 @@ These are listed in `docs/AGENTS.md` too. Raise them once each, then keep workin
 
 ## Browser verifier (Marcos, 2026-12-01)
 
-Hub queues cases-page checks for the browser verifier (the built-in browser on PC "mc"). For each PR that needs one, Hub writes the steps in a `docs/todo/` file with the exact head SHA, and says `Give to: browser verifier` (or `Give to: Chrome` for anything needing logins). Hub merges only after a PASS on that SHA. Rule: `docs/AGENTS.md`, "Browser verifier".
+Chrome is the browser verifier for cases-page checks and for wp.localhost (AGENTS, "Browser verifier"). For each PR that needs one, Hub writes the steps as a file under `docs/tasks/chrome/` with the exact head SHA in its `Install:` line, and says `Give to: Chrome`. Marcos starts the cases server on that head. Hub merges only after a Chrome PASS on that SHA.
 
