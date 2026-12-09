@@ -1,8 +1,8 @@
-# Task 015: Chrome check of PR #482 on head 35542524aa351cc5ef6308e3f85a85d35b79ff63
+# Task 015: Chrome check of PR #482 on head 58709ad75b26a604ea04a5eabef205b462773232
 Status: open
 Repo: marccent-theme
 Issue: #391
-Install: the cases server from head commit 35542524aa351cc5ef6308e3f85a85d35b79ff63 (PR #482, branch agentq/issue-391). Start it in the worktree named in the PR body, with `npm run cases`.
+Install: the cases server from head commit 58709ad75b26a604ea04a5eabef205b462773232 (PR #482, branch agentq/issue-391). Start it in the worktree named in the PR body, with `npm run cases`.
 Give to: Chrome
 
 Notes: open. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.

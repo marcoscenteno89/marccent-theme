@@ -127,6 +127,19 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
 
+### Speed-ups (Marcos, 2026-12-08)
+
+Marcos approved these four changes to how PRs move, on 2026-12-08. They change item 3 above only where stated.
+
+1. **Stop committing `dist/`.** `dist/` is built by CI and attached to each release (task 031, `docs/RELEASES.md`). Code never commits `dist/`. Most merge conflicts came from it.
+2. **Chrome rerun waived after a master merge.** A Chrome PASS on a head still holds for a later head of the same PR, when all of these are true:
+   - the only change to the PR is a merge of `master` into its branch, with no other commit;
+   - the PR's own diff against `master` is identical before and after the merge: the same file list, and each file's patch text is the same (Hub compares the `gh api repos/<repo>/pulls/<N>/files` output before and after, and writes both results in the merge note);
+   - `e2e` and `check` are green on the new head.
+   Hub writes the waiver in the PR and in the task file for the check. Any other new commit voids the PASS. This waiver does not apply to a PR whose diff changed, or to a rule change.
+3. **Chrome last.** Chrome runs only on the final head, right before the merge, in the order the PRs will merge. A PR is not updated again after its Chrome PASS (a PASS covers one head, so a later update voids it).
+4. **Fewer PRs open at once.** Each open PR costs one update for every merge ahead of it. Code keeps the number of open PRs small: one open PR per task, and a new task waits for the PR it depends on to merge.
+
 After a merge, Hub runs the downstream steps for the change (see "Downstream" below) in the same round.
 
 **Marcos cuts the tag** (decided 2026-12-01). When a merge is a release (see `docs/RELEASES.md`), Hub tells Marcos the merge commit after the gate and the downstream check pass, and Marcos cuts the tag. Code never tags.

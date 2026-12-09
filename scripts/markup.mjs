@@ -226,6 +226,8 @@ const RENDER = {
   goo: () => h(Goo),
   hexFlip: (f) => h(HexFlip, { front: f.front, back: f.back, label: f.label }),
   hexGrid: (f) => h(HexGrid, { perRow: f.perRow }, f.cells.map((t, i) => h('div', { key: i, className: 'shape-hexagon bg-gradient col-center' }, t))),
+  // A team wall: each person a HexFlip in the honeycomb grid, in rows (perRow) or at set positions (at).
+  layout: (f) => h(HexGrid, { perRow: f.perRow, at: f.at }, f.people.map((person) => h(HexFlip, { key: person.label, front: person.front, back: person.back, label: person.label }))),
   linkPreview: (f) => h(LinkPreview, { title: f.title, text: f.text, side: f.side }, h('a', { href: f.href }, f.link)),
   loading: (f) => h(Loading, { require: [ null ], kind: f.kind }),
   // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
