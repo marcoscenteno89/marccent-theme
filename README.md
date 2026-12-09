@@ -29,8 +29,7 @@ npm install github:marcoscenteno89/marccent-theme#v1.0.0-rc.4
 ```
 
 A tag's `dist/` is on jsDelivr, pinned to it: `https://cdn.jsdelivr.net/gh/marcoscenteno89/marccent-theme@v1.0.0-rc.4/dist/marccent.css`.
-To release: set the version in `package.json`, add it to `CHANGELOG.md`, `npm run build`, commit (dist/ included), tag
-`v<version>` and push the tag. Then move the adapters to it: Marccent Blocks' `package.json` and django-marccent's
+To release: set the version in `package.json`, add it to `CHANGELOG.md`, merge to `master`, tag `v<version>` and push the tag. The release workflow builds `dist/` and attaches it to the tag's GitHub release (`docs/RELEASES.md`, "Build output"). Then move the adapters to it: Marccent Blocks' `package.json` and django-marccent's
 `THEME_VERSION`.
 
 ### What a version promises
@@ -131,6 +130,18 @@ export default function RootLayout({ children }) {
 `ThemeProvider` takes an optional `notify(msg, tone)` for the theme's messages; by default they go to its toasts. `link` is the router's link component: the links Button, Menu and the Dock render use it (`lib/link.js`); without it they are plain `<a>`s, and every link is a page load.
 
 To put your own styles between the theme's (overrides after the defaults, custom styles after the layout), import the files listed in `styles/core.css` one by one instead, in the same order, then `styles/designs.css`.
+
+## Testing
+
+`npm test` runs these checks, in order, and stops at the first one that fails:
+
+- `markup.mjs --check`: fails when `markup/reference.json` is not what the components render now.
+- `conformance.mjs --theme`: the theme's own Settings and Adapters checks (kinds, admin data, sizing, styles, breakpoints).
+- `typeset.mjs --check`: the typesetting cases in `core/typeset.js` still match, and PHP and Python set the same text.
+- `patterns.mjs`: runs the patterns' check against this theme (skipped, and said so, without a `marccent-patterns` checkout).
+- `public-coverage.mjs`: every public component has a case in `markup/cases.json` and a test file under `tests/`.
+
+`npm run e2e` runs the Playwright tests under `tests/e2e/`. It needs the Playwright browsers installed once, with `npx playwright install --with-deps chromium`.
 
 ## WordPress and Django
 
