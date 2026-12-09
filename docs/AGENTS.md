@@ -148,6 +148,21 @@ When two PRs do the same job:
 3. If the newer PR has anything the original lacks (code, tests, cases, docs), write a task file in `docs/tasks/<repo>/` for the original PR, with explicit steps: the files, what to carry over, and the branch to start from. Do not copy the newer PR into the original by hand.
 4. If the comparison finds nothing, say so in one line in the close comment.
 
+### The queue never stops on work it can do (Marcos, 2026-12-09: "this is a fucking rule")
+
+The only reasons a queue stops are these:
+
+1. It needs something from Marcos.
+2. A different ticket blocks the work.
+
+When a ticket is blocked by another ticket, the queue moves to the blocking ticket and starts it. A ticket says which ticket blocks it, in its header line `Blocked by: #N` (or `Blocked by: none`). Never idle while a blocker is workable.
+
+When a ticket needs Marcos, it says so in its header line `Needs Marcos: <the exact question or action>` (or `Needs Marcos: none`). Marcos must see these on the queue page, so the runner writes each one as a row in the NEEDS-MARCOS list (ticket, exact ask, how to answer).
+
+The queue stops only when every remaining ticket is either needs-Marcos or blocked by one that is. Then the NEEDS-MARCOS list is the whole report.
+
+Every task file and every ticket carries both header lines. `docs/tasks/FIELDS-AUDIT.md` lists the open task files that do not yet have them.
+
 ### Speed-ups (Marcos, 2026-12-08)
 
 Marcos approved these four changes to how PRs move, on 2026-12-08. They change item 3 above only where stated.
