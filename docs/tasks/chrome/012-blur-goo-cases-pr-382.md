@@ -1,5 +1,5 @@
 # Task 012: the goo blur on the cases page (PR #382, head 5393ce767)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #362 (blur case has no shapes)
 Install: the cases server from head commit 5393ce7671e34a4043be383a919413451efbba06 (none needed on wp.localhost)
@@ -37,3 +37,7 @@ Goal: check that the two circles blend into one shape under the goo filter.
 ## Report to
 
 Marcos. Always.
+
+## Record (2026-12-08)
+
+Chrome PASS on head 5393ce7 (both checks: the goo shape, and a clean console). Reported through the coordinator on 2026-12-08. PR #382 merged with this PASS.
