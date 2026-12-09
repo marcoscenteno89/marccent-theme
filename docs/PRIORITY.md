@@ -29,6 +29,9 @@ section 2 to decide each project's next item. Humans read section 1 for the rule
    todo in docs, and move on to the next item. Do not wait.
 9. **Hub merges, Code stops at the PR.** Code commits, pushes, opens a PR and stops (AGENTS.md).
 10. **Nothing removed without an issue or Marcos's OK.**
+11. **A queue stops for two reasons only** (Marcos, 2026-12-09): the item needs something from Marcos (`needs_marcos`,
+    shown under "Needs Marcos" on the queue page), or another ticket blocks it (`blocked_by`, shown as "Blocked by #N").
+    In the second case the queue moves to the blocking ticket and works it. Every blocked ticket names its blocker.
 
 ## 2. The order (machine-readable)
 
@@ -50,14 +53,14 @@ lanes:
       - {rank: 5, ref: "tasks/marccent-theme/018-vanilla-theme-editors.md", issue: 313, status: open}
       - {rank: 6, ref: "tasks/marccent-theme/019-vanilla-visuals.md", issue: 314, status: open}
       - {rank: 7, ref: "tasks/marccent-theme/020-vanilla-effects-rest.md", issue: 315, status: open}
-      - {rank: 8, ref: "tasks/marccent-theme/021-remove-react-kit.md", issue: null, status: blocked, note: "waits for 020"}
-      - {rank: 9, ref: "tasks/marccent-theme/022-apg-radialmenu-taginput.md", issue: 316, status: blocked, note: "waits for 021"}
-      - {rank: 10, ref: "tasks/marccent-theme/024-vanilla-expand-button-narrow.md", issue: null, status: blocked, note: "not in VANILLA-MIGRATION order; Hub to confirm"}
-      - {rank: 11, ref: "tasks/marccent-theme/025-vanilla-radial-menu-ring.md", issue: null, status: blocked, note: "not in VANILLA-MIGRATION order; Hub to confirm"}
-      - {rank: 12, ref: "tasks/marccent-theme/003-settings-panel-21.md", issue: 21, status: blocked, note: "queued behind migration"}
-      - {rank: 13, ref: "tasks/marccent-theme/007-cms-outputs-wording.md", issue: 308, status: blocked, note: "queued behind migration; task file says open, Hub to confirm"}
-      - {rank: 14, ref: "tasks/marccent-theme/008-code-side-terms.md", issue: 309, status: blocked, note: "queued behind migration"}
-      - {rank: 15, ref: "tasks/marccent-theme/009-css-duplication-tests.md", issue: 198, status: blocked, note: "queued behind migration; task file says open, Hub to confirm"}
+      - {rank: 8, ref: "tasks/marccent-theme/021-remove-react-kit.md", issue: null, status: blocked, blocked_by: "tasks/marccent-theme/020-vanilla-effects-rest.md", note: "waits for 020"}
+      - {rank: 9, ref: "tasks/marccent-theme/022-apg-radialmenu-taginput.md", issue: 316, status: blocked, blocked_by: "tasks/marccent-theme/021-remove-react-kit.md", note: "waits for 021"}
+      - {rank: 10, ref: "tasks/marccent-theme/024-vanilla-expand-button-narrow.md", issue: null, status: blocked, blocked_by: "needs_marcos: order-024-025", note: "not in VANILLA-MIGRATION order"}
+      - {rank: 11, ref: "tasks/marccent-theme/025-vanilla-radial-menu-ring.md", issue: null, status: blocked, blocked_by: "needs_marcos: order-024-025", note: "not in VANILLA-MIGRATION order"}
+      - {rank: 12, ref: "tasks/marccent-theme/003-settings-panel-21.md", issue: 21, status: blocked, blocked_by: "tasks/marccent-theme/022-apg-radialmenu-taginput.md", note: "queued behind migration"}
+      - {rank: 13, ref: "tasks/marccent-theme/007-cms-outputs-wording.md", issue: 308, status: blocked, blocked_by: "needs_marcos: task-status-007-009", note: "queued behind migration; task file says open"}
+      - {rank: 14, ref: "tasks/marccent-theme/008-code-side-terms.md", issue: 309, status: blocked, blocked_by: "tasks/marccent-theme/022-apg-radialmenu-taginput.md", note: "queued behind migration"}
+      - {rank: 15, ref: "tasks/marccent-theme/009-css-duplication-tests.md", issue: 198, status: blocked, blocked_by: "needs_marcos: task-status-007-009", note: "queued behind migration; task file says open"}
   - id: chrome
     rank: 2
     repo: marccent-theme
@@ -115,6 +118,27 @@ lanes:
       - {rank: 10, issue: 341, status: open, note: "Orbit takes child components"}
       - {rank: 11, issue: 233, status: open, note: "component outputs into form fields"}
       - {rank: 12, issue: 232, status: open, note: "end-user admin panel"}
+needs_marcos:                   # the queue stops on these; they show at the top of the queue page under "Needs Marcos"
+  - id: queue-format
+    ask: "Does agent-queue read the YAML block in docs/PRIORITY.md? Reply yes, or paste the parser file."
+    answer: "Reply yes, or paste the parser file, in the project thread."
+    blocks: []
+  - id: task-status-007-009
+    ask: "Tasks 007 (CMS Outputs wording) and 009 (CSS duplication check): stay queued behind the migration (blocked), or open now?"
+    answer: "Reply 'blocked' or 'open' for each task."
+    blocks: ["tasks/marccent-theme/007-cms-outputs-wording.md", "tasks/marccent-theme/009-css-duplication-tests.md"]
+  - id: order-024-025
+    ask: "Tasks 024 (Expand button, narrow screens) and 025 (Radial menu ring): add them to the migration order after task 022, or leave them blocked?"
+    answer: "Reply 'order' or 'leave'."
+    blocks: ["tasks/marccent-theme/024-vanilla-expand-button-narrow.md", "tasks/marccent-theme/025-vanilla-radial-menu-ring.md"]
+  - id: migration-012
+    ask: "VANILLA-MIGRATION.md lists task 012 as open, but its file says done (PR #268). Confirm it is done, so the doc can be fixed."
+    answer: "Reply 'confirm'."
+    blocks: []
+  - id: post-freeze-drafts
+    ask: "Confirm: after-freeze PRs may be opened as drafts now, and merge only after the 1.0.0 release, then rebased."
+    answer: "Reply 'yes' or 'no'."
+    blocks: []
 ```
 
 ## 3. Format: what each field means
@@ -127,7 +151,15 @@ The parser must follow these rules exactly.
   is opened as a draft and is never merged. Such items are still taken, from the last lane only.
 - `lanes`: a list, read top to bottom. A lane with a lower `rank` is taken first. Within a lane, `items` are taken by
   ascending `rank`.
-- A lane with `blocked_by: core` means: skip every item in it while any item in the `core` lane is `open` or `in progress`.
+- A lane with `blocked_by: core` means: every item in it is blocked by the first open item of the `core` lane, in rank
+  order. The queue page shows that item as the blocker.
+- `items[].blocked_by` is required on every item with `status: blocked`. It is one of: `"#N"` (a GitHub issue),
+  a path under `docs/` (a task), `"lane: <id>"`, or `"needs_marcos: <id>"`. A blocked item with no `blocked_by` is a
+  format error, and the parser reports it.
+- `needs_marcos` is a top-level list. Each entry has `id`, `ask`, `answer` and `blocks` (the refs it stops). The queue
+  stops on an item only when that item is blocked by its `needs_marcos` id.
+- Queue rule: a queue stops on an item only when it is blocked by `needs_marcos` or by another ticket. When another
+  ticket blocks it, the queue moves to that blocker and works it (section 1, rule 11).
 - `items[].status` is one of `open`, `blocked`, `done`. Only `open` items are taken. Hub changes this field.
 - `items[].ref` is a path under `docs/` (for example `tasks/marccent-theme/014-vanilla-forms.md`). The task file's own
   `Status:` line is the source; if the two disagree, the file wins and the parser reports the mismatch.
@@ -137,6 +169,19 @@ The parser must follow these rules exactly.
 - The `post-freeze` lane is the last lane. Its items are taken only when every lane above has no eligible item. Its
   `merge_gate: after-unfreeze` means: draft PR, no merge until `freeze` is `released`.
 - Every value is a plain scalar: numbers, `null`, `open`, `blocked`, or a quoted string. No anchors, no multi-line strings.
+
+## 3b. The queue page: what Marcos sees
+
+The queue page is built from the YAML block. It shows, top to bottom:
+
+1. **Needs Marcos.** One card per `needs_marcos` entry, with its `ask`, its `answer` (how to reply), and each `blocks`
+   ref as a link. This section is first on the page and is shown even when it is empty ("Nothing needs you").
+2. **Queue.** One row per item, in lane and rank order. Each row shows the ref as a link, its `status`, and its
+   `blocked_by`:
+   - a blocked row shows **Blocked by #N** (or the task path, or "Needs Marcos: <id>"), as a link;
+   - a row blocked by another ticket links to that ticket's row, so Marcos can follow the chain to the first ticket
+     with no blocker.
+3. **Post-freeze.** The `post-freeze` lane, shown last, marked "after the 1.0.0 release" for merges.
 
 ## 4. Open questions for Marcos (to confirm, not blocking)
 
