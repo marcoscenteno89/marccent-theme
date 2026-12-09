@@ -1,10 +1,10 @@
 # Task 004: move the marccent-theme pin from a commit to the rc.28 tag (after the tag exists)
-Status: blocked
+Status: open
 Repo: marccent-blocks
 Issue: marccent-theme#503 (the consumers of dist/)
 Branch base: master
 Give to: Code in marccent-blocks
-Blocked by: task 049 (rc.28) and Marcos's `v1.0.0-rc.28` tag. Start only when `git ls-remote --tags origin v1.0.0-rc.28` prints a line.
+Blocked by: none (tag v1.0.0-rc.28 is on 5970b98 and its release asset is attached; unblocked 2026-12-09)
 
 ## Why
 
