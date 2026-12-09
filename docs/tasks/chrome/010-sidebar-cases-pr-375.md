@@ -44,3 +44,7 @@ Goal: check that the two sidebar cases render on the cases page with their brand
 ## Report to
 
 Marcos. Always.
+
+## Record (2026-12-08)
+
+Marcos does not remember a Chrome PASS for this PR. Its PR merged without the Chrome gate (PRODUCT-LINE.md Decisions, 2026-12-08).
