@@ -93,6 +93,16 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Hub's plan is a task for Code, written so Code can follow it without asking: numbered steps, exact file names, exact checks, and what "done" looks like.
 - Hub's verification of Code's work is a written check against the task, `PRODUCT-LINE.md`, `WORKING.md` and the code. Hub names the check it ran and what it printed.
 
+### Chat rules for Hub (Marcos, 2026-12-02 and 2026-12-08)
+
+These were given in project chat and kept in project memory. They are moved here so that the process files can link to them. Moving them into this file is a rule change: it needs Marcos's OK (gate item 6).
+
+1. Every command goes in its own message, in a code block only. The explanation goes in a separate message.
+2. Paste the full exact text Marcos must give, with real values (task path, head SHA, URL). Never "same as before" and never a placeholder.
+3. Keep chat replies short. Explain a doc's goal in one or two lines.
+4. Before Chrome runs, Hub says "confirmed, run on <head>", or updates the task file to the head that is running. Chrome refuses a task whose file names a different head.
+5. Never stall on Marcos: save, write the todo, move on (see "Progress: never stall on Marcos").
+
 ## Rules for Chrome specifically
 
 - Chrome never changes code. Chrome does not install, switch or update a plugin or theme on wp.localhost.
