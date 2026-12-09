@@ -20,6 +20,7 @@ import { setupCounter, setupStopwatch } from './counter';
 import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
+import { compare } from './compare';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 
@@ -369,6 +370,9 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+
+// Compare (components/ui/compare.js): the range input moves the divide; the behavior is core/compare.js.
+define('compare', compare);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
