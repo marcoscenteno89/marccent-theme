@@ -225,3 +225,18 @@ Give to: Marcos (confirm pricing and exports before any site uses Paper).
 - **To QA:** the list of pages, the widths and modes to test, and the contrast pairs checked.
 - **To the Content writer:** the image list with sizes and the text lengths the layouts allow (for example, a heading that must fit one line on mobile).
 - **To the SEO role:** the heading structure per page (one `h1`, its `h2` parts).
+
+## Tools
+
+The tools this role uses. The full table with cost and status is [TOOLS.md](TOOLS.md). Section 7 above has the detail on Paper.
+
+| Tool | What the designer uses it for | Cost | Status |
+|---|---|---|---|
+| Theme tokens in `styles/tokens/` (marccent-theme) | The only source of colours, sizes and fonts. Read them; never write new values | Free (in the repo) | In use |
+| `npm run cases` | See each component and its options before drawing a layout | Free | In use |
+| Paper (paper.design) | Optional: draft a page on a canvas. A draft is reference only | To confirm | Option, not decided. Tested by Marcos through its MCP connector |
+| Figma | Mentioned only as Paper's import guide. Not used by the team | To confirm | Not in use |
+
+Rules for this role's tools:
+- A Paper export is never pasted into a site (section 7, rule 1).
+- Confirm Paper's pricing and export limits before any site uses it (section 9).
