@@ -4,6 +4,8 @@ Repo: marccent-theme (the runner is in ~/app/tools/loop on Marcos's computer, no
 Issue: none yet (Hub opens one if Marcos wants it tracked)
 Branch base: master
 Give to: Marcos (the runner is his; Code is not asked to change it unless Marcos says so)
+Blocked by: #682 (the queue rule and header fields in docs/AGENTS.md and docs/tasks/README.md; the runner follows that rule)
+Needs Marcos: set up the runner on your computer (ticket-driven loop, the status table path, and lane count N in ~/app/tools/loop/config), then say yes to auto-merge or no. Until you answer, the runner never merges.
 
 ## Why
 
@@ -80,6 +82,16 @@ File: `docs/tasks/pr-maintenance/status.md` in marccent-theme, written by the ru
     | item (issue or PR) | repo | agent | started | result | new head |
 
 `result` is one of: `started`, `PR opened #N`, `CONFLICT`, `FAILED: <step>`, `done`, `skipped: <reason>`.
+
+
+## Queue rule (Marcos, 2026-12-09: "this is a fucking rule")
+
+The only reasons the queue stops are: it needs something from Marcos, or a different ticket blocks the work.
+
+- A blocked ticket: the runner starts the blocking ticket instead (read `Blocked by: #N` in the header). It never idles while a blocker is workable.
+- A ticket that needs Marcos: its header says `Needs Marcos: <the exact question or action>`. The runner writes it to the NEEDS-MARCOS list in `docs/tasks/pr-maintenance/status.md` (and to the queue page): ticket, exact ask, how to answer.
+- The runner stops only when every remaining ticket is needs-Marcos or blocked by one that is. The NEEDS-MARCOS list is then the whole report.
+- The runner regenerates `docs/tasks/FIELDS-AUDIT.md` each cycle, so every open task file has both header lines.
 
 ## Auto-merge
 
