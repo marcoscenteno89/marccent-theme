@@ -363,3 +363,17 @@ The process, once a site is bilingual:
 - It does not choose the topic of a page (SEO), the look (designer), the build or the entry into WordPress (developer, with the decision in section 16), the tests (QA), or the server (devops).
 - It does not write code, CSS, or a copied component. A copy that needs a new block or a setting is a `ticket` or `after 1.0` issue in marccent-theme, never a workaround in the text.
 - It does not publish. Publishing a page is the developer's step after QA.
+
+## Tools
+
+The tools this role uses. The full table with cost and status is [TOOLS.md](TOOLS.md).
+
+| Tool | What the writer uses it for | Cost | Status |
+|---|---|---|---|
+| WordPress block editor | Entering the copy, headings and alt text (section 10) | Free (part of WordPress) | In use on the wp stack |
+| Rank Math | The title and description fields, with the limits in this file (section 13) | Free core | In use on the wp stack |
+| `wc -m` (shell) | Counts characters for the title, description and alt text checks. Counts characters, not bytes | Free (standard on Linux and WSL) | In use |
+| Google Search Console | The search terms people use, from SEO's list (section 1) | Free | Used by SEO; the writer reads the list |
+
+Rules for this role's tools:
+- Use the length commands in section 13 and write the number in the review file.

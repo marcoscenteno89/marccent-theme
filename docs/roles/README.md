@@ -67,6 +67,8 @@ The full plan is [../processes/new-site-launch.md](../processes/new-site-launch.
 
 ## Relation to existing docs
 
+- **[TOOLS.md](TOOLS.md)** lists every tool each role uses, with its job, cost and status. Each role file has a Tools section with the same rows.
+
 - **[SITE-BUILD.md](../SITE-BUILD.md)** is the site checklist (layout, accessibility, performance, consent, forms, search, content, errors, security, analytics, hosting, launch). The Developer, SEO, QA and Devops files link to its sections and do not repeat them.
 - **PR #231** was closed. Its content is in SITE-BUILD.md sections 11 to 14 (decided by Marcos, 2026-11-30).
 - **The site template** (`wp/new-site-template`) is the starting point for every WordPress site. Its move into `docs/` is issue #241, in the 1.0 milestone.
