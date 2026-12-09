@@ -25,25 +25,19 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 
 ## Steps
 
-1. Open http://localhost:4321/#sliderPager. Find the case "three slides, a pager under them". Write down the pager's controls (how many, and their labels) and the slides shown.
+1. Open http://localhost:4321/#sliderPager. Find the case "three slides, a pager under them". Write down the controls around the slides: the Previous and Next buttons, and the count text between them (for example "1 / 3"). Write down what you see, exactly.
 2. Do not click the pager to judge movement: at the Chrome window width the slides may fit, so a click may show no change, and that is not a fail.
 3. Open the console, reload the page, and write down any error.
 
 ## Pass when
 
-1. The pager is shown, with one control per slide, and each control is labelled.
+1. Two buttons are shown, labelled "Previous slide" and "Next slide", with a count text between them (the count is written down; a count of "1 / 3" on the first load is expected, because the case has three slides).
 2. No page error on reload (a favicon 404 does not count).
 
 ## Fail when
 
-1. The pager is missing, or has a different count of controls than the case shows slides.
+1. A button is missing, or the count text is missing.
 2. A page error on reload.
-
-## Not known
-
-- Whether a pager click moves the slide at the Chrome window width (not checkable here, and not covered by a test on this head yet).
-- Which head the cases server is serving: Marcos confirms it by his command (see Install), because the page shows no commit footer on this head.
-- Chrome cannot resize the window or change the colour scheme: those are Playwright's (375, 768, 1280 px; light and dark).
 
 ## Report to
 
