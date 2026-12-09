@@ -5,7 +5,7 @@ Issue: none yet (Hub opens one when Marcos answers the decisions below)
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none
-Needs Marcos: decide D1 to D6 below (each is a yes or no, or a name). Renames and removals of existing class names need his OK (AGENTS.md rule 11).
+Needs Marcos: decide D2 to D6 below (D1 is closed: keep). Renames and removals of existing class names need his OK (AGENTS.md rule 11).
 
 ## Why this task exists
 
@@ -17,8 +17,8 @@ The search is a read-only check. Nothing in this task changes a file until Marco
 
 | # | file:line | current name | what it is | proposed |
 |---|---|---|---|---|
-| 1 | `styles/utilities.css:71` | `.pill` (`border-radius: 100vmax`) | a border-radius helper: rounds the two ends of a box, sets no size and clips nothing. NOT a duplicate of `.shape-pill` (line 342: `aspect-ratio: 5 / 2`, `border-radius: 100vmax`, `overflow: clip`). Read 2026-12-09 | D1 |
-| 2 | `styles/utilities.css:72` | `.circle` (`border-radius: 50%`) | a border-radius helper: rounds the corners to a circle, keeps the box's own size, border and shadow. NOT a duplicate of `.shape-circle` (line 312: `clip-path: circle(50%)`, which also cuts borders and shadows, and forces a square box via line 311). Read 2026-12-09 | D1 |
+| 1 | `styles/utilities.css:71` | `.pill` (`border-radius: 100vmax`) | a border-radius helper: rounds the two ends of a box, sets no size and clips nothing. NOT a duplicate of `.shape-pill` (line 342: `aspect-ratio: 5 / 2`, `border-radius: 100vmax`, `overflow: clip`). Read 2026-12-09 | D1: keep |
+| 2 | `styles/utilities.css:72` | `.circle` (`border-radius: 50%`) | a border-radius helper: rounds the corners to a circle, keeps the box's own size, border and shadow. NOT a duplicate of `.shape-circle` (line 312: `clip-path: circle(50%)`, which also cuts borders and shadows, and forces a square box via line 311). Read 2026-12-09 | D1: keep |
 | 3 | `components/ui/compare.js:35,36,40`, `components/ui/tag-input.js:68,70`, `components/visuals/effects.js:138,140,176`, `components/theme/palette-cards.js:80` | `pill` and `circle` classes in JSX | the uses of rows 1 and 2. `core/orbit.js:42` also finds the orbit pointer by `:scope > .circle`, so a rename there moves that selector too | move with D1 |
 | 4 | `styles/components/modal.css:33` | `.modal.ticket` (notched edge, `--notch`) | a shape drawn by a component's own class; `markup/settings.json` also has a Card variant `"ticket"` | a `shape-ticket` on the modal's own box, or the variant name stays and its shape is `shape-ticket` (D2) |
 | 5 | `styles/designs.css:185,188`, `styles/designs/cyberpunk.css:13,16`, `styles/themes/cyberpunk.css:24,27` | `clip-path: polygon(...)` on `.btn` (cut corners, 1rem or .5rem) | a cut-corner shape set by a design theme, with its own size | `shape-bevel` (20% cut) is close but not the same size: a token and `shape-bevel`, or the design keeps it (D3) |
@@ -32,7 +32,7 @@ Full names: all 39 `.shape-*` classes are full names. None is abbreviated. `hex`
 
 ## Decisions for Marcos (Needs Marcos above)
 
-- **D1** (corrected 2026-12-09): `.pill` and `.circle` are border-radius helpers, not duplicates of `shape-pill` and `shape-circle` (the code differs: see rows 1 and 2). Options: (a) keep both names as they are, as radius helpers, with no change; (b) rename them to the round family (`round-pill`, `round-circle`) and keep their behavior, with the uses and the `core/orbit.js:42` selector renamed in the same PR; (c) convert their uses to `shape-pill` and `shape-circle` anyway: this changes the look of the chips, tags and the orbit button (the 5:2 box, the clipping and the cut shadow), so each use needs a Chrome check. Recommendation: (a) or (b). A radius helper is not a shape, so it is outside rule 12.
+- **D1: closed, keep (Marcos, 2026-12-09: \"a. keep them all\").** `.pill`, `.circle` and `.round` stay as they are. They are border-radius helpers, not shapes, and not duplicates of `shape-pill` or `shape-circle` (the code differs: see rows 1 and 2). No change under D1. Rows 1, 2 and 3 are closed with it.
 - **D2**: Modal `.ticket` and Card's variant `"ticket"`: keep the variant name and give the box `shape-ticket`?
 - **D3**: the design cut corners on `.btn`: keep them in the design (the theme's taste), or a token plus `shape-bevel`?
 - **D4**: component circles (#6, #7): move them to `shape-circle` / `shape-semicircle` in the markup (a change every adapter feels), or keep them in component CSS as the component's own drawing?
