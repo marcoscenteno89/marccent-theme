@@ -83,10 +83,10 @@ lanes:
     blocked_by: core            # every adapter item waits while a core item above is open
     items:
       - {rank: 1, repo: marccent-blocks, ref: "tasks/marccent-blocks/001-widgets-t018-on-next-tag.md", status: open, note: "needs the next theme tag"}
-      - {rank: 2, repo: marccent-blocks, ref: "tasks/marccent-blocks/002-settings-check-in-ci.md", status: blocked}
-      - {rank: 3, repo: marccent-blocks, ref: "tasks/marccent-blocks/003-orbit-clock-solar-to-patterns.md", status: blocked, note: "after theme #349 is released"}
-      - {rank: 4, repo: marccent-content, ref: "tasks/marccent-content/001-content-61-editor-preview.md", status: blocked}
-      - {rank: 5, repo: marccent-content, ref: "tasks/marccent-content/004-wp-env-e2e-baseline.md", status: blocked}
+      - {rank: 2, repo: marccent-blocks, ref: "tasks/marccent-blocks/002-settings-check-in-ci.md", status: blocked, blocked_by: "lane: core"}
+      - {rank: 3, repo: marccent-blocks, ref: "tasks/marccent-blocks/003-orbit-clock-solar-to-patterns.md", status: blocked, blocked_by: "#349", note: "after theme #349 is released"}
+      - {rank: 4, repo: marccent-content, ref: "tasks/marccent-content/001-content-61-editor-preview.md", status: blocked, blocked_by: "lane: core"}
+      - {rank: 5, repo: marccent-content, ref: "tasks/marccent-content/004-wp-env-e2e-baseline.md", status: blocked, blocked_by: "lane: core"}
       - {rank: 6, repo: marccent-kits, ref: "tasks/marccent-kits/001-pin-theme-tag.md", status: open, note: "needs a theme tag"}
       - {rank: 7, repo: marccent-patterns, ref: "tasks/marccent-patterns/001-pin-theme-tag.md", status: open, note: "needs a theme tag"}
   - id: sites
