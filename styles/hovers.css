@@ -608,3 +608,19 @@
   .hover-tilt.hover-tilt:hover { transform: none; }
   .hover-magnet.hover-magnet:hover { translate: none; }
 }
+
+/* HEX FLIP: a honeycomb (HexFlip, components/widgets/layout.js) turns over on hover or keyboard focus, front to back.
+   Pure CSS, so it works on the static cases page: the element is the turn, its two faces share one cell, and the back
+   face is turned half way round so it faces the visitor once the element has turned. */
+[data-component="hex-flip"] {
+  transform-style: preserve-3d;
+  transform: perspective(40rem) rotateY(0deg);
+  transition: transform var(--duration-slow) ease-in-out;
+  cursor: pointer;
+}
+[data-component="hex-flip"] > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+[data-component="hex-flip"] > :last-child { transform: rotateY(180deg); }
+[data-component="hex-flip"]:is(:hover, :focus-visible) { transform: perspective(40rem) rotateY(180deg); }
