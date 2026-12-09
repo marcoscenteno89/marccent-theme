@@ -84,8 +84,9 @@ for (const config of CONFIGS) {
         await expect(count).toHaveText(`${i} / ${total}`);
       }
       await expect.poll(lastInside).toBe(true);
-      await root.locator('[data-name="next"]').click();
       await expect(count).toHaveText(`${total} / ${total}`);
+      await expect(root.locator('[data-name="next"]')).toBeDisabled();
+      await expect(root.locator('[data-name="next"]')).toHaveClass(/opacity-25/);
       await expect.poll(lastInside).toBe(true);
       for (let i = total - 1; i >= 1; i--) {
         await root.locator('[data-name="prev"]').click();

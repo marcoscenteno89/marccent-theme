@@ -19,6 +19,15 @@ test('slider pager: Previous is disabled and faded at the first slide, Next at t
     slider.style.width = '600px';
   });
   await expect.poll(async () => Number((await count.textContent()).split('/')[1])).toBeGreaterThan(1);
+  // Swiper learns the width asynchronously: wait until the pager's total is Swiper's position count, then read it.
+  await expect.poll(async () => Number((await count.textContent()).split('/')[1])
+    === await pager.evaluate((p) => p.previousElementSibling.swiper.snapGrid.length)).toBe(true);
+  // The total must be the same over two reads a moment apart (Swiper can still be re-measuring), and above one.
+  await expect.poll(async () => {
+    const before = Number((await count.textContent()).split('/')[1]);
+    await page.waitForTimeout(300);
+    return before > 1 && before === Number((await count.textContent()).split('/')[1]);
+  }).toBe(true);
   const total = Number((await count.textContent()).split('/')[1]);
 
   // (a) At the first slide: Previous is disabled and faded, Next is enabled and not faded.
