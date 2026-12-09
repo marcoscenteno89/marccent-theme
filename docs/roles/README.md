@@ -1,6 +1,6 @@
 # Roles: the jobs in a Marccent web agency
 
-**Summary:** This is the index of every role that builds, launches and sells a Marccent site. Each role has one file; the file says what the role owns, what it needs, and what it hands to the next role. The launch steps for one new site are in [../plans/new-site-launch.md](../plans/new-site-launch.md).
+**Summary:** This is the index of every role that builds, launches and sells a Marccent site. Each role has one file; the file says what the role owns, what it needs, and what it hands to the next role. The launch steps for one new site are in [../processes/new-site-launch.md](../processes/new-site-launch.md).
 
 Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). These files tell Claude, and the people working with it, how each job is done, so a new site or a remake follows the same steps.
 
@@ -51,7 +51,7 @@ The order follows the core-first rule (AGENTS.md, "work flows downstream"). If a
 
 ## Plan for a new site
 
-The full plan is [../plans/new-site-launch.md](../plans/new-site-launch.md). In short:
+The full plan is [../processes/new-site-launch.md](../processes/new-site-launch.md). In short:
 
 1. Business admin fills the intake for the site (Marcos gives the facts).
 2. Designer, content writer and SEO work in parallel from the intake.
@@ -66,6 +66,8 @@ The full plan is [../plans/new-site-launch.md](../plans/new-site-launch.md). In 
 - **Role names.** "business-admin" is a working name. Marcos can rename it.
 
 ## Relation to existing docs
+
+- **[TOOLS.md](TOOLS.md)** lists every tool each role uses, with its job, cost and status. Each role file has a Tools section with the same rows.
 
 - **[SITE-BUILD.md](../SITE-BUILD.md)** is the site checklist (layout, accessibility, performance, consent, forms, search, content, errors, security, analytics, hosting, launch). The Developer, SEO, QA and Devops files link to its sections and do not repeat them.
 - **PR #231** was closed. Its content is in SITE-BUILD.md sections 11 to 14 (decided by Marcos, 2026-11-30).
