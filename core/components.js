@@ -22,6 +22,7 @@ import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { connectPager } from './pager';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -158,33 +159,16 @@ const startCarousel = (root, Swiper, { A11y }) => {
     slidesPerView: 'auto',
     spaceBetween: 24,
     a11y: { containerMessage: 'Carousel' },
+    watchSlidesProgress: true, // marks the slides in view (.swiper-slide-visible), which the pager's inert rule reads
   });
-  // With slidesPerView 'auto' the track can stop short of the last slide (its last position is the track's end), and Swiper's
-  // active slide stays on the slide at the left edge there. So the pager counts positions (snaps), not slides, and Next and
-  // Previous step one position at a time. Each slide is one position here (slidesPerGroup 1).
-  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
-  swiper.on('snapIndexChange', show);
-  swiper.on('slideChange', show);
-  swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
-  show();
-  const onPrev = () => swiper.slideTo(Math.max(swiper.snapIndex - 1, 0));
-  const onNext = () => swiper.slideTo(Math.min(swiper.snapIndex + 1, swiper.snapGrid.length - 1));
-  // The arrow keys, while the carousel is on screen (the same test Swiper's Keyboard module made).
-  const onKey = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const box = container.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
-    (e.key === 'ArrowRight' ? onNext : onPrev)();
-  };
-  const prev = pager?.querySelector('[data-name="prev"]');
-  const next = pager?.querySelector('[data-name="next"]');
-  prev?.addEventListener('click', onPrev);
-  next?.addEventListener('click', onNext);
-  window.addEventListener('keydown', onKey);
+  // The pager: the positions count, Next and Previous, the arrow keys and the inert rule (core/pager.js).
+  const disconnect = connectPager(swiper, {
+    count,
+    prev: pager?.querySelector('[data-name="prev"]'),
+    next: pager?.querySelector('[data-name="next"]'),
+  });
   return () => {
-    prev?.removeEventListener('click', onPrev);
-    next?.removeEventListener('click', onNext);
-    window.removeEventListener('keydown', onKey);
+    disconnect();
     swiper.destroy(true, true);
   };
 };
