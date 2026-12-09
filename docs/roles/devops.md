@@ -321,6 +321,7 @@ If any step fails: stop, do not continue, and run the rollback (section 13).
 
 - The target design (one VPS, one PHP-FPM container per site, shared MariaDB, Cloudflare in front, hardening checks) is in [devops/hosting-and-site-move.md](../devops/hosting-and-site-move.md), sections 1 to 5.
 - Moving a site out (customer leaves): the standard WordPress package, the R2 return-to-local pre-move script, and the DNS cutover are in that file, section 6. The `site export` script spec is section 7, and the acceptance test that must pass before any real move is section 10.
+- Initial server setup and the commands to install a new site: [devops/server-setup-and-new-site.md](../devops/server-setup-and-new-site.md).
 - Devops never moves a site without the acceptance test on record (that file, section 10).
 - Open conflicts with this file's section 8 (minor core auto-updates) and with hosting-options.md are listed in that file, section 12.
 

@@ -4,7 +4,9 @@ Status: process (docs only, 2026-12-09). This describes a target design and a mo
 
 **Summary.** Marcos's direction (2026-12-09): run the sites on one Debian VPS with the existing `wp` Docker and Caddy stack, behind Cloudflare, one PHP-FPM container per site and one shared MariaDB. Images either stay in local uploads (path A, the simpler fallback) or go to Cloudflare R2 (path B, Marcos's chosen direction, to confirm). Before any site leaves the server, a pre-move script returns R2 media to local uploads and fixes the URLs, and the site is handed over as a standard WordPress package.
 
-**Give to: Marcos** for every open decision in section 12. Give to: Code in marccent-theme or a new tools repo for the `site export` script (section 7), once the decision in section 12 is made.
+**Give to: Marcos** for every open decision in section 12. Server setup from zero and the commands to install a new site are in [server-setup-and-new-site.md](server-setup-and-new-site.md).
+
+Give to: Code in marccent-theme or a new tools repo for the `site export` script (section 7), once the decision in section 12 is made.
 
 ---
 
