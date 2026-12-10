@@ -707,6 +707,12 @@
       }
     },
     {
+      "case": "a date line (a second Clock with a date format)",
+      "fields": {
+        "format": "dddd, MMMM D"
+      }
+    },
+    {
       "case": "the analog face",
       "fields": {
         "face": "analog",

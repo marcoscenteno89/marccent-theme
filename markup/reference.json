@@ -755,6 +755,13 @@
       "html": "<time data-component=\"clock\" class=\"nums-tabular text-nowrap\"> </time>"
     },
     {
+      "case": "a date line (a second Clock with a date format)",
+      "fields": {
+        "format": "dddd, MMMM D"
+      },
+      "html": "<time data-component=\"clock\" data-format=\"dddd, MMMM D\" class=\"nums-tabular text-nowrap\"> </time>"
+    },
+    {
       "case": "the analog face",
       "fields": {
         "face": "analog",
