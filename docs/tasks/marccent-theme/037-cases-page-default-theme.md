@@ -1,5 +1,5 @@
 # Task 037: the cases page renders theme-dependent components with a default theme (no loading spinners)
-Status: open
+Status: in progress
 Repo: marccent-theme
 Issue: #586 (and #484, which this closes if it is the same bug)
 Branch base: master
