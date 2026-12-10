@@ -76,7 +76,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Open VS Code on **one repo** per session. The repo is the one named in the task.
 - Before a change: read `docs/WORKING.md`, `CLAUDE.md` in that repo, and the issue.
 - Use a new branch for each change. Never commit to `main` or `master`.
-- Run the repo's checks before every push. In marccent-theme: `npm test`, then `npm run build`, then confirm `dist/` has no changes it did not expect (CI fails if `dist/` is out of date).
+- Run the repo's checks before every push. In marccent-theme: `npm test` (it builds `dist/` first). Do not commit `dist/`: it is not in git, and CI builds it (`docs/RELEASES.md`, "Build output").
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
 - **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.
@@ -93,6 +93,16 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Hub's plan is a task for Code, written so Code can follow it without asking: numbered steps, exact file names, exact checks, and what "done" looks like.
 - Hub's verification of Code's work is a written check against the task, `PRODUCT-LINE.md`, `WORKING.md` and the code. Hub names the check it ran and what it printed.
 
+### Chat rules for Hub (Marcos, 2026-12-02 and 2026-12-08)
+
+These were given in project chat and kept in project memory. They are moved here so that the process files can link to them. Moving them into this file is a rule change: it needs Marcos's OK (gate item 6).
+
+1. Every command goes in its own message, in a code block only. The explanation goes in a separate message.
+2. Paste the full exact text Marcos must give, with real values (task path, head SHA, URL). Never "same as before" and never a placeholder.
+3. Keep chat replies short. Explain a doc's goal in one or two lines.
+4. Before Chrome runs, Hub says "confirmed, run on <head>", or updates the task file to the head that is running. Chrome refuses a task whose file names a different head.
+5. Never stall on Marcos: save, write the todo, move on (see "Progress: never stall on Marcos").
+
 ## Rules for Chrome specifically
 
 - Chrome never changes code. Chrome does not install, switch or update a plugin or theme on wp.localhost.
@@ -102,7 +112,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 
 ## Releases
 
-Master is the default branch; production is a semver tag. Hub cuts tags, Code prepares release PRs, nothing is production from a branch. The rules and the hotfix flow are in [RELEASES.md](RELEASES.md).
+Master is the default branch; production is a semver tag. Marcos cuts tags, Hub merges release PRs, Code prepares them, nothing is production from a branch. The rules and the hotfix flow are in [RELEASES.md](RELEASES.md).
 
 ## Read the docs first, and the tasks channel
 
@@ -127,9 +137,63 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
 
+### Duplicates in code: read the code first (Marcos, 2026-12-09)
+
+Marcos's rule, for every instance (Hub, Code, Chrome, every thread): **read the code before you call anything a duplicate.** A name that looks the same is not a duplicate.
+
+Before you write "duplicate" about two classes, functions, components, or files:
+
+1. Open both, at their exact file and line (`file:line`).
+2. Compare what each one does: the properties (or the logic), the behavior (what a user sees or what a function returns), and the uses (where each one is used, by `git grep`).
+3. Show the two code blocks side by side in the note, and say plainly where they differ. If they differ, they are not duplicates, whatever their names say.
+4. Only when the code is the same in effect, call it a duplicate, and name what is the same.
+
+Example (2026-12-09): `.pill` and `.circle` in `styles/utilities.css` looked like the duplicates of `.shape-pill` and `.shape-circle`. They are not: `.pill` only rounds the ends (`border-radius: 100vmax`), while `.shape-pill` also sets a 5:2 box and clips its children (`overflow: clip`). `.circle` only rounds the corners, while `.shape-circle` cuts the shape with `clip-path`, which also cuts borders and shadows. Both pairs look the same by name and differ in effect.
+
+This applies to duplicate PRs too: the duplicate rule (above) compares the code in the two PRs, not their titles.
+
+### Duplicate PRs: keep the original (Marcos, 2026-12-09)
+
+Marcos made this rule on 2026-12-09, in the project chat ("keep originals but add specifics if the new one has something the original does not", and "that is a rule, so write it down in rule"). It is a rule for every instance.
+
+When two PRs do the same job:
+
+1. Keep the original: the PR that already has review or a Chrome PASS. Close the newer one with a comment that links the original.
+2. Before closing the newer one, compare the two on the source files only, with `git diff <original-head> <newer-head> -- . ':!dist' ':!docs'`, and write the result in the close comment.
+3. If the newer PR has anything the original lacks (code, tests, cases, docs), write a task file in `docs/tasks/<repo>/` for the original PR, with explicit steps: the files, what to carry over, and the branch to start from. Do not copy the newer PR into the original by hand.
+4. If the comparison finds nothing, say so in one line in the close comment.
+
+### The queue never stops on work it can do (Marcos, 2026-12-09: "this is a fucking rule")
+
+The only reasons a queue stops are these:
+
+1. It needs something from Marcos.
+2. A different ticket blocks the work.
+
+When a ticket is blocked by another ticket, the queue moves to the blocking ticket and starts it. A ticket says which ticket blocks it, in its header line `Blocked by: #N` (or `Blocked by: none`). Never idle while a blocker is workable.
+
+When a ticket needs Marcos, it says so in its header line `Needs Marcos: <the exact question or action>` (or `Needs Marcos: none`). Marcos must see these on the queue page, so the runner writes each one as a row in the NEEDS-MARCOS list (ticket, exact ask, how to answer).
+
+The queue stops only when every remaining ticket is either needs-Marcos or blocked by one that is. Then the NEEDS-MARCOS list is the whole report.
+
+Every task file and every ticket carries both header lines. `docs/tasks/FIELDS-AUDIT.md` lists the open task files that do not yet have them.
+
+### Speed-ups (Marcos, 2026-12-08)
+
+Marcos approved these four changes to how PRs move, on 2026-12-08. They change item 3 above only where stated.
+
+1. **Stop committing `dist/`.** `dist/` is built by CI and attached to each release (task 031, `docs/RELEASES.md`). Code never commits `dist/`. Most merge conflicts came from it.
+2. **Chrome rerun waived after a master merge.** A Chrome PASS on a head still holds for a later head of the same PR, when all of these are true:
+   - the only change to the PR is a merge of `master` into its branch, with no other commit;
+   - the PR's own diff against `master` is identical before and after the merge: the same file list, and each file's patch text is the same (Hub compares the `gh api repos/<repo>/pulls/<N>/files` output before and after, and writes both results in the merge note);
+   - `e2e` and `check` are green on the new head.
+   Hub writes the waiver in the PR and in the task file for the check. Any other new commit voids the PASS. This waiver does not apply to a PR whose diff changed, or to a rule change.
+3. **Chrome last.** Chrome runs only on the final head, right before the merge, in the order the PRs will merge. A PR is not updated again after its Chrome PASS (a PASS covers one head, so a later update voids it).
+4. **Fewer PRs open at once.** Each open PR costs one update for every merge ahead of it. Code keeps the number of open PRs small: one open PR per task, and a new task waits for the PR it depends on to merge.
+
 After a merge, Hub runs the downstream steps for the change (see "Downstream" below) in the same round.
 
-**Hub cuts the tag.** When a merge is a release (see `docs/RELEASES.md`), Hub also cuts the tag on `master` after the gate and the downstream check pass. Code never tags.
+**Marcos cuts the tag** (decided 2026-12-01). When a merge is a release (see `docs/RELEASES.md`), Hub tells Marcos the merge commit after the gate and the downstream check pass, and Marcos cuts the tag. Code never tags.
 
 ## Downstream: a change reaches every project that uses it
 
@@ -191,8 +255,8 @@ When an agent slot is waiting or idle, it may take work from issues due after th
 
 1. **In-freeze core work comes first.** Any eligible core task (a `bug`, `ticket` or freeze-scope issue in the 1.0 milestone, with no open PR on it) is always given to a slot before after-freeze work.
 2. **Only when no eligible core task remains.** After-freeze work is in marccent-theme (the core) only. Adapters, sites and kits wait for the release.
-3. **Documentation first.** After-freeze work starts with docs: a plan, a design, or a todo in `docs/todo/`. Draft code comes after the docs are merged. Docs PRs follow the docs exception (this file, "The docs exception").
-4. **Draft code is a draft PR** on a branch, labeled `after freeze`. It is never merged before the unfreeze (1.0 released). At the unfreeze, the branch is rebased on master, then the gate applies as usual.
+3. **Any kind of work, lowest priority.** After-freeze work may be code, docs, a plan or a design. It is the lowest-priority lane: an agent takes it only when no in-freeze work is eligible (`docs/PRIORITY.md`, the `post-freeze` lane). Docs PRs follow the docs exception (this file, "The docs exception").
+4. **A PR for after-freeze work is a draft**, opened on a branch and labeled `after freeze`. It is never merged before the unfreeze (1.0 released). At the unfreeze, the branch is rebased on master, then the gate applies as usual.
 5. **Never downstream of open core.** An after-freeze item that depends on an open core task (PRODUCT-LINE.md section 4.4, core first) waits until that task is merged.
 6. **Roadblock: save and move.** If an agent hits a roadblock, it saves its work (a commit and push to its branch, or a note on the issue) and moves to another task. It does not stall. This is the same rule as "never stall" (#292, #317).
 7. **Unfreeze task opens: save and go back.** When an in-freeze task opens up, the agent saves its post-freeze work the same way (rule 6), and goes back to the in-freeze task.
@@ -203,7 +267,6 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 
 ## Open questions for Marcos (not settled by these rules)
 
-1. **Which projects are active?** Working answer (Hub's, from project memory of Marcos's 2026-11-10 decision; Marcos may override): **only marccent-theme and the WordPress side are active**: marccent-wp, marccent-blocks and marccent-content, with marccent-patterns and marccent-kits as they feed the WordPress site. django-marccent, marccent.com and the HTML site wait. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
-   The lines that disagree with this are: `docs/WORKING.md` rule 9 (says only wp and marccent-theme), `docs/PRODUCT-LINE.md` section 3.5 (says only marccent.com and the wp site), and `docs/projects.json` (marks patterns and kits active, and lists marccent.com and django by stage). Marcos decides whether to align them; until he does, this paragraph is the working rule.
+1. **Which projects are active?** Answer: **only the core is active** (`docs/WORKING.md` rule 9, `docs/PRODUCT-LINE.md` section 3.5, 2026-11-13). The active ones are marccent-theme (core), the WordPress adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django-marccent are frozen, and so is marccent.com. `docs/projects.json` `stage` agrees with this list. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
 2. **Can Hub and threads create issues?** Working answer: yes, when Marcos asks. Issues are not code (see "The docs exception" above).
 3. **The WSL workspace.** Working answer: only the Ubuntu distro was removed on 2026-11-19. The repos live in Debian WSL under `~/app`, and `~/app/wp` holds the WordPress submodules. Marcos to confirm if this is wrong.

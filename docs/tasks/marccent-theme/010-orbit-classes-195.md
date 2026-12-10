@@ -1,5 +1,5 @@
 # Task 010: Orbit's static inline styles to classes (#195)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #195 (decided: "fix all existing violations", from task 009)
 Branch base: master
@@ -30,3 +30,6 @@ Hub changes `Status:` to `open` when 012 is merged.
 - Orbit's case has no static inline declarations; only dynamic values remain inline.
 - The case renders the same at 375, 768 and 1280 px (cases page).
 - `npm test` passes.
+
+## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #295, merge 9058884.

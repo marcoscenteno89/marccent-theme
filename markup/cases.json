@@ -630,18 +630,18 @@
         "markers": [
           {
             "lat": 43.4917,
-            "lng": -112.0339,
+            "long": -112.0339,
             "title": "Idaho Falls"
           },
           {
             "lat": 43.6135,
-            "lng": -116.2034,
+            "long": -116.2034,
             "title": "Boise",
             "link": "https://maps.google.com/?q=Boise"
           },
           {
             "lat": 42.8713,
-            "lng": -112.4455,
+            "long": -112.4455,
             "title": "Pocatello"
           }
         ],
@@ -702,11 +702,41 @@
       }
     }
   ],
+  "sliderPager": [
+    {
+      "case": "in a bar",
+      "fields": {
+        "compact": false,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    },
+    {
+      "case": "compact",
+      "fields": {
+        "compact": true,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    }
+  ],
   "clock": [
     {
       "case": "the default format",
       "fields": {
         "format": "h:mm:ss A"
+      }
+    },
+    {
+      "case": "a date line (a second Clock with a date format)",
+      "fields": {
+        "format": "dddd, MMMM D"
       }
     },
     {
@@ -912,6 +942,22 @@
         "label": "Search",
         "content": "<input class=\"input\" aria-label=\"Search\">"
       }
+    },
+    {
+      "case": "a short text that fits beside the icon",
+      "fields": {
+        "icon": "circle-info",
+        "label": "About",
+        "content": "<span>Plain text</span>"
+      }
+    },
+    {
+      "case": "a long text that doesn't fit beside the icon",
+      "fields": {
+        "icon": "circle-info",
+        "label": "About this site",
+        "content": "<span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years, with the awards it has won, the partners it works with, the offices it keeps and the way it approaches every new project it takes on</span>"
+      }
     }
   ],
   "field": [
@@ -1000,6 +1046,36 @@
       }
     }
   ],
+  "layout": [
+    {
+      "case": "a team wall, three honeycombs a row",
+      "fields": {
+        "perRow": 3,
+        "people": [
+          { "front": "AH", "back": "Ava Hansen, Owner", "label": "Ava Hansen, Owner" },
+          { "front": "LO", "back": "Leo Ortiz, Designer", "label": "Leo Ortiz, Designer" },
+          { "front": "MK", "back": "Mina Kato, Developer", "label": "Mina Kato, Developer" },
+          { "front": "JR", "back": "Jules Reyes, Editor", "label": "Jules Reyes, Editor" },
+          { "front": "SP", "back": "Sam Park, Support", "label": "Sam Park, Support" }
+        ]
+      }
+    },
+    {
+      "case": "a flower: seven honeycombs at set positions",
+      "fields": {
+        "at": [ [ 0, 1 ], [ 0, 3 ], [ 1, 0 ], [ 1, 2 ], [ 1, 4 ], [ 2, 1 ], [ 2, 3 ] ],
+        "people": [
+          { "front": "AH", "back": "Ava Hansen, Owner", "label": "Ava Hansen, Owner" },
+          { "front": "LO", "back": "Leo Ortiz, Designer", "label": "Leo Ortiz, Designer" },
+          { "front": "MK", "back": "Mina Kato, Developer", "label": "Mina Kato, Developer" },
+          { "front": "JR", "back": "Jules Reyes, Editor", "label": "Jules Reyes, Editor" },
+          { "front": "SP", "back": "Sam Park, Support", "label": "Sam Park, Support" },
+          { "front": "TB", "back": "Tara Bloom, Sales", "label": "Tara Bloom, Sales" },
+          { "front": "NW", "back": "Noah Wells, Finance", "label": "Noah Wells, Finance" }
+        ]
+      }
+    }
+  ],
   "linkPreview": [
     {
       "case": "a link with a preview",
@@ -1036,6 +1112,38 @@
       }
     }
   ],
+  "paletteCards": [
+    {
+      "case": "the site's palettes",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
+  "paletteSwatches": [
+    {
+      "case": "the site's squares in a row",
+      "fields": {
+        "scope": "site",
+        "slider": false
+      }
+    },
+    {
+      "case": "the site's squares in a slider",
+      "fields": {
+        "scope": "site",
+        "slider": true
+      }
+    }
+  ],
+  "toggles": [
+    {
+      "case": "the site's mode, glass, rainbow and reset in a row",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
   "orbit": [
     {
       "case": "three items",
@@ -1063,6 +1171,30 @@
       "case": "turning, a full turn every 12 seconds",
       "fields": {
         "period": 12,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "turning by itself, a pick every 4 seconds",
+      "fields": {
+        "autoPlay": true,
+        "interval": 4000,
         "items": [
           {
             "title": "Plan",
@@ -1620,6 +1752,65 @@
       "fields": {
         "mode": "range",
         "weekStart": 1
+      }
+    }
+  ],
+  "graph": [
+    {
+      "case": "five days, a hundred price steps",
+      "fields": {
+        "data": {
+          "min": 100.2,
+          "max": 119.4,
+          "data": [
+            {
+              "Date": "2026-11-02",
+              "Close": 105.1
+            },
+            {
+              "Date": "2026-11-03",
+              "Close": 111.3
+            },
+            {
+              "Date": "2026-11-04",
+              "Close": 108.8
+            },
+            {
+              "Date": "2026-11-05",
+              "Close": 116.0
+            },
+            {
+              "Date": "2026-11-06",
+              "Close": 113.4
+            }
+          ]
+        },
+        "base": 100
+      }
+    }
+  ],
+  "animations": [
+    {
+      "case": "three animations, the first picked",
+      "fields": {
+        "items": [
+          {
+            "key": "blob",
+            "name": "Blob",
+            "about": "Gradient shapes that merge and split"
+          },
+          {
+            "key": "wave",
+            "name": "Wave",
+            "about": "Layered waves rolling across"
+          },
+          {
+            "key": "snow",
+            "name": "Snow",
+            "about": "Flakes falling at three depths"
+          }
+        ],
+        "active": 0
       }
     }
   ]

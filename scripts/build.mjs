@@ -56,7 +56,7 @@ await build({
 /*
  * dist/fonts/<id>.css: each registry font (markup/fonts.json) on its own, latin only and woff2 only (the package's
  * @font-face rules for the latin subset, its files beside it), so a page loads just the fonts it uses
- * (PRODUCT-LINE.md 5.8). Before: every style's fonts in every subset and both formats, 259 files.
+ * (PRODUCT-LINE.md, Decisions, 2026-11-20). Before: every style's fonts in every subset and both formats, 259 files.
  */
 const FONTS = JSON.parse(readFileSync(join(ROOT, 'markup/fonts.json'), 'utf8')).fonts;
 const fontFiles = new Set();
