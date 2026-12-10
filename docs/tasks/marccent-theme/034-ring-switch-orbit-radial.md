@@ -1,5 +1,5 @@
 # Task 034: Orbit and the vanilla radial menu use core/ring.js (no behavior change)
-Status: open
+Status: in progress
 Repo: marccent-theme
 Issue: #523
 Branch base: master (after task 033 has merged; start from its branch if it has not, and say so in the PR body)
