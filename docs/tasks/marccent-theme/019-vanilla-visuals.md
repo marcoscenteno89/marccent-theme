@@ -8,7 +8,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-Plain-JS setups in `core/` for Canvas, CanvasScanner, Animations (Graph, AnimPlayer) and PauseOffscreen. Part of #221.
+Plain-JS setups in `core/` for Canvas, CanvasScanner, Animations (AnimPlayer; Graph was dropped 2026-12-10, task 064) and PauseOffscreen. Part of #221.
 
 ## Why blocked
 

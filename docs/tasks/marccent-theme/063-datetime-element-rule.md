@@ -13,13 +13,13 @@ PRODUCT-LINE section 9, 2026-12-10 (Marcos: "yes to <time datetime>"): every dat
 
 ## Where
 
-Find each place a date or time is shown in these components, on master: the calendar's picked date and range (`components/` calendar), event times (any event or schedule list), and the graph's ticker day (`components/widgets/graph*` or the graph case). Use `git grep -n -i "date\|time" -- components` to find them.
+Find each place a date or time is shown in these components, on master: the calendar's picked date and range (`components/` calendar), and event times (any event or schedule list). Use `git grep -n -i "date\|time" -- components` to find them.
 
 ## Steps
 
 1. Read PRODUCT-LINE section 9 (the 2026-12-10 lines) and `components/` for `DateTime` (if it does not exist yet, write it once, in `components/`, and reuse it).
 2. For each place above, render the visible date or time inside `<time datetime="...">` with the ISO value, and keep the existing visible format.
-3. Add the same case in `markup/cases.json` for the calendar and the graph if they have none. Run `npm run markup`.
+3. Add the same case in `markup/cases.json` for the calendar if it has none. Run `npm run markup`.
 4. Run `npm test`. Paste the output, and the output of `git grep -n "<time" -- components` showing each place.
 
 ## Pass when

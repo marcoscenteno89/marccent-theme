@@ -8,7 +8,7 @@ Last updated: 2026-12-09 (Hub).
 
 | Order | Task | PR | Head to run | Status |
 |---|---|---|---|---|
-| 1 | 014-pr301-graph-animplayer-cases.md | #301 | ad235ea (see task) | open (FAIL recorded earlier; not yet re-run) |
+| 1 | 014-pr301-graph-animplayer-cases.md | #301 | ad235ea (see task) | blocked (held by Marcos 2026-12-10; Graph dropped, task 064) |
 | 2 | 017-theme-cases-recheck-pr-645-d8ca240.md | #645 | d8ca240c736a016de66245286ab3a01d37bbea7c | open |
 | 3 | 019-carousel-pager-pr-584.md | #584 | e923f138953d4abdbc477aa0daebc4d6dd346ad5 | open (rewritten 2026-12-09 in #694; re-run) |
 | 4 | 020-slider-pager-pr-582.md | #582 | 332ad51acd6063c40308a5ee080554d9f29613c3 | open (FAIL on the pager count of two buttons: the task was wrong, rewritten in #694; re-run) |
