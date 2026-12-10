@@ -34,10 +34,12 @@ Full names: all 39 `.shape-*` classes are full names. None is abbreviated. `hex`
 
 - **D1: closed, keep (Marcos, 2026-12-09: \"a. keep them all\").** `.pill`, `.circle` and `.round` stay as they are. They are border-radius helpers, not shapes, and not duplicates of `shape-pill` or `shape-circle` (the code differs: see rows 1 and 2). No change under D1. Rows 1, 2 and 3 are closed with it.
 - **D2**: Modal `.ticket` and Card's variant `"ticket"`: keep the variant name and give the box `shape-ticket`?
-- **D3**: the design cut corners on `.btn`: keep them in the design (the theme's taste), or a token plus `shape-bevel`?
+- **D3: closed, keep (Marcos, 2026-12-10, card "Accept D3 and D5").** The cut corners on `.btn` in the design stay in the design. No token, no `shape-bevel`. No change.
 - **D4**: component circles (#6, #7): move them to `shape-circle` / `shape-semicircle` in the markup (a change every adapter feels), or keep them in component CSS as the component's own drawing?
-- **D5**: the Divider's 14 `data-shape` values: a family of its own (its attribute stays), or `shape-*` classes?
+- **D5: closed, keep (Marcos, 2026-12-10, card "Accept D3 and D5").** The Divider's `data-shape` values stay a family of their own under their own attribute. No change.
 - **D6**: corner radius (`.round`, `.round-media`) is not a shape. Confirm: out of scope?
+
+- **2026-12-10, ticket (Marcos):** `ticket` is a design utility (one design of a family of designs that Marcos plans to add to), not a shape. Its current places: the Card variant (`markup/variants.json`, `styles/variants.css`, `on: ["Card"]` only), the Modal look (`.modal.ticket` in `styles/components/modal.css`), and the shape `.shape-ticket` (`styles/utilities.css`). D2 stays open until Marcos decides the family name, the `on` list, and whether the Modal look joins the variant. D4 stays open until Marcos says what the "filter option" is.
 
 ## Steps (after the decisions)
 
