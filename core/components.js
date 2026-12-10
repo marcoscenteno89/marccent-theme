@@ -25,6 +25,11 @@ import { radialMenu } from './radial';
 import { connectPager, setupSliderPager } from './slider-pager';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { setupGauge } from './gauge';
+import { setupRadar } from './radar';
+import { setupPagination } from './pagination';
+import { setupContact } from './contact';
+import { setupDateTime } from './date-time';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -359,6 +364,14 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+
+// Task 030 (the leftovers): Gauge's fill follows its value; Radar draws its shape and labels from the values;
+// Pagination moves its page; Contact's link is made from its value; DateTime's text from its data.
+define('gauge', setupGauge);
+define('radar', setupRadar);
+define('pagination', setupPagination);
+define('contact', setupContact);
+define('date-time', setupDateTime);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
