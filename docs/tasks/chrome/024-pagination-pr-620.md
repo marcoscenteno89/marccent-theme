@@ -1,5 +1,5 @@
 # Task 024: Chrome check of PR #620 (pagination click (task 030.5, #614)) on head 0da35ab7f99c54ca83f0018a59cf728a8518d58a
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #614 (PR #620 closes it)
 Install: the cases server from head commit 0da35ab7f99c54ca83f0018a59cf728a8518d58a (PR #620, branch agentq/issue-614). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk620 0da35ab7f99c54ca83f0018a59cf728a8518d58a && cd ~/app/wt/chk620 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
@@ -50,3 +50,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Record (2026-12-10): PASS on 0da35ab7f99c54ca83f0018a59cf728a8518d58a (PR #620). Footer "Built from commit 0da35ab". All five steps pass: page 2 of 5 highlighted; Next and Previous each move one page; page 5 highlighted; no page error on reload.
