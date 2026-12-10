@@ -1,5 +1,5 @@
 # Task 054: Fix red CI on the ring, orbit and radial PR (#604)
-Status: open
+Status: in progress
 Repo: marccent-theme
 Issue: marccent-theme#523
 Branch base: claude/034-ring-switch-orbit-radial
