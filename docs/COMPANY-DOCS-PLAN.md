@@ -156,46 +156,46 @@ These are new public files. Writing them is a separate task, not part of this pl
 
 ---
 
-## 5. Migration order (no step breaks the running queue)
+## 5. Migration order, ready to run (nothing moves until step 1)
 
 Rule: **copy, then switch the readers, then delete.** No file leaves its current place until every reader already reads the copy.
 
-0. **Marcos decides D1 to D7 and creates `marccent-company`** (private, empty). Hub cannot create repos.
-1. **Copy (no deletion).** A Code session in `marccent-company` copies the internal files from marccent-theme at one named commit `X` on `master`, keeping their names and folder layout, and adds the index. The theme keeps every file. Nothing reads the copy yet.
-2. **Test the Chrome read.** Marcos opens `github.com/…/marccent-company/blob/master/handoffs/chrome.md` in his Chrome and confirms the page loads signed in. Chrome runs one read-only check from that page. **No switch until this passes.**
-3. **Freeze the theme's internal files.** From here on, Hub writes new tasks and handoffs only in `marccent-company`. The theme's copies are not edited again. A short note goes in the theme's `docs/README.md` saying so.
-4. **Switch the readers, in this order:**
-   a. the queue runner and `next NNN` read task files from the company checkout (Marcos, in his WSL home; not in this repo);
-   b. "check docs" in `tasks/README.md` and `handoffs/code.md` pulls both repos;
-   c. Chrome's command names the company repo's `blob` URL;
-   d. the six `docs` symlinks point at `marccent-company/docs` (Code in each repo);
-   e. `projects.json` stays where it is, or moves with its three script changes (a theme PR).
-5. **Verify one full cycle.** One task is taken from the company copy and finished; one Chrome check runs from the company copy. Also `npm run affected` and `npm run status` print the same as before (`projects.json` unchanged).
-6. **Delete from the theme (a separate PR, with Marcos's OK).** Remove the moved files, and leave one line in the theme's public docs saying where the internal docs are. Nothing is deleted without his OK (AGENTS rule 11).
-7. **Public repo (decide D8).** Either a clean export into a new public repo (4.7a), or history rewrite with approval (4.7b). Before either: a scan of the public files for internal names, paths and decisions.
-8. **Archive** the cleanup and reorganization plans, with Marcos's OK.
+Decided (Marcos, 2026-12-10, "take your recommendations"): D1 `marccent-company`, private. D2 one repo for tasks and queue. D3 `projects.json` internal. D4 root `CLAUDE.md` replaced by a short public contributor note. D5 split PRODUCT-LINE, TESTING and RELEASES. D6 PATTERN-LIBRARY internal. D7 wishlist in the company repo. D8 clean export into a new public repo, no history rewrite. Timing: Marcos pressed "Move before going public".
+
+| Step | Owner | What is done | Check (must pass before the next step) |
+|---|---|---|---|
+| 0 | Marcos | Create `marccent-company` as a private, empty repo. Hub and Code cannot create it from here. | `gh api repos/marcoscenteno89/marccent-company --jq .private` prints `true`. |
+| 1 | Code, in `marccent-company` | Copy the internal files from marccent-theme at one named commit `X` on `master`, keeping names and folders, and add an index. The theme keeps every file. Nothing reads the copy yet. | Each copied file is byte-equal to its source at `X` (`git diff X -- <file>` in the theme is empty for the copied list). |
+| 2 | Marcos | Open `github.com/marcoscenteno89/marccent-company/blob/master/handoffs/chrome.md` in his Chrome, signed in. Chrome then runs one read-only check from that page. | Marcos confirms the page loads signed in, and Chrome reports PASS. No switch before this. |
+| 3 | Hub, in the theme | Freeze the theme's internal copies: no edits there, only in the company repo. Add a note to the theme's `docs/README.md`. | The note is merged; `git log` shows no later edit to a frozen file. |
+| 4a | Marcos (WSL) | Point the queue runner and `next NNN` at the company checkout for task files. | One queue task is picked from the company copy. |
+| 4b | Hub | "check docs" in `tasks/README.md` and `handoffs/code.md` pulls both repos. | Those two files name both repos. |
+| 4c | Hub | Chrome's command names the company repo's `blob` URL. | Chrome's next command reads from the company URL. |
+| 4d | Code, in each of the six repos | Point each `docs` symlink at the company repo's `docs`. | `ls -l docs` shows the new target; `npm test` passes in each repo. |
+| 4e | Code, in the theme | `projects.json` stays where it is (D3 says internal, so it moves with its three script changes, one theme PR). | `npm run affected` and `npm run status` print what they printed before. |
+| 5 | Marcos + Hub | Run one full cycle: one task taken from the company copy and finished, one Chrome check from the company copy. | Task finished, Chrome PASS, both from the company repo. |
+| 6 | Hub, in the theme (with Marcos's OK) | Delete the moved files in a separate PR. Leave one line in public docs saying where internal docs are. | `npm test` passes; no link in public docs points at a deleted file (`grep` returns nothing). |
+| 7 | Code, for D8 | Clean export into a new public repo, then a scan of the public files for internal names, paths and decisions. | The scan prints nothing; Marcos reviews the output before the repo is made public. |
+| 8 | Hub, with Marcos's OK | Archive the cleanup and reorganization plans. | The archive README lists them. |
 
 Each theme PR runs `npm test`. CI runs `check` and `e2e`.
 
 ---
 
-## 6. Decisions for Marcos
+## 6. Decisions (decided 2026-12-10)
 
-| # | Question | Recommendation |
-|---|---|---|
-| D1 | Name and visibility of the internal repo. | `marccent-company`, private. |
-| D2 | Where the agent queue's task channel lives (the internal repo, or a separate `marccent-agents` repo). | One repo, `marccent-company`, for now. Fewer moving parts. |
-| D3 | `projects.json`: public (the theme's consumers see it), or internal? | Internal. It names client and site projects. Move it with a Code change to the three scripts, or keep a public copy with the names removed. |
-| D4 | Root `CLAUDE.md`: move it, or replace it with a short public contributor note? | Replace with a short public note. Move the working rules to the internal repo. |
-| D5 | Split PRODUCT-LINE, TESTING and RELEASES as described in section 3? | Yes. |
-| D6 | `PATTERN-LIBRARY.md` (selling templates outside WordPress): internal. Confirm. | Internal. |
-| D7 | Which repo holds the wishlist of components (section 5, below): the internal repo? | Yes, `marccent-company/docs/todo/wishlist.md`. |
-| D8 | How to make the theme public: a clean export into a new public repo (recommended), or a history rewrite of marccent-theme (needs an explicit force-push approval). | Clean export. |
+| # | Decision |
+|---|---|
+| D1 | `marccent-company`, private. |
+| D2 | One repo for tasks and the queue. |
+| D3 | `projects.json` is internal. |
+| D4 | Root `CLAUDE.md` is replaced by a short public contributor note. |
+| D5 | Split PRODUCT-LINE, TESTING and RELEASES as in section 3. |
+| D6 | PATTERN-LIBRARY.md is internal. |
+| D7 | The wishlist lives in `marccent-company/docs/todo/wishlist.md`. The interim copy is `docs/wishlist-components.md` (merge thread). |
+| D8 | Clean export into a new public repo; no history rewrite. |
 
-Other items for Marcos:
-- Create `marccent-company` (step 0), or ask a Code session in that repo to create it.
-- Confirm the one Chrome read in step 2.
-- Answer "get rid of it": the message is not clear to me. It may mean the internal docs in the theme, or the wishlist. Tell me which, and I will not guess.
+Still open: none of D1 to D8. Timing: Marcos wants the move before going public.
 
 ---
 
