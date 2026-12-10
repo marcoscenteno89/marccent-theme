@@ -44,3 +44,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
 
 Note (2026-12-10): the earlier expectation "1 / 3" was wrong for a window where the slides fit: the pager counts positions (see task 019, Record). Movement is checked by the Playwright walk, not Chrome.
+
+Record (2026-12-10, rerun on 332ad51): FAIL on the #sliderPager case, fail criterion 1: two buttons and no count text (the count span is empty). Chrome's DOM check found no "n / m" text. The count is part of the design: components/widgets/slider-pager.js renders a count span, and the vanilla count is written only by the carousel setup in core/components.js, which runs for a `data-component="carousel"` root. The #sliderPager case in markup/reference.json has no such root, so nothing writes the count. Issue #714 is for Code. PR #582 stays unmerged until a Chrome PASS on its fixed head. Movement is still Playwright's.
