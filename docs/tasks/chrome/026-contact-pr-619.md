@@ -1,5 +1,5 @@
 # Task 026: Chrome check of PR #619 (contact plain-JS setup (task 030.3, #612)) on head f61d570bcd5451c7842aaa358736c4c1bc482a18
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #612 (PR #619 closes it)
 Install: the cases server from head commit f61d570bcd5451c7842aaa358736c4c1bc482a18 (PR #619, branch agentq/issue-612). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk619 f61d570bcd5451c7842aaa358736c4c1bc482a18 && cd ~/app/wt/chk619 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
@@ -49,3 +49,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Record (2026-12-10): PASS on f61d570bcd5451c7842aaa358736c4c1bc482a18 (PR #619). No commit footer on this head, so the head rests on Marcos's serve command. The three contact cases pass: phone icon and "(208) 555-0100"; envelope icon and "Email us"; address with no icon. No page error on reload. Step 2 (hover on the email link) was observed only, not graded: the cursor became a pointer and the link text was slightly brighter.
