@@ -195,6 +195,8 @@ changed deliberately, here first.
     - **Utilities** are classes that go on any component without being one, each doing one thing: a property
       (`utilities.css`: text, color, size, sticky, visibility), a hover (`hovers.css`). One that needs JS gets it
       from the theme, started by its class (`core/pointer.js` for `.hover-tilt`, `.hover-spotlight`, `.hover-magnet`).
+      `.hover-flip-x` (CSS only) turns an element to its back face on hover or focus; the back face is the element's
+      last child; the shape comes from a `shape-*` class.
 
     Utilities follow the components' rules: they live in the theme only; they draw from tokens; an adapter offers
     them as a setting's `choices` or the extra classes tune (5.3) and writes the class, nothing else (rule 6); and a
