@@ -26,8 +26,10 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 1. Open http://localhost:4321/#codeTabs. Find the case "HTML, CSS and JS". Write down which tab is selected first and what its panel shows.
 2. Click the second tab. Write down which panel is shown.
 3. Click the third tab. Write down which panel is shown.
-4. Press Tab until a tab has focus, then press the arrow key if the tabs use arrows, or Enter. Write down what changed.
+4. Click the HTML tab (the first tab). Then press Tab until the tab bar has focus. Then press the Right arrow key once. Write down which tab is now selected, and which panel is shown. (Do not use a script to focus the tab: the keyboard step must be a real key press.)
 5. Open the console, reload the page, and write down any error.
+
+Record (2026-12-09): the FAIL on 0692ed4ca990bbda6ca859609cd75959940c51cc (CSS and JS panels did not show when their tabs were clicked). Issue #699 tracks the fix for Code. Task stays open; a new PASS on the fixed head is needed before PR #618 can merge.
 
 ## Pass when
 
