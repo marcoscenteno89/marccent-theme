@@ -1,5 +1,5 @@
 # Task 021: Chrome check of PR #604 (Orbit and radial menu on the ring functions (task 034, #523)) on head 3d6bd16c6965551a0f3cd3c5a96caaa5eadaabb9
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #523 (PR #604 closes it)
 Install: the cases server from head commit 3d6bd16c6965551a0f3cd3c5a96caaa5eadaabb9 (PR #604, branch claude/034-ring-switch-orbit-radial). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk604 3d6bd16c6965551a0f3cd3c5a96caaa5eadaabb9 && cd ~/app/wt/chk604 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
@@ -51,3 +51,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Record (2026-12-10): PASS on 3d6bd16c6965551a0f3cd3c5a96caaa5eadaabb9 (PR #604). Footer "Built from commit 3d6bd16". All five steps pass: orbit shows Plan, Build and Launch and turns; radial menu opens with three items; Escape closes it; no page error on reload. Still open before merge: the Playwright run of tests/e2e/orbit.spec.mjs, which PR #604 says was not run.
