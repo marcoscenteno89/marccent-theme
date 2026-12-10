@@ -1,151 +1,233 @@
-# Company docs: where they go (plan only)
+# Where the docs live: public and internal (plan only)
 
-Status: PLAN ONLY. Nothing is moved, renamed or deleted by this PR. Written 2026-12-10 from `origin/master` at `3bb32c3` (174 files under `docs/`). Marcos's direction (2026-12-10): marccent-theme is the core product, not the company. Company documents should not live in its `docs/`. This plan splits the docs into two sets:
+Status: PLAN ONLY. Nothing is moved, renamed, deleted or rewritten by this PR. Revised 2026-12-10 after Marcos's direction: **marccent-theme is a repo that contains a theme (components, utilities, the plain-JS engine, the CSS). It may be made public for users. Everything about how Marccent runs as a company or how the agents work does not belong in it.** Written from `origin/master` at `3bb32c3` (174 files under `docs/`) and the root of the repo.
 
-- **Product docs** stay in marccent-theme `docs/`: the rules of the product line, the core (components, tokens, markup, adapters), the tasks, the handoffs, the test rules, and the work logs of the product.
-- **Company docs** move to a new repo, proposed name **`marccent-company`**: the roles, the devops and hosting process, the site-building process and template rules, the business plan, and the site inventory.
+Two groups:
 
-Items marked **UNCLEAR** could not be classified from the repo alone. They are listed in section 6 for Marcos.
+- **Public docs**: stay in marccent-theme. A user who clones or reads the public repo sees them, so each one must be true for a user, with no internal names, decisions or queue details.
+- **Internal docs**: move to a new private repo, proposed name **`marccent-company`**. This includes the task channel, the handoffs, the processes, the rules for the agents, the work logs, the roles, devops, the site process, the todo lists and the wishlist.
 
----
-
-## 1. The test used to sort each file
-
-A file is **product** if a theme, an adapter, a component, a task, a test or a rule for Code, Hub or Chrome needs it to do the work. It is **company** if it describes how Marccent runs as a business: who does which job for a client, hosting, backups, domains, mail, payments, pricing, or how a client site is built and launched.
-
-If a file mixes both, it is split (section 3), not moved whole.
+Items marked **UNCLEAR** could not be classified from the repo alone. They are listed in section 6.
 
 ---
 
-## 2. Table: every doc with keep or move
+## 1. The test
 
-### 2.1 Files directly in `docs/`
+A file is **public** if a user of the theme (a developer, a designer, a site owner who installs it) needs it, and it is true for that user with no internal names, paths or decisions in it.
 
-| File | Size | Action | Why |
-|---|---:|---|---|
-| AGENTS.md | 31 KB | keep | Rules for Hub, Code and Chrome. Read first by every instance. |
-| WORKING.md | 4 KB | keep | Imported by every project's `CLAUDE.md`. |
-| PRODUCT-LINE.md | 50 KB | keep, **split one entry** | Product rules. Line 339 (hosting decision, 2026-12-09) is company: move that entry to the company decisions log (D6). |
-| TESTING.md | 15 KB | keep | Product test rules. |
-| TICKETS.md | 12 KB | keep | Product tickets. |
-| RELEASES.md | 5 KB | keep | Theme releases and tags. |
-| PARALLEL.md | 3 KB | keep | Code worktrees and ports. |
-| PRIORITY.md | 15 KB | keep | Work order; the queue app reads its YAML block. |
-| GOALS.md | 3 KB | keep | 1.0 goals. |
-| PATTERNS.md | 17 KB | keep | Product patterns (markup in marccent-patterns). |
-| KITS.md | 5 KB | keep | Product kits (markup in marccent-kits). |
-| PATTERN-LIBRARY.md | 20 KB | **UNCLEAR** (D5) | Options memo for selling templates outside WordPress. It is product-shaped but describes the business. |
-| VANILLA-MIGRATION.md | 17 KB | keep | Product migration order. |
-| VANILLA-HANDOUTS.md | 4 KB | keep | Handouts for the migration tasks. |
-| SITE-BUILD.md | 10 KB | **move** (D3) | Best practices for building a client site; the template copies it. |
-| SITES.md | 2 KB | **split** (D2) | The stage list of every site is product (PRODUCT-LINE item 6). The hosting line (2026-12-09) and the site inventory design are company. |
-| ISSUE-TEMPLATE.md | 2 KB | keep | Product issue template. |
-| README.md | 2 KB | keep | Index of the product docs. Add a line that company docs are in `marccent-company` (section 4). |
-| projects.json | 5 KB | keep | Product projects and pins, read by three scripts. Do not add the company repo: it is not a build dependent. |
-| REORGANIZATION-PLAN.md | 23 KB | keep for now | Historical plan (#659). Will be superseded by this plan; archive after the moves. |
-| CLEANUP-AUDIT.md | 14 KB | keep for now | Historical audit (#663). Archive after its fixes. |
+A file is **internal** if it is about the company, the agents, the queue, the tasks, a client, a host, a decision or a work log.
 
-### 2.2 Folders
-
-| Folder | Files | Action | Why |
-|---|---:|---|---|
-| `adapters/` (html.md, wordpress.md) | 2 | keep | Product adapters. Their links to SITES.md must be updated (section 4). |
-| `audits/` (cases-page, task-status) | 2 | keep | Product audits of the cases page and tasks. |
-| `handoffs/` (chrome.md, code.md, hub.md) | 3 | keep | Hub, Code and Chrome handoffs. Chrome's start command points here. Do not move. |
-| `patterns/` (orbit-clock.md) | 1 | keep, or archive | Product pattern note. Covered by the cleanup audit (B2). |
-| `processes/` (12 files) | 12 | **move 2, keep 10** | Keep the product processes (lifecycle, merging, Chrome, releases, agent queue, docs PRs, downstream, hourly, OPTIMIZATION, README). Move `new-site-launch.md` and `site-template-build.md` (company processes). |
-| `proposals/` (1.0-exit-criteria.md) | 1 | keep | Product exit criteria. |
-| `plans/ticket-flow-2026-12-09.md` | 1 | keep | Product: the agent queue and PR count. |
-| `plans/hosting-options.md` | 1 | **move** | Hosting choice for the company. Business plan references are company. |
-| `plans/new-site-launch.md` | 1 (stub) | **move with** `processes/new-site-launch.md` | The stub stays one release, then goes with the company move. |
-| `roles/` (README, TOOLS, content-writer, designer, developer, devops, marketing, qa, seo) | 9 | **move** (D4 for developer and devops) | Every role is a job for a client site or the company. `developer.md` and the release part of `devops.md` are split (D4). |
-| `devops/` (cloudflare, commands, hosting-and-site-move, server-setup-and-new-site) | 4 | **move** | Server, DNS, backups, hosting. Company operations. Nothing here is built yet (`commands.md`: "planned, not built"). |
-| `site-template/` (README, content-rules, BUILD stub) | 3 | **move** (D3) | Rules for building a client site from the template. The template itself is in `wp/new-site-template`. |
-| `todo/` (8 files) | 8 | keep 7, **UNCLEAR** 1 (D6) | After-1.0 product items (4), the vanilla list, the review and overnight lists. `overnight-for-marcos.md` mixes theme and SEO decisions (D6). |
-| `triage/` (2026-12-09.md) | 1 | keep | Product triage of PRs and issues. |
-
-### 2.3 `docs/tasks/` (104 files)
-
-| Folder | Files | Action | Why |
-|---|---:|---|---|
-| `tasks/README.md`, `tasks/FIELDS-AUDIT.md` | 2 | keep | The queue reads them. |
-| `tasks/marccent-theme/` | 60 | keep | Product tasks. Task 023 (move the site template into theme docs, done) is history: keep. |
-| `tasks/chrome/` | 30 | keep | Browser checks of product PRs. Do not move: Chrome reads them on `master`. |
-| `tasks/marccent-blocks/`, `marccent-content/`, `marccent-kits/`, `marccent-patterns/`, `django-marccent/` | 12 | keep | Product tasks for the adapters and kits. Frozen projects keep their tasks. |
-
-No task moves. The queue runner reads `docs/tasks/<repo>/`, and that path stays (section 5).
+A file that mixes both is **split**: the public part stays, the internal part moves (section 3).
 
 ---
 
-## 3. Split plan (three files)
+## 2. Table: every doc
 
-| File | What stays in theme docs | What moves to `marccent-company` |
+### 2.1 Root of the repo (outside `docs/`)
+
+| File | Action | Why |
 |---|---|---|
-| `docs/SITES.md` | The stage table (every site, its stage, the Sites rule from PRODUCT-LINE item 6). | The hosting line (2026-12-09), the `sites.json` inventory, and the site-operations notes. |
-| `docs/roles/devops.md` | Theme releases and tags (already in RELEASES.md: link there). | Domains, DNS, mail, TLS, hosting, backups, uptime, launch day. |
-| `docs/roles/developer.md` | How a theme change is made and checked (link to AGENTS and TESTING). | The client-site build steps. |
+| README.md | **keep, rewrite the links** | Already the public face. It links to `docs/PATTERNS.md` and to the adapters. Remove any link to an internal file. |
+| CHANGELOG.md | **keep, review** | Public release notes. Some entries name internal tasks and paths (for example "docs/todo/ … removed"). Review before going public. |
+| LICENSE, package.json, package-lock.json | keep | Public package. |
+| components/, core/, lib/, markup/, styles/, react/, server/ | keep | The theme. |
+| scripts/ | keep | Build and check scripts. Three read `docs/projects.json` (section 4). |
+| tests/, playwright.config.mjs | keep | Tests. Comments cite `docs/TESTING.md` (section 4). |
+| .github/workflows/ci.yml, release.yml | keep | CI and release. Neither reads a doc path (checked). |
+| **CLAUDE.md** | **UNCLEAR, must decide (D4)** | It holds the project's working rules and imports `docs/WORKING.md`. Public visitors would read internal instructions. It must move, or be replaced by a short public contributor note. |
+
+### 2.2 Files directly in `docs/`
+
+| File | Action | Why |
+|---|---|---|
+| AGENTS.md | **move** | Rules for Hub, Code and Chrome. Internal. |
+| WORKING.md | **move** | How Claude works in every project. Internal. Imported by seven `CLAUDE.md` files (section 4). |
+| PRODUCT-LINE.md | **split** (D5) | Its component and settings rules describe the theme and could be public. Its stages, freeze, issue rules, decisions and "how Claude works" are internal. |
+| TESTING.md | **split** (D5) | The commands and the widths are public (a contributor runs them). The Chrome, wp-env and agent steps are internal. |
+| RELEASES.md | **split** (D5) | The versions and tags a user pins are public. "Marcos cuts the tag", hub merges and the hotfix flow are internal. |
+| PATTERNS.md | **keep, public** | What a pattern is, with its parts. Users of the patterns read it. Remove any internal decision notes first. |
+| KITS.md | **keep, public** | What a kit is. Same check as PATTERNS.md. |
+| adapters/html.md | **keep, public** after review | How to use the theme on a plain HTML site. It has open decisions (C2 and others) that must move out. |
+| adapters/wordpress.md | **keep, public** after review | How to use the theme with WordPress. Same review as html.md. |
+| PATTERN-LIBRARY.md | **UNCLEAR (D6)** | An options memo for selling templates outside WordPress. A business decision. Internal. |
+| VANILLA-MIGRATION.md, VANILLA-HANDOUTS.md | **move** | The migration order and the handouts for tasks. Internal. |
+| TICKETS.md | **move** | Old ticket IDs mapped to issues. Internal. |
+| PRIORITY.md | **move** | The order of work. The queue app reads its YAML block. Internal. |
+| PARALLEL.md | **move** | Agent worktrees and ports. Internal. |
+| GOALS.md | **move** | The 1.0 goals and their tasks. Internal. |
+| ISSUE-TEMPLATE.md | **move** | The template for the company's issues. Internal. (A public contributor template can be added later.) |
+| SITE-BUILD.md | **move** | Building a client site. Company. |
+| SITES.md | **move** | Every site and its stage, its hosts. Company. The stage rule in PRODUCT-LINE stays. |
+| projects.json | **UNCLEAR (D3)** | Lists the projects that use the theme, their stages and pins. Three scripts read it. The list names client and site projects. Public or internal? |
+| README.md (inside `docs/`) | **move** | The index of the internal docs. Becomes the index of `marccent-company`. |
+| REORGANIZATION-PLAN.md, CLEANUP-AUDIT.md | **move, then archive** | Work logs of the docs cleanup. Internal. |
+
+### 2.3 Folders
+
+| Folder | Files | Action | Why |
+|---|---:|---|---|
+| `adapters/` | 2 | keep, public (after review, see above) | How to use the theme with a CMS. |
+| `handoffs/` | 3 | **move** | Hub, Code and Chrome handoffs. Internal. Chrome reads them (section 4). |
+| `processes/` | 12 | **move** | How the agent team and the company work. Internal. |
+| `roles/` | 9 | **move** | The jobs in the agency. Company. |
+| `devops/` | 4 | **move** | Servers, DNS, backups, hosting. Company. |
+| `site-template/` | 3 | **move** | Client site rules. Company. |
+| `plans/` | 3 | **move** | Hosting options, the agent queue plan, the site launch stub. Company. |
+| `proposals/` | 1 | **move** | 1.0 exit criteria. Internal. |
+| `todo/` | 8 | **move** | Work lists. Internal. Also holds the wishlist (section 5). |
+| `triage/` | 1 | **move** | Triage of open PRs and issues. Internal. |
+| `audits/` | 2 | **move** | Audits of the cases page and of task status. Internal. |
+| `patterns/` | 1 | **move** (archive) | `orbit-clock.md`, a pattern note whose markup now lives in marccent-patterns. Internal, pending the cleanup audit (B2). |
+| `tasks/` | 104 | **move** | The task channel between Hub and Code, and the Chrome check files. Internal. Includes `tasks/README.md` and `tasks/FIELDS-AUDIT.md`. The queue reads them (section 4). |
+
+### 2.4 What the public docs are missing
+
+Public docs need a few files that do not exist yet. They are listed here so they are not forgotten:
+
+- a **component reference** (today it is machine-readable only: `markup/reference.json`, `markup/cases.json`);
+- an **install and use** guide (the README has a table of the three ways in, but no step-by-step);
+- a **contributing** note, short, for a person who sends a change (today's contributing rules are internal).
+
+These are new public files. Writing them is a separate task, not part of this plan.
 
 ---
 
-## 4. What breaks when files move
+## 3. Splits
 
-| # | What | Where | Effect | How to avoid |
-|---|---|---|---|---|
-| B1 | Symlinks in six repos | `docs` in marccent-blocks, content, wp, patterns, kits and django-marccent point at `marccent-theme/docs`. | They lose the company files. None of them needs them, but `wp/new-site-template` keeps its own copy of `SITE-BUILD.md` and says it is "kept up to date" from the theme. | Move only inside `docs/`; never rename `docs/`. Point the template's copy at `marccent-company` (a Code task in that repo, not in this set). |
-| B2 | `AGENTS.md`, "Read the docs first" (item 14) | `docs/AGENTS.md` | Item 14 names `docs/AGENTS.md` and `docs/handoffs/` only. Those stay, so it does not break. The wording "rule 0, read marccent-theme/docs first" comes from the project instructions, which are outside this repo. | Marcos edits the project instructions; AGENTS needs no change. |
-| B3 | Links from product docs to company docs | `docs/PRODUCT-LINE.md` lines 50, 339, 453; `docs/AGENTS.md` line 19 (SITES.md); `docs/adapters/html.md` (SITES, PATTERN-LIBRARY); `docs/PRIORITY.md`; `docs/README.md`; `docs/handoffs/code.md` lines 62 and 145 (SITES.md); `docs/todo/after-1-0-utilities.md` (SITES, site-template). | Broken links after a move, unless each is updated in the same PR. | Update each in the move PR. Rule files (AGENTS, PRODUCT-LINE) need Marcos's OK. |
-| B4 | Links inside moved files | `roles/*.md` link `../SITE-BUILD.md`, `../SITES.md`, `../../handoffs/chrome.md` and others; `devops/*.md` link `../roles/`, `../plans/`. | Relative links break in the new repo. | Rewrite each as a link to the product docs on GitHub (`marccent-theme/blob/master/docs/...`), or to the company repo for company files. Count before the move with `grep -rhoE '\]\([^)]*\.md[^)]*\)' docs/roles docs/devops`. |
-| B5 | Handoff paths | `docs/handoffs/` | Stays. Chrome's pasted command points here. | None needed. |
-| B6 | Agent queue task paths | `docs/tasks/<repo>/`, `FIELDS-AUDIT.md` | Stays. | None needed. Task 023 (done) describes the old move; it is history. |
-| B7 | `docs/projects.json` | `npm run affected`, `npm run status`, `npm run patterns` | Unchanged: the company repo is not a dependent. | Do not add it. Check with `npm run affected` after the move. |
-| B8 | Open PRs touching company docs | #718 (decisions of 2026-12-10: basic/cta, R2, Kamatera plan, date-time rule; task 063), #439 (site template: content-folder step), #431 (coordinate props; touches one company file) | A move conflicts with them. #718 is company content and must be carried into the new repo. | Merge or rebase them first, or the move waits. Checked with `gh api repos/marcoscenteno89/marccent-theme/pulls?state=open` and each PR's files, 2026-12-10. |
-| B9 | Referenced but not on master | `docs/roles/README.md` names `business-admin.md` ("being written by another thread") and `marketing.md` overlaps it. | The file does not exist on master, so the index has a dead link today. | Write or drop `business-admin.md` before the move. UNCLEAR who writes it. |
-| B10 | Memory-only company docs | Business plan (2026-11-09 draft), pricing todo, the site-scripts plan, the `sites.json` design. | Not in the repo. The business plan is in project memory (`/channel_private/business-plan.md`), so it cannot be moved from here. | Marcos supplies the text, or it is written into `marccent-company` as a new file in that repo. |
+| File | Public part (stays) | Internal part (moves to `marccent-company`) |
+|---|---|---|
+| PRODUCT-LINE.md | Component and settings rules (sections 4 and 5), the components' shapes. | Stages, freeze, issues, decisions, "How Claude works" (sections 2, 3, 8, 9). |
+| TESTING.md | Commands and the three widths; what a contributor runs. | Chrome steps, wp-env, agent checks. |
+| RELEASES.md | Versions, tags, what a user pins, `dist/` assets. | Who cuts tags, hub merges, hotfix flow. |
+| adapters/html.md, wordpress.md | How to install and use. | Open decisions and the company's choices of host. |
 
 ---
 
-## 5. Order of moves
+## 4. What breaks, and how
 
-Each step is one PR in its own repo, with one goal, docs only. Nothing moves before the decisions in section 6 are made, and before the open PRs in B8 are merged.
+### 4.1 Chrome reads its handoff and tasks from GitHub
 
-0. **Marcos creates `marccent-company`** (private, empty). Hub cannot create repos. A Code session in that repo can, if Marcos asks in that session.
-1. **This plan PR** merges (no moves).
-2. **Decisions D1 to D6** (section 6) are answered, and written into this file in a docs PR.
-3. **Copy, do not move, in the new repo.** A Code session in `marccent-company` copies the company files from `marccent-theme` at a named commit (keep the file names; use `git subtree split` or copy with a note of the source commit). Its first PR adds the copies, the README index and the decisions log. No deletions in theme yet.
-4. **Theme PR 1 (links only).** Update every product link from B3 to the company repo or to GitHub (no file moves). Check with a grep of every product doc for each moved name.
-5. **Theme PR 2 (remove).** Delete the company files from theme `docs/` and leave a one-line stub per entry point (`roles/README.md`, `devops/` index, `SITE-BUILD.md`, `site-template/README.md`) that names the new repo. Nothing is deleted without Marcos's OK (AGENTS rule 11), so the stubs are the first step, and the removal is a second PR after he OKs it.
-6. **Template repo** (`wp/new-site-template`): point its `docs/` copy of `SITE-BUILD.md` at `marccent-company`. A Code task in that repo.
-7. **Project instructions**: Marcos updates the "rule 0" wording to point at the product docs and at `marccent-company` for company work. Outside this repo.
-8. **Archive** `REORGANIZATION-PLAN.md`, `CLEANUP-AUDIT.md` and this plan (only with Marcos's OK).
+- Today Chrome reads `docs/handoffs/chrome.md` and `docs/tasks/chrome/` on `master`, on github.com (and the pasted command names the `blob/master` URL; project memory also records a `raw.githubusercontent.com` URL). The repo `marccent-theme` is public today.
+- After the move the company repo is **private**. A `raw.githubusercontent.com` URL for a private repo needs a token. A token must not be put in a chat or a task file, so raw URLs are not an option.
+- **How Chrome reads a private repo:** Chrome uses the signed-in GitHub session in Marcos's browser and opens the `github.com/<owner>/marccent-company/blob/master/...` page. This works only if Chrome is signed in to GitHub with access to the repo. **Not yet tested here.** Marcos must confirm one read before the switch (section 5, step 2).
+- The pasted "check docs" command must change to the company repo's `blob` URL.
 
-Each theme PR runs `npm test` (CI runs `check` and `e2e`). `npm run affected` and `npm run status` should print the same output before and after the moves, because `projects.json` does not change.
+### 4.2 The agent queue and launchers
+
+- The queue runner and `next NNN` read task files from `docs/tasks/<repo>/` in a checkout of marccent-theme (project memory; the runner is not in this repo, so this is **not confirmed here**).
+- "check docs" (in `docs/tasks/README.md` and `docs/handoffs/code.md`) runs `git pull` in `~/app/marccent-theme` and reads `docs/AGENTS.md`, `docs/handoffs/code.md` and `docs/tasks/README.md`. All of these move. The pull has to pull `marccent-company` too.
+- Worktrees `~/app/wt/NNN` are made from `origin/master` of marccent-theme. After the move, task files come from the company repo, so each worktree needs both checkouts.
+
+### 4.3 Symlinks in the six repos
+
+- `docs` in marccent-blocks, marccent-content, marccent-wp point at `../../../../marccent-theme/docs`. In marccent-patterns, marccent-kits and django-marccent it is `../marccent-theme/docs`. (Checked with `ls -l` on 2026-12-08.)
+- After the move, these links point at the theme's public docs, which do not hold `WORKING.md`. Every project's `CLAUDE.md` imports `@docs/WORKING.md`, so those imports break.
+- Fix: retarget each `docs` link to `marccent-company/docs` (the internal docs). That needs the workspace layout to keep the company repo as a sibling of the theme. Each `docs` link is a Code change in its own repo (seven repos).
+- Note: the public repo's `docs/` will not be the one the other repos use. Public users never see the links.
+
+### 4.4 `docs/projects.json` and the scripts
+
+- `scripts/affected.mjs`, `scripts/status.mjs`, `scripts/patterns.mjs` read `docs/projects.json` (three lines).
+- If `projects.json` stays in the public `docs/`, nothing changes. If it moves, three scripts change (a Code task in the theme).
+- It names client and site projects (marccent.com, marccent-html, django-marccent). Whether that is public is D3.
+
+### 4.5 CI and tests
+
+- `ci.yml` and `release.yml` read no doc path (checked: no `docs` in either).
+- No test reads a doc file. About 70 `tests/e2e/*.spec.mjs` files cite `docs/TESTING.md` in comments. Moving `TESTING.md` makes those comments stale: a Code change in the theme, not a docs move.
+- `scripts/public-coverage.mjs` and `scripts/patterns.mjs` cite docs in comments only.
+
+### 4.6 `CLAUDE.md` at the root
+
+- It imports `@docs/WORKING.md`. If `WORKING.md` moves, the import breaks, and the theme's own Claude sessions lose their rules.
+- If it stays, a public reader sees internal rules. This is D4.
+
+### 4.7 Git history: the bigger problem with going public
+
+- **Making the repo public exposes its whole git history.** Moving files out of `docs/` in a new commit does not remove them from the history. The docs have 97 or more commits, and internal files have been committed since 2026-11.
+- Options: (a) a new public repo made from a clean export of the public files (new history, no internal files ever); (b) rewrite the history with `git filter-repo` before going public. (b) is a force-push to `master`. Hub never force-pushes (AGENTS). It needs Marcos's explicit approval, and every clone and worktree must be re-cloned.
+- Recommendation: (a). It is the only way where no old commit ever shows internal material.
+
+### 4.8 Other breaks
+
+- **Issue and PR links** in GitHub point at `docs/...` paths. They break when files move. Closed issues are not edited. New issues use the new paths.
+- **Open PRs** that touch docs (23 open at 2026-12-08; #718 touches company files today). A move conflicts with them.
+- **`docs/tasks/chrome/README.md`** says Chrome reads from `master`. After the move it reads the company repo.
 
 ---
 
-## 6. Decisions Marcos must make
+## 5. Migration order (no step breaks the running queue)
 
-| # | Question | Recommendation | Why |
-|---|---|---|---|
-| D1 | Name and visibility of the new repo. | `marccent-company`, private. | Company documents, some with hosting detail. Private is the safe default. |
-| D2 | `SITES.md`: split (stage table stays, hosting and inventory move) or move whole? | Split. | The stage table is a product rule (PRODUCT-LINE item 6) and is linked from AGENTS. |
-| D3 | `SITE-BUILD.md` and `site-template/`: company or product? | Company. | They are client-build guides, and the template in `wp/new-site-template` copies them. |
-| D4 | `roles/developer.md` and `roles/devops.md`: move whole, or split the theme parts back to product? | Split. | Theme releases and tags are product (RELEASES.md). Client-site work is company. |
-| D5 | `PATTERN-LIBRARY.md` (selling templates outside WordPress): product or company? | Company. | It is a sales and business option memo. Its technical parts can be linked from PATTERNS.md. |
-| D6 | `todo/overnight-for-marcos.md` (mixes theme and SEO decisions) and the hosting entry in `PRODUCT-LINE.md` line 339. Where do they go? | Overnight list: archive (per the audit). Hosting entry: company decisions log, with a pointer left in PRODUCT-LINE. | Decisions about hosting are company; the product log keeps only product decisions. |
+Rule: **copy, then switch the readers, then delete.** No file leaves its current place until every reader already reads the copy.
 
-Other items for Marcos (not decisions):
-- Create the repo (step 0). Or ask a Code session in that repo to create it.
-- Supply the business plan and the pricing todo, which are memory-only (B10).
-- Decide whether `business-admin.md` is written or dropped (B9).
-- Confirm that no secrets are in the company docs. A grep of `docs/devops`, `docs/roles` and `docs/plans` for "password", "secret", "api key", "token" and IPv4 addresses found only instructions and placeholders (for example "Generate the root password … never printed in a chat"). No credential values were found. The grep is not exhaustive.
+0. **Marcos decides D1 to D7 and creates `marccent-company`** (private, empty). Hub cannot create repos.
+1. **Copy (no deletion).** A Code session in `marccent-company` copies the internal files from marccent-theme at one named commit `X` on `master`, keeping their names and folder layout, and adds the index. The theme keeps every file. Nothing reads the copy yet.
+2. **Test the Chrome read.** Marcos opens `github.com/…/marccent-company/blob/master/handoffs/chrome.md` in his Chrome and confirms the page loads signed in. Chrome runs one read-only check from that page. **No switch until this passes.**
+3. **Freeze the theme's internal files.** From here on, Hub writes new tasks and handoffs only in `marccent-company`. The theme's copies are not edited again. A short note goes in the theme's `docs/README.md` saying so.
+4. **Switch the readers, in this order:**
+   a. the queue runner and `next NNN` read task files from the company checkout (Marcos, in his WSL home; not in this repo);
+   b. "check docs" in `tasks/README.md` and `handoffs/code.md` pulls both repos;
+   c. Chrome's command names the company repo's `blob` URL;
+   d. the six `docs` symlinks point at `marccent-company/docs` (Code in each repo);
+   e. `projects.json` stays where it is, or moves with its three script changes (a theme PR).
+5. **Verify one full cycle.** One task is taken from the company copy and finished; one Chrome check runs from the company copy. Also `npm run affected` and `npm run status` print the same as before (`projects.json` unchanged).
+6. **Delete from the theme (a separate PR, with Marcos's OK).** Remove the moved files, and leave one line in the theme's public docs saying where the internal docs are. Nothing is deleted without his OK (AGENTS rule 11).
+7. **Public repo (decide D8).** Either a clean export into a new public repo (4.7a), or history rewrite with approval (4.7b). Before either: a scan of the public files for internal names, paths and decisions.
+8. **Archive** the cleanup and reorganization plans, with Marcos's OK.
+
+Each theme PR runs `npm test`. CI runs `check` and `e2e`.
 
 ---
 
-## 7. What was not checked
+## 6. Decisions for Marcos
 
-- The content of every task file (only their paths and sizes were used for the table).
-- The business plan, the pricing todo, the site scripts and the `sites.json` design (not in this repo; B10).
-- Whether `wp/new-site-template` and `wp/RULES.md` exist (outside this repo; not confirmed).
-- The open PRs' full diffs (only the files they touch were listed).
+| # | Question | Recommendation |
+|---|---|---|
+| D1 | Name and visibility of the internal repo. | `marccent-company`, private. |
+| D2 | Where the agent queue's task channel lives (the internal repo, or a separate `marccent-agents` repo). | One repo, `marccent-company`, for now. Fewer moving parts. |
+| D3 | `projects.json`: public (the theme's consumers see it), or internal? | Internal. It names client and site projects. Move it with a Code change to the three scripts, or keep a public copy with the names removed. |
+| D4 | Root `CLAUDE.md`: move it, or replace it with a short public contributor note? | Replace with a short public note. Move the working rules to the internal repo. |
+| D5 | Split PRODUCT-LINE, TESTING and RELEASES as described in section 3? | Yes. |
+| D6 | `PATTERN-LIBRARY.md` (selling templates outside WordPress): internal. Confirm. | Internal. |
+| D7 | Which repo holds the wishlist of components (section 5, below): the internal repo? | Yes, `marccent-company/docs/todo/wishlist.md`. |
+| D8 | How to make the theme public: a clean export into a new public repo (recommended), or a history rewrite of marccent-theme (needs an explicit force-push approval). | Clean export. |
 
-Give to: Marcos. Answer D1 to D6 (section 6) and do step 0 (create the repo).
+Other items for Marcos:
+- Create `marccent-company` (step 0), or ask a Code session in that repo to create it.
+- Confirm the one Chrome read in step 2.
+- Answer "get rid of it": the message is not clear to me. It may mean the internal docs in the theme, or the wishlist. Tell me which, and I will not guess.
+
+---
+
+## 6a. Files I could not classify
+
+- `PATTERN-LIBRARY.md`: business memo, see D6.
+- `projects.json`: see D3.
+- `CLAUDE.md` at the root: see D4.
+- `todo/overnight-for-marcos.md`: mixes theme and SEO decisions. Internal either way; archive pending the cleanup audit.
+- `roles/developer.md` and `roles/devops.md`: the theme parts may be public. Treated as internal; the theme parts are a split (D5 follow-up).
+- The business plan, the pricing todo, the site-scripts plan and the `sites.json` design: not in the repo (project memory only). They go to the internal repo when Marcos gives them.
+- `business-admin.md` is linked from `roles/README.md` but not on `master`. Not classified.
+
+---
+
+## 7. The wishlist of components
+
+There is no wishlist file on `master`. The closest things are:
+
+- `docs/todo/after-1-0-*.md` (four files): items due after 1.0 (loading styles, ring reuse, shape children, utilities). Not a list of components.
+- GitHub issues labeled `after 1.0` or `idea` in marccent-theme (PRODUCT-LINE section 8): the wanted stage. Those are issues, not a file.
+
+Proposed: one file, `marccent-company/docs/todo/wishlist.md`, with a table "component or utility, what it does, why maybe, status: maybe / no plan". It is internal. It is not in the theme, so the public repo never lists an unplanned component. Writing it is a separate task after Marcos's OK (D7).
+
+---
+
+## 8. What was not checked
+
+- The runner, the launchers and `next NNN` (outside the repo; section 4.2 is unconfirmed).
+- Chrome's ability to read a private GitHub page (section 4.1; step 2 tests it).
+- The project-file copies in claude.ai (outside the repo).
+- The full text of every task (only paths and sizes).
+- The open PRs' diffs beyond the file names.
+
+Give to: Marcos. Decide D1 to D8, create the repo, confirm the Chrome read, and tell me what "get rid of it" refers to.
