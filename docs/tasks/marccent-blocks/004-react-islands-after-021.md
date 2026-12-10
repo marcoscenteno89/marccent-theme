@@ -1,4 +1,4 @@
-# Task 003: Marccent Blocks: the React islands use the theme's plain-JS components
+# Task 004: Marccent Blocks: the React islands use the theme's plain-JS components
 Status: blocked
 Repo: marccent-blocks
 Issue: marccent-blocks#17

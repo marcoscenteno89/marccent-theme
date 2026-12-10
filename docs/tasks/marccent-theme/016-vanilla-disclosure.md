@@ -45,3 +45,5 @@ Done and not to be redone: expand-button (task 024, PR #297; define in core/comp
 ## Parallel start (Hub, 2026-12-01)
 
 This task may start now from master, in its own worktree (docs/PARALLEL.md). It does not need 014 or 015 merged. It touches `core/components.js` and the generated files (`dist/marccent.js`, `markup/reference.json`): rebase on master before the PR, then run `npm run build` and `npm run markup` again, and commit the regenerated files. Never resolve those generated files by hand.
+
+Record (2026-12-10, Hub): PR #286 (merged as 866e1c8) covers only StepBar: core/step-bar.js and the define('step-bar') in core/components.js. The agent that reported #286 as covering this task was wrong about the whole task. Still open: Dock and DockItem in components/widgets/nav.js have no core setup on master (grep for data-component="dock" finds only the React file and markup/settings.json). The next Code step is to check whether Dock needs any JS (it is markup with links and an optional onClick), and to say so in the PR: write a setup only if behaviour is missing. TabBar, RadialMenu and StepBar are already in core.
