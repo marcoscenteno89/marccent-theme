@@ -1,5 +1,5 @@
 # Task 062: run the Playwright orbit spec on PR #604 and report the result (Orbit and radial menu)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #604's issue (create with this task's issue link; PR #604 has no "Closes" line yet)
 Branch: claude/034-ring-switch-orbit-radial (PR #604)
@@ -33,3 +33,5 @@ PR #604 (Orbit and radial menu) says in its body that `npx playwright test tests
 ## Report to
 
 Hub, in the PR #604 comment. Say which head was run, the exact command and its last 20 lines of output.
+
+Record (2026-12-10, Hub): PASS on 3d6bd16c6965551a0f3cd3c5a96caaa5eadaabb9 (PR #604). Marcos ran `npx playwright test tests/e2e/orbit.spec.mjs --trace off --workers=4` in ~/app/wt-034; its HEAD printed 3d6bd16c6965551a0f3cd3c5a96caaa5eadaabb9 before the run. Result: 72 passed (2.7m), phone, tablet and desktop, light and dark. The merge of #604 is not decided here: it waits on the freeze decision for #523 (the after 1.0 label).
