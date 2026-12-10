@@ -1063,6 +1063,38 @@
       }
     }
   ],
+  "paletteCards": [
+    {
+      "case": "the site's palettes",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
+  "paletteSwatches": [
+    {
+      "case": "the site's squares in a row",
+      "fields": {
+        "scope": "site",
+        "slider": false
+      }
+    },
+    {
+      "case": "the site's squares in a slider",
+      "fields": {
+        "scope": "site",
+        "slider": true
+      }
+    }
+  ],
+  "toggles": [
+    {
+      "case": "the site's mode, glass, rainbow and reset in a row",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
   "orbit": [
     {
       "case": "three items",
