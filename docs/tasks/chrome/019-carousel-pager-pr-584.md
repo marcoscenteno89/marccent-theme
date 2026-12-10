@@ -25,16 +25,15 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 
 ## Steps
 
-1. Open http://localhost:4321/#carousel. Find the case "three slides". Write down the controls shown (the Previous and Next buttons, and the counter) and the counter text.
-2. Do not judge the slides moving. Write down whether the three slides are shown side by side (all visible) or one at a time.
-3. Click Next once. Write down the counter text after the click, and whether any error appears. Do not judge whether the slide moved: at the window width it may not be able to move (the slides fit), and that is expected.
-4. Open the console, reload the page, and write down any error.
+1. Open http://localhost:4321/#carousel. Find the case "three slides". Write down the controls shown: the Previous and Next buttons, and the counter text. Do not click them.
+2. Open the console, reload the page, and write down any error.
+
+Movement is not checked by Chrome. The Next and Previous walks are Playwright's: tests/e2e/carousel.spec.mjs on PR #584 sets the carousel to 600 px and walks Next and Previous at 375, 768 and 1280 px. At a window width where all three slides fit, the counter reads "1 / 1" and nothing moves: that is the pager counting positions, and it is expected, not a fault.
 
 ## Pass when
 
-1. The Previous and Next buttons are shown, with a counter.
-2. The Next click causes no page error, and the counter text is shown (its value is written down, not judged).
-3. No page error on reload (a favicon 404 does not count).
+1. The Previous and Next buttons are shown, with a counter. The counter's text is written down, not judged.
+2. No page error on reload (a favicon 404 does not count).
 
 ## Fail when
 
@@ -44,10 +43,12 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 
 ## Not known
 
-- Whether the slides move on a click at the Chrome window width (not checkable here; see the Playwright test named above).
+- Whether the slides move on a click: not checked by Chrome. See the Playwright walks named above.
 - Which head the cases server is serving: this page shows no commit footer on this head (the footer is on PR #645, not on master). Marcos confirms the head by his command (see Install), not Chrome.
 - Chrome cannot resize the window or change the colour scheme: those are Playwright's (375, 768, 1280 px; light and dark).
 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Record (2026-12-10): UNCLEAR twice on e923f13 (Next and Previous did not move the slide; counter "1 / 1"). Cause: at Chrome's window width all three slides fit, and the pager counts positions, so one position is correct. Steps 2 and 3 were removed from this task: movement is checked by Playwright (tests/e2e/carousel.spec.mjs, 600 px and 375 px walks). Chrome checks controls and console only.
