@@ -1,5 +1,5 @@
 # Task 027: Chrome check of PR #551 (data table plain-JS setup (task 027, #263)) on head 5eb8f6236e9af919132c1f4b074551bf2912c813
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #263 (PR #551 closes it)
 Install: the cases server from head commit 5eb8f6236e9af919132c1f4b074551bf2912c813 (PR #551, branch claude/027-vanilla-data-table). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk551 5eb8f6236e9af919132c1f4b074551bf2912c813 && cd ~/app/wt/chk551 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
@@ -51,3 +51,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Record (2026-12-10): PASS on 5eb8f6236e9af919132c1f4b074551bf2912c813 (PR #551). No commit footer on this head, so the head rests on Marcos's serve command. All five steps pass: three rows, "Showing 1–3 of 3"; search "Pocatello" leaves one row; clearing the search restores three; one click on Name sorts ascending; no page error on reload. The PR diff against master is one file, core/components.js (+2 -0); it contains no dist/ file.
