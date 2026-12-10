@@ -915,6 +915,22 @@
         "label": "Search",
         "content": "<input class=\"input\" aria-label=\"Search\">"
       }
+    },
+    {
+      "case": "a short text that fits beside the icon",
+      "fields": {
+        "icon": "circle-info",
+        "label": "About",
+        "content": "<span>Plain text</span>"
+      }
+    },
+    {
+      "case": "a long text that doesn't fit beside the icon",
+      "fields": {
+        "icon": "circle-info",
+        "label": "About this site",
+        "content": "<span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years, with the awards it has won, the partners it works with, the offices it keeps and the way it approaches every new project it takes on</span>"
+      }
     }
   ],
   "field": [
