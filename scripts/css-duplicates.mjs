@@ -1,0 +1,499 @@
+#!/usr/bin/env node
+/*
+ * npm run css-duplicates: finds styling waste in the theme's CSS, its component source and its rendered markup
+ * (docs/tasks/marccent-theme/009-css-duplication-tests.md). Not part of npm test yet: task 011 wires it in.
+ *
+ * Source scan (S), every .js file under components/: static inline styles written by the code, in style={{ }} objects,
+ * style: { } objects, style="" strings, .style.x = and .style.setProperty(). A value built from a variable is UNKNOWN.
+ *
+ * Rendered scan (R), markup/reference.json: A1 duplicate rules; A2 a class defined in two files; C1 a class, or an
+ * inline declaration, that duplicates a utility; C2 a class no stylesheet defines; B static inline styles.
+ *
+ * A dynamic declaration (a custom property, or a value with var(--...)) is never reported, in either scan.
+ *
+ * Usage: node scripts/css-duplicates.mjs [--styles dir] [--components dir] [--reference file] [--allowlist file]
+ *                                       [--findings file]
+ *        node scripts/css-duplicates.mjs --selftest
+ * Prints FAIL and WARN lines, then a summary. Exits 1 when a check fails. Warnings and unknowns never change the exit code.
+ */
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import postcss from 'postcss';
+import { parseFragment } from 'parse5';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const DEFAULTS = {
+  styles: join(ROOT, 'styles'),
+  components: join(ROOT, 'components'),
+  reference: join(ROOT, 'markup/reference.json'),
+  allowlist: join(ROOT, 'markup/inline-allowlist.json'),
+};
+// Paths relative to --styles.
+const UTILITY_FILES = new Set(['utilities.css', 'variants.css', 'layout.css']);
+
+// Every check, its scan and its level, in the order the output and the findings file use.
+const CHECKS = [
+  { check: 'dup-rule', scan: 'rendered', level: 'FAIL' },
+  { check: 'dup-class', scan: 'rendered', level: 'FAIL' },
+  { check: 'class-duplicates-utility', scan: 'rendered', level: 'FAIL' },
+  { check: 'class-undefined', scan: 'rendered', level: 'FAIL' },
+  { check: 'allowlist', scan: 'rendered', level: 'FAIL' },
+  { check: 'src-static', scan: 'source', level: 'WARN' },
+  { check: 'src-unknown', scan: 'source', level: 'WARN' },
+  { check: 'inline-static', scan: 'rendered', level: 'WARN' },
+  { check: 'inline-repeated', scan: 'rendered', level: 'WARN' },
+  { check: 'inline-duplicates-utility', scan: 'rendered', level: 'WARN' },
+];
+const LEVEL = Object.fromEntries(CHECKS.map((c) => [c.check, c.level]));
+const SCAN = Object.fromEntries(CHECKS.map((c) => [c.check, c.scan]));
+
+// ---------- small helpers ----------
+
+function parseArgs(argv) {
+  const opts = { ...DEFAULTS, findings: null, selftest: false };
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--selftest') opts.selftest = true;
+    else if (arg.startsWith('--') && ['styles', 'components', 'reference', 'allowlist', 'findings'].includes(arg.slice(2))) {
+      const value = argv[++i];
+      if (value === undefined) throw new Error(`${arg} needs a path`);
+      opts[arg.slice(2)] = resolve(ROOT, value);
+    } else throw new Error(`unknown argument ${arg}`);
+  }
+  return opts;
+}
+
+function walk(dir, keep) {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(path, keep));
+    else if (keep(path)) out.push(path);
+  }
+  return out.sort();
+}
+
+const rel = (path) => relative(ROOT, path);
+
+// A declaration as "prop:value", the form every comparison uses: lowercase property, one-space values.
+const declKey = (prop, value) => `${prop.trim().toLowerCase()}:${value.replace(/\s+/g, ' ').trim()}`;
+
+// Dynamic: a custom property, or a value that reads a custom property. Never reported.
+const isDynamic = (prop, value) => prop.startsWith('--') || value.includes('var(--');
+
+const kebab = (name) => (name.startsWith('--') ? name : name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`));
+
+const unescapeClass = (raw) => raw.replace(/\\(.)/g, '$1');
+
+// Classes named anywhere in a selector, attribute selectors left out.
+function selectorClasses(selector) {
+  const bare = selector.replace(/\[[^\]]*\]/g, '');
+  return [...bare.matchAll(/\.((?:\\.|[\w-])+)/g)].map((m) => unescapeClass(m[1]));
+}
+
+// Index of the brace that closes the one at `open`, or -1.
+function matchBrace(text, open) {
+  let depth = 0;
+  let quote = null;
+  for (let k = open; k < text.length; k++) {
+    const c = text[k];
+    if (quote) {
+      if (c === '\\') k++;
+      else if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') quote = c;
+    else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return k;
+  }
+  return -1;
+}
+
+// Splits on a separator that is outside (), {}, [] and quotes.
+function splitTop(text, separator) {
+  const parts = [];
+  let depth = 0;
+  let quote = null;
+  let current = '';
+  for (let k = 0; k < text.length; k++) {
+    const c = text[k];
+    if (quote) {
+      current += c;
+      if (c === '\\' && k + 1 < text.length) current += text[++k];
+      else if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') quote = c;
+    if ('([{'.includes(c)) depth++;
+    if (')]}'.includes(c)) depth--;
+    if (c === separator && depth === 0 && !quote) {
+      parts.push(current);
+      current = '';
+    } else current += c;
+  }
+  parts.push(current);
+  return parts;
+}
+
+// A style attribute's declarations, split on ; outside parentheses and quotes.
+const splitDeclarations = (text) => splitTop(text, ';').map((s) => s.trim()).filter(Boolean);
+
+function parseDeclaration(text) {
+  const colon = text.indexOf(':');
+  if (colon < 0) return null;
+  return { prop: text.slice(0, colon).trim().toLowerCase(), value: text.slice(colon + 1).replace(/\s+/g, ' ').trim() };
+}
+
+// The text of a JavaScript literal (quoted without interpolation, or a plain number), or null.
+function literalValue(text) {
+  const quoted = /^(['"`])([^'"`\\$]*)\1$/.exec(text);
+  if (quoted) return quoted[2];
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(text)) return text;
+  return null;
+}
+
+// ---------- CSS (rendered scan, A and C) ----------
+
+function cssFiles(stylesDir) {
+  return walk(stylesDir, (path) => {
+    if (!path.endsWith('.css')) return false;
+    const inside = relative(stylesDir, path);
+    // Generated by styles/themes/designs.gen.mjs (designs.css, designs/), and bundle.css, which only imports.
+    return !(inside === 'bundle.css' || inside === 'designs.css' || inside.startsWith('themes/') || inside.startsWith('designs/'));
+  });
+}
+
+function parseCss(file, stylesDir) {
+  const root = postcss.parse(readFileSync(file, 'utf8'), { from: file });
+  const rules = [];
+  root.walkRules((rule) => {
+    const selector = rule.selector.replace(/\s+/g, ' ').trim();
+    const ancestors = [];
+    for (let p = rule.parent; p && p.type !== 'root'; p = p.parent) {
+      if (p.type === 'atrule') ancestors.unshift(`@${p.name} ${p.params}`.replace(/\s+/g, ' ').trim());
+    }
+    const decls = (rule.nodes ?? [])
+      .filter((node) => node.type === 'decl')
+      .map((d) => declKey(d.prop, d.important ? `${d.value} !important` : d.value));
+    const exact = /^\.((?:\\.|[\w-])+)$/.exec(selector);
+    rules.push({
+      rel: rel(file),
+      line: rule.source?.start?.line ?? 0,
+      selector,
+      ancestors,
+      decls,
+      cls: exact ? unescapeClass(exact[1]) : null,
+      inUtilityFile: UTILITY_FILES.has(relative(stylesDir, file)),
+    });
+  });
+  return rules;
+}
+
+function addToSet(map, key, value) {
+  if (!map.has(key)) map.set(key, new Set());
+  map.get(key).add(value);
+}
+
+// ---------- source (S) ----------
+
+function scanSource(text) {
+  const found = [];
+  const lineAt = (index) => {
+    let line = 1;
+    for (let k = 0; k < index; k++) if (text.charCodeAt(k) === 10) line++;
+    return line;
+  };
+  // A declaration whose value may be dynamic: static, unknown, or dynamic (skipped).
+  const report = (index, prop, value, fromAttribute = false) => {
+    if (isDynamic(prop, value)) return;
+    const line = lineAt(index);
+    if (fromAttribute ? value.includes('${') : literalValue(value) === null) {
+      found.push({ kind: 'unknown', line, expr: `${prop}: ${value}` });
+    } else {
+      const literal = fromAttribute ? value : literalValue(value);
+      found.push({ kind: 'static', line, prop, value: literal.replace(/\s+/g, ' ').trim() });
+    }
+  };
+  const parseEntries = (inner, index) => {
+    for (const entry of splitTop(inner, ',')) {
+      const t = entry.trim();
+      if (!t || t.startsWith('...')) continue; // a spread: its own object is scanned where it is written
+      let depth = 0;
+      let quote = null;
+      let colon = -1;
+      for (let k = 0; k < t.length && colon < 0; k++) {
+        const c = t[k];
+        if (quote) {
+          if (c === quote) quote = null;
+          continue;
+        }
+        if (c === '"' || c === "'" || c === '`') quote = c;
+        else if ('([{'.includes(c)) depth++;
+        else if (')]}'.includes(c)) depth--;
+        else if (c === ':' && depth === 0) colon = k;
+      }
+      if (colon < 0) {
+        found.push({ kind: 'unknown', line: lineAt(index), expr: t });
+        continue;
+      }
+      const key = t.slice(0, colon).trim().replace(/^['"`]|['"`]$/g, '');
+      const value = t.slice(colon + 1).trim();
+      if (!value || value === 'undefined' || value === 'null') continue;
+      report(index, kebab(key), value);
+    }
+  };
+  const scanObjects = (slice, base) => {
+    for (let i = 0; i < slice.length; i++) {
+      if (slice[i] !== '{') continue;
+      const j = matchBrace(slice, i);
+      if (j < 0) break;
+      parseEntries(slice.slice(i + 1, j), base + i);
+    }
+  };
+
+  // style="..." inside a string or template
+  for (const m of text.matchAll(/style=\\?(["'])(.*?)\\?\1/g)) {
+    for (const part of splitDeclarations(m[2].replace(/\\$/, ''))) {
+      const decl = parseDeclaration(part);
+      if (decl) report(m.index, decl.prop, decl.value, true);
+    }
+  }
+  // style={ ... } in JSX: every object inside the braces (a plain object, or one picked by a condition)
+  for (const m of text.matchAll(/style=\{/g)) {
+    const open = m.index + m[0].length - 1;
+    const close = matchBrace(text, open);
+    if (close > 0) scanObjects(text.slice(open + 1, close), open + 1);
+  }
+  // style: { ... } object literals
+  for (const m of text.matchAll(/\bstyle:\s*\{/g)) {
+    const open = m.index + m[0].length - 1;
+    const close = matchBrace(text, open);
+    if (close > 0) scanObjects(text.slice(open, close + 1), open);
+  }
+  // el.style.prop = value and el.style.setProperty(name, value)
+  for (const m of text.matchAll(/\.style\.([A-Za-z]\w*)\s*=(?!=)\s*([^;\n]+)/g)) {
+    report(m.index, kebab(m[1]), m[2].trim());
+  }
+  for (const m of text.matchAll(/\.style\.setProperty\(\s*(['"`])([^'"`]+)\1\s*,\s*([^;\n]+?)\s*\)/g)) {
+    report(m.index, m[2], m[3].trim());
+  }
+  return found;
+}
+
+// ---------- rendered markup (R, B and C) ----------
+
+function elementsOf(node, out = []) {
+  for (const child of node.childNodes ?? []) {
+    if (child.tagName) out.push(child);
+    elementsOf(child, out);
+  }
+  if (node.content) elementsOf(node.content, out);
+  return out;
+}
+
+function readAllowlist(path) {
+  if (!existsSync(path)) return { allowed: new Set(), problems: [] };
+  const entries = JSON.parse(readFileSync(path, 'utf8'));
+  const allowed = new Set();
+  const problems = [];
+  for (const entry of entries) {
+    const decl = parseDeclaration(entry.declaration ?? '');
+    if (!decl) {
+      problems.push(`no declaration in allowlist entry ${JSON.stringify(entry)}`);
+      continue;
+    }
+    if (!entry.reason || !entry.issue) problems.push(`${entry.declaration} has no reason or issue`);
+    allowed.add(declKey(decl.prop, decl.value));
+  }
+  return { allowed, problems };
+}
+
+// ---------- the run ----------
+
+function analyze(opts) {
+  const findings = [];
+  const add = (check, key) => findings.push({ check, key, level: LEVEL[check], scan: SCAN[check] });
+
+  // CSS: every stylesheet under --styles, except the generated ones.
+  const rules = cssFiles(opts.styles).flatMap((file) => parseCss(file, opts.styles));
+
+  // A1: the same rule (ancestors, selector and declarations) written more than once.
+  const sameRule = new Map();
+  for (const r of rules) {
+    if (!r.decls.length) continue;
+    const key = [...r.ancestors, r.selector, r.decls.join(';')].join('\n');
+    if (!sameRule.has(key)) sameRule.set(key, []);
+    sameRule.get(key).push(r);
+  }
+  for (const group of sameRule.values()) {
+    const [first, ...others] = group;
+    for (const other of others) add('dup-rule', `${first.selector} | ${first.rel}:${first.line} = ${other.rel}:${other.line}`);
+  }
+
+  // A2: one class defined in two or more files.
+  const definers = new Map();
+  for (const r of rules) if (r.cls) addToSet(definers, r.cls, r.rel);
+  for (const [cls, files] of definers) {
+    if (files.size > 1) add('dup-class', `.${cls} in ${[...files].sort().join(', ')}`);
+  }
+  const anyDefined = new Set(rules.flatMap((r) => selectorClasses(r.selector)));
+
+  // Utilities: a class with a rule in utilities.css, variants.css or layout.css. Their declarations are the ones in those files.
+  const utilityDecls = new Map();
+  for (const r of rules) {
+    if (!r.cls || !r.inUtilityFile) continue;
+    if (!utilityDecls.has(r.cls)) utilityDecls.set(r.cls, []);
+    utilityDecls.get(r.cls).push(...r.decls);
+  }
+  const utilityNames = [...utilityDecls.keys()].sort();
+  const bySignature = new Map();
+  const byDeclaration = new Map();
+  for (const name of utilityNames) {
+    const decls = utilityDecls.get(name);
+    if (!bySignature.has(decls.join(';'))) bySignature.set(decls.join(';'), name);
+    for (const decl of decls) if (!byDeclaration.has(decl)) byDeclaration.set(decl, name);
+  }
+
+  // Rendered markup: the cases in the reference file.
+  const reference = JSON.parse(readFileSync(opts.reference, 'utf8'));
+  const usedClasses = new Set();
+  const inlineCount = new Map();
+  const inlineStatic = [];
+  const { allowed, problems } = readAllowlist(opts.allowlist);
+  for (const problem of problems) add('allowlist', problem);
+
+  for (const [component, cases] of Object.entries(reference)) {
+    for (const item of cases) {
+      const caseKey = `${component} / ${item.case}`;
+      const fragment = parseFragment(item.html);
+      for (const el of elementsOf(fragment)) {
+        for (const attr of el.attrs) {
+          if (attr.name === 'class') for (const name of attr.value.split(/\s+/).filter(Boolean)) usedClasses.add(name);
+          if (attr.name !== 'style') continue;
+          for (const part of splitDeclarations(attr.value)) {
+            const decl = parseDeclaration(part);
+            if (!decl || isDynamic(decl.prop, decl.value)) continue;
+            const key = declKey(decl.prop, decl.value);
+            if (allowed.has(key)) continue;
+            inlineStatic.push({ caseKey, key });
+            inlineCount.set(key, (inlineCount.get(key) ?? 0) + 1);
+          }
+        }
+      }
+    }
+  }
+
+  // C1: a class that duplicates a utility, and an inline declaration that a utility already has.
+  for (const cls of [...usedClasses].sort()) {
+    if (utilityDecls.has(cls)) continue;
+    const decls = rules.filter((r) => r.cls === cls).flatMap((r) => r.decls);
+    if (!decls.length) continue;
+    const util = bySignature.get(decls.join(';'));
+    if (util) add('class-duplicates-utility', `.${cls} = .${util}`);
+  }
+  for (const [key] of inlineCount) {
+    const util = byDeclaration.get(key);
+    if (util) add('inline-duplicates-utility', `${key} = .${util}`);
+  }
+
+  // C2: a class in the markup that no stylesheet defines (Font Awesome and script hooks are not styles).
+  for (const cls of [...usedClasses].sort()) {
+    if (cls.startsWith('fa-') || cls.startsWith('js-')) continue;
+    if (!anyDefined.has(cls)) add('class-undefined', `.${cls}`);
+  }
+
+  // B: static inline styles, each occurrence, and the ones that repeat.
+  for (const { caseKey, key } of inlineStatic) add('inline-static', `${caseKey} | ${key}`);
+  for (const [key, count] of inlineCount) if (count >= 2) add('inline-repeated', key);
+
+  // S: the component source.
+  const sourceFiles = existsSync(opts.components) ? walk(opts.components, (path) => path.endsWith('.js')) : [];
+  for (const file of sourceFiles) {
+    for (const hit of scanSource(readFileSync(file, 'utf8'))) {
+      const where = `${rel(file)}:${hit.line}`;
+      if (hit.kind === 'unknown') add('src-unknown', `${where} | ${hit.expr}`);
+      else if (!allowed.has(declKey(hit.prop, hit.value))) add('src-static', `${where} | ${hit.prop}:${hit.value}`);
+    }
+  }
+
+  return findings;
+}
+
+function summarize(findings) {
+  const count = (check) => findings.filter((f) => f.check === check).length;
+  const fails = findings.filter((f) => f.level === 'FAIL').length;
+  const warns = findings.filter((f) => f.level === 'WARN').length;
+  const unknown = count('src-unknown');
+  const sourceWarns = findings.filter((f) => f.scan === 'source' && f.level === 'WARN' && f.check === 'src-static').length;
+  const perCheck = CHECKS.map((c) => `${c.check} ${count(c.check)}`).join(', ');
+  return { fails, warns, unknown, sourceWarns, perCheck };
+}
+
+function printFindings(findings) {
+  const ordered = [...findings].sort((a, b) => (a.level === b.level ? 0 : a.level === 'FAIL' ? -1 : 1));
+  for (const f of ordered) console.log(`${f.level} ${f.check} ${f.key}`);
+  const s = summarize(findings);
+  console.log(`css-duplicates: ${s.fails} failing, ${s.warns} warnings, ${s.unknown} unknown (source), per check: ${s.perCheck}`);
+  const rendered = findings.filter((f) => f.scan === 'rendered');
+  const source = findings.filter((f) => f.scan === 'source');
+  console.log(`  source (S): ${source.filter((f) => f.level === 'FAIL').length} failing, ${source.filter((f) => f.level === 'WARN' && f.check === 'src-static').length} static, ${s.unknown} unknown`);
+  console.log(`  rendered (R): ${rendered.filter((f) => f.level === 'FAIL').length} failing, ${rendered.filter((f) => f.level === 'WARN').length} warnings`);
+}
+
+function writeFindingsFile(path, findings) {
+  const lines = ['# CSS duplicates: findings (task 009)', '', 'Written by: npm run css-duplicates -- --findings docs/tasks/marccent-theme/009-findings.txt', ''];
+  for (const scan of ['source', 'rendered']) {
+    lines.push(scan === 'source' ? '## Source scan (S): components/' : '## Rendered scan (R): styles/ and markup/reference.json', '');
+    for (const c of CHECKS.filter((x) => x.scan === scan)) {
+      const items = findings.filter((f) => f.check === c.check);
+      lines.push(`### ${c.check} (${c.level}): ${items.length}`);
+      for (const f of items) lines.push(`${f.level} ${f.check} ${f.key}`);
+      if (!items.length) lines.push('none');
+      lines.push('');
+    }
+  }
+  writeFileSync(path, `${lines.join('\n')}\n`);
+}
+
+function selftest() {
+  const base = join(ROOT, 'tests/css-duplicates');
+  const fixture = (name) => ({
+    styles: join(base, name, 'styles'),
+    components: join(base, name, 'components'),
+    reference: join(base, name, 'reference.json'),
+    allowlist: join(base, name, 'no-allowlist.json'), // missing on purpose: an empty allowlist
+    findings: null,
+    selftest: false,
+  });
+  const problems = [];
+
+  const clean = analyze(fixture('clean'));
+  if (clean.some((f) => f.level === 'FAIL')) problems.push(`clean: expected zero FAIL lines, got ${clean.filter((f) => f.level === 'FAIL').map((f) => f.check).join(', ')}`);
+
+  const dirty = analyze(fixture('dirty'));
+  const expected = ['dup-rule', 'dup-class', 'class-duplicates-utility', 'class-undefined', 'src-static', 'src-unknown', 'inline-static', 'inline-repeated'];
+  for (const check of expected) {
+    if (!dirty.some((f) => f.check === check)) problems.push(`dirty: no ${check} finding`);
+    else if (dirty.find((f) => f.check === check).level !== LEVEL[check]) problems.push(`dirty: ${check} is not ${LEVEL[check]}`);
+  }
+  if (!dirty.some((f) => f.level === 'FAIL')) problems.push('dirty: expected a failing finding (exit 1)');
+
+  if (problems.length) {
+    for (const p of problems) console.log(`selftest FAIL: ${p}`);
+    process.exit(1);
+  }
+  console.log('selftest ok');
+  process.exit(0);
+}
+
+function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.selftest) return selftest();
+  const findings = analyze(opts);
+  printFindings(findings);
+  if (opts.findings) writeFindingsFile(opts.findings, findings);
+  process.exit(findings.some((f) => f.level === 'FAIL') ? 1 : 0);
+}
+
+main();

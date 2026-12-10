@@ -22,6 +22,7 @@
 
 import { watchInView } from './in-view';
 import { reducedMotion } from './motion';
+import { angle, turn as shortestTurn, ringTransform } from './ring';
 
 // Local time in ms since 1970: its boundaries are the clock's (every whole second, minute, hour… of local time).
 const localMs = () => Date.now() - new Date().getTimezoneOffset() * 60000;
@@ -48,7 +49,7 @@ const setupOrbit = (root) => {
 
   // Each position's angle: an item's from its transform, a position's from the ring (data-start-angle).
   const startAngle = Number(root.dataset.startAngle) || 0;
-  const angles = Array.from({ length: count }, (_, i) => (lis[i] ? angleOf(lis[i]) : i * (360 / count) + startAngle));
+  const angles = Array.from({ length: count }, (_, i) => (lis[i] ? angleOf(lis[i]) : angle(i / count, startAngle)));
   const sync = root.hasAttribute('data-sync');
   const interval = parseFloat(root.dataset.interval) || 4000;
   const clockIndex = () => Math.floor(localMs() / interval) % count;
@@ -87,7 +88,7 @@ const setupOrbit = (root) => {
   // on its own and the pointer stays put: a pick only marks the item and shows it. A synced Orbit turns to the clock's.
   const select = (i) => {
     if (!period) {
-      const delta = ((angles[i] - turn) % 360 + 540) % 360 - 180;
+      const delta = shortestTurn(turn, angles[i]);
       turn += delta;
       pointer.style.rotate = `${turn}deg`;
       if (wheel) wheel.style.rotate = `${turn}deg`;
@@ -115,7 +116,7 @@ const setupOrbit = (root) => {
   const direction = Number(root.dataset.direction) === -1 ? -1 : 1;
   const turns = period > 0 && !reducedMotion()
     ? lis.map((li, i) => {
-      const at = (deg) => `rotate(${deg}deg) translate(var(--orbit-radius)) rotate(${-deg}deg)`;
+      const at = (deg) => ringTransform(deg, 'var(--orbit-radius)');
       const anim = li.animate([ { transform: at(angles[i]) }, { transform: at(angles[i] + 360 * direction) } ],
         { duration: period * 1000, iterations: Infinity, easing: 'linear' });
       anim.pause(); // starts once on screen and not hovered

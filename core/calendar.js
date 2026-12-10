@@ -1,0 +1,219 @@
+import dayjs from 'dayjs';
+import weekOfYear from 'dayjs/plugin/weekOfYear';
+import isoWeek from 'dayjs/plugin/isoWeek';
+import isBetween from 'dayjs/plugin/isBetween';
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
+import isToday from 'dayjs/plugin/isToday';
+import localeData from 'dayjs/plugin/localeData';
+import minMax from 'dayjs/plugin/minMax';
+import { cx } from '../lib/cx';
+
+[ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax ]
+  .forEach((plugin) => dayjs.extend(plugin));
+
+/*
+ * Calendar, the month view in plain JS (the React Calendar in components/ui/calendar.js is its twin; the same classes and
+ * attributes). It builds the month grid into an existing <div data-component="calendar">. The year and decade views and
+ * the details line are not here yet.
+ */
+
+const KEY = 'YYYY-MM-DD';
+
+// An element with attributes; a null or false attribute is left out.
+const make = (tag, className, attrs = {}, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  for (const [ name, value ] of Object.entries(attrs)) {
+    if (value != null && value !== false) node.setAttribute(name, value === true ? '' : String(value));
+  }
+  if (text != null) node.textContent = text;
+  return node;
+};
+
+/**
+ * calendar: the month grid in el, which stays as it is otherwise. Returns the undo (removes the grid).
+ * Options (each one also read from the element when not given: data-mode, data-minimum, data-maximum,
+ * data-week-start, and data-week-numbers when present):
+ * @param {'single'|'range'} [options.mode='single'] - One day, or a start and an end (the second pick; hovering previews it).
+ * @param {(value: dayjs | dayjs[]) => void} [options.onChange] - (day) in single mode, ([start, end]) in range mode. Also
+ *   dispatched as a marccent:change event on el (detail: the same value).
+ * @param {{ date: string, title: string, color?: string }[]} [options.events] - Dots on their days (color: a bg-* class).
+ * @param {string} [options.minimum] @param {string} [options.maximum] - Days outside them can't be picked.
+ * @param {0|1} [options.weekStart=0] - 0 Sunday (weeks numbered by weekOfYear), 1 Monday (ISO).
+ * @param {boolean} [options.weekNumbers] - A column of week numbers.
+ * @param {(day: dayjs) => boolean} [options.disable] - true for a day that can't be picked.
+ * Keyboard: arrows move a day or a week, Page Up / Down a month (with Shift a year), Home / End the week's ends, Enter
+ * or Space picks.
+ */
+export function calendar(el, options = {}) {
+  const range = (options.mode ?? el.dataset.mode) === 'range';
+  const minimum = options.minimum ?? el.dataset.minimum;
+  const maximum = options.maximum ?? el.dataset.maximum;
+  const weekStart = Number(options.weekStart ?? el.dataset.weekStart ?? 0) === 1 ? 1 : 0;
+  const weekNumbers = options.weekNumbers ?? el.hasAttribute('data-week-numbers');
+  const { onChange, disable } = options;
+
+  const byDay = {};
+  for (const ev of options.events ?? []) {
+    const at = dayjs(ev.date);
+    (byDay[at.format(KEY)] ??= []).push({ ...ev, at });
+  }
+
+  const lo = minimum ? dayjs(minimum).startOf('day') : null;
+  const hi = maximum ? dayjs(maximum).startOf('day') : null;
+  const allowed = (d) => (!lo || d.isSameOrAfter(lo, 'day')) && (!hi || d.isSameOrBefore(hi, 'day')) && !disable?.(d);
+  const clamp = (d) => dayjs.max(lo || d, dayjs.min(hi || d, d));
+
+  const names = dayjs.weekdaysMin();
+  const weekNo = (d) => (weekStart === 1 ? d.isoWeek() : d.week());
+
+  let cursor = dayjs().startOf('day');  // the focused day; its month is the one shown
+  let picked = range ? [ null, null ] : null;
+  let hover = null;
+  let focusNext = false;  // move the browser's focus with the cursor only after a key press
+  let built = null;       // the month the grid is built for
+  let cells = [];         // { button, day }
+
+  const grid = make('div', 'calendar-month', { role: 'grid' });
+  grid.style.setProperty('--cols', weekNumbers ? 8 : 7);
+  el.append(grid);
+
+  // The grid's rows and day buttons for the cursor's month (static parts: the dots and the labels).
+  const build = () => {
+    const first = cursor.startOf('month');
+    const start = first.subtract((first.day() - weekStart + 7) % 7, 'day');
+    cells = [];
+    grid.replaceChildren();
+    grid.setAttribute('aria-label', first.format('MMMM YYYY'));
+    grid.style.setProperty('--cols', weekNumbers ? 8 : 7);
+
+    const head = make('div', 'calendar-row', { role: 'row' });
+    if (weekNumbers) head.append(make('small', 'calendar-head', { 'aria-hidden': 'true' }, 'Wk'));
+    for (let i = 0; i < 7; i++) {
+      head.append(make('small', 'calendar-head', { role: 'columnheader' }, names[(i + weekStart) % 7]));
+    }
+    grid.append(head);
+
+    for (let w = 0; w < 6; w++) {
+      const week = make('div', 'calendar-row', { role: 'row' });
+      const days = Array.from({ length: 7 }, (_, i) => start.add(w * 7 + i, 'day'));
+      if (weekNumbers) {
+        week.append(make('small', 'calendar-head', { role: 'rowheader', 'aria-label': `Week ${weekNo(days[0])}` }, String(weekNo(days[0]))));
+      }
+      for (const day of days) {
+        const list = byDay[day.format(KEY)] ?? [];
+        const label = `${day.format('D MMMM YYYY, dddd')}${list.length ? `, ${list.length} event${list.length > 1 ? 's' : ''}` : ''}`;
+        const button = make('button', null, { type: 'button', 'data-date': day.format(KEY), role: 'gridcell' });
+        button.append(make('span', null, {}, String(day.date())));
+        const dots = make('span', 'calendar-dots', { 'aria-hidden': 'true' });
+        for (const ev of list.slice(0, 3)) {
+          dots.append(make('i', cx('calendar-dot', ev.color ?? 'bg-secondary')));
+        }
+        button.append(dots);
+        button.setAttribute('aria-label', label);
+        cells.push({ button, day });
+        week.append(button);
+      }
+      grid.append(week);
+    }
+    built = first.format('YYYY-MM');
+  };
+
+  // The dynamic parts of each day: its state, limits and classes.
+  const paint = () => {
+    // Range: the picked ends, or the start and the hovered day as a preview.
+    const [ a, b ] = range ? [ picked[0], picked[1] ?? (picked[0] && hover) ] : [ picked, null ];
+    const from = a && b ? dayjs.min(a, b) : a;
+    const to = a && b ? dayjs.max(a, b) : a;
+    const isEnd = (d) => !!((from && d.isSame(from, 'day')) || (to && d.isSame(to, 'day')));
+    const inRange = (d) => !!(from && to && d.isBetween(from, to, 'day', '()'));
+
+    for (const { button, day } of cells) {
+      const end = isEnd(day);
+      button.tabIndex = day.isSame(cursor, 'day') ? 0 : -1;
+      button.setAttribute('aria-selected', String(end || inRange(day)));
+      if (day.isToday()) button.setAttribute('aria-current', 'date');
+      else button.removeAttribute('aria-current');
+      button.disabled = !allowed(day);
+      button.className = cx('calendar-day', end && 'is-end', day.month() !== cursor.month() && 'is-outside');
+    }
+  };
+
+  const render = () => {
+    if (built !== cursor.format('YYYY-MM')) build();
+    paint();
+    if (focusNext) {
+      focusNext = false;
+      cells.find(({ day }) => day.isSame(cursor, 'day'))?.button.focus();
+    }
+  };
+
+  const emit = (value) => {
+    onChange?.(value);
+    el.dispatchEvent(new CustomEvent('marccent:change', { detail: value, bubbles: true }));
+  };
+
+  const pick = (d) => {
+    if (!allowed(d)) return;
+    cursor = d;
+    if (!range) {
+      picked = d;
+      render();
+      emit(d);
+      return;
+    }
+    const [ s, e ] = picked;
+    const next = !s || e ? [ d, null ] : [ dayjs.min(s, d), dayjs.max(s, d) ];
+    picked = next;
+    render();
+    if (next[1]) emit(next);
+  };
+
+  const onKeyDown = (e) => {
+    const moves = {
+      ArrowLeft: () => cursor.subtract(1, 'day'), ArrowRight: () => cursor.add(1, 'day'),
+      ArrowUp: () => cursor.subtract(1, 'week'), ArrowDown: () => cursor.add(1, 'week'),
+      PageUp: () => cursor.subtract(1, e.shiftKey ? 'year' : 'month'), PageDown: () => cursor.add(1, e.shiftKey ? 'year' : 'month'),
+      Home: () => cursor.subtract((cursor.day() - weekStart + 7) % 7, 'day'),
+      End: () => cursor.add(6 - (cursor.day() - weekStart + 7) % 7, 'day'),
+    };
+    if (moves[e.key]) {
+      e.preventDefault();
+      focusNext = true;
+      cursor = clamp(moves[e.key]());
+      render();
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      pick(cursor);
+    }
+  };
+
+  const onClick = (e) => {
+    const cell = e.target.closest?.('[data-date]');
+    if (cell) pick(dayjs(cell.dataset.date));
+  };
+
+  const onMouseOver = (e) => {
+    const cell = e.target.closest?.('[data-date]');
+    if (!range || !cell) return;
+    hover = dayjs(cell.dataset.date);
+    render();
+  };
+
+  // A focused day is the cursor (its month shown, its tabIndex 0).
+  const onFocusIn = (e) => {
+    const cell = e.target.closest?.('[data-date]');
+    if (!cell) return;
+    cursor = dayjs(cell.dataset.date);
+    render();
+  };
+
+  grid.addEventListener('keydown', onKeyDown);
+  grid.addEventListener('click', onClick);
+  grid.addEventListener('mouseover', onMouseOver);
+  grid.addEventListener('focusin', onFocusIn);
+  render();
+
+  return () => grid.remove();
+}

@@ -30,4 +30,6 @@
 @import "./components/rating.css";
 @import "./components/sidebar.css";
 @import "./components/table.css";
+@import "./components/theme-editor.css";
+@import "./components/scenery.css";
 @import "./components/toast.css";
