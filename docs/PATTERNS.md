@@ -172,7 +172,7 @@ Markup: [bento.html](https://github.com/marcoscenteno89/marccent-patterns/blob/m
 ## Bar sparkline
 
 A few bars to show a trend at a glance, inside a card or beside a number: each bar's height is its value's share of
-the largest, its label for screen readers on the whole (`role="img"`). For a chart with axes and values: Graph.
+the largest, its label for screen readers on the whole (`role="img"`). For a chart with axes and values: no theme component yet (Graph was dropped 2026-12-10; see docs/wishlist-components.md).
 
 - **Parts:** Grid (`fixed`, `items-end`, `--cols` one per bar, a height), a fill class and `.round` on each bar.
 - **Admin data:** none (or rows).

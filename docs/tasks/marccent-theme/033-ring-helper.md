@@ -1,5 +1,5 @@
 # Task 033: core/ring.js, five pure functions for angles and rings
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #522
 Branch base: master

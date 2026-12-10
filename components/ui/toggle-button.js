@@ -112,7 +112,7 @@ const ToggleButton = ({ icon, activeIcon = icon, activeLabel, open, defaultOpen 
   const button = (
     // data-icon / data-active-icon: both icons in the markup, so the plain-JS engine can swap them (core/components.js).
     <Button data-component="toggle-button" data-icon={icon} data-active-icon={activeIcon} icon={on ? activeIcon : icon} {...attrs} {...rest}
-      {...(panel && { id: toggleId, popovertarget: id })}
+      {...(panel && { id: toggleId, popoverTarget: id })}
       onClick={panel ? onClick : (e) => { onClick?.(e); flip(); }}>
       {on && activeLabel ? activeLabel : children}
     </Button>

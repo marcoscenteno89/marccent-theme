@@ -58,7 +58,7 @@ sites/<site>/content/
   "photos": { "label": "Photos", "repeat": true, "on": [ "page:gallery" ],
     "fields": { "image": { "type": "image" }, "caption": {}, "service": { "type": "select", "options": [ "…" ] },
                 "featured": { "label": "Also shown on", "help": "home, a service slug…" } } },
-  "office": { "label": "Office", "on": [ "options" ], "fields": { "phone": {}, "lat": { "type": "number" }, "lng": { "type": "number" } } }
+  "office": { "label": "Office", "on": [ "options" ], "fields": { "phone": {}, "lat": { "type": "number" }, "long": { "type": "number" } } }
 }
 ```
 

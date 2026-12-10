@@ -1,5 +1,6 @@
 import { define } from './enhance';
 import { setupOrbit, setupOrbitItem } from './orbit';
+import { setupGraph } from './graph';
 import { setupExpand } from './expand';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
@@ -11,18 +12,22 @@ import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
+import { watchContact } from './contact';
 import { toastSI } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { calendar } from './calendar';
 import { setupClock } from './clock';
 import { setupCounter, setupStopwatch } from './counter';
 import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
+import { connectPager, setupSliderPager } from './slider-pager';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { codeTabs } from './code-tabs';
+import { dataTable } from './data-table';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -108,9 +113,15 @@ define('tooltip', (tip) => {
   return tooltip(tip, trigger, { side: tip.dataset.placement, interactive: tip.classList.contains('tooltip-card') });
 });
 
+// Calendar: the month grid in its element (core/calendar.js); data-mode, data-week-start… are its options.
+define('calendar', (el) => calendar(el));
+
 // Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
 define('orbit', setupOrbit);
 define('orbit-item', setupOrbitItem);
+
+// Graph: the price chart from markup (core/graph.js): its line and the readout it fills under the pointer.
+define('graph', setupGraph);
 
 // Expand button: a wide row, or the toggle and its panel on a narrow screen or where the row has no room (core/expand.js, task 024).
 define('expand-button', setupExpand);
@@ -153,42 +164,23 @@ const startCarousel = (root, Swiper, { A11y }) => {
   // Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
   root.dataset.pager = 'positions';
   const pager = root.querySelector(':scope > [data-component="slider-pager"]');
-  const count = pager?.querySelector('span');
   const swiper = new Swiper(container, {
     modules: [ A11y ],
     slidesPerView: 'auto',
     spaceBetween: 24,
+    watchSlidesProgress: true,
     a11y: { containerMessage: 'Carousel' },
   });
-  // With slidesPerView 'auto' the track can stop short of the last slide (its last position is the track's end), and Swiper's
-  // active slide stays on the slide at the left edge there. So the pager counts positions (snaps), not slides, and Next and
-  // Previous step one position at a time. Each slide is one position here (slidesPerGroup 1).
-  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
-  swiper.on('snapIndexChange', show);
-  swiper.on('slideChange', show);
-  swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
-  show();
-  const onPrev = () => swiper.slideTo(Math.max(swiper.snapIndex - 1, 0));
-  const onNext = () => swiper.slideTo(Math.min(swiper.snapIndex + 1, swiper.snapGrid.length - 1));
-  // The arrow keys, while the carousel is on screen (the same test Swiper's Keyboard module made).
-  const onKey = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const box = container.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
-    (e.key === 'ArrowRight' ? onNext : onPrev)();
-  };
-  const prev = pager?.querySelector('[data-name="prev"]');
-  const next = pager?.querySelector('[data-name="next"]');
-  prev?.addEventListener('click', onPrev);
-  next?.addEventListener('click', onNext);
-  window.addEventListener('keydown', onKey);
+  // The pager's count, prev and next (core/slider-pager.js, shared with the pager on its own).
+  const undo = connectPager(swiper, { container, pager });
   return () => {
-    prev?.removeEventListener('click', onPrev);
-    next?.removeEventListener('click', onNext);
-    window.removeEventListener('keydown', onKey);
+    undo();
     swiper.destroy(true, true);
   };
 };
+
+// SliderPager on its own: the Swiper before it is the slider it pages (core/slider-pager.js). Inside a carousel, the carousel's.
+define('slider-pager', setupSliderPager);
 
 define('carousel', (root) => {
   let stop = () => {};
@@ -207,6 +199,9 @@ define('file-drop', fileDrop);
 
 // Section divider (Divider): one that follows the scroll; the rest is CSS.
 define('divider', watchDivider);
+
+// Contact: a phone or email link's href, built from its value (core/contact.js).
+define('contact', watchContact);
 
 // Consent: the cookie banner (core/consent.js).
 define('consent', watchConsent);
@@ -373,12 +368,13 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+define('data-table', dataTable);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
  * Google's embed without a key. data-key (or the page's window.marccentMapsKey), data-latitude, data-longitude, data-zoom;
  * data-marker for a pin on the center (data-title, data-link: a Google Maps address its click opens); data-markers,
- * pins as JSON ([{ "lat", "lng", "title", "link" }]), clustered unless data-cluster="false", the map fitting them
+ * pins as JSON ([{ "lat", "long", "title", "link" }]), clustered unless data-cluster="false", the map fitting them
  * unless data-fit="false"; data-embed for the fallback. What's in the box until then (a no-script link) stays when
  * nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
  */
@@ -386,7 +382,7 @@ define('radial-menu', radialMenu);
 const places = (json) => {
   try {
     const list = JSON.parse(json ?? '[]');
-    return Array.isArray(list) ? list.filter((p) => Number.isFinite(Number(p?.lat)) && Number.isFinite(Number(p?.lng))) : [];
+    return Array.isArray(list) ? list.filter((p) => Number.isFinite(Number(p?.lat)) && Number.isFinite(Number(p?.long))) : [];
   } catch {
     return [];
   }
@@ -399,7 +395,7 @@ define('map', (box) => {
     stopWatching();
     stopWatching = null;
     map = await drawMap(box, {
-      key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
+      key: d.key || undefined, center: { lat: Number(d.latitude), long: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
       marker: 'marker' in d ? { title: d.title, link: d.link } : undefined, markers: places(d.markers),
       cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
     });
