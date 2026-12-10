@@ -1,5 +1,5 @@
 # Task 029: vanilla JS for Layout (HexGrid, HexFlip, Timeline, StatCard)
-Status: open
+Status: done
 Dependency: Prefer after PR #381 and PR #482. If either is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #265 (marccent-theme: React layout has no task, vanilla JS migration; part of #221; see also #201)
@@ -51,3 +51,20 @@ while both are open would conflict with both.
 
 - Default for open questions: keep the current look and behavior. Center slot (#192) is parked and is not in this task.
 - Give to: Code in marccent-theme.
+
+## Record (Hub, 2026-12-10): checked against master, no code needed
+
+| Export in components/widgets/layout.js | Behaviour on master | Needs a core setup? |
+|---|---|---|
+| HexGrid | Static placement and inline styles (markup). No useState, useEffect or handler in the file. | No. Markup only. |
+| HexFlip | Markup with `tabindex="0"`; the turn on hover or focus is CSS in styles/hovers.css (`[data-component="hex-flip"]:is(:hover, :focus-visible)`). No useState in the file. | No. CSS only. |
+| Timeline, TimelineItem | Markup and CSS. No state or handler. | No. |
+| StatCard | Markup and CSS. No state or handler. | No. |
+
+The cases exist on master: hexGrid, hexFlip, timeline and statCard in markup/cases.json. PR #381 (layout cases and e2e) is merged. PR #482 (the old HexFlip hover PR) was closed, not merged; its work moved to task 059.
+
+Two things this record does not fix:
+- The hex-flip rule is still a component-named hover selector in styles/hovers.css (lines 612 to 626). PRODUCT-LINE section 4 rule 12 (#689) and task 059 remove it, replacing it with the generic `hover-flip-x`. Task 059 is in progress; it is not part of this task.
+- Reduced motion for the HexFlip turn: covered by the rule in hovers.css, not by this task.
+
+Conclusion: every export is markup or CSS. Task 029 needs no code. Issue #265 closes with this record.

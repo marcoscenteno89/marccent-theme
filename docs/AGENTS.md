@@ -93,6 +93,16 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Hub's plan is a task for Code, written so Code can follow it without asking: numbered steps, exact file names, exact checks, and what "done" looks like.
 - Hub's verification of Code's work is a written check against the task, `PRODUCT-LINE.md`, `WORKING.md` and the code. Hub names the check it ran and what it printed.
 
+### Chat rules for Hub (Marcos, 2026-12-02 and 2026-12-08)
+
+These were given in project chat and kept in project memory. They are moved here so that the process files can link to them. Moving them into this file is a rule change: it needs Marcos's OK (gate item 6).
+
+1. Every command goes in its own message, in a code block only. The explanation goes in a separate message.
+2. Paste the full exact text Marcos must give, with real values (task path, head SHA, URL). Never "same as before" and never a placeholder.
+3. Keep chat replies short. Explain a doc's goal in one or two lines.
+4. Before Chrome runs, Hub says "confirmed, run on <head>", or updates the task file to the head that is running. Chrome refuses a task whose file names a different head.
+5. Never stall on Marcos: save, write the todo, move on (see "Progress: never stall on Marcos").
+
 ## Rules for Chrome specifically
 
 - Chrome never changes code. Chrome does not install, switch or update a plugin or theme on wp.localhost.
@@ -126,6 +136,47 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
+
+### Duplicates in code: read the code first (Marcos, 2026-12-09)
+
+Marcos's rule, for every instance (Hub, Code, Chrome, every thread): **read the code before you call anything a duplicate.** A name that looks the same is not a duplicate.
+
+Before you write "duplicate" about two classes, functions, components, or files:
+
+1. Open both, at their exact file and line (`file:line`).
+2. Compare what each one does: the properties (or the logic), the behavior (what a user sees or what a function returns), and the uses (where each one is used, by `git grep`).
+3. Show the two code blocks side by side in the note, and say plainly where they differ. If they differ, they are not duplicates, whatever their names say.
+4. Only when the code is the same in effect, call it a duplicate, and name what is the same.
+
+Example (2026-12-09): `.pill` and `.circle` in `styles/utilities.css` looked like the duplicates of `.shape-pill` and `.shape-circle`. They are not: `.pill` only rounds the ends (`border-radius: 100vmax`), while `.shape-pill` also sets a 5:2 box and clips its children (`overflow: clip`). `.circle` only rounds the corners, while `.shape-circle` cuts the shape with `clip-path`, which also cuts borders and shadows. Both pairs look the same by name and differ in effect.
+
+This applies to duplicate PRs too: the duplicate rule (above) compares the code in the two PRs, not their titles.
+
+### Duplicate PRs: keep the original (Marcos, 2026-12-09)
+
+Marcos made this rule on 2026-12-09, in the project chat ("keep originals but add specifics if the new one has something the original does not", and "that is a rule, so write it down in rule"). It is a rule for every instance.
+
+When two PRs do the same job:
+
+1. Keep the original: the PR that already has review or a Chrome PASS. Close the newer one with a comment that links the original.
+2. Before closing the newer one, compare the two on the source files only, with `git diff <original-head> <newer-head> -- . ':!dist' ':!docs'`, and write the result in the close comment.
+3. If the newer PR has anything the original lacks (code, tests, cases, docs), write a task file in `docs/tasks/<repo>/` for the original PR, with explicit steps: the files, what to carry over, and the branch to start from. Do not copy the newer PR into the original by hand.
+4. If the comparison finds nothing, say so in one line in the close comment.
+
+### The queue never stops on work it can do (Marcos, 2026-12-09: "this is a fucking rule")
+
+The only reasons a queue stops are these:
+
+1. It needs something from Marcos.
+2. A different ticket blocks the work.
+
+When a ticket is blocked by another ticket, the queue moves to the blocking ticket and starts it. A ticket says which ticket blocks it, in its header line `Blocked by: #N` (or `Blocked by: none`). Never idle while a blocker is workable.
+
+When a ticket needs Marcos, it says so in its header line `Needs Marcos: <the exact question or action>` (or `Needs Marcos: none`). Marcos must see these on the queue page, so the runner writes each one as a row in the NEEDS-MARCOS list (ticket, exact ask, how to answer).
+
+The queue stops only when every remaining ticket is either needs-Marcos or blocked by one that is. Then the NEEDS-MARCOS list is the whole report.
+
+Every task file and every ticket carries both header lines. `docs/tasks/FIELDS-AUDIT.md` lists the open task files that do not yet have them.
 
 ### Speed-ups (Marcos, 2026-12-08)
 
@@ -216,7 +267,6 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 
 ## Open questions for Marcos (not settled by these rules)
 
-1. **Which projects are active?** Working answer (Hub's, from project memory of Marcos's 2026-11-10 decision; Marcos may override): **only marccent-theme and the WordPress side are active**: marccent-wp, marccent-blocks and marccent-content, with marccent-patterns and marccent-kits as they feed the WordPress site. django-marccent, marccent.com and the HTML site wait. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
-   The lines that disagree with this are: `docs/WORKING.md` rule 9 (says only wp and marccent-theme), `docs/PRODUCT-LINE.md` section 3.5 (says only marccent.com and the wp site), and `docs/projects.json` (marks patterns and kits active, and lists marccent.com and django by stage). Marcos decides whether to align them; until he does, this paragraph is the working rule.
+1. **Which projects are active?** Answer: **only the core is active** (`docs/WORKING.md` rule 9, `docs/PRODUCT-LINE.md` section 3.5, 2026-11-13). The active ones are marccent-theme (core), the WordPress adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django-marccent are frozen, and so is marccent.com. `docs/projects.json` `stage` agrees with this list. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
 2. **Can Hub and threads create issues?** Working answer: yes, when Marcos asks. Issues are not code (see "The docs exception" above).
 3. **The WSL workspace.** Working answer: only the Ubuntu distro was removed on 2026-11-19. The repos live in Debian WSL under `~/app`, and `~/app/wp` holds the WordPress submodules. Marcos to confirm if this is wrong.

@@ -1,5 +1,5 @@
 # Task 008: palette cards, palette swatches and toggles on the cases page (PR #306, head f185a9c7f)
-Status: blocked (waits on task 037: PR #645 must merge first, and #645 is 17 commits behind master; Code merges master in, see task 050)
+Status: blocked (superseded by task 018, which names head e9e9d28 and is blocked by #645; do not run this task)
 Repo: marccent-theme
 Issue: #215, #216, #217 (PR #306 closes them; theme-editor components get cases)
 Install: the cases server from head commit f185a9c7fb7f1249d1ebb5485358a19f56621ebe (none needed on wp.localhost)
