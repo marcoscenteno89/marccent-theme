@@ -642,24 +642,24 @@
         "markers": [
           {
             "lat": 43.4917,
-            "lng": -112.0339,
+            "long": -112.0339,
             "title": "Idaho Falls"
           },
           {
             "lat": 43.6135,
-            "lng": -116.2034,
+            "long": -116.2034,
             "title": "Boise",
             "link": "https://maps.google.com/?q=Boise"
           },
           {
             "lat": 42.8713,
-            "lng": -112.4455,
+            "long": -112.4455,
             "title": "Pocatello"
           }
         ],
         "cluster": true
       },
-      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"8\" data-title=\"Our locations\" data-markers=\"[{&quot;lat&quot;:43.4917,&quot;lng&quot;:-112.0339,&quot;title&quot;:&quot;Idaho Falls&quot;},{&quot;lat&quot;:43.6135,&quot;lng&quot;:-116.2034,&quot;title&quot;:&quot;Boise&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=Boise&quot;},{&quot;lat&quot;:42.8713,&quot;lng&quot;:-112.4455,&quot;title&quot;:&quot;Pocatello&quot;}]\"></div>"
+      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"8\" data-title=\"Our locations\" data-markers=\"[{&quot;lat&quot;:43.4917,&quot;long&quot;:-112.0339,&quot;title&quot;:&quot;Idaho Falls&quot;},{&quot;lat&quot;:43.6135,&quot;long&quot;:-116.2034,&quot;title&quot;:&quot;Boise&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=Boise&quot;},{&quot;lat&quot;:42.8713,&quot;long&quot;:-112.4455,&quot;title&quot;:&quot;Pocatello&quot;}]\"></div>"
     }
   ],
   "animation": [
