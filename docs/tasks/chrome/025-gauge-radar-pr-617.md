@@ -1,5 +1,5 @@
 # Task 025: Chrome check of PR #617 (gauge and radar plain-JS setup (task 030.1, #610)) on head 42a20c3573c298a38bfb3b06deae951dc600127d
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #610 (PR #617 closes it)
 Install: the cases server from head commit 42a20c3573c298a38bfb3b06deae951dc600127d (PR #617, branch agentq/issue-610). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk617 42a20c3573c298a38bfb3b06deae951dc600127d && cd ~/app/wt/chk617 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
@@ -49,3 +49,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Record (2026-12-10): PASS on 42a20c3573c298a38bfb3b06deae951dc600127d (PR #617). The page shows no commit footer on this head, so the head rests on Marcos's serve command. All three steps pass: gauge "73%" and "742" drawn; radar shows five axes (Usage, Seats, Support, Billing, NPS); no page error on reload.
