@@ -4,7 +4,7 @@
     {
       "component": "animations",
       "issue": "#218",
-      "reason": "components/visuals/animations.js has no case in markup/cases.json and no test file under tests/"
+      "reason": "components/visuals/animations.js has a case in markup/cases.json; no test file under tests/"
     },
     {
       "component": "canvas",
@@ -37,11 +37,6 @@
       "reason": "components/visuals/effects.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "graph",
-      "issue": "#219",
-      "reason": "components/visuals/graph.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
       "component": "hoc",
       "issue": "#211",
       "reason": "components/theme/hoc.js has no case in markup/cases.json and no test file under tests/"
@@ -50,16 +45,6 @@
       "component": "mini-editor",
       "issue": "#214",
       "reason": "components/theme/mini-editor.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
-      "component": "palette-cards",
-      "issue": "#215",
-      "reason": "components/theme/palette-cards.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
-      "component": "palette-swatches",
-      "issue": "#216",
-      "reason": "components/theme/palette-swatches.js has no case in markup/cases.json and no test file under tests/"
     },
     {
       "component": "pause-offscreen",
@@ -72,19 +57,9 @@
       "reason": "components/visuals/scenery-paths.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "slider-pager",
-      "issue": "#204",
-      "reason": "components/widgets/slider-pager.js has no case in markup/cases.json"
-    },
-    {
       "component": "toast",
       "issue": "#199",
       "reason": "components/ui/toast.js has no case in markup/cases.json"
-    },
-    {
-      "component": "toggles",
-      "issue": "#217",
-      "reason": "components/theme/toggles.js has no case in markup/cases.json and no test file under tests/"
     }
   ]
 }

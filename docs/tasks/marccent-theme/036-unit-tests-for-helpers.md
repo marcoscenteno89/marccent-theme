@@ -1,5 +1,5 @@
 # Task 036: every internal helper and utility gets its own unit tests
-Status: open
+Status: in progress
 Repo: marccent-theme
 Issue: #570
 Branch base: master

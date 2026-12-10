@@ -1,5 +1,5 @@
 # Task 012: Orbit's behavior in plain JS, in core and dist, to today's markup
-Status: done (PR #268, merge f6262fe; refs #192, #194)
+Status: done
 Repo: marccent-theme
 Issue: #194 (Orbit and OrbitClock not in dist: Fixes #194); refs #192 (center slot: its design is parked, not in this task)
 Branch base: master
@@ -48,6 +48,7 @@ with the transform on the `li`, and a `<button>` (or a `<span>` when synced) ins
 - The PR names what was not run (the Chrome check on wp.localhost).
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #268, merge f6262fe; refs #192, #194.
 
 - Orbit's inline styles are NOT moved to classes here. That is task 010 (#195), which runs after this task.
 - Do not touch `react/` or `components/visuals/effects.js` here.

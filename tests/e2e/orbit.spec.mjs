@@ -85,6 +85,16 @@ test('orbit autoPlay: waits while the pointer is over it', async ({ page }) => {
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
 });
 
+test('orbit autoPlay: waits while an item has focus, and goes on when focus leaves', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = await addAutoPlayOrbit(page, { interval: 300 });
+  await orbit.locator('[data-component="orbit-item"] button').nth(2).focus();
+  await page.waitForTimeout(1200);
+  await expect(picked(orbit)).toHaveAttribute('aria-label', 'Plan');
+  await page.evaluate(() => document.activeElement.blur());
+  await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
+});
+
 test('orbit autoPlay: stays still for visitors who ask for reduced motion', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();

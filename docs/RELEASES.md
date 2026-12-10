@@ -47,7 +47,8 @@ Use this only when a released tag needs a fix and `master` already has changes t
 
 ## Version rules
 
-- Before 1.0: release candidates (`v1.0.0-rc.N`). They are tags like any other.
+- Before 1.0: release candidates (`v1.0.0-rc.N`). They are tags like any other. The feature freeze holds until the 1.0.0 tag (PRODUCT-LINE.md section 3).
+- `v1.0.0` is the unfreeze: the start of a released product (Marcos, 2026-12-09). At that tag the freeze ends and new work resumes under the rules for a released product.
 - From 1.0: semver, as `README.md` "What a version promises" says. The CHANGELOG names each release and its issues.
 
 ## Checks before a tag

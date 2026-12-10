@@ -12,7 +12,8 @@ const REFERENCE = join(ROOT, 'markup/reference.json');
 
 // The components in one module (React from node_modules), their stylesheets left out.
 const entry = `
-import { createElement } from 'react';
+import { createElement, Fragment } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Button } from './components/ui/button';
 import { CARD_BUTTON } from './components/widgets/card-button';
@@ -29,6 +30,7 @@ import { Blur } from './components/ui/blur';
 import { Board } from './components/ui/board';
 import { Grid as BoardGrid } from './lib/grid_helper';
 import { Carousel } from './components/widgets/carousel';
+import { SliderPager, usePager } from './components/widgets/slider-pager';
 import { Clock } from './components/ui/clock';
 import { Code } from './components/ui/code';
 import { CodeTabs } from './components/ui/code-tabs';
@@ -52,6 +54,9 @@ import { LinkPreview } from './components/ui/popover';
 import { Loading } from './components/ui/loading';
 import { MiniThemeEditor } from './components/theme/mini-editor';
 import { ThemeEditor } from './components/theme/editor';
+import { PaletteCards } from './components/theme/palette-cards';
+import { PaletteSwatches } from './components/theme/palette-swatches';
+import { RainbowToggle, ModeToggle, GlassToggle, ThemeReset } from './components/theme/toggles';
 import { ThemeProvider } from './lib/context';
 import { Orbit, OrbitItem, Countdown, Parallax } from './components/visuals/effects';
 import { Pagination } from './components/ui/pagination';
@@ -66,9 +71,9 @@ import { CardFan } from './components/widgets/card-fan';
 import { CountUp } from './components/ui/count-up';
 import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
-export { createElement, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
+export { createElement, Fragment, Swiper, SwiperSlide, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -87,9 +92,9 @@ mkdirSync(join(ROOT, 'node_modules/.cache'), { recursive: true });
 const out = join(ROOT, 'node_modules/.cache/marccent-markup.mjs');
 writeFileSync(out, outputFiles[0].text);
 const {
-  createElement: h, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
+  createElement: h, Fragment, Swiper, SwiperSlide, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -149,17 +154,67 @@ const RENDER = {
   tooltip: (f) => h(Tooltip, { content: f.content, side: f.side }, h('button', { type: 'button', className: 'btn-link' }, f.trigger)),
   popover: (f) => h(Popover, { label: f.label, side: f.side, content: html(f.content) }, h('button', { type: 'button', className: 'btn' }, f.trigger)),
   alert: (f) => h(Alert, { tone: f.tone }, html(f.content)),
-  map: (f) => h(MapView, { apiKey: f.key || undefined, center: { lat: f.latitude, lng: f.longitude }, zoom: f.zoom,
+  map: (f) => h(MapView, { apiKey: f.key || undefined, center: { lat: f.latitude, long: f.longitude }, zoom: f.zoom,
     marker: f.marker ? { title: f.title, link: f.link || undefined } : undefined, title: f.title, embed: f.embed || undefined,
     markers: f.markers, cluster: f.cluster }),
   // The canvas animation element: no React component, the attributes are the contract (visuals/canvas-scanner.js).
   animation: (f) => h('div', { 'data-component': 'animation', 'data-name': f.name, 'data-frame-rate': f.frameRate, 'data-colors': f.colors || undefined,
     className: f.classes || undefined }),
+  // The graph (components/visuals/graph.js, React's Graph): the frame with the graph class, the chart's wrapper (its
+  // readout; the canvas is drawn by the setup), a column of prices and a row of dates (both aria-hidden). The data is
+  // also one JSON script child for the plain-JS setup (no inline JS). Dates: ISO strings, DD and MM cut from them.
+  graph: (f) => {
+    const { data, base = 100 } = f;
+    const step = (data.max - data.min) / base;
+    const labels = Math.floor(base / 10);
+    const prices = Array.from({ length: labels }, (_, i) => data.min + (labels - 1 - i) * step * 10);
+    return h('div', { 'data-component': 'graph', className: ['graph', f.classes].filter(Boolean).join(' ') },
+      h('div', { className: 'grid cols-1 gap-0' }, h('div', { className: 'graph-readout order-first' })),
+      h('div', { className: 'graph-prices', 'aria-hidden': 'true' }, prices.map((p, i) => h('div', { key: i }, String(Math.trunc(p))))),
+      h('div', { className: 'graph-dates', 'aria-hidden': 'true' }, data.data.map((day, i) => h('div', { key: i },
+        h('div', null, day.Date.slice(8, 10)), h('div', null, day.Date.slice(5, 7))))),
+      h('script', { type: 'application/json', dangerouslySetInnerHTML: { __html: JSON.stringify({ base, data }) } }));
+  },
+  // The animation player (components/visuals/animations.js): the picked animation large, then every one as a card with
+  // its Play button (aria-pressed on the picked one). No Swiper in the markup: the cards are a plain row.
+  animations: (f) => {
+    const cur = f.items[f.active];
+    return h('div', { 'data-component': 'anim-player', 'data-active': f.active, className: 'grid cols-1 gap-sm' },
+      h('article', { className: 'bg border round shadow overflow-hidden stack', style: { aspectRatio: '16 / 9' } },
+        h('div', { 'data-component': 'animation', 'data-name': cur.key, role: 'img', 'aria-label': `${cur.name} animation`, className: 'w-100 h-100' }),
+        h('div', { className: 'overlay overlay-sm' }),
+        h('div', { className: 'grid cols-1 gap-sm pad self-end', style: { color: 'var(--light)' } },
+          h('small', { className: 'text-uppercase fw-bold tracking-wide opacity-75' }, `Now playing · ${f.active + 1} / ${f.items.length}`),
+          h('h3', { className: 'display-sm', style: { margin: 0 } }, cur.name),
+          h('p', { style: { margin: 0 } }, cur.about))),
+      h('div', { className: 'grid cols-1 gap-sm' }, f.items.map((anim, i) => {
+        const picked = i === f.active;
+        return h('div', { key: anim.key, className: `bg border round grid cols-1 gap-0 overflow-hidden hover-holographic ${picked ? 'shadow-lg' : 'shadow'}`,
+          style: picked ? { borderColor: 'var(--primary)' } : undefined },
+          h('div', { 'data-component': 'animation', 'data-name': anim.key, 'data-frame-rate': '20', className: 'border-bottom', style: { height: '160px' } }),
+          h('div', { className: 'header pad' },
+            h('div', { className: 'grid cols-1 gap-0' },
+              h('span', { className: 'fw-bold' }, anim.name),
+              h('span', { className: 'fs-sm opacity-75 text-truncate' }, anim.about)),
+            h('button', { 'data-component': 'button', 'data-name': 'play', type: 'button', 'aria-pressed': String(picked),
+              className: picked ? 'gradient' : 'outline-primary' }, 'Play')));
+      })));
+  },
   // The filter, then the shapes it melts: the content goes in the element that uses the filter (filter: url(#id)).
   blur: (f) => h('div', null, h(Blur, { id: f.id }), h('div', { style: { filter: `url(#${f.id})` } }, html(f.content))),
   board: (f) => h(Board, { grid: new BoardGrid(f.rows, f.cols, () => ({})), gap: f.gap },
     (cell, i) => h('button', { key: i, type: 'button', className: 'btn-plain square bg border', 'aria-label': `Cell ${i + 1}` })),
   carousel: (f) => h(Carousel, { slideWidth: f.slideWidth, label: f.label }, f.slides.map((t, i) => h('div', { key: i, className: 'bg border round pad' }, t))),
+  // The pager on its own: usePager is a hook, so it runs inside a component (on a page, the Carousel's). No Swiper here.
+  // A .swiper with its slides directly before the pager, as the cases page needs (core/slider-pager.js pages the .swiper before it).
+  sliderPager: (f) => h(({ compact, slides }) => {
+    const pager = usePager();
+    return h(Fragment, null,
+      h(Swiper, { ...pager.swiperProps, slidesPerView: 'auto', spaceBetween: 24, className: 'w-100', style: { paddingBlock: 'var(--space) 2.25rem' } },
+        // Wider than the cases row, so the track has at least two pages (#389).
+        slides.map((t, i) => h(SwiperSlide, { key: i, style: { width: '30rem', height: 'auto' } }, h('div', { className: 'bg border round pad' }, t)))),
+      h(SliderPager, { pager, compact }));
+  }, { compact: f.compact || undefined, slides: f.slides }),
   clock: (f) => h(Clock, { face: f.face, format: f.format }),
   countUp: (f) => h(CountUp, { to: f.to, decimals: f.decimals, prefix: f.prefix, suffix: f.suffix }),
   gauge: (f) => h(Gauge, { value: f.value, maximum: f.maximum, face: f.face, unit: f.unit, label: f.label }),
@@ -193,6 +248,11 @@ const RENDER = {
   // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
   miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
   themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
+  paletteCards: (f) => h(ThemeProvider, { path: '/' }, h(PaletteCards, { scope: f.scope })),
+  paletteSwatches: (f) => h(ThemeProvider, { path: '/' }, h(PaletteSwatches, { scope: f.scope, slider: f.slider })),
+  // The four toggles in a row, as a host would put them: a wrapper with the theme's row classes.
+  toggles: (f) => h(ThemeProvider, { path: '/' }, h('div', { className: 'row-wrap gap-sm' },
+    h(ModeToggle, { scope: f.scope }), h(GlassToggle, { scope: f.scope }), h(RainbowToggle, { scope: f.scope }), h(ThemeReset, { scope: f.scope }))),
   orbit: (f) => h(Orbit, { period: f.period, direction: f.direction, sync: f.sync, autoPlay: f.autoPlay, interval: f.interval, tilt: f.tilt,
     positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
   // The solar system: one Orbit of the planets; the picked planet's name and fact show in its hub.
@@ -217,9 +277,13 @@ const RENDER = {
   typeset: (f) => h(Typeset, { as: f.as }, f.text),
 };
 
+// The components pass popoverTarget (React's name for the prop; React would warn on popovertarget). Server rendering writes
+// that name as it is, so it's put back as the HTML attribute, popovertarget, which is what a page carries.
+const POPOVER_TARGET = / popoverTarget=/g;
+
 const render = (name, fields) => {
   pieces = [];
-  const markup = renderToStaticMarkup(RENDER[name](fields)).replace(PRELOADS, '');
+  const markup = renderToStaticMarkup(RENDER[name](fields)).replace(PRELOADS, '').replace(POPOVER_TARGET, ' popovertarget=');
   return ids(markup).replace(TOKENS, (_, i) => pieces[i]);
 };
 

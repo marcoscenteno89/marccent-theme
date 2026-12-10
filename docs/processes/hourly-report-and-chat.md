@@ -1,8 +1,8 @@
-# Hourly report and project chat rules
+# Hourly report and chat: the steps
 
-**Purpose.** Keep Marcos informed without making him read more than he needs, and make every handoff say who acts next. Commands always go in their own message so he can copy them.
+**Purpose.** The shape of the hourly report and of a handoff message to Marcos.
 
-**Sources.** Project memory (hourly report rule 2026-12-01; commands in their own message 2026-12-08; always paste full text 2026-12-02). `docs/AGENTS.md` ("Feedback format", "Progress: never stall"). `docs/handoffs/hub.md`.
+**Rules.** The "Give to:" line is in [AGENTS.md](../AGENTS.md), "Feedback format". The chat rules (commands in their own message, full exact text, short answers, confirmed head, never stall) are in AGENTS, "Chat rules for Hub". This file gives the report's shape only.
 
 ## Who does each step
 
@@ -25,34 +25,20 @@ Post one message with these parts, in this order:
 
 ## Handoff format
 
-Each item starts with one of:
-
-- `Give to: Code in <repo>`
-- `Give to: Chrome`
-- `Give to: Marcos`
-
-Then the issue or task link. Every finding that needs action has one.
-
-## Chat rules that apply
-
-1. Commands go in their own message, code block only. Explanation goes in a separate message (rule 2026-12-08).
-2. Paste the full exact text Marcos must give: real values, real task path, real head SHA. Never "same as before" and never placeholders (rule 2026-12-02).
-3. Short answers. Explain a doc's goal in one or two lines (preference).
-4. When Hub says a check is confirmed, say "confirmed, run on <head>", or update the task file. Chrome refuses a mismatched head.
-5. Never stall on Marcos: save, write the todo, move on (AGENTS "Progress").
+Each item starts with `Give to: Code in <repo>`, `Give to: Chrome` or `Give to: Marcos`, then the issue or task link.
 
 ## Where it waits, and why
 
-- **Marcos's attention.** The hourly rhythm is set by him; he is away at night (project memory: went to bed 7:30 PM MDT on 2026-12-07).
+- **Marcos's attention.** The hourly rhythm is set by him. He is away at night (project memory: went to bed 7:30 PM MDT on 2026-12-07).
 - **Merge thread and classifier.** Some merges and closes were refused by a classifier in the chat session, so Hub asks Marcos to send a typed message in the thread (project memory, 2026-12-07; not verified in the repo).
 
 ## Measured or known cost
 
 Not measured. Hub has posted hourly reports since 2026-12-01 (project memory).
 
-## Contradictions in this process
+## Conflicts
 
-- The hourly report rule says Hub "re-schedules itself with send_later every 60 min" (project memory). Hub's own handoff does not mention it. Not a rule-file conflict; recorded for completeness.
+Listed once, in [README.md](README.md), "Conflicts found while writing". The hourly `send_later` schedule is project memory only, and is not in AGENTS.
 
 ## Optimization ideas
 
