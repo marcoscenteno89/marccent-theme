@@ -12,6 +12,7 @@ import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
+import { watchContact } from './contact';
 import { toastSI } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
@@ -197,6 +198,9 @@ define('file-drop', fileDrop);
 
 // Section divider (Divider): one that follows the scroll; the rest is CSS.
 define('divider', watchDivider);
+
+// Contact: a phone or email link's href, built from its value (core/contact.js).
+define('contact', watchContact);
 
 // Consent: the cookie banner (core/consent.js).
 define('consent', watchConsent);
