@@ -25,6 +25,7 @@ import { radialMenu } from './radial';
 import { connectPager, setupSliderPager } from './slider-pager';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { dataTable } from './data-table';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -359,6 +360,7 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+define('data-table', dataTable);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
