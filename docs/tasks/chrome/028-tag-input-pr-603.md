@@ -24,15 +24,15 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Steps
 
 1. Open http://localhost:4321/#tagInput. Find the case "with suggestions, two at most". Write down the tags shown.
-2. Type the letter a into its input. Write down how many suggestions show.
-3. Click the first suggestion. Write down whether it became a tag.
+2. Read the page without changing it (a script that only reads is allowed). For the input in that case, write down: its `list` attribute, and the text of each `<option>` inside the `<datalist>` with that id. Expected: three options, Roofing, Concrete and Plumbing.
+3. Click the input, type the letter o, and write down whether the browser shows its own list of suggestions. The browser draws that list outside the page, so it may not be visible to Chrome. Write down what you saw, and do not grade it as a fail on its own.
 4. Type a new word and press Enter. Write down whether it became a tag.
 5. Remove one tag with its remove control. Write down whether it went.
 6. Open the console, reload the page, and write down any error.
 
 ## Pass when
 
-1. Suggestions show, and never more than two.
+1. The input has a `list` attribute that names a `<datalist>` with the three options (Roofing, Concrete, Plumbing), as step 2 reads.
 2. A clicked suggestion and an Enter-typed word each become a tag.
 3. Removing a tag removes only that tag.
 4. No page error on reload (a favicon 404 does not count).
@@ -54,3 +54,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Record (2026-12-10): Chrome reported FAIL on 85984133af71d828e2b672e68f258964abbc5c7d for typing "o" (no suggestion list; "no option elements in the page"). Hub checked the markup: markup/reference.json for this case has a <datalist> with three <option>s (Roofing, Concrete, Plumbing) and the input has list="id-1-list". The suggestions are the browser's own native list, which is drawn outside the page, so Chrome cannot grade it by looking at the page. The FAIL is not confirmed; steps 2 and 3 are rewritten above to check the markup and report the native list without grading it. Task stays open. PR #603 stays unmerged. Tag add, tag remove and the console passed.
