@@ -1,5 +1,5 @@
 # Task 047: the plain-JS setup for the graph (price line and readout), on PR #301's branch
-Status: in progress
+Status: dropped (2026-12-10, Marcos: "get rid of it"). Do not start. Task 064 deletes Graph.
 Repo: marccent-theme
 Issue: #652 (Graph on the cases page, PR #301: no plain-JS setup draws the price line or fills the readout)
 Branch base: vanilla-visuals-019-markup (PR #301's own branch, head e1c9e86df9b0a5698b1461d7a7b0c98058f94e0e at the time this task was written)

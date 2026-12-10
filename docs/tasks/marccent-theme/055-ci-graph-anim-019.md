@@ -1,9 +1,13 @@
-# Task 055: Fix red CI on the Graph and AnimPlayer cases PR (#301)
+# Task 055: Fix red CI on the AnimPlayer cases PR (#301)
 Status: open
 Repo: marccent-theme
 Issue: marccent-theme#652
 Branch base: vanilla-visuals-019-markup
 Give to: Code in marccent-theme
+
+## Scope change (2026-12-10)
+
+Graph is dropped (Marcos: "get rid of it"; task 064 deletes it). Issue #593 is closed. When you bring PR #301's branch up to date with master, also remove every Graph part from it: `core/graph.js`, `tests/e2e/graph.spec.mjs`, the Graph entries in `markup/cases.json`, `markup/reference.json` and `markup/settings.json`, the Graph render in `scripts/markup.mjs`, and the graph line in `core/components.js`. What remains is the AnimPlayer case. Do not add anything else.
 
 ## Goal
 
