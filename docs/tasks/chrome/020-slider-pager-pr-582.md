@@ -31,7 +31,7 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 
 ## Pass when
 
-1. Two buttons are shown, labelled "Previous slide" and "Next slide", with a count text between them (the count is written down; a count of "1 / 3" on the first load is expected, because the case has three slides).
+1. Two buttons are shown, labelled "Previous slide" and "Next slide", with a count text between them. The count is written down, not judged: it counts positions, so at a window width where all three slides fit it can read "1 / 1", as on the carousel (task 019). Only the pager's controls and text are checked here.
 2. No page error on reload (a favicon 404 does not count).
 
 ## Fail when
@@ -42,3 +42,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Note (2026-12-10): the earlier expectation "1 / 3" was wrong for a window where the slides fit: the pager counts positions (see task 019, Record). Movement is checked by the Playwright walk, not Chrome.
