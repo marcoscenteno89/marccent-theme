@@ -1,5 +1,5 @@
 # Task 028: Chrome check of PR #603 (tag input plain-JS setup (task 028, #264)) on head 85984133af71d828e2b672e68f258964abbc5c7d
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #264 (PR #603 closes it)
 Install: the cases server from head commit 85984133af71d828e2b672e68f258964abbc5c7d (PR #603, branch claude/028-vanilla-tag-input). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk603 85984133af71d828e2b672e68f258964abbc5c7d && cd ~/app/wt/chk603 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
@@ -56,3 +56,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
 
 Record (2026-12-10): Chrome reported FAIL on 85984133af71d828e2b672e68f258964abbc5c7d for typing "o" (no suggestion list; "no option elements in the page"). Hub checked the markup: markup/reference.json for this case has a <datalist> with three <option>s (Roofing, Concrete, Plumbing) and the input has list="id-1-list". The suggestions are the browser's own native list, which is drawn outside the page, so Chrome cannot grade it by looking at the page. The FAIL is not confirmed; steps 2 and 3 are rewritten above to check the markup and report the native list without grading it. Task stays open. PR #603 stays unmerged. Tag add, tag remove and the console passed.
+
+Record (2026-12-10, rerun): PASS on 85984133af71d828e2b672e68f258964abbc5c7d (PR #603). The input's list attribute is `tagInput-0-id-1-list`, and its datalist holds Roofing, Concrete and Plumbing. Typing "Fencing" and Enter made a tag; removing Fencing left Painting; no page error on reload. Typing "o" showed no list inside the page; the browser's native list was not graded. This PASS replaces the earlier disputed FAIL on the native list. No commit footer on this head; the head rests on the serve command.
