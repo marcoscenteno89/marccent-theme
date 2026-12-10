@@ -1,5 +1,5 @@
 # Task 022: Chrome check of PR #581 (the digital clock's ticks (#571, follow-up to #373)) on head 032ea4adb4425f8ad52e83e5da8569533d0f4495
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #571 (PR #581 closes it)
 Install: the cases server from head commit 032ea4adb4425f8ad52e83e5da8569533d0f4495 (PR #581, branch agentq/issue-571). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk581 032ea4adb4425f8ad52e83e5da8569533d0f4495 && cd ~/app/wt/chk581 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
@@ -48,3 +48,5 @@ If a case or anchor does not open, report `UNCLEAR | <URL> did not open` and go 
 ## Report to
 
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
+
+Record (2026-12-10): PASS on 032ea4adb4425f8ad52e83e5da8569533d0f4495 (PR #581). The head is confirmed by the serve output Marcos ran: `git rev-parse HEAD` printed 032ea4adb4425f8ad52e83e5da8569533d0f4495 and the cases server started. All three steps pass. The page has no commit footer on this head.
