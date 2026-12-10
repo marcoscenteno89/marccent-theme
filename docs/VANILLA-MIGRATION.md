@@ -31,7 +31,7 @@ which still said 012 was open. Task 012 is done (PR #268, merge f6262fe).
 | 9 | 027 | open | DataTable (#263). New 2026-12-06. Can run in parallel with 010 (different files). |
 | 10 | 028 | open | TagInput (#264). New 2026-12-06. Run after 027 (both add a `define()` line). |
 | 11 | 029 | blocked until PR #381 and PR #482 merge | Layout (#265). New 2026-12-06. |
-| 11b | 030 | open (prefer after 020; rebase if not merged) | Leftovers with Needs migration: yes: gauge, radar, code-tabs, contact, date-time, pagination, graph |
+| 11b | 030 | open (prefer after 020; rebase if not merged) | Leftovers with Needs migration: yes: gauge, radar, code-tabs, contact, date-time, pagination |
 | 12 | 021 | blocked until 010 to 020, 027 to 029 | Delete React from the theme. Closes #221. Includes lib/ helpers (#266). |
 | 13 | 022 | blocked until 021 | APG keyboard tests (radialMenu, tagInput) |
 | queued | 003, 007, 008, 009 | blocked | Behind the migration (Marcos, 2026-12-01). Not vanilla work. |
@@ -53,8 +53,8 @@ Hub changes a task to `open` when the task before it merges. Tasks 003, 007, 008
 | Compare (#262) | #440 | queue (issue assigned to Marcos) |
 | Effects rest (task 020) | #459 | queue |
 | Palette cards, swatches and toggle cases (#215 to #217) | #306 | queue |
-| Plain-JS setups for Graph and AnimPlayer (task 019 part B) | #303 (draft, on #301) | queue. Waits on the Swiper decision. |
-| Markup cases for Graph and AnimPlayer (task 019 part A) | #301 | queue. Swiper decision open. |
+| Plain-JS setup for AnimPlayer (task 019 part B; Graph dropped 2026-12-10) | #303 (draft, on #301) | queue. Waits on the Swiper decision. |
+| Markup case for AnimPlayer (task 019 part A; Graph dropped 2026-12-10, task 064) | #301 | queue. Swiper decision open. |
 | Slider pager (task 026) | #321 | queue. Chrome PASS needed on its head. |
 | Theme-view helper for 018a (#449) | #472 | queue |
 | Warnings: inline styles in components/theme and visuals (#421) | #471 | queue. Edits editor.js, mini-editor.js and designs.js, which task 021 deletes. Merge only if the warning fix is still wanted. |
@@ -131,7 +131,7 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/widgets/layout.js | 029 | task 029 (2026-12-06), issue #265; also #201 (no case, no test file) |
 | components/ui/calendar.js | in flight | PR #469 (issue #434); no task file |
 | components/ui/compare.js | in flight | PR #440 (issue #262); no task file |
-| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js; components/visuals/graph.js | 030 | found by the Behavior tag (2026-12-06) |
+| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06) |
 
 ## Behavior tag (Marcos, 2026-12-06)
 
@@ -208,7 +208,6 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | visuals/canvas-scanner.js | yes | yes | state, effects |
 | visuals/canvas.js | yes | none | core/canvas.js |
 | visuals/effects.js | yes | yes | state and effects |
-| visuals/graph.js | yes | yes | formats day labels (Date) |
 | visuals/scenery-paths.js | none | none | path data, no logic |
 | visuals/scenery.js | yes | yes | computes style values (toFixed) |
 | widgets/card-button.js | none | none | static markup |
@@ -228,7 +227,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time, pagination and graph are in task 030. Hub writes the tasks; Code does them in order.
+**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030 (graph was dropped 2026-12-10, task 064). Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 

@@ -7,7 +7,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-Seven React components still have JavaScript and no vanilla twin in `core/`, and no other task writes one. Write the twins. Each
+Six React components still have JavaScript and no vanilla twin in `core/`, and no other task writes one. Write the twins. Each
 one is listed as `Needs migration: yes` in `docs/VANILLA-MIGRATION.md` ("Behavior tag"), with the reason.
 
 ## Why blocked
@@ -24,7 +24,6 @@ This is the last task in the vanilla order before 021 (delete React).
 - `components/ui/contact.js`: formats the tel or mailto value (replace).
 - `components/ui/date-time.js`: formats dates (Intl, Date).
 - `components/ui/pagination.js`: onClick sets the page.
-- `components/visuals/graph.js`: formats day labels (Date).
 
 Not in this task: `components/ui/calendar.js` (PR #469, issue #434), `components/widgets/layout.js` (task 029), `components/ui/data-table.js` (task 027), `components/ui/tag-input.js` (task 028), `components/ui/price.js` (task 017), `components/ui/toast.js` (task 015), and the theme editor files (task 018).
 
