@@ -1,11 +1,11 @@
 # Task 008: palette cards, palette swatches and toggles on the cases page (PR #306, head f185a9c7f)
-Status: open
+Status: blocked (superseded by task 018, which names head e9e9d28 and is blocked by #645; do not run this task)
 Repo: marccent-theme
 Issue: #215, #216, #217 (PR #306 closes them; theme-editor components get cases)
 Install: the cases server from head commit f185a9c7fb7f1249d1ebb5485358a19f56621ebe (none needed on wp.localhost)
 Give to: Chrome
 
-Notes: open. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
+Notes: blocked by task 037 (issue #586, PR #645). Head f185a9c is stale: PR #306 is now at 9fef271 (17 behind master, 3 ahead). Task 040 (issue #592) merges master into it; the Chrome run is on the head that task 040 reports, named here once it exists. Do not run this task before then. Until 037 merges, the cases page shows loading spinners for these four cases (no palette cards, squares or toggles), so every step FAILs for a reason outside the PR. Do not run this task until 037 has merged and the cases server is started on a head that includes it. Start only on the head commit in the Install line. Marcos starts the cases server from it and gives you the URL. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 
 Goal: check that the four new cases render: the palette cards, the palette swatches (two cases), and the four toggles in a row.
 
@@ -46,9 +46,14 @@ Goal: check that the four new cases render: the palette cards, the palette swatc
 ## Not known
 
 - What each toggle does when clicked: not in this task. Report only what you see on the page; do not judge the behaviour.
-- The 375, 768 and 1280 px layouts: the Playwright harness checks them, and the cases page cannot be resized by Chrome.
+- The 375, 768 and 1280 px layouts: Playwright, not Chrome (see the section below).
 - Reduced motion: Chrome cannot turn it on.
 
 ## Report to
 
 Marcos. Always.
+
+## Playwright, not Chrome
+
+- Playwright, not Chrome: 375, 768 and 1280 px, light and dark. Chrome cannot resize the window or change the colour scheme. Check whether the Playwright run covers this PR before you rely on it (see the Notes below).
+Notes: PR #306 adds three tests/e2e spec files that call checkComponent at 375, 768 and 1280 px, light and dark (per its PR body; their file names are not on master yet). Playwright covers #306 only after #306 and task 037 have merged.

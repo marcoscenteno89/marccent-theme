@@ -1,5 +1,5 @@
 # Task 002: run the private-field tests in CI (option A)
-Status: done (PR #9, merge commit 2dd0f7b, 2026-11-24)
+Status: done
 Repo: marccent-content
 Issue: marcoscenteno89/marccent-content#8
 Branch base: the repo's default branch (`main`)
@@ -48,6 +48,7 @@ Do not change `tests/private-where.php` unless the job cannot run it. If it must
 - Give Hub: the branch, the PR link, the job output (pass), the leak run (fail). Hub verifies CI and merges.
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #9, merge commit 2dd0f7b, 2026-11-24.
 
 - Option A chosen by Marcos on 2026-11-20 (recommended over B: a leak test that CI never runs can drift unnoticed). Option B is not part of this task.
 - `BLOCKS_REF` must be updated when Marccent Blocks moves to a new theme tag. Note that in the README line.
