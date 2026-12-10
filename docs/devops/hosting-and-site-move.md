@@ -247,10 +247,10 @@ No move goes ahead until this passes once.
 
 | Question | Options | Recommendation |
 |---|---|---|
-| Path A or path B for media | A: local uploads (simpler). B: R2 with a return-to-local script before any move | B, as the planning note says Marcos chose. Keep A as the fallback. Give to: Marcos |
+| Path A or path B for media | A: local uploads (simpler). B: R2 with a return-to-local script before any move | Decided 2026-12-10 (Marcos): B, R2 with a return-to-local script. |
 | Hosting provider for the VPS | Decided: Kamatera, "for now" (Marcos, 2026-12-09) | Done. Kamatera specifics in server-setup-and-new-site.md, section 0. Give to: Marcos to confirm size and region |
-| Backup storage off the server | Not chosen | Choose one, and a second provider if the VPS is the only copy. Give to: Marcos |
-| Inventory format | `sites.json` or the SITES.md table | `sites.json`, read by scripts, with SITES.md linking to it. Give to: Marcos |
+| Backup storage off the server | Not chosen | Decided 2026-12-10 (Marcos): R2. A second provider is still open if the VPS is the only copy. Give to: Marcos |
+| Inventory format | `sites.json` or the SITES.md table | Decided 2026-12-10 (Marcos): `sites.json` is the inventory, read by the scripts. SITES.md links to it. |
 | Is `site export` and `site new` frozen? | They are devops tooling, not theme features. The freeze (PRODUCT-LINE.md section 3) names theme features | Not frozen, because they do not change the theme. Marcos to confirm. Give to: Marcos |
 | Repo for the scripts | marccent-theme `tools/`, or a new repo | A new repo, so the theme stays small. Give to: Marcos |
 | Export fee and maintenance after the move | Free or fee; who maintains | Decide per contract (section 8). Give to: Marcos |

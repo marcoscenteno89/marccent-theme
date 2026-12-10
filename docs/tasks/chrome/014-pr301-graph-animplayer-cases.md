@@ -1,5 +1,5 @@
 # Task 014: Chrome check of PR #301 on head cc85a6c0db37a14e8f1a279145dfb10bdb447956
-Status: open
+Status: blocked (held by Marcos 2026-12-10: do not run. The Graph part is dropped by task 064. The AnimPlayer part waits on task 055 and the Swiper decision in docs/todo/019-anim-player-swiper.md.)
 Repo: marccent-theme
 Issue: #314
 Install: the cases server from head commit cc85a6c0db37a14e8f1a279145dfb10bdb447956 (PR #301). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk301 cc85a6c0db37a14e8f1a279145dfb10bdb447956 && cd ~/app/wt/chk301 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
