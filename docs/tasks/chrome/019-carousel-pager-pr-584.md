@@ -1,5 +1,5 @@
 # Task 019: Chrome check of PR #584 (carousel on the pager helper (#574, task 026.1)) on head e923f138953d4abdbc477aa0daebc4d6dd346ad5
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #574 (PR #584 closes it)
 Install: the cases server from head commit e923f138953d4abdbc477aa0daebc4d6dd346ad5 (PR #584, branch agentq/issue-574). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk584 e923f138953d4abdbc477aa0daebc4d6dd346ad5 && cd ~/app/wt/chk584 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
@@ -52,3 +52,5 @@ Movement is not checked by Chrome. The Next and Previous walks are Playwright's:
 Marcos. Always. Report PASS, FAIL or UNCLEAR for each step, with what was on screen, the footer commit, and any console error. Start the report with the task path and the Install value.
 
 Record (2026-12-10): UNCLEAR twice on e923f13 (Next and Previous did not move the slide; counter "1 / 1"). Cause: at Chrome's window width all three slides fit, and the pager counts positions, so one position is correct. Steps 2 and 3 were removed from this task: movement is checked by Playwright (tests/e2e/carousel.spec.mjs, 600 px and 375 px walks). Chrome checks controls and console only.
+
+Record (2026-12-10, revised steps): PASS on e923f138953d4abdbc477aa0daebc4d6dd346ad5 (PR #584). Controls shown (Previous and Next arrows) and the counter "1 / 1" written down, not judged; no page error on reload. The head rests on Marcos's serve command (no footer on this head). Movement is checked by Playwright (tests/e2e/carousel.spec.mjs). The earlier UNCLEAR results on movement are superseded.
