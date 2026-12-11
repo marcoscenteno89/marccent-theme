@@ -1,0 +1,138 @@
+# Scene: a component of placed layers
+
+Status: spec, decided by Marcos on 2026-12-11 (typed: "canvas comes after 1.0 i changed my mind, work on it now", "it goes before 1.0"). Freeze exception: PRODUCT-LINE.md section 9, Decisions, 2026-12-11. Issues: #819 (core), #820 (Orbit content slot), #821 (layer list), #822 (Scenery removed), #823 (patterns). Tasks: docs/tasks/marccent-theme/101 to 104, docs/tasks/marccent-patterns/105-scene-patterns.md.
+
+This file is the spec. A Code agent builds from it. Where it says "decided", do not change it without Marcos.
+
+## 1. What it is
+
+A scene is a box. Its children are layers, and each child is placed by two numbers, `x` and `y`, as a percentage of the scene's own width and height. A child with no position sits in the centre (x 50, y 50). Children stack in list order: the first child is at the back, the last is in front.
+
+A scene takes **any number of children, several, not one**, and each child is a block or a container (a component, a scene, an Orbit, or any other container). Marcos, 2026-12-11: "allow children which includes blocks and containers not a single child". Every child is absolutely positioned as its own `.scene-item`.
+
+Classification (PRODUCT-LINE.md section 4.5): a **component**. Rule 2 applies: it writes markup that depends on each child's place among the others (its stacking order). It has no look of its own beyond the stacking and placement; its look comes from its children and the theme's classes.
+
+## 2. Markup (the HTML output, no JavaScript needed for placement)
+
+```html
+<div class="scene" data-component="scene" style="--scene-ratio: 1 / 1" role="group" aria-label="Solar system">
+  <div class="scene-item" style="--x: 50; --y: 50"> ...child 1 (back)... </div>
+  <div class="scene-item" style="--x: 30; --y: 40"> ...child 2... </div>
+  <div class="scene-item" style="--x: 80; --y: 10"> ...child 3 (front)... </div>
+</div>
+```
+
+- `.scene` is `position: relative`, `width: auto` (it takes the width its container gives it), `height: auto`, `aspect-ratio: var(--scene-ratio, 16 / 9)`, `max-width: 100%`, `margin: 0`, and `overflow: hidden`. It sets no `width` and no outer margin (rule 9: its container decides both).
+- `.scene-item` is `position: absolute`, `left: calc(var(--x, 50) * 1%)`, `top: calc(var(--y, 50) * 1%)`, `translate: -50% -50%` (so the point `x, y` is the child's centre), `max-width: 100%`, and `width: auto` (it shrinks to its content). The scene sets no width on a child.
+- `--x` and `--y` are plain numbers from 0 to 100. The style attribute is the one place values are written; the theme's CSS reads them. Without JavaScript the layout is correct.
+- Every item that is `hidden` is removed from layout and from the tab order (`display: none`, the browser's own rule).
+
+## 3. Settings (settings.json)
+
+Scene (type container, version 1):
+- `layers`: a list of SceneItem (type content). Any number of items, several is the normal case. Order = stacking (last is front).
+- `ratio`: the shape, a choice from the theme's ratio tokens: `square` (1 / 1), `wide` (16 / 9, the default), `tall` (4 / 5). Its value becomes `--scene-ratio`.
+- `label`: text, optional. Gives `aria-label` on the root. Without it the root has no role.
+
+SceneItem (type container, version 1):
+- `content`: one block or one container: any component, a scene, an Orbit, or any other container. A SceneItem holds one child; the scene holds many SceneItems.
+- `x`: number 0 to 100, default 50.
+- `y`: number 0 to 100, default 50.
+
+Naming: the settings use full words (`layers`, `ratio`, `label`), and shapes and variants keep their full names (PRODUCT-LINE.md section 4 rule 12).
+
+## 4. Size (decided: the parent sets the size, Decision D1)
+
+Rule 9 says a component sets no width and no outer margin; its container decides both. A scene needs a size, because its children's percentages are of that size. So the size comes from outside the scene:
+
+- The scene's width is its container's width. Its height is its width times the ratio.
+- A group scene that must have its own size (a moon ring's radius, a planet's orbit) gets that size from the container that holds it: the Orbit item's content box (#341's rule: the space inside the ring of faces, `calc((var(--orbit-radius) - var(--item)) * 2)`).
+
+This is what Marcos's "each group canvas has its own size" means, once rule 9 is applied. A size set on the scene itself would break rule 9 and is not allowed without his ruling (D1).
+
+## 5. Stacking, order and the keyboard
+
+- Front and back are DOM order. Moving a layer up or down in the editor moves its element in the DOM. The scene sets no `z-index`.
+- Tab order is DOM order, so Tab goes from the back layer to the front one. This is the accepted constraint (Marcos, 2026-12-11): keyboard and screen reader order matches the visual order.
+- A scene with a `label` is a named group (`role="group"`). Without a label it has no role, so it adds nothing to the reading order.
+- Children keep their own accessible names. The scene adds none.
+
+## 6. Responsive rules
+
+- Positions are percentages of the scene, so the layout scales with the scene at 375, 768 and 1280 px.
+- The scene's width comes from its container, so the same scene fits a sidebar, a card and a full-width section (rule 9).
+- A child that is wider than the scene is limited by `max-width: 100%`. A child can still overflow at the edges (its `x` near 0 or 100); the scene hides the overflow (`overflow: hidden`). Setters must keep children inside the box.
+- Nothing in the scene depends on a breakpoint. A layout that needs a different arrangement on phones is a different scene or a different pattern, not a media query in the component.
+
+## 7. Orbit content slot (#341, the half that stays)
+
+Orbit items already get a content slot in the #341 design (on Marcos's worktree, not committed, see the issue's Design section). This spec keeps that design and drops the rest of #341's nesting special case:
+
+- Each Orbit item holds its face (the button on the ring) and an `.orbit-content` block that accepts any component, including a scene.
+- The content shows upright in the centre when the item is picked. No counter-rotation.
+- An outer Orbit never reads a nested Orbit's buttons (`core/orbit.js` uses `:scope >`).
+- Content width: `calc((var(--orbit-radius) - var(--item)) * 2)`.
+
+What this spec changes in #341's Design: nesting is no longer a special case. A nested Orbit is an Orbit inside a content slot, the same as any other component. The moon rings of the solar system pattern are scenes in an Orbit item's slot (section 9).
+
+## 8. Accessibility
+
+- Scene: no role unless it has a `label` (then `group`). Its children are the content of the page, read in DOM order.
+- Orbit content: the item's face is the button; the content is the item's panel. Hidden content (`hidden` on the other items' content) is removed from the tab order.
+- Axe must pass on every case at 375, 768 and 1280 px in light and dark.
+- A layer that is only decoration (a planet's orbit line) is marked `aria-hidden="true"` by the component that draws it, not by the scene.
+
+## 9. Which existing issues it replaces, supersedes or leaves alone
+
+| Issue | What it is | Decision here |
+|---|---|---|
+| #341 Orbit nesting (`After 1.0` title, now in 1.0 scope) | Orbit items with content; the nesting special case | Content slot kept (section 7). Nesting special case dropped. Task 102 ships the slot and says `Closes #341`. |
+| #352 Moons on the solar system planets (nested Orbits) | Moons as nested Orbits | Replaced: a moon ring is a scene in a planet's Orbit item content. Task 105 says `Closes #352`. |
+| #353 Egg-shaped ring setting | Orbit ring shape | Not replaced. Stays `After 1.0`. Marcos chose oval (2026-12-06); egg is parked. |
+| #354 Parallax takes child items | Parallax layers with speed | Not replaced: a different component (a parallax speed per layer). Stays `After 1.0`. |
+| #191 Position: fixed or absolute, top, bottom, left, right | A general position utility | Not replaced. The scene positions only its own children, with its own custom properties. #191 stays open for Marcos to decide later. |
+| #637 and #640 Scenery-paths (no render function) | Scenery paths have no case | Replaced: task 104 removes the Scenery component and scenery-paths and writes the scenes as scene patterns (task 105). #640 is a duplicate of #637 (the same text); under the duplicate rule the older one (#637) is the record and #640 closes with it. |
+| Scenery component (`components/visuals/scenery.js`) | Layered scenery with its own layers | Replaced by the scene. Removed in task 104. |
+| `core/ring.js` (ring helper, freeze exception 2026-12-10) | Radial ring positions | Used by the scene Orbit items. Not changed by this spec. |
+
+## 10. Patterns on the scene (marccent-patterns)
+
+A pattern is an arrangement of the theme's components with nothing of its own (docs/PATTERNS.md). These land after the scene and the Orbit slot (tasks 101 and 102), in marccent-patterns (task 105):
+
+- **Orbit clock** (`orbit-clock.html` on `claude/orbit-patterns`, commit d74f02a): hours, minutes and seconds as three stacked Orbits. Today it is stacked Orbits only (the 2026-12-01 exception). With the scene, the clock's centre panel is a scene layer: the time and date are children positioned at the centre. Rebuilt in task 105.
+- **Solar system** (`solar-system.html`, same branch): the sun and planets are Orbit items; each planet with moons has its moon ring as a scene in its content slot. Rebuilt in task 105.
+- **Atom** (`atom.html`, same branch): electron rings are Orbits; the nucleus is a scene layer at the centre. Rebuilt in task 105.
+- **Scenery scenes**: none exist as patterns today. Task 104 lists the scenes that `components/visuals/scenery-paths.js` draws and writes each one as a scene pattern in task 105. The list is made from the file, not from this spec.
+
+The 2026-12-01 exception said the clock, solar system and atom become stacked Orbits on `period` (PRODUCT-LINE.md section 9). That still holds for the Orbit part; the scene adds the layers that sit on top of it.
+
+## 11. Test plan
+
+Every task that changes the scene or its children runs all of these before it merges:
+
+1. Unit: `node --test tests/unit/*.test.mjs` (the markup generator and the settings shape).
+2. Cases page: `npm run cases` shows a scene case, a scene with three layers, a scene in an Orbit item, and a scene with `ratio` set to each of its three values.
+3. Playwright at 375, 768 and 1280 px, light and dark: `tests/e2e/scene.spec.mjs`. Checks: a child at `x 50, y 50` is centred; a child at `x 0, y 0` sits at the top-left corner of the scene; DOM order equals stacking order (the last child's box covers the first where they overlap); Tab order follows DOM order.
+4. Axe: no violations on each scene case.
+5. Chrome PASS on the head commit for the browser-checked tasks (AGENTS.md rule for browser-checked changes).
+6. Adapters: none in this spec. The WordPress block, the html output and the django output get the scene after the theme release (WORKING.md rule 5), each in its own task.
+
+## 12. Order of work
+
+1. Task 101: scene core (markup, CSS, cases, e2e, axe). No JavaScript needed.
+2. Task 102: Orbit content slot (#341's design, without the nesting special case). Depends on nothing; the moon scene needs both 101 and 102.
+3. Task 103: the layer-list editor panel in the theme editor. Depends on the vanilla theme editors (task 076 merged).
+4. Task 104: remove the Scenery component and scenery-paths; their cases and tests go with them. Depends on 101.
+5. Marccent-patterns task 105: clock, solar system, atom and the scenery scenes on the scene. Depends on 101, 102 and 104.
+6. After the theme release: the adapters (marccent-blocks: scene and Orbit content blocks; marccent-wp; marccent-content). Separate tasks, not in this spec.
+
+## 13. Decisions
+
+- D1 (decided 2026-12-11, Marcos, typed: "same as other components parent sets the size"): option (a). The scene takes its container's width and its height comes from its ratio. A group scene's size (a moon ring, a planet's orbit) comes from the parent that holds it, the same as any other component. PRODUCT-LINE.md rule 9 is unchanged. Option (b), a size setting on the scene, is rejected.
+- D2 (decided 2026-12-11): the scene is in 1.0 scope before the unfreeze (freeze exception, Marcos's typed message).
+- D3 (decided 2026-12-11): front and back are DOM order; tab order follows it.
+- D4 (decided 2026-12-11): the layer-list editor is a separate task (103) after the vanilla theme editors.
+
+## 14. The scenery scenes (filled in by task 104)
+
+Task 104 lists here each scene that `components/visuals/scenery-paths.js` draws (name, its paths, its layers) before it removes the Scenery component. Task 105 rebuilds each one as a scene pattern from this list. Until task 104 merges, this section is empty on purpose.
