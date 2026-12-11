@@ -132,7 +132,7 @@ const TabBar = ({ className, children }) => {
         <div className="bg-gradient" aria-hidden="true" style={{ height: '3px', width: `${100 / tabs.length}%`,
           translate: `${active * 100}% 0`, transition: `translate ${ease}`, borderRadius: '3px' }} />
       </div>
-      {tabs[active]}
+      {tabs.map((tab, i) => cloneElement(tab, { hidden: i !== active }))}
     </div>
   );
 }
@@ -142,7 +142,8 @@ const TabBar = ({ className, children }) => {
  * @param {string} label @param {string} [icon] @param {React.ReactNode} children - The panel.
  */
 // label and icon: its TabBar reads them for the tab; the Tab is its panel.
-const Tab = ({ label, icon, children }) => <div data-component="tab" role="tabpanel" className="pad-sm">{children}</div>;
+// hidden: set by its TabBar on every panel but the picked one, so the markup has all of them (core/components.js).
+const Tab = ({ label, icon, hidden, children }) => <div data-component="tab" role="tabpanel" className="pad-sm" hidden={hidden}>{children}</div>;
 
 /**
  * Dock: a row of round icon buttons that swell as the pointer passes, the one under it most and its neighbors a

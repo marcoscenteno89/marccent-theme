@@ -26,6 +26,7 @@ import { radialMenu } from './radial';
 import { connectPager, setupSliderPager } from './slider-pager';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
 
 /*
@@ -352,6 +353,9 @@ define('tab-bar', (box) => {
     }),
   ]);
 });
+
+// CodeTabs: the value per language is announced on each edit (core/code-tabs.js).
+define('code-tabs', codeTabs);
 
 // Inverse mode: the element in the mode opposite its surroundings' (core/inverse-mode.js).
 define('inverse-mode', watchInverseMode);
