@@ -16,6 +16,8 @@
  * sync: the root carries data-sync and data-interval (ms) when the Orbit is a display of the clock (the React Orbit's sync).
  * Its pick is the clock's: item floor(local time / interval) mod the count, so a clock's hours (12 items), minutes and
  * seconds (60 positions) each land on their own boundary, never drift, and never pause. Its items can't be clicked.
+ * content: an item may carry an .orbit-content (a card, or a nested Orbit): its own items and buttons are read by its own
+ * Orbit, never by this one.
  * positions: with no items, the root carries data-positions (the count) and data-start-angle (where position 0 sits):
  * the ring and pointer alone, as a clock's minutes.
  */
@@ -43,7 +45,9 @@ const setupOrbit = (root) => {
   const pointer = stack && stack.querySelector(':scope > .circle');
   const wheel = stack && [ ...stack.querySelectorAll(':scope > img') ].find((img) => img.style.rotate);
   const hub = stack && stack.querySelector(':scope > [aria-live]');
-  const lis = [ ...root.querySelectorAll('[data-component="orbit-item"]') ].filter((li) => li.closest('[data-component="orbit"]') === root);
+  // The items are the stack's list's direct children, so a nested Orbit's items never count here; the closest() check
+  // stays as a second guard.
+  const lis = stack ? [ ...stack.querySelectorAll(':scope > .orbit-list > [data-component="orbit-item"]') ].filter((li) => li.closest('[data-component="orbit"]') === root) : [];
   const count = lis.length || Number(root.dataset.positions) || 0;
   if (!pointer || !count) return;
 
@@ -68,14 +72,14 @@ const setupOrbit = (root) => {
     if (!lis.length) return;
     picked = i;
     if (hub) {
-      const btn = i >= 0 ? lis[i].querySelector('button') : null;
-      const strong = hub.querySelector('strong');
-      const p = hub.querySelector('p');
+      const btn = i >= 0 ? lis[i].querySelector(':scope > button') : null;
+      const strong = hub.querySelector(':scope > strong');
+      const p = hub.querySelector(':scope > p');
       if (strong) strong.textContent = i >= 0 ? (btn?.dataset.name ?? '') : '';
       if (p) p.textContent = i >= 0 ? (lis[i].dataset.text ?? '') : '';
     }
     lis.forEach((li, j) => {
-      const target = li.querySelector('.orbit-button');
+      const target = li.querySelector(':scope > .orbit-button');
       if (!target) return;
       const on = j === i;
       if (target.tagName === 'BUTTON') target.setAttribute('aria-pressed', String(on));
@@ -165,7 +169,7 @@ const setupOrbit = (root) => {
   } else {
     // Only an item the markup marks as picked (aria-pressed) starts picked: a ring of plain items (a planet, an electron)
     // starts unmarked, and a click on one picks it.
-    const pressed = lis.findIndex((li) => li.querySelector('button')?.getAttribute('aria-pressed') === 'true');
+    const pressed = lis.findIndex((li) => li.querySelector(':scope > button')?.getAttribute('aria-pressed') === 'true');
     if (pressed >= 0) {
       active = pressed;
       show(pressed);
@@ -182,7 +186,7 @@ const setupOrbit = (root) => {
  * @param {HTMLElement} li - [data-component="orbit-item"]
  */
 const setupOrbitItem = (li) => {
-  const btn = li.querySelector('button');
+  const btn = li.querySelector(':scope > button');
   const root = li.closest('[data-component="orbit"]');
   if (!btn || !root) return;
   const onClick = () => {
