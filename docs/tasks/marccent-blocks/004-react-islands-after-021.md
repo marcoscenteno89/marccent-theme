@@ -14,7 +14,7 @@ After marccent-theme task 021 removes React from the theme, Marccent Blocks no l
 All of these must be true (Hub sets `Status: open` when they are):
 
 1. Theme task 021 is merged, and a theme tag that contains it is released. Blocks pins by commit today (`package.json`: `marccent-theme#e830d27c388933d3cf3607c07d6624792fe89164`), so the pin moves to that tag.
-2. The OrbitClock decision: OrbitClock stays React until Marcos finishes the Orbit-with-children work (decided 2026-12-01). `src/shared/orbit.js` imports OrbitClock. Until then, Blocks keeps its OrbitClock on a React path, or the task is split. Code proposes which in the PR body.
+2. OrbitClock is not in the theme: PR #349 removed it from `components/visuals/effects.js`, and it is a pattern in marccent-patterns (`claude/orbit-patterns`). Its move is task 003 in this repo, not a React path. Do not keep a React path for it.
 3. The React-markup decision in `docs/todo/review-for-marcos.md` is made.
 
 Who cuts the tag: Marcos (decided 2026-12-01).
@@ -45,13 +45,13 @@ Note on the WordPress block editor: the editor runs on WordPress's React (`@word
 2. After the theme tag is out, change the pin in `package.json` to the tag, and run `npm install`. Paste the new pin.
 3. For each file in the table, replace the React island with the theme's plain-JS markup and behavior. The island renders the markup the theme's `markup/reference.json` gives for that component, and the theme's `core/` setup runs on it. Keep the block's settings unchanged (`npm run test:settings` must still pass).
 4. For `src/runtime/index.js` and `theme-button.js`: remove the `react` import only if the island no longer needs it. If it does, keep it and say why.
-5. For `src/shared/orbit.js`: keep OrbitClock on its React path until the decision says otherwise, and say so in the PR body.
+5. For `src/shared/orbit.js`: the `clock` and `solar` kinds are task 003's job. Do not add a React path for them here.
 6. Run `npm run test:settings` and `npm test`. Paste the output.
 7. Open the PR. It says `Closes #17` and lists each file changed.
 
 ## Checks
 
-- `grep -rn "marccent-theme/components" src` lists only the components task 021 keeps (OrbitClock, if it stays), and nothing else.
+- `grep -rn "marccent-theme/components" src` lists nothing (OrbitClock is not in the theme, and task 021 removes the rest).
 - `npm run test:settings` and `npm test` pass.
 - Browser checks (wp.localhost front end) go to Chrome in a `docs/tasks/chrome/` file. Code does not claim them.
 
