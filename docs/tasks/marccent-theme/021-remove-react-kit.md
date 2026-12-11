@@ -33,7 +33,7 @@ The theme ships no React. `react/index.js` and the `./react` export are removed,
 ## Steps (when unblocked)
 
 1. Confirm: every component in `components/` with hooks has a vanilla twin in `core/` (list in the PR). Files that already have a core define and no task line, check and delete their React file here: `components/ui/code.js`, `components/ui/consent.js`, `components/ui/modal.js`, `components/ui/popover.js`, `components/widgets/divider.js`, `components/widgets/map.js`, `components/widgets/sidebar.js`. The `lib/` helpers that import React (`lib/store.js`, `lib/context.js`, `lib/close-menus.js`, `lib/scrolled.js`, `lib/in-view.js`, `lib/media.js`, `lib/link.js`, `lib/inverse-mode.js`) are rewritten as plain JS or deleted with their last user. Files with no task and no twin (`components/ui/calendar.js`, `components/ui/compare.js`, `components/ui/data-table.js`, `components/ui/tag-input.js`, `components/widgets/layout.js`) are written by tasks 027, 028, 029, 044 and 045 (issues #261 to #265), and the `lib/` helpers by task 046 (#266). They all merge first.
-2. Delete `react/index.js` and the `./react` export in `package.json`. Nothing else imports `react/`.
+2. Delete `react/index.js` and the `./react` export in `package.json`. Nothing else imports `react/`. Also delete the dead `const HOURS` in `components/visuals/effects.js` (line 192) and any import only it used.
 3. Remove the `'use client'` directives and the `react` peer dependency from `package.json`.
 4. `npm test` and `npm run build`. Paste the outputs.
 
