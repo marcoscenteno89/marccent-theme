@@ -1,0 +1,136 @@
+# Canvas: a component of placed layers
+
+Status: spec, decided by Marcos on 2026-12-11 (typed: "canvas comes after 1.0 i changed my mind, work on it now", "it goes before 1.0"). Freeze exception: PRODUCT-LINE.md section 9, Decisions, 2026-12-11. Issues: #819 (core), #820 (Orbit content slot), #821 (layer list), #822 (Scenery removed), #823 (patterns). Tasks: docs/tasks/marccent-theme/098 to 101, docs/tasks/marccent-patterns/102-canvas-patterns.md.
+
+This file is the spec. A Code agent builds from it. Where it says "decided", do not change it without Marcos.
+
+## 1. What it is
+
+A canvas is a box. Its children are layers, and each child is placed by two numbers, `x` and `y`, as a percentage of the canvas's own width and height. A child with no position sits in the centre (x 50, y 50). Children stack in list order: the first child is at the back, the last is in front.
+
+Classification (PRODUCT-LINE.md section 4.5): a **component**. Rule 2 applies: it writes markup that depends on each child's place among the others (its stacking order). It has no look of its own beyond the stacking and placement; its look comes from its children and the theme's classes.
+
+## 2. Markup (the HTML output, no JavaScript needed for placement)
+
+```html
+<div class="canvas" data-component="canvas" style="--canvas-ratio: 1 / 1" role="group" aria-label="Solar system">
+  <div class="canvas-item" style="--x: 50; --y: 50"> ...child 1 (back)... </div>
+  <div class="canvas-item" style="--x: 30; --y: 40"> ...child 2... </div>
+  <div class="canvas-item" style="--x: 80; --y: 10"> ...child 3 (front)... </div>
+</div>
+```
+
+- `.canvas` is `position: relative`, `width: auto` (it takes the width its container gives it), `height: auto`, `aspect-ratio: var(--canvas-ratio, 16 / 9)`, `max-width: 100%`, `margin: 0`, and `overflow: hidden`. It sets no `width` and no outer margin (rule 9: its container decides both).
+- `.canvas-item` is `position: absolute`, `left: calc(var(--x, 50) * 1%)`, `top: calc(var(--y, 50) * 1%)`, `translate: -50% -50%` (so the point `x, y` is the child's centre), `max-width: 100%`, and `width: auto` (it shrinks to its content). The canvas sets no width on a child.
+- `--x` and `--y` are plain numbers from 0 to 100. The style attribute is the one place values are written; the theme's CSS reads them. Without JavaScript the layout is correct.
+- Every item that is `hidden` is removed from layout and from the tab order (`display: none`, the browser's own rule).
+
+## 3. Settings (settings.json)
+
+Canvas (type container, version 1):
+- `layers`: a list of CanvasItem (type content). Each item is one child component. Order = stacking (last is front).
+- `ratio`: the shape, a choice from the theme's ratio tokens: `square` (1 / 1), `wide` (16 / 9, the default), `tall` (4 / 5). Its value becomes `--canvas-ratio`.
+- `label`: text, optional. Gives `aria-label` on the root. Without it the root has no role.
+
+CanvasItem (type container, version 1):
+- `content`: any component, a canvas, or an Orbit (any child).
+- `x`: number 0 to 100, default 50.
+- `y`: number 0 to 100, default 50.
+
+Naming: the settings use full words (`layers`, `ratio`, `label`), and shapes and variants keep their full names (PRODUCT-LINE.md section 4 rule 12).
+
+## 4. Size (open point, see Decision D1)
+
+Rule 9 says a component sets no width and no outer margin; its container decides both. A canvas needs a size, because its children's percentages are of that size. So the size comes from outside the canvas:
+
+- The canvas's width is its container's width. Its height is its width times the ratio.
+- A group canvas that must have its own size (a moon ring's radius, a planet's orbit) gets that size from the container that holds it: the Orbit item's content box (#341's rule: the space inside the ring of faces, `calc((var(--orbit-radius) - var(--item)) * 2)`).
+
+This is what Marcos's "each group canvas has its own size" means, once rule 9 is applied. A size set on the canvas itself would break rule 9 and is not allowed without his ruling (D1).
+
+## 5. Stacking, order and the keyboard
+
+- Front and back are DOM order. Moving a layer up or down in the editor moves its element in the DOM. The canvas sets no `z-index`.
+- Tab order is DOM order, so Tab goes from the back layer to the front one. This is the accepted constraint (Marcos, 2026-12-11): keyboard and screen reader order matches the visual order.
+- A canvas with a `label` is a named group (`role="group"`). Without a label it has no role, so it adds nothing to the reading order.
+- Children keep their own accessible names. The canvas adds none.
+
+## 6. Responsive rules
+
+- Positions are percentages of the canvas, so the layout scales with the canvas at 375, 768 and 1280 px.
+- The canvas's width comes from its container, so the same canvas fits a sidebar, a card and a full-width section (rule 9).
+- A child that is wider than the canvas is limited by `max-width: 100%`. A child can still overflow at the edges (its `x` near 0 or 100); the canvas hides the overflow (`overflow: hidden`). Setters must keep children inside the box.
+- Nothing in the canvas depends on a breakpoint. A layout that needs a different arrangement on phones is a different canvas or a different pattern, not a media query in the component.
+
+## 7. Orbit content slot (#341, the half that stays)
+
+Orbit items already get a content slot in the #341 design (on Marcos's worktree, not committed, see the issue's Design section). This spec keeps that design and drops the rest of #341's nesting special case:
+
+- Each Orbit item holds its face (the button on the ring) and an `.orbit-content` block that accepts any component, including a canvas.
+- The content shows upright in the centre when the item is picked. No counter-rotation.
+- An outer Orbit never reads a nested Orbit's buttons (`core/orbit.js` uses `:scope >`).
+- Content width: `calc((var(--orbit-radius) - var(--item)) * 2)`.
+
+What this spec changes in #341's Design: nesting is no longer a special case. A nested Orbit is an Orbit inside a content slot, the same as any other component. The moon rings of the solar system pattern are canvases in an Orbit item's slot (section 9).
+
+## 8. Accessibility
+
+- Canvas: no role unless it has a `label` (then `group`). Its children are the content of the page, read in DOM order.
+- Orbit content: the item's face is the button; the content is the item's panel. Hidden content (`hidden` on the other items' content) is removed from the tab order.
+- Axe must pass on every case at 375, 768 and 1280 px in light and dark.
+- A layer that is only decoration (a planet's orbit line) is marked `aria-hidden="true"` by the component that draws it, not by the canvas.
+
+## 9. Which existing issues it replaces, supersedes or leaves alone
+
+| Issue | What it is | Decision here |
+|---|---|---|
+| #341 Orbit nesting (`After 1.0` title, now in 1.0 scope) | Orbit items with content; the nesting special case | Content slot kept (section 7). Nesting special case dropped. Task 099 ships the slot and says `Closes #341`. |
+| #352 Moons on the solar system planets (nested Orbits) | Moons as nested Orbits | Replaced: a moon ring is a canvas in a planet's Orbit item content. Task 102 says `Closes #352`. |
+| #353 Egg-shaped ring setting | Orbit ring shape | Not replaced. Stays `After 1.0`. Marcos chose oval (2026-12-06); egg is parked. |
+| #354 Parallax takes child items | Parallax layers with speed | Not replaced: a different component (a parallax speed per layer). Stays `After 1.0`. |
+| #191 Position: fixed or absolute, top, bottom, left, right | A general position utility | Not replaced. The canvas positions only its own children, with its own custom properties. #191 stays open for Marcos to decide later. |
+| #637 and #640 Scenery-paths (no render function) | Scenery paths have no case | Replaced: task 101 removes the Scenery component and scenery-paths and writes the scenes as canvas patterns (task 102). #640 is a duplicate of #637 (the same text); under the duplicate rule the older one (#637) is the record and #640 closes with it. |
+| Scenery component (`components/visuals/scenery.js`) | Layered scenery with its own layers | Replaced by the canvas. Removed in task 101. |
+| `core/ring.js` (ring helper, freeze exception 2026-12-10) | Radial ring positions | Used by the canvas Orbit items. Not changed by this spec. |
+
+## 10. Patterns on the canvas (marccent-patterns)
+
+A pattern is an arrangement of the theme's components with nothing of its own (docs/PATTERNS.md). These land after the canvas and the Orbit slot (tasks 098 and 099), in marccent-patterns (task 102):
+
+- **Orbit clock** (`orbit-clock.html` on `claude/orbit-patterns`, commit d74f02a): hours, minutes and seconds as three stacked Orbits. Today it is stacked Orbits only (the 2026-12-01 exception). With the canvas, the clock's centre panel is a canvas layer: the time and date are children positioned at the centre. Rebuilt in task 102.
+- **Solar system** (`solar-system.html`, same branch): the sun and planets are Orbit items; each planet with moons has its moon ring as a canvas in its content slot. Rebuilt in task 102.
+- **Atom** (`atom.html`, same branch): electron rings are Orbits; the nucleus is a canvas layer at the centre. Rebuilt in task 102.
+- **Scenery scenes**: none exist as patterns today. Task 101 lists the scenes that `components/visuals/scenery-paths.js` draws and writes each one as a canvas pattern in task 102. The list is made from the file, not from this spec.
+
+The 2026-12-01 exception said the clock, solar system and atom become stacked Orbits on `period` (PRODUCT-LINE.md section 9). That still holds for the Orbit part; the canvas adds the layers that sit on top of it.
+
+## 11. Test plan
+
+Every task that changes the canvas or its children runs all of these before it merges:
+
+1. Unit: `node --test tests/unit/*.test.mjs` (the markup generator and the settings shape).
+2. Cases page: `npm run cases` shows a canvas case, a canvas with three layers, a canvas in an Orbit item, and a canvas with `ratio` set to each of its three values.
+3. Playwright at 375, 768 and 1280 px, light and dark: `tests/e2e/canvas.spec.mjs`. Checks: a child at `x 50, y 50` is centred; a child at `x 0, y 0` sits at the top-left corner of the canvas; DOM order equals stacking order (the last child's box covers the first where they overlap); Tab order follows DOM order.
+4. Axe: no violations on each canvas case.
+5. Chrome PASS on the head commit for the browser-checked tasks (AGENTS.md rule for browser-checked changes).
+6. Adapters: none in this spec. The WordPress block, the html output and the django output get the canvas after the theme release (WORKING.md rule 5), each in its own task.
+
+## 12. Order of work
+
+1. Task 098: canvas core (markup, CSS, cases, e2e, axe). No JavaScript needed.
+2. Task 099: Orbit content slot (#341's design, without the nesting special case). Depends on nothing; the moon canvas needs both 098 and 099.
+3. Task 100: the layer-list editor panel in the theme editor. Depends on the vanilla theme editors (task 076 merged).
+4. Task 101: remove the Scenery component and scenery-paths; their cases and tests go with them. Depends on 098.
+5. Marccent-patterns task 102: clock, solar system, atom and the scenery scenes on the canvas. Depends on 098, 099 and 101.
+6. After the theme release: the adapters (marccent-blocks: canvas and Orbit content blocks; marccent-wp; marccent-content). Separate tasks, not in this spec.
+
+## 13. Decisions
+
+- D1 (open, Marcos): canvas size. Rule 9 says the canvas sets no width. Options: (a) the canvas takes its container's width, and a group canvas's size comes from the Orbit item's content box (recommended: no rule change); (b) a `size` setting that sets a width on the canvas (a rule 9 exception, needs a rule change).
+- D2 (decided 2026-12-11): the canvas is in 1.0 scope before the unfreeze (freeze exception, Marcos's typed message).
+- D3 (decided 2026-12-11): front and back are DOM order; tab order follows it.
+- D4 (decided 2026-12-11): the layer-list editor is a separate task (100) after the vanilla theme editors.
+
+## 14. The scenery scenes (filled in by task 101)
+
+Task 101 lists here each scene that `components/visuals/scenery-paths.js` draws (name, its paths, its layers) before it removes the Scenery component. Task 102 rebuilds each one as a canvas pattern from this list. Until task 101 merges, this section is empty on purpose.
