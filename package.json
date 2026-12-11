@@ -58,6 +58,8 @@
     "dividers": "node lib/dividers.gen.mjs",
     "test": "npm run build && node scripts/markup.mjs --check && node scripts/conformance.mjs --theme && node scripts/typeset.mjs --check && node scripts/patterns.mjs && node scripts/public-coverage.mjs && node --test tests/unit/*.test.mjs",
     "conformance": "node scripts/conformance.mjs",
+    "css-duplicates": "node scripts/css-duplicates.mjs",
+    "css-duplicates:selftest": "node scripts/css-duplicates.mjs --selftest",
     "cases": "node scripts/cases.mjs",
     "typeset": "node scripts/typeset.mjs",
     "patterns": "node scripts/patterns.mjs",
