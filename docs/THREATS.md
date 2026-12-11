@@ -28,7 +28,13 @@ The five areas the exit criteria name are: forms, private fields, keys, dependen
 | T10 | **The database or its passwords are reached** from the public internet. | devops | Required by `docs/SITE-BUILD.md` section 11: the database is not public, and its passwords are rotated before launch. | The hosting choice is open (`docs/plans/hosting-options.md`). Nothing can be checked until a host is chosen. |
 | T11 | **An agent acts beyond its rights**: it merges, pushes to the wrong repo, or reads a repo it should not. | Marcos (no role in `docs/roles/` fits; see decision S1) | `docs/AGENTS.md` sets the rules: Code never merges; Hub merges only behind the merge gate; Hub never changes code; Chrome changes nothing. The GitHub access scope is set per session. | The rules are in docs, not enforced by a tool, except the GitHub scope and CI. Not checked: whether each agent's access token is limited to the repos it needs. Sign-in for the local agents must be renewed by hand when it expires. |
 
-## Decisions for Marcos (not yet made)
+## Decisions (Marcos, 2026-12-11: "accept all 8")
+
+- **S1. Who owns T11 (agent access):** option A. Marcos owns it.
+- **S2. Dependency audit in CI (T7):** option A. Code task: issue #743 (`docs/tasks/marccent-theme/069-ci-npm-audit.md`).
+- **S3. Tests before a release (T8):** option B, the same decision as `docs/RELEASES.md` D1. Code task: issue #742 (`docs/tasks/marccent-theme/068-release-runs-tests.md`).
+
+The options as written below are kept for the record.
 
 - **S1. Who owns T11 (agent access)?** No role in `docs/roles/` covers it.
   - A. Marcos owns it, as the only operator of the agents. **Recommended:** he is the only person who can grant or revoke access.
