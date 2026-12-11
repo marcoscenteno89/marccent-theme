@@ -134,3 +134,10 @@ Rules for every runner handoff:
 - Existing Chrome task files keep their current format. Add the line "Browser: Playwright" or "Browser: Claude in Chrome" to a task file when it is next touched.
 
 The full rule set is in [AGENTS.md](../AGENTS.md), "Handoff format".
+
+## Added 2026-12-11
+
+- No-login browser checks are queue tasks (Playwright). Do not paste them to Marcos.
+- New issues go on board 2 at Todo, with `code`, no assignee.
+- An issue that needs Marcos has a `Needs Marcos:` line in its task and the `needs-input` label. Hub turns it into a decision card.
+- Before queueing: unassign Marcos and remove `agent-review`.

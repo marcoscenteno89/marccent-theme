@@ -294,3 +294,10 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 1. **Which projects are active?** Answer: **only the core is active** (`docs/WORKING.md` rule 9, `docs/PRODUCT-LINE.md` section 3.5, 2026-11-13). The active ones are marccent-theme (core), the WordPress adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django-marccent are frozen, and so is marccent.com. `docs/projects.json` `stage` agrees with this list. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
 2. **Can Hub and threads create issues?** Working answer: yes, when Marcos asks. Issues are not code (see "The docs exception" above).
 3. **The WSL workspace.** Working answer: only the Ubuntu distro was removed on 2026-11-19. The repos live in Debian WSL under `~/app`, and `~/app/wp` holds the WordPress submodules. Marcos to confirm if this is wrong.
+
+## Process rules added 2026-12-11 (Marcos)
+
+- **Browser checks for no-login pages are queue tasks.** Hub never pastes these checks to Marcos. An agent runs them in the PR worktree (Playwright) and records the result in the PR body. Chrome and Marcos keep only login steps.
+- **Board step.** Every issue created for a task is added to "Marccent queue" (project 2) at Todo, with the `code` label and no assignee.
+- **Issues that need Marcos.** An issue that needs an answer from Marcos carries a `Needs Marcos: <ask>` line in its task file and the `needs-input` label. Hub turns that line into a decision card for Marcos.
+- **Before queueing.** Unassign Marcos and remove `agent-review` from the issue. Only then is it queue-ready.
