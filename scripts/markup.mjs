@@ -254,7 +254,8 @@ const RENDER = {
   toggles: (f) => h(ThemeProvider, { path: '/' }, h('div', { className: 'row-wrap gap-sm' },
     h(ModeToggle, { scope: f.scope }), h(GlassToggle, { scope: f.scope }), h(RainbowToggle, { scope: f.scope }), h(ThemeReset, { scope: f.scope }))),
   orbit: (f) => h(Orbit, { period: f.period, direction: f.direction, sync: f.sync, autoPlay: f.autoPlay, interval: f.interval, tilt: f.tilt,
-    positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
+    positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map(({ content, ...item }) => h(OrbitItem, { key: item.title, ...item,
+    children: content === undefined ? undefined : html(content) }))),
   // The solar system: one Orbit of the planets; the picked planet's name and fact show in its hub.
   solarSystem: (f) => h(Orbit, {}, f.planets.map((planet) => h(OrbitItem, { key: planet.title, ...planet }))),
   pagination: (f) => h(Pagination, { total: f.total, pageSize: f.pageSize, current: f.current, update: () => {}, label: f.label }),
