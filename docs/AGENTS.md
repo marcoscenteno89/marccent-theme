@@ -79,6 +79,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Run the repo's checks before every push. In marccent-theme: `npm test` (it builds `dist/` first). Do not commit `dist/`: it is not in git, and CI builds it (`docs/RELEASES.md`, "Build output").
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
+- **New tickets go on the board at Todo.** Every issue Hub or a thread creates for a task is added to "Marccent queue" (project 2) with status Todo, the `code` label, and no assignee, so the queue can pick it up.
 - **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.
 - **Claim the task.** To start a task, assign its issue to yourself (`gh issue edit <N> -R marcoscenteno89/marccent-theme --add-assignee marcoscenteno89`) and set it In Progress on the board. Do this before the first commit.
 - **The PR says `Closes #N`.** The PR body names the task's issue as `Closes #N`, so merging the PR closes it.
@@ -155,7 +156,7 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 
 1. CI is green on the head commit: every check run has completed with success.
 2. Hub has read the diff, and it matches the issue and these rules (the freeze; one goal per PR).
-3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count).
+3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, a Playwright PASS (Chrome channel, screenshots, run by the local runner) counts as this PASS. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin). Marcos approved this on 2026-12-11.
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
