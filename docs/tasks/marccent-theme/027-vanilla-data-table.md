@@ -1,5 +1,5 @@
 # Task 027: vanilla JS for DataTable (filter, sort, page)
-Status: in progress
+Status: done (PR #551 merged; define('data-table') is on master, core/components.js). Hub, 2026-12-11.
 Dependency: No task before it. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #263 (marccent-theme: React data-table has no task, vanilla JS migration; part of #221)
