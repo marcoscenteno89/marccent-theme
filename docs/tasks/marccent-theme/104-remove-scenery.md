@@ -1,22 +1,22 @@
-# Task 101: remove Scenery and scenery-paths; list their scenes for the canvas patterns
+# Task 104: remove Scenery and scenery-paths; list their scenes for the canvas patterns
 Status: blocked
 Repo: marccent-theme
 Issue: #822
 Branch base: master
-Blocked by: #819 (task 098, the canvas)
+Blocked by: #819 (task 101, the canvas)
 Needs Marcos: none
 Give to: Code in marccent-theme
 
 ## Goal
-Remove the Scenery component and scenery-paths, after writing each scene they draw into `docs/specs/canvas.md` section 14 so task 102 can rebuild them.
+Remove the Scenery component and scenery-paths, after writing each scene they draw into `docs/specs/canvas.md` section 14 so task 105 can rebuild them.
 
 ## Steps
-1. Wait for task 098 (#819) to merge. This task is `blocked` until then.
+1. Wait for task 101 (#819) to merge. This task is `blocked` until then.
 2. Read `components/visuals/scenery-paths.js` and `components/visuals/scenery.js`. For each scene in `scenery-paths.js`, write its name, its paths and its layers into `docs/specs/canvas.md` section 14, as a list. Put that doc change in this PR.
 3. Remove: `components/visuals/scenery.js`, `components/visuals/scenery-paths.js`, `components/visuals/scenery-paths.gen.mjs`, `styles/components/scenery.css`, `tests/e2e/scenery.spec.mjs`, their cases in `markup/cases.json`, their settings in `markup/settings.json`, their entries in `markup/reference.json` and `markup/coverage-gaps.json`. Also any import of them.
 4. Run `git grep -n -i "scenery"` in `components/`, `styles/`, `markup/` and `tests/`. It must print nothing, except the section 14 list in the spec.
 5. Run `npm test` and `npm run conformance`; record both outputs. Do not commit `dist/`.
-6. Commit on `claude/101-remove-scenery`, push, open the PR with `Closes #822` and `Closes #637` and `Closes #640` in the body (#640 is a duplicate of #637). Stop at the PR.
+6. Commit on `claude/104-remove-scenery`, push, open the PR with `Closes #822` and `Closes #637` and `Closes #640` in the body (#640 is a duplicate of #637). Stop at the PR.
 
 ## Pass when
 `npm test` and `npm run conformance` exit 0; the grep in step 4 prints nothing outside the spec; the cases page has no 404 and no console error at 375, 768 and 1280 px.

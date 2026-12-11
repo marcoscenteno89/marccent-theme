@@ -1,9 +1,9 @@
-# Task 102: clock, solar system, atom and scenery scenes built on the canvas
+# Task 105: clock, solar system, atom and scenery scenes built on the canvas
 Status: blocked
 Repo: marccent-patterns
 Issue: #823 (theme side: the markup reference and the cases; patterns repo: the pattern files)
 Branch base: main
-Blocked by: #819 (task 098, canvas), #820 (task 099, Orbit content slot), #822 (task 101, Scenery removed and its scene list written)
+Blocked by: #819 (task 101, canvas), #820 (task 102, Orbit content slot), #822 (task 104, Scenery removed and its scene list written)
 Needs Marcos: none
 Give to: Code in marccent-patterns
 

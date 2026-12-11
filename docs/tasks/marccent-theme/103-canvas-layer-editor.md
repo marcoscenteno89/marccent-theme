@@ -1,4 +1,4 @@
-# Task 100: layer-list panel for a canvas in the theme editor
+# Task 103: layer-list panel for a canvas in the theme editor
 Status: blocked
 Repo: marccent-theme
 Issue: #821
@@ -19,7 +19,7 @@ In the theme editor, a canvas shows its layers as a list. Marcos's words (2026-1
 6. Cases page: one case with the panel open on a canvas with three layers.
 7. e2e: at 375, 768 and 1280 px: moving the back layer up changes DOM order; the rendered stacking follows the list; Tab reaches every Up and Down button; the stacking changes with the keyboard alone.
 8. Axe on the panel at the three widths. `npm test` exits 0; record the output. Do not commit `dist/`.
-9. Commit on `claude/100-canvas-layer-editor`, push, open the PR with `Closes #821`. Stop at the PR.
+9. Commit on `claude/103-canvas-layer-editor`, push, open the PR with `Closes #821`. Stop at the PR.
 
 ## Pass when
 `npm test` exits 0; the new e2e spec and axe pass at all three widths in both schemes.
