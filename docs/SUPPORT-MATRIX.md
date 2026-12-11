@@ -29,7 +29,8 @@ Marcos decided on 2026-12-11 ("accept all 8"). Each answer below is the recommen
 
 - **Q1 (browsers): option B.** Firefox and WebKit are added to the Playwright run, then the matrix promises them. Code task: issue #744 (`docs/tasks/marccent-theme/070-playwright-firefox-webkit.md`).
 - **Q2 (WordPress): option B.** The lowest version the plugin headers name, and 6.9, both tested. The headers are in marccent-blocks, marccent-content and marccent-wp. Each of those repos needs its own CI job for the floor. Not yet written as a task.
-- **Q3 (PHP): option A.** 8.0 and 8.3, as the lint job runs them. Recorded from the matrix's own recommendation. The accept message named "WordPress and PHP" with one recommendation, so this is the one place the answer is my reading, not his exact words. Marcos to confirm if wrong.
+- **Q3 (PHP): 8.1 to 8.3.** Marcos's answer, typed on 2026-12-11 ("PHP 8.1 to 8.3"). This replaces the matrix's earlier 8.0 and 8.3 recommendation.
+  - Gap, stated plainly: marccent-content's lint job (`.github/workflows/ci.yml`, matrix `php: ['8.0', '8.3']`, read 2026-12-11) runs 8.0 and 8.3. It does not run 8.1 or 8.2. So the promised range has two versions with no test, and it has one tested version (8.0) outside the promise. A CI change in marccent-content would fix this. Not yet written as a task; it is in another repo, so Marcos decides when it goes out.
 - **Q4 (Node engines field): option A.** Code task: issue #745 (`docs/tasks/marccent-theme/071-package-engines-node-22.md`).
 - **Q5 (hosting): open.** Not part of the eight. Still Marcos's decision.
 
