@@ -5,12 +5,12 @@ Read this with `docs/AGENTS.md`. It says where code is built, where it is releas
 ## The three rules
 
 1. **master is the default branch.** Every merged change lands on `master` first. It is tested and it is the place the next version is built. **master is never production.** Nothing is installed or deployed from a branch.
-2. **Production is a semver tag.** A release is a git tag: `v1.0.0`, or a release candidate while 1.0 is not released (`v1.0.0-rc.27` is the latest tag today; `v1.0.0-rc.28` is task 049). Dependents install a tag, never a branch (see the "Versions" section of `README.md`).
+2. **Production is a semver tag.** A release is a git tag: `v1.0.0`, or a release candidate while 1.0 is not released (`v1.0.0-rc.28` is the latest tag as of 2026-12-11). Dependents install a tag, never a branch (see the "Versions" section of `README.md`).
 3. **No long-lived production branch.** There is no `production` or `stable` branch. A tag is the record.
 
 ## Who does what
 
-- **Code** prepares a release in a PR, when Marcos or Hub asks. The release PR does the steps in `README.md` "Versions", up to but not including the tag: set `version` in `package.json` and add the CHANGELOG entry. Code does not commit `dist/` once task 048 has merged: the release workflow builds it on the tag (see "Release assets" below). Until then the release PR also runs `npm run build` and commits `dist/`. Code never tags.
+- **Code** prepares a release in a PR, when Marcos or Hub asks. The release PR does the steps in `README.md` "Versions", up to but not including the tag: set `version` in `package.json` and add the CHANGELOG entry. Code never commits `dist/`: the release workflow builds it on the tag (see "Release assets" below). Code never tags.
 - **Hub** merges the release PR under the merge gate (`docs/AGENTS.md`), runs the downstream check, then tells Marcos the merge commit. **Marcos cuts the tag** (decided 2026-12-01): `git tag v<version>` on that commit on `master`, then `git push origin v<version>`. Hub does not tag.
 - **Marcos** decides when a release is needed, cuts the tag, and approves any rule change to this file.
 
@@ -54,7 +54,7 @@ Use this only when a released tag needs a fix and `master` already has changes t
 ## Checks before a tag
 
 - The release PR is merged, CI is green on the merge commit on `master`.
-- `npm test` and `npm run build` on that commit. Until task 048 has merged, `git diff --exit-code -- dist` must also show nothing; after it, `dist/` is not in git and that check no longer applies.
+- `npm test` and `npm run build` on that commit. `dist/` is not in git, so no `git diff` check on `dist/` applies.
 - The tag name equals `v` plus the `version` in `package.json`.
 
 ## Promotion and rollback (PROPOSAL, 2026-12-11)
@@ -79,7 +79,7 @@ Do the steps in order. If a step fails, stop there and report which step.
 
 `v1.0.0` is step 5 with `<version>` set to `1.0.0`. It ends the feature freeze (see "Version rules" above).
 
-Gap: `release.yml` builds but does not run `npm test`. Until that changes (decision D1 below), the test gate is steps 2 and 3 only.
+Gap: `release.yml` builds but does not run `npm test`. Decision D1 (below) adds the test run as task 068 (issue #742). Until that task is merged, the test gate is steps 2 and 3 only.
 
 ### Rollback
 
@@ -101,17 +101,11 @@ Two rules hold in every case:
 3. Marcos cuts the next tag with a new version (for example `v1.0.0-rc.30` after a bad `rc.29`), by promotion step 5.
 4. Consumers that pinned the bad tag follow "Consumer rollback" above, to the new tag or to the previous one.
 
-### Decisions for Marcos (not yet made)
+### Decisions (Marcos, 2026-12-11: "accept all 8")
 
-- **D1. Does the release run the tests before it packs `dist/`?**
-  - A. No change: Hub checks CI by hand before Marcos tags (today).
-  - B. `release.yml` runs `npm test` before packing, so a red build cannot ship. This is a Code task in marccent-theme. **Recommended:** the only gate that cannot be skipped by a person is one that runs in the workflow.
-- **D2. A bad tag is already published, and no dependent has pinned it yet.**
-  - A. Leave the tag. Ship the fix under a new version (the Theme rollback steps). **Recommended:** nothing moves, and the history stays true.
-  - B. Delete the tag and its GitHub release, if no dependent has pinned it.
-- **D3. Who starts a rollback?**
-  - A. Marcos OKs each rollback before Hub writes any task. **Recommended:** Marcos cuts every tag, so he should see every rollback too.
-  - B. Hub may write the consumer rollback tasks alone, when the bad tag is a release Hub merged.
+- **D1. The release runs the tests before it packs `dist/`.** Decided: option B. `release.yml` runs `npm test` before packing, so a red build cannot ship. Code task: issue #742 (`docs/tasks/marccent-theme/068-release-runs-tests.md`).
+- **D2. A bad tag is already published, and no dependent has pinned it yet.** Decided: option A. Leave the tag and ship the fix under a new version (the Theme rollback steps). A published tag is never deleted.
+- **D3. Who starts a rollback?** Decided: option A. Marcos OKs each rollback before Hub writes any task.
 
 ## Open points (not settled here)
 
