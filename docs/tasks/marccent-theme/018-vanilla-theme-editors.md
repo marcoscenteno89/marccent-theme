@@ -1,8 +1,11 @@
 # Task 018: the theme editors in vanilla JS (core/), all their child components
+
+> **Split (Hub, 2026-12-11).** This task is no longer taken by Code. Its work is now in tasks 074 (palette cards, #445), 075 (palette swatches, #452) and 076 (theme toggles, #779). Layouts (#455), design cards (#456) and the manual check (#457) still need their own task files. This file stays as the record of the table and steps. `Status: blocked` until that split is merged; the reason for blocked is the split itself.
+
 Status note (2026-12-07): split into smaller issues (approved by Marcos on #313); subtasks 018b to 018d start now from master, in parallel with PR #306, and rebase on #306 once it merges (decision on #448). designs.js (DesignCards and DesignSelect) is in scope (decision on #456).
-Status: open
-Blocked by: task 065 (#472 merged to master first, via #728). Subtasks 018b to 018d wait on the issue-set decision below.
-Needs Marcos: which of #445/#451, #452/#446 and #453/#447 stays open (018b to 018d depend on it)
+Status: blocked
+Blocked by: task 065 (#472 merged to master first, via #728). The issue-set question is answered by the split above (Marcos, 2026-12-11), so no task here waits on it.
+Needs Marcos: none
 Dependency: Prefer after tasks 014 (PR #489) and 016. If either is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #313 (task issue), under #336 and #221 (subtasks #446, #447, #449, #451, #453, #454, #455, #456, #457)
