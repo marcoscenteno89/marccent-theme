@@ -301,3 +301,4 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 - **Board step.** Every issue created for a task is added to "Marccent queue" (project 2) at Todo, with the `code` label and no assignee.
 - **Issues that need Marcos.** An issue that needs an answer from Marcos carries a `Needs Marcos: <ask>` line in its task file and the `needs-input` label. Hub turns that line into a decision card for Marcos.
 - **Before queueing.** Unassign Marcos and remove `agent-review` from the issue. Only then is it queue-ready.
+- **Classify before listing (Marcos, 2026-12-11).** Before a file, component, pattern or React item is counted or listed as a component, classify it by PRODUCT-LINE.md 4.5 and `docs/PATTERNS.md` (component, container, pattern, helper or script), with its evidence. Do not go by name. The React classification is `docs/REACT-CLASSIFICATION.md`.
