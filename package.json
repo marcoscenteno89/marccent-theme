@@ -10,6 +10,9 @@
   },
   "homepage": "https://github.com/marcoscenteno89/marccent-theme#readme",
   "main": "core/index.js",
+  "engines": {
+    "node": ">=22"
+  },
   "exports": {
     ".": "./core/index.js",
     "./core": "./core/index.js",
