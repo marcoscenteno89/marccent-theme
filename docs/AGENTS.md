@@ -156,7 +156,7 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 
 1. CI is green on the head commit: every check run has completed with success.
 2. Hub has read the diff, and it matches the issue and these rules (the freeze; one goal per PR).
-3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, a Playwright PASS (Chrome channel, screenshots, run by the local runner) counts as this PASS. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin). Marcos approved this on 2026-12-11.
+3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, the browser check is a queue task, not a Chrome task and not a hand-pasted command. A queue agent runs it in the PR's worktree: build, `npm run cases`, then Playwright at 375, 768 and 1280, light and dark, with axe, console errors and screenshots. The agent records PASS or FAIL, the head SHA and the screenshots in the PR body. A Playwright PASS on the exact head commit satisfies this gate. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin), and Marcos runs those himself. Marcos approved this on 2026-12-11.
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
@@ -294,3 +294,10 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 1. **Which projects are active?** Answer: **only the core is active** (`docs/WORKING.md` rule 9, `docs/PRODUCT-LINE.md` section 3.5, 2026-11-13). The active ones are marccent-theme (core), the WordPress adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django-marccent are frozen, and so is marccent.com. `docs/projects.json` `stage` agrees with this list. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
 2. **Can Hub and threads create issues?** Working answer: yes, when Marcos asks. Issues are not code (see "The docs exception" above).
 3. **The WSL workspace.** Working answer: only the Ubuntu distro was removed on 2026-11-19. The repos live in Debian WSL under `~/app`, and `~/app/wp` holds the WordPress submodules. Marcos to confirm if this is wrong.
+
+## Process rules added 2026-12-11 (Marcos)
+
+- **Browser checks for no-login pages are queue tasks.** Hub never pastes these checks to Marcos. An agent runs them in the PR worktree (Playwright) and records the result in the PR body. Chrome and Marcos keep only login steps.
+- **Board step.** Every issue created for a task is added to "Marccent queue" (project 2) at Todo, with the `code` label and no assignee.
+- **Issues that need Marcos.** An issue that needs an answer from Marcos carries a `Needs Marcos: <ask>` line in its task file and the `needs-input` label. Hub turns that line into a decision card for Marcos.
+- **Before queueing.** Unassign Marcos and remove `agent-review` from the issue. Only then is it queue-ready.

@@ -60,3 +60,9 @@ When Marcos tells Code **"check docs"**, Code does these steps in order, and not
 3. List the task files in `docs/tasks/<this repo>/`, where `<this repo>` is the folder name of the repo you opened in VS Code. Keep only the files whose header says `Status: open`.
 4. Take the open task with the lowest number. Say its path in your reply, for example: "Taking docs/tasks/marccent-content/003-search-leak-group-rows.md".
 5. Do the task (above). If there is no open task, say so and stop.
+
+## Added 2026-12-11
+
+- A task whose browser check has no login is a queue task (`Status: open`, `code` label, board 2 at Todo), run by an agent with Playwright. Chrome tasks for no-login pages are superseded.
+- Any `Needs Marcos:` line other than `none` also needs the `needs-input` label on the issue. Hub turns the line into a decision card.
+- Before queueing a task, unassign Marcos and remove `agent-review` from its issue.
