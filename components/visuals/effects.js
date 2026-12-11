@@ -166,9 +166,11 @@ const Orbit = ({ positions, start = 0, startAngle = 0, wheel, center, hub = true
  * @param {string|React.ReactNode} icon - A Button icon ("house", or full "fa-…" classes), or a node (an image, a
  *   number). @param {string} title
  * @param {React.ReactNode} [text]
+ * @param {React.ReactNode} [children] - Shown in the middle, upright, while the item is picked (any component, a
+ *   canvas included): it sits in an orbit-content element after the face. Nothing is rendered while it isn't picked.
  */
 // text: its Orbit shows it in the middle once it's picked.
-const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = false, onSelect, unsquash }) => {
+const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = false, onSelect, unsquash, children }) => {
   const glyph = typeof icon !== 'string' ? icon : icon.startsWith('fa-') ? <Icon family={false} className={icon} /> : <Icon name={icon} />;
   // A circle on the track, the picked one filled with the gradient. --icon-size: a Font Awesome icon fills it instead
   // of keeping its own minimum size, so a small button on a crowded ring stays round.
@@ -184,6 +186,7 @@ const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = 
       {sync
         ? <span {...button} aria-hidden="true">{glyph}</span>
         : <button data-component="button" data-name={title} type="button" {...button} aria-label={title} aria-pressed={picked} onClick={onSelect}>{glyph}</button>}
+      {picked && children != null && <div className="orbit-content">{children}</div>}
     </li>
   );
 };

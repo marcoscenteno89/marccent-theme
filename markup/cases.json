@@ -1244,6 +1244,24 @@
           }
         ]
       }
+    },
+    {
+      "case": "an item holds a canvas, shown in the middle while it's picked",
+      "fields": {
+        "items": [
+          {
+            "title": "Snow",
+            "text": "Falling, picked first.",
+            "icon": "snowflake",
+            "content": "<div data-component=\"animation\" data-name=\"snow\" data-frame-rate=\"30\" class=\"h-100\"></div>"
+          },
+          {
+            "title": "Fire",
+            "text": "Another item, no canvas.",
+            "icon": "fire"
+          }
+        ]
+      }
     }
   ],
   "parallax": [

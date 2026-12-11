@@ -1409,6 +1409,25 @@
         ]
       },
       "html": "<div data-component=\"orbit\" class=\"cq orbit\" style=\"rotate:30deg;scale:1 0.38\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary);scale:1 2.6315789473684212\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit;scale:1 2.6315789473684212\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit;scale:1 2.6315789473684212\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "an item holds a canvas, shown in the middle while it's picked",
+      "fields": {
+        "items": [
+          {
+            "title": "Snow",
+            "text": "Falling, picked first.",
+            "icon": "snowflake",
+            "content": "<div data-component=\"animation\" data-name=\"snow\" data-frame-rate=\"30\" class=\"h-100\"></div>"
+          },
+          {
+            "title": "Fire",
+            "text": "Another item, no canvas.",
+            "icon": "fire"
+          }
+        ]
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Snow</strong><p>Falling, picked first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"Falling, picked first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 3.4500));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Snow\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Snow\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-snowflake\" aria-hidden=\"true\"></i></button><div class=\"orbit-content\"><div data-component=\"animation\" data-name=\"snow\" data-frame-rate=\"30\" class=\"h-100\"></div></div></li><li data-component=\"orbit-item\" data-text=\"Another item, no canvas.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 3.4500));transform:rotate(180deg) translate(var(--orbit-radius)) rotate(-180deg)\"><button data-component=\"button\" data-name=\"Fire\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Fire\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-fire\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
     }
   ],
   "parallax": [
