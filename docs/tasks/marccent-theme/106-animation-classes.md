@@ -126,3 +126,17 @@ The component rules keep their own names, timing and rest of their rule. Nothing
 - After-1.0 scroll animations (docs/todo/after-1-0-utilities.md, section B) would add their own `motion-` classes in the
   same section.
 - Later idea (Marcos): a setting per group, as the fonts have one. Not part of this task.
+
+## Cleanup (Marcos, 2026-12-11: every animation lives in styles/base/animations.css)
+
+Not part of the four classes above, and not to be done in this change. Record them as a follow-up issue after 1.0:
+move these existing animation keyframes into `styles/base/animations.css`, in their own section, so that all
+motion is in one file:
+- `gauge-fill` (styles/components/gauge.css:7)
+- `marquee` (styles/components/marquee.css:36)
+- `float-in` (styles/components/popover.css:29)
+- `radar-grow` (styles/components/radar.css:5)
+- `aurora-drift` (styles/designs.css:102, and styles/designs/aurora.css:26, styles/themes/aurora.css:32)
+- `kinetic-rise` (styles/designs.css:307, styles/designs/kinetic.css:23, styles/themes/kinetic.css:32)
+- `terminal-blink` (styles/designs.css:619, styles/designs/terminal.css:18, styles/themes/terminal.css:24)
+- `hover-glow-drift` (styles/hovers.css:383): a hover, so it stays in hovers.css per the hovers rule. Do not move it.
