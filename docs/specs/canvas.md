@@ -41,7 +41,7 @@ CanvasItem (type container, version 1):
 
 Naming: the settings use full words (`layers`, `ratio`, `label`), and shapes and variants keep their full names (PRODUCT-LINE.md section 4 rule 12).
 
-## 4. Size (open point, see Decision D1)
+## 4. Size (decided: the parent sets the size, Decision D1)
 
 Rule 9 says a component sets no width and no outer margin; its container decides both. A canvas needs a size, because its children's percentages are of that size. So the size comes from outside the canvas:
 
@@ -128,7 +128,7 @@ Every task that changes the canvas or its children runs all of these before it m
 
 ## 13. Decisions
 
-- D1 (open, Marcos): canvas size. Rule 9 says the canvas sets no width. Options: (a) the canvas takes its container's width, and a group canvas's size comes from the Orbit item's content box (recommended: no rule change); (b) a `size` setting that sets a width on the canvas (a rule 9 exception, needs a rule change).
+- D1 (decided 2026-12-11, Marcos, typed: "same as other components parent sets the size"): option (a). The canvas takes its container's width and its height comes from its ratio. A group canvas's size (a moon ring, a planet's orbit) comes from the parent that holds it, the same as any other component. PRODUCT-LINE.md rule 9 is unchanged. Option (b), a size setting on the canvas, is rejected.
 - D2 (decided 2026-12-11): the canvas is in 1.0 scope before the unfreeze (freeze exception, Marcos's typed message).
 - D3 (decided 2026-12-11): front and back are DOM order; tab order follows it.
 - D4 (decided 2026-12-11): the layer-list editor is a separate task (103) after the vanilla theme editors.

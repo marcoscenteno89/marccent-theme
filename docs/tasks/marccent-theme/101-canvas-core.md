@@ -4,7 +4,7 @@ Repo: marccent-theme
 Issue: #819
 Branch base: master
 Blocked by: none
-Needs Marcos: none (D1 in the spec is answered by option (a) until Marcos rules; build (a))
+Needs Marcos: none (D1 is decided: option (a), the parent sets the size; final, not provisional)
 Give to: Code in marccent-theme
 
 ## Goal
