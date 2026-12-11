@@ -1,7 +1,7 @@
 # Task 064: delete Graph (the React component, its canvas Chart and its CSS)
 Status: open
 Repo: marccent-theme
-Issue: none (a decision, not a bug). Decision: Marcos, 2026-12-10, "get rid of it". Logged in docs/PRODUCT-LINE.md section 9, Decisions.
+Issue: #754 (a decision, not a bug). Decision: Marcos, 2026-12-10, "get rid of it". Logged in docs/PRODUCT-LINE.md section 9, Decisions.
 Blocked by: none
 Branch base: master
 Give to: Code in marccent-theme

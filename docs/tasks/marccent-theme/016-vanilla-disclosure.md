@@ -2,7 +2,9 @@
 Status: open
 Dependency: Prefer after task 015. If 015 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
-Issue: none (part of #221)
+Issue: #753 (part of #221)
+Blocked by: none
+Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
 
