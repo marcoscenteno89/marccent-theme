@@ -23,9 +23,17 @@ Status: proposal by Hub, for Marcos. It is a rule once merged, so it takes effec
 
 **Declared but not checked by any test in this repo:** WordPress version range, PHP version range, the browsers Firefox and Safari, and every host's PHP and WordPress versions (`docs/SITE-BUILD.md` section 11 says a site's host must match its plugin headers).
 
-## Part 2: Decisions for Marcos
+## Part 2: Decisions
 
-Each question has a recommended answer. Until Marcos decides, the matrix is "not declared", and no page or doc may claim the support.
+Marcos decided on 2026-12-11 ("accept all 8"). Each answer below is the recommended option he accepted.
+
+- **Q1 (browsers): option B.** Firefox and WebKit are added to the Playwright run, then the matrix promises them. Code task: issue #744 (`docs/tasks/marccent-theme/070-playwright-firefox-webkit.md`).
+- **Q2 (WordPress): option B.** The lowest version the plugin headers name, and 6.9, both tested. The headers are in marccent-blocks, marccent-content and marccent-wp. Each of those repos needs its own CI job for the floor. Not yet written as a task.
+- **Q3 (PHP): option A.** 8.0 and 8.3, as the lint job runs them. Recorded from the matrix's own recommendation. The accept message named "WordPress and PHP" with one recommendation, so this is the one place the answer is my reading, not his exact words. Marcos to confirm if wrong.
+- **Q4 (Node engines field): option A.** Code task: issue #745 (`docs/tasks/marccent-theme/071-package-engines-node-22.md`).
+- **Q5 (hosting): open.** Not part of the eight. Still Marcos's decision.
+
+Until the Code tasks above are merged, the matrix is not yet true. No page or doc may claim the support before then.
 
 **Q1. Which browsers does Marccent promise?**
 - A. Chromium only, and say so: "tested in Chromium" (matches today).
