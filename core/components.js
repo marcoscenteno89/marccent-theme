@@ -26,6 +26,7 @@ import { radialMenu } from './radial';
 import { connectPager, setupSliderPager } from './slider-pager';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { setupPagination } from './pagination';
 import { dataTable } from './data-table';
 
 /*
@@ -365,6 +366,9 @@ define('step-bar', stepBar);
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
 define('data-table', dataTable);
+
+// Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
+define('pagination', setupPagination);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
