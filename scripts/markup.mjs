@@ -57,7 +57,8 @@ import { ThemeEditor } from './components/theme/editor';
 import { PaletteCards } from './components/theme/palette-cards';
 import { PaletteSwatches } from './components/theme/palette-swatches';
 import { RainbowToggle, ModeToggle, GlassToggle, ThemeReset } from './components/theme/toggles';
-import { ThemeProvider } from './lib/context';
+import { ThemeProvider, ThemeContext } from './lib/context';
+import { Theme } from './lib/singleton';
 import { Orbit, OrbitItem, Countdown, Parallax } from './components/visuals/effects';
 import { Pagination } from './components/ui/pagination';
 import { Price } from './components/ui/price';
@@ -73,7 +74,7 @@ import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
 export { createElement, Fragment, Swiper, SwiperSlide, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, ThemeContext, Theme, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -94,7 +95,7 @@ writeFileSync(out, outputFiles[0].text);
 const {
   createElement: h, Fragment, Swiper, SwiperSlide, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, ThemeContext, Theme, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -109,6 +110,14 @@ const ids = (markup) => {
 };
 // React 19 hoists a preload link for each eager image ahead of the markup: React's, not the component's.
 const PRELOADS = /<link rel="preload" as="image"[^>]*>/g;
+
+// The theme the editors render with: the defaults (lib/theme.defaults.json), as a page shows them once loaded. The
+// generator can't await the saved theme (themeSI), so it hands the editors a Theme of its own, with no storage read.
+const defaultTheme = new Theme();
+defaultTheme.loadDefaults();
+const withDefaultTheme = (element) => h(ThemeContext.Provider, {
+  value: { theme: defaultTheme, version: defaultTheme.version, path: '/', notify: () => {} },
+}, element);
 
 // Each component's fields (cases.json) as its props.
 const RENDER = {
@@ -245,13 +254,13 @@ const RENDER = {
   layout: (f) => h(HexGrid, { perRow: f.perRow, at: f.at }, f.people.map((person) => h(HexFlip, { key: person.label, front: person.front, back: person.back, label: person.label }))),
   linkPreview: (f) => h(LinkPreview, { title: f.title, text: f.text, side: f.side }, h('a', { href: f.href }, f.link)),
   loading: (f) => h(Loading, { require: [ null ], kind: f.kind }),
-  // The editors under the provider, as on a page: their markup before the theme has loaded (theme: null on the server).
-  miniThemeEditor: (f) => h(ThemeProvider, { path: '/' }, h(MiniThemeEditor, { scope: f.scope })),
-  themeEditor: (f) => h(ThemeProvider, { path: '/' }, h(ThemeEditor, { scope: f.scope })),
-  paletteCards: (f) => h(ThemeProvider, { path: '/' }, h(PaletteCards, { scope: f.scope })),
-  paletteSwatches: (f) => h(ThemeProvider, { path: '/' }, h(PaletteSwatches, { scope: f.scope, slider: f.slider })),
+  // The editors, palettes and toggles with the default theme, as on a page once the theme has loaded (not the spinners of the first paint).
+  miniThemeEditor: (f) => withDefaultTheme(h(MiniThemeEditor, { scope: f.scope })),
+  themeEditor: (f) => withDefaultTheme(h(ThemeEditor, { scope: f.scope })),
+  paletteCards: (f) => withDefaultTheme(h(PaletteCards, { scope: f.scope })),
+  paletteSwatches: (f) => withDefaultTheme(h(PaletteSwatches, { scope: f.scope, slider: f.slider })),
   // The four toggles in a row, as a host would put them: a wrapper with the theme's row classes.
-  toggles: (f) => h(ThemeProvider, { path: '/' }, h('div', { className: 'row-wrap gap-sm' },
+  toggles: (f) => withDefaultTheme(h('div', { className: 'row-wrap gap-sm' },
     h(ModeToggle, { scope: f.scope }), h(GlassToggle, { scope: f.scope }), h(RainbowToggle, { scope: f.scope }), h(ThemeReset, { scope: f.scope }))),
   orbit: (f) => h(Orbit, { period: f.period, direction: f.direction, sync: f.sync, autoPlay: f.autoPlay, interval: f.interval, tilt: f.tilt,
     positions: f.positions, startAngle: f.startAngle }, (f.items ?? []).map((item) => h(OrbitItem, { key: item.title, ...item }))),
