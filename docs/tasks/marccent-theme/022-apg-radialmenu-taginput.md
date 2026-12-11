@@ -2,6 +2,8 @@
 Status: blocked
 Repo: marccent-theme
 Issue: marccent-theme#339
+Blocked by: task 021 (merged)
+Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
 

@@ -97,11 +97,34 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 
 These were given in project chat and kept in project memory. They are moved here so that the process files can link to them. Moving them into this file is a rule change: it needs Marcos's OK (gate item 6).
 
-1. Every command goes in its own message, in a code block only. The explanation goes in a separate message.
+1. Every command goes in its own message, in a code block only. The explanation goes in a separate message. Exception: a handoff to the local runner is one self-contained task in one code block (see "Handoff format" below).
 2. Paste the full exact text Marcos must give, with real values (task path, head SHA, URL). Never "same as before" and never a placeholder.
 3. Keep chat replies short. Explain a doc's goal in one or two lines.
 4. Before Chrome runs, Hub says "confirmed, run on <head>", or updates the task file to the head that is running. Chrome refuses a task whose file names a different head.
 5. Never stall on Marcos: save, write the todo, move on (see "Progress: never stall on Marcos").
+
+## Handoff format: one task for the local runner (Marcos, 2026-12-10)
+
+Marcos's local runner is Claude Code on Windows. It runs shell steps in WSL as `wsl bash -lc "<command>"`. It has two browsers:
+
+- **Playwright** (Chrome channel, visible window, screenshots): for every check with no login, such as component pages, docs and static builds.
+- **Claude in Chrome** (Marcos's real logged-in Chrome): only for a step that needs a login (WordPress admin, Django admin, anything behind auth).
+
+Every handoff to the runner is **one self-contained task**, in **one code block**, with these five parts in this order:
+
+1. **Task id and head SHA**: the task id, and the full 40-character commit to test.
+2. **Code step**: the exact commands, in order, with real values, for example `cd ~/app/wt/chk301 && git fetch origin && git checkout <full sha> && npm ci && npm run build && npm run cases`.
+3. **Browser step**: which browser (Playwright or Claude in Chrome), the start URL, and the docs or task file to follow (for example `docs/handoffs/chrome.md` or `docs/tasks/marccent-theme/014`).
+4. **Pass and fail criteria** the runner can check by itself: each check with its exact PASS text and exact FAIL text.
+5. **What to report back**: pass or fail per check, screenshots (Playwright), console errors, and the exact failing output.
+
+Rules for every runner handoff:
+
+- If the code step fails, the runner stops, reports, and skips the browser step.
+- Never put a password or a token in a handoff. Claude in Chrome uses sessions that are already logged in.
+- No placeholders and no "same as before": the full text, with real values (chat rule 2 still holds).
+- This replaces the rule that each command goes in its own message, for runner handoffs only. The whole task goes in one block.
+- Existing Chrome task files keep their current format. Add the line "Browser: Playwright" or "Browser: Claude in Chrome" to a task file when it is next touched.
 
 ## Rules for Chrome specifically
 
