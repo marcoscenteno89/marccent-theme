@@ -37,7 +37,7 @@ Confirmed against each file on master at 861dc52 (2026-12-04). "Takes children" 
 ## Steps for Code (after the freeze)
 
 1. Confirm the candidate table against each file. Mark any row wrong.
-2. Decide the one children rule (components, HTML or plain text) and its settings shape. Write it in `markup/settings.json` and `docs/PRODUCT-LINE.md` section 12, as a new utility family if it is one.
+2. **Decided (Marcos, 2026-12-07, issue #476, option a):** the rule is in `docs/PRODUCT-LINE.md` rule 12 (section 4). One `content` setting (type `content`, `sanitize: "html"`) holds any number of child blocks and containers (edited 2026-12-11; a canvas's children are the `layers` list in `docs/specs/canvas.md`); plain text is a separate `text` setting (`sanitize: "text"`). A shape's content stays inside its clip-path safe area. The `markup/settings.json` entry for Shape is written when the Shape component is built (no Shape component exists yet, and conformance reads props from source). Still open for #354: whether Parallax's child layers use the same `content` setting or their own fields.
 3. Build the Shape component in `components/`, with a markup case and a test under `tests/e2e`.
 4. Only then move the candidates, one per PR, core first.
 
