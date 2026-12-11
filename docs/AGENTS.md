@@ -156,7 +156,7 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 
 1. CI is green on the head commit: every check run has completed with success.
 2. Hub has read the diff, and it matches the issue and these rules (the freeze; one goal per PR).
-3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, a Playwright PASS (Chrome channel, screenshots, run by the local runner) counts as this PASS. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin). Marcos approved this on 2026-12-11.
+3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, the browser check is a queue task, not a Chrome task and not a hand-pasted command. A queue agent runs it in the PR's worktree: build, `npm run cases`, then Playwright at 375, 768 and 1280, light and dark, with axe, console errors and screenshots. The agent records PASS or FAIL, the head SHA and the screenshots in the PR body. A Playwright PASS on the exact head commit satisfies this gate. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin), and Marcos runs those himself. Marcos approved this on 2026-12-11.
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
