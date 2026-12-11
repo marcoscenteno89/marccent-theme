@@ -4,6 +4,8 @@
 
 Status note (2026-12-07): split into smaller issues (approved by Marcos on #313); subtasks 018b to 018d start now from master, in parallel with PR #306, and rebase on #306 once it merges (decision on #448). designs.js (DesignCards and DesignSelect) is in scope (decision on #456).
 Status: blocked
+Blocked by: task 065 (#472 merged to master first, via #728). The issue-set question is answered by the split above (Marcos, 2026-12-11), so no task here waits on it.
+Needs Marcos: none
 Dependency: Prefer after tasks 014 (PR #489) and 016. If either is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #313 (task issue), under #336 and #221 (subtasks #446, #447, #449, #451, #453, #454, #455, #456, #457)
