@@ -22,6 +22,12 @@ export default defineConfig({
     { name: 'phone', use: { viewport: { width: 375, height: 812 } } },
     { name: 'tablet', use: { viewport: { width: 768, height: 1024 } } },
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
+    { name: 'firefox-phone', use: { browserName: 'firefox', viewport: { width: 375, height: 812 } } },
+    { name: 'firefox-tablet', use: { browserName: 'firefox', viewport: { width: 768, height: 1024 } } },
+    { name: 'firefox-desktop', use: { browserName: 'firefox', viewport: { width: 1280, height: 800 } } },
+    { name: 'webkit-phone', use: { browserName: 'webkit', viewport: { width: 375, height: 812 } } },
+    { name: 'webkit-tablet', use: { browserName: 'webkit', viewport: { width: 768, height: 1024 } } },
+    { name: 'webkit-desktop', use: { browserName: 'webkit', viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
     command: `npm run cases -- --port ${PORT}`,
