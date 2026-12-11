@@ -1,4 +1,4 @@
-# Task 066: carry PR #633's gauge CSS into PR #617's branch
+# Task 067: carry PR #633's gauge CSS into PR #617's branch
 Status: open
 Priority: normal (core)
 Repo: marccent-theme
