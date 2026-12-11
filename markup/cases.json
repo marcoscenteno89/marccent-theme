@@ -167,6 +167,25 @@
         "classes": "",
         "content": "<p>Inside</p>"
       }
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tag": "section",
+        "width": "wrap",
+        "verticalPadding": "pad-y",
+        "gap": "gap-sm",
+        "surface": "bg-primary-tint",
+        "mode": "",
+        "center": true,
+        "minimumHeight": "",
+        "image": "",
+        "imageAlt": "",
+        "shade": 50,
+        "variant": "ticket",
+        "classes": "",
+        "content": "<p>Admit one</p>"
+      }
     }
   ],
   "grid": [
@@ -559,6 +578,14 @@
       "fields": {
         "tone": "success",
         "content": "<strong>Saved.</strong> Your changes are live."
+      }
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tone": "danger",
+        "variant": "ticket",
+        "content": "<strong>Sold out.</strong> Try again on Friday."
       }
     }
   ],

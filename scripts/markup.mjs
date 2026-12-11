@@ -129,7 +129,7 @@ const RENDER = {
   icon: (f) => h(Icon, { name: f.name, family: f.family, className: f.classes || undefined }),
   section: (f) => h(Section, {
     as: f.tag, width: f.width, verticalPadding: f.verticalPadding, gap: f.gap, surface: f.surface, mode: f.mode, center: f.center,
-    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, className: f.classes || undefined,
+    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, variant: f.variant || undefined, className: f.classes || undefined,
   }, html(f.content)),
   grid: (f) => h(Grid, {
     layout: f.layout, columns: f.columns, minimumColumnWidth: f.minimumColumnWidth, gap: f.gap, alignItems: f.alignItems, center: f.center, dense: f.dense, minimumRowHeight: f.minimumRowHeight || undefined,
@@ -153,7 +153,7 @@ const RENDER = {
   // The trigger is a button with this label.
   tooltip: (f) => h(Tooltip, { content: f.content, side: f.side }, h('button', { type: 'button', className: 'btn-link' }, f.trigger)),
   popover: (f) => h(Popover, { label: f.label, side: f.side, content: html(f.content) }, h('button', { type: 'button', className: 'btn' }, f.trigger)),
-  alert: (f) => h(Alert, { tone: f.tone }, html(f.content)),
+  alert: (f) => h(Alert, { tone: f.tone, variant: f.variant || undefined }, html(f.content)),
   map: (f) => h(MapView, { apiKey: f.key || undefined, center: { lat: f.latitude, long: f.longitude }, zoom: f.zoom,
     marker: f.marker ? { title: f.title, link: f.link || undefined } : undefined, title: f.title, embed: f.embed || undefined,
     markers: f.markers, cluster: f.cluster }),

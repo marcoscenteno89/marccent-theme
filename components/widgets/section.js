@@ -29,12 +29,13 @@ import { Divider, dividerClasses } from './divider';
  * @param {Object} [props.dividerTop] - A shape on the top edge, in the band's color, reaching into the section above:
  *   Divider's props ({ shape: 'wave', size, motion, scroll, flip }). Needs a color, not an image.
  * @param {Object} [props.dividerBottom] - The same on the bottom edge, reaching into the section below.
+ * @param {string} [props.variant] - A variant's name (markup/variants.json): "ticket" gives it .variant-ticket.
  * @param {string} [props.className] - Extra classes on the band.
  */
 const Section = ({ as: Tag = 'section', width = 'wrap', verticalPadding = 'pad-y-section', gap, surface, mode, center, minimumHeight, image, imageAlt = '', shade = 50,
-  dividerTop, dividerBottom, className, children, ...rest }) => (
+  dividerTop, dividerBottom, variant, className, children, ...rest }) => (
   // A least height makes the band a one-cell grid, so its content box can center in it (not .grid: that brings columns).
-  <Tag {...rest} data-theme={mode || undefined} className={cx('wrap wrap-fluid', image ? 'stack' : surface, dividerClasses(dividerTop, dividerBottom), className)}
+  <Tag {...rest} data-theme={mode || undefined} className={cx('wrap wrap-fluid', image ? 'stack' : surface, dividerClasses(dividerTop, dividerBottom), variant && `variant-${variant}`, className)}
     style={minimumHeight ? { minHeight: minimumHeight, ...(!image && { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }) } : undefined}>
     {dividerTop?.shape && <Divider {...dividerTop} edge="top" page={!surface} />}
     {dividerBottom?.shape && <Divider {...dividerBottom} edge="bottom" page={!surface} />}
