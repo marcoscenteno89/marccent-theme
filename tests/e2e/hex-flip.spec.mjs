@@ -8,6 +8,15 @@ checkComponent("hexFlip");
 // The turn's computed matrix: m11 is cos(angle), so 1 faces the reader (rest) and -1 is half a turn (the back shows).
 const turnOf = (locator) => locator.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m11);
 
+// Tab from the start of the page until the flip has focus (bounded, so a missing flip fails instead of hanging).
+const tabTo = async (page, flip, limit = 400) => {
+  for (let presses = 0; presses < limit; presses++) {
+    if (await flip.evaluate((el) => el === document.activeElement)) return presses;
+    await page.keyboard.press('Tab');
+  }
+  return -1;
+};
+
 test.describe('hexFlip turns', () => {
   test('hover turns it to its back, and leaving turns it back', async ({ page }) => {
     await page.goto('/#hexFlip');
@@ -53,16 +62,29 @@ test.describe('hexFlip turns', () => {
     await expect(flip.locator('> :last-child')).toHaveText('Ava Hansen, Owner');
   });
 
-  test('keyboard focus turns it to its back', async ({ page }) => {
-    await page.goto('/#hexFlip');
-    const flip = page.locator('section[id="hexFlip"] .hover-flip-x').first();
-    await expect(flip).toBeVisible();
-    await expect(flip).toHaveAttribute('tabindex', '0');
+  // Keyboard focus is moved with the Tab key only (never script focus()), in light and dark, at the project widths and at 1936 px.
+  for (const colorScheme of ['light', 'dark']) {
+    for (const width of [375, 768, 1280, 1936]) {
+      test(`Tab-key focus turns it to its back, and Tab away turns it back (${colorScheme}, ${width} px)`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 1000 });
+        await page.emulateMedia({ colorScheme });
+        await page.goto('/#hexFlip');
+        const flip = page.locator('section[id="hexFlip"] .hover-flip-x').first();
+        await expect(flip).toBeVisible();
+        await expect(flip).toHaveAttribute('tabindex', '0');
+        await expect.poll(() => turnOf(flip)).toBeCloseTo(1, 2);
 
-    await flip.focus();
-    await expect(flip).toBeFocused();
-    await expect.poll(() => turnOf(flip)).toBeCloseTo(-1, 2);
-  });
+        const presses = await tabTo(page, flip);
+        expect(presses, 'Tab never reached the hexFlip').toBeGreaterThanOrEqual(0);
+        await expect(flip).toBeFocused();
+        await expect.poll(() => turnOf(flip)).toBeCloseTo(-1, 2);
+
+        await page.keyboard.press('Tab');
+        await expect(flip).not.toBeFocused();
+        await expect.poll(() => turnOf(flip)).toBeCloseTo(1, 2);
+      });
+    }
+  }
 
   // The rule is generic: an element that is not a honeycomb (no shape, no hexFlip markup) turns the same way.
   test('a non-hex element with hover-flip-x also turns to its back', async ({ page }) => {
