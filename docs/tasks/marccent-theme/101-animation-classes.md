@@ -1,99 +1,128 @@
-# Task 101: move the generic Orbit motion into CSS animation classes
+# Task 101: add generic motion classes to styles/base/animations.css
 Status: blocked
 Repo: marccent-theme
 Issue: marccent-theme#837
 Branch base: master
 Give to: Code in marccent-theme
-Blocked by: the 1.0 unfreeze (this is an after-1.0 item; do not start before 1.0 is released)
-Needs Marcos: the file name. Hub's recommendation: `styles/motion.css` with classes `motion-*` (see Notes). Hub posts a decision card; this task is updated to the answer before Code starts.
+Blocked by: the 1.0 unfreeze (after-1.0 item; do not start before 1.0 is released)
+Needs Marcos: none (the file is decided: the existing `styles/base/animations.css`, per Marcos's note on #837)
 
 ## Goal
 
-Generic motion lives in plain CSS classes that any element can take (`class="motion-spin"`), not in a component's
-own CSS. A class works on any element, with no `data-component` and no component markup. The component rules that
-hold the same keyframes now point to the generic class.
+Four plain CSS classes that any element can take (`class="motion-spin"`), defined in the one animations file the
+theme already has. A class has no `data-component` and needs no component markup. Nothing else changes: the component
+rules keep their keyframes and timing.
+
+## What already exists (checked on master, 2026-12-11)
+
+There is no `styles/animations.css`. The animations file is `styles/base/animations.css` (200 lines). It is imported
+by `styles/core.css` line 28 (`@import "./base/animations.css";`). It holds 15 `@keyframes`, all in one place, and
+the component rules that use them:
+
+| Keyframe | Line | Used by (line, same file unless noted) |
+|---|---|---|
+| `toast-in` | 35 | `.toast` (34), `.modal[open]::backdrop` (39) |
+| `modal-in` | 40 | `.modal[open]` (38) |
+| `drawer-in` | 44 | `.modal.drawer[open]` (42) |
+| `drawer-in-start` | 45 | `.modal.drawer[data-side="start"][open]` (43) |
+| `spinner-grow` | 50 | `.spinner` (49) |
+| `loader-spin` | 55 | `.loader-ring, .loader-orbit, .loader-spin` (53); `.loader-spin` timing (54) |
+| `loader-breathe` | 57 | `.loader-breathe` (56) |
+| `loader-dots` | 59 | `.loader-dots` (58) |
+| `loader-bars` | 66 | `.loader-bars` (65) |
+| `loader-pulse` | 74 | `.loader-pulse::before, ::after` (72) |
+| `loader-bar` | 76 | `.loader-bar` (75) |
+| `loader-flip` | 78 | `.loader-flip` (77) |
+| `divider-roll` | 172 | `.divider[data-motion="roll"]` (175), `[data-motion="tide"]` (176), `[data-motion="swell"]` (179) |
+| `divider-bob` | 173 | `.divider[data-motion="swell"]` (179) |
+| `divider-breathe` | 174 | `.divider[data-motion="breathe"]` (180) |
+
+Countdown (lines 80 to 100) has no keyframe; it is transitions and a `data-digit` layout. Parallax (line 167) is a
+`will-change` only: the script sets the value.
+
+Keyframes outside this file (not moved by this task): `gauge-fill` (styles/components/gauge.css:7), `marquee`
+(components/marquee.css:36), `float-in` (components/popover.css:29), `radar-grow` (components/radar.css:5),
+`aurora-drift` (styles/designs.css:102, and the design and theme copies), `kinetic-rise` (designs.css:307 and copies),
+`terminal-blink` (designs.css:619 and copies), `hover-glow-drift` (styles/hovers.css:383, already generic, owned by
+hovers.css).
 
 ## Files
 
-- Create `styles/motion.css` (the file name Marcos picks; see Needs Marcos). Import it in `styles/core.css` the same way
-  `hovers.css` is imported there (line 32: `@import "./hovers.css";`), on the line after it.
-- Edit `styles/base/animations.css`: move the keyframes listed below out of it, and point the component rules at the
-  new names.
+- Edit `styles/base/animations.css` only. Add one section (see Exact steps). No new file.
 - Edit `tests/e2e/animation.spec.mjs` (add checks) and `scripts/conformance.mjs` (add one check).
 - Edit `markup/cases.json` (add one case per new class, in the format the other cases use).
-- Do NOT touch `core/orbit.js`, `styles/components/orbit.css` or any file under `patterns/` (other repo).
+- Do NOT touch `core/orbit.js`, `styles/components/orbit.css`, or any file under `patterns/` (that is marccent-patterns).
 
 ## Exact steps
 
-1. Open `styles/base/animations.css`. Find each keyframe in the table below by its name and line. The line numbers are
-   from master on 2026-12-11; if they moved, search by name.
-2. For each row of the table, create the class in `styles/motion.css`: copy the keyframe under the new name
-   (`motion-spin`, and so on), and write one class rule that sets `animation` with the duration and easing given in the
-   table. Put one comment line above each class that says what it does.
-3. In `styles/base/animations.css`, change each component rule that used the old keyframe name so it uses the new name.
-   Keep the component's own timing (duration, delay, iteration) in the component rule. Delete the old `@keyframes`
-   only when nothing in the file uses it any more.
-4. Keep the reduced-motion rule in `styles/motion.css`: under `@media (prefers-reduced-motion: reduce)`, every
-   `motion-*` class gets `animation: none`. This is the same rule as hovers.css (moving parts stay still).
-5. Add one conformance check to `scripts/conformance.mjs`, next to the hovers check: every `motion-*` class is defined
-   in `styles/motion.css`, and that file has no selector that names a component (no `.btn`, no `[data-component]`,
-   no `.loader-`, no `.divider`, no `.toast`, no `.modal`).
+1. Open `styles/base/animations.css`. Find the `/* OFF SCREEN ... */` block and the `@media (prefers-reduced-motion: reduce)`
+   block at the end of the file. The new section goes between them.
+2. Add this section, with a header comment that says what it is:
+   `/* GENERIC MOTION: plain classes for any element, not tied to a component. Each one uses an existing keyframe from this file. */`
+3. Add the four classes. Each uses the keyframe that already exists in this file. Do not copy a keyframe; do not rename one.
+   - `.motion-fade { animation: toast-in var(--duration) linear; }`
+   - `.motion-spin { animation: loader-spin 1s linear infinite; }`
+   - `.motion-breathe { animation: loader-breathe 1.4s ease-in-out infinite; }`
+   - `.motion-bob { animation: divider-bob 5s ease-in-out infinite; }`
+   Check each line against the file before you write it. If a name or line has moved, search by name.
+4. In the existing reduced-motion block at the end of the file, add the four classes to the selector that stops motion:
+   `.motion-fade, .motion-spin, .motion-breathe, .motion-bob { animation: none; }`. This is the same rule as hovers.css
+   (moving parts stay still for visitors who ask for reduced motion).
+5. Add one conformance check to `scripts/conformance.mjs`, next to the hovers check: every `motion-*` class in `styles/`
+   is defined in `styles/base/animations.css` inside the GENERIC MOTION section, and that section has no selector that
+   names a component (no `.btn`, `.loader-*` except the keyframe names, `.divider`, `.toast`, `.modal`, `[data-component]`).
 6. Add one case per class to `markup/cases.json` (for example an element with `class="motion-spin"`), so the cases page
-   shows each one.
-7. Add to `tests/e2e/animation.spec.mjs`: for each class, the computed `animation-name` is the class's keyframe; with
+   shows each one moving.
+7. Add to `tests/e2e/animation.spec.mjs`: for each class, the computed `animation-name` equals its keyframe name; with
    reduced motion emulated, `animation-name` is `none`.
 
-## Candidates (the generic ones, with where they are today)
+## Candidates
 
-All line numbers are in `styles/base/animations.css`.
+The four classes are the only generic ones in this task. Each one's source is in the table above:
 
-| New class | Moves this keyframe (line) | Used today by (line) | What it does |
-|---|---|---|---|
-| `.motion-fade` | `toast-in` (35) | `.toast` (34), `.modal[open]::backdrop` (39) | Fades in from opacity 0 |
-| `.motion-spin` | `loader-spin` (55) | `.loader-ring, .loader-orbit, .loader-spin` (53) | Turns one full turn (`rotate: 1turn`), linear, infinite. Timing: 1s |
-| `.motion-breathe` | `loader-breathe` (57) | `.loader-breathe` (56) | Shrinks to scale .6 and dims to opacity .4 at the middle, then back. Timing: 1.4s ease-in-out, infinite |
-| `.motion-bob` | `divider-bob` (173) | `.divider[data-motion="swell"]` (179) | Moves down 10% and back (`translateY(10%)` at 50%). Timing: 5s ease-in-out, infinite |
+| Class | Keyframe (line) | What it does |
+|---|---|---|
+| `.motion-fade` | `toast-in` (35) | Fades in from opacity 0 |
+| `.motion-spin` | `loader-spin` (55) | Turns one full turn, linear, infinite (1s) |
+| `.motion-breathe` | `loader-breathe` (57) | Scales to .6 and dims to .4 at the middle, then back (1.4s) |
+| `.motion-bob` | `divider-bob` (173) | Moves down 10% and back (5s) |
 
-Each row: the component keeps its own timing and the rest of its rule. The generic class gets only the keyframe and one
-default timing.
+The component rules keep their own names, timing and rest of their rule. Nothing is renamed.
 
-## Stays out (do not move)
+## Stays out (do not add)
 
-- JS-driven motion: the Orbit's continuous turn in `core/orbit.js` (lines 111 to 125, Web Animations API, `period`).
-  The part of the turn that keeps the item faces upright is JS. Leave it. It is the freeze-exception work (PRODUCT-LINE.md
-  section 3, exception b), not this task.
-- Component-specific keyframes: `spinner-grow` (50), `loader-dots`, `loader-bars`, `loader-pulse`, `loader-bar`,
-  `loader-flip`, `modal-in`, `drawer-in`, `drawer-in-start`, `divider-roll`, `divider-breathe`, the countdown (lines 80
-  to 100). They name one component's look.
-- `.countdown > i` transition (line 97): one component.
-- The caret rotate transition in `styles/base/base.css` (line 139): one component.
-- The atom glow (a `box-shadow` set inline in `patterns/atom.html`). That file is in marccent-patterns, not this repo.
-  Do not touch it here.
+- JS-driven motion: the Orbit turn in `core/orbit.js` (lines 111 to 125, Web Animations API, `period`). It is the
+  freeze-exception work (PRODUCT-LINE.md section 3, exception b), not this task.
+- Component keyframes: `modal-in`, `drawer-in`, `drawer-in-start`, `spinner-grow`, `loader-dots`, `loader-bars`,
+  `loader-pulse`, `loader-bar`, `loader-flip`, `divider-roll`, `divider-breathe`. Each names one component's look.
+- Keyframes in other files (listed above).
+- `.countdown > i` transition (line 97) and the caret transition in `styles/base/base.css` (line 139).
+- The atom glow (`box-shadow` set inline in `patterns/atom.html`, marccent-patterns).
 
 ## Checks
 
 - `npm run build` passes.
-- `npm run cases` shows each new class on the cases page with motion.
-- `npm test` passes (conformance included, with the new check).
-- Playwright (`npm run e2e -- --trace off`): the new checks pass; `tests/e2e/animation.spec.mjs` existing checks still pass.
+- `npm run cases` shows each new class moving on the cases page.
+- `npm test` passes, conformance included, with the new check.
+- Playwright (`npm run e2e -- --trace off`): the new checks pass and the existing `tests/e2e/animation.spec.mjs` checks still pass.
 
 ## Done when
 
-- `styles/motion.css` exists and holds the four classes above.
-- Each of the four keyframes is removed from `styles/base/animations.css` (or still used there, with a reason in the PR).
+- `styles/base/animations.css` has the GENERIC MOTION section with the four classes, and the reduced-motion selector includes them.
+- No keyframe was renamed or removed. The component rules are unchanged.
 - The conformance check and the e2e checks are in place and pass.
-- The PR says `Refs #837` (not Closes: the issue is closed when 1.0 is released, after the unfreeze).
+- The PR says `Refs #837` (not Closes: #837 closes at the 1.0 release).
 - Anything else you notice goes in your PR reply, not in this change.
 
 ## Notes
 
-- Why the file: `styles/hovers.css` is the precedent for a utility family (PRODUCT-LINE.md section 4, rule 12). A
-  keyframe in `styles/base/animations.css` is the precedent for a component's motion (docs/todo/after-1-0-loading-styles.md,
-  line 42). Both rules exist. The file name is Marcos's choice; see Needs Marcos.
-- Why `motion-*` prefix: a new utility family needs its own class prefix (rule 12: `hover-` for hovers). `motion-` is
-  unused today. Check with `grep -rn "motion-" styles components` before you start; if it is taken, stop and report.
-- The name does not block the after-1.0 scroll animations (docs/todo/after-1-0-utilities.md, section B). Those can
-  join `motion.css` later with a `motion-` class each.
-- Later: a better solution than plain classes (Marcos, 2026-12-11: "maybe later we can come up with a better solution").
-  The idea is a setting per group, as the fonts have one. Not part of this task.
-- No new feature here. Only the move and the classes above. Nothing in components changes except the keyframe name.
+- Why one file: `styles/base/animations.css` is the file the theme already uses for motion, and `core.css` already imports it.
+  A second animations file would duplicate it. Marcos chose this on #837.
+- Why the `motion-` prefix: a new family needs its own class prefix (PRODUCT-LINE.md section 4, rule 12, as `hover-` for hovers).
+  Check with `git grep -n "motion-" styles components` before you start. If the prefix is taken, stop and report.
+- Why keyframes are not renamed: renaming would touch every component rule that uses them, which is a bigger change than
+  this task. The later "better solution" (Marcos, 2026-12-11: "maybe later we can come up with a better solution") can
+  rename them.
+- After-1.0 scroll animations (docs/todo/after-1-0-utilities.md, section B) would add their own `motion-` classes in the
+  same section.
+- Later idea (Marcos): a setting per group, as the fonts have one. Not part of this task.
