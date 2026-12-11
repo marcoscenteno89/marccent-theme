@@ -2,6 +2,8 @@
 Status: blocked
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only, no React in the theme)
+Blocked by: task 073 (scripts/markup.mjs without React) merged first, and the vanilla tasks listed in item 4 below, each merged first
+Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
 
