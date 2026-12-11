@@ -1,4 +1,4 @@
-# Task 101: add generic motion classes to styles/base/animations.css
+# Task 106: add generic motion classes to styles/base/animations.css
 Status: blocked
 Repo: marccent-theme
 Issue: marccent-theme#837
