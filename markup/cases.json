@@ -128,7 +128,7 @@
         "image": "",
         "imageAlt": "",
         "shade": 50,
-        "classes": "hero",
+        "classes": "",
         "content": "<p>Inside</p>"
       }
     },
@@ -205,7 +205,7 @@
         "gap": "gap-sm",
         "alignItems": "",
         "center": true,
-        "classes": "tags",
+        "classes": "",
         "content": "<p>Inside</p><p>Inside</p>"
       }
     },
@@ -261,7 +261,7 @@
         "gap": "gap-0",
         "hover": "hover-holographic",
         "center": true,
-        "classes": "price",
+        "classes": "",
         "content": "<p>Inside</p>"
       }
     },

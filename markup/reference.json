@@ -139,10 +139,10 @@
         "image": "",
         "imageAlt": "",
         "shade": 50,
-        "classes": "hero",
+        "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<section data-theme=\"dark\" class=\"wrap wrap-fluid bg-primary-darker hero\"><div class=\"wrap wrap-sm pad-y grid cols-1 gap-sm text-center justify-center\"><p>Inside</p></div></section>"
+      "html": "<section data-theme=\"dark\" class=\"wrap wrap-fluid bg-primary-darker\"><div class=\"wrap wrap-sm pad-y grid cols-1 gap-sm text-center justify-center\"><p>Inside</p></div></section>"
     },
     {
       "case": "a least height",
@@ -221,10 +221,10 @@
         "gap": "gap-sm",
         "alignItems": "",
         "center": true,
-        "classes": "tags",
+        "classes": "",
         "content": "<p>Inside</p><p>Inside</p>"
       },
-      "html": "<div class=\"row-wrap gap-sm cols-center justify-center text-center tags\"><p>Inside</p><p>Inside</p></div>"
+      "html": "<div class=\"row-wrap gap-sm cols-center justify-center text-center\"><p>Inside</p><p>Inside</p></div>"
     },
     {
       "case": "an uneven layout",
@@ -281,10 +281,10 @@
         "gap": "gap-0",
         "hover": "hover-holographic",
         "center": true,
-        "classes": "price",
+        "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<article class=\"bg-secondary pad-lg grid cols-1 content-start gap-0 hover-holographic text-center justify-center price\"><p>Inside</p></article>"
+      "html": "<article class=\"bg-secondary pad-lg grid cols-1 content-start gap-0 hover-holographic text-center justify-center\"><p>Inside</p></article>"
     },
     {
       "case": "the ticket variant",
