@@ -12,8 +12,8 @@ Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-L
 | SEO | [seo.md](seo.md) | Full | Topics per page, URLs, titles, descriptions, indexing controls, structured data, measurement |
 | QA | [qa.md](qa.md) | Full | Testing: widths, keyboard, axe, console, links, private content, speed, pre-launch checks, reports |
 | Devops | [devops.md](devops.md) | Full | Theme releases and tags (docs/RELEASES.md); domain, DNS, mail, TLS, hosting, backups, uptime, launch day |
-| Business admin and go-to-market | [business-admin.md](business-admin.md) | Being written by another thread | Company admin (contracts, payments, invoicing, tax), the offer and pricing, client intake, sales and referral channels |
-| Marketing | [marketing.md](marketing.md) | Stub | Finding and keeping clients; local listings; partner and referral channels. Overlaps business-admin; see "Open decisions" |
+| Business admin | [business-admin.md](business-admin.md) | Full (draft PR) | Company admin (contracts, payments, invoicing, tax), the offer and pricing, client intake, sales and referral channels |
+| Marketing (go-to-market) | [marketing.md](marketing.md) | Full (draft PR) | Positioning, niches, offers, channels, lead flow, outreach, referral partners, case studies, listings, 90-day plan |
 | Designer | [designer.md](designer.md) | Stub | Choosing a style from the theme's tokens; layout and review against the widths |
 | Content writer | [content-writer.md](content-writer.md) | Stub | Copy, headings, alt text, and the words the SEO role gives |
 
@@ -62,7 +62,7 @@ The full plan is [../processes/new-site-launch.md](../processes/new-site-launch.
 ## Open decisions (Marcos)
 
 - **Hosting.** Open since 2026-11-09. The business plan recommends one VPS running the `wp` Docker stack behind Cloudflare. That is a recommendation, not a decision. Until Marcos decides, a site row in SITES.md has no host, and Devops stops there.
-- **Marketing vs business-admin.** `marketing.md` is a stub and the business-admin file covers the same go-to-market ground. Recommendation: fold marketing into business-admin and keep one file. Marcos decides. Give to: Marcos.
+- **Marketing vs business-admin.** Both files are now written. `marketing.md` covers selling (niches, channels, outreach, partners); `business-admin.md` covers the contract, prices, billing and records. The two overlap on prices and the partner terms. Recommendation: keep two files, with prices owned only by business-admin. Marcos decides. Give to: Marcos.
 - **Role names.** "business-admin" is a working name. Marcos can rename it.
 
 ## Relation to existing docs
