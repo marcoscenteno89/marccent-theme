@@ -27,6 +27,7 @@ import { connectPager, setupSliderPager } from './slider-pager';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { dataTable } from './data-table';
+import { setupAnimPlayer } from './anim-player';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -217,6 +218,9 @@ define('stopwatch', setupStopwatch);
 
 // Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
 // once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
+// AnimPlayer (visuals/animations.js): the picked animation on the stage (core/anim-player.js).
+define('anim-player', setupAnimPlayer);
+
 define('blur', (svg) => {
   const blur = svg.querySelector('feGaussianBlur');
   if (!blur) return;
