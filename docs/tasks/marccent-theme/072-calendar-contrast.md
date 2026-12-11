@@ -1,5 +1,5 @@
 # Task 072: the calendar fails axe color-contrast on master (e2e red)
-Status: open
+Status: done (fixed by PR #752, merged as 04de17a; closed issue #732)
 Priority: high (core, a bug that makes master's e2e check red)
 Repo: marccent-theme
 Issue: #732
