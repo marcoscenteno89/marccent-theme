@@ -32,7 +32,8 @@ which still said 012 was open. Task 012 is done (PR #268, merge f6262fe).
 | 10 | 028 | open | TagInput (#264). New 2026-12-06. Run after 027 (both add a `define()` line). |
 | 11 | 029 | blocked until PR #381 and PR #482 merge | Layout (#265). New 2026-12-06. |
 | 11b | 030 | open (prefer after 020; rebase if not merged) | Leftovers with Needs migration: yes: gauge, radar, code-tabs, contact, date-time, pagination |
-| 12 | 021 | blocked until 010 to 020, 027 to 029 | Delete React from the theme. Closes #221. Includes lib/ helpers (#266). |
+| 11c | 073 | open, before 021 | scripts/markup.mjs without React (the only React the build still needs). |
+| 12 | 021 | blocked until 073 and 010 to 020, 027 to 029 | Delete React from the theme. Closes #221. Includes lib/ helpers (#266). |
 | 13 | 022 | blocked until 021 | APG keyboard tests (radialMenu, tagInput) |
 | queued | 003, 007, 008, 009 | blocked | Behind the migration (Marcos, 2026-12-01). Not vanilla work. |
 

@@ -37,6 +37,15 @@ Give Marcos this exact starting command, when he needs one:
 
 > check docs. Start at https://github.com/marcoscenteno89/marccent-theme/blob/master/docs/handoffs/chrome.md and follow its "Check docs" section.
 
+## Runner handoffs (Marcos, 2026-12-10)
+
+Some checks come to you inside one self-contained task from the local runner, not as a file. Do only the browser step that is yours, and only when it needs a login (WordPress admin, Django admin, anything behind auth). The runner does the rest: no-login pages are checked with Playwright, not with you.
+
+- Read the task's browser step. If it says Playwright, do not take it: say so in your report and stop there.
+- If it says Claude in Chrome, run its steps in order, under the same rules as every Chrome task above. Check each one against its PASS and FAIL text.
+- Report in the same format as the rest of this file: one line per check, `PASS`, `FAIL` or `UNCLEAR`, with the URL and what was on screen, and the head SHA the task names.
+- Never change code, files or settings. Never put a password or token in a report.
+
 ## Who is who (instance names)
 
 - **Hub** = the coordinator, in the Marccent project chat on claude.ai. It tracks work and writes no code.

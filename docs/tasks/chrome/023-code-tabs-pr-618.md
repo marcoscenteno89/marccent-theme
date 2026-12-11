@@ -1,5 +1,5 @@
 # Task 023: Chrome check of PR #618 (code tabs with a plain-JS onChange (task 030.2, #611)) on head 0692ed4ca990bbda6ca859609cd75959940c51cc
-Status: open
+Status: blocked (superseded by task 031: PR #618 head moved to 9fc4e89; do not run this task)
 Repo: marccent-theme
 Issue: #611 (PR #618 closes it)
 Install: the cases server from head commit 0692ed4ca990bbda6ca859609cd75959940c51cc (PR #618, branch agentq/issue-611). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk618 0692ed4ca990bbda6ca859609cd75959940c51cc && cd ~/app/wt/chk618 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
