@@ -29,7 +29,7 @@ const Radar = ({ axes = [], maximum = 100, label, className }) => {
   const n = axes.length;
   const said = axes.map((a) => `${a.label} ${a.value}`).join(', ');
   return (
-    <svg data-component="radar" className={cx('radar', className)} viewBox="-12 -6 124 112" role="img"
+    <svg data-component="radar" className={cx('radar', className)} viewBox="-24 -6 148 112" role="img"
       aria-label={label ? `${label}: ${said}` : said}>
       {[ 1, .75, .5, .25 ].map((f) => <polygon key={f} className="radar-web" points={points(Array(n).fill(R * f), n)} />)}
       {axes.map((a, i) => { const [ x, y ] = point(R, i, n); return <line key={i} className="radar-web" x1="50" y1="50" x2={x} y2={y} />; })}
