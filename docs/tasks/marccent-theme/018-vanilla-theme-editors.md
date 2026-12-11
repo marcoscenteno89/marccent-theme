@@ -1,6 +1,8 @@
 # Task 018: the theme editors in vanilla JS (core/), all their child components
 Status note (2026-12-07): split into smaller issues (approved by Marcos on #313); subtasks 018b to 018d start now from master, in parallel with PR #306, and rebase on #306 once it merges (decision on #448). designs.js (DesignCards and DesignSelect) is in scope (decision on #456).
 Status: open
+Blocked by: task 065 (#472 merged to master first, via #728). Subtasks 018b to 018d wait on the issue-set decision below.
+Needs Marcos: which of #445/#451, #452/#446 and #453/#447 stays open (018b to 018d depend on it)
 Dependency: Prefer after tasks 014 (PR #489) and 016. If either is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #313 (task issue), under #336 and #221 (subtasks #446, #447, #449, #451, #453, #454, #455, #456, #457)
