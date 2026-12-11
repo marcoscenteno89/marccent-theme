@@ -1,0 +1,57 @@
+# Support matrix (PROPOSAL, 2026-12-11)
+
+**Summary:** This file lists what Marccent declares it supports (Node, WordPress, PHP, browsers, screen widths), where each value is written down, and whether a check runs it. Exit criterion 13 in `docs/proposals/1.0-exit-criteria.md` asks for this matrix, with CI running it.
+
+Status: proposal by Hub, for Marcos. It is a rule once merged, so it takes effect only when Marcos OKs this PR (AGENTS.md, merge gate item 6). Every value in Part 1 was read from the file named in its row on 2026-12-11. Nothing in Part 1 is a promise yet: Part 2 holds the choices Marcos must make.
+
+## Part 1: What the repo declares now
+
+| Area | Declared value | Where it is written | Run by | Checked in this repo? |
+|---|---|---|---|---|
+| Node.js | 22 | `.github/workflows/ci.yml`, `actions/setup-node` with `node-version: 22` (both jobs) | CI `check` and `e2e` jobs | Yes |
+| npm packages | Locked by `package-lock.json` | repo root; CI uses `npm ci` | CI | Yes |
+| Node engine field | None | `package.json` has no `engines` field | n/a | Yes (absent) |
+| Playwright | `@playwright/test` 1.65.1 | `package.json` `devDependencies` | CI `e2e` job (`npm run e2e`) | Yes |
+| axe accessibility engine | `@axe-core/playwright` 4.14.1 | `package.json` `devDependencies` | Playwright tests | Yes |
+| Browser in automated tests | Chromium only | `playwright.config.mjs` (`browserName: 'chromium'`); CI installs `chromium` only | CI `e2e` job | Yes |
+| Screen widths | 375 × 812 (phone), 768 × 1024 (tablet), 1280 × 800 (desktop) | `playwright.config.mjs` `projects` | Every e2e test runs at all three | Yes |
+| Server for tests | `npm run cases` on port 4173 | `playwright.config.mjs` `webServer` | CI `e2e` job | Yes |
+| WordPress | 6.9 | `docs/TESTING.md` section 3b: the private-field test runs on WordPress 6.9 | CI of marccent-content (the `private-where` job), not this repo | No: this repo has no WordPress test |
+| PHP | 8.0 and 8.3 (lint job) | `docs/tasks/marccent-content/002-ci-private-field-tests.md` says the existing lint job runs these | CI of marccent-content | No: the workflow file is not in this repo, so this is taken from a task text |
+| React (optional peer) | React 18 or 19 | `package.json` `peerDependencies` (optional) | none in CI | Yes. This goes away with the vanilla JS migration (`docs/VANILLA-MIGRATION.md`) |
+| Marccent Blocks (WP plugin) | Pinned at a theme tag | `docs/RELEASES.md` "What a dependent does" | `npm run status` | Partly: the WordPress plugin header is in marccent-blocks, not here |
+
+**Declared but not checked by any test in this repo:** WordPress version range, PHP version range, the browsers Firefox and Safari, and every host's PHP and WordPress versions (`docs/SITE-BUILD.md` section 11 says a site's host must match its plugin headers).
+
+## Part 2: Decisions for Marcos
+
+Each question has a recommended answer. Until Marcos decides, the matrix is "not declared", and no page or doc may claim the support.
+
+**Q1. Which browsers does Marccent promise?**
+- A. Chromium only, and say so: "tested in Chromium" (matches today).
+- B. Add Firefox and WebKit (the Safari engine) to the Playwright run, then promise the current release of Chrome, Edge, Firefox and Safari. Code task in marccent-theme. **Recommended:** exit criterion 13 says CI runs the matrix, and only B makes that true.
+- C. Promise no browser list yet.
+
+**Q2. Which WordPress versions does Marccent promise?**
+- A. 6.9 only: the version CI runs today.
+- B. The lowest version the plugin headers say (to be read from marccent-blocks, marccent-content and marccent-wp), and 6.9. CI runs both. **Recommended:** it tests the floor and the version we run.
+- C. Wait for WordPress 7.1 before deciding. The hosting plan links its requirements (`docs/plans/hosting-options.md`). Not recommended: it leaves the matrix empty for longer.
+
+**Q3. Which PHP versions does Marccent promise?**
+- A. 8.0 to 8.3, as the lint job runs them today. **Recommended:** it matches CI and needs no new job.
+- B. 8.3 only, raising the floor. Needs the plugin headers to change too.
+- C. No PHP version until the plugin headers are read. Not recommended.
+
+**Q4. Does `package.json` declare Node 22?**
+- A. Add `"engines": { "node": ">=22" }`. Code task. **Recommended:** the declaration matches CI, and an install on an older Node fails early.
+- B. Leave it out, and keep Node 22 only in CI.
+
+**Q5. Which WordPress host is used for a site?** This is open (`docs/plans/hosting-options.md`). Each host's PHP and WordPress versions must match the plugin headers (`docs/SITE-BUILD.md` section 11). Decide the host before any site moves past the freeze. Owner: devops.
+
+## Who keeps this file true
+
+- **Owner:** devops (`docs/roles/devops.md`) for the release and CI part. Developer (`docs/roles/developer.md`) for the plugin headers.
+- **Check:** when any value in Part 1 changes (a CI file, `package.json`, `playwright.config.mjs`, a plugin header), the same PR updates its row. Hub checks this at merge (AGENTS.md, merge gate item 2).
+- **Not yet built:** a CI step that prints this table from the files. Until then, the check is a human read of the rows above.
+
+Related: `docs/TESTING.md` (the commands and the widths), `docs/RELEASES.md` (the tags that consumers pin).
