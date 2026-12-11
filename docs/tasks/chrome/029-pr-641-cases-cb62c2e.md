@@ -1,5 +1,5 @@
 # Task 029: Vanilla twins: gauge, radar, pagination, contact, date-time (PR #641)
-Status: open
+Status: superseded by docs/tasks/marccent-theme/080-browser-check-pr-641.md (queue run, Playwright)
 Repo: marccent-theme
 Issue: marccent-theme#607 (PR #641 is part of it)
 Install: the cases server from head commit cb62c2ea9fc8b57062b1394c4517b58aad20fe63 (PR #641, branch claude/030-vanilla-leftovers)

@@ -1,5 +1,5 @@
 # Task 045: Check the calendar contrast fix (PR #752) on master
-Status: open
+Status: superseded by docs/tasks/marccent-theme/096-browser-check-calendar-master.md (queue run, Playwright)
 Repo: marccent-theme
 Issue: marcoscenteno89/marccent-theme#732
 Install: none needed

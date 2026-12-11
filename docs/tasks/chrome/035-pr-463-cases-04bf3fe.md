@@ -1,5 +1,5 @@
 # Task 035: Variant setting on Section and Alert (PR #463)
-Status: open
+Status: superseded by docs/tasks/marccent-theme/086-browser-check-pr-463.md (queue run, Playwright)
 Repo: marccent-theme
 Issue: marccent-theme#396
 Install: the cases server from head commit 04bf3fe3f737cc668fdee9769b170dcd822b68da (PR #463, branch agentq/issue-396)
