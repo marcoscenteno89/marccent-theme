@@ -1,5 +1,5 @@
 # Task 041: PaletteCards case (PR #427)
-Status: open
+Status: superseded by docs/tasks/marccent-theme/092-browser-check-pr-427.md (queue run, Playwright)
 Repo: marccent-theme
 Issue: marccent-theme#215
 Install: the cases server from head commit dd3ab6ad751dbcb9fc99208cbac5a2ecdb9685d5 (PR #427, branch agentq/issue-215)

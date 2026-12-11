@@ -1,5 +1,5 @@
 # Task 043: Theme toggles cases (PR #429)
-Status: open
+Status: superseded by docs/tasks/marccent-theme/094-browser-check-pr-429.md (queue run, Playwright)
 Repo: marccent-theme
 Issue: marccent-theme#217
 Install: the cases server from head commit ad1ec46dd9fdbc5b74a73e061778cbf385eaf2ef (PR #429, branch agentq/issue-217)
