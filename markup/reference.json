@@ -1989,5 +1989,79 @@
       },
       "html": "<div data-component=\"anim-player\" data-active=\"0\" class=\"grid cols-1 gap-sm\"><article class=\"bg border round shadow overflow-hidden stack\" style=\"aspect-ratio:16 / 9\"><div data-component=\"animation\" data-name=\"blob\" role=\"img\" aria-label=\"Blob animation\" class=\"w-100 h-100\"></div><div class=\"overlay overlay-sm\"></div><div class=\"grid cols-1 gap-sm pad self-end\" style=\"color:var(--light)\"><small class=\"text-uppercase fw-bold tracking-wide opacity-75\">Now playing · 1 / 3</small><h3 class=\"display-sm\" style=\"margin:0\">Blob</h3><p style=\"margin:0\">Gradient shapes that merge and split</p></div></article><div class=\"grid cols-1 gap-sm\"><div class=\"bg border round grid cols-1 gap-0 overflow-hidden hover-holographic shadow-lg\" style=\"border-color:var(--primary)\"><div data-component=\"animation\" data-name=\"blob\" data-frame-rate=\"20\" class=\"border-bottom\" style=\"height:160px\"></div><div class=\"header pad\"><div class=\"grid cols-1 gap-0\"><span class=\"fw-bold\">Blob</span><span class=\"fs-sm opacity-75 text-truncate\">Gradient shapes that merge and split</span></div><button data-component=\"button\" data-name=\"play\" type=\"button\" aria-pressed=\"true\" class=\"gradient\">Play</button></div></div><div class=\"bg border round grid cols-1 gap-0 overflow-hidden hover-holographic shadow\"><div data-component=\"animation\" data-name=\"wave\" data-frame-rate=\"20\" class=\"border-bottom\" style=\"height:160px\"></div><div class=\"header pad\"><div class=\"grid cols-1 gap-0\"><span class=\"fw-bold\">Wave</span><span class=\"fs-sm opacity-75 text-truncate\">Layered waves rolling across</span></div><button data-component=\"button\" data-name=\"play\" type=\"button\" aria-pressed=\"false\" class=\"outline-primary\">Play</button></div></div><div class=\"bg border round grid cols-1 gap-0 overflow-hidden hover-holographic shadow\"><div data-component=\"animation\" data-name=\"snow\" data-frame-rate=\"20\" class=\"border-bottom\" style=\"height:160px\"></div><div class=\"header pad\"><div class=\"grid cols-1 gap-0\"><span class=\"fw-bold\">Snow</span><span class=\"fs-sm opacity-75 text-truncate\">Flakes falling at three depths</span></div><button data-component=\"button\" data-name=\"play\" type=\"button\" aria-pressed=\"false\" class=\"outline-primary\">Play</button></div></div></div></div>"
     }
+  ],
+  "canvas": [
+    {
+      "case": "three layers at default positions",
+      "fields": {
+        "layers": [
+          {
+            "content": "<span class=\"h4\">Back</span>"
+          },
+          {
+            "content": "<span class=\"h4\">Middle</span>"
+          },
+          {
+            "content": "<span class=\"h4\">Front</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:16 / 9\"><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Back</span></div><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Middle</span></div><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Front</span></div></div>"
+    },
+    {
+      "case": "two layers in opposite corners",
+      "fields": {
+        "label": "Corners",
+        "layers": [
+          {
+            "x": 0,
+            "y": 0,
+            "content": "<span class=\"h4\">Top left</span>"
+          },
+          {
+            "x": 100,
+            "y": 100,
+            "content": "<span class=\"h4\">Bottom right</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:16 / 9\" role=\"group\" aria-label=\"Corners\"><div class=\"canvas-item\" style=\"--x:0;--y:0\"><span class=\"h4\">Top left</span></div><div class=\"canvas-item\" style=\"--x:100;--y:100\"><span class=\"h4\">Bottom right</span></div></div>"
+    },
+    {
+      "case": "square",
+      "fields": {
+        "ratio": "square",
+        "layers": [
+          {
+            "content": "<span class=\"h4\">Square</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:1 / 1\"><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Square</span></div></div>"
+    },
+    {
+      "case": "wide",
+      "fields": {
+        "ratio": "wide",
+        "layers": [
+          {
+            "content": "<span class=\"h4\">Wide</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:16 / 9\"><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Wide</span></div></div>"
+    },
+    {
+      "case": "tall",
+      "fields": {
+        "ratio": "tall",
+        "layers": [
+          {
+            "content": "<span class=\"h4\">Tall</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:4 / 5\"><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Tall</span></div></div>"
+    }
   ]
 }

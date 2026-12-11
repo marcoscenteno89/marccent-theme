@@ -1786,5 +1786,12 @@
         "active": 0
       }
     }
+  ],
+  "canvas": [
+    { "case": "three layers at default positions", "fields": { "layers": [ { "content": "<span class=\"h4\">Back</span>" }, { "content": "<span class=\"h4\">Middle</span>" }, { "content": "<span class=\"h4\">Front</span>" } ] } },
+    { "case": "two layers in opposite corners", "fields": { "label": "Corners", "layers": [ { "x": 0, "y": 0, "content": "<span class=\"h4\">Top left</span>" }, { "x": 100, "y": 100, "content": "<span class=\"h4\">Bottom right</span>" } ] } },
+    { "case": "square", "fields": { "ratio": "square", "layers": [ { "content": "<span class=\"h4\">Square</span>" } ] } },
+    { "case": "wide", "fields": { "ratio": "wide", "layers": [ { "content": "<span class=\"h4\">Wide</span>" } ] } },
+    { "case": "tall", "fields": { "ratio": "tall", "layers": [ { "content": "<span class=\"h4\">Tall</span>" } ] } }
   ]
 }

@@ -110,6 +110,9 @@ const ids = (markup) => {
 // React 19 hoists a preload link for each eager image ahead of the markup: React's, not the component's.
 const PRELOADS = /<link rel="preload" as="image"[^>]*>/g;
 
+// The canvas's ratio tokens (settings.json: Canvas.ratio), as the --canvas-ratio value.
+const CANVAS_RATIO = { square: '1 / 1', wide: '16 / 9', tall: '4 / 5' };
+
 // Each component's fields (cases.json) as its props.
 const RENDER = {
   button: (f) => h(Button, {
@@ -231,6 +234,11 @@ const RENDER = {
   dataTable: (f) => h(DataTable, { columns: f.columns, rows: f.rows, label: f.label, pageSize: f.pageSize, search: f.search }),
   marquee: (f) => h(Marquee, { duration: f.duration, reverse: f.reverse, label: f.label || undefined, className: f.classes || undefined }, html(f.content)),
   divider: (f) => h(Divider, { shape: f.shape, edge: f.edge, size: f.size, motion: f.motion || undefined, scroll: f.scroll || undefined, flip: f.flip }),
+  // The canvas (settings.json: Canvas, CanvasItem): no React component, the markup is the contract. Each layer is placed by
+  // its x and y (percent, default 50: its centre); the ratio is the canvas's --canvas-ratio (default wide, 16 / 9).
+  canvas: (f) => h('div', { className: 'canvas', 'data-component': 'canvas', style: { '--canvas-ratio': CANVAS_RATIO[f.ratio ?? 'wide'] },
+    role: f.label ? 'group' : undefined, 'aria-label': f.label || undefined },
+    f.layers.map((layer, i) => h('div', { key: i, className: 'canvas-item', style: { '--x': layer.x ?? 50, '--y': layer.y ?? 50 } }, html(layer.content)))),
   dock: (f) => h(Dock, { label: f.label }, f.items.map((item) => h(DockItem, { key: item.label, ...item }))),
   // The nav widget (components/widgets/nav.js) as a site's nav: a Dock, the one of its widgets that is a row of links.
   nav: (f) => h(Dock, { label: f.label }, f.items.map((item) => h(DockItem, { key: item.label, ...item }))),
