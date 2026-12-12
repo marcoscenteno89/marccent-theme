@@ -18,7 +18,7 @@ Add the content slot to Orbit items as `docs/specs/scene.md` section 7 says, usi
 5. Cases: one Orbit with a scene (from task 101 once merged; if it is not merged yet, use a plain component and say so in the PR body) in one item.
 6. Tests: `tests/e2e/orbit.spec.mjs` keeps all its existing tests passing. Add: an outer Orbit's selector finds only its own faces when an item holds another Orbit.
 7. Run `npm test`; record the output. Do not commit `dist/`.
-8. Commit on `claude/102-orbit-content-slot`, push, open the PR with `Closes #820` and `Closes #341` in the body, and say in the body that #341's nesting special case is dropped. Stop at the PR.
+8. Commit on `claude/102-orbit-content-slot`, push, open the PR with `Closes #820` and `Refs #341` in the body (#341 is already closed; `Closes` would do nothing), and say in the body that #341's nesting special case is dropped. Stop at the PR.
 
 ## Pass when
 `npm test` exits 0; `tests/e2e/orbit.spec.mjs` passes at 375, 768 and 1280 px in both schemes (the file has 48 tests today; all 48 must still pass).
