@@ -4,7 +4,7 @@ Repo: marccent-theme
 Issue: to be created by Hub for this task (label project: marccent-theme, feature, code, needs-input; no assignee)
 Branch base: master
 Blocked by: #819 (task 101, the scene core)
-Needs Marcos: the unit for `top`, `bottom`, `left`, `right`, `width` and `height` (% of the scene, or CSS lengths). Placement and the rule 5 and 9 exception are decided (scene.md D6, 2026-12-12). Do not start until the unit is answered.
+Needs Marcos: the unit card is open. Recommended and written in scene.md D6 as a mix: each of the six settings is a CSS length from an allow-list (`%`, `px`, `rem`, `em`, `vw`, `vh`, `cqi`, `cqb`), with `%` the editor default. Pending Marcos's tap; if he picks the other option, rewrite this file first.
 Give to: Code in marccent-theme
 
 ## Why
@@ -15,7 +15,7 @@ A SceneItem takes these settings, and the scene places it with them. Stacking fo
 
 ## Steps (after the three answers above)
 1. Read docs/specs/scene.md sections 2 to 5, D1, D5, D6 and D7 (D5 is superseded for scene children by D6), docs/PRODUCT-LINE.md section 4 rules 5 and 9, and the exception text Marcos approved.
-2. In `markup/settings.json`, SceneItem gets the settings named in the six box settings (edges and size, D6): `top`, `bottom`, `left`, `right`, `width`, `height`. Each: type number, unset by default, sanitize number, about "its place or size in the scene, in the unit Marcos chose". Edges (`top`, `bottom`, `left`, `right`) place the child; none set means the centre. Version 1 stays (the entry is new in this round, not released).
+2. In `markup/settings.json`, SceneItem gets the settings named in the six box settings (edges and size, D6): `top`, `bottom`, `left`, `right`, `width`, `height`. Each: a CSS length from the allow-list in scene.md D6 (`%` default), unset by default, sanitize against the allow-list, about "its place or size in the scene, in the unit Marcos chose". Edges (`top`, `bottom`, `left`, `right`) place the child; none set means the centre. Version 1 stays (the entry is new in this round, not released).
 3. The markup writes each set value as a custom property on the `.scene-item` element (`--scene-top`, and so on). The CSS reads them. An unset value writes nothing.
 4. The scene root keeps `width: auto` and `height: auto` (rule 9). Only a SceneItem sets its own box.
 5. No `z-index` in the scene's CSS, its markup, or its patterns. Stacking is DOM order: the first child is at the back, the last at the front. Every `.scene-item` gets `position: absolute`, `z-index: auto` and `isolation: isolate` (scene.md D6, layer order). `isolation` is not a z-index. Add a CSS check (see task on z-index, to be written after Marcos answers the z-index card) that fails on any `z-index` in `styles/components/scene.css`.
