@@ -1,0 +1,62 @@
+# Scene: what else in the theme relates to it, and what each one does
+
+Status: inventory, written 2026-12-12 by the Hub thread "Plan components related to Scene". It reads the code on master (0dcf5ef) and the open PRs and issues named below. It decides nothing that is Marcos's; those items are marked **Needs Marcos**.
+
+Scene is the new placement component (spec: `docs/specs/scene.md` once PR #840 merges; until then `docs/specs/canvas.md` on master; issue #819; tasks 101 to 104 here and 105 in marccent-patterns). This file lists every component, pattern or utility that touches Scene, and says for each one: **stays**, **folds into Scene**, **becomes a pattern built on Scene**, or **removed**. Evidence is the file and line that was read.
+
+## 1. The list
+
+| # | Item | Where | What it is now | Decision | Evidence | Work |
+|---|---|---|---|---|---|---|
+| 1 | **Scenery** (React) | `components/visuals/scenery.js` (98 lines) | Stacks SVG landscape layers, each with a Parallax wrapper; `children` are centred on top | **Removed.** Its job becomes Scene layers plus scene patterns | Its layers are kind names (strings) that point into `scenery-paths.js`; its only content slot is a centred overlay, which a Scene item at x 50, y 50 does | Task 104 (#822). Removes the component, its CSS, its e2e spec, cases and settings |
+| 2 | **scenery-paths** (data) | `components/visuals/scenery-paths.js` (38 lines, one long path string per kind), `scenery-paths.gen.mjs` (800 lines, the seeded generator) | The SVG path data for each scene kind | **Removed with Scenery.** Its scenes are written into the Scene spec (section 14) by task 104, and rebuilt as patterns by task 105 | `Scenery` imports `SCENERY` from it and nothing else does (checked with `git grep`) | Task 104 |
+| 3 | **Scene** (new) | new: `components/…` (task 101) | Placed layers: each child at `x`, `y` as a % of the Scene | **Stays** (it is the new component) | Spec sections 1 to 6 | Tasks 101 (core), 102 (Orbit slot), 103 (layer editor) |
+| 4 | **Orbit** (vanilla `core/orbit.js`, 196 lines; React `components/visuals/effects.js`) | `core/orbit.js`, `components/visuals/effects.js` | A ring of items, each picked to turn the pointer | **Stays**, and gets a content slot (any child, a Scene included) | Spec section 7; the vanilla file finds faces with `:scope >`, so nesting is safe | Task 102 (#820). Vanilla only (see Needs Marcos, item N2) |
+| 5 | **Nested Orbits / moons** (#341, #352) | issues #341 (closed), #352 (closed) | Nested Orbit as the way to put moons on planets | **Replaced:** a moon ring is a Scene inside a planet's Orbit item content | Spec section 9. #341's nesting special case is dropped; the content slot is kept | Task 105 (`Closes #352`); task 102 says `Closes #341` but #341 is already closed, so it should say `Refs #341` (see problem P4) |
+| 6 | **Orbit clock, solar system, atom** (patterns) | `marccent-patterns`, branch `claude/orbit-patterns` (PR #4) | Patterns made of Orbits | **Become patterns built on Scene**: the Orbit parts stay; the centre and the moons become Scene layers | Memory 2026-12-11: they are patterns, not core components | Task 105 (marccent-patterns, #823). Not read in this pass |
+| 7 | **Parallax** (`core/parallax.js`; React `Parallax` in `effects.js`) | `core/parallax.js` (43 lines), settings `speed`, `content` | Moves its one child by scroll speed | **Stays.** A scene layer that must drift wraps its content in one Parallax | Scenery put one Parallax per layer; Parallax already takes one `content` block, which is what a Scene item holds | Nothing now. Task 105 must use it for the parallax scenes |
+| 8 | **Parallax takes child items** (#354) | issue #354 (open, `after 1.0`) | Layers in Parallax, each with its own speed | **Stays after 1.0.** Scene does not depend on it | Not needed for Scene's placement | None now |
+| 9 | **Shape** | not a component: `shape-*` classes in `styles/utilities.css` (39 today) | A shape on an element's face | **Not a component. Nothing to do.** PRODUCT-LINE rule 12 makes shapes utility classes | `git grep` finds no `components/**/shape*`; the word "shape" in code is the `shape-ring` class and divider shapes | None. Egg ring (#353) stays `after 1.0` |
+| 10 | **CardFan** | `components/widgets/card-fan.js` (25 lines) | Cards fanned from one point | **Stays.** Can sit in a Scene item | Its `children` are Cards; no placement logic of its own | None |
+| 11 | **Countdown** | `core/countdown.js` (33 lines), `GooDigit` in `effects.js` | A 5 to 0 counter | **Stays.** Can sit in a Scene item | Has no `content` setting; it is a leaf, so it fits any item | None |
+| 12 | **Marquee** | `components/widgets/marquee.js` (31 lines) | A row that scrolls sideways | **Stays.** Can sit in a Scene item | Its `content` is items in a row | None |
+| 13 | **StatCard** | pattern (PRODUCT-LINE 4.5 rule 6) | A stat with a ring | **Not Scene.** Already a pattern | Task 100 moves it | Task 100 (existing) |
+| 14 | **Stars** (two different things) | `components/ui/rating.js` (`Stars`, score icons); the sky's stars inside `scenery-paths` | `Stars` shows a rating; the sky's stars are path dots | **`Stars` (rating) stays, unrelated.** The sky's stars go into the scene patterns | The names collide, the code does not | Task 105 for the sky |
+| 15 | **Clock** | `core/clock.js`, `components/ui/clock.js` | A clock face (digital, analog, flip) | **Stays.** The clock pattern uses Orbit (`sync`) and a Scene centre | Clock settings have no placement | None |
+| 16 | **Canvas animations** (the old word "canvas") | `components/visuals/canvas.js`, `core/canvas.js` (784 lines), `core/canvas-background.js`, `components/visuals/animations.js` | Blob, Fire, Wave, Snow and others drawn on a `<canvas>` element | **Stays, unrelated.** Same word, different thing | They draw pixels; Scene places boxes. The rename to Scene (PR #840) was chosen to avoid this clash | Task 019 (#807) is the queue's work on these; not Scene |
+| 17 | **Graph, Radar, Gauge** | `components/visuals/graph.js`, `components/ui/radar.js`, `components/ui/gauge.js` | Charts | **Stays, unrelated** | No placement logic | None |
+| 18 | **Ring helper** | `core/ring.js` (20 lines) | Positions on a ring, used by Orbit | **Stays.** Scene does not use it | Scene places by percent, not by angle | None |
+| 19 | **Position utility** (#191) | issue #191 (open, `after 1.0`) | Any element fixed or absolute with top, bottom, left, right | **Not Scene.** Scene's `x` and `y` are its own children's settings. #191 stays open | Spec section 9 says #191 is not replaced | Not a Scene decision; see section 3 |
+| 20 | **Orbit motion as CSS** (#837) | issue #837 (open, `after 1.0`) | Orbit motion in generic CSS classes | **Stays after 1.0.** Any new keyframes go in `styles/base/animations.css` | Marcos's 2026-12-11 rule | None now |
+
+## 2. Problems found while reading (each has an owner)
+
+These are contradictions between the spec, the rules, and the code. Plain statements, as rule 7 asks.
+
+- **P1. A child cannot fill the Scene's width, so full-width scenes cannot be built as the spec says.** Spec section 2 gives each `.canvas-item` `width: auto` and forbids a width on children. Scenery's layers are `w-100` SVGs (`SceneryLayer` in `components/visuals/scenery.js`) that must span the whole box. A child with `width: auto` shrinks to its content, so an SVG inside it has no width to fill. Rule 9 (PRODUCT-LINE section 4) says a component sets no width. The fix needs an exception: a child's `x`, `y` and `width` are data in % of the Scene, the same kind of value as `x` and `y`. This is **Needs Marcos, item N1**. Owner: Marcos decides; then task 107 (blocked until he does).
+- **P2. Placement by `--x` and `--y` breaks PRODUCT-LINE rule 5 unless the same exception covers it.** Rule 5 says placement is a class (a utility). A class for each value from 0 to 100, on two axes, is 10,201 classes, which is not workable. The spec's inline custom properties are the right tool, but the rule does not say so. Same decision as N1: write the exception into PRODUCT-LINE on Marcos's OK. A rule change needs Marcos's OK (AGENTS rule 5).
+- **P3. The spec does not say that CanvasItem is a child of Scene.** PRODUCT-LINE section 4.5 (Children) says a child component is marked with its parent in `markup/settings.json`. Spec section 3 defines CanvasItem as "type container" with no `parent`. Fix: CanvasItem gets `parent: "Scene"` (and a Scene's `layers` is its children, not a setting). Owner: the spec PR, Code in marccent-theme, as part of task 101. No Marcos decision needed. This is a docs fix in #840's files: do it there, not in a new PR, to avoid a conflict.
+- **P4. Task 102 says `Closes #341`, but #341 is already closed.** Closing a closed issue does nothing, and the reader would think the work closed it. Fix: `Refs #341` in task 102. No Marcos decision. Owner: the same spec PR as P3.
+- **P5. The React Orbit gets a content slot in PR #836, but the theme is vanilla only.** Marcos decided on 2026-11-28 that the theme is vanilla JS only, with no React (memory; tracking issue #221), and task 021 deletes React. PR #836 (issue 830) adds the slot to the React Orbit. That is new work in code that is being removed. The vanilla slot in PR #835 (issue 831, task 102) is the one to keep. **Needs Marcos, item N2.**
+- **P6. Two PRs build Scene under two names.** PR #834 (the queue, branch `agentq/issue-827`, issue #827) builds "Canvas 1": the spec, settings, cases and reference markup under the old name. PR #840 (Hub docs) renames everything to Scene. Both cannot merge as they are. Hub may not touch the `agentq/*` branch. **Needs Marcos, item N3.**
+- **P7. Task 104 removes Scenery, but PR #810 (task 035) adds a Scenery case to the cases page.** If #810 merges after task 104, the cases page breaks. Fix: task 104's step 3 must run after #810 is merged, or #810 must drop the Scenery case. Owner: whoever merges #810 (Marcos's merge thread). No decision needed; noted in task 104 (below).
+
+## 3. Needs Marcos (decision cards)
+
+- **N1. Child width and placement as data (P1, P2).** Options: (a) yes, `x`, `y` and `width` are data in % of the Scene, a documented exception to rules 5 and 9 that covers CanvasItem only (recommended: it is the only way the scene layers can span the width; the same exception covers `x` and `y`); (b) no width setting; a full-width layer uses one class, `canvas-item-full` (width 100%), chosen in settings (fixed, no scaling); (c) no; full-width scenes are dropped from the scene patterns. Recommendation: (a). Task 107 is written for (a); if Marcos picks (b), task 107 is rewritten for that choice.
+- **N2. Close the React Orbit slot (P5).** Options: (a) close PR #836 and keep #835 (vanilla) (recommended: the theme is vanilla only, and task 021 deletes React); (b) keep #836 as well, and remove it in task 021; (c) keep both as they are.
+- **N3. The name and PR #834 (P6).** Options: (a) merge PR #840 (the rename) first; then the queue moves PR #834 to the Scene names and merges it as task 101 (recommended: it keeps the work already done); (b) close PR #834 and let the queue build task 101 fresh from master after #840; (c) keep both names (not recommended: two components).
+
+Items that need no decision now: #191 (position: Scene does not depend on it, and it stays `after 1.0`; Marcos has not decided whether it is a utility or part of Scene, and this is not blocking), #353 (egg, after 1.0), #354 (parallax children, after 1.0), #837 (Orbit motion classes, after 1.0).
+
+## 4. What the queue gets from this
+
+- Task 107 (`docs/tasks/marccent-theme/107-scene-full-width-layers.md`): `Blocked by: #819`, `Needs Marcos: N1`. The queue does not pick it up until both are done.
+- Existing tasks 101 to 105 and 106 cover the rest. No new task is needed for items 4 to 20 above; the table says so for each.
+- Task 104 gets a note: run after #810 (P7). Task 102 gets a note: `Refs #341` (P4). Task 101 gets a note: `parent: "Scene"` (P3). These three notes go into the spec PR #840 (its files are the Scene files), not into a new PR here.
+
+## 5. Not checked in this pass
+
+- marccent-patterns (task 105): the patterns were not read. The clock, solar system and atom are taken from the spec and memory.
+- The cases page (#810): its file was not read; P7 comes from its title and from task 104.
+- Chrome: no browser check was needed; this is a docs inventory.
