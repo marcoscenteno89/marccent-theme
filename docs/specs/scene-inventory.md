@@ -43,7 +43,7 @@ These are contradictions between the spec, the rules, and the code. Plain statem
 
 ## 3. Needs Marcos (decision cards)
 
-- **N1. Child width and placement as data (P1, P2).** Options: (a) yes, `x`, `y` and `width` are data in % of the Scene, a documented exception to rules 5 and 9 that covers CanvasItem only (recommended: it is the only way the scene layers can span the width; the same exception covers `x` and `y`); (b) no width setting; a full-width layer uses one class, `canvas-item-full` (width 100%), chosen in settings (fixed, no scaling); (c) no; full-width scenes are dropped from the scene patterns. Recommendation: (a). Task 107 is written for (a); if Marcos picks (b), task 107 is rewritten for that choice.
+- **N1 (decided 2026-12-12: no width setting; full-width layers use CSS in the styles or classes setting, scene.md D5; SUPERSEDED the same day by scene.md D6: scene children get top, bottom, left, right, width and height). Original options: child width and placement as data (P1, P2).** Options: (a) yes, `x`, `y` and `width` are data in % of the Scene, a documented exception to rules 5 and 9 that covers CanvasItem only (recommended: it is the only way the scene layers can span the width; the same exception covers `x` and `y`); (b) no width setting; a full-width layer uses one class, `canvas-item-full` (width 100%), chosen in settings (fixed, no scaling); (c) no; full-width scenes are dropped from the scene patterns. Recommendation: (a). Task 107 is written for (a); if Marcos picks (b), task 107 is rewritten for that choice.
 - **N2. Close the React Orbit slot (P5).** Options: (a) close PR #836 and keep #835 (vanilla) (recommended: the theme is vanilla only, and task 021 deletes React); (b) keep #836 as well, and remove it in task 021; (c) keep both as they are.
 - **N3. The name and PR #834 (P6).** Options: (a) merge PR #840 (the rename) first; then the queue moves PR #834 to the Scene names and merges it as task 101 (recommended: it keeps the work already done); (b) close PR #834 and let the queue build task 101 fresh from master after #840; (c) keep both names (not recommended: two components).
 
@@ -51,7 +51,7 @@ Items that need no decision now: #191 (position: Scene does not depend on it, an
 
 ## 4. What the queue gets from this
 
-- Task 107 (`docs/tasks/marccent-theme/107-scene-full-width-layers.md`): `Blocked by: #819`, `Needs Marcos: N1`. The queue does not pick it up until both are done.
+- Task 107 (`docs/tasks/marccent-theme/107-scene-child-box-settings.md`, reopened 2026-12-12 under the new name): scene children take top, bottom, left, right, width and height (D6), blocked until Marcos answers the three questions in the task. The old full-width file is removed.
 - Existing tasks 101 to 105 and 106 cover the rest. No new task is needed for items 4 to 20 above; the table says so for each.
 - Task 104 gets a note: run after #810 (P7). Task 102 gets a note: `Refs #341` (P4). Task 101 gets a note: `parent: "Scene"` (P3). These three notes go into the spec PR #840 (its files are the Scene files), not into a new PR here.
 

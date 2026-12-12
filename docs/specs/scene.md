@@ -6,7 +6,7 @@ This file is the spec. A Code agent builds from it. Where it says "decided", do 
 
 ## 1. What it is
 
-A scene is a box. Its children are layers, and each child is placed by two numbers, `x` and `y`, as a percentage of the scene's own width and height. A child with no position sits in the centre (x 50, y 50). Children stack in list order: the first child is at the back, the last is in front.
+A scene is a box. Its children are layers, and each child is placed by its edges: any of `top`, `bottom`, `left` and `right` (D6), each a size inside the scene's own box. A child with no edge set sits in the centre. Children stack in list order: the first child is at the back, the last is in front.
 
 A scene takes **any number of children, several, not one**, and each child is a block or a container (a component, a scene, an Orbit, or any other container). Marcos, 2026-12-11: "allow children which includes blocks and containers not a single child". Every child is absolutely positioned as its own `.scene-item`.
 
@@ -16,15 +16,15 @@ Classification (PRODUCT-LINE.md section 4.5): a **component**. Rule 2 applies: i
 
 ```html
 <div class="scene" data-component="scene" style="--scene-ratio: 1 / 1" role="group" aria-label="Solar system">
-  <div class="scene-item" style="--x: 50; --y: 50"> ...child 1 (back)... </div>
-  <div class="scene-item" style="--x: 30; --y: 40"> ...child 2... </div>
-  <div class="scene-item" style="--x: 80; --y: 10"> ...child 3 (front)... </div>
+  <div class="scene-item" style="--scene-left: 50; --scene-top: 50"> ...child 1 (back)... </div>
+  <div class="scene-item" style="--scene-left: 30; --scene-top: 40"> ...child 2... </div>
+  <div class="scene-item" style="--scene-left: 80; --scene-top: 10"> ...child 3 (front)... </div>
 </div>
 ```
 
 - `.scene` is `position: relative`, `width: auto` (it takes the width its container gives it), `height: auto`, `aspect-ratio: var(--scene-ratio, 16 / 9)`, `max-width: 100%`, `margin: 0`, and `overflow: hidden`. It sets no `width` and no outer margin (rule 9: its container decides both).
-- `.scene-item` is `position: absolute`, `left: calc(var(--x, 50) * 1%)`, `top: calc(var(--y, 50) * 1%)`, `translate: -50% -50%` (so the point `x, y` is the child's centre), `max-width: 100%`, and `width: auto` (it shrinks to its content). The scene sets no width on a child.
-- `--x` and `--y` are plain numbers from 0 to 100. The style attribute is the one place values are written; the theme's CSS reads them. Without JavaScript the layout is correct.
+- `.scene-item` is `position: absolute`, `max-width: 100%`. Each edge set (`top`, `bottom`, `left`, `right`) writes a custom property (`--scene-top`, and so on) that the CSS reads as that edge. With no edge set: `top: 50%; left: 50%; translate: -50% -50%` (the child's centre sits at the scene's centre). Its width and height come from its own settings (D6). The scene sets no width on a child.
+- `--scene-top`, `--scene-bottom`, `--scene-left`, `--scene-right`, `--scene-width` and `--scene-height` are plain numbers, set only when the setting is set (D6). The style attribute is the one place values are written; the theme's CSS reads them. Without JavaScript the layout is correct.
 - Every item that is `hidden` is removed from layout and from the tab order (`display: none`, the browser's own rule).
 
 ## 3. Settings (settings.json)
@@ -36,8 +36,8 @@ Scene (type container, version 1):
 
 SceneItem (type container, version 1). Its parent is Scene: `parent: "Scene"` in `markup/settings.json` (PRODUCT-LINE.md 4.5, children). It is allowed only inside a Scene.
 - `content`: one block or one container: any component, a scene, an Orbit, or any other container. A SceneItem holds one child; the scene holds many SceneItems.
-- `x`: number 0 to 100, default 50.
-- `y`: number 0 to 100, default 50.
+- `top`, `bottom`, `left`, `right`: placement (D6). Any of them, number, unset by default. Unset: that edge is not used. None set: the centre.
+- `width`, `height`: the child's own size (D6), number, unset by default.
 
 Naming: the settings use full words (`layers`, `ratio`, `label`), and shapes and variants keep their full names (PRODUCT-LINE.md section 4 rule 12).
 
@@ -61,7 +61,7 @@ This is what Marcos's "each group canvas has its own size" means, once rule 9 is
 
 - Positions are percentages of the scene, so the layout scales with the scene at 375, 768 and 1280 px.
 - The scene's width comes from its container, so the same scene fits a sidebar, a card and a full-width section (rule 9).
-- A child that is wider than the scene is limited by `max-width: 100%`. A child can still overflow at the edges (its `x` near 0 or 100); the scene hides the overflow (`overflow: hidden`). Setters must keep children inside the box.
+- A child that is wider than the scene is limited by `max-width: 100%`. A child can still overflow at the edges (for example a `left` near 100% with a large `width`); the scene hides the overflow (`overflow: hidden`). Setters must keep children inside the box.
 - Nothing in the scene depends on a breakpoint. A layout that needs a different arrangement on phones is a different scene or a different pattern, not a media query in the component.
 
 ## 7. Orbit content slot (#341, the half that stays)
@@ -112,7 +112,7 @@ Every task that changes the scene or its children runs all of these before it me
 
 1. Unit: `node --test tests/unit/*.test.mjs` (the markup generator and the settings shape).
 2. Cases page: `npm run cases` shows a scene case, a scene with three layers, a scene in an Orbit item, and a scene with `ratio` set to each of its three values.
-3. Playwright at 375, 768 and 1280 px, light and dark: `tests/e2e/scene.spec.mjs`. Checks: a child at `x 50, y 50` is centred; a child at `x 0, y 0` sits at the top-left corner of the scene; DOM order equals stacking order (the last child's box covers the first where they overlap); Tab order follows DOM order.
+3. Playwright at 375, 768 and 1280 px, light and dark: `tests/e2e/scene.spec.mjs`. Checks: a child with no edge set is centred; a child with `left 0, top 0` sits at the top-left corner of the scene; a child with `right 0, bottom 0` sits at the bottom-right corner; DOM order equals stacking order (the last child's box covers the first where they overlap); Tab order follows DOM order.
 4. Axe: no violations on each scene case.
 5. Chrome PASS on the head commit for the browser-checked tasks (AGENTS.md rule for browser-checked changes).
 6. Adapters: none in this spec. The WordPress block, the html output and the django output get the scene after the theme release (WORKING.md rule 5), each in its own task.
@@ -132,6 +132,9 @@ Every task that changes the scene or its children runs all of these before it me
 - D2 (decided 2026-12-11): the scene is in 1.0 scope before the unfreeze (freeze exception, Marcos's typed message).
 - D3 (decided 2026-12-11): front and back are DOM order; tab order follows it.
 - D4 (decided 2026-12-11): the layer-list editor is a separate task (103) after the vanilla theme editors.
+- D5 (decided 2026-12-12, SUPERSEDED the same day by D6 for scene children; kept as the record, Marcos, typed: "I don't want to add a width setting when there is the styles setting in there. same as with margin or padding"): a scene item has no width setting. A child is sized like any component: by its parent. A full-width layer (a ground or sky layer that spans the scene) is made by the user, with CSS (for example `width: 100%`) in the default block's styles or classes setting, the same as margin and padding. Task 107 is cancelled. The x and y placement still has no written exception to rule 5 (PRODUCT-LINE section 4.5, rule 5); that question is asked on 2026-12-12 and is not decided here.
+- D6 (decided 2026-12-12, Marcos, typed: "okay acutally for scene children i do need to make some modifications, my bad, as a scene child it, gets top, bottom, left, right, width and height. since since this is most likely going to be a special section not the normal one, the rest do follow that pattern. for marccent-theme I want to avoid z index as mush as possible."): this reverses D5 for scene children. A scene child gets `top`, `bottom`, `left`, `right`, `width` and `height` as settings (data on SceneItem), because a scene is a special section, not the normal component case, and the other scene rules follow that pattern. Scope: scene children only. Every other component still gets its size from its parent (rule 9, unchanged elsewhere). Written exception to PRODUCT-LINE rule 9, for scene children only: a SceneItem sets its own width and height. Placement, decided the same day (Marcos, typed: "x and y would be more or less left and top. however i have seen cases where instead of using top and left. typical matrix layout, you might want to use bottom or right. say you want the element to always align to the bottom or the right."): `x` and `y` are not separate settings. Placement is the four edges, any of `top`, `bottom`, `left` and `right`. No edge set: the centre. One written exception covers both points: for scene children, `top`, `bottom`, `left`, `right`, `width` and `height` are data (inline custom properties), not classes, and a scene child sets its own width and height (rules 5 and 9, scene children only). Both edges on one axis with a size set: the CSS rule applies and the other edge is ignored (CSS 2.1 section 10.3.7 for left and right, section 10.6.4 for top and bottom, both in left-to-right writing). Task 107 shows that in a case. Layer order (decided 2026-12-12, Marcos, typed: "the order of the children is the other of front to back so first item goes to the back, bottom goes to the front, it would be nice if it happens without z-index"): the first child is at the back and the last child is at the front. This is plain DOM order, with no z-index: every `.scene-item` is `position: absolute` with `z-index: auto` and `isolation: isolate`. Positioned siblings with `z-index: auto` paint in DOM order, so the later child is on top. `isolation: isolate` makes each child its own stacking context, so a z-index inside a child (a menu, a tooltip) cannot escape and paint over a later sibling. Edge case, written down: a child that already makes a stacking context (a `transform` or `translate`, `opacity` below 1, a `filter`) keeps its DOM slot among its siblings, because such a context paints at its place in the tree, like `z-index: auto`. To be checked by task 107 on the cases page (not yet run) (`elementFromPoint` at an overlap returns the later child; a child with `opacity: .99` in the middle keeps its slot). Layer order is what the layer list in the theme editor changes (task 103).
+- D7 (proposed 2026-12-12, not decided; wording corrected the same day): avoid z-index. Marcos, typed: "i would not say i dislike it, i think it is necessary in some cases. however once you start using it, it becomes an uphill battle where you have to keep using it to overwrite the side effects of the previous one. so if it is possible avoid it." Proposed rule: use z-index only when a layer is truly needed, and then only from a small named layer scale (tokens), so values never need to override each other; never add z-index just to fix a previous z-index. Proposed check: a warning or an allow-list in npm test, not a ban: a new z-index outside the layer tokens is flagged. The 32 current uses (about 14 negative, for hover fills and backgrounds; about 14 at 1000 and up, for menus, modals, toasts and sticky bars; 4 small positive) are the starting list for that scale. Scene: layer order is DOM order, no z-index. Asked as a decision card on 2026-12-12.
 
 ## 14. The scenery scenes (filled in by task 104)
 
