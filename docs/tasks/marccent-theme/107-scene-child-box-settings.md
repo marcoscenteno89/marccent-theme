@@ -4,7 +4,7 @@ Repo: marccent-theme
 Issue: to be created by Hub for this task (label project: marccent-theme, feature, code, needs-input; no assignee)
 Branch base: master
 Blocked by: #819 (task 101, the scene core)
-Needs Marcos: (1) the x and y question in docs/specs/scene.md D6: do x and y stay next to top and left, or are they replaced by them? (2) the unit for width and height, and for top, bottom, left and right: % of the scene, or CSS lengths? (3) the rule 5 and rule 9 exception text for scene children (D6). Do not start until all three are answered; if any answer changes this file, rewrite it first.
+Needs Marcos: the unit for `top`, `bottom`, `left`, `right`, `width` and `height` (% of the scene, or CSS lengths). Placement and the rule 5 and 9 exception are decided (scene.md D6, 2026-12-12). Do not start until the unit is answered.
 Give to: Code in marccent-theme
 
 ## Why
@@ -14,12 +14,12 @@ Marcos (2026-12-12, typed, D6 in docs/specs/scene.md): a scene child gets top, b
 A SceneItem takes these settings, and the scene places it with them. Stacking follows DOM order only (the layer list). The scene and its patterns use no z-index.
 
 ## Steps (after the three answers above)
-1. Read docs/specs/scene.md sections 2 to 5, D1, D5, D6 and D7, docs/PRODUCT-LINE.md section 4 rules 5 and 9, and the exception text Marcos approved.
-2. In `markup/settings.json`, SceneItem gets the settings named in the answer to Needs Marcos (1) and the six box settings: `top`, `bottom`, `left`, `right`, `width`, `height`. Each: type number, unset by default, sanitize number, about "its place or size in the scene, in the unit Marcos chose". Version 1 stays (the entry is new in this round, not released).
+1. Read docs/specs/scene.md sections 2 to 5, D1, D5, D6 and D7 (D5 is superseded for scene children by D6), docs/PRODUCT-LINE.md section 4 rules 5 and 9, and the exception text Marcos approved.
+2. In `markup/settings.json`, SceneItem gets the settings named in the six box settings (edges and size, D6): `top`, `bottom`, `left`, `right`, `width`, `height`. Each: type number, unset by default, sanitize number, about "its place or size in the scene, in the unit Marcos chose". Edges (`top`, `bottom`, `left`, `right`) place the child; none set means the centre. Version 1 stays (the entry is new in this round, not released).
 3. The markup writes each set value as a custom property on the `.scene-item` element (`--scene-top`, and so on). The CSS reads them. An unset value writes nothing.
 4. The scene root keeps `width: auto` and `height: auto` (rule 9). Only a SceneItem sets its own box.
 5. No `z-index` in the scene's CSS, its markup, or its patterns. Stacking is DOM order: the first child is at the back. Add a CSS check (see task on z-index, to be written after Marcos answers the z-index card) that fails on any `z-index` in `styles/components/scene.css`.
-6. Cases: one scene with a child at `left 0, top 0, width 100` (a full-width layer, Scenery's kind), one with `right 0, bottom 0`, one with `width` and `height` set.
+6. Cases: one scene with a child at `left 0, top 0, width 100` (a full-width layer, Scenery's kind); one with `right 0, bottom 0`; one with `width` and `height` set; one with no edge set (the centre); one with both `left` and `right` set and a `width` (the CSS rule in scene.md D6: `right` is ignored, label the case with that).
 7. e2e (`tests/e2e/scene.spec.mjs`) at 375, 768 and 1280 px, light and dark: the full-width child's box equals the scene's box (same left and right edges); a child at `right 0, bottom 0` sits in the bottom-right corner; the last child is painted over the first where they overlap, with no z-index on either.
 8. Axe on each new case at the three widths.
 9. Run `npm test`; record the output. Do not commit `dist/`.
