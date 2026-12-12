@@ -1,10 +1,10 @@
 # Task 107: scene children take top, bottom, left, right, width and height (no z-index)
-Status: blocked
+Status: open
 Repo: marccent-theme
-Issue: to be created by Hub for this task (label project: marccent-theme, feature, code, needs-input; no assignee)
+Issue: #850
 Branch base: master
-Blocked by: #819 (task 101, the scene core)
-Needs Marcos: the unit card is open. Recommended and written in scene.md D6 as a mix: each of the six settings is a CSS length from an allow-list (`%`, `px`, `rem`, `em`, `vw`, `vh`, `cqi`, `cqb`), with `%` the editor default. Pending Marcos's tap; if he picks the other option, rewrite this file first.
+Blocked by: #819 (task 101, the scene core must merge first)
+Needs Marcos: none (placement, units, layer order and the rule 5 and 9 exception are decided, scene.md D6, 2026-12-12)
 Give to: Code in marccent-theme
 
 ## Why
