@@ -70,6 +70,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 12. **Frozen projects get no work** unless Marcos asks.
 13. **No model names** in commits, PR titles or bodies, code comments, or anything pushed to a repo. **One exception (Marcos, 2026-11-20):** the `Co-Authored-By: Claude …` trailer that Claude Code adds to a commit message is allowed. Do not remove it. It is the only model name a commit may carry. Everything else stays banned: the subject and body text, PR titles and bodies, code comments.
 14. **Read the docs first.** Before any action, read `docs/AGENTS.md` and your handoff in `docs/handoffs/`. Before taking a task, read `docs/tasks/README.md`.
+15. **All animations live in `styles/base/animations.css`** (Marcos, 2026-12-11, typed: "lets put animations there for now, any time we have an animation. so there will be no need to ask this question"). Every new keyframe and every animation class goes in that one file, in its own section. No new animation file and no per-component animation file, and no question to Marcos about it.
 
 ## Rules for Code specifically
 
