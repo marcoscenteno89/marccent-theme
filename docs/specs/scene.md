@@ -34,7 +34,7 @@ Scene (type container, version 1):
 - `ratio`: the shape, a choice from the theme's ratio tokens: `square` (1 / 1), `wide` (16 / 9, the default), `tall` (4 / 5). Its value becomes `--scene-ratio`.
 - `label`: text, optional. Gives `aria-label` on the root. Without it the root has no role.
 
-SceneItem (type container, version 1):
+SceneItem (type container, version 1). Its parent is Scene: `parent: "Scene"` in `markup/settings.json` (PRODUCT-LINE.md 4.5, children). It is allowed only inside a Scene.
 - `content`: one block or one container: any component, a scene, an Orbit, or any other container. A SceneItem holds one child; the scene holds many SceneItems.
 - `x`: number 0 to 100, default 50.
 - `y`: number 0 to 100, default 50.

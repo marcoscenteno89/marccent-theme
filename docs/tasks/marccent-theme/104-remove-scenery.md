@@ -4,6 +4,7 @@ Repo: marccent-theme
 Issue: #822
 Branch base: master
 Blocked by: #819 (task 101, the scene)
+Order: merge after #810 (task 035). If #810 merges later, its Scenery case is re-added to the cases page and breaks it; #810 must drop that case, or this task runs after it (issue #846).
 Needs Marcos: none
 Give to: Code in marccent-theme
 

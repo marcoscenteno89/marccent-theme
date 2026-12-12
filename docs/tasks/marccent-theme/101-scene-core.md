@@ -15,7 +15,7 @@ Build the scene component exactly as `docs/specs/scene.md` sections 1 to 6 and 1
 2. Look at how an existing container component is laid out in this repo (its folder, its `markup/settings.json` entry, its `markup/cases.json` case, its e2e spec). Follow that layout. Vanilla JS only: no React.
 3. Children: the scene takes any number of children (several, not one), each a block or a container, each absolutely positioned as `.scene-item` (spec section 1, Marcos 2026-12-11).
 4. Markup and CSS: `.scene` (position relative, width auto, `aspect-ratio: var(--scene-ratio, 16 / 9)`, max-width 100%, margin 0, overflow hidden). `.scene-item` (position absolute, `left: calc(var(--x, 50) * 1%)`, `top: calc(var(--y, 50) * 1%)`, `translate: -50% -50%`, max-width 100%, width auto). Ratio values: `square` (1 / 1), `wide` (16 / 9, default), `tall` (4 / 5).
-4. Settings: `markup/settings.json`: Scene (`layers`, `ratio`, `label`) and SceneItem (`content`, `x`, `y`), version 1. Update `markup/reference.json` and the adapters' markup in the same pass if the repo's `npm test` requires it.
+4. Settings: `markup/settings.json`: Scene (`layers`, `ratio`, `label`) and SceneItem (`content`, `x`, `y`, `parent: "Scene"`), version 1. Update `markup/reference.json` and the adapters' markup in the same pass if the repo's `npm test` requires it.
 5. Cases in `markup/cases.json`: one scene with three layers at default positions; one with `x 0 y 0` and `x 100 y 100` children; one per ratio value.
 6. e2e: `tests/e2e/scene.spec.mjs` at 375, 768 and 1280 px, light and dark. Checks: centre child at 50/50 is centred; child at 0/0 is at top-left of the scene; last child covers first where they overlap; Tab order equals DOM order.
 7. Axe on every scene case at the three widths.
