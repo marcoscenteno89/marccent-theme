@@ -132,6 +132,7 @@ Every task that changes the scene or its children runs all of these before it me
 - D2 (decided 2026-12-11): the scene is in 1.0 scope before the unfreeze (freeze exception, Marcos's typed message).
 - D3 (decided 2026-12-11): front and back are DOM order; tab order follows it.
 - D4 (decided 2026-12-11): the layer-list editor is a separate task (103) after the vanilla theme editors.
+- D5 (decided 2026-12-12, Marcos, typed: "I don't want to add a width setting when there is the styles setting in there. same as with margin or padding"): a scene item has no width setting. A child is sized like any component: by its parent. A full-width layer (a ground or sky layer that spans the scene) is made by the user, with CSS (for example `width: 100%`) in the default block's styles or classes setting, the same as margin and padding. Task 107 is cancelled. The x and y placement still has no written exception to rule 5 (PRODUCT-LINE section 4.5, rule 5); that question is asked on 2026-12-12 and is not decided here.
 
 ## 14. The scenery scenes (filled in by task 104)
 

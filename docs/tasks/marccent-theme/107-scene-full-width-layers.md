@@ -1,5 +1,6 @@
 # Task 107: Scene items can take a width (full-width layers), after Marcos decides N1
-Status: blocked
+Status: cancelled
+Notes: cancelled 2026-12-12. Marcos decided N1: no width setting on scene items; full-width layers are made with CSS in the styles or classes setting (scene.md D5). Issue #842 closed with the decision.
 Repo: marccent-theme
 Issue: to be created by Hub with this PR (label project: marccent-theme, feature, code, needs-input)
 Branch base: master
