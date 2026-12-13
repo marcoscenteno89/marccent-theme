@@ -307,3 +307,11 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 ## Dropped components take their tickets with them (Marcos, 2026-12-13)
 Rule: once a component is dropped, every ticket, PR and task related to it is dropped in the same round. Related means it names the component's files, its exports, its cases or keys, its CSS classes, or its PR. The round is: search open issues and PRs, search docs/tasks and docs/todo, and check board items. Close each related issue or PR with a comment that lists the component and why it is related. Mark each related task file `Status: dropped (<date>, <reason>)`. Read both sides before calling a ticket related, and list anything unsure in the reply to Marcos instead of closing it.
 Applied 2026-12-13: Graph (task 064, #754, #868; closed #219; scope comments on #337, #607, #641, #719, #765); hex-flip (#482 closed; Chrome task 015 marked dropped).
+
+### Removal process (Marcos, 2026-12-13: "make this a process")
+When Marcos asks for something to be removed (a component, utility, case, key, file, setting or docs page), every Claude instance does these four steps in order. Hub writes the removal task; the queue does the code.
+1. **Before delete: list every use.** Run `git grep -n -i "<name>"` over the whole repo (code, markup, styles, scripts, tests, docs, tasks, todo) and over open issues and PRs (`gh api` search). Paste the list into the task. Anything not on the list is not removed.
+2. **The removal task names every file and edit** found in step 1, one line each. Files that are only the component's own are deleted whole; shared files are edited, with the lines given.
+3. **After delete: scan for orphans.** Look for files, styles, imports, markup keys, cases, tests, docs and tickets that now point at nothing, or that only the removed item used. Close or scope each related ticket with a comment that names the removed item and why it is related. Mark related task files `Status: dropped (<date>, <reason>)`.
+4. **Done only when** the scan in step 3 is clean and the removal PR is merged. The PR body lists the step-1 output, the step-3 scan output, and says "Closes #<issue>".
+Read both sides before calling anything related. Ask Marcos only when the list in step 1 cannot settle whether something is related.
