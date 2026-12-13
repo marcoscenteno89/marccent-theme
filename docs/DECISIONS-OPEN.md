@@ -5,12 +5,13 @@ Every decision Marcos makes gets one line here, and one ticket. Status is checke
 |---|---|---|---|
 | 2026-12-10 | Drop Graph: "get rid of it" (reiterated 2026-12-13) | task 064, #754, #868; PR #858 | **OPEN.** `components/visuals/graph.js` and `core/graph.js` still exist. PRODUCT-LINE log line (2026-12-10) says "deleted"; that line is wrong until 064 merges. |
 | 2026-12-13 | Dropped component: its related tickets go too; removal process (scan before and after) | AGENTS, PR #869 | **OPEN.** Not on master. |
-| 2026-12-13 | Every decision card option carries its full explanation | none yet | **OPEN.** Not written in any docs file. |
-| 2026-12-13 | Cash cap $200 a month | none | **OPEN.** Not recorded on master. |
-| 2026-12-13 | 90-day clock starts at 1.0 release (Day 1 = 1.0) | none (docs/processes/new-site-launch.md says "first 90 days" but not the start) | **OPEN.** Not recorded as a rule. |
-| 2026-12-13 | No freeze exception for selling before 1.0 | none | **OPEN.** Not recorded. |
-| 2026-12-13 | Two-track go-to-market | #804 (draft), #805 (business admin, open) | **OPEN.** #804 is a draft; nothing on master. |
-| 2026-12-13 | Personal files never go in repos (personal guide lives outside the repos) | #855 closed without merge; the rule is not written | **OPEN.** Rule not on master. |
+| 2026-12-13 | Every decision card option carries the full explanation: what it is, what happens if chosen, why it matters | none yet | **OPEN.** Not written in any docs file. |
+| 2026-12-13 | Cash cap: $200 per month before the first client, split between fixed costs and both tracks | none | **OPEN.** Not recorded on master. |
+| 2026-12-13 | 90-day go-to-market clock starts at the 1.0 release (Day 1) | none (docs/processes/new-site-launch.md says "first 90 days" but not the start) | **OPEN.** Not recorded as a rule. |
+| 2026-12-13 | No freeze exception for selling before 1.0 (only audits and proposals) | none | **OPEN.** Not recorded. |
+| 2026-12-13 | Spanish page: weeks 7 to 12 | none | **OPEN.** Not recorded. |
+| 2026-12-13 | Two-track go-to-market: no niche other than small business; local and remote strategies kept separate | #804 (draft), #805 (business admin, open) | **OPEN.** #804 is a draft; nothing on master. |
+| 2026-12-13 | Personal files never go in any repo: his guides, anything about him, live in ~/app/personal/docs/ | #855 closed without merge; the rule is not written | **OPEN.** Rule not on master. |
 | 2026-12-11 | All animations live in `styles/base/animations.css` | PRODUCT-LINE rule (section 4), #838 | **EXECUTED.** File exists on master. |
 | 2026-12-09 | All hovers live in `styles/hovers.css`; no per-component hover CSS | PRODUCT-LINE, #482 closed, task 059 | **EXECUTED.** File exists on master. |
 | 2026-12-11 | Children rule: one content setting for containers | PRODUCT-LINE rule 12, #825 | **EXECUTED.** Merged 64a2ee0. |
@@ -19,6 +20,6 @@ Every decision Marcos makes gets one line here, and one ticket. Status is checke
 | 2026-12-10 | Ring helper is in before 1.0 | #604 | **EXECUTED.** Merged f337771. |
 | 2026-12-06 | Stop committing `dist/` | AGENTS (CI builds it), #657 | **EXECUTED.** `dist/` is not in git on master. |
 | 2026-12-07 | Close #302, #312, #319, #471 | closed | **EXECUTED.** All closed. |
-| 2026-12-07 | #446 and #447: close (12-06) vs keep (12-07) | conflict, not resolved | **OPEN.** Both are closed; tasks 074-076 replace them. Marcos to confirm. |
+| 2026-12-07 | #446 and #447 stay closed (the 12-06 close stands; the 12-07 "keep" is superseded) | replaced by tasks 074, 075, 076 (#445, #452, #779) | **EXECUTED.** Both closed. |
 
 Chain follow-ups closed by title and reopened on 2026-12-13 (#529, #546, #553, #513, #531, #552, #516, #536, #556, #530, #540, #548) are tracked as cases C1-C12 in task 097 (#802). Not a Marcos decision; listed so the trail is complete.
