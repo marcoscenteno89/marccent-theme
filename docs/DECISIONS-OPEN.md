@@ -12,6 +12,7 @@ Every decision Marcos makes gets one line here, and one ticket. Status is checke
 | 2026-12-13 | Spanish page: weeks 7 to 12 | none | **OPEN.** Not recorded. |
 | 2026-12-13 | Two-track go-to-market: no niche other than small business; local and remote strategies kept separate | #804 (draft), #805 (business admin, open) | **OPEN.** #804 is a draft; nothing on master. |
 | 2026-12-13 | Personal files never go in any repo: his guides, anything about him, live in ~/app/personal/docs/ | #855 closed without merge; the rule is not written | **OPEN.** Rule not on master. |
+| 2026-12-13 | When Marcos asks to remove or complete something, ask him once whether to process it right then; if yes, finish it in the same flow without asking again | AGENTS, PR #872 | **OPEN.** Not on master until #872 merges. |
 | 2026-12-11 | All animations live in `styles/base/animations.css` | PRODUCT-LINE rule (section 4), #838 | **EXECUTED.** File exists on master. |
 | 2026-12-09 | All hovers live in `styles/hovers.css`; no per-component hover CSS | PRODUCT-LINE, #482 closed, task 059 | **EXECUTED.** File exists on master. |
 | 2026-12-11 | Children rule: one content setting for containers | PRODUCT-LINE rule 12, #825 | **EXECUTED.** Merged 64a2ee0. |

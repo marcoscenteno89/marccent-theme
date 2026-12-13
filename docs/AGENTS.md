@@ -306,3 +306,5 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 
 ## Decision register (Marcos, 2026-12-13)
 Every decision Marcos makes gets one line in `docs/DECISIONS-OPEN.md` and one ticket with the `decision` label, in the same round. The line states the decision, its date, the ticket or PR that carries it, and its status checked on master (executed or open). Update the line in the PR that executes it.
+
+When Marcos asks to remove or complete something, ask him once whether to process it right then. If he says yes, finish it in the same flow without asking again (Marcos, 2026-12-13).
