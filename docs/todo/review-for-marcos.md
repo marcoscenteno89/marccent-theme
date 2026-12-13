@@ -9,12 +9,12 @@ Each question gives the situation, the options, Hub's recommendation, and whethe
 - **Hub recommends (a) for 1.0.** It is the smallest change, `markup/reference.json` stays the same, and nothing shipped contains React. Revisit (b) after 1.0.
 - **Rule or one-off.** A rule. It decides what "no React" means in PRODUCT-LINE.md section 4, rule 11.
 
-## 2. OrbitClock (#270): decided to stay React for now
+## 2. OrbitClock (#270): resolved, not a theme blocker (Hub, 2026-12-11)
 
-- **Decided (Marcos, 2026-12-01).** OrbitClock stays as it is until the end. He is building an Orbit that takes child components, including other Orbits. If that works, OrbitClock becomes a pattern, not a component.
-- **Still open.** Task 021's done-when says nothing in `components/`, `core/`, `lib/` or `react/` imports React. OrbitClock cannot meet that while it stays React. Hub proposes a carve-out in task 021 (Option A, recommended: name OrbitClock and the `lib/` helpers only it uses). Option B: wait until OrbitClock is ported or dropped.
-- **Who else is affected.** `marccent-blocks` imports OrbitClock in `src/shared/orbit.js` (task 003 in marccent-blocks keeps that path).
-- **Rule or one-off.** A one-off for OrbitClock. The 021 done-when change is a task change, but Marcos must OK it on the PR.
+- **Facts.** OrbitClock is not on master: PR #359 (b48365b) removed the React component. Only a dead `const HOURS` remains (`components/visuals/effects.js` line 192). The pattern `patterns/orbit-clock.html` is on branch `claude/orbit-patterns` in marccent-patterns (d74f02a), and not yet on its main.
+- **Effect.** Task 021 needs no carve-out. Blocks task 004 and task 003 move the clock to the pattern.
+- **Open.** Whether the pattern's `<time data-component="clock">` has a vanilla setup in core is not checked by this note.
+- **Rule or one-off.** A correction of a task fact. Marcos confirms on the PR.
 
 ## 3. The 1.0 exit criteria (proposal: `docs/proposals/1.0-exit-criteria.md`)
 

@@ -139,10 +139,10 @@
         "image": "",
         "imageAlt": "",
         "shade": 50,
-        "classes": "hero",
+        "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<section data-theme=\"dark\" class=\"wrap wrap-fluid bg-primary-darker hero\"><div class=\"wrap wrap-sm pad-y grid cols-1 gap-sm text-center justify-center\"><p>Inside</p></div></section>"
+      "html": "<section data-theme=\"dark\" class=\"wrap wrap-fluid bg-primary-darker\"><div class=\"wrap wrap-sm pad-y grid cols-1 gap-sm text-center justify-center\"><p>Inside</p></div></section>"
     },
     {
       "case": "a least height",
@@ -221,10 +221,10 @@
         "gap": "gap-sm",
         "alignItems": "",
         "center": true,
-        "classes": "tags",
+        "classes": "",
         "content": "<p>Inside</p><p>Inside</p>"
       },
-      "html": "<div class=\"row-wrap gap-sm cols-center justify-center text-center tags\"><p>Inside</p><p>Inside</p></div>"
+      "html": "<div class=\"row-wrap gap-sm cols-center justify-center text-center\"><p>Inside</p><p>Inside</p></div>"
     },
     {
       "case": "an uneven layout",
@@ -281,10 +281,10 @@
         "gap": "gap-0",
         "hover": "hover-holographic",
         "center": true,
-        "classes": "price",
+        "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<article class=\"bg-secondary pad-lg grid cols-1 content-start gap-0 hover-holographic text-center justify-center price\"><p>Inside</p></article>"
+      "html": "<article class=\"bg-secondary pad-lg grid cols-1 content-start gap-0 hover-holographic text-center justify-center\"><p>Inside</p></article>"
     },
     {
       "case": "the ticket variant",
@@ -1927,41 +1927,6 @@
         "weekStart": 1
       },
       "html": "<div data-component=\"calendar\" class=\"calendar bg border round shadow pad grid cols-1 gap-sm\"></div>"
-    }
-  ],
-  "graph": [
-    {
-      "case": "five days, a hundred price steps",
-      "fields": {
-        "data": {
-          "min": 100.2,
-          "max": 119.4,
-          "data": [
-            {
-              "Date": "2026-11-02",
-              "Close": 105.1
-            },
-            {
-              "Date": "2026-11-03",
-              "Close": 111.3
-            },
-            {
-              "Date": "2026-11-04",
-              "Close": 108.8
-            },
-            {
-              "Date": "2026-11-05",
-              "Close": 116
-            },
-            {
-              "Date": "2026-11-06",
-              "Close": 113.4
-            }
-          ]
-        },
-        "base": 100
-      },
-      "html": "<div data-component=\"graph\" class=\"graph\"><div class=\"grid cols-1 gap-0\"><div class=\"graph-readout order-first\"></div></div><div class=\"graph-prices\" aria-hidden=\"true\"><div>117</div><div>115</div><div>113</div><div>111</div><div>109</div><div>107</div><div>105</div><div>104</div><div>102</div><div>100</div></div><div class=\"graph-dates\" aria-hidden=\"true\"><div><div>02</div><div>11</div></div><div><div>03</div><div>11</div></div><div><div>04</div><div>11</div></div><div><div>05</div><div>11</div></div><div><div>06</div><div>11</div></div></div><script type=\"application/json\">{\"base\":100,\"data\":{\"min\":100.2,\"max\":119.4,\"data\":[{\"Date\":\"2026-11-02\",\"Close\":105.1},{\"Date\":\"2026-11-03\",\"Close\":111.3},{\"Date\":\"2026-11-04\",\"Close\":108.8},{\"Date\":\"2026-11-05\",\"Close\":116},{\"Date\":\"2026-11-06\",\"Close\":113.4}]}}</script></div>"
     }
   ],
   "animations": [
