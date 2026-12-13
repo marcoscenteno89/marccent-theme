@@ -1,7 +1,7 @@
 # Task 063: every date and time the page shows uses `<time datetime="ISO">` (DateTime is the one way)
 Status: open
 Repo: marccent-theme
-Issue: see the issue linked from this task's PR (created by Hub with this file)
+Issue: #776
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none
