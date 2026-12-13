@@ -54,8 +54,8 @@ Hub changes a task to `open` when the task before it merges. Tasks 003, 007, 008
 | Compare (#262) | #440 | queue (issue assigned to Marcos) |
 | Effects rest (task 020) | #459 | queue |
 | Palette cards, swatches and toggle cases (#215 to #217) | #306 | queue |
-| Plain-JS setup for AnimPlayer (task 019 part B; Graph dropped 2026-12-10) | #303 (draft, on #301) | queue. Waits on the Swiper decision. |
-| Markup case for AnimPlayer (task 019 part A; Graph dropped 2026-12-10, task 064) | #301 | queue. Swiper decision open. |
+| Plain-JS setup for AnimPlayer (task 019 part B) | #303 (draft, on #301) | queue. Waits on the Swiper decision. |
+| Markup case for AnimPlayer (task 019 part A) | #301 | queue. Swiper decision open. |
 | Slider pager (task 026) | #321 | queue. Chrome PASS needed on its head. |
 | Theme-view helper for 018a (#449) | #472 | queue |
 | Warnings: inline styles in components/theme and visuals (#421) | #471 | queue. Edits editor.js, mini-editor.js and designs.js, which task 021 deletes. Merge only if the warning fix is still wanted. |
@@ -228,7 +228,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030 (graph was dropped 2026-12-10, task 064). Hub writes the tasks; Code does them in order.
+**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030. Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 

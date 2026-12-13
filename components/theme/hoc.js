@@ -58,7 +58,7 @@ const withTheme = (Component) => {
  * @param {boolean} [opts.decorative=true] - Decoration, not content: capped at DECORATIVE_FPS, drawn at pixel
  *   density 1 and paused for reduced motion. false for a canvas people read (the stock chart), which keeps
  *   full sharpness and keeps updating.
- * @param {string} [opts.name] - Which canvas (data-name on the div, data-component="canvas"): "blob", "graph"…
+ * @param {string} [opts.name] - Which canvas (data-name on the div, data-component="canvas"): "blob", "fire"…
  *   Not "animation": that's CanvasScanner's (canvas-scanner.js), which would mount a second one on it.
  */
 const withCanvas = (Component, { decorative = true, name } = {}) => {
