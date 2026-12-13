@@ -228,7 +228,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030 (graph was dropped 2026-12-10, task 064). Hub writes the tasks; Code does them in order.
+**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030 (graph was dropped 2026-12-10 and deleted by task 064). Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 
