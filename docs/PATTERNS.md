@@ -268,7 +268,7 @@ The audit of 2026-11-09 (every component in `markup/settings.json`): these only 
 | Collage | Grid (dense packing, a minimum row height), Cards with an image, size classes on them (`span-2`, a row span), border variants (a frame, an accent ring) | done 2026-11-10: removed; the Collage pattern (above) |
 | HexWall | HexGrid (a component: it places each child by its place), its HexFlip children | removed (1.0.0-rc.21): not a pattern; a HexGrid with HexFlip children (marked with their parent) is the wall; in WordPress a Loop of HexFlip inside HexGrid |
 | ImageCard | Card, an image, overlay classes | done 2026-11-10: removed; the Image card pattern (above) |
-| StatCard | a ring (progress), Icon, the number, a label | done 2026-11-10: a component without a box of its own: it goes inside a Card (the Card is the box) |
+| StatCard | a ring (progress), Icon, the number, a label | moved (task 134): now the pattern `stat-card` in marccent-patterns (`patterns/stat-card.html`); removed from the theme's components and markup. It goes inside a Card (the Card is the box) |
 | TicketCard | Card, `.shape-ticket`, a list | done: Card + the ticket variant (1.0.0-rc.18) |
 | Timeline | a list, Icon, Button, classes | decided: a component (its line depends on each row's place: 4.5.2), and its events become children: a Timeline item component, marked with Timeline as its parent; in WordPress a Loop of them (to build) |
 
