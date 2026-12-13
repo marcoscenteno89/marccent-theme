@@ -1,6 +1,6 @@
 # Role: Marketing (go-to-market)
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Selling during the freeze is allowed, because it adds no feature. Sources: the business plan (2026-11-09) and the low-budget marketing plan, both kept by Marcos.
+Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Decided by Marcos on 2026-12-13: no freeze exception before 1.0. Outreach, sales and the 90-day clock start on Day 1, the 1.0.0 release (section 14). Sources: the business plan (2026-11-09) and the low-budget marketing plan, both kept by Marcos.
 
 **Summary:** Marketing finds businesses that need a site, sends each one a free speed report and a concept mock-up, and turns the replies into signed care plans. It sells one offer, in two niches, first locally and then across the US; paid ads wait until a site converts.
 
@@ -60,7 +60,7 @@ Decision needed. Give to: Marcos. Recommendation: landscaping and trades, becaus
 
 ## 6. Channels, ranked
 
-Ranked by payoff per hour at this budget. Cash per month targets the "under $100 a month" limit, see section 15, conflict 1.
+Ranked by payoff per hour at this budget. Cash per month stays under the $200 monthly cap Marcos set on 2026-12-13 (section 15, item 1).
 
 | Rank | Channel | Cash a month | Hours a week | Payoff |
 |---|---|---|---|---|
@@ -220,18 +220,22 @@ Weekly review (our proposal, Marcos decides): if a niche gets no reply after 30 
 
 ## 14. The 90-day launch plan
 
-Day 1 is the date Marcos sets as the unfreeze (the 1.0.0 release). Day 1 is an open decision (section 15, conflict 3). Recommendation: Day 1 is the unfreeze date, and outreach starts before it, because outreach adds no feature.
+Day 1 is the 1.0.0 release, decided by Marcos on 2026-12-13. The 90-day clock starts on Day 1. No outreach, sales, listings or site launch happens before Day 1, because there is no freeze exception before 1.0.
 
-Before Day 1 (freeze, no features):
-- marccent-web.com is live with the migration offer, the plan prices (once approved), the family sites as portfolio, and a contact form with a booking link.
-- Three case studies (section 11).
-- Billing ready: business-admin.md sections 5, 9 and 10.
-- Listings and profiles (section 12).
-- Local visits and the first reports (section 6).
-- Referral requests to family owners.
+Before Day 1 (preparation only: nothing is sent, published or built for a client):
+- Lead lists: the 30 local and 30 US prospects per niche, researched and scored (section 7). Nobody is contacted.
+- Report template and mock-up process, written and tested on Marcos's own data only (section 8). Nothing is sent.
+- Case-study drafts from the family sites, kept private until Day 1 and owner permission (section 11).
+- Billing set up: check PayPal Business subscriptions, draft the contract and invoice templates (business-admin.md sections 5, 9 and 10). Nothing is sent to a client.
+- Referral and partner wording, drafted (section 10). Nothing is sent.
 
-Days 1 to 14: Site 1, the first of Marcos's five sites (name pending from Marcos).
+Days 1 to 14: marccent-web.com and Site 1.
+- marccent-web.com goes live with the migration offer, the approved plan prices, the family sites as portfolio, and a contact form with a booking link. The site is built under the freeze rules, so this runs on Day 1 at the earliest.
+- Site 1, the first of Marcos's five sites (name pending from Marcos).
 - Sign the contract and take the first payment (business-admin.md, section 8).
+- Listings and profiles go live with marccent-web.com (section 12).
+- The first local visits and the first reports start on Day 1 (section 6).
+- Referral requests to family owners start on Day 1 (section 10).
 - Developer builds the site (developer.md). QA tests it (qa.md). Devops launches it (devops.md).
 - Turn the result into a case study, with the owner's permission.
 
@@ -245,28 +249,27 @@ Days 43 to 90 (weeks 7 to 12): repeat and measure.
 - Keep 10 reports a week. Drop a niche under section 13.
 - Turn the first paid migration into case study four.
 - Test $50 to $100 in paid ads only if the site books calls from free traffic.
-- Spanish landing page, if Marcos speaks Spanish. Timing conflicts with the business plan (section 15, conflict 2).
+- Spanish landing page, if Marcos speaks Spanish. Decided by Marcos on 2026-12-13: weeks 7 to 12 (section 15, item 2).
 
 Gate at Day 90: two signed clients (the target). If there are fewer than two, stop and review the plan with Marcos. Do not add a channel without a review.
 
 ## 15. Known conflicts and open decisions
 
-Conflicts between the two source plans. Each needs Marcos's decision. Give to: Marcos.
+The conflicts between the two source plans are settled by Marcos on 2026-12-13 (cards), except item 4.
 
-1. **Monthly cash.** The marketing plan says cash stays near $20 a month until month 3, and under $100 a month. The business plan says to budget $100 to $200 a month for fixed costs before the first client (domain, business email, backups, uptime monitoring, invoicing tool, contract template). The fixed costs alone can exceed $100. Decision: the monthly cash cap. Recommendation: $200 a month, and say so in both plans.
-2. **Spanish page timing.** The business plan lists the Spanish page in the work to finish during the freeze, before the first client. The marketing plan schedules it for weeks 7 to 12, after Day 1. Decision: pick one. Recommendation: weeks 7 to 12 (after Day 1), so the freeze work stays on the offer and the case studies.
-3. **The 90-day clock.** The first marketing draft set the deadline as early February 2027. That is 90 days from 2026-11-09, the draft date. The clock needs a new start date. Recommendation: Day 1 is the unfreeze date (section 14).
-4. **Migration price.** The business plan gives about $500 to $1,500 with the plan. The setup-fee decision is open (business-admin.md section 3). No migration price is published until Marcos decides.
+1. **Monthly cash: decided.** The monthly cash cap is $200. The business plan's fixed costs (domain, business email, backups, uptime monitoring, invoicing tool, contract template) can exceed the $100 the marketing plan used, so the cap is $200.
+2. **Spanish page timing: decided.** Weeks 7 to 12, after Day 1 (section 14).
+3. **The 90-day clock: decided.** The clock starts on the 1.0 release, which is Day 1 (section 14). The first draft's date (early February 2027, counted from 2026-11-09) is withdrawn.
+4. **Migration price: open.** The business plan gives about $500 to $1,500 with the plan. The setup-fee decision is open (business-admin.md section 3). No migration price is published until Marcos decides.
+5. **No freeze exception before 1.0: decided.** Outreach and sales wait for Day 1. Preparation is allowed only as listed in section 14.
 
 Open decisions (Marcos):
 1. Two niches (section 5).
 2. Migration setup fee: one fixed price or tiers (section 4).
 3. Care-plan tiers and prices (section 4).
 4. Referral reward and partner share (section 10).
-5. Monthly cash cap (conflict 1).
-6. Spanish page timing (conflict 2).
-7. Day 1 of the 90-day plan (conflict 3).
-8. The name of Site 1, the first of the five sites.
+5. Whether marccent-web.com may go live before Day 1. The decision above says no exception, so the default is no. Give to: Marcos, only if he wants an exception.
+6. The name of Site 1, the first of the five sites.
 
 ## 16. Hand-offs
 
