@@ -2,12 +2,14 @@
 Status: blocked
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only, no React in the theme)
-Blocked by: task 073 (scripts/markup.mjs without React) merged first, and the vanilla tasks listed in item 4 below (027, 028, and the rest of that list), each merged first
+Blocked by: tasks 125 to 131 (the React file deletions split out of this task on 2026-12-13), and the vanilla tasks listed in item 4 below. Scope after the split: only the last step (react/index.js, the ./react export, lib/ React helpers and any file left over). Run this task last.
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
 
 ## Goal
+
+Split on 2026-12-13: the component file deletions are in tasks 125 to 131. This task is the final step.
 
 The theme ships no React. `react/index.js` and the `./react` export are removed, and every component file under
 `components/` is plain JS (or, for pure markup, has no code at all). Tasks 012 to 020 come first, in order.
