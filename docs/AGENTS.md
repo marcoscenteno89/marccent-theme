@@ -303,3 +303,7 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 - **Issues that need Marcos.** An issue that needs an answer from Marcos carries a `Needs Marcos: <ask>` line in its task file and the `needs-input` label. Hub turns that line into a decision card for Marcos.
 - **Before queueing.** Unassign Marcos and remove `agent-review` from the issue. Only then is it queue-ready.
 - **Classify before listing (Marcos, 2026-12-11).** Before a file, component, pattern or React item is counted or listed as a component, classify it by PRODUCT-LINE.md 4.5 and `docs/PATTERNS.md` (component, container, pattern, helper or script), with its evidence. Do not go by name. The React classification is `docs/REACT-CLASSIFICATION.md`.
+
+## Dropped components take their tickets with them (Marcos, 2026-12-13)
+Rule: once a component is dropped, every ticket, PR and task related to it is dropped in the same round. Related means it names the component's files, its exports, its cases or keys, its CSS classes, or its PR. The round is: search open issues and PRs, search docs/tasks and docs/todo, and check board items. Close each related issue or PR with a comment that lists the component and why it is related. Mark each related task file `Status: dropped (<date>, <reason>)`. Read both sides before calling a ticket related, and list anything unsure in the reply to Marcos instead of closing it.
+Applied 2026-12-13: Graph (task 064, #754, #868; closed #219; scope comments on #337, #607, #641, #719, #765); hex-flip (#482 closed; Chrome task 015 marked dropped).
