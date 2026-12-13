@@ -2,7 +2,7 @@
 Status: blocked
 Repo: marccent-theme
 Issue: none yet (under #336 and #221; Code opens none, Hub opens one with this PR if Marcos wants it tracked)
-Blocked by: #472 (task 065, 018a: the theme-access helper must be on master), tasks 074, 075, 076 (palette cards, swatches, toggles), task 099 (layouts, design cards, manual check)
+Blocked by: tasks 074, 075, 076 (palette cards, swatches, toggles) and task 099 (layouts, design cards, manual check). The theme-access helper (task 065) is already on master via #729; #472 was closed as superseded.
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
