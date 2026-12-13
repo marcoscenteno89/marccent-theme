@@ -27,7 +27,7 @@ Out of scope, and where it lives:
 
 | Input | From | Must contain |
 |---|---|---|
-| Lead record with a yes to a call | Marketing | Business legal name, owner name, email, country, state or region, niche |
+| Lead record with a yes to a call | Marketing | Business legal name, owner name, email, country, state or region, business type (free text), track (local or remote) |
 | Scope decision | Marcos | One paragraph: pages, the offer, the tier, the start date |
 | Price choice | Marcos | Each price used, from section 3 |
 
@@ -129,7 +129,7 @@ Run these steps in order. Record the result of each step in the client record.
 
 1. Send the contract (section 5) and the price for the chosen tier (approved by Marcos).
 2. The client signs. Check: the signed copy is saved in the client record.
-3. Create the client record with these fields: legal business name, owner name, billing email, country, state or region, niche, tier, start date, domain, contract date, first payment date, support contact.
+3. Create the client record with these fields: legal business name, owner name, billing email, country, state or region, business type (free text; there is no niche, decided 2026-12-13), track (local or remote), tier, start date, domain, contract date, first payment date, support contact.
 4. Collect access and content: domain registrar login or DNS owner (the client keeps the domain), the existing site admin login (least privilege), logo, photos with their rights confirmed, text. Check: each item is in the record or marked "not given".
 5. Take the first payment through the payment method in section 9. Check: payment shows as paid.
 6. Set the care-plan start date. Give the start date to devops.md (hosting and backups) and to the developer.
@@ -145,6 +145,21 @@ Check at the end: the record is complete, the contract is signed, the first paym
 - Failed payment: tell the client the same day, by email. Retry through the processor. Suspend only after the notice in section 5, item 11.
 - Refund or cancellation: in writing, under the contract. Record the date and the amount.
 - Never store card numbers in documents, sheets or project files. The processor keeps them.
+
+### 9.1 Local track and remote track
+
+Marketing runs two tracks (marketing.md section 5). The contract and billing are the same for both. The differences are in the steps below.
+
+| Step | Local track | Remote track |
+|---|---|---|
+| Signing | In person or by e-signature, the client's choice | E-signature only |
+| Currency | USD (section 9) | USD by card with autopay (section 9) |
+| Tax | Sales tax or VAT check for the client's state or country (section 10) | Check tax for each client's country before its first signature (section 10, foreign clients) |
+| Time zones and language | Same time zone as Marcos | Write the contract in English. Agree support hours and the response time in the contract (section 7) |
+| Data rules | Standard | EU or UK client: data processing addendum before data is processed (section 14) |
+| Partner referrals | Not used | Referral agreement signed before the first referral (marketing.md section 10) |
+
+Rule: a track does not change the price sheet (section 4). A price is the same on both tracks unless Marcos decides otherwise in writing.
 
 ## 10. Entity, bank and tax (CONFIRM with a professional)
 
