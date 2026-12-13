@@ -1,5 +1,5 @@
 # Task 029: vanilla JS for Layout (HexGrid, HexFlip, Timeline, StatCard)
-Status: done
+Status: done (vanilla part: markup and CSS only, no code). `components/widgets/layout.js` is removed by task 021, which is not done. Not reopened (Hub, 2026-12-11).
 Dependency: Prefer after PR #381 and PR #482. If either is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #265 (marccent-theme: React layout has no task, vanilla JS migration; part of #221; see also #201)

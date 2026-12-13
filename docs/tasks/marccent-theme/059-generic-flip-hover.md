@@ -1,5 +1,5 @@
 # Task 059: one generic horizontal flip hover in styles/hovers.css (replaces the hex-flip rules)
-Status: in progress
+Status: done
 Repo: marccent-theme
 Issue: marccent-theme#688 (Closes #688 when the PR merges)
 Branch base: master
