@@ -84,7 +84,8 @@ writeFileSync(join(ROOT, 'node_modules/.cache/cases.html'), `<!doctype html>
   <p>Every component's markup cases (markup/reference.json), live${adapters.length ? `, beside ${adapters.map(([ n ]) => n).join(', ')}` : ''}. ${Object.values(reference).flat().length} cases. Built from commit ${head}.</p>
   <nav class="row-wrap gap-sm fs-sm">${Object.keys(reference).map((k) => `<a href="#${k}">${esc(title(k))}</a>`).join(' ')}</nav>
   ${sections}
-</main><script type="module" src="/dist/marccent.js"></script></body></html>`);
+</main><script type="module" src="/dist/marccent.js"></script>
+<script type="module">document.addEventListener('click', (e) => { if (e.target.closest('[data-toast-trigger]')) window.Marccent.toasts.add('Hello from the toast case'); });</script></body></html>`);
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 // Only this computer (127.0.0.1), and only the page, dist/ (the theme's CSS, engine and fonts) and markup/media/ (the

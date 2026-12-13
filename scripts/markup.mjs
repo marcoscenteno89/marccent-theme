@@ -273,6 +273,9 @@ const RENDER = {
   tabBar: (f) => h(TabBar, {}, f.tabs.map((t) => h(Tab, { key: t.label, label: t.label, icon: t.icon }, html(t.content)))),
   tagInput: (f) => h(TagInput, { name: f.name, label: f.label, suggestions: f.suggestions, maximum: f.maximum }),
   timeline: (f) => h(Timeline, {}, f.events.map((event) => h(TimelineItem, { key: event.title, ...event }))),
+  // The trigger the cases page wires (scripts/cases.mjs): a click adds a toast with its message. The toasts are drawn by
+  // core/toasts.js, not in this markup.
+  toast: () => h(Button, { 'data-toast-trigger': '' }, 'Show toast'),
   trace: () => h(Trace),
   typeset: (f) => h(Typeset, { as: f.as }, f.text),
 };

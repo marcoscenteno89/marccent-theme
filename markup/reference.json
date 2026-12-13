@@ -1653,6 +1653,13 @@
       "html": "<ol data-component=\"timeline\" class=\"list-plain grid cols-1 gap-0\"><li data-component=\"timeline-item\" class=\"grid gap-0\" style=\"grid-template-columns:2.5rem auto minmax(0, 1fr)\"><div class=\"stack\"><div class=\"bg-gradient h-100\" style=\"width:2px;justify-self:center;margin-top:1.25rem\"></div><div class=\"shape-hexagon bg-gradient col-center self-start\" style=\"width:2.5rem\"><i data-component=\"icon\" class=\"fa-solid fa-flag\" aria-hidden=\"true\" style=\"font-size:.8em\"></i></div></div><div class=\"shape-triangle-left self-start bg-primary-tint\" style=\"width:.75rem;margin-top:.85rem;margin-left:.5rem\"></div><div class=\"round pad grid cols-1 gap-0 bg-primary-tint\" style=\"margin-bottom:var(--space)\"><small class=\"text-primary fw-bold\">2024</small><strong>Founded</strong><p class=\"opacity-75\">Where it started.</p></div></li><li data-component=\"timeline-item\" class=\"grid gap-0\" style=\"grid-template-columns:2.5rem auto minmax(0, 1fr)\"><div class=\"stack\"><div class=\"bg-gradient h-100\" style=\"width:2px;justify-self:center\"></div><div class=\"shape-hexagon bg-gradient col-center self-start\" style=\"width:2.5rem\"><i data-component=\"icon\" class=\"fa-solid fa-building\" aria-hidden=\"true\" style=\"font-size:.8em\"></i></div></div><div class=\"shape-triangle-left self-start bg-primary-tint\" style=\"width:.75rem;margin-top:.85rem;margin-left:.5rem\"></div><div class=\"round pad grid cols-1 gap-0 bg-primary-tint\" style=\"margin-bottom:var(--space)\"><small class=\"text-primary fw-bold\">2025</small><strong>First office</strong></div></li><li data-component=\"timeline-item\" class=\"grid gap-0\" style=\"grid-template-columns:2.5rem auto minmax(0, 1fr)\"><div class=\"stack\"><div class=\"bg-gradient h-100\" style=\"width:2px;justify-self:center;height:1.25rem\"></div><div class=\"shape-hexagon bg-gradient col-center self-start\" style=\"width:2.5rem\"><i data-component=\"icon\" class=\"fa-solid fa-users\" aria-hidden=\"true\" style=\"font-size:.8em\"></i></div></div><div class=\"shape-triangle-left self-start bg-primary-tint\" style=\"width:.75rem;margin-top:.85rem;margin-left:.5rem\"></div><div class=\"round pad grid cols-1 gap-0 bg-primary-tint\" style=\"margin-bottom:var(--space)\"><small class=\"text-primary fw-bold\">2026</small><strong>Ten people</strong></div></li></ol>"
     }
   ],
+  "toast": [
+    {
+      "case": "a button that adds a toast",
+      "fields": {},
+      "html": "<button type=\"button\" class=\"btn-link\" data-component=\"button\" data-toast-trigger=\"\">Show toast</button>"
+    }
+  ],
   "trace": [
     {
       "case": "the trace",
