@@ -4,7 +4,7 @@ Repo: marccent-theme (the runner is in ~/app/tools/loop on Marcos's computer, no
 Issue: none yet (Hub opens one if Marcos wants it tracked)
 Branch base: master
 Give to: Marcos (the runner is his; Code is not asked to change it unless Marcos says so)
-Blocked by: #682 (the queue rule and header fields in docs/AGENTS.md and docs/tasks/README.md; the runner follows that rule)
+Blocked by: none (#682 is closed; the queue rule and header fields are on master)
 Needs Marcos: set up the runner on your computer (ticket-driven loop, the status table path, and lane count N in ~/app/tools/loop/config), then say yes to auto-merge or no. Until you answer, the runner never merges.
 
 ## Why
