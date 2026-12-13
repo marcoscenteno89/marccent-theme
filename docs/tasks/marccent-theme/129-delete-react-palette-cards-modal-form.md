@@ -1,8 +1,8 @@
-# Task 126: delete modal.js, form.js and palette-cards.js (after task 074)
+# Task 129: delete modal.js, form.js and palette-cards.js (after task 074)
 Status: open
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13); task 074 (palette cards, #445)
-Blocked by: task 074 merged (it replaces components/theme/palette-cards.js with a plain-JS setup); task 122 merged (sidebar.js imports modal.js); task 073 (#759) merged.
+Blocked by: task 074 merged (it replaces components/theme/palette-cards.js with a plain-JS setup); task 125 merged (sidebar.js imports modal.js); task 073 (#759) merged.
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
@@ -13,7 +13,7 @@ Delete components/theme/palette-cards.js, components/ui/modal.js (Modal, Drawer,
 
 ## Steps
 
-1. Confirm 074 and 122 are merged.
+1. Confirm 074 and 128 are merged.
 2. Grep for `theme/palette-cards`, `ui/modal`, `ui/form`, and `from './modal'`, `from './form'`. Allowed hits: palette-cards.js (deleted here), modal.js, form.js, tests.
 3. `git rm` the three files.
 4. Run `npm run build` and `npm test`. Paste the output tail in the PR body.

@@ -1,4 +1,4 @@
-# Task 123: delete the React files of Code and CodeTabs
+# Task 126: delete the React files of Code and CodeTabs
 Status: open
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13)

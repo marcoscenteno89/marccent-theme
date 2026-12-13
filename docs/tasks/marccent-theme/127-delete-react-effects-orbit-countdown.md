@@ -1,8 +1,8 @@
-# Task 124: delete effects.js (Countdown, Parallax, Orbit, OrbitItem, GooDigit)
+# Task 127: delete effects.js (Countdown, Parallax, Orbit, OrbitItem, GooDigit)
 Status: open
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13); Orbit content slot is #820 (task 102)
-Blocked by: task 122 merged (clock.js imports effects.js); task 104 merged (scenery.js imports effects.js and is removed there, #822); task 073 (#759) merged. Orbit: Marcos claimed Orbit (VANILLA-MIGRATION.md) and the content slot is in PR #835, so Orbit is not deleted until Marcos releases it.
+Blocked by: task 125 merged (clock.js imports effects.js); task 104 merged (scenery.js imports effects.js and is removed there, #822); task 073 (#759) merged. Orbit: Marcos claimed Orbit (VANILLA-MIGRATION.md) and the content slot is in PR #835, so Orbit is not deleted until Marcos releases it.
 Needs Marcos: yes, on Orbit only. Ask in the thread before deleting the Orbit part.
 Branch base: master
 Give to: Code in marccent-theme (Countdown and Parallax now; Orbit when released)

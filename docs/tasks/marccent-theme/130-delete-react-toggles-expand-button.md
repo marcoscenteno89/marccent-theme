@@ -1,8 +1,8 @@
-# Task 127: delete expand-button.js and toggle-button.js (after the theme editor tasks)
+# Task 130: delete expand-button.js and toggle-button.js (after the theme editor tasks)
 Status: open
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13)
-Blocked by: task 074, 075, 076 merged; task 099 merged (designs.js imports both files); task 122 merged (menu.js imports toggle-button.js); PR #807 merged (animations.js imports toggle-button.js); PR #758 merged (nav.js imports toggle-button.js); task 073 (#759) merged.
+Blocked by: task 074, 075, 076 merged; task 099 merged (designs.js imports both files); task 125 merged (menu.js imports toggle-button.js); PR #807 merged (animations.js imports toggle-button.js); PR #758 merged (nav.js imports toggle-button.js); task 073 (#759) merged.
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme

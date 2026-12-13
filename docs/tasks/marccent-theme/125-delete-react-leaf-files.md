@@ -1,4 +1,4 @@
-# Task 122: delete the React files that nothing else imports (12 files)
+# Task 125: delete the React files that nothing else imports (12 files)
 Status: open
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only); split from task 021 on 2026-12-13
@@ -41,10 +41,10 @@ Count: 12 files (the 10 named in the decision, plus field.js and menu.js, which 
 
 ## Not in this task
 
-- effects.js (Countdown, Parallax, Orbit): task 124.
-- code.js and code-tabs.js: task 123.
-- section.js, divider.js: task 125.
-- palette-cards and form: task 126.
-- toggle-button, expand-button: task 127.
-- nav.js and popover.js: task 128.
+- effects.js (Countdown, Parallax, Orbit): task 127.
+- code.js and code-tabs.js: task 126.
+- section.js, divider.js: task 128.
+- palette-cards and form: task 129.
+- toggle-button, expand-button: task 130.
+- nav.js and popover.js: task 131.
 - react/index.js, the ./react export, lib/*: task 021 (last).

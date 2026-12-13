@@ -1,4 +1,4 @@
-# Task 125: delete section.js (containers) and divider.js
+# Task 128: delete section.js (containers) and divider.js
 Status: open
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13); #463 (variant setting on Section and Alert)
