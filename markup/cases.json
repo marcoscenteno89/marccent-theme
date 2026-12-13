@@ -128,7 +128,7 @@
         "image": "",
         "imageAlt": "",
         "shade": 50,
-        "classes": "hero",
+        "classes": "",
         "content": "<p>Inside</p>"
       }
     },
@@ -205,7 +205,7 @@
         "gap": "gap-sm",
         "alignItems": "",
         "center": true,
-        "classes": "tags",
+        "classes": "",
         "content": "<p>Inside</p><p>Inside</p>"
       }
     },
@@ -261,7 +261,7 @@
         "gap": "gap-0",
         "hover": "hover-holographic",
         "center": true,
-        "classes": "price",
+        "classes": "",
         "content": "<p>Inside</p>"
       }
     },
@@ -1725,40 +1725,6 @@
       "fields": {
         "mode": "range",
         "weekStart": 1
-      }
-    }
-  ],
-  "graph": [
-    {
-      "case": "five days, a hundred price steps",
-      "fields": {
-        "data": {
-          "min": 100.2,
-          "max": 119.4,
-          "data": [
-            {
-              "Date": "2026-11-02",
-              "Close": 105.1
-            },
-            {
-              "Date": "2026-11-03",
-              "Close": 111.3
-            },
-            {
-              "Date": "2026-11-04",
-              "Close": 108.8
-            },
-            {
-              "Date": "2026-11-05",
-              "Close": 116.0
-            },
-            {
-              "Date": "2026-11-06",
-              "Close": 113.4
-            }
-          ]
-        },
-        "base": 100
       }
     }
   ],
