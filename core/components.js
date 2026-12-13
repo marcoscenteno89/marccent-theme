@@ -24,6 +24,7 @@ import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
 import { connectPager, setupSliderPager } from './slider-pager';
+import { tagInput } from './tag-input';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { dataTable } from './data-table';
@@ -365,6 +366,9 @@ define('step-bar', stepBar);
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
 define('data-table', dataTable);
+
+// TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
+define('tag-input', tagInput);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
