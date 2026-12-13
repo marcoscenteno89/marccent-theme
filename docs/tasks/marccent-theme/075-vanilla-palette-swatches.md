@@ -4,7 +4,7 @@ Repo: marccent-theme
 Issue: #452 (Refs #452, #336, #221; also closes #446 and #453 when the work lands, which are closed and point here)
 Branch base: master
 Give to: Code in marccent-theme
-Blocked by: #472 (task 065: 018a, the theme-access helper, must be on master first)
+Blocked by: none. Task 065 is met: #472 was closed as superseded by #729, and core/theme-view.js (the theme-access helper) is on master.
 Needs Marcos: none
 
 ## Why this task exists
