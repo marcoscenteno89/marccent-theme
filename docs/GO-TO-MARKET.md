@@ -1,6 +1,6 @@
 # Go-to-market plan
 
-Status: **draft; decisions D1 and D4 and the clock are set by Marcos (2026-12-13); D2, D3 and D5 to D9 are open**
+Status: **draft; decisions D1, D2, D4 and the clock are set by Marcos (2026-12-13); D3 and D5 to D9 are open**
 (section 10). Docs only: no site, code, rule or issue changed by this file.
 Written 2026-12-11, updated 2026-12-13. Sources: the business plan and the low-budget marketing plan (both Claude Docs,
 dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and the sources in section 11.
@@ -26,6 +26,8 @@ dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and th
   old goal ("by early February 2027", counted from 2026-11-09) no longer applies.
 - **The outreach itself is not frozen.** Finding prospects, sending speed reports and talking to owners does not change
   a site or the core. Only the site build and the site's live address are frozen.
+- **No niche, only small business, and two tracks (Marcos, 2026-12-13, D2).** He does not limit the offer to one
+  niche, not even for remote clients. The plan runs a local track and a remote track with separate strategies (section 2).
 
 ## 1. What is sold
 
@@ -48,8 +50,27 @@ Rules that go with the offer (business plan, kept here):
 **Sentence to use everywhere** (marketing plan): "I move your slow, outdated site to a fast new one for a low setup
 fee, then keep it fast, safe and updated every month."
 
-**Who first.** One niche first, not two. One niche gives one kit, one set of case studies and one message. The
-marketing plan suggests landscaping and trades because the family sites are of that kind. Marcos confirms the niche (D2, open).
+**Two tracks, no niche (decided 2026-12-13, D2).** The offer is for small businesses in any trade. Two strategies run
+side by side, and they share the offer, the care plan and the stack:
+
+| | Local track | Remote track |
+|---|---|---|
+| Who | Small businesses within reach of the owner (in person or by phone) | Small businesses in the US and abroad (email and video call); English, and Spanish later |
+| Lead list | A map search in the owner's area, scored by speed and missing site | A map or scraper search by country or state, scored the same way; a cold-email list |
+| First contact | A visit or call with a printed one-page report and a mock-up | A cold email with the speed report and a mock-up link (D8 first) |
+| Proof | The family sites, once public (rc-imp, rimrock, cr-landscape) | The same case studies, with the client's country and time zone noted |
+| Channels | Chamber, BNI, Google Business Profile, flyers, referrals | Ad-marketer partners, LinkedIn, listings (Clutch, UpCity, Bark), Spanish posts later |
+| Money and terms | The same contract and invoice; in-person visit cost noted | USD by card with autopay; one contract for every country; GDPR for EU clients; tax check (section 11) |
+| Weekly target | 10 audits a week (D7, open: the figure is per track) | 10 audits a week by email (D7, open) |
+
+**Where the one-niche assumptions split in two.** The earlier drafts assumed one niche. These parts are made once per
+track, not once for all:
+- the lead list (section 9, item 4);
+- the case studies: one set of proof per track (section 6);
+- the report template: one template with two wrappers, a printed page for the local track and an email with a link for the remote track;
+- the pitch sentence (section 2, first line): add "in person" or "by email" for each track;
+- the weekly sheet: one sheet per track (section 7);
+- the pages on marccent-web: one set per track (section 6).
 
 **Where the first clients come from, in order** (marketing plan ranking, kept):
 1. Free speed report plus an AI mock-up sent to prospects. This is the hook: the result is shown before they pay.
@@ -64,7 +85,7 @@ marketing plan suggests landscaping and trades because the family sites are of t
 $40 a month, approximate) and with a DIY WordPress theme. The pitch is speed, local search and a person who makes the
 edits. Never price. Cheap builders abroad will always be cheaper (business plan, global section).
 
-**Not verified:** how much these buyers pay today for a site in each niche. The plans say "check two or three local
+**Not verified:** how much these buyers pay today for a site in each trade. The plans say "check two or three local
 competitors before you publish" (business plan). Nobody has done it yet.
 
 ## 3. Pricing (hypotheses, not decided)
@@ -95,7 +116,7 @@ Each claim below is either checked in section 11 or marked "not verified".
 | Cold email | Low | US: CAN-SPAM rules apply (section 11). Use a real sender address, a postal address and a working opt-out. Non-US prospects: local rules (GDPR for EU contacts) | Needs Marcos's check (D8, open) |
 | Ad-marketer partners | 10% to 20% of care plan | The marketer needs fast pages and conversion tracking that holds. Tracking tags exist (Consent Mode v2 and GTM in marccent-wp). UTM and click-ID capture with each form entry does not, and is an after-1.0 item | Partners can be found now; white-label pages wait for after-1.0 items |
 | Google Business Profile, Bing Places, Clutch, UpCity, Bark | Free listings; some paid lead products | Bark and Clutch terms not verified here. Google Local Services Ads has category and verification rules, not verified here | Free listings now; paid ones only after the site converts |
-| LinkedIn and Facebook posts | Free | Marketing plan: one post a week, English and Spanish | After the first case study |
+| LinkedIn and Facebook posts | Free | Marketing plan: one post a week, English and Spanish. Remote track: LinkedIn; local track: Facebook | After the first case study |
 
 ## 5. Launch sequence, tied to the 1.0.0 unfreeze
 
@@ -105,7 +126,7 @@ not both passed. Step 3 is the 1.0.0 release, which is Day 1 of the clock.
 
 | Step | What happens | Who can start it | Gate |
 |---|---|---|---|
-| A. Now (freeze on) | Decisions D2, D3 and D5 to D9; pricing check; contract and invoice template; PayPal subscription check; prospect lists; speed-report template (PageSpeed Insights, no Marccent site) | Marcos, with Hub docs | Decisions written in section 10 |
+| A. Now (freeze on) | Decisions D3 and D5 to D9; pricing check; contract and invoice template; PayPal subscription check; prospect lists; speed-report template (PageSpeed Insights, no Marccent site) | Marcos, with Hub docs | Decisions written in section 10 |
 | B. Freeze on | Audits and proposals only: 10 speed reports a week; referrals; partner search; listings that point at a contact page or booking link that is not a Marccent site. No care plan is signed and nothing is built on Marccent | Marcos | None: this is not a site or a feature |
 | C. Theme and wp gates pass | Theme 1.0.0 tag; Blocks, Content and marccent-wp on it; kitchen sink checked | Agent queue (Code) and Chrome (checks) | PRODUCT-LINE.md "The order" steps 1 and 2 |
 | D. 1.0.0 released (Day 1) | The freeze ends. Sites are built or brought up to 1.0 once (3.1) | Devops (release); Developer (site) | Release tagged (docs/RELEASES.md) |
@@ -122,7 +143,7 @@ step E, when marccent-web is live on 1.0.0.
 - **SEO plugin: Rank Math**, not Yoast (Marcos, 2026-12-01; `docs/roles/seo.md` section 5). Title 60 characters, meta
   description 160 characters (Marcos's decision, `docs/roles/seo.md` section 2.3 and 2.4). The seo.md role documents
   Yoast's names as the model; the plugin in use is Rank Math.
-- **Pages on marccent-web** (first build, after 1.0.0): home (offer and call to action), prices, one page per niche,
+- **Pages on marccent-web** (first build, after 1.0.0): home (offer and call to action), prices, one set of pages per track (section 2),
   portfolio (case studies), speed audit (lead page for the report), contact and booking, and the Spanish page (weeks 7
   to 12 from Day 1, decided 2026-12-13).
 - **Local data**: one name, address and phone number, the same on every profile and on the site (`docs/roles/marketing.md`).
@@ -137,35 +158,36 @@ Day 1 is the 1.0.0 release (the unfreeze), decided 2026-12-13. The 30/60/90 wind
 is set-up and audits, and is in the first row.
 
 **Weekly numbers** (one sheet, five rows, from the marketing plan): reports sent, replies, calls booked, proposals sent,
-clients signed. Keep the sheet from now, so the audits before Day 1 are counted.
+clients signed, one sheet per track (section 2). Keep the sheet from now, so the audits before Day 1 are counted.
 
 **Targets (hypotheses to test, from the marketing plan):** 100 reports, 10 replies, 5 calls and 2 clients in the first
-90 days after Day 1, plus the reports already sent before Day 1.
+90 days after Day 1, plus the reports already sent before Day 1. These are totals for now; set them per track once D7 is decided.
 
 **Business number:** support hours per client per month, against the edit allowance in the plan. If it goes over, raise
 the price or tighten the plan (business plan).
 
 | Window | Goal | Done when |
 |---|---|---|
-| Before Day 1 (now until 1.0.0) | Decisions D2, D3 and D5 to D9 made; pricing and contract checked; prospect list of 30 per niche; speed-report template; 10 audits a week; proposals; referral asks sent to family-site owners; hosting decided; theme and wp gates passed (step C) | Decisions written in section 10; weekly sheet has the audit numbers; step C passed |
+| Before Day 1 (now until 1.0.0) | Decisions D3 and D5 to D9 made; pricing and contract checked; prospect list of 30 per track; speed-report template; 10 audits a week; proposals; referral asks sent to family-site owners; hosting decided; theme and wp gates passed (step C) | Decisions written in section 10; weekly sheet has the audit numbers; step C passed |
 | Days 1 to 30 | 1.0.0 released (step D, Day 1); marccent-web built and live (step E); booking link live; 10 audits a week; listings live; 2 ad-marketer conversations | marccent-web live with a contact form; 20 or more replies logged |
 | Days 31 to 60 | First client signed and first build (step F); case studies once one family site is public (step G) | First client on a care plan; support hours logged |
 | Days 61 to 90 | 2 or 3 more clients or proposals; ad-marketer partners on referral; Spanish page in weeks 7 to 12 (days 43 to 84) | Support hours per client against the edit allowance; the weekly sheet shows which niche gets replies |
 
-If there are no replies after 30 days in a niche, drop it and try the next one.
+If a track gets no replies after 30 days, change its lead list and channel before dropping it.
 
 ## 8. Risks
 
 1. **Building instead of selling.** The marketing plan names this risk. Audits and proposals do not need a site, so start them now.
 2. **Selling on a stack that is not released.** A client signed on 1.0-rc work means fixes land on a live client. Decided (D1, 2026-12-13): no client signs before step E, and step E follows step D.
 3. **Support load eats the margin.** Track support hours from the first client, from day one.
-4. **Price competition from global builders** once the offer goes global. Sell a niche and an outcome, not a price.
+4. **Price competition from global builders** once the offer goes global. Sell an outcome for a small business, not a price.
 5. **Mock-ups count as site work.** Mock-ups of a prospect's homepage built on Marccent are a site under the freeze. Until 1.0.0 they must be made another way (D6, open).
 6. **Claims.** A speed report must say what it measured. "Your site is slow" is a claim; the score and the date are the evidence.
 7. **Family sites are not public.** No case study until one is public (section 0).
 8. **Cold-email compliance** in the US and the EU (section 11).
 9. **Payments.** PayPal subscriptions for the care plan are not verified for Marcos's account (section 11).
 10. **A one-person business.** Hosting, support and sales all sit with one person. Hosting decision (D5, open) and a support-time limit (section 7) reduce it.
+11. **Two tracks on one person.** The local and remote tracks compete for the same 10 audits a week and the same hours. Recommendation, not decided: run one track at a time in the first 30 days of Day 1 unless the weekly sheet shows both getting replies.
 
 ## 9. Task list, by who does it
 
@@ -174,12 +196,12 @@ the browser; Marcos does everything that needs his accounts, money, customers or
 
 | # | Task | Give to | When |
 |---|---|---|---|
-| 1 | Decide D2, D3 and D5 to D9 (section 10; D1 and D4 are decided) | Marcos | Now |
+| 1 | Decide D3 and D5 to D9 (section 10; D1, D2 and D4 are decided) | Marcos | Now |
 | 2 | Check PayPal Business subscriptions work for the care plan (tiers, cancellation, invoices) | Marcos | Now, within 7 days |
 | 3 | Contract and invoice templates, with an accountant's check on tax for foreign clients | Marcos | Now, within 30 days |
-| 4 | Choose the niche list and build 30 prospects per niche (Maps scraper, scoring sheet) | Marcos | Now, within 14 days |
-| 5 | Speed-report and mock-up template that does not use a Marccent site (until D6 is decided) | Marcos (tool choice) | Now, within 14 days |
-| 6 | Send 10 audits (speed reports) a week; log the weekly sheet | Marcos | From now |
+| 4 | Build 30 prospects per track, local and remote (Maps scraper, scoring sheet) | Marcos | Now, within 14 days |
+| 5 | Speed-report and mock-up template for each track (local printed page, remote email), not using a Marccent site until D6 is decided | Marcos (tool choice) | Now, within 14 days |
+| 6 | Send 10 audits (speed reports) a week per track (D7 open); log one weekly sheet per track | Marcos | From now |
 | 7 | Ask family-site owners for testimonials and 2 referrals each | Marcos | Now, within 14 days |
 | 8 | Ask whether each family site may go public, and when (for case studies) | Marcos, then Devops | Now, within 30 days |
 | 9 | Write `docs/roles/marketing.md` in full (the stub has no procedure) | Hub (docs PR) | After D2, D3 and D5 to D9 |
@@ -191,7 +213,7 @@ the browser; Marcos does everything that needs his accounts, money, customers or
 | 15 | Check marccent-web's live pages: forms, booking link, speed, Rank Math titles | Chrome | After step E |
 | 16 | Revise section 3's revenue table with an explicit "builds per year" input | Hub (docs PR) | Now |
 | 17 | Re-check the facts in section 11 before the first public page | Hub (docs PR) | Before step E |
-| 18 | Spanish page on marccent-web: the text (reviewed) and the page build | Marcos (text, reviewed); Code in marccent-wp (page, after step E) | Weeks 7 to 12 from Day 1 |
+| 18 | Spanish page on marccent-web for the remote track: the text (reviewed) and the page build | Marcos (text, reviewed); Code in marccent-wp (page, after step E) | Weeks 7 to 12 from Day 1 |
 
 Nothing in this list asks the freeze to end early. Items 10 and 14 need Marcos's word first.
 
@@ -199,13 +221,13 @@ Nothing in this list asks the freeze to end early. Items 10 and 14 need Marcos's
 
 Each decision has a recommendation and the reason. Each is either a rule (it changes PRODUCT-LINE.md, AGENTS.md or
 WORKING.md, and needs a written OK and a Decisions line) or a one-off. D1 and D4 and the clock were decided by Marcos
-by cards on 2026-12-13; the rest are open.
+by cards on 2026-12-13, and D2 in his own words the same day; the rest are open.
 
 - **D1. Sell before 1.0.0?** DECIDED 2026-12-13: no freeze exception. Before 1.0.0 only audits and proposals are sold;
   marccent-web is built after Day 1 (step E). No rule changes.
-- **D2. First niche.** OPEN. Options: landscaping (cr-landscape is the closest proof); a trade; the niche of rimrock or rc-imp.
-  **Recommendation: one niche only, landscaping, unless rimrock or rc-imp is a better fit.** One niche gives one kit and one
-  set of case studies. **One-off.**
+- **D2. First niche.** DECIDED 2026-12-13 (Marcos, in his own words): no niche other than small business, even for remote
+  clients. Two separate strategies, a local track and a remote track (section 2). Its one-niche assumptions are split in
+  section 2. **One-off.**
 - **D3. Migration and build price.** OPEN. Options: one fixed number ($500 from the marketing plan, or $1,500 from the business
   plan's low end); page-count tiers. **Recommendation: no price until the three family migrations are timed.** Then set a
   fixed fee plus a 12-month plan. **One-off.**
