@@ -35,6 +35,10 @@ const cases = read('markup/cases.json');
 const allowlist = existsSync(join(ROOT, 'markup/coverage-gaps.json')) ? read('markup/coverage-gaps.json') : { gaps: [] };
 const testFiles = existsSync(join(ROOT, 'tests')) ? walk('tests', (f) => f.endsWith('.spec.mjs')) : [];
 const componentFiles = walk('components', (f) => f.endsWith('.js'));
+// Marcos's ruling (2026-12-08, docs/PRODUCT-LINE.md Decisions): these are helpers, not components. Not public.
+const INTERNAL_HELPERS = new Set([ 'core', 'designs', 'hoc', 'pause-offscreen' ]);
+// The cases page (npm run cases) renders what markup/reference.json holds.
+const reference = existsSync(join(ROOT, 'markup/reference.json')) ? read('markup/reference.json') : {};
 
 // One entry per public component name (kebab-case).
 const components = new Map();
@@ -49,6 +53,7 @@ for (const key of Object.keys(cases)) {
 }
 for (const file of componentFiles) {
   const name = file.split('/').pop().replace(/\.js$/, '');
+  if (INTERNAL_HELPERS.has(name)) continue;
   entry(name).file = relative(ROOT, join(ROOT, file));
 }
 for (const item of components.values()) {
@@ -67,6 +72,11 @@ for (const item of components.values()) {
   if (missing.length && gap) listed.push(`${item.name}: ${missing.join(', ')} (${gap.issue})`);
   else if (missing.length) problems.push(`${item.name}: ${missing.join(', ')}`);
   else if (gap) problems.push(`${item.name}: now covered, remove it from markup/coverage-gaps.json`);
+  else {
+    // Not allowlisted and has a case: it must be on the cases page too.
+    const onPage = item.caseKeys.some((key) => Array.isArray(reference[key]) && reference[key].length > 0);
+    if (!onPage) problems.push(`${item.name}: not on the cases page (markup/reference.json)`);
+  }
 }
 for (const gap of allowlist.gaps) {
   if (!components.has(gap.component)) problems.push(`${gap.component}: in markup/coverage-gaps.json but not a public component; remove it`);
