@@ -1,5 +1,5 @@
 /*
- * CodeTabs (components/ui/code-tabs.js): a TabBar with one code editor per language (HTML, CSS, JS) and an optional
+ * CodeTabs: a TabBar with one code editor per language (HTML, CSS, JS) and an optional
  * Preview tab. The editors are the Code setup's (core/components.js, define 'code'): an edit there writes the editor's
  * textarea (the form field) and fires its input event. This setup merges that edit into the value, as React's onChange
  * does: the whole { html, css, js } (each language's code, from its editor), announced as marccent:change on the box
