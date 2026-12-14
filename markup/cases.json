@@ -1340,18 +1340,6 @@
       }
     }
   ],
-  "statCard": [
-    {
-      "case": "a progress ring",
-      "fields": {
-        "icon": "clipboard-list",
-        "value": "60%",
-        "label": "Done",
-        "fill": 60,
-        "text": "Six of ten."
-      }
-    }
-  ],
   "stepBar": [
     {
       "case": "the second of four",
