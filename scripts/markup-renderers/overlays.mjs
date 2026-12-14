@@ -178,7 +178,8 @@ const popover = (f) => {
 const alert = (f) => {
   const tone = f.tone ?? 'primary';
   const role = tone === 'danger' ? 'alert' : 'status';
-  return `<div data-component="alert" role="${role}" class="pad border round bg-${esc(tone)}">${f.content}</div>`;
+  const variant = f.variant ? ` variant-${esc(f.variant)}` : '';
+  return `<div data-component="alert" role="${role}" class="pad border round bg-${esc(tone)}${variant}">${f.content}</div>`;
 };
 
 // --- Dock and nav (components/widgets/nav.js) -------------------------------------------------------------------------
