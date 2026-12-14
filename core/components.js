@@ -28,6 +28,7 @@ import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
 import { setupRadar } from './radar';
+import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
 import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
@@ -358,6 +359,9 @@ define('tab-bar', (box) => {
     }),
   ]);
 });
+
+// CodeTabs: the value per language is announced on each edit (core/code-tabs.js).
+define('code-tabs', codeTabs);
 
 // Inverse mode: the element in the mode opposite its surroundings' (core/inverse-mode.js).
 define('inverse-mode', watchInverseMode);
