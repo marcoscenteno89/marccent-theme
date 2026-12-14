@@ -1103,6 +1103,22 @@
       }
     }
   ],
+  "designCards": [
+    {
+      "case": "the design styles",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
+  "designSelect": [
+    {
+      "case": "the design style, in a row",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
   "paletteCards": [
     {
       "case": "the site's palettes",
