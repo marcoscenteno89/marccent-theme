@@ -33,6 +33,7 @@ import { dataTable } from './data-table';
 import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
 import { setupPaletteSwatches } from './palette-swatches';
+import { setupPaletteCards } from './palette-cards';
 import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
 /*
@@ -159,6 +160,8 @@ define('modal', dialog);
 
 // PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
 define('palette-swatches', setupPaletteSwatches);
+// PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
+define('palette-cards', setupPaletteCards);
 // The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
 define('rainbow-toggle', setupRainbowToggle);
 define('mode-toggle', setupModeToggle);
@@ -229,19 +232,8 @@ define('clock', setupClock);
 define('counter', setupCounter);
 define('stopwatch', setupStopwatch);
 
-// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
-// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
 // AnimPlayer (visuals/animations.js): the picked animation on the stage (core/anim-player.js).
 define('anim-player', setupAnimPlayer);
-
-define('blur', (svg) => {
-  const blur = svg.querySelector('feGaussianBlur');
-  if (!blur) return;
-  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
-  const observer = new ResizeObserver(size);
-  observer.observe(svg.parentNode);
-  return () => observer.disconnect();
-});
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));

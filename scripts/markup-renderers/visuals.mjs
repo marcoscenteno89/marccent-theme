@@ -1,6 +1,6 @@
 /*
  * Visual, animation and layout renderers for scripts/markup.mjs (task 073, piece 2, #765): the HTML the React components
- * (components/visuals/animations.js, effects.js Orbit, OrbitItem and Countdown, components/widgets/layout.js HexGrid,
+ * (components/visuals/animations.js, core/orbit.js Orbit and OrbitItem, components/widgets/layout.js HexGrid,
  * HexFlip, Timeline, components/widgets/map.js) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
@@ -39,7 +39,7 @@ const hexGrid = (cells, { perRow, at }) => {
   return `<div data-component="hex-grid" class="grid fixed gap-0" style="--cols:${cols};grid-auto-rows:1fr">${items}</div>`;
 };
 
-// Orbit (components/visuals/effects.js): a ring of items turned round a hub; the pointer wedge aims at the picked one.
+// Orbit (its plain-JS player is core/orbit.js): a ring of items turned round a hub; the pointer wedge aims at the picked one.
 const ORBIT_SQUASH = 0.38;
 const orbit = (f) => {
   const items = f.items ?? [];
@@ -76,7 +76,7 @@ const orbit = (f) => {
   return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${hub}${list}</div></div>`;
 };
 
-// OrbitItem (effects.js): a circle on the ring, the picked one filled; sync: a plain span (no button) for the clock.
+// OrbitItem (core/orbit.js): a circle on the ring, the picked one filled; sync: a plain span (no button) for the clock.
 const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   const glyph = typeof item.icon === 'string' ? icon(item.icon.startsWith('fa-') ? item.icon.replace(/^fa-/, '') : item.icon, {}) : '';
   const classes = ['circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
@@ -152,7 +152,7 @@ export const renderers = {
       + '</div></article>'
       + `<div class="grid cols-1 gap-sm">${cards}</div></div>`;
   },
-  // Orbit (effects.js): the items on a ring around the hub, turning or synced (the clock's minutes are the empty ring).
+  // Orbit (core/orbit.js): the items on a ring around the hub, turning or synced (the clock's minutes are the empty ring).
   orbit: (f) => orbit(f),
   // The solar system: one Orbit of the planets, each an item (the hub shows the first planet's name and fact).
   solarSystem: (f) => orbit({ items: f.planets.map((p) => ({ title: p.title, text: p.text })) }),

@@ -122,7 +122,7 @@ export const renderers = {
   miniThemeEditor: (f) => miniThemeEditor(f),
   themeEditor: (f) => themeEditor(f),
   // Palette cards and swatches (theme/palette-cards.js, palette-swatches.js): one loading spinner until the theme loads.
-  paletteCards: () => spinner(),
+  paletteCards: (f) => `<div data-component="palette-cards" data-scope="${esc(f.scope)}">${spinner()}</div>`,
   paletteSwatches: (f) => (f.slider
     ? `<div data-component="palette-swatches" data-scope="${esc(f.scope)}" data-slider="true" class="grid items-center gap-xs" role="group" aria-label="Theme colors">${spinner()}</div>`
     : `<div data-component="palette-swatches" data-scope="${esc(f.scope)}" class="row-wrap gap-sm" role="group" aria-label="Theme colors">${spinner()}</div>`),

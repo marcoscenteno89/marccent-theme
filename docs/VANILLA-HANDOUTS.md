@@ -24,7 +24,7 @@ Each task waits for the one before it. Code starts a task only after the previou
 | Task | Components (from the task file) | Code text | Chrome text |
 |---|---|---|---|
 | 014 forms | ui/form, field, file-drop, toggle-button, rating | "Take docs/tasks/marccent-theme/014-vanilla-forms.md." | Open each form component's case (`/#<key>`) at 375, 768, 1280 px. Typing in a field, toggling a button and choosing a file must work as before. |
-| 015 counters | ui/counter, count-up, clock, blur, toast | "Take docs/tasks/marccent-theme/015-vanilla-counters.md." | On each case: counters count up once on screen; the clock shows the time; blur and toast appear on their trigger. |
+| 015 counters | ui/counter, count-up, clock, toast | "Take docs/tasks/marccent-theme/015-vanilla-counters.md." | On each case: counters count up once on screen; the clock shows the time; toast appears on its trigger. |
 | 016 disclosure | ui/accordion, expand-button, widgets/nav, slider-pager | "Take docs/tasks/marccent-theme/016-vanilla-disclosure.md." | Accordion opens and closes; expand button toggles; nav shows and hides on the phone width; the slider pager moves. |
 | 017 carousels | widgets/carousel, card-fan, visuals/scenery, ui/price, ui/typeset | "Take docs/tasks/marccent-theme/017-vanilla-carousels.md." | Carousel: next and previous move the slide; the card fan spreads; prices and typeset show as before. |
 | 018 theme editors | theme/core, hoc, palette-cards, palette-swatches, toggles | "Take docs/tasks/marccent-theme/018-vanilla-theme-editors.md." | Theme editor: a palette card or swatch can be picked, and a toggle flips the preview. |
