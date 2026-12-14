@@ -34,6 +34,7 @@ import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
 import { setupPaletteSwatches } from './palette-swatches';
 import { setupDesignCards, setupDesignSelect } from './design-cards';
+import { setupMiniThemeEditor } from './theme-editor';
 import { setupPaletteCards } from './palette-cards';
 import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
@@ -172,6 +173,10 @@ define('rainbow-toggle', setupRainbowToggle);
 define('mode-toggle', setupModeToggle);
 define('glass-toggle', setupGlassToggle);
 define('theme-reset', setupThemeReset);
+
+// The mini theme editor's row (its one behaviour: the ring round the element it themes). The full editor has no setup:
+// its tiles are their own components.
+define('mini-theme-editor', setupMiniThemeEditor);
 define('drawer', dialog);
 
 /*
