@@ -97,26 +97,26 @@ const miniThemeEditor = (f) => {
   return `<div data-component="mini-theme-editor" data-scope="${esc(f.scope)}" class="grid items-center gap-xs mini-theme-editor" role="group" aria-label="${esc(label)}">`
     // design style | mode | glass | palette squares (a slider) | reset: each its own component.
     + `<div data-component="design-select" data-scope="${esc(f.scope)}">${spinner()}</div>`
-    + `<div data-component="mode-toggle" data-scope="${esc(f.scope)}">${spinner()}</div>`
-    + `<div data-component="glass-toggle" data-scope="${esc(f.scope)}">${spinner()}</div>`
+    + `<div data-component="mode-toggle" data-scope="${esc(f.scope)}" data-class="hover-expand">${spinner()}</div>`
+    + `<div data-component="glass-toggle" data-scope="${esc(f.scope)}" data-class="hover-expand">${spinner()}</div>`
     + `<div data-component="palette-swatches" data-scope="${esc(f.scope)}" data-slider="true" class="grid items-center gap-xs" role="group" aria-label="Theme colors">${spinner()}</div>`
-    + `<div data-component="theme-reset" data-scope="${esc(f.scope)}">${spinner()}</div></div>`;
+    + `<div data-component="theme-reset" data-scope="${esc(f.scope)}" data-class="hover-expand">${spinner()}</div></div>`;
 };
 
 // ThemeEditor (theme/theme-editor.js) with no theme yet: its heading card, then the palette, the style and the toggles as loading.
 const themeEditor = (f) => {
   const label = f.scope === 'site' ? 'Site theme' : f.scope;
   // Each child is its own component (its setup fills the spinner): the palette cards, design cards and toggles.
-  const child = (kind) => `<div data-component="${kind}" data-scope="${esc(f.scope)}">${spinner()}</div>`;
+  const child = (kind, cls) => `<div data-component="${kind}" data-scope="${esc(f.scope)}"${cls ? ` data-class="${cls}"` : ''}>${spinner()}</div>`;
   const card = (extra, heading, body) => `<div class="bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center ${extra}"><h3 class="h6 text-uppercase">${heading}</h3>${body}</div>`;
   return `<div data-component="theme-editor" data-scope="${esc(f.scope)}" role="group" aria-label="${esc(label)}" class="grid theme-editor dense" style="--cols:6;--min:max(9rem, (60rem - 100%) * 999)">`
     + '<div class="bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 content-center"><h2 class="h4">Theme editor</h2>'
     + '<p class="fs-sm">Pick a palette and a design style; every page changes with you. Saved in this browser.</p></div>'
     + `<div class="span-4 row-span-2">${child('palette-cards')}</div>`
     + `<div class="span-4 row-span-2">${child('design-cards')}</div>`
-    + card('', 'Mode', child('mode-toggle'))
-    + card('', 'Glass', child('glass-toggle'))
-    + card('span-2', 'Start over', child('theme-reset'))
+    + card('', 'Mode', child('mode-toggle', 'hover-expand'))
+    + card('', 'Glass', child('glass-toggle', 'hover-expand'))
+    + card('span-2', 'Start over', child('theme-reset', 'hover-expand'))
     + '</div>';
 };
 

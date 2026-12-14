@@ -13,5 +13,10 @@ test('the theme editor and the mini theme editor render with a theme, not spinne
   await expect(mini.locator('[data-palette]').first()).toBeAttached({ timeout: 10000 });
 
   await expect(full.locator('.spinner')).toHaveCount(0, { timeout: 10000 });
+  // The mode, glass and reset buttons keep the React className (hover-expand), in both editors where they are.
+  for (const kind of [ 'mode-toggle', 'glass-toggle', 'theme-reset' ]) {
+    await expect(full.locator(`[data-component="${kind}"] button`)).toHaveClass(/\bhover-expand\b/);
+  }
+  await expect(mini.locator('[data-component="mode-toggle"] button')).toHaveClass(/\bhover-expand\b/);
   await expect(mini.locator('.spinner')).toHaveCount(0, { timeout: 10000 });
 });
