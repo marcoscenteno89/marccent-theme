@@ -72,5 +72,5 @@ export const renderers = {
   // Trace (components/ui/trace.js): the outline drawn over its parent, for the stroke hover effects.
   trace: () => '<svg data-component="trace" class="trace" aria-hidden="true"><rect pathLength="100"></rect></svg>',
   // Parallax (components/effects.js): its content, lagging the scroll by its speed (a data attribute).
-  parallax: (f) => `<div data-component="parallax" data-speed="${f.speed}" class="parallax">${f.content}</div>`,
+  parallax: (f) => `<div data-component="parallax" data-speed="${esc(f.speed ?? 0.2)}" class="parallax">${f.content}</div>`,
 };
