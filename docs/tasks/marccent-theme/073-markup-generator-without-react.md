@@ -1,5 +1,5 @@
 # Task 073: the markup generator (scripts/markup.mjs) without React, before task 021
-Status: open (partly done: steps 0 to 2 merged as #769, #770, #771; steps 3 to 7 open, see Status update below)
+Status: done (all steps merged on master, 2026-12-14: #769, #770, #771, #910, #923, #924, #925, #933; see Status update below)
 Priority: high (core; it blocks task 021, which deletes React)
 Repo: marccent-theme
 Issue: #759
@@ -46,21 +46,19 @@ So the only React in the build is `scripts/markup.mjs`, and it writes `markup/re
 - Any change to a component's look or markup. If the React output and the plain output differ, stop and write the difference in the PR body. Do not change `reference.json` to match.
 - Task 046 (the React lib helpers): they go with task 021.
 
-## Status update (2026-12-14, checked on master a22045d)
+## Status update (2026-12-14, checked on master 9d2d543)
 
-Task 073 is NOT complete. Its steps are split into issues #761 to #768 (one per renderer group, plus the switch).
+Task 073 is DONE. Its steps are issues #761 to #768 (one per renderer group, plus the switch), all merged. Checked on master: `git grep -n "from 'react'\|react-dom\|swiper/react\|from './components/" -- scripts` prints only the README comment (scripts/markup-renderers/README.md line 16) and one comment in scripts/markup-renderers/motion.mjs line 31; no import remains.
 
 | Step | Issue | PR | State |
 |---|---|---|---|
 | 0. baseline and shared contract | #761 | #769 | merged |
 | 1. layout and base renderers | #762 | #770 | merged |
 | 2. overlay, menu and navigation renderers | #763 | #771 | merged |
-| 3. carousel, board and decorative renderers (motion.mjs) | #764 | none open | open, needs a PR |
-| 4. visual and animation renderers (visuals.mjs) | #765 | none open | open, needs a PR |
-| 5. data and display renderers (data.mjs) | #766 | none open | open, needs a PR |
-| 6. forms and theme-editor renderers (forms.mjs) | #767 | none open | open, needs a PR |
-| 7. switch scripts/markup.mjs to the modules and remove React | #768 | none open | open, needs a PR |
+| 3. carousel, board and decorative renderers (motion.mjs) | #764 | #910 | merged (5201866) |
+| 4. visual and animation renderers (visuals.mjs) | #765 | #923 | merged (5a48a4c) |
+| 5. data and display renderers (data.mjs) | #766 | #924 | merged (250165a) |
+| 6. forms and theme-editor renderers (forms.mjs) | #767 | #925 | merged (0bd4701) |
+| 7. switch scripts/markup.mjs to the modules and remove React | #768 | #933 | merged (9d2d543) |
 
-Why #759 stays open: `scripts/markup.mjs` still has 73 import lines on master, including `react`, `react-dom/server`, `swiper/react` and about 60 `components/` imports (lines 15 to 73). Until step 7 (#768) lands, every React file is still imported by the build, so task 125 and the other delete tasks cannot run.
-
-The exact final change (step 7, #768): delete lines 15 to 17 (react, swiper/react, react-dom/server) and every `components/` import in lines 18 to 73 that a renderer module now covers; the renderers under scripts/markup-renderers/ are the only source. Then `git grep -n "from 'react'\|react-dom\|swiper/react\|from './components/" scripts` must print nothing except the comments in scripts/markup-renderers/README.md.
+Task 073 is complete: step 7 (#768, PR #933) removed the React imports from scripts/markup.mjs, so the build no longer imports React. Tasks 125 and the other delete tasks can run. Issue #759 closes with this task.
