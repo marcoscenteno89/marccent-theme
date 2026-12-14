@@ -1,8 +1,8 @@
 # Task 099: the three open subtasks of 018, split out of task 018 (layouts #455, design cards #456, manual check #457)
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: #455, #456, #457 (under #336 and #221)
-Blocked by: #472 (task 065, 018a), tasks 074, 075, 076
+Blocked by: none. Tasks 074, 075 and 076 are merged (#949, #951, #954); task 065 is met (#472 closed as superseded by #729; core/theme-view.js is on master).
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
