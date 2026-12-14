@@ -6,10 +6,9 @@ import { watchInView } from '../../lib/in-view';
 import { Store, useStore } from '../../lib/store';
 
 /*
- * Motion effects ported from the anthem site: Orbit (the ag page's click-to-rotate circle), Countdown (the gooey
- * 5..0 counter) and Parallax / useParallax (scroll parallax). Countdown's look is in animations.css.
- * All three respect prefers-reduced-motion. The motion itself is plain-JS classes (OrbitPlayer, CountdownTimer,
- * ParallaxMotion); the components only mount them and render.
+ * Motion effects ported from the anthem site: Orbit (the ag page's click-to-rotate circle). Countdown and Parallax moved
+ * to plain JS (core/countdown.js, core/parallax.js; task 127). Orbit stays here until Marcos releases it.
+ * It respects prefers-reduced-motion. The motion itself is the plain-JS class OrbitPlayer; the component mounts it and renders.
  */
 
 /* ---------- orbit ---------- */
@@ -191,148 +190,6 @@ const OrbitItem = ({ icon, title, text, angle = 0, size, picked = false, sync = 
 // The clock's hour numbers, 12 first so it sits at the top (startAngle -90).
 const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => <OrbitItem key={n} icon={<span>{n}</span>} title={`${n} o'clock`} />);
 
-/* ---------- countdown ---------- */
-
-// How long the bars sit collapsed in the middle between digits, then how long each digit holds (ms).
-const COUNTDOWN_GAP = 600;
-const COUNTDOWN_HOLD = 1000;
-
-/**
- * GooDigit: one digit drawn by five bars that fold from one number into the next, blurred together by an SVG "goo"
- * filter (the bars' shapes per digit: .countdown in animations.css). null: the bars sit collapsed as a dot.
- * Size with --countdown-size (style), color with `color`.
- * @param {number|null} digit - 0..9.
- */
-const GooDigit = forwardRef(({ digit, className, style, ...rest }, ref) => {
-  const filter = 'goo' + useId().replace(/:/g, ''); // useId's colons break url(#...)
-  return (
-    <>
-      <div ref={ref} data-component="goo-digit" className={cx('countdown', className)} data-digit={digit ?? undefined} style={{ ...style, filter: `url(#${filter})` }} {...rest}>
-        <i /><i /><i /><i /><i />
-      </div>
-      <svg className="countdown-filter" aria-hidden="true">
-        <filter id={filter}>
-          <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
-          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo" />
-          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-        </filter>
-      </svg>
-    </>
-  );
-});
-GooDigit.displayName = 'GooDigit';
-
-/**
- * CountdownTimer: counts el (a GooDigit's box) down from `from` to 0 by setting its data-digit, with a collapsed
- * dot between digits. Calls onDone once 0 has shown, and stays on 0. destroy() stops it.
- */
-class CountdownTimer {
-  constructor(el, from, onDone) {
-    this.el = el;
-    this.onDone = onDone;
-    this.n = Math.min(Math.max(from, 0), 9);
-    this.show();
-  }
-  set(digit) {
-    if (digit === null) delete this.el.dataset.digit;
-    else this.el.dataset.digit = digit;
-    this.el.setAttribute('aria-label', digit ?? '');
-  }
-  show() {
-    this.set(null);
-    this.timer = setTimeout(() => {
-      this.set(this.n);
-      this.timer = setTimeout(() => (this.n-- > 0 ? this.show() : this.onDone?.()), COUNTDOWN_HOLD);
-    }, COUNTDOWN_GAP);
-  }
-  destroy() { clearTimeout(this.timer); }
-}
-
-/**
- * Countdown: a GooDigit run by a CountdownTimer.
- * @param {number} [from=5] - Starting digit, 0..9.
- * @param {Function} [onDone]
- */
-const Countdown = ({ from = 5, onDone, className, style }) => {
-  const ref = useRef(null);
-  const done = useRef(onDone);
-  done.current = onDone;
-  useEffect(() => {
-    const timer = new CountdownTimer(ref.current, from, () => done.current?.());
-    return () => timer.destroy();
-  }, [from]);
-  return <GooDigit ref={ref} data-name="countdown" data-from={from} digit={null} className={className} style={style} role="timer" />;
-}
-
-/* ---------- parallax ---------- */
-
-/**
- * ParallaxMotion: moves node along y as the page scrolls: 0 when its parent is centered in the window, then
- * (how far the window's center is past the parent's) x speed. Positive speed lags the scroll (a background feel: it
- * slides down in its parent as you scroll down), negative leads it.
- * Measures the parent, not the element, so its own movement doesn't feed back. Runs only while the parent is
- * near the screen, once per frame, and stays still for reduced motion. Give the parent overflow: clip to hide
- * the edges the element uncovers. destroy() stops it.
- * @param {HTMLElement} node @param {number} [speed=0.2]
- */
-class ParallaxMotion {
-  constructor(node, speed = 0.2) {
-    this.node = node;
-    this.parent = node.parentElement;
-    this.speed = speed;
-    this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    this.frame = 0;
-    this.visible = false;
-    this.observer = new IntersectionObserver(([ entry ]) => { this.visible = entry.isIntersecting; this.queue(); },
-      { rootMargin: '25% 0px' });
-    this.observer.observe(this.parent);
-    window.addEventListener('scroll', this.queue, { passive: true });
-    window.addEventListener('resize', this.queue);
-    this.motion.addEventListener('change', this.draw);
-  }
-  draw = () => {
-    this.frame = 0;
-    const box = this.parent.getBoundingClientRect();
-    // Distance of the window's center past the parent's: as the page scrolls down it grows, so the element slides
-    // down inside its parent (it lags; far layers sink behind near ones).
-    const offset = (window.innerHeight / 2 - (box.top + box.height / 2)) * this.speed;
-    this.node.style.translate = this.motion.matches ? '' : `0 ${offset.toFixed(1)}px`;
-  };
-  queue = () => { if (this.visible && !this.frame) this.frame = requestAnimationFrame(this.draw); };
-  destroy() {
-    this.observer.disconnect();
-    window.removeEventListener('scroll', this.queue);
-    window.removeEventListener('resize', this.queue);
-    this.motion.removeEventListener('change', this.draw);
-    cancelAnimationFrame(this.frame);
-  }
-}
-
-/**
- * useParallax: a ParallaxMotion on the ref'd element for the component's lifetime.
- * @param {number} [speed=0.2]
- * @returns {React.RefObject}
- */
-const useParallax = (speed = 0.2) => {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (!ref.current?.parentElement) return;
-    const parallax = new ParallaxMotion(ref.current, speed);
-    return () => parallax.destroy();
-  }, [speed]);
-  return ref;
-}
-
-/**
- * Parallax: a box moved by useParallax.
- * @param {number} [speed=0.2] @param {string} [as='div'] - Element to render.
- */
-const Parallax = ({ speed = 0.2, as: Tag = 'div', className, children }) => {
-  const ref = useParallax(speed);
-  return <Tag ref={ref} data-component="parallax" data-speed={speed} className={cx('parallax', className)}>{children}</Tag>;
-}
-
 export {
-  Orbit, OrbitItem, OrbitPlayer, GooDigit, Countdown, CountdownTimer, Parallax, useParallax,
-  ParallaxMotion, reducedMotion
+  Orbit, OrbitItem, OrbitPlayer, reducedMotion
 };
