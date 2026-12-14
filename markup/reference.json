@@ -1275,7 +1275,7 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+      "html": "<div data-component=\"palette-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "paletteSwatches": [

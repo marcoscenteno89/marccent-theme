@@ -32,6 +32,7 @@ import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
 import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
+import { setupPaletteCards } from './palette-cards';
 import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
 /*
@@ -156,6 +157,8 @@ const dialog = (el) => all([
 ]);
 define('modal', dialog);
 
+// PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
+define('palette-cards', setupPaletteCards);
 // The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
 define('rainbow-toggle', setupRainbowToggle);
 define('mode-toggle', setupModeToggle);
