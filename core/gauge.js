@@ -1,15 +1,21 @@
 import { fraction } from './ring';
 
 /*
- * Gauge (the markup engine's twin of components/ui/gauge.js): the root's --gauge-value is its value as a fraction of
- * its maximum, clamped to 0..1 and rounded to 4 decimals, as the React Gauge sets it. The value and maximum come from
- * the markup's own aria-valuenow and aria-valuemax, so the markup stays as the server wrote it. gauge.css draws the
- * ring or the needle from that variable. Nothing to undo. Returns nothing; components.js registers it.
- * @param {HTMLElement} el - a [data-component="gauge"] root
+ * Gauge (components/ui/gauge.js): the dial's fill is --gauge-value on the root (0 to 1), the value over the maximum
+ * (aria-valuenow over aria-valuemax). The markup has it already (a server writes it); this keeps it true when the page
+ * changes the meter's value, so the dial moves with it. The number is the value as given.
  */
-export const setupGauge = (el) => {
-  const value = Number(el.getAttribute('aria-valuenow'));
-  const maximum = Number(el.getAttribute('aria-valuemax') ?? 100);
-  if (!Number.isFinite(value) || !(maximum > 0)) return;
-  el.style.setProperty('--gauge-value', Number(fraction(value, maximum).toFixed(4)));
+const fill = (el) => {
+  const max = Number(el.getAttribute('aria-valuemax')) || 100;
+  el.style.setProperty('--gauge-value', Number(fraction(Number(el.getAttribute('aria-valuenow')), max).toFixed(4)));
 };
+
+// define('gauge', setupGauge): fills it now, and again whenever its value or maximum changes.
+const setupGauge = (el) => {
+  fill(el);
+  const watch = new MutationObserver(() => fill(el));
+  watch.observe(el, { attributes: true, attributeFilter: [ 'aria-valuenow', 'aria-valuemax' ] });
+  return () => watch.disconnect();
+};
+
+export { setupGauge };
