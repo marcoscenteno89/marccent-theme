@@ -166,7 +166,7 @@
 /* PARALLAX (Parallax / useParallax in components/visuals/effects.js): the script sets translate every frame. */
 .parallax { will-change: translate; }
 
-/* DIVIDER MOTIONS (Divider in components/widgets/divider.js, data-motion). roll: the wave slides sideways; tide: three
+/* DIVIDER MOTIONS (Divider in divider.js (React, removed by task 128), data-motion). roll: the wave slides sideways; tide: three
    layers at three speeds, the middle one the other way; swell: a slow roll that bobs; breathe: the dome rises and
    settles. The rolling layers are two tiles wide (components/divider.css), so sliding by one loops. */
 @keyframes divider-roll { to { translate: -50% 0; } }

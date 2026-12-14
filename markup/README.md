@@ -4,7 +4,7 @@ The HTML the React components render, for hosts that write the same markup thems
 `render.php`, django-marccent's template tags), so their copies can't drift from the components unnoticed.
 
 - `cases.json`: the inputs, in fields every host has (a button's label, href, icon, newTab, trace and extra classes; an
-  icon's name, family and classes; a section's, grid's or card's settings, as `components/widgets/section.js` names
+  icon's name, family and classes; a section's, grid's or card's settings, as `section.js (React, removed by task 128)` names
   them, and its `content`, HTML the host puts inside as it is; a nav bar's brand (name, href, logo) and menu items).
 - `reference.json`: each case with the HTML the component renders for it. Written by `npm run markup`
   (`scripts/markup.mjs`, which maps the fields to the component's props); `npm test` fails when it's out of date.
