@@ -178,7 +178,8 @@ const popover = (f) => {
 const alert = (f) => {
   const tone = f.tone ?? 'primary';
   const role = tone === 'danger' ? 'alert' : 'status';
-  return `<div data-component="alert" role="${role}" class="pad border round bg-${esc(tone)}">${f.content}</div>`;
+  const variant = f.variant ? ` variant-${esc(f.variant)}` : '';
+  return `<div data-component="alert" role="${role}" class="pad border round bg-${esc(tone)}${variant}">${f.content}</div>`;
 };
 
 // --- Dock and nav (components/widgets/nav.js) -------------------------------------------------------------------------
@@ -236,7 +237,8 @@ const tabBar = (f) => {
     + 'transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>';
   return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${count}">${tabs}</div>${bar}</div>`
-    + `<div data-component="tab" role="tabpanel" class="pad-sm">${f.tabs[active].content}</div></div>`;
+    + f.tabs.map((tab, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${tab.content}</div>`).join('')
+    + '</div>';
 };
 
 // StepBar: chevrons chained into one bar: the steps before the current one done (a check), the current one the

@@ -16,7 +16,7 @@ Part of #759 (issue #761: baseline and shared contract).
 - No module imports `react`, `react-dom`, `swiper/react` or anything under `components/`. The plain version is
   written by hand as HTML strings, with the same markup React produces for that case.
 
-## Keys (RENDER keys in scripts/markup.mjs, 74)
+## Keys (RENDER keys in scripts/markup.mjs, 73)
 
 Listed in the order they appear in `RENDER`, from `grep -n` on `scripts/markup.mjs`:
 
@@ -26,7 +26,7 @@ popover, alert, map, animation, graph, animations, blur, board, carousel, slider
 radar, cardFan, calendar, code, codeTabs, compare, countdown, counter, dataTable, marquee, divider, dock, nav,
 expandButton, field, fileDrop, form, goo, hexFlip, hexGrid, layout, linkPreview, loading, miniThemeEditor,
 themeEditor, paletteCards, paletteSwatches, toggles, orbit, solarSystem, pagination, parallax, date-time,
-consent, contact, price, radialMenu, rating, stars, scenery, statCard, stepBar, stepForm, tabBar, tagInput,
+consent, contact, price, radialMenu, rating, stars, stepBar, stepForm, tabBar, tagInput,
 timeline, trace, typeset
 ```
 

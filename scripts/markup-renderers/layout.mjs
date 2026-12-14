@@ -72,7 +72,7 @@ const button = ({ href, icon = false, label, align, className, trace = false, re
 // components/widgets/section.js, Section: the band (wrap wrap-fluid, or stack with an image), its inner wrap (the
 // width, the padding, the grid and the gap), and an image (cover, with a shade) when there is one.
 const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-section', gap, surface, mode, center, minimumHeight,
-  image, imageAlt = '', shade = 50, className, content }) => {
+  image, imageAlt = '', shade = 50, variant, className, content }) => {
   const media = image
     ? `<img${attrs([['class', 'cover-img'], ['src', image], ['alt', imageAlt], ['loading', 'lazy'], ['decoding', 'async']])}/>`
       + el('div', [['aria-hidden', 'true'], ['style', style({ background: `rgb(0 0 0 / ${shade}%)` })]])
@@ -83,7 +83,7 @@ const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-sec
   ], content);
   return el(tag, [
     ['data-theme', mode || undefined],
-    ['class', cx('wrap wrap-fluid', image ? 'stack' : surface, className)],
+    ['class', cx('wrap wrap-fluid', image ? 'stack' : surface, variant && `variant-${variant}`, className)],
     ['style', style(minimumHeight ? { minHeight: minimumHeight, ...(!image && { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }) } : undefined)],
   ], media + inner);
 };
@@ -209,7 +209,7 @@ export const renderers = {
   icon: (f) => iconEl(f.name, f.family, f.classes || undefined),
   section: (f) => section({
     tag: f.tag, width: f.width, verticalPadding: f.verticalPadding, gap: f.gap, surface: f.surface, mode: f.mode, center: f.center,
-    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, className: f.classes || undefined,
+    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, variant: f.variant || undefined, className: f.classes || undefined,
     content: f.content,
   }),
   grid: (f) => grid({
