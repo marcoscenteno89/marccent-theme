@@ -1277,24 +1277,6 @@
       "html": "<div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
-  "designCards": [
-    {
-      "case": "the design styles",
-      "fields": {
-        "scope": "site"
-      },
-      "html": "<div data-component=\"design-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
-    }
-  ],
-  "designSelect": [
-    {
-      "case": "the design style, in a row",
-      "fields": {
-        "scope": "site"
-      },
-      "html": "<div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
-    }
-  ],
   "paletteCards": [
     {
       "case": "the site's palettes",
