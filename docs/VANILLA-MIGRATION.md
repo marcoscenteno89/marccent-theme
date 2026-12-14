@@ -1,12 +1,16 @@
 # Vanilla JS migration: order and inventory
 
-Set by Marcos on 2026-12-01: the theme is vanilla JS only (PRODUCT-LINE section 4, rule 11), so the React components are
-moved to vanilla JS first. Testing a React component is testing the wrong language, so new test work on those components
-waits until its vanilla twin exists.
+Set by Marcos on 2026-12-01: the theme is vanilla JS only (PRODUCT-LINE section 4, rule 11), so the React components are moved to vanilla JS first. Testing a React component is testing the wrong language, so new test work on those components waits until its vanilla twin exists.
+
+This file was regenerated from the task headers on master (commit of this PR). The table below is the header of each task file. A task with an open PR is marked `in progress` in its header, and the PR is named here.
+
+## Orbit and SolarSystem: claimed by Marcos (2026-12-01)
+
+Marcos is working on Orbit and SolarSystem himself, in Code (#192, #270, #341). Agents do not take them: no Orbit task, PR or issue, and no runner or fixer on them, until he releases them.
 
 ## Order
 
-Code takes the lowest-numbered task with `Status: open`. This is the order the tasks are in now:
+Code takes the lowest-numbered task with `Status: open`. Tasks in order (the number is the step in the plan, not the task number):
 
 Status as of 2026-12-06, read from master (`docs/tasks/marccent-theme/*.md`). This table replaces the 2026-12-01 table,
 which still said 012 was open. Task 012 is done (PR #268, merge f6262fe).
@@ -27,16 +31,18 @@ which still said 012 was open. Task 012 is done (PR #268, merge f6262fe).
 | 9 | 027 | open | DataTable (#263). New 2026-12-06. Can run in parallel with 010 (different files). |
 | 10 | 028 | open | TagInput (#264). New 2026-12-06. Run after 027 (both add a `define()` line). |
 | 11 | 029 | blocked until PR #381 and PR #482 merge | Layout (#265). New 2026-12-06. |
-| 11b | 030 | open (prefer after 020; rebase if not merged) | Leftovers with Needs migration: yes: gauge, radar, code-tabs, contact, date-time, pagination, graph |
-| 12 | 021 | blocked until 010 to 020, 027 to 029 | Delete React from the theme. Closes #221. Includes lib/ helpers (#266). |
+| 11b | 030 | open (prefer after 020; rebase if not merged) | Leftovers with Needs migration: yes: gauge, radar, code-tabs, contact, date-time, pagination |
+| 11c | 073 | open, before 021 | scripts/markup.mjs without React (the only React the build still needs). |
+| 12 | 021 | blocked until 073 and 010 to 020, 027 to 029 | Delete React from the theme. Closes #221. Includes lib/ helpers (#266). |
 | 13 | 022 | blocked until 021 | APG keyboard tests (radialMenu, tagInput) |
 | queued | 003, 007, 008, 009 | blocked | Behind the migration (Marcos, 2026-12-01). Not vanilla work. |
 
 Also 025 (radial menu ring) is done in PR #323, which is open and not merged. 026 (slider pager) is in PR #320 (task file)
 and PR #321 (code, waiting on the Chrome PASS). Master does not show them yet.
 
-Hub changes a task to `open` when the task before it merges. Tasks 007 to 009 can wait: none of them blocks a vanilla task.
-Task 010 can read the case instead of 009's scan (its step 1 allows that).
+The old table here listed 012 as open, 010 and 016 as blocked, and 017 as blocked. The headers said otherwise on the merged tasks. Those headers are fixed in this PR: 010 and 016 are done (merged), 017 is done. 020 is partly merged (#300): its header says open, and its Notes say what is left.
+
+Hub changes a task to `open` when the task before it merges. Tasks 003, 007, 008 and 009 are queued behind the migration (Marcos, 2026-12-01); 009 has an open PR (#328).
 
 ### Work that is already in flight (not a new task)
 
@@ -48,8 +54,8 @@ Task 010 can read the case instead of 009's scan (its step 1 allows that).
 | Compare (#262) | #440 | queue (issue assigned to Marcos) |
 | Effects rest (task 020) | #459 | queue |
 | Palette cards, swatches and toggle cases (#215 to #217) | #306 | queue |
-| Plain-JS setups for Graph and AnimPlayer (task 019 part B) | #303 (draft, on #301) | queue. Waits on the Swiper decision. |
-| Markup cases for Graph and AnimPlayer (task 019 part A) | #301 | queue. Swiper decision open. |
+| Plain-JS setup for AnimPlayer (task 019 part B) | #303 (draft, on #301) | queue. Waits on the Swiper decision. |
+| Markup case for AnimPlayer (task 019 part A) | #301 | queue. Swiper decision open. |
 | Slider pager (task 026) | #321 | queue. Chrome PASS needed on its head. |
 | Theme-view helper for 018a (#449) | #472 | queue |
 | Warnings: inline styles in components/theme and visuals (#421) | #471 | queue. Edits editor.js, mini-editor.js and designs.js, which task 021 deletes. Merge only if the warning fix is still wanted. |
@@ -103,9 +109,7 @@ Hub reads these defaults each time the queue reports. Marcos's answer replaces t
 
 ## Components still on React
 
-Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl "from 'react'" components lib`, run on
-master on 2026-12-01). Column "Task" is the task that writes the vanilla twin. "Core twin" means `core/` already has a
-`define()` for it; the React file is still deleted by 021.
+Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl "from 'react'" components lib`, run on master on 2026-12-01). That is 46 files. Column "Task" is the task that writes the vanilla twin. "Core twin" means `core/` already has a plain-JS setup for it; the React file is still deleted by task 021.
 
 | React file | Task | Note |
 |---|---|---|
@@ -128,7 +132,7 @@ master on 2026-12-01). Column "Task" is the task that writes the vanilla twin. "
 | components/widgets/layout.js | 029 | task 029 (2026-12-06), issue #265; also #201 (no case, no test file) |
 | components/ui/calendar.js | in flight | PR #469 (issue #434); no task file |
 | components/ui/compare.js | in flight | PR #440 (issue #262); no task file |
-| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js; components/visuals/graph.js | 030 | found by the Behavior tag (2026-12-06) |
+| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06) |
 
 ## Behavior tag (Marcos, 2026-12-06)
 
@@ -205,7 +209,6 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | visuals/canvas-scanner.js | yes | yes | state, effects |
 | visuals/canvas.js | yes | none | core/canvas.js |
 | visuals/effects.js | yes | yes | state and effects |
-| visuals/graph.js | yes | yes | formats day labels (Date) |
 | visuals/scenery-paths.js | none | none | path data, no logic |
 | visuals/scenery.js | yes | yes | computes style values (toFixed) |
 | widgets/card-button.js | none | none | static markup |
@@ -225,17 +228,13 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time, pagination and graph are in task 030. Hub writes the tasks; Code does them in order.
+**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030. Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 
-- **006 harness specs** run against the rendered DOM. Markup stays the same, so the specs stay, unless a component's
-  behavior is rewritten (e.g. modal and drawer focus, #227).
-- **022 tagInput keyboard test** is written against the React markup. Once tag-input has a vanilla twin, re-check it.
-- **#227** (modal and drawer focus) is fixed in the React code today. The vanilla modal (`core/`, define 'modal') replaces it, so
-  #227 closes with task 021, not before.
-- **Any test added now** for a React component (for example a new spec for layout, calendar or data-table) is redone
-  when the component moves. Write those tests after the vanilla twin exists.
+- **006 harness specs** run against the rendered DOM. Markup stays the same, so the specs stay, unless a component's behavior is rewritten (e.g. modal and drawer focus, #227).
+- **022 tagInput keyboard test** is written against the React markup. Once tag-input has a vanilla twin (task 027), re-check it.
+- **#227** (modal and drawer focus) is fixed in the React code today. The vanilla modal (`core/`, define 'modal') replaces it, so #227 closes with task 021, not before.
+- **Any test added now** for a React component is redone when the component moves. Write those tests after the vanilla twin exists.
 
-Give to: Code in marccent-theme (tasks 012 onward, in the order above). Marcos: the decision to block 003 and 007 to 009 is his
-to confirm.
+Give to: Code in marccent-theme (tasks in the order above). Marcos: the decisions in `docs/todo/review-for-marcos.md`.

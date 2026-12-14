@@ -1,5 +1,5 @@
 # Task 001: HexGrid's gap is a number, not gap classes (#152)
-Status: done (PR #160, merge aa93db3)
+Status: done
 Repo: marccent-theme
 Issue: marccent-theme#152
 Branch base: master
@@ -38,5 +38,6 @@ Do not touch any other file.
 - Give Hub: the branch name, the PR link, and the output of both checks. Hub verifies CI and merges.
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #160, merge aa93db3.
 
 - This is the only change in this task. If anything else in `83cd3c1` fails, report it. Do not fix it here.

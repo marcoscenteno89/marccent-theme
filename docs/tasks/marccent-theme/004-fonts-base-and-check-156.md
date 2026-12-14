@@ -1,5 +1,5 @@
 # Task 004: style fonts load without a host global (#156, from #155)
-Status: done (PR #166, merge 93cce40; Fixes #156)
+Status: done
 Repo: marccent-theme
 Issue: marccent-theme#156
 Branch base: master
@@ -46,6 +46,7 @@ Do not change `markup/fonts.json` or the registry.
 - Give Hub: the branch, the PR link, the outputs above. Hub verifies CI and merges. Chrome then checks the render on wp.localhost (see Notes).
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #166, merge 93cce40; Fixes #156.
 
 - **Chrome render check (after merge, not in this task).** On wp.localhost, three design styles (for example `minimal`, `brutalism`, `art-deco`): the heading font renders, not the fallback. Chrome reports to Marcos.
 - **Marcos decision (not in this task):** keep the latin-only subsets (smaller files, Cyrillic and Vietnamese fall back), or add the other subsets back. Write the question into the PR body; do not decide it here.

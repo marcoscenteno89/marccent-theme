@@ -7,7 +7,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-x
+Plain-JS setups in `core/` for the five form controls: Form, Field, FileDrop, ToggleButton and Rating. Part of #221 (vanilla JS only). PR #278 has Form and StepForm.
 
 ## Why blocked
 

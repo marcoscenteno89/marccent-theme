@@ -114,7 +114,7 @@ const Popover = ({ content, label, side = 'bottom', className = 'bg border round
 
   return (
     <>
-      {cloneElement(children, { id: anchorId, popovertarget: id })}
+      {cloneElement(children, { id: anchorId, popoverTarget: id })}
       <div ref={box} id={id} popover="auto" role="group" aria-label={label} data-component="popover" data-placement={side} className={cx('float', className)}>
         {content}
       </div>

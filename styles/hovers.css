@@ -608,3 +608,24 @@
   .hover-tilt.hover-tilt:hover { transform: none; }
   .hover-magnet.hover-magnet:hover { translate: none; }
 }
+
+/* FLIP X: any element with .hover-flip-x turns over on hover or keyboard focus, front face to back face. The back face
+   is its last child; the front is its first. The shape comes from a shape-* class on each face, not from this rule.
+   Pure CSS: the element is the turn, its two faces share one grid cell (the grid class on the element), and the back
+   face is turned half way round so it faces the visitor once the element has turned. */
+.hover-flip-x {
+  transform-style: preserve-3d;
+  transform: perspective(40rem) rotateY(0deg);
+  transition: transform var(--duration-slow) ease-in-out;
+  cursor: pointer;
+}
+.hover-flip-x > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.hover-flip-x > :last-child { transform: rotateY(180deg); }
+.hover-flip-x:is(:hover, :focus-visible) { transform: perspective(40rem) rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-flip-x { transition: none; }
+}

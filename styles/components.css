@@ -19,7 +19,6 @@
 @import "./components/dock.css";
 @import "./components/form.css";
 @import "./components/gauge.css";
-@import "./components/graph.css";
 @import "./components/loading.css";
 @import "./components/map.css";
 @import "./components/marquee.css";
@@ -30,4 +29,6 @@
 @import "./components/rating.css";
 @import "./components/sidebar.css";
 @import "./components/table.css";
+@import "./components/theme-editor.css";
+@import "./components/scenery.css";
 @import "./components/toast.css";

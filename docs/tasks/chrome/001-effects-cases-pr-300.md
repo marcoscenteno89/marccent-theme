@@ -1,5 +1,5 @@
 # Task 001: effects on the cases page (PR #300, head 46d389e)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #221 (vanilla JS only; task 020)
 Install: the cases server running from head commit 46d389ebac9c8c97f2ad2093dedacffad539c69a (none needed on wp.localhost)
@@ -49,3 +49,7 @@ Goal: check that the four plain-JS effects work on the cases page at the head co
 ## Report to
 
 Marcos. Always.
+
+## Record (2026-12-08)
+
+Marcos does not remember a Chrome PASS for this PR. Its PR merged without the Chrome gate (PRODUCT-LINE.md Decisions, 2026-12-08).

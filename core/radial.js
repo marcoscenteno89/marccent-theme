@@ -6,6 +6,8 @@
  * into an x (rotate 135deg); Escape closes and gives focus back to the button; a picked item closes the ring.
  * Everything else the markup has as inline styles (the delays, the sizes) stays as it is.
  */
+import { angle, ringTransform } from './ring';
+
 const DEFAULT_RADIUS = '5rem';
 
 const radiusOf = (ring) => {
@@ -25,8 +27,8 @@ const radialMenu = (ring) => {
     button.setAttribute('aria-expanded', String(open));
     button.style.rotate = open ? '135deg' : '0deg';
     items.forEach((item, i) => {
-      const angle = (i * 360) / items.length - 90;
-      item.style.transform = open ? `rotate(${angle}deg) translate(${radius}) rotate(${-angle}deg)` : 'none';
+      const deg = angle(i / items.length, -90);
+      item.style.transform = open ? ringTransform(deg, radius) : 'none';
       item.style.opacity = open ? '1' : '0';
       item.style.pointerEvents = open ? 'auto' : 'none';
       item.tabIndex = open ? 0 : -1;
