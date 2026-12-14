@@ -2,7 +2,7 @@
 Status: blocked
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only, no React in the theme)
-Blocked by: tasks 125 to 131 (the React file deletions split out of this task on 2026-12-13), and the vanilla tasks listed in item 4 below. Scope after the split: only the last step (react/index.js, the ./react export, lib/ React helpers and any file left over). Run this task last.
+Blocked by: tasks 125 to 131, 141, 146, 148, 149, 150, 161 to 164 (the React file deletions split out of this task on 2026-12-13), and the vanilla tasks listed in item 4 below. Scope after the split: only the last step (react/index.js, the ./react export, lib/ React helpers and any file left over). Run this task last.
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
@@ -30,6 +30,10 @@ The theme ships no React. `react/index.js` and the `./react` export are removed,
    without importing React (for example `components/ui/button.js`, `menu.js`, `icon.js`, `pagination.js`), so the grep in
    Done when does not find them. Question 1 in `docs/todo/review-for-marcos.md` decides what generates
    `markup/reference.json` and what those files become. Until it is decided, this task cannot pass its checks.
+
+## List updated 2026-12-14 (Hub, docs)
+
+The step 1 list below is out of date. The React files still on master (33 that import `react` or `hoc`, checked on master at 2026-12-14) have these owners: `components/theme/designs.js`, `editor.js`, `mini-editor.js`, `palette-swatches.js`, `toggles.js` (task 161, #980); `components/theme/palette-cards.js`, `ui/field.js`, `ui/form.js`, `ui/modal.js` (task 129, #981); `ui/expand-button.js`, `ui/toggle-button.js` (task 130); `ui/popover.js`, `widgets/nav.js` (task 131, #975); `ui/accordion.js` (141); `ui/rating.js` (146); `widgets/card-fan.js` (148); `widgets/layout.js` (149, 150); `widgets/map.js` (162); `visuals/canvas.js`, `visuals/canvas-scanner.js`, `visuals/animations.js`, `pause-offscreen.js`, `theme/hoc.js` (163); `ui/price.js`, `widgets/carousel.js`, `widgets/slider-pager.js`, `ui/toast.js`, `theme/core.js` (164); `lib/*` helpers (046); `react/index.js` and `package.json` (this task, last). Task 021 does only the last step, with the grep in Done when.
 
 ## Steps (when unblocked)
 
