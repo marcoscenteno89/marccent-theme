@@ -61,11 +61,11 @@ const sections = Object.entries(reference).map(([ key, cases ]) => `
     <article class="grid cols-1 gap-sm">
       <h3 class="h6">${esc(c.case)}</h3>
       <div class="grid gap" style="--cols:${1 + adapters.length};--min:18rem">
-        ${(({ html, button }) => `<div class="grid cols-1 gap-sm content-start"><small class="text-muted">theme (reference)</small>${button}<div class="${box(key)}"${boxStyle(key)}>${html}</div></div>`)(opener(key, i, scopeIds(c.html, `${key}-${i}`)))}
+        ${(({ html, button }) => `<div class="grid cols-1 gap-sm content-start"><small class="text-muted">theme (reference)</small>${button}<div class="${box(key)}">${html}</div></div>`)(opener(key, i, scopeIds(c.html, `${key}-${i}`)))}
         ${adapters.map(([ name, out ]) => {
           const html = out[key]?.[c.case];
           const state = html === undefined ? 'not covered' : differs.has(`${name}|${key}|${c.case}`) ? 'different' : 'same';
-          return `<div class="grid cols-1 gap-sm content-start"><small class="${state === 'same' ? 'text-success' : state === 'different' ? 'text-danger' : 'text-muted'}">${esc(name)}: ${state}</small>${html === undefined ? '' : `<div class="${box(key)}"${boxStyle(key)}>${scopeIds(html, `${key}-${i}-${name}`)}</div>`}</div>`;
+          return `<div class="grid cols-1 gap-sm content-start"><small class="${state === 'same' ? 'text-success' : state === 'different' ? 'text-danger' : 'text-muted'}">${esc(name)}: ${state}</small>${html === undefined ? '' : `<div class="${box(key)}">${scopeIds(html, `${key}-${i}-${name}`)}</div>`}</div>`;
         }).join('')}
       </div>
       <details><summary class="fs-sm">Fields and markup</summary><pre class="fs-xs font-mono pad-sm bg border round overflow-auto">${esc(JSON.stringify(c.fields, null, 2))}\n\n${esc(c.html)}</pre></details>
