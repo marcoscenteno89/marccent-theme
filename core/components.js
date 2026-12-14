@@ -22,6 +22,7 @@ import { setupCounter, setupStopwatch } from './counter';
 import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
+import { compare } from './compare';
 import { connectPager, setupSliderPager } from './slider-pager';
 import { tagInput } from './tag-input';
 import { watchParallax } from './parallax';
@@ -370,6 +371,9 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+
+// Compare (components/ui/compare.js): the range input moves the divide; the behavior is core/compare.js.
+define('compare', compare);
 define('data-table', dataTable);
 
 // Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
