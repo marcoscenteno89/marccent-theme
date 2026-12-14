@@ -171,29 +171,29 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | theme/toggles.js | yes | yes | state and handlers |
 | ui/accordion.js | none | none | native details and summary (Marcos, 2026-12-06: skip, no twin in 016) |
 | ui/alert.js | none | none | static markup |
-| ui/blur.js | yes | none | core define('blur') |
+| ui/blur.js | yes | none | core define('blur') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/board.js | none | none | list of markup, no state |
 | ui/button.js | none | none | link or button markup, no state |
-| ui/calendar.js | yes | yes | state |
-| ui/clock.js | yes | none | core define('clock') |
+| ui/calendar.js | yes | yes | state | Deleted in PR #934 (2026-12-14, task 125).
+| ui/clock.js | yes | none | core define('clock') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/code-tabs.js | yes | yes | onChange handlers |
 | ui/code.js | yes | none | core define('code') |
 | ui/compare.js | yes | none | core/compare.js |
-| ui/consent.js | yes | none | core define('consent') |
+| ui/consent.js | yes | none | core define('consent') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/contact.js | yes | yes | formats the tel or mailto value (replace) |
-| ui/count-up.js | yes | none | core define('count-up') |
-| ui/counter.js | yes | none | core define('counter') |
-| ui/data-table.js | yes | none | core/data-table.js |
+| ui/count-up.js | yes | none | core define('count-up') | Deleted in PR #934 (2026-12-14, task 125).
+| ui/counter.js | yes | none | core define('counter') | Deleted in PR #934 (2026-12-14, task 125).
+| ui/data-table.js | yes | none | core/data-table.js | Deleted in PR #934 (2026-12-14, task 125).
 | ui/date-time.js | yes | yes | formats dates (Intl, Date) |
 | ui/expand-button.js | yes | none | core define('expand-button') |
 | ui/field.js | none | none | native input markup (task 014) |
-| ui/file-drop.js | yes | none | core define('file-drop') |
+| ui/file-drop.js | yes | none | core define('file-drop') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/form.js | yes | none | core define('form') |
 | ui/gauge.js | yes | yes | computes the value (clamp, toFixed) |
 | ui/goo.js | none | none | SVG filter markup, no state (file says so) |
 | ui/icon.js | none | none | static markup |
 | ui/loading.js | none | none | static markup |
-| ui/menu.js | yes | none | core define('menu') |
+| ui/menu.js | yes | none | core define('menu') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/modal.js | yes | none | core define('modal') |
 | ui/pagination.js | yes | yes | onClick sets the page |
 | ui/popover.js | yes | none | core define('popover') |
@@ -204,7 +204,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | ui/toast.js | yes | yes | useEffect timer |
 | ui/toggle-button.js | yes | none | core define('toggle-button') |
 | ui/trace.js | none | none | static markup |
-| ui/typeset.js | yes | none | core define('typeset') |
+| ui/typeset.js | yes | none | core define('typeset') | Deleted in PR #934 (2026-12-14, task 125).
 | visuals/animations.js | yes | yes | state |
 | visuals/canvas-scanner.js | yes | yes | state, effects |
 | visuals/canvas.js | yes | none | core/canvas.js |
@@ -220,7 +220,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | widgets/marquee.js | none | none | static markup, no state |
 | widgets/nav.js | yes | yes | state and handlers |
 | widgets/section.js | none | none | container markup |
-| widgets/sidebar.js | yes | none | core define('sidebar') |
+| widgets/sidebar.js | yes | none | core define('sidebar') | Deleted in PR #934 (2026-12-14, task 125).
 | widgets/slider-pager.js | yes | yes | state and handlers |
 | pause-offscreen.js | yes | yes | useEffect and context. Check core/offscreen.js (task 019) |
 

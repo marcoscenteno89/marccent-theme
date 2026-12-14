@@ -44,22 +44,22 @@ Status: docs, 2026-12-11 (Marcos: "check which are patterns and which are compon
 | `components/theme/palette-swatches.js` | component | PaletteSwatches: pager and ResizeObserver | core/ (task 075, #452) |
 | `components/theme/toggles.js` | component | RainbowToggle, ModeToggle, GlassToggle, ThemeReset: state and animation frames | core/ (task 076, #779) |
 | `components/ui/accordion.js` | component | Accordion: structure for screen readers; native details per Marcos 2026-12-06 (no JS) | native details (markup only) |
-| `components/ui/blur.js` | component | Blur: SVG filter with state | core/ (define exists) |
+| `components/ui/blur.js` | component | Blur: SVG filter with state | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/ui/button.js` | component | Button: state table (STATES) and icon handling | core/ (no define yet; check) |
-| `components/ui/calendar.js` | component | Calendar: state and events, EventList and Details children | core/ (define exists; PR #469 status unchecked) |
-| `components/ui/clock.js` | component | Clock: timer and SVG marks | core/ (define exists) |
+| `components/ui/calendar.js` | component | Calendar: state and events, EventList and Details children | core/ (define exists; PR #469 status unchecked) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
+| `components/ui/clock.js` | component | Clock: timer and SVG marks | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/ui/code-tabs.js` | component | CodeTabs: value state across tabs | core/ (task 030.2, PR #618) |
 | `components/ui/code.js` | component | Code: editor state and in-view behavior | core/ (define exists) |
 | `components/ui/compare.js` | component | Compare: pointer drag state | core/ (task 044, PR #440) |
-| `components/ui/consent.js` | component | Consent: stored choice and events | core/ (define exists) |
-| `components/ui/count-up.js` | component | CountUp: timer | core/ (define exists) |
-| `components/ui/counter.js` | component | Counter: interval and formatting of parts | core/ (define exists) |
-| `components/ui/data-table.js` | component | DataTable: sort state | core/ (define exists, task 027) |
+| `components/ui/consent.js` | component | Consent: stored choice and events | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
+| `components/ui/count-up.js` | component | CountUp: timer | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
+| `components/ui/counter.js` | component | Counter: interval and formatting of parts | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
+| `components/ui/data-table.js` | component | DataTable: sort state | core/ (define exists, task 027) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/ui/expand-button.js` | component | ExpandButton: ResizeObserver and state | core/ (define exists, task 024) |
 | `components/ui/field.js` | component | Field and Input: structure for labels and errors (child of Form) | core/ (task 014, form define) |
-| `components/ui/file-drop.js` | component | FileDrop: drag and drop state | core/ (define exists) |
+| `components/ui/file-drop.js` | component | FileDrop: drag and drop state | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/ui/form.js` | component | Form, StepForm, Step, SubmitButton: submit behavior and step state | core/ (define exists) |
-| `components/ui/menu.js` | component | Menu: fold behavior (PRODUCT-LINE 4.5: the fold is Menu's) | core/ (define exists) |
+| `components/ui/menu.js` | component | Menu: fold behavior (PRODUCT-LINE 4.5: the fold is Menu's) | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/ui/modal.js` | component | Modal and Drawer: focus and dialog state | core/ (define exists) |
 | `components/ui/popover.js` | component | Popover, Tooltip, LinkPreview: positioning and events | core/ (define exists) |
 | `components/ui/price.js` | component | Price: formatting (Intl.NumberFormat), rule 1 and 4.7 | core/ (no twin; Marcos decision open) |
@@ -67,7 +67,7 @@ Status: docs, 2026-12-11 (Marcos: "check which are patterns and which are compon
 | `components/ui/tag-input.js` | component | TagInput: state, suggestions, keyboard | core/ (task 028, PR #603) |
 | `components/ui/toast.js` | component | Toast: timers and state | core/toasts.js |
 | `components/ui/toggle-button.js` | component | ToggleButton: pressed state and events | core/ (define exists) |
-| `components/ui/typeset.js` | component | Typeset: formatting of text (rule 7: inside one line of text) | core/ (typesetParts in core/) |
+| `components/ui/typeset.js` | component | Typeset: formatting of text (rule 7: inside one line of text) | core/ (typesetParts in core/) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/visuals/animations.js` | component | AnimPlayer: animation state and frames | core/ (task 019) |
 | `components/visuals/canvas-scanner.js` | component | CanvasScanner: canvas and context state | core/ (task 019) |
 | `components/visuals/canvas.js` | component | Canvas animations (Blob, Fire, Wave, NetworkLoop, ParticleFlowfield): canvas, rule 4.5.2 | core/canvas-background.js (task 019) |
@@ -80,7 +80,7 @@ Status: docs, 2026-12-11 (Marcos: "check which are patterns and which are compon
 | `components/widgets/map.js` | component | Map: map state and events (rule 4.5 example: Map) | core/ (define exists) |
 | `components/widgets/nav.js` | component | RadialMenu, StepBar, TabBar, Dock: state and events | core/ (radial-menu, step-bar, tab-bar exist; Dock in PR #758) |
 | `components/widgets/section.js` | container | Section, Grid, Card: one box, content decides (rule 4.5.3) | theme markup and CSS; no JS needed |
-| `components/widgets/sidebar.js` | component | Sidebar: collapse state (rule 4.5: sidebar's collapse is the component's) | core/ (define exists) |
+| `components/widgets/sidebar.js` | component | Sidebar: collapse state (rule 4.5: sidebar's collapse is the component's) | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/widgets/slider-pager.js` | component | SliderPager: pager state (child of Carousel) | core/ (define exists; 026 / PR #321) |
 | `lib/close-menus.js` | helper | hook: closes menus on outside events, no markup | core/ already has the event logic (verify) |
 | `lib/context.js` | helper | ThemeProvider and ThemeContext: React context plumbing | lib/singleton.js |
