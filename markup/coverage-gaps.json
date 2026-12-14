@@ -22,11 +22,6 @@
       "reason": "components/theme/editor.js has no case in markup/cases.json and no test file under tests/"
     },
     {
-      "component": "effects",
-      "issue": "#220",
-      "reason": "components/visuals/effects.js has no case in markup/cases.json and no test file under tests/"
-    },
-    {
       "component": "mini-editor",
       "issue": "#214",
       "reason": "components/theme/mini-editor.js has no case in markup/cases.json and no test file under tests/"
