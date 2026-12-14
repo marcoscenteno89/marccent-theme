@@ -19,6 +19,7 @@ Every decision Marcos makes gets one line here, and one ticket. Status is checke
 | 2026-12-11 | Canvas (scene) is in 1.0 before the unfreeze (freeze exception) | docs/specs/scene.md (#840), tasks 101-107, #834 | **OPEN.** Spec on master; implementation #834 is open and gated (task 110). |
 | 2026-12-10 | Default modes are named `basic` and `cta` | PRODUCT-LINE log, #372 | **OPEN.** Named in the log; implementation tracked in #372. |
 | 2026-12-10 | Ring helper is in before 1.0 | #604 | **EXECUTED.** Merged f337771. |
+| 2026-12-14 | Removing React goes before 1.0 (no release with React attached); Orbit released from Marcos's hold | AGENTS.md "Removing React goes before 1.0", PRODUCT-LINE 3 and 9, task 138 | **EXECUTED on master** when task 138 merges; the rule itself is in this PR. |
 | 2026-12-06 | Stop committing `dist/` | AGENTS (CI builds it), #657 | **EXECUTED.** `dist/` is not in git on master. |
 | 2026-12-07 | Close #302, #312, #319, #471 | closed | **EXECUTED.** All closed. |
 | 2026-12-07 | #446 and #447 stay closed (the 12-06 close stands; the 12-07 "keep" is superseded) | replaced by tasks 074, 075, 076 (#445, #452, #779) | **EXECUTED.** Both closed. |
