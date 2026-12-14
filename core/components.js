@@ -229,19 +229,8 @@ define('clock', setupClock);
 define('counter', setupCounter);
 define('stopwatch', setupStopwatch);
 
-// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
-// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
 // AnimPlayer (visuals/animations.js): the picked animation on the stage (core/anim-player.js).
 define('anim-player', setupAnimPlayer);
-
-define('blur', (svg) => {
-  const blur = svg.querySelector('feGaussianBlur');
-  if (!blur) return;
-  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
-  const observer = new ResizeObserver(size);
-  observer.observe(svg.parentNode);
-  return () => observer.disconnect();
-});
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
