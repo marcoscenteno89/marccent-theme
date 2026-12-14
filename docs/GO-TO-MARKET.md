@@ -189,6 +189,22 @@ If a track gets no replies after 30 days, change its lead list and channel befor
 10. **A one-person business.** Hosting, support and sales all sit with one person. Hosting decision (D5, open) and a support-time limit (section 7) reduce it.
 11. **Two tracks on one person.** The local and remote tracks compete for the same 10 audits a week and the same hours. Recommendation, not decided: run one track at a time in the first 30 days of Day 1 unless the weekly sheet shows both getting replies.
 
+## 8a. Affiliate hosting (after launch; a side add-on, not a product)
+
+Decided by Marcos, 2026-12-14 (his words: "affiliate" is more accurate, and it is "only a side hustle on the side if they
+happen to land in my website").
+
+- **Who it is for:** design-only buyers who skip the care plan and still need hosting. We recommend one or two hosts. The
+  host owns the customer and the support.
+- **How it pays:** an affiliate link. The commission is set by the host's program: check the host's program before
+  writing any rate on the site. No rate is assumed in this plan.
+- **Conditions:** recommend only hosts that run the Marccent WordPress setup well, tested by us before we recommend them.
+  Disclose the commission in the contract and on the site.
+- **Not allowed:** reselling hosting, a standalone hosting product, or any hosting offer without a care plan (business plan:
+  never sell hosting alone).
+- **When:** after marccent-web is live and at least one client is on a plan. It is not part of the 1.0.0 launch.
+- **Open:** which hosts. This is part of D5 (hosting), which stays open.
+
 ## 9. Task list, by who does it
 
 "Give to:" names who does each task. Hub writes docs and issues; the agent queue (Code agents) changes code; Chrome checks
@@ -276,5 +292,6 @@ Not verified here (from general knowledge, check before use):
 - GDPR rules for EU prospects.
 - Current prices for Bark, Clutch, UpCity, Google Local Services Ads and the scraper tools.
 - Competitor prices in any niche.
+- Affiliate hosting: the host programs' terms and commission rates (section 8a). Not checked here; check each program.
 - `docs/PATTERN-LIBRARY.md` (the coordinator's note mentions PR #501) is not in this checkout; `docs/PATTERNS.md` exists and is the file read for patterns.
 - Current 1.0.0 release state: the latest tag is not checked in this file. Read `docs/RELEASES.md` and the tags before step C.
