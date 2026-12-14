@@ -22,7 +22,7 @@ Listed in the order they appear in `RENDER`, from `grep -n` on `scripts/markup.m
 
 ```
 button, cardButton, icon, section, grid, card, menu, toggleButton, modal, drawer, sidebar, accordion, tooltip,
-popover, alert, map, animation, graph, animations, blur, board, carousel, sliderPager, clock, countUp, gauge,
+popover, alert, map, animation, graph, animations, board, carousel, sliderPager, clock, countUp, gauge,
 radar, cardFan, calendar, code, codeTabs, compare, countdown, counter, dataTable, marquee, divider, dock, nav,
 expandButton, field, fileDrop, form, goo, hexFlip, hexGrid, layout, linkPreview, loading, miniThemeEditor,
 themeEditor, paletteCards, paletteSwatches, toggles, orbit, solarSystem, pagination, parallax, date-time,
