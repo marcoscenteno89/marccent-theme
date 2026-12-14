@@ -1322,19 +1322,6 @@
       }
     }
   ],
-  "scenery": [
-    {
-      "case": "three layers",
-      "fields": {
-        "layers": [
-          "stars",
-          "ranges",
-          "forest"
-        ],
-        "height": "16rem"
-      }
-    }
-  ],
   "stars": [
     {
       "case": "three and a half of five",
