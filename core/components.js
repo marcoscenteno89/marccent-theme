@@ -31,6 +31,7 @@ import { setupRadar } from './radar';
 import { dataTable } from './data-table';
 import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
+import { setupPaletteCards } from './palette-cards';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -151,6 +152,9 @@ const dialog = (el) => all([
   listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
+
+// PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
+define('palette-cards', setupPaletteCards);
 define('drawer', dialog);
 
 /*
