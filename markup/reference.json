@@ -181,6 +181,26 @@
         "content": "<p>Inside</p>"
       },
       "html": "<header class=\"wrap wrap-fluid stack\" style=\"min-height:80vh\"><img class=\"cover-img\" src=\"/media/hero.jpg\" alt=\"A field at dawn\" loading=\"lazy\" decoding=\"async\"/><div aria-hidden=\"true\" style=\"background:rgb(0 0 0 / 40%)\"></div><div class=\"wrap wrap-lg pad-y-lg grid cols-1 bg-gradient\" style=\"position:relative;align-content:center;color:#fff\"><p>Inside</p></div></header>"
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tag": "section",
+        "width": "wrap",
+        "verticalPadding": "pad-y",
+        "gap": "gap-sm",
+        "surface": "bg-primary-tint",
+        "mode": "",
+        "center": true,
+        "minimumHeight": "",
+        "image": "",
+        "imageAlt": "",
+        "shade": 50,
+        "variant": "ticket",
+        "classes": "",
+        "content": "<p>Admit one</p>"
+      },
+      "html": "<section class=\"wrap wrap-fluid bg-primary-tint variant-ticket\"><div class=\"wrap pad-y grid cols-1 gap-sm text-center justify-center\"><p>Admit one</p></div></section>"
     }
   ],
   "grid": [
@@ -597,6 +617,15 @@
         "content": "<strong>Saved.</strong> Your changes are live."
       },
       "html": "<div data-component=\"alert\" role=\"status\" class=\"pad border round bg-success\"><strong>Saved.</strong> Your changes are live.</div>"
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tone": "danger",
+        "variant": "ticket",
+        "content": "<strong>Sold out.</strong> Try again on Friday."
+      },
+      "html": "<div data-component=\"alert\" role=\"alert\" class=\"pad border round bg-danger variant-ticket\"><strong>Sold out.</strong> Try again on Friday.</div>"
     }
   ],
   "map": [
