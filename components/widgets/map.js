@@ -12,13 +12,13 @@ import '../../styles/components/map.css';
  * Google's plain embed (embed). The markup engine draws the same map from <div data-component="map" …> (core/components.js).
  */
 
-const DEFAULT_CENTER = { lat: 43.49, long: -112.034 }; // Idaho Falls
+const DEFAULT_CENTER = { lat: 43.49, lng: -112.034 }; // Idaho Falls
 
 /**
  * @param {Object} props
  * @param {string} [props.apiKey] - The Google Maps API key (one a page: the first map's wins); the page's
  *   window.marccentMapsKey when left out.
- * @param {{ lat: number, long: number }} [props.center] - Idaho Falls when left out.
+ * @param {{ lat: number, lng: number }} [props.center] - Idaho Falls when left out.
  * @param {number} [props.zoom=10]
  * @param {{ latitude: number, longitude: number, title?: string, link?: string }[]} [props.rows] - The places: one pin
  *   each (a field group's rows, read whole). link: a Google Maps address the pin's click opens. Set when the map is made.
@@ -40,7 +40,7 @@ const Map = ({ apiKey, center = DEFAULT_CENTER, zoom = 10, rows, cluster = true,
   const ref = useRef(null);
   const map = useRef(null);
   const [ ready, setReady ] = useState(false);
-  const position = { lat: center.lat, long: center.long };
+  const position = { lat: center.lat, lng: center.lng };
 
   useEffect(() => {
     let cancelled = false;
@@ -70,7 +70,7 @@ const Map = ({ apiKey, center = DEFAULT_CENTER, zoom = 10, rows, cluster = true,
   useEffect(() => {
     map.current?.setCenter(position);
     map.current?.setZoom(zoom);
-  }, [ center.lat, center.long, zoom, recenter ]);
+  }, [ center.lat, center.lng, zoom, recenter ]);
 
   // The settings as data-*, the markup the engine draws from (a host writes the same), though React draws this one.
   return (
