@@ -26,7 +26,7 @@ const icon = (name, { className, extra } = {}) => {
 // The loading spinner a theme component shows until the theme loads on the page (components/ui/loading.js).
 const spinner = () => '<div data-component="loading" class="square circle spinner" role="status" aria-label="Loading"></div>';
 
-// Field (components/ui/field.js): a label and its input, or a textarea. Ids are id-1, id-2… in order on the page.
+// Field (components/ui/field.js, removed by task 129): a label and its input, or a textarea. Ids are id-1, id-2… in order on the page.
 const field = (f, ids) => {
   const id = `id-${ids.next()}`;
   const label = `<label class="field-label" for="${id}">${esc(f.label)}</label>`;
@@ -128,7 +128,7 @@ export const renderers = {
   tagInput: (f) => tagInput(f, idCounter()),
   miniThemeEditor: (f) => miniThemeEditor(f),
   themeEditor: (f) => themeEditor(f),
-  // Palette cards and swatches (theme/palette-cards.js, palette-swatches.js): one loading spinner until the theme loads.
+  // Palette cards and swatches (theme/palette-cards.js, removed by task 129, palette-swatches.js): one loading spinner until the theme loads.
   // Design styles (theme/designs.js, removed by task 161): one loading spinner until the theme loads; the setups build the cards and the select.
   designCards: (f) => `<div data-component="design-cards" data-scope="${esc(f.scope)}">${spinner()}</div>`,
   designSelect: (f) => `<div data-component="design-select" data-scope="${esc(f.scope)}">${spinner()}</div>`,
