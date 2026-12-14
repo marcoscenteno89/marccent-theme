@@ -1804,7 +1804,7 @@
         "unit": "%",
         "label": "Activated"
       },
-      "html": "<div data-component=\"gauge\" data-face=\"ring\" class=\"gauge gauge-ring\" role=\"meter\" aria-valuenow=\"73\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Activated\" style=\"--gauge-value:0.73\"><div class=\"gauge-dial\" aria-hidden=\"true\"></div><div class=\"gauge-readout\"><span><strong class=\"fs-lg\">73</strong><span class=\"gauge-unit\">%</span></span><small class=\"gauge-label\">Activated</small></div></div>"
+      "html": "<div data-component=\"gauge\" data-face=\"ring\" class=\"gauge gauge-ring\" role=\"meter\" aria-valuenow=\"73\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Activated\" style=\"--gauge-value:0.73;--gauge-min:0;--gauge-sweep:180;--gauge-start:180\"><div class=\"gauge-dial\" aria-hidden=\"true\"></div><div class=\"gauge-readout\"><span><strong class=\"fs-lg\">73</strong><span class=\"gauge-unit\">%</span></span><small class=\"gauge-label\">Activated</small></div></div>"
     },
     {
       "case": "a speedometer out of 850",
@@ -1814,7 +1814,30 @@
         "maximum": 850,
         "label": "Very good"
       },
-      "html": "<div data-component=\"gauge\" data-face=\"speedometer\" class=\"gauge gauge-speedometer\" role=\"meter\" aria-valuenow=\"742\" aria-valuemin=\"0\" aria-valuemax=\"850\" aria-label=\"Very good\" style=\"--gauge-value:0.8729\"><div class=\"gauge-dial\" aria-hidden=\"true\"><i class=\"gauge-ticks\"></i><i class=\"gauge-needle\"></i><i class=\"gauge-hub\"></i></div><div class=\"gauge-readout\"><span><strong class=\"display-sm\">742</strong></span><small class=\"gauge-label\">Very good</small></div></div>"
+      "html": "<div data-component=\"gauge\" data-face=\"speedometer\" class=\"gauge gauge-speedometer\" role=\"meter\" aria-valuenow=\"742\" aria-valuemin=\"0\" aria-valuemax=\"850\" aria-label=\"Very good\" style=\"--gauge-value:0.8729;--gauge-min:0;--gauge-sweep:180;--gauge-start:180\"><div class=\"gauge-dial\" aria-hidden=\"true\"><i class=\"gauge-ticks\"></i><i class=\"gauge-needle motion-needle-sweep\"></i><i class=\"gauge-hub\"></i></div><div class=\"gauge-readout\"><span><strong class=\"display-sm\">742</strong></span><small class=\"gauge-label\">Very good</small></div></div>"
+    },
+    {
+      "case": "a speedometer with a sweep of 270",
+      "fields": {
+        "face": "speedometer",
+        "value": 60,
+        "maximum": 100,
+        "sweep": 270,
+        "start": 135,
+        "label": "Sweep 270"
+      },
+      "html": "<div data-component=\"gauge\" data-face=\"speedometer\" class=\"gauge gauge-speedometer\" role=\"meter\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Sweep 270\" style=\"--gauge-value:0.6;--gauge-min:0;--gauge-sweep:270;--gauge-start:135\"><div class=\"gauge-dial\" aria-hidden=\"true\"><i class=\"gauge-ticks\"></i><i class=\"gauge-needle motion-needle-sweep\"></i><i class=\"gauge-hub\"></i></div><div class=\"gauge-readout\"><span><strong class=\"display-sm\">60</strong></span><small class=\"gauge-label\">Sweep 270</small></div></div>"
+    },
+    {
+      "case": "a speedometer that does not animate",
+      "fields": {
+        "face": "speedometer",
+        "value": 60,
+        "maximum": 100,
+        "animate": false,
+        "label": "No animation"
+      },
+      "html": "<div data-component=\"gauge\" data-face=\"speedometer\" class=\"gauge gauge-speedometer\" role=\"meter\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"No animation\" style=\"--gauge-value:0.6;--gauge-min:0;--gauge-sweep:180;--gauge-start:180\"><div class=\"gauge-dial\" aria-hidden=\"true\"><i class=\"gauge-ticks\"></i><i class=\"gauge-needle\"></i><i class=\"gauge-hub\"></i></div><div class=\"gauge-readout\"><span><strong class=\"display-sm\">60</strong></span><small class=\"gauge-label\">No animation</small></div></div>"
     }
   ],
   "radar": [

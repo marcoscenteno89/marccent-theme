@@ -198,3 +198,11 @@
   .accordion > details::details-content,
   .accordion > details > summary::after { transition: none; } /* beats the caret's transition (.caret, base.css) */
 }
+
+/* GAUGE NEEDLE SWEEP (Gauge, face speedometer, unless animate is false; gauge.css draws the needle from --gauge-needle).
+   The needle turns from the dial's minimum (0) to its value once, as the page shows it. */
+.motion-needle-sweep { animation: needle-sweep 1s cubic-bezier(.34, 1.3, .64, 1) both; }
+@keyframes needle-sweep { from { --gauge-needle: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .motion-needle-sweep { animation: none; }
+}

@@ -1619,6 +1619,27 @@
         "maximum": 850,
         "label": "Very good"
       }
+    },
+    {
+      "case": "a speedometer with a sweep of 270",
+      "fields": {
+        "face": "speedometer",
+        "value": 60,
+        "maximum": 100,
+        "sweep": 270,
+        "start": 135,
+        "label": "Sweep 270"
+      }
+    },
+    {
+      "case": "a speedometer that does not animate",
+      "fields": {
+        "face": "speedometer",
+        "value": 60,
+        "maximum": 100,
+        "animate": false,
+        "label": "No animation"
+      }
     }
   ],
   "radar": [

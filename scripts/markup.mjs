@@ -201,7 +201,7 @@ const RENDER = {
   }, { compact: f.compact || undefined, slides: f.slides }),
   clock: (f) => h(Clock, { face: f.face, format: f.format }),
   countUp: (f) => h(CountUp, { to: f.to, decimals: f.decimals, prefix: f.prefix, suffix: f.suffix }),
-  gauge: (f) => h(Gauge, { value: f.value, maximum: f.maximum, face: f.face, unit: f.unit, label: f.label }),
+  gauge: (f) => h(Gauge, { value: f.value, min: f.min, maximum: f.maximum, face: f.face, sweep: f.sweep, start: f.start, animate: f.animate, unit: f.unit, label: f.label }),
   radar: (f) => h(Radar, { axes: f.axes, label: f.label }),
   // Its cards: the theme's Card with a title in it.
   cardFan: (f) => h(CardFan, { spread: f.spread, label: f.label }, f.cards.map((title) => h(Card, { key: title, center: true }, h('strong', null, title)))),
