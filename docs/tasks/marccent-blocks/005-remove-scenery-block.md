@@ -4,7 +4,7 @@ Repo: marccent-blocks
 Issue: marccent-blocks (issue created with this task; label `code`)
 Branch base: master
 Give to: Code in marccent-blocks
-Blocked by: a marccent-theme tag, or a pin bump, that contains commit 44cf113 (task 104, Scenery removed from the theme, PR #920). Do not start until `package.json` pins a theme version that contains 44cf113.
+Blocked by: core 1.0 work (marccent-theme comes first, Marcos 2026-12-14). Parked in docs/todo/marccent-blocks.md (item 3). Also needs a theme pin that contains 44cf113 (task 104, PR #920).
 Needs Marcos: none
 
 ## Why

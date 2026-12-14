@@ -33,6 +33,7 @@ import { dataTable } from './data-table';
 import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
 import { setupPaletteSwatches } from './palette-swatches';
+import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -47,7 +48,9 @@ const listen = (target, type, fn, opts) => {
   target.addEventListener(type, fn, opts);
   return () => target.removeEventListener(type, fn, opts);
 };
-const all = (stops) => () => stops.forEach((stop) => stop?.());
+// A teardown of several stops. A stop may be false (a setup's condition that didn't hold, as the toggle button's
+// `attr === 'aria-expanded' && listen(…)`), so only the functions are called.
+const all = (stops) => () => stops.forEach((stop) => { if (typeof stop === 'function') stop(); });
 
 // A toggle button's state: its attribute, its icon (data-icon / data-active-icon) and the marccent:toggle event.
 const setToggle = (btn, attr, on) => {
@@ -156,6 +159,11 @@ define('modal', dialog);
 
 // PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
 define('palette-swatches', setupPaletteSwatches);
+// The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
+define('rainbow-toggle', setupRainbowToggle);
+define('mode-toggle', setupModeToggle);
+define('glass-toggle', setupGlassToggle);
+define('theme-reset', setupThemeReset);
 define('drawer', dialog);
 
 /*
