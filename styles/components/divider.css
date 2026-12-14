@@ -1,5 +1,5 @@
 @import "../layers.css";
-/* DIVIDER (Divider in components/widgets/divider.js, on a Section's top or bottom edge).
+/* DIVIDER (Divider in divider.js (React, removed by task 128), on a Section's top or bottom edge).
    A strip outside its section, reaching into the neighbor, in the section's own background (inherit: any surface,
    palette or design style; .divider-page for a section without one). Its layers are that background cut to the
    shape by a mask (--mask, markup/dividers.json), the back ones fainter. The strip only passes the background on

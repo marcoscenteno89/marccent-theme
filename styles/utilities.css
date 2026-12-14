@@ -124,7 +124,7 @@
      <div class="overlay wrap col-center">…</div></section> */
 .media-cover,
 .media-cover > :is(img, video),
-.cover-img { /* .cover-img: Section's background image (components/widgets/section.js and the hosts' Section) */
+.cover-img { /* .cover-img: Section's background image (section.js (React, removed by task 128) and the hosts' Section) */
   display: block;
   width: 100%;
   height: 100%;
