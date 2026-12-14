@@ -22,7 +22,7 @@ Chrome has its own folder on the same channel, `docs/tasks/chrome/`, for browser
 
 Example: `docs/tasks/marccent-content/001-content-61-editor-preview.md`.
 
-## The header (the first five lines, exactly)
+## The header (the lines below, exactly)
 
 ```
 # Task NNN: <title>
@@ -31,7 +31,11 @@ Repo: <repo>
 Issue: <repo>#<N>   (or: none)
 Branch base: <the branch to start from>
 Give to: Code in <repo>
+Blocked by: #N (or none)
+Needs Marcos: <the exact question or action, or none>
 ```
+
+`Blocked by` names the ticket that must merge first, or `none`. `Needs Marcos` names what only Marcos can answer or do, or `none`. Both are required on every task file, from 2026-12-09.
 
 Then these sections, in this order: **Goal**, **Files**, **Exact steps**, **Checks**, **Done when**, and **Notes** (the reason for `blocked`, and anything else the owner needs).
 
@@ -56,3 +60,9 @@ When Marcos tells Code **"check docs"**, Code does these steps in order, and not
 3. List the task files in `docs/tasks/<this repo>/`, where `<this repo>` is the folder name of the repo you opened in VS Code. Keep only the files whose header says `Status: open`.
 4. Take the open task with the lowest number. Say its path in your reply, for example: "Taking docs/tasks/marccent-content/003-search-leak-group-rows.md".
 5. Do the task (above). If there is no open task, say so and stop.
+
+## Added 2026-12-11
+
+- A task whose browser check has no login is a queue task (`Status: open`, `code` label, board 2 at Todo), run by an agent with Playwright. Chrome tasks for no-login pages are superseded.
+- Any `Needs Marcos:` line other than `none` also needs the `needs-input` label on the issue. Hub turns the line into a decision card.
+- Before queueing a task, unassign Marcos and remove `agent-review` from its issue.

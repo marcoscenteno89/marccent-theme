@@ -1,0 +1,23 @@
+# Task 099: the three open subtasks of 018, split out of task 018 (layouts #455, design cards #456, manual check #457)
+Status: blocked
+Repo: marccent-theme
+Issue: #455, #456, #457 (under #336 and #221)
+Blocked by: #472 (task 065, 018a), tasks 074, 075, 076
+Needs Marcos: none
+Branch base: master
+Give to: Code in marccent-theme
+
+## Why this task exists
+
+Task 018 was split on 2026-12-11 into 074 (palette cards, #445), 075 (palette swatches, #452) and 076 (theme toggles, #779). The split note in 018 says three subtasks still need their own task file: layouts (#455), design cards (#456) and the manual check (#457). This file is those three.
+
+## Goal
+
+1. **Layouts (#455):** the layout chooser in the theme editor gets a plain-JS setup in `core/`. Same markup and settings as `markup/reference.json` and `markup/settings.json`. No behavior change.
+2. **Design cards (#456):** `DesignCards` and `DesignSelect` in `components/theme/designs.js` get plain-JS setups in `core/`. Same markup and settings. This is the design half of task 098; do the cards here and leave the root editor to 098.
+3. **Manual check (#457):** write the check list that a person runs on the cases page for the theme editor after 074 to 076, 098 and this task merge. Put it in `docs/TESTING.md` section 3c as a short list. Do not run it in this task.
+
+## Done when
+
+- `core/` has the layout and design-card setups; no file they use imports `react`.
+- PR body says "Refs #455, #456, #457, #336, #221" and lists the commands run with their output (`npm test`).

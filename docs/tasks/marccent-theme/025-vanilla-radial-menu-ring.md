@@ -1,5 +1,5 @@
 # Task 025: vanilla JS for the Radial menu ring (positions from inline styles)
-Status: done (PR #296, merge 7ef5311)
+Status: done
 Repo: marccent-theme
 Issue: #289 (opened with this task)
 Branch base: master
@@ -46,5 +46,6 @@ tests) covers the radialMenu pattern: its Menu Button tests (Decided 2026-11-29)
 - The PR body lists the formula for the angle and the radius, and where each one comes from.
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #296, merge 7ef5311.
 
 - Parallel rules: `docs/PARALLEL.md`. Rebase before the PR; regenerate `dist/` and `markup/reference.json` if they conflict.

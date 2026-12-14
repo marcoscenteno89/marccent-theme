@@ -2,6 +2,7 @@
 // the parallax inside is a client component of its own.
 import { Children } from 'react';
 import { cx } from '../../lib/cx';
+import '../../styles/components/scenery.css';
 import { Parallax } from './effects';
 import { SCENERY } from './scenery-paths';
 
@@ -51,18 +52,18 @@ const SceneryLayer = ({ kind, far = 0, color, flip, className, style }) => {
   // Same id for the same kind everywhere: its outline is the same, so repeats on a page don't conflict.
   const clipId = `scenery-${kind}`;
   return (
-    <div data-component="scenery-layer" className={cx('grid cols-1 gap-0 w-100', className)} style={{ color: color ?? tone(far), '--detail': DETAIL(far).toFixed(2),
-      alignSelf: ground ? 'end' : 'start', translate: ground ? `0 -${LIFT(far).toFixed(1)}%` : undefined, ...style }}>
+    <div data-component="scenery-layer" className={cx('grid cols-1 gap-0 w-100 scenery-layer', ground ? 'self-end' : 'self-start', className)} style={{ color: color ?? tone(far), '--detail': DETAIL(far).toFixed(2),
+      translate: ground ? `0 -${LIFT(far).toFixed(1)}%` : undefined, ...style }}>
       {/* As tall as the width makes it (1440 x 320); a ground layer grows to --scenery-min if that's taller, cropping its
           sides (slice) instead of squashing, so a full-screen or phone-width scene keeps real proportions. The sky stays
-          at its own size. cqi: the Scenery's width. */}
-      <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" className="w-100" aria-hidden="true"
-        style={{ display: 'block', height: ground ? 'max(22.2222cqi, var(--scenery-min, 0px))' : '22.2222cqi', scale: flip ? '-1 1' : undefined }}>
+          at its own size (.scenery-art). cqi: the Scenery's width. */}
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" className="w-100 d-block scenery-art" aria-hidden="true"
+        style={{ height: ground ? 'max(22.2222cqi, var(--scenery-min, 0px))' : undefined, scale: flip ? '-1 1' : undefined }}>
         {clip && <defs><clipPath id={clipId}>{parts.filter(([ t ]) => t === 'base').map(([ , d ], i) => <path key={i} d={d} />)}</clipPath></defs>}
         {parts.map(([ t, d ], i) => <path key={i} d={d} {...PAINT[t]} clipPath={clip && t !== 'base' ? `url(#${clipId})` : undefined} />)}
       </svg>
       {/* Solid ground below, out of sight until parallax lifts the layer. */}
-      {ground && <div style={{ height: '8rem', marginTop: '-1px', marginBottom: '-8rem', background: 'currentColor' }} />}
+      {ground && <div className="scenery-base" />}
     </div>
   );
 }
@@ -90,7 +91,7 @@ const Scenery = ({ layers, height = '22rem', parallax = true, minimumHeight, cla
         ? <Parallax key={i} speed={SPEED(far)} className="stack">{layer}</Parallax>
         : <div key={i} className="stack">{layer}</div>;
     })}
-    {Children.count(children) > 0 && <div className="col-center pad text-center" style={{ position: 'relative' }}>{children}</div>}
+    {Children.count(children) > 0 && <div className="col-center pad text-center position-relative">{children}</div>}
   </div>
 );
 

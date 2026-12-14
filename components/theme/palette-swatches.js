@@ -9,6 +9,7 @@ import { withTheme } from './hoc';
 import { ToggleButton } from '../ui/toggle-button';
 import { useMedia } from '../../lib/media';
 import { usePager, SliderPager } from '../widgets/slider-pager';
+import '../../styles/components/theme-editor.css';
 
 // bare: the squares alone, no wrapper, to sit in a row of other controls and wrap one by one. slider: the squares in
 // one swiped row instead (SwatchSlider below), for a row that shouldn't wrap (the mini editor); under 400px, where
@@ -17,15 +18,15 @@ const Swatches = ({ theme, update, className, style, bare, slider }) => {
   const narrow = useMedia('(width < 400px)');
   const current = theme.getPalette(theme.value('palette'))?.id;
   const squares = theme.palettes.map((t) => (
-    <button data-component="button" data-name={t.id} key={t.id} type="button" className="border round shadow-sm hover-holographic" onClick={() => update({ palette: t.id })}
+    <button data-component="button" data-name={t.id} key={t.id} type="button" className="border round shadow-sm hover-holographic theme-swatch" onClick={() => update({ palette: t.id })}
       aria-pressed={t.id === current} aria-label={`Use palette ${t.id}: ${t.primary.hex} and ${t.secondary.hex}`} title={`${t.primary.hex} · ${t.secondary.hex}`}
-      style={{ width: 'var(--icon-size)', aspectRatio: 1, padding: 0, backgroundImage: `linear-gradient(to bottom, ${t.primary.hex}, ${t.secondary.hex})`,
+      style={{ backgroundImage: `linear-gradient(to bottom, ${t.primary.hex}, ${t.secondary.hex})`,
         // The theme in use: a ring in the page's text color round it.
         ...(t.id === current && { outline: '2px solid var(--body-color)', outlineOffset: '2px' }) }} />
   ));
   if (slider && narrow) return (
     <ToggleButton data-name="palette" icon="palette" activeIcon="xmark" aria-label="Theme colors" title="Theme colors"
-      panel={<div className="row-wrap gap-sm" style={{ padding: '4px' }}>{squares}</div>} />
+      panel={<div className="row-wrap gap-sm theme-swatch-pad">{squares}</div>} />
   );
   if (slider) return <SwatchSlider squares={squares} current={Math.max(theme.palettes.findIndex(t => t.id === current), 0)} />;
   if (bare) return squares;
@@ -72,14 +73,14 @@ const SwatchSlider = ({ squares, current }) => {
     return () => observer.disconnect();
   }, []);
   return (
-    <div data-component="palette-swatches" className="grid items-center" role="group" aria-label="Theme colors"
-      style={{ '--gap': 'var(--space-xs)', gridTemplateColumns: `minmax(calc(var(--icon-size) + 8px), max-content)${more ? ' max-content' : ''}` }}>
+    <div data-component="palette-swatches" className="grid items-center gap-xs" role="group" aria-label="Theme colors"
+      style={{ gridTemplateColumns: `minmax(calc(var(--icon-size) + 8px), max-content)${more ? ' max-content' : ''}` }}>
       <Swiper {...pager.swiperProps} onSwiper={(s) => { pager.swiperProps.onSwiper(s); swiper.current = s; }}
-        initialSlide={current ?? 0} slidesPerView="auto" spaceBetween={8} className="w-100" style={{ padding: '4px' }}
+        initialSlide={current ?? 0} slidesPerView="auto" spaceBetween={8} className="w-100 theme-swatch-pad"
         onLock={() => setMore(false)} onUnlock={() => setMore(true)}>
-        {squares.map((square, i) => <SwiperSlide key={i} style={{ width: 'auto' }}>{square}</SwiperSlide>)}
+        {squares.map((square, i) => <SwiperSlide key={i} className="theme-swatch-slide">{square}</SwiperSlide>)}
       </Swiper>
-      <SliderPager pager={pager} compact className={more ? undefined : 'd-none'} style={{ marginTop: 0 }} />
+      <SliderPager pager={pager} compact className={more ? 'theme-swatch-pager' : 'theme-swatch-pager d-none'} />
     </div>
   );
 };

@@ -1,5 +1,5 @@
 # Task 026: vanilla slider-pager, and the 375, 768 and 1280 checks for accordion and nav
-Status: open
+Status: in progress
 Repo: marccent-theme
 Issue: #319 (opened with this task); closes #204 (no case for slider-pager)
 Branch base: master

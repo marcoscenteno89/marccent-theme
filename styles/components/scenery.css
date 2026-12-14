@@ -1,0 +1,13 @@
+@import "../layers.css";
+/* SCENERY (components/visuals/scenery.js): the static parts of a layer. A sky layer's art is its own height; a ground
+   layer's solid base under it (out of sight until the parallax lifts the layer). Colors, depth and the ground's height
+   stay inline: they come from the depth and the scene. */
+@layer components {
+.scenery-art { height: 22.2222cqi; }
+.scenery-layer > .scenery-base {
+  height: 8rem;
+  margin-top: -1px;
+  margin-bottom: -8rem;
+  background: currentColor;
+}
+}

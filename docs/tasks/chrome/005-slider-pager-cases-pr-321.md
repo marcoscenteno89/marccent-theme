@@ -1,9 +1,11 @@
 # Task 005: slider pager on the cases page (PR #321, head be78c15)
-Status: done
+Status: done (PASS on be78c15; waiver applied for a0b435c and ca3fac1; merged as 48a4b08)
 Repo: marccent-theme
 Issue: #204 (no case for slider-pager); #319 (task 026); #389 (the case gives one page, so Next does nothing)
 Install: the cases server from head commit be78c150c90d577a47a6466ac2cf3637a0347c83 (none needed on wp.localhost)
 Give to: Chrome
+
+Record: Chrome PASS on be78c15ba (the cases check). Waiver, Hub 2026-12-09: a0b435c added a test-only commit (tests/e2e/carousel.spec.mjs and slider-pager-ends.spec.mjs); the PR's own source was unchanged, so the PASS held. ca3fac1 was a merge of master into the PR with the PR's own edits unchanged (core/slider-pager.js and core/components.js blobs identical; scripts/markup.mjs and markup JSON differ only by master's "team wall" layout case). Merged pinned to ca3fac1 as 48a4b08 after CI was green on that head.
 
 Notes: open. Issue #389 fixed the case: the slides are 30rem wide, so the track has more than one page. The head be78c150 is the one to run. Earlier runs on 71a78f9ca (FAIL, "1 / 1") and on 7da7a726 do not count for this head. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
 

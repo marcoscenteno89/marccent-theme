@@ -12,12 +12,10 @@ The HTML the React components render, for hosts that write the same markup thems
 - `outputs.json`: the **outputs** (a list that can grow: today `wp`, `html`, `django`), each with whether it has an
   **admin** (`true`: people edit the site's data in an admin, as wp-admin or Django's admin; `false`: the data comes
   with the page, as plain HTML or Next) and its adapters (where each one's folder is and the command that renders the
-  cases, or that it uses the components themselves). And the **admin pattern**, the same for every output with an
-  admin: each kind of admin data (`menu`, `rows`, `site`, `theme`, `keys`, `entries`), what it is, and which tool
-  provides it on each admin output (`null`: none yet).
+  cases, or that it uses the components themselves). And the **admin pattern**, the same for every CMS Output: each kind of admin data (`menu`, `rows`, `site`, `theme`, `keys`, `entries`), what it is, and which tool provides it on each CMS Output (`null`: none yet).
 - `settings.json`: every component, with its kind (and each setting: type, about, default, choices, sanitize,
   validate; a version per component: PRODUCT-LINE.md 5), its kind (`component`, `container`, `pattern`, `variant` or `remove`:
-  PRODUCT-LINE.md 4.5; a pattern, variant or remove here is waiting to leave), its parent when it only exists inside another (`parent`), `planned` when it's decided but not built yet, the kinds of admin data it needs on an output with an admin (`[]`: none) and
+  PRODUCT-LINE.md 4.5; a pattern, variant or remove here is waiting to leave), its parent when it only exists inside another (`parent`), `planned` when it's decided but not built yet, the kinds of admin data it needs on a CMS Output (`[]`: none) and
   its settings (T-029: names, types, choices, defaults; `null` until written).
 
 - `tunes.json`: the common settings every component takes (extra classes, an anchor, Show if), listed once.
@@ -28,8 +26,8 @@ The HTML the React components render, for hosts that write the same markup thems
 
 `npm run conformance` (also in `npm test`, `scripts/conformance.mjs`) is the Settings and Adapters gates in
 PRODUCT-LINE.md: it runs each adapter and compares what it prints with `html`, one comparison for every adapter, and
-lists what each doesn't cover; it checks that every kind a component needs is defined, and lists the kinds an admin
-output has no tool for and the settings not written. `--strict` fails on what's missing too.
+lists what each doesn't cover; it checks that every kind a component needs is defined, and lists the kinds a CMS
+Output has no tool for and the settings not written. `--strict` fails on what's missing too.
 
 A host renders each case its own way (reading the reference on stdin, printing `{ component: { case: html } }`) and is
 compared with `html`: the same elements, attributes and text (the

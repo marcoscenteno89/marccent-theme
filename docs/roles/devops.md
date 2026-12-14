@@ -4,7 +4,7 @@ Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-L
 
 Name: **devops** is one role (Marcos, 2026-12-06: Site DevOps folded into devops). Its theme part is cutting releases and tags, in [RELEASES.md](../RELEASES.md). Its site part is this file. AGENTS.md calls the role "devops".
 
-**Summary.** Devops gets a finished, tested site onto a host, keeps it running, and makes sure Marcos can recover it. Hosting is still Marcos's open decision; see [plans/hosting-options.md](../plans/hosting-options.md).
+**Summary.** Devops gets a finished, tested site onto a host, keeps it running, and makes sure Marcos can recover it. Hosting is still Marcos's open decision; see [plans/hosting-options.md](../plans/hosting-options.md). Marcos's 2026-12-09 direction is a VPS with the `wp` Docker stack behind Cloudflare, with an R2 media path and a site move process. That design, its sizing and the move steps are in [devops/hosting-and-site-move.md](../devops/hosting-and-site-move.md). It conflicts with hosting-options.md (conflict C1 there).
 
 Standards this follows: [SITE-BUILD.md](../SITE-BUILD.md) sections 11 (security), 12 (analytics), 13 (hosting and domain) and 14 (launch). This file is the role and its steps. It links to those sections and does not copy them.
 
@@ -314,6 +314,16 @@ If any step fails: stop, do not continue, and run the rollback (section 13).
 - Do not update production without staging first and a backup taken.
 - Do not run `wp core update` or `wp plugin update --all` on production directly.
 - Do not use this role for theme releases or tags. Those are in [RELEASES.md](../RELEASES.md).
+
+---
+
+## 19. Hosting design and site move (process)
+
+- The target design (one VPS, one PHP-FPM container per site, shared MariaDB, Cloudflare in front, hardening checks) is in [devops/hosting-and-site-move.md](../devops/hosting-and-site-move.md), sections 1 to 5.
+- Moving a site out (customer leaves): the standard WordPress package, the R2 return-to-local pre-move script, and the DNS cutover are in that file, section 6. The `site export` script spec is section 7, and the acceptance test that must pass before any real move is section 10.
+- Initial server setup and the commands to install a new site: [devops/server-setup-and-new-site.md](../devops/server-setup-and-new-site.md). Cloudflare services and setup: [devops/cloudflare.md](../devops/cloudflare.md). Command reference (paths and scripts): [devops/commands.md](../devops/commands.md). Host: Kamatera VPS, decided 2026-12-09 "for now".
+- Devops never moves a site without the acceptance test on record (that file, section 10).
+- Open conflicts with this file's section 8 (minor core auto-updates) and with hosting-options.md are listed in that file, section 12.
 
 ---
 

@@ -1,5 +1,5 @@
 # Task 007: Orbit clock, atom ring and synced ticks on the cases page (PR #349)
-Status: void (superseded: PR #349 moved the checked cases to patterns; closed by Marcos on 2026-12-06)
+Status: done
 Repo: marccent-theme
 Issue: #270 (PR #349 stacks on PR #346, now merged as 762e824)
 Install: the cases server from head commit bcf9deefae6d7d1c097cd9e07643d4c52d2e56a8 (PR #349, the re-run head: it adds the planets case and the Atom test). The first run was on 6100359.
@@ -64,3 +64,6 @@ Goal: check the Orbit clock cases (minutes, synced ticks), the tilted atom ring,
 ## Report to
 
 Marcos. Always.
+
+## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): void: superseded, PR #349 moved the checked cases to patterns; closed by Marcos on 2026-12-06.

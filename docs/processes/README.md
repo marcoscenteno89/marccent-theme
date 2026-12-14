@@ -55,13 +55,9 @@ Written 2026-12-08 from the docs at `master` (commit `2024a1d`) and the task and
 - **Chrome** runs read-only browser checks on a head Marcos started, and reports PASS, FAIL or UNCLEAR.
 - **CI** runs `npm test`, the build check, and the e2e job on every PR and on master.
 
-## Rules these processes depend on (from AGENTS.md)
+## Where the rules are
 
-1. Code never merges. Chrome never merges. Hub merges only under the merge gate.
-2. Code never changes `dist/` (Marcos's decision 2026-12-08, see [release-and-tagging.md](release-and-tagging.md) for the remaining conflict).
-3. Only Marcos cuts a release tag.
-4. One goal per PR; one open PR per task.
-5. Nothing is removed without an issue or Marcos's OK.
+The process files do not restate rules. Each one links to the rule: [AGENTS.md](../AGENTS.md) for who does what, the merge gate, the Chrome rules, the feedback format and the chat rules; [../RELEASES.md](../RELEASES.md) for releases; [../PARALLEL.md](../PARALLEL.md) for worktrees. If a process file and a rule disagree, the rule wins.
 
 ## Contradictions found while writing (listed, not fixed here)
 
@@ -74,6 +70,13 @@ These are repeated in the process files and in [OPTIMIZATION.md](OPTIMIZATION.md
 5. `docs/PARALLEL.md` section 3 says whoever merges second regenerates and commits `dist/`. This conflicts with speed-up 1 in `docs/AGENTS.md`.
 6. Which projects are active: `docs/WORKING.md` rule 9 (core, wp adapters, patterns, kits), `docs/PRODUCT-LINE.md` section 3.5 (marccent.com and the wp site), `docs/projects.json`. `docs/AGENTS.md` open question 1 lists this too.
 7. `docs/handoffs/code.md` (line 123) says "commit the built `dist/` when your change touches the source". That is the old rule.
+8. `docs/AGENTS.md` gate item 3 says a Chrome PASS on an older commit does not count. Speed-up 2 is an exception. The gate text should point to the exception.
+9. `docs/AGENTS.md` downstream step 2 says `npm run affected` reads `docs/projects.json`. Task 032 (still open on master) adds it to patterns and kits.
+10. `.github/workflows/ci.yml` still checks `git diff --exit-code -- dist` with the message "commit it". Task 048 must change it; its listed steps do not say so (to confirm when 048 is reviewed).
+11. `docs/PARALLEL.md` section 2 says a port-config task will be written by Hub. No such task was found in `docs/tasks/marccent-theme/` (not confirmed; search needed).
+12. The Chrome `Install:` line: `docs/tasks/chrome/README.md` says "the commit or branch". The steps in [chrome-verification.md](chrome-verification.md) require the full SHA.
+13. The docs exception says Hub may commit docs "when Marcos asks". Most docs commits on master since 2026-12-06 came from the task and status flow. Whether that is covered is not settled in a rule file (flagged for Marcos).
+14. The chat rules were in project memory and in these process files. They are now in AGENTS, "Chat rules for Hub", and need Marcos's OK to stay there.
 
 ## Keeping this folder true
 

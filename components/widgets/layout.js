@@ -43,7 +43,7 @@ const HexGrid = ({ perRow = 5, at, gap = .94, className, style, children, 'data-
  * @param {string} [label] - Its name for screen readers (a person's name and role): what both faces say, read once.
  */
 const HexFlip = ({ front, back, frontClass = 'bg-gradient', backClass = 'bg-primary-darker', label }) => (
-  <div data-component="hex-flip" className="grid" tabIndex={0} aria-label={label}>
+  <div data-component="hex-flip" className="grid hover-flip-x" tabIndex={0} aria-label={label}>
     <div className={cx('shape-hexagon col-center text-center', frontClass)}>{front}</div>
     <div className={cx('shape-hexagon col-center text-center pad-x-sm', backClass)}>{back}</div>
   </div>

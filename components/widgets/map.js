@@ -12,16 +12,16 @@ import '../../styles/components/map.css';
  * Google's plain embed (embed). The markup engine draws the same map from <div data-component="map" …> (core/components.js).
  */
 
-const DEFAULT_CENTER = { lat: 43.49, lng: -112.034 }; // Idaho Falls
+const DEFAULT_CENTER = { lat: 43.49, long: -112.034 }; // Idaho Falls
 
 /**
  * @param {Object} props
  * @param {string} [props.apiKey] - The Google Maps API key (one a page: the first map's wins); the page's
  *   window.marccentMapsKey when left out.
- * @param {{ lat: number, lng: number }} [props.center] - Idaho Falls when left out.
+ * @param {{ lat: number, long: number }} [props.center] - Idaho Falls when left out.
  * @param {number} [props.zoom=10]
  * @param {{ title?: string, link?: string }} [props.marker] - A pin on the center; link: a Google Maps address it opens.
- * @param {{ lat: number, lng: number, title?: string, link?: string }[]} [props.markers] - Pins anywhere (stores, jobs,
+ * @param {{ lat: number, long: number, title?: string, link?: string }[]} [props.markers] - Pins anywhere (stores, jobs,
  *   locations). Set when the map is made.
  * @param {boolean} [props.cluster=true] - Pins close together at the zoom shown merge into one numbered disc in the
  *   theme's primary; a click on it zooms in on them.
@@ -34,14 +34,14 @@ const DEFAULT_CENTER = { lat: 43.49, lng: -112.034 }; // Idaho Falls
  *   Changing it swaps the layer; none: just the map.
  * @param {(map: google.maps.Map) => void} [props.onLoad] - Called once with the map when it's made, to draw on it.
  *
- * @example <Map apiKey={key} center={{ lat: 40.7, lng: -74 }} zoom={12} marker={{ title: 'Our shop' }} />
- * @example <Map apiKey={key} markers={stores.map((s) => ({ lat: s.lat, lng: s.lng, title: s.name }))} />
+ * @example <Map apiKey={key} center={{ lat: 40.7, long: -74 }} zoom={12} marker={{ title: 'Our shop' }} />
+ * @example <Map apiKey={key} markers={stores.map((s) => ({ lat: s.lat, long: s.long, title: s.name }))} />
  */
 const Map = ({ apiKey, center = DEFAULT_CENTER, zoom = 10, marker, markers, cluster = true, fit = true, embed, title, recenter, overlay, onLoad, theme, className, style }) => {
   const ref = useRef(null);
   const map = useRef(null);
   const [ ready, setReady ] = useState(false);
-  const position = { lat: center.lat, lng: center.lng };
+  const position = { lat: center.lat, long: center.long };
 
   useEffect(() => {
     let cancelled = false;
@@ -71,12 +71,12 @@ const Map = ({ apiKey, center = DEFAULT_CENTER, zoom = 10, marker, markers, clus
   useEffect(() => {
     map.current?.setCenter(position);
     map.current?.setZoom(zoom);
-  }, [ center.lat, center.lng, zoom, recenter ]);
+  }, [ center.lat, center.long, zoom, recenter ]);
 
   // The settings as data-*, the markup the engine draws from (a host writes the same), though React draws this one.
   return (
     <div data-component="map" ref={ref} className={cx('map col-center round overflow-hidden', className)} style={style} data-key={apiKey || undefined}
-      data-latitude={center.lat} data-longitude={center.lng} data-zoom={zoom} data-marker={marker ? '' : undefined}
+      data-latitude={center.lat} data-longitude={center.long} data-zoom={zoom} data-marker={marker ? '' : undefined}
       data-title={marker?.title ?? title} data-link={marker?.link} data-markers={markers?.length ? JSON.stringify(markers) : undefined}
       data-cluster={markers?.length && !cluster ? 'false' : undefined} data-fit={markers?.length && !fit ? 'false' : undefined}
       data-embed={embed} />

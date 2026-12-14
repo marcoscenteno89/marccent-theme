@@ -32,8 +32,10 @@
 }
 .gauge-ring .gauge-readout { line-height: 1.1; }
 
-/* Speedometer: the dial, then the readout. */
-.gauge-speedometer { gap: var(--space-sm); }
+/* Speedometer: the dial, then the readout. The hub hangs half its height (9% of the dial's width, so 4.5% of the
+   gauge's width) below the dial's bottom edge; the readout leaves that space so the hub never covers the number. */
+.gauge-speedometer { gap: var(--space-sm); container-type: inline-size; }
+.gauge-speedometer .gauge-readout { padding-top: 4.5cqi; }
 .gauge-speedometer .gauge-dial { display: grid; width: 100%; aspect-ratio: 2; }
 /* The colored arc on its own layer, so its mask doesn't cut the needle and hub. */
 .gauge-speedometer .gauge-dial::before {
