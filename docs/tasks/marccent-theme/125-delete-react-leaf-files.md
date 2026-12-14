@@ -2,7 +2,7 @@
 Status: open
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only); split from task 021 on 2026-12-13
-Blocked by: task 073 (#759; PRs #769, #770, #771) merged first. scripts/markup.mjs imports these files today, so deleting them before 073 breaks the build.
+Blocked by: task 073 steps 3 to 7 (issues #764, #765, #766, #767, #768; PRs not yet open). Steps 0 to 2 are merged as #769, #770, #771. scripts/markup.mjs imports these files today, so deleting them before 073 breaks the build.
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
@@ -22,13 +22,12 @@ Delete the React files of the components whose vanilla twin is already on master
 | components/ui/count-up.js | core define `count-up` | none |
 | components/ui/counter.js | core define `counter` and `stopwatch` | none |
 | components/ui/data-table.js | core define `data-table` | none |
-| components/ui/field.js | covered by core/forms.js (task 014) | data-table.js only (deleted in this PR). Re-check with grep before deleting. |
 | components/ui/file-drop.js | core define `file-drop` | none |
 | components/ui/menu.js | core define `menu` | sidebar.js only (deleted in this PR) |
 | components/widgets/sidebar.js | core define `sidebar` | none |
 | components/ui/typeset.js | core define `typeset` | scripts/typeset.mjs imports core/typeset.js, not this file. Re-check. |
 
-Count: 12 files (the 10 named in the decision, plus field.js and menu.js, which only these files import).
+Count: 11 files. field.js is NOT in this task: components/theme/palette-cards.js (task 129) and scripts/markup.mjs import it, so it moves to task 129.
 
 ## Steps
 

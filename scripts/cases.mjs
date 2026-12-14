@@ -34,9 +34,6 @@ const title = (key) => Object.keys(settings).find((n) => n.toLowerCase() === key
 // A component that fills its parent's height (an Animation's canvas) gets a box with one to fill: a grid stretches it.
 const FILLS = new Set([ 'animation' ]);
 const box = (key) => `bg border round pad${FILLS.has(key) ? ' grid cols-1 ratio-16x9' : ''}`;
-// A Scenery's ground runs to the bottom of its own box, so its case box has no bottom padding (else the padding shows
-// below the ground as a dark band inside the border).
-const boxStyle = (key) => (key === 'scenery' ? ' style="padding-bottom:0"' : '');
 // markup.mjs numbers a case's ids id-1, id-2… (React's useId), so every case repeats them on this one page. Each article
 // gets its own prefix, and the references to an id (aria-describedby, popovertarget, list…) follow it.
 const scopeIds = (html, prefix) => String(html).replace(/\bid-(\d+)/g, `${prefix}-id-$1`);

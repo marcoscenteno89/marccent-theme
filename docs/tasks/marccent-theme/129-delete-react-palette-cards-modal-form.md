@@ -1,4 +1,4 @@
-# Task 129: delete modal.js, form.js and palette-cards.js (after task 074)
+# Task 129: delete modal.js, form.js, field.js and palette-cards.js (after task 074)
 Status: open
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13); task 074 (palette cards, #445)
@@ -9,7 +9,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-Delete components/theme/palette-cards.js, components/ui/modal.js (Modal, Drawer, ModalPanel) and components/ui/form.js (Form, StepForm, Step). Their core setups (define `modal`, `drawer`, `form`, `step-form`) stay.
+Delete components/ui/field.js (Field, Input; covered by core/forms.js, task 014; imported by palette-cards.js and data-table.js, so it goes after task 125 removes data-table.js), components/theme/palette-cards.js, components/ui/modal.js (Modal, Drawer, ModalPanel) and components/ui/form.js (Form, StepForm, Step). Their core setups (define `modal`, `drawer`, `form`, `step-form`) stay.
 
 ## Steps
 
