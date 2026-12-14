@@ -27,3 +27,24 @@ Any file outside the list is removed. Section 14 is missing a scene that `scener
 
 ## Report to
 Marcos, in the PR body: the scene list (count and names), the grep output, the test output.
+
+## Added 2026-12-13: full file list (Scenery)
+
+Every file that names Scenery or scenery-paths on master, found by `git grep -l -i "scenery\|solar\|orbitclock\|orbit-clock"`. Each one is removed or changed in this task, or named as kept in the PR body:
+
+- components/visuals/scenery.js (delete)
+- components/visuals/scenery-paths.js (delete)
+- components/visuals/scenery-paths.gen.mjs (delete)
+- core/parallax.js (remove the Scenery reference)
+- markup/settings.json (remove the `"Scenery"` key)
+- markup/cases.json (remove the scenery case list)
+- markup/reference.json (regenerate with `npm run markup`)
+- markup/coverage-gaps.json (remove scenery entries)
+- scripts/markup.mjs (remove the import and the renderer)
+- scripts/conformance.mjs (remove the Scenery check if it names it)
+- scripts/cases.mjs (remove Scenery if it names it)
+- tests/e2e/scenery.spec.mjs (delete)
+- tests/e2e/solar-system.spec.mjs: a pattern test, not Scenery. Open question for Marcos (task 134 has the same line). Default: keep, named in the PR body.
+- tests/e2e/orbit.spec.mjs: check for Scenery; keep the Orbit test.
+
+After the removal, scan again. The only allowed hits are the scene list in docs/specs/scene.md and this task.
