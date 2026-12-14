@@ -32,6 +32,7 @@ import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
 import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
+import { setupPaletteSwatches } from './palette-swatches';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -152,6 +153,9 @@ const dialog = (el) => all([
   listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
+
+// PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
+define('palette-swatches', setupPaletteSwatches);
 define('drawer', dialog);
 
 /*
