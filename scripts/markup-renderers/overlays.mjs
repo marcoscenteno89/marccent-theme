@@ -140,7 +140,7 @@ const accordion = (f) => {
   return `<div data-component="accordion" class="${classes}">${items}</div>`;
 };
 
-// --- Tooltip, LinkPreview and Popover (components/ui/popover.js) ------------------------------------------------------
+// --- Tooltip, LinkPreview and Popover (popover.js (React, removed by task 131)) ------------------------------------------------------
 
 // The box a tooltip shows, as Tooltip writes it (id and placement; the classes by look).
 const tooltipBox = (id, side, classes, content) => `<div id="${id}" role="tooltip" popover="manual" data-component="tooltip" `
@@ -182,7 +182,7 @@ const alert = (f) => {
   return `<div data-component="alert" role="${role}" class="pad border round bg-${esc(tone)}${variant}">${f.content}</div>`;
 };
 
-// --- Dock and nav (components/widgets/nav.js) -------------------------------------------------------------------------
+// --- Dock and nav (nav.js (React, removed by task 131)) -------------------------------------------------------------------------
 
 // One round item of a dock: a link (or a button) with its icon, and its name in a tooltip above it.
 const dockItem = (item, i) => {

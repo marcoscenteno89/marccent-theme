@@ -1278,7 +1278,78 @@
           }
         ]
       }
-    }
+    },
+        {
+          "case": "a centre image and a wheel",
+          "fields": {
+            "items": [
+              {
+                "title": "Plan",
+                "text": "We listen first.",
+                "icon": "lightbulb"
+              },
+              {
+                "title": "Build",
+                "text": "Then we make it.",
+                "icon": "hammer"
+              },
+              {
+                "title": "Launch",
+                "text": "And ship it.",
+                "icon": "rocket"
+              }
+            ],
+            "center": "/media/after.webp",
+            "wheel": "/media/before.webp"
+          }
+        },
+        {
+          "case": "a wheel turned 90 degrees more (offset)",
+          "fields": {
+            "items": [
+              {
+                "title": "Plan",
+                "text": "We listen first.",
+                "icon": "lightbulb"
+              },
+              {
+                "title": "Build",
+                "text": "Then we make it.",
+                "icon": "hammer"
+              },
+              {
+                "title": "Launch",
+                "text": "And ship it.",
+                "icon": "rocket"
+              }
+            ],
+            "wheel": "/media/before.webp",
+            "offset": 90
+          }
+        },
+        {
+          "case": "no hub: no title and text",
+          "fields": {
+            "items": [
+              {
+                "title": "Plan",
+                "text": "We listen first.",
+                "icon": "lightbulb"
+              },
+              {
+                "title": "Build",
+                "text": "Then we make it.",
+                "icon": "hammer"
+              },
+              {
+                "title": "Launch",
+                "text": "And ship it.",
+                "icon": "rocket"
+              }
+            ],
+            "hub": false
+          }
+        }
   ],
   "parallax": [
     {
