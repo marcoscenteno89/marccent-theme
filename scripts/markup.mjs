@@ -49,7 +49,7 @@ import { Field } from './components/ui/field';
 import { FileDrop } from './components/ui/file-drop';
 import { Form, StepForm, Step } from './components/ui/form';
 import { Goo } from './components/ui/goo';
-import { HexFlip, HexGrid, StatCard, Timeline, TimelineItem } from './components/widgets/layout';
+import { HexFlip, HexGrid, Timeline, TimelineItem } from './components/widgets/layout';
 import { LinkPreview } from './components/ui/popover';
 import { Loading } from './components/ui/loading';
 import { MiniThemeEditor } from './components/theme/mini-editor';
@@ -73,7 +73,7 @@ import { Gauge } from './components/ui/gauge';
 import { Radar } from './components/ui/radar';
 export { createElement, Fragment, Swiper, SwiperSlide, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar };
 `;
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -94,7 +94,7 @@ writeFileSync(out, outputFiles[0].text);
 const {
   createElement: h, Fragment, Swiper, SwiperSlide, renderToStaticMarkup, Button, CARD_BUTTON, Icon, Section, Grid, Card, Menu, ToggleButton, Modal, Drawer, Accordion,
   AccordionItem, Tooltip, Popover, Alert, MapView,
-  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, StatCard, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
+  Blur, Board, BoardGrid, Carousel, SliderPager, usePager, Clock, Code, CodeTabs, Compare, Counter, DataTable, Divider, Dock, DockItem, RadialMenu, RadialMenuItem, StepBar, StepBarStep, TabBar, Tab, ExpandButton, Field, FileDrop, Form, StepForm, Step, Goo, HexFlip, HexGrid, Timeline, TimelineItem, LinkPreview, Loading, Marquee, DateTime, Contact, Consent, MiniThemeEditor, ThemeEditor, PaletteCards, PaletteSwatches, RainbowToggle, ModeToggle, GlassToggle, ThemeReset, ThemeProvider, Orbit, OrbitItem, Countdown, Parallax, Pagination, Price, Rating, Stars, Scenery, TagInput, Trace, Typeset, Calendar, CardFan, CountUp, Gauge, Radar, Sidebar,
 } = await import(pathToFileURL(out).href);
 
 // A case's HTML (its content fields) goes in as a token, then in the token's place as it is.
@@ -120,7 +120,7 @@ const RENDER = {
     className: f.classes || undefined,
     ...(f.newTab && { target: '_blank', rel: 'noopener noreferrer' }),
   }, f.label),
-  // The two looks of a StatCard's button (components/widgets/card-button.js), as inline styles on the Button.
+  // The two looks of a card's button (components/widgets/card-button.js), as inline styles on the Button.
   cardButton: (f) => h(Button, {
     href: f.href,
     icon: f.icon || false,
@@ -252,7 +252,6 @@ const RENDER = {
   rating: (f) => h(Rating, { name: f.name, label: f.label, maximum: f.maximum, icon: f.icon }),
   stars: (f) => h(Stars, { value: f.value, maximum: f.maximum, icon: f.icon }),
   scenery: (f) => h(Scenery, { layers: f.layers, height: f.height }),
-  statCard: (f) => h(StatCard, { icon: f.icon, value: f.value, label: f.label, fill: f.fill, text: f.text }),
   stepBar: (f) => h(StepBar, { start: f.start }, f.steps.map((label) => h(StepBarStep, { key: label, label }))),
   stepForm: (f) => h(StepForm, { onSubmit: () => {} }, f.steps.map((st) => h(Step, { key: st.name, name: st.name }, st.fields.map((x) => h(Field, { key: x.name, ...x }))))),
   tabBar: (f) => h(TabBar, {}, f.tabs.map((t) => h(Tab, { key: t.label, label: t.label, icon: t.icon }, html(t.content)))),
