@@ -1,5 +1,5 @@
 # Task 108: Playwright check of the vanilla AnimPlayer (PR #807)
-Status: open
+Status: withdrawn (2026-12-14, Hub): PR #807 merged as a22045d, so the gate it named is gone. The AnimPlayer is covered by the cases and specs on master (tests/e2e/anim-player*); no check is queued for it.
 Repo: marccent-theme
 Issue: (created with this file; see the PR body)
 Branch base: master

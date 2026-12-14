@@ -24,7 +24,7 @@ This index says which task removes each React file that had no task, so nothing 
 | Goo | components/ui/goo.js | task 152 (decision) |
 | LinkPreview | components/ui/popover.js | task 153 |
 | Compare, TagInput | components/ui/compare.js, tag-input.js | tasks 139 (PR #948) and 028 |
-| Toast | components/ui/toast.js | task 043 |
+| Toast | components/ui/toast.js | task 164 (task 043 adds the cases first) |
 | MiniThemeEditor | components/theme/mini-editor.js | task 098 (blocked) |
 | Stars (Rating file) | components/ui/rating.js | task 146 |
 | Animation | components/visuals/animations.js | task 019 |
