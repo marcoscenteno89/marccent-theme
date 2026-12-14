@@ -1,5 +1,5 @@
 /*
- * The theme editors' roots in plain JS (components/theme/editor.js and mini-editor.js). Each control is its own component
+ * The theme editors' roots in plain JS (components/theme/editor.js, removed by task 161 and mini-editor.js). Each control is its own component
  * with its own setup (palette cards and swatches, design cards and select, the mode, glass and reset toggles), so the
  * roots only lay out the server's markup. The mini editor has one behaviour of its own: while the pointer is on an
  * editor scoped to an element, that element is ringed. The full editor (ThemeEditor) has none.
