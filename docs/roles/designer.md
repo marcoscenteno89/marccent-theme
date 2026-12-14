@@ -101,7 +101,7 @@ Each trait acts only through these theme places. Every name below was checked in
 - Minimal, calm: a larger `--section-space` from the preset, and no `--shadow` on cards. Rich, playful: `--shadow` on cards and media.
 
 **Hover** (`styles/hovers.css`)
-- Every hover is one of the classes in `styles/hovers.css` (for example `.hover-underline`, `.hover-pop`, `.hover-tilt`, `.hover-goo`, `.hover-flip-x`). A hover class is picked by its own effect: open its rule in `styles/hovers.css` and read it before choosing. A name alone is not enough.
+- Every hover is one of the classes in `styles/hovers.css` (for example `.hover-underline`, `.hover-pop`, `.hover-tilt`, `.hover-blur` (`.hover-goo` still works as its alias), `.hover-flip-x`). A hover class is picked by its own effect: open its rule in `styles/hovers.css` and read it before choosing. A name alone is not enough.
 - Calm, minimal: small, quiet hovers. Energetic, playful: larger hovers. Bold: a hover that changes the shape or the colour fully.
 - A hover never comes from CSS in a site. If no hover fits a trait, it is a gap-list item.
 
