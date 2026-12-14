@@ -4,7 +4,7 @@
  * A public component is a component a site can import: every key in markup/cases.json, and every .js file under
  * components/ (package.json exports "./components/*", so components/theme/, components/visuals/ and
  * components/pause-offscreen.js are public too; docs/TESTING.md section 0). A component is matched by its name in
- * kebab-case: markup/cases.json's `codeTabs` is components/ui/code-tabs.js and its test file is
+ * kebab-case: markup/cases.json's `codeTabs` is the CodeTabs component and its test file is
  * tests/e2e/code-tabs.spec.mjs. Two files with the same name count as one component.
  *
  * A gap (no case, or no test file) fails the check unless markup/coverage-gaps.json names it with its issue. The
