@@ -1,6 +1,6 @@
 /*
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
- * (components/widgets/carousel.js, slider-pager.js, card-fan.js, ui/board.js, ui/goo.js, ui/trace.js,
+ * (components/widgets/carousel.js, slider-pager.js, card-fan.js, ui/board.js, ui/trace.js,
  * effects.js Parallax) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
  * function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React, no components.
  */
@@ -56,8 +56,8 @@ export const renderers = {
       `<button type="button" class="btn-plain square bg border" aria-label="Cell ${i + 1}"></button>`).join('');
     return `<div data-component="board" class="board grid fixed" style="--cols:${f.cols}${gap}">${cells}</div>`;
   },
-  // Goo (components/ui/goo.js): the filter that melts touching shapes, rendered once in the layout.
-  goo: () => '<svg data-component="goo" aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="goo">'
+  // Blur: the filter that melts touching shapes (hover-blur, and hover-goo as its alias), rendered once in the layout.
+  blur: () => '<svg data-component="blur" aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="blur">'
     + '<feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"></feGaussianBlur>'
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',

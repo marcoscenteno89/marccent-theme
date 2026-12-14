@@ -1076,11 +1076,11 @@
       "html": "<form data-component=\"form\" class=\"grid gap-sm pairs\"><div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">Name</label><input id=\"id-1\" class=\"input\" required=\"\" name=\"name\"/></div><div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-2\">Email</label><input id=\"id-2\" class=\"input\" type=\"email\" required=\"\" name=\"email\"/></div><button type=\"submit\" class=\"btn primary\" aria-label=\"Send\" title=\"Send\" data-component=\"button\"><i data-component=\"icon\" class=\"fa-solid fa-paper-plane btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Send</span><span role=\"status\" class=\"visually-hidden\"></span></button></form>"
     }
   ],
-  "goo": [
+  "blur": [
     {
       "case": "the filter",
       "fields": {},
-      "html": "<svg data-component=\"goo\" aria-hidden=\"true\" width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"goo\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"10\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
+      "html": "<svg data-component=\"blur\" aria-hidden=\"true\" width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"blur\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"10\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
     }
   ],
   "hexFlip": [
