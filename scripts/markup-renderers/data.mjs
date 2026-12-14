@@ -144,17 +144,20 @@ const codeTabs = (f) => {
     return `<button data-component="button" data-name="${name}" type="button" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" class="btn-plain center gap-sm pad-sm icon-only-sm ${on ? 'text-primary fw-bold' : 'opacity-75'}">`
       + `${icon(TAB_ICONS[lang] ?? 'code')}<span class="btn-text">${name}</span></button>`;
   }).join('');
-  const current = languages[active];
-  const source = f.value[current] ?? '';
-  const panel = `<div data-component="code" data-language="${esc(current)}" class="grid cols-1 gap-0 bg border round">`
-    + `<pre tabindex="0" class="fs-sm font-mono pad-sm overflow-auto" style="min-height:12em"><code>${esc(source)}</code></pre>`
-    + '<div data-code-host="true" class="overflow-hidden"></div>'
-    + '<div class="grid cols-1 pad-xs border-top"><button type="button" class="btn justify-self-end" aria-label="Format" title="Lay the code out (Shift+Alt+F)" data-component="button" data-format="true">'
-    + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
+  // One panel per language, as TabBar writes them: the picked one shows, the others carry hidden.
+  const codePanel = (current) => {
+    const source = f.value[current] ?? '';
+    return `<div data-component="code" data-language="${esc(current)}" class="grid cols-1 gap-0 bg border round">`
+      + `<pre tabindex="0" class="fs-sm font-mono pad-sm overflow-auto" style="min-height:12em"><code>${esc(source)}</code></pre>`
+      + '<div data-code-host="true" class="overflow-hidden"></div>'
+      + '<div class="grid cols-1 pad-xs border-top"><button type="button" class="btn justify-self-end" aria-label="Format" title="Lay the code out (Shift+Alt+F)" data-component="button" data-format="true">'
+      + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
+  };
+  const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
   return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
     + `<div class="bg-gradient" aria-hidden="true" style="height:3px;width:${100 / languages.length}%;translate:${active * 100}% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>`
-    + `</div><div data-component="tab" role="tabpanel" class="pad-sm">${panel}</div></div>`;
+    + `</div>${panels}</div>`;
 };
 
 // Compare (components/widgets/compare.js): two images, one over the other, a range input to slide the line.
