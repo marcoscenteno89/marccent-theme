@@ -25,6 +25,8 @@ import { radialMenu } from './radial';
 import { connectPager, setupSliderPager } from './slider-pager';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { setupGauge } from './gauge';
+import { setupRadar } from './radar';
 import { dataTable } from './data-table';
 
 /*
@@ -226,6 +228,8 @@ define('blur', (svg) => {
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 
 // Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
+define('gauge', setupGauge);
+define('radar', setupRadar);
 define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
 
 /*
