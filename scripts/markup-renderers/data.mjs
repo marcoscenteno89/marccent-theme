@@ -68,15 +68,25 @@ const countUp = (f) => {
   return `<span data-component="count-up" class="nums-tabular"${attr('data-to', f.to)}${attr('data-decimals', f.decimals)}${attr('data-prefix', f.prefix)}${attr('data-suffix', f.suffix)}>${esc(prefix + number(f.to, decimals) + suffix)}</span>`;
 };
 
-// Gauge (components/widgets/gauge.js): a ring or a speedometer; --gauge-value is value / maximum.
+// Gauge (components/widgets/gauge.js): a ring or a speedometer. The fraction of the dial, from min to maximum, is
+// --gauge-value (clamped 0 to 1); --gauge-min, --gauge-sweep and --gauge-start follow it. The speedometer's ticks, needle
+// (motion-needle-sweep unless animate is false) and hub come inside the dial.
 const gauge = (f) => {
+  const min = f.min ?? 0;
   const max = f.maximum ?? 100;
-  const ratio = +(f.value / max).toFixed(4);
   const face = f.face ?? 'ring';
+  const sweep = f.sweep ?? 180;
+  const start = f.start ?? 180;
+  const animate = f.animate ?? true;
+  const fraction = max > min ? Math.min(Math.max((f.value - min) / (max - min), 0), 1) : 0;
+  const style = [
+    [ '--gauge-value', Number(fraction.toFixed(4)) ], [ '--gauge-min', min ], [ '--gauge-sweep', sweep ], [ '--gauge-start', start ],
+  ].map(([name, value]) => `${name}:${value}`).join(';');
+  const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}" role="meter" aria-valuenow="${f.value}" aria-valuemin="${min}" aria-valuemax="${max}"${attr('aria-label', f.label || undefined)} style="${style}"`;
   const label = f.label ? `<small class="gauge-label">${esc(f.label)}</small>` : '';
-  const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}" role="meter" aria-valuenow="${f.value}" aria-valuemin="0" aria-valuemax="${max}"${attr('aria-label', f.label)} style="--gauge-value:${ratio}"`;
   if (face === 'speedometer') {
-    return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"><i class="gauge-ticks"></i><i class="gauge-needle"></i><i class="gauge-hub"></i></div>`
+    const needle = animate ? 'gauge-needle motion-needle-sweep' : 'gauge-needle';
+    return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"><i class="gauge-ticks"></i><i class="${needle}"></i><i class="gauge-hub"></i></div>`
       + `<div class="gauge-readout"><span><strong class="display-sm">${number(f.value)}</strong></span>${label}</div></div>`;
   }
   const unit = f.unit ? `<span class="gauge-unit">${esc(f.unit)}</span>` : '';
