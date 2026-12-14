@@ -69,7 +69,7 @@ const button = ({ href, icon = false, label, align, className, trace = false, re
   return el(tag, [...head, ...props], inner);
 };
 
-// components/widgets/section.js, Section: the band (wrap wrap-fluid, or stack with an image), its inner wrap (the
+// section.js (React, removed by task 128), Section: the band (wrap wrap-fluid, or stack with an image), its inner wrap (the
 // width, the padding, the grid and the gap), and an image (cover, with a shade) when there is one.
 const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-section', gap, surface, mode, center, minimumHeight,
   image, imageAlt = '', shade = 50, variant, className, content }) => {
@@ -88,7 +88,7 @@ const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-sec
   ], media + inner);
 };
 
-// components/widgets/section.js, Grid: equal columns (cols-N, fixed), a row that wraps, or a named layout.
+// section.js (React, removed by task 128), Grid: equal columns (cols-N, fixed), a row that wraps, or a named layout.
 const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItems, center, dense, minimumRowHeight, className, content }) => {
   const equal = layout === 'cols' || layout === 'fixed';
   const shape = equal ? cx('grid', layout === 'fixed' && 'fixed', `cols-${columns}`) : layout === 'row-wrap' ? 'row-wrap' : cx('grid', layout);
@@ -101,7 +101,7 @@ const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItem
   ], content);
 };
 
-// components/widgets/section.js, Card: an article with a surface, its padding and a column of content.
+// section.js (React, removed by task 128), Card: an article with a surface, its padding and a column of content.
 const card = ({ surface = 'bg border', round = true, padding = 'pad', gap = 'gap-sm', hover, center, variant, className, content }) => el('article', [
   ['class', cx(surface, round && 'round', padding, cx('grid cols-1 content-start', gap), hover,
     center && 'text-center justify-center', variant && `variant-${variant}`, className)],
@@ -165,7 +165,7 @@ const marquee = ({ duration = 30, reverse, label, classes, content }) => el('div
   ['style', style(duration !== 30 ? { '--marquee-duration': `${duration}s` } : undefined)],
 ], `<div class="marquee-track"><div class="marquee-group">${content}</div><div class="marquee-group" aria-hidden="true" inert="">${content}</div></div>`);
 
-// components/widgets/divider.js: the shape's layers (markup/dividers.json), each a mask; with parallax, its data-x and
+// divider.js (React, removed by task 128): the shape's layers (markup/dividers.json), each a mask; with parallax, its data-x and
 // data-y. Nothing when the shape isn't one of them (the component returns null).
 const divider = ({ shape, edge = 'top', size = 'md', motion, scroll, flip, page }) => {
   const def = DIVIDERS[shape];

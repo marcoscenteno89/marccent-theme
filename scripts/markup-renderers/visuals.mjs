@@ -62,10 +62,15 @@ const orbit = (f) => {
     attr('data-direction', period > 0 && (f.direction ?? 1) === -1 ? -1 : undefined),
     attr('data-positions', !items.length ? f.positions : undefined),
     attr('data-start-angle', !items.length && startAngle ? startAngle : undefined),
+    attr('data-wheel-offset', f.wheel && f.offset ? f.offset : undefined),
   ].join('');
   const style = tilt ? ` style="rotate:${tilt}deg;scale:1 ${ORBIT_SQUASH}"` : '';
   const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);rotate:${startAngle}deg;transition:${turning}"></div>`;
-  const hub = items.length
+  // Wheel: the image that turns to face the picked item (drawn pointing right at 0deg); a direct child of the stack.
+  const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel" style="rotate:0deg">` : '';
+  // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
+  const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
+  const hub = items.length && f.hub !== false
     ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[0].title)}</strong><p>${esc(items[0].text ?? '')}</p></div>`
     : '';
   const list = items.length
@@ -73,7 +78,7 @@ const orbit = (f) => {
       angle: angleOf(i), size: itemSize, picked: i === 0, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
     })).join('')}</ul>`
     : '';
-  return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${hub}${list}</div></div>`;
+  return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
 };
 
 // OrbitItem (core/orbit.js): a circle on the ring, the picked one filled; sync: a plain span (no button) for the clock.

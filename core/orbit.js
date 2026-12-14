@@ -49,6 +49,8 @@ const setupOrbit = (root) => {
 
   // Each position's angle: an item's from its transform, a position's from the ring (data-start-angle).
   const startAngle = Number(root.dataset.startAngle) || 0;
+  // Degrees added to the wheel's turn, when the wheel image doesn't point right (data-wheel-offset, 0 by default).
+  const wheelOffset = Number(root.dataset.wheelOffset) || 0;
   const angles = Array.from({ length: count }, (_, i) => (lis[i] ? angleOf(lis[i]) : angle(i / count, startAngle)));
   const sync = root.hasAttribute('data-sync');
   const interval = parseFloat(root.dataset.interval) || 4000;
@@ -91,7 +93,7 @@ const setupOrbit = (root) => {
       const delta = shortestTurn(turn, angles[i]);
       turn += delta;
       pointer.style.rotate = `${turn}deg`;
-      if (wheel) wheel.style.rotate = `${turn}deg`;
+      if (wheel) wheel.style.rotate = `${turn + wheelOffset}deg`;
     }
     active = i;
     show(i);
