@@ -181,6 +181,26 @@
         "content": "<p>Inside</p>"
       },
       "html": "<header class=\"wrap wrap-fluid stack\" style=\"min-height:80vh\"><img class=\"cover-img\" src=\"/media/hero.jpg\" alt=\"A field at dawn\" loading=\"lazy\" decoding=\"async\"/><div aria-hidden=\"true\" style=\"background:rgb(0 0 0 / 40%)\"></div><div class=\"wrap wrap-lg pad-y-lg grid cols-1 bg-gradient\" style=\"position:relative;align-content:center;color:#fff\"><p>Inside</p></div></header>"
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tag": "section",
+        "width": "wrap",
+        "verticalPadding": "pad-y",
+        "gap": "gap-sm",
+        "surface": "bg-primary-tint",
+        "mode": "",
+        "center": true,
+        "minimumHeight": "",
+        "image": "",
+        "imageAlt": "",
+        "shade": 50,
+        "variant": "ticket",
+        "classes": "",
+        "content": "<p>Admit one</p>"
+      },
+      "html": "<section class=\"wrap wrap-fluid bg-primary-tint variant-ticket\"><div class=\"wrap pad-y grid cols-1 gap-sm text-center justify-center\"><p>Admit one</p></div></section>"
     }
   ],
   "grid": [
@@ -597,6 +617,15 @@
         "content": "<strong>Saved.</strong> Your changes are live."
       },
       "html": "<div data-component=\"alert\" role=\"status\" class=\"pad border round bg-success\"><strong>Saved.</strong> Your changes are live.</div>"
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tone": "danger",
+        "variant": "ticket",
+        "content": "<strong>Sold out.</strong> Try again on Friday."
+      },
+      "html": "<div data-component=\"alert\" role=\"alert\" class=\"pad border round bg-danger variant-ticket\"><strong>Sold out.</strong> Try again on Friday.</div>"
     }
   ],
   "map": [
@@ -804,7 +833,7 @@
           "js": ""
         }
       },
-      "html": "<div data-component=\"tab-bar\" class=\"grid cols-1 gap-sm\"><div class=\"grid cols-1 gap-0 border-bottom\"><div role=\"tablist\" class=\"grid fixed gap-0\" style=\"--cols:3\"><button data-component=\"button\" data-name=\"HTML\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\" class=\"btn-plain center gap-sm pad-sm icon-only-sm text-primary fw-bold\"><i data-component=\"icon\" class=\"fa-solid fa-code\" aria-hidden=\"true\"></i><span class=\"btn-text\">HTML</span></button><button data-component=\"button\" data-name=\"CSS\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-paintbrush\" aria-hidden=\"true\"></i><span class=\"btn-text\">CSS</span></button><button data-component=\"button\" data-name=\"JS\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-bolt\" aria-hidden=\"true\"></i><span class=\"btn-text\">JS</span></button></div><div class=\"bg-gradient\" aria-hidden=\"true\" style=\"height:3px;width:33.333333333333336%;translate:0% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px\"></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\"><div data-component=\"code\" data-language=\"html\" class=\"grid cols-1 gap-0 bg border round\"><pre tabindex=\"0\" class=\"fs-sm font-mono pad-sm overflow-auto\" style=\"min-height:12em\"><code>&lt;p&gt;Hi&lt;/p&gt;</code></pre><div data-code-host=\"true\" class=\"overflow-hidden\"></div><div class=\"grid cols-1 pad-xs border-top\"><button type=\"button\" class=\"btn justify-self-end\" aria-label=\"Format\" title=\"Lay the code out (Shift+Alt+F)\" data-component=\"button\" data-format=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-wand-magic-sparkles btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Format</span></button></div></div></div></div>"
+      "html": "<div data-component=\"tab-bar\" class=\"grid cols-1 gap-sm\"><div class=\"grid cols-1 gap-0 border-bottom\"><div role=\"tablist\" class=\"grid fixed gap-0\" style=\"--cols:3\"><button data-component=\"button\" data-name=\"HTML\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\" class=\"btn-plain center gap-sm pad-sm icon-only-sm text-primary fw-bold\"><i data-component=\"icon\" class=\"fa-solid fa-code\" aria-hidden=\"true\"></i><span class=\"btn-text\">HTML</span></button><button data-component=\"button\" data-name=\"CSS\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-paintbrush\" aria-hidden=\"true\"></i><span class=\"btn-text\">CSS</span></button><button data-component=\"button\" data-name=\"JS\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-bolt\" aria-hidden=\"true\"></i><span class=\"btn-text\">JS</span></button></div><div class=\"bg-gradient\" aria-hidden=\"true\" style=\"height:3px;width:33.333333333333336%;translate:0% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px\"></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\"><div data-component=\"code\" data-language=\"html\" class=\"grid cols-1 gap-0 bg border round\"><pre tabindex=\"0\" class=\"fs-sm font-mono pad-sm overflow-auto\" style=\"min-height:12em\"><code>&lt;p&gt;Hi&lt;/p&gt;</code></pre><div data-code-host=\"true\" class=\"overflow-hidden\"></div><div class=\"grid cols-1 pad-xs border-top\"><button type=\"button\" class=\"btn justify-self-end\" aria-label=\"Format\" title=\"Lay the code out (Shift+Alt+F)\" data-component=\"button\" data-format=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-wand-magic-sparkles btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Format</span></button></div></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\" hidden=\"\"><div data-component=\"code\" data-language=\"css\" class=\"grid cols-1 gap-0 bg border round\"><pre tabindex=\"0\" class=\"fs-sm font-mono pad-sm overflow-auto\" style=\"min-height:12em\"><code>p { color: red; }</code></pre><div data-code-host=\"true\" class=\"overflow-hidden\"></div><div class=\"grid cols-1 pad-xs border-top\"><button type=\"button\" class=\"btn justify-self-end\" aria-label=\"Format\" title=\"Lay the code out (Shift+Alt+F)\" data-component=\"button\" data-format=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-wand-magic-sparkles btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Format</span></button></div></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\" hidden=\"\"><div data-component=\"code\" data-language=\"js\" class=\"grid cols-1 gap-0 bg border round\"><pre tabindex=\"0\" class=\"fs-sm font-mono pad-sm overflow-auto\" style=\"min-height:12em\"><code></code></pre><div data-code-host=\"true\" class=\"overflow-hidden\"></div><div class=\"grid cols-1 pad-xs border-top\"><button type=\"button\" class=\"btn justify-self-end\" aria-label=\"Format\" title=\"Lay the code out (Shift+Alt+F)\" data-component=\"button\" data-format=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-wand-magic-sparkles btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Format</span></button></div></div></div></div>"
     }
   ],
   "compare": [
@@ -1273,7 +1302,7 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div class=\"row-wrap gap-sm\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+      "html": "<div class=\"row-wrap gap-sm\"><div data-component=\"rainbow-toggle\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
     }
   ],
   "orbit": [
@@ -1581,7 +1610,7 @@
           }
         ]
       },
-      "html": "<div data-component=\"tab-bar\" class=\"grid cols-1 gap-sm\"><div class=\"grid cols-1 gap-0 border-bottom\"><div role=\"tablist\" class=\"grid fixed gap-0\" style=\"--cols:3\"><button data-component=\"button\" data-name=\"Overview\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\" class=\"btn-plain center gap-sm pad-sm icon-only-sm text-primary fw-bold\"><i data-component=\"icon\" class=\"fa-solid fa-house\" aria-hidden=\"true\"></i><span class=\"btn-text\">Overview</span></button><button data-component=\"button\" data-name=\"Billing\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-credit-card\" aria-hidden=\"true\"></i><span class=\"btn-text\">Billing</span></button><button data-component=\"button\" data-name=\"Settings\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-gear\" aria-hidden=\"true\"></i><span class=\"btn-text\">Settings</span></button></div><div class=\"bg-gradient\" aria-hidden=\"true\" style=\"height:3px;width:33.333333333333336%;translate:0% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px\"></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\"><p>One.</p></div></div>"
+      "html": "<div data-component=\"tab-bar\" class=\"grid cols-1 gap-sm\"><div class=\"grid cols-1 gap-0 border-bottom\"><div role=\"tablist\" class=\"grid fixed gap-0\" style=\"--cols:3\"><button data-component=\"button\" data-name=\"Overview\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\" class=\"btn-plain center gap-sm pad-sm icon-only-sm text-primary fw-bold\"><i data-component=\"icon\" class=\"fa-solid fa-house\" aria-hidden=\"true\"></i><span class=\"btn-text\">Overview</span></button><button data-component=\"button\" data-name=\"Billing\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-credit-card\" aria-hidden=\"true\"></i><span class=\"btn-text\">Billing</span></button><button data-component=\"button\" data-name=\"Settings\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-gear\" aria-hidden=\"true\"></i><span class=\"btn-text\">Settings</span></button></div><div class=\"bg-gradient\" aria-hidden=\"true\" style=\"height:3px;width:33.333333333333336%;translate:0% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px\"></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\"><p>One.</p></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\" hidden=\"\"><p>Two.</p></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\" hidden=\"\"><p>Three.</p></div></div>"
     }
   ],
   "tagInput": [
