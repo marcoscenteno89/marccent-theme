@@ -138,4 +138,35 @@ Every task that changes the scene or its children runs all of these before it me
 
 ## 14. The scenery scenes (filled in by task 104)
 
-Task 104 lists here each scene that `components/visuals/scenery-paths.js` draws (name, its paths, its layers) before it removes the Scenery component. Task 105 rebuilds each one as a scene pattern from this list. Until task 104 merges, this section is empty on purpose.
+Task 104 lists here each scene that `components/visuals/scenery-paths.js` draws (name, its paths, its layers) before it removes the Scenery component. Task 105 rebuilds each one as a scene pattern from this list. The scenery scenes, 29 of them, as `SCENERY` in `components/visuals/scenery-paths.js` drew them on master before this task. Each scene is one layer: its paths, by tone (base is the layer color, light and dark are washes, line is a stroke). The paths themselves are in the git history of that file (commit before this PR).
+
+- `stars`: sky, no ground; 1 paths (base 1)
+- `moon`: sky, no ground, clipped to its base; 3 paths (base 1, dark 1, light 1)
+- `sun`: sky, no ground; 1 paths (base 1)
+- `clouds`: sky, no ground, clipped to its base; 3 paths (base 1, light 1, dark 1)
+- `birds`: sky, no ground; 1 paths (line 1)
+- `mountains`: ground, clipped to its base; 4 paths (base 1, dark 2, light 1)
+- `hills`: ground, clipped to its base; 3 paths (base 1, light 1, dark 1)
+- `dunes`: ground, clipped to its base; 3 paths (base 1, light 1, dark 1)
+- `canyon`: ground, clipped to its base; 4 paths (base 1, light 1, dark 2)
+- `buttes`: ground, clipped to its base; 3 paths (base 1, light 1, dark 1)
+- `forest`: ground; 132 paths (base 66, dark 65, light 1)
+- `trees`: ground; 103 paths (base 35, dark 34, light 34)
+- `city`: ground; 69 paths (base 23, light 23, dark 23)
+- `waves`: ground, clipped to its base; 3 paths (base 1, dark 1, light 1)
+- `surf`: ground, clipped to its base; 3 paths (base 1, dark 1, light 1)
+- `palms`: ground; 16 paths (base 9, dark 7)
+- `farm`: ground, clipped to its base; 7 paths (base 2, light 3, dark 2)
+- `cliffs`: ground, clipped to its base; 3 paths (base 1, light 1, dark 1)
+- `wisps`: sky, no ground; 1 paths (base 1)
+- `balloons`: sky, no ground, clipped to its base; 3 paths (base 1, dark 1, light 1)
+- `ranges`: ground, clipped to its base; 4 paths (base 1, light 2, dark 1)
+- `treeline`: ground, clipped to its base; 3 paths (base 1, light 1, dark 1)
+- `farcity`: ground, clipped to its base; 3 paths (base 1, light 1, dark 1)
+- `mesas`: ground, clipped to its base; 3 paths (base 1, light 1, dark 1)
+- `street`: ground, clipped to its base; 6 paths (base 2, dark 2, light 2)
+- `meadow`: ground, clipped to its base; 3 paths (base 1, dark 1, light 1)
+- `cactus`: ground, clipped to its base; 3 paths (base 1, dark 1, light 1)
+- `beach`: ground, clipped to its base; 3 paths (base 1, dark 1, light 1)
+- `rim`: ground, clipped to its base; 3 paths (base 1, dark 1, light 1)
+
