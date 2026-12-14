@@ -1259,6 +1259,24 @@
       "html": "<div data-component=\"theme-editor\" data-scope=\"site\" role=\"group\" aria-label=\"Site theme\" class=\"grid theme-editor dense\" style=\"--cols:6;--min:max(9rem, (60rem - 100%) * 999)\"><div class=\"bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 content-center\"><h2 class=\"h4\">Theme editor</h2><p class=\"fs-sm\">Pick a palette and a design style; every page changes with you. Saved in this browser.</p></div><div class=\"span-4 row-span-2\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"span-4 row-span-2\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Mode</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Glass</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center span-2\"><h3 class=\"h6 text-uppercase\">Start over</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
     }
   ],
+  "designCards": [
+    {
+      "case": "the design styles",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div data-component=\"design-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+    }
+  ],
+  "designSelect": [
+    {
+      "case": "the design style, in a row",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+    }
+  ],
   "paletteCards": [
     {
       "case": "the site's palettes",

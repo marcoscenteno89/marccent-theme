@@ -64,6 +64,8 @@
   "TabBar": {"kind": "component", "admin": [], "settings": {"content": {"type": "content", "about": "Its Tabs, or a Loop of them", "sanitize": "html"}}, "version": 2},
   "TagInput": {"kind": "component", "admin": [], "settings": {"name": {"type": "text", "about": "*", "sanitize": "text", "validate": "required"}, "label": {"type": "text", "about": "The text field's placeholder and accessible name", "default": "Add a tag", "sanitize": "text"}, "defaultValue": {"type": "list", "about": "The tags at first", "sanitize": "each item"}, "suggestions": {"type": "list", "about": "Offered while typing", "sanitize": "each item"}, "maximum": {"type": "number", "about": "The most tags; the field turns off at the limit", "default": 0, "sanitize": "number"}}, "version": 1},
   "PaletteSwatches": {"kind": "component", "admin": ["theme"], "settings": {}, "version": 1},
+  "DesignCards": {"kind": "component", "admin": ["theme"], "settings": {}, "version": 1},
+  "DesignSelect": {"kind": "component", "admin": ["theme"], "settings": {}, "version": 1},
   "PaletteCards": {"kind": "component", "admin": ["theme"], "settings": {}, "version": 1},
   "RainbowToggle": {"kind": "component", "admin": ["theme"], "settings": {}, "version": 1},
   "ModeToggle": {"kind": "component", "admin": ["theme"], "settings": {}, "version": 1},

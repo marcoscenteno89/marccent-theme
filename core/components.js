@@ -33,6 +33,7 @@ import { dataTable } from './data-table';
 import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
 import { setupPaletteSwatches } from './palette-swatches';
+import { setupDesignCards, setupDesignSelect } from './design-cards';
 import { setupPaletteCards } from './palette-cards';
 import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
@@ -160,6 +161,10 @@ define('modal', dialog);
 
 // PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
 define('palette-swatches', setupPaletteSwatches);
+
+// The design styles: a card per style with a Use toggle (design-cards), and the style as a select in an expand button (design-select).
+define('design-cards', setupDesignCards);
+define('design-select', setupDesignSelect);
 // PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
 define('palette-cards', setupPaletteCards);
 // The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
