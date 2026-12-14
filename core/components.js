@@ -29,6 +29,7 @@ import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
 import { setupRadar } from './radar';
 import { dataTable } from './data-table';
+import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
 
 /*
@@ -371,6 +372,8 @@ define('step-bar', stepBar);
 define('radial-menu', radialMenu);
 define('data-table', dataTable);
 
+// Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
+define('price', setupPrice);
 // TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
 define('tag-input', tagInput);
 
