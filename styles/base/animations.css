@@ -81,7 +81,7 @@
 }
 
 /* COUNTDOWN (Countdown in components/visuals/effects.js), from the anthem site. Five bars sit in the middle as a
-   dot; each data-digit folds them into that number's strokes, one after another (the delays). The SVG goo filter
+   dot; each data-digit folds them into that number's strokes, one after another (the delays). The SVG blur filter
    melts them together while they move. Absolute positioning on purpose: the bars animate left/top/width/height. */
 .countdown { --countdown-size: 3.5rem; position: relative; width: var(--countdown-size); aspect-ratio: 1; }
 .countdown > i {

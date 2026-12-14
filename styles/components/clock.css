@@ -1,7 +1,7 @@
 @import "../layers.css";
 /* CLOCK (Clock in components/ui/clock.js): the analog and flip faces; the digital face is text and classes only.
    Analog: a rounded square in the theme gradient's rim, its marks an SVG, three hands turned by --clock-time (seconds
-   since midnight, LiveClock), hidden until the first tick (data-ticking). Flip: three pairs of GooDigits (.countdown,
+   since midnight, LiveClock), hidden until the first tick (data-ticking). Flip: three pairs of BlurDigits (.countdown,
    animations.css) and two colons on one line, the digits 3rem (--clock-flip-size), smaller when the width is narrower.
    Both fill their parent's width. */
 @layer components {
