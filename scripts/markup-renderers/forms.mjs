@@ -123,7 +123,9 @@ export const renderers = {
   themeEditor: (f) => themeEditor(f),
   // Palette cards and swatches (theme/palette-cards.js, palette-swatches.js): one loading spinner until the theme loads.
   paletteCards: (f) => `<div data-component="palette-cards" data-scope="${esc(f.scope)}">${spinner()}</div>`,
-  paletteSwatches: () => spinner(),
+  paletteSwatches: (f) => (f.slider
+    ? `<div data-component="palette-swatches" data-scope="${esc(f.scope)}" data-slider="true" class="grid items-center gap-xs" role="group" aria-label="Theme colors">${spinner()}</div>`
+    : `<div data-component="palette-swatches" data-scope="${esc(f.scope)}" class="row-wrap gap-sm" role="group" aria-label="Theme colors">${spinner()}</div>`),
   // The mode, glass, rainbow and reset toggles in a row, each a loading spinner.
   toggles: (f) => `<div class="row-wrap gap-sm">${['rainbow-toggle', 'mode-toggle', 'glass-toggle', 'theme-reset'].map((kind) => `<div data-component="${kind}" data-scope="${esc(f.scope)}">${spinner()}</div>`).join('')}</div>`,
 };

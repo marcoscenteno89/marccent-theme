@@ -1275,7 +1275,7 @@
         "scope": "site",
         "slider": false
       },
-      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+      "html": "<div data-component=\"palette-swatches\" data-scope=\"site\" class=\"row-wrap gap-sm\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     },
     {
       "case": "the site's squares in a slider",
@@ -1283,7 +1283,7 @@
         "scope": "site",
         "slider": true
       },
-      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+      "html": "<div data-component=\"palette-swatches\" data-scope=\"site\" data-slider=\"true\" class=\"grid items-center gap-xs\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "toggles": [
