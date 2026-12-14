@@ -125,5 +125,5 @@ export const renderers = {
   paletteCards: () => spinner(),
   paletteSwatches: () => spinner(),
   // The mode, glass, rainbow and reset toggles in a row, each a loading spinner.
-  toggles: () => `<div class="row-wrap gap-sm">${spinner().repeat(4)}</div>`,
+  toggles: (f) => `<div class="row-wrap gap-sm">${['rainbow-toggle', 'mode-toggle', 'glass-toggle', 'theme-reset'].map((kind) => `<div data-component="${kind}" data-scope="${esc(f.scope)}">${spinner()}</div>`).join('')}</div>`,
 };
