@@ -4,7 +4,7 @@ Repo: marccent-theme
 Issue: #445 (Refs #445, #336, #221; also closes #454, which is folded in here)
 Branch base: master
 Give to: Code in marccent-theme
-Blocked by: none. Task 065 is met: #472 was closed as superseded by #729, and core/theme-view.js (the theme-access helper) is on master.
+Blocked by: none. Task 065 is met: #472 was closed as superseded by #729, and `core/theme-view.js` (the theme helper, `themeView`) is on master. (The task 065 note that names `core/theme-access.js` is wrong: that file does not exist.)
 Needs Marcos: none
 
 ## Why this task exists
@@ -20,6 +20,13 @@ Task 018's own steps are the record of how each part works. This file restates t
 ## Goal
 
 The palette cards component (`components/theme/palette-cards.js`, `PaletteCards({scope})`) gets a plain-JS setup in `core/palette-cards.js`, registered with `define()`. It renders the same markup as today and keeps the same settings and classes. No behavior change. The React file stays (task 021 deletes it).
+## Checked on master 2026-12-14 (the names below are the exact ones)
+
+- The theme helper is `core/theme-view.js` (`themeView(scopeId, path)`, async). It returns `{ theme, update, reset, notify }`. The file `core/theme-access.js` does NOT exist; the task 065 note that names it is wrong. Use `themeView`.
+- `markup/reference.json` has these keys: `"paletteCards"` with the cases "the site's palettes". Today each of those entries is only a loading spinner (`data-component="loading"`), because the component has no settings entry yet. So `npm run markup` writes the spinner again until the settings entry exists. The match is only real after the component's own output is written.
+- `markup/settings.json` has NO entry for `PaletteCards` (the palette cards component, `components/theme/palette-cards.js`). Code adds it by hand (this file is source, not generated): copy the shape of `ThemeEditor` (`"kind": "component", "admin": ["theme"], "settings": {}, "version": 1`) and of `ToggleButton` for any setting. Then run `npm run markup` to regenerate `markup/reference.json`. Do not hand-edit `markup/reference.json`.
+- Carousel and modal twins are on master: `define('carousel')` and `define('modal')` in `core/components.js`. Slider pager is on master too: `define('slider-pager')`.
+
 
 ## Read first
 
@@ -28,7 +35,7 @@ The palette cards component (`components/theme/palette-cards.js`, `PaletteCards(
 3. `markup/settings.json`: the names and classes.
 4. `lib/singleton.js`: the `Theme` class (`theme.scoped(scope, path)`, `theme.add`, `theme.remove`, `theme.value`). Use it as it is. Do not change its API.
 5. `core/components.js`: the `define()` pattern, and the `carousel` twin already there (`define('carousel')`). Palette cards use it.
-6. `core/theme-access.js`: added by task 018a (PR #472). Use its `update`, `reset` and `notify` helpers. If #472 is not on master, stop (see Blocked by).
+6. `core/theme-view.js`: `themeView(scopeId, path)` returns `{ theme, update, reset, notify }` for the scope. Use `update` and `notify` from it. Do not create `core/theme-access.js`.
 7. `components/ui/modal.js` and the modal twin `define('modal')` in `core/components.js`. The Add form opens a modal. If the modal twin does not exist on master, stop and write that in the PR body. Do not write a modal here.
 
 ## Exact steps
@@ -44,8 +51,8 @@ The palette cards component (`components/theme/palette-cards.js`, `PaletteCards(
 5. Add palette: open the modal titled "Add New Theme" with a form: submit label "Create Theme", icon `circle-plus`; two color fields "Primary color" and "Secondary color", defaults from the current palette, both required; the note "Pick the same color twice for a single-color theme." On submit: close the modal, call `theme.add({ primary, secondary })`, then the success toast "Palette created".
 6. Teardown: the setup returns a function that removes every listener it added.
 7. Register: `define('palette-cards', setupPaletteCards)` in `core/components.js`. Use the name in `markup/settings.json`. If the markup has no such name, stop and say so in the PR body. Do not invent one.
-8. Do not remove anything under `components/`. Do not change `lib/singleton.js` or `core/theme-access.js`.
-9. Run `npm run markup`, `npm run build`, `npm test`. Paste the last line of each into the PR body. Do not hand-edit `dist/`, `markup/reference.json` or `markup/settings.json`; the scripts write them.
+8. Do not remove anything under `components/`. Do not change `lib/singleton.js` or `core/theme-view.js`.
+9. Run `npm run markup`, `npm run build`, `npm test`. Paste the last line of each into the PR body. Do not hand-edit `dist/` or `markup/reference.json`; the scripts write them. Add the settings entry (see the list above) by hand first, then run `npm run markup`.
 
 ## Checks
 

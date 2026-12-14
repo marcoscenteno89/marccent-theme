@@ -1,5 +1,5 @@
 /*
- * Orbit in plain JS (the markup engine's twin of the React Orbit in components/visuals/effects.js).
+ * Orbit in plain JS (the markup engine's Orbit; the React Orbit in components/visuals/effects.js was removed by task 138).
  *
  * The markup is the contract (task 012). An Orbit is [data-component="orbit"] holding, in its stack: the pointer (its
  * first .circle, turned by the inline rotate), the track, an optional wheel (an img with an inline rotate), the hub
