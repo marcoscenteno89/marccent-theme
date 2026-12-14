@@ -1,7 +1,7 @@
 /*
  * Visual, animation and layout renderers for scripts/markup.mjs (task 073, piece 2, #765): the HTML the React components
  * (components/visuals/animations.js, effects.js Orbit, OrbitItem and Countdown, components/widgets/layout.js HexGrid,
- * HexFlip, Timeline and StatCard, components/widgets/map.js) render on the server, as plain strings, with the same
+ * HexFlip, Timeline, components/widgets/map.js) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
  */
@@ -110,23 +110,6 @@ const timeline = (events) => {
   return `<ol data-component="timeline" class="list-plain grid cols-1 gap-0">${rows}</ol>`;
 };
 
-// StatCard (layout.js): an icon in a ring, the value and label, the text under. Its content in the page's text color.
-const statCard = (f) => {
-  const ring = (background) => `<div class="shape-ring w-100" style="--ring-hole:85%;background:${background}"></div>`;
-  const fill = f.fill != null ? ring(`conic-gradient(currentColor ${f.fill}%, transparent 0)`) : '';
-  const value = f.value != null ? `<strong class="display-sm">${esc(f.value)}</strong>` : '';
-  const label = f.label ? `<small class="text-truncate opacity-75">${esc(f.label)}</small>` : '';
-  const text = f.text ? `<div class="opacity-75">${esc(f.text)}</div>` : '';
-  return `<div data-component="stat-card" class="cq grid cols-1 gap-lg text-center" style="min-height:7rem;color:var(--body-color);grid-template-rows:1fr auto">`
-    + '<div class="grid cols-1 gap-lg justify-center content-start">'
-    + '<div class="stack cq" style="width:min(70%, 12rem);aspect-ratio:1;place-items:center">'
-    + ring('color-mix(in srgb, currentColor 25%, transparent)') + fill
-    + icon(f.icon, { style: 'font-size:31cqi;--icon-size:1.2em' })
-    + '</div>'
-    + `<div class="grid cols-1 gap-0 w-100">${value}${label}</div>${text}`
-    + '</div></div>';
-};
-
 // Map (components/widgets/map.js) as its data-* markup: the engine draws the map from it (core/maps.js).
 const map = (f) => {
   const marker = !!f.marker;
@@ -183,6 +166,5 @@ export const renderers = {
   // A team wall: each person a HexFlip in the honeycomb grid, in rows (perRow) or at set positions (at).
   layout: (f) => hexGrid(f.people.map((p) => hexFlip(p)), { perRow: f.perRow, at: f.at }),
   timeline: (f) => timeline(f.events),
-  statCard: (f) => statCard(f),
   map: (f) => map(f),
 };

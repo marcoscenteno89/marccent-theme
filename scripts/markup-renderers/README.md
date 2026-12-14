@@ -26,7 +26,7 @@ popover, alert, map, animation, graph, animations, blur, board, carousel, slider
 radar, cardFan, calendar, code, codeTabs, compare, countdown, counter, dataTable, marquee, divider, dock, nav,
 expandButton, field, fileDrop, form, goo, hexFlip, hexGrid, layout, linkPreview, loading, miniThemeEditor,
 themeEditor, paletteCards, paletteSwatches, toggles, orbit, solarSystem, pagination, parallax, date-time,
-consent, contact, price, radialMenu, rating, stars, statCard, stepBar, stepForm, tabBar, tagInput,
+consent, contact, price, radialMenu, rating, stars, stepBar, stepForm, tabBar, tagInput,
 timeline, trace, typeset
 ```
 
