@@ -732,6 +732,51 @@
         "gap": "gap-xs"
       },
       "html": "<div data-component=\"board\" class=\"board grid fixed gap-xs\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 7\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 8\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 9\"></button></div>"
+    },
+    {
+      "case": "no gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-0"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-0\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
+    },
+    {
+      "case": "small gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-sm"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-sm\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
+    },
+    {
+      "case": "medium gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-md"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-md\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
+    },
+    {
+      "case": "large gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-lg"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-lg\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
+    },
+    {
+      "case": "extra large gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-xl"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-xl\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
     }
   ],
   "carousel": [
