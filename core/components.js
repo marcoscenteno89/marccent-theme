@@ -180,7 +180,7 @@ define('mini-theme-editor', setupMiniThemeEditor);
 define('drawer', dialog);
 
 /*
- * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
+ * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
