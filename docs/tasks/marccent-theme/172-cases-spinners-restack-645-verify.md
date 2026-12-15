@@ -30,3 +30,15 @@ PR #645 already carries the fix (`scripts/markup.mjs`, `lib/singleton.js`, `mark
 
 ## Report to
 The PR body of #645 (heading `Restack and cases check`), and issue #1030.
+
+## Plan: loading the default theme on the cases page (answer to Marcos, 2026-12-15)
+
+Where the theme normally loads: in the browser, `core/index.js` calls `themeSI()` (`lib/singleton.js`). It reads the saved theme from storage, and if there is none (or it expired) it loads `lib/theme.defaults.json`, which is bundled and needs no backend. The React side, `ThemeProvider` in `lib/context.js`, sets `theme` only after `themeSI()` resolves, so it is `null` until then.
+
+What the cases page does today: it shows `markup/reference.json`, which `scripts/markup.mjs` generates on the server with no theme. A theme-dependent case therefore saves as a `loading` spinner in the static HTML, and the page shows that HTML. The live plain-JS setups do not replace it on the cases page, which is why the spinners stay (issue #1017).
+
+Smallest change: in `scripts/markup.mjs`, render the theme-dependent cases with the values from `lib/theme.defaults.json`, the same values `loadDefaults()` uses in `lib/singleton.js`. Change nothing in `components/`, `core/` or the other `lib/` files. PR #645 already makes this change: `scripts/markup.mjs` (18 added, 9 removed), `lib/singleton.js` (1 line) and a regenerated `markup/reference.json`.
+
+What it touches: the cases for `themeEditor`, `miniThemeEditor`, `section`, `paletteCards`, `paletteSwatches` and `toggles` in `markup/reference.json`. Tests that check for spinners: `tests/e2e/theme-editor-render.spec.mjs` (no `.spinner` in the theme editors) and `tests/e2e/loading.spec.mjs` (the `loading` case keeps its spinner by design).
+
+Risk: low to medium. The regenerated `reference.json` changes every theme-dependent case's markup, so the adapters' conformance check (`npm run conformance`) may show them as different until the adapters catch up. Run `npm run markup -- --check` and `npm run conformance` before merging, and list the cases whose markup changed in the PR body.
