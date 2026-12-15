@@ -1,4 +1,4 @@
-// Palette swatches (the React PaletteSwatches, components/theme/palette-swatches.js) in plain JS: one square per saved
+// Palette swatches (the React PaletteSwatches, components/theme/palette-swatches.js, removed by task 161) in plain JS: one square per saved
 // palette, its gradient (primary on top, secondary below), the palette in use pressed and ringed. A click uses that
 // palette in the element's scope (data-scope: "site", the default, or an element's id). data-slider="true" puts the
 // squares in a swiped row with the slider pager (the React slider variant); under 400px it is the narrow panel (a palette button that opens the squares), and the pager shows only while some squares are out of view.
