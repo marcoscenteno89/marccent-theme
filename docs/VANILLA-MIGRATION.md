@@ -132,7 +132,7 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/widgets/layout.js | 029 | task 029 (2026-12-06), issue #265; also #201 (no case, no test file) |
 | components/ui/calendar.js | in flight | PR #469 (issue #434); no task file |
 | components/ui/compare.js | in flight | PR #440 (issue #262); no task file |
-| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06) |
+| components/ui/gauge.js, radar.js, code-tabs.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06). contact.js is task 166 (twin already on master) |
 
 ## Behavior tag (Marcos, 2026-12-06)
 
@@ -180,7 +180,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | ui/code.js | yes | none | core define('code') |
 | ui/compare.js | yes | none | core/compare.js |
 | ui/consent.js | yes | none | core define('consent') | Deleted in PR #934 (2026-12-14, task 125).
-| ui/contact.js | yes | yes | formats the tel or mailto value (replace) |
+| ui/contact.js | yes | yes | formats the tel or mailto value (replace). Done: twin `core/contact.js` on master; React file deleted by task 166 (PR #999) |
 | ui/count-up.js | yes | none | core define('count-up') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/counter.js | yes | none | core define('counter') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/data-table.js | yes | none | core/data-table.js | Deleted in PR #934 (2026-12-14, task 125).
@@ -228,7 +228,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030. Hub writes the tasks; Code does them in order.
+**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, date-time and pagination are in task 030. Contact is done (twin `core/contact.js`; React file deleted by task 166). Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 
