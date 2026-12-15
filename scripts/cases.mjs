@@ -2,7 +2,7 @@
  * npm run cases: the cases page, to see every component's cases in a browser as the markup check runs them. Each
  * case's markup (markup/reference.json) live on the page, with the theme's CSS and plain-JS engine (dist/), beside each
  * adapter's markup for it (run fresh: npm run conformance --save), marked same or different the way the check compares
- * them. Then it serves the page, dist/ and the cases' images (markup/media/, at /media/) on this computer only (127.0.0.1)
+ * them. It builds dist/ first (npm run build), so the page always runs the current source. Then it serves the page, dist/ and the cases' images (markup/media/, at /media/) on this computer only (127.0.0.1)
  * and prints the address; run it again after a change and reload.
  *
  *   npm run cases [-- --port 4321] [-- --no-adapters]
@@ -17,6 +17,14 @@ const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const args = process.argv.slice(2);
 const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4321);
 const SAVED = join(ROOT, 'node_modules/.cache/adapters');
+
+// The page's CSS and engine come from dist/. Build it first, so the page never shows a stale bundle (a stale dist/ left
+// the palette and theme-editor components as loading spinners, issue #1017).
+const built = spawnSync('npm', [ 'run', 'build' ], { cwd: ROOT, stdio: 'inherit' });
+if (built.status !== 0) {
+  console.error('npm run build failed; the cases page was not started.');
+  process.exit(built.status ?? 1);
+}
 
 // The adapters' markup, fresh (and whether each case matches, from the check's own comparison).
 let report = '';
