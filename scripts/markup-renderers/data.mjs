@@ -247,7 +247,7 @@ const price = (f) => {
   return `<span data-component="price" class="d-inline-grid auto-cols gap-x-sm items-end nums-tabular"><span class="visually-hidden">${esc(hidden)}</span>${was}${current}</span>`;
 };
 
-// Rating (components/widgets/rating.js): a row of radio stars, each labeled for a screen reader.
+// Rating (components/ui/rating.js, removed by task 146): a row of radio stars, each labeled for a screen reader.
 const rating = (f) => {
   const name = f.name ?? 'rating';
   const stars = Array.from({ length: f.maximum }, (_, i) => {
@@ -258,7 +258,7 @@ const rating = (f) => {
   return `<fieldset data-component="rating" class="rating d-inline-grid auto-cols gap-xs fs-lg"><legend class="visually-hidden">${esc(f.label)}</legend>${stars}</fieldset>`;
 };
 
-// Stars (components/widgets/stars.js): the value as a filled row over an empty one, the fill as wide as the value.
+// Stars (components/ui/rating.js, removed by task 146): the value as a filled row over an empty one, the fill as wide as the value.
 const stars = (f) => {
   const icons = Array.from({ length: f.maximum }, () => icon(f.icon ?? 'star')).join('');
   const pct = (f.value / f.maximum * 100);
