@@ -18,6 +18,14 @@ const args = process.argv.slice(2);
 const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4321);
 const SAVED = join(ROOT, 'node_modules/.cache/adapters');
 
+// dist/ is built, not committed: a dist from before the latest source leaves the engine's setups out (the toggles show
+// spinners). Build it fresh every time, so the page always shows the source it was started from.
+const build = spawnSync('node', [ 'scripts/build.mjs' ], { cwd: ROOT, encoding: 'utf8', stdio: 'inherit' });
+if (build.status !== 0) {
+  console.error('npm run cases: the build of dist/ failed, so the page would show a stale or missing engine. Fix the build first.');
+  process.exit(build.status ?? 1);
+}
+
 // The adapters' markup, fresh (and whether each case matches, from the check's own comparison).
 let report = '';
 if (!args.includes('--no-adapters')) {
