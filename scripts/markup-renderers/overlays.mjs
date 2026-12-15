@@ -269,7 +269,7 @@ const stepBar = (f) => {
   return `<nav data-component="step-bar" aria-label="Steps" class="grid fixed gap-0" style="--cols:${count * 3 + 1};column-gap:.2rem">${steps}</nav>`;
 };
 
-// The toast (components/ui/toast.js, core/toasts.js): the element that mounts the stack, and a button that adds a toast.
+// The toast (components/ui/toast.js, removed by task 164, core/toasts.js): the element that mounts the stack, and a button that adds a toast.
 const toast = (f) => `<div data-component="toast" data-title="${esc(f.title)}" data-maximum="${esc(f.maximum)}" class="grid gap-sm">`
   + '<button type="button" class="btn primary" data-component="button" data-name="show-toast" data-message="Saved" data-tone="success">'
   + '<span class="btn-text">Show toast</span></button></div>';
