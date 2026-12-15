@@ -684,7 +684,7 @@
       "fields": {
         "rows": 3,
         "cols": 3,
-        "gap": "2px"
+        "gap": "gap-xs"
       }
     }
   ],
