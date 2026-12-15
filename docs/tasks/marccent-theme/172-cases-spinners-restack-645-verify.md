@@ -1,7 +1,7 @@
 # Task 172: cases page spinners (same bug as #586, #484 and #1017): restack PR 645 and verify
 Status: open
 Repo: marccent-theme
-Issue: # (labels `code`, `project: marccent-theme`); closes #1017 when merged
+Issue: #1030 (labels `code`, `project: marccent-theme`); closes #1017 when merged
 Branch: agentq/issue-586 (PR #645's own head branch, head 3fe07e1)
 Blocked by: none for the spinner fix. Merging PR #645 also waits for ticket #1013 (dark date-button contrast).
 Needs Marcos: none
@@ -29,4 +29,4 @@ PR #645 already carries the fix (`scripts/markup.mjs`, `lib/singleton.js`, `mark
 - Any spinner remains in #paletteSwatches after 5 s, or no swatch button renders: FAIL, with the counts.
 
 ## Report to
-The PR body of #645 (heading `Restack and cases check`), and issue #.
+The PR body of #645 (heading `Restack and cases check`), and issue #1030.
