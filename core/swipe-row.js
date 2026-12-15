@@ -1,6 +1,6 @@
 /*
  * SwipeRow: one row of slides that scrolls sideways, with no Swiper and no React. The palette squares in the mini editor
- * are the first use (the React one is SwatchSlider in components/theme/palette-swatches.js). The row's own children are
+ * are the first use (the React one is SwatchSlider in components/theme/palette-swatches.js, removed by task 161). The row's own children are
  * the slides. The row gets a gap of 8px and a padding of 4px (so a ring round a slide isn't clipped).
  *
  *   const row = swipeRow(el, { index: 2, onOverflow: (more) => pill.hidden = !more });

@@ -1,6 +1,6 @@
 /*
  * Visual, animation and layout renderers for scripts/markup.mjs (task 073, piece 2, #765): the HTML the React components
- * (components/visuals/animations.js, core/orbit.js Orbit and OrbitItem, components/widgets/layout.js HexGrid,
+ * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, components/widgets/layout.js HexGrid,
  * HexFlip, Timeline, components/widgets/map.js) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
@@ -134,9 +134,9 @@ const map = (f) => {
 };
 
 export const renderers = {
-  // The canvas animation element (visuals/canvas-scanner.js mounts it): its attributes are the contract.
+  // The canvas animation element (visuals/canvas-scanner.js, removed by task 163, mounted it): its attributes are the contract.
   animation: (f) => `<div data-component="animation" data-name="${esc(f.name)}"${attr('data-frame-rate', f.frameRate)}${attr('data-colors', f.colors || undefined)}${f.classes ? ` class="${esc(f.classes)}"` : ''}></div>`,
-  // The animation player (components/visuals/animations.js): the picked animation large, then every one as a card with Play.
+  // The animation player (components/visuals/animations.js, removed by task 163): the picked animation large, then every one as a card with Play.
   animations: (f) => {
     const cur = f.items[f.active];
     const cards = f.items.map((anim, i) => {
@@ -161,9 +161,9 @@ export const renderers = {
   orbit: (f) => orbit(f),
   // The solar system: one Orbit of the planets, each an item (the hub shows the first planet's name and fact).
   solarSystem: (f) => orbit({ items: f.planets.map((p) => ({ title: p.title, text: p.text })) }),
-  // Countdown (effects.js): five goo bars in a .countdown, its filter after it.
-  countdown: (f) => `<div data-component="goo-digit" class="countdown" style="filter:url(#gooid-1)" data-name="countdown" data-from="${f.from}" role="timer"><i></i><i></i><i></i><i></i><i></i></div>`
-    + '<svg class="countdown-filter" aria-hidden="true"><filter id="gooid-1"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>'
+  // Countdown: five blur bars in a .countdown, its filter after it.
+  countdown: (f) => `<div data-component="blur-digit" class="countdown" style="filter:url(#blurid-1)" data-name="countdown" data-from="${f.from}" role="timer"><i></i><i></i><i></i><i></i><i></i></div>`
+    + '<svg class="countdown-filter" aria-hidden="true"><filter id="blurid-1"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>'
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',
   hexFlip: (f) => hexFlip(f),
