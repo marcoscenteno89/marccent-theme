@@ -5,11 +5,6 @@
       "component": "animations",
       "issue": "#218",
       "reason": "components/visuals/animations.js has a case in markup/cases.json; no test file under tests/"
-    },
-    {
-      "component": "toast",
-      "issue": "#199",
-      "reason": "components/ui/toast.js has no case in markup/cases.json"
     }
   ]
 }

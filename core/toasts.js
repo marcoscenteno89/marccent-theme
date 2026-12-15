@@ -128,4 +128,22 @@ class Toasts extends Store {
 // SI => Single Instance: one list for the whole site.
 const toastSI = new Toasts();
 
-export { toastSI, Toasts };
+/*
+ * The toast component (components/ui/toast.js, the React Toast) in plain JS: its element mounts the stack (data-title,
+ * data-maximum), and its "Show toast" button (data-name="show-toast") adds one with its own message and tone.
+ * Teardown unmounts the stack.
+ */
+const setupToast = (root) => {
+  const title = root.dataset.title || undefined;
+  const maximum = Number(root.dataset.maximum) || undefined;
+  toastSI.mount(document.body, { title, maximum });
+  const trigger = root.querySelector('[data-name="show-toast"]');
+  const onClick = () => toastSI.add(trigger.dataset.message || 'Saved', trigger.dataset.tone || 'success');
+  trigger?.addEventListener('click', onClick);
+  return () => {
+    trigger?.removeEventListener('click', onClick);
+    toastSI.unmount();
+  };
+};
+
+export { toastSI, Toasts, setupToast };

@@ -551,6 +551,15 @@
       }
     }
   ],
+  "toast": [
+    {
+      "case": "the stack with a Show toast button",
+      "fields": {
+        "title": "Marccent",
+        "maximum": 5
+      }
+    }
+  ],
   "tooltip": [
     {
       "case": "on top",

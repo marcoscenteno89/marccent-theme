@@ -12,7 +12,7 @@ import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
 import { watchContact } from './contact';
-import { toastSI } from './toasts';
+import { toastSI, setupToast } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
@@ -117,6 +117,9 @@ define('toggle-panel', (panel) => {
 define('menu', (menu) => closeMenus(menu));
 
 // Tooltip and LinkPreview: the box (role="tooltip") and its trigger (aria-describedby naming it).
+// The toast: its stack and a "Show toast" button (core/toasts.js).
+define('toast', setupToast);
+
 define('tooltip', (tip) => {
   const trigger = document.querySelector(`[aria-describedby~="${CSS.escape(tip.id)}"]`);
   if (!trigger) return;
