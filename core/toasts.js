@@ -129,7 +129,7 @@ class Toasts extends Store {
 const toastSI = new Toasts();
 
 /*
- * The toast component (components/ui/toast.js, the React Toast) in plain JS: its element mounts the stack (data-title,
+ * The toast component (components/ui/toast.js, removed by task 164, the React Toast) in plain JS: its element mounts the stack (data-title,
  * data-maximum), and its "Show toast" button (data-name="show-toast") adds one with its own message and tone.
  * Teardown unmounts the stack.
  */
