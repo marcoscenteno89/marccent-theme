@@ -108,7 +108,7 @@ const withCanvas = (Component, { decorative = true, name } = {}) => {
   return WithCanvasComponent;
 }
 
-// The theme (read only) and a p5 canvas: the canvas animations (components/visuals/canvas.js).
+// The theme (read only) and a p5 canvas: the canvas animations (components/visuals/canvas.js, removed by task 163).
 const withThemeCanvas = (Component, opts) => withThemeRead(withCanvas(Component, opts));
 
 export { withTheme, withThemeRead, withCanvas, withThemeCanvas, decorativeObserver, DECORATIVE_FPS }

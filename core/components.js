@@ -242,7 +242,7 @@ define('clock', setupClock);
 define('counter', setupCounter);
 define('stopwatch', setupStopwatch);
 
-// AnimPlayer (visuals/animations.js): the picked animation on the stage (core/anim-player.js).
+// AnimPlayer (visuals/animations.js, removed by task 163): the picked animation on the stage (core/anim-player.js).
 define('anim-player', setupAnimPlayer);
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
