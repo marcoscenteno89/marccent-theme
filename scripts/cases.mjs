@@ -18,6 +18,14 @@ const args = process.argv.slice(2);
 const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4321);
 const SAVED = join(ROOT, 'node_modules/.cache/adapters');
 
+// The page runs dist/ (the built CSS and engine). Build it first, so a stale dist/ from an older checkout never shows
+// spinners where the components have their setups (issue #1015: the mini theme editor's children stayed loading).
+const build = spawnSync('node', [ 'scripts/build.mjs' ], { cwd: ROOT, encoding: 'utf8', stdio: [ 'ignore', 'inherit', 'inherit' ] });
+if (build.status !== 0) {
+  console.error('npm run cases: the build failed, so the page would show old code. Fix the build (npm run build) and run this again.');
+  process.exit(build.status ?? 1);
+}
+
 // The adapters' markup, fresh (and whether each case matches, from the check's own comparison).
 let report = '';
 if (!args.includes('--no-adapters')) {
