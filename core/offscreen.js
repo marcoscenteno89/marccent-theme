@@ -6,7 +6,7 @@ const WATCH = 'main section, .swiper-slide, #footer';
  * page full of them can bring a computer to its knees. This marks every page section, slider slide and the footer
  * data-offscreen while it's off screen, and animations.css pauses every animation inside one. Watches for sections
  * that appear later (navigation, a slider adding slides). Motion run from JavaScript waits on watchInView instead.
- * React: PauseOffscreen (components/pause-offscreen.js). Returns a function that stops.
+ * React: PauseOffscreen (components/pause-offscreen.js, removed by task 163). Returns a function that stops.
  * @returns {() => void}
  */
 const watchOffscreen = () => {

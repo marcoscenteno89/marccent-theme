@@ -1,5 +1,5 @@
 /*
- * AnimPlayer (components/visuals/animations.js), plain JS: the picked animation plays large on the stage, and its
+ * AnimPlayer (components/visuals/animations.js, removed by task 163), plain JS: the picked animation plays large on the stage, and its
  * card's Play button is pressed. Pressing another card's Play: the stage takes that card's animation (its data-name,
  * the name, the line, the "Now playing" count), and the canvases rebuild on the new name (core/canvas-background.js).
  * The cards are a plain row: the slider is left out (docs/todo/019-anim-player-swiper.md).
