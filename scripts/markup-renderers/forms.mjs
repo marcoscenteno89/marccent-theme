@@ -129,7 +129,7 @@ export const renderers = {
   miniThemeEditor: (f) => miniThemeEditor(f),
   themeEditor: (f) => themeEditor(f),
   // Palette cards and swatches (theme/palette-cards.js, palette-swatches.js): one loading spinner until the theme loads.
-  // Design styles (theme/designs.js): one loading spinner until the theme loads; the setups build the cards and the select.
+  // Design styles (theme/designs.js, removed by task 161): one loading spinner until the theme loads; the setups build the cards and the select.
   designCards: (f) => `<div data-component="design-cards" data-scope="${esc(f.scope)}">${spinner()}</div>`,
   designSelect: (f) => `<div data-component="design-select" data-scope="${esc(f.scope)}">${spinner()}</div>`,
   paletteCards: (f) => `<div data-component="palette-cards" data-scope="${esc(f.scope)}">${spinner()}</div>`,
