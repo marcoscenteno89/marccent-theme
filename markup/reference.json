@@ -729,9 +729,9 @@
       "fields": {
         "rows": 3,
         "cols": 3,
-        "gap": "2px"
+        "gap": "gap-xs"
       },
-      "html": "<div data-component=\"board\" class=\"board grid fixed\" style=\"--cols:3;--gap:2px\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 7\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 8\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 9\"></button></div>"
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-xs\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 7\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 8\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 9\"></button></div>"
     }
   ],
   "carousel": [

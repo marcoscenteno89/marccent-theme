@@ -1,6 +1,6 @@
 /*
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
- * (components/widgets/carousel.js, slider-pager.js, card-fan.js, ui/board.js, ui/trace.js,
+ * (components/widgets/carousel.js, slider-pager.js, card-fan.js, ui/board.js (removed by task 143), ui/trace.js,
  * effects.js Parallax) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
  * function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React, no components.
  */
@@ -49,12 +49,13 @@ export const renderers = {
       `<div class="card-fan-item" style="--i:${i}"><article class="bg border round pad grid cols-1 content-start gap-sm text-center justify-center"><strong>${esc(title)}</strong></article></div>`).join('');
     return `<div data-component="card-fan" class="card-fan" role="group" aria-label="${esc(f.label ?? 'Cards')}" tabindex="0" style="--cards:${cards.length};--card-fan-spread:${f.spread ?? 14}deg">${items}</div>`;
   },
-  // Board (components/ui/board.js): one square button per cell of a rows x cols grid, in a single .grid fixed.
+  // Board (removed from components/ui/board.js by task 143): one square button per cell of a rows x cols grid, in a single .grid fixed.
+  // The gap is a gap class (settings choices: gap-0, gap-xs, gap-sm, gap-md, gap-lg, gap-xl), the same as the React Board's.
   board: (f) => {
-    const gap = f.gap !== undefined ? `;--gap:${esc(f.gap)}` : '';
+    const gap = f.gap ? ` ${esc(f.gap)}` : '';
     const cells = Array.from({ length: f.rows * f.cols }, (_, i) =>
       `<button type="button" class="btn-plain square bg border" aria-label="Cell ${i + 1}"></button>`).join('');
-    return `<div data-component="board" class="board grid fixed" style="--cols:${f.cols}${gap}">${cells}</div>`;
+    return `<div data-component="board" class="board grid fixed${gap}" style="--cols:${f.cols}">${cells}</div>`;
   },
   // Blur: the filter that melts touching shapes (hover-blur, and hover-goo as its alias), rendered once in the layout.
   blur: () => '<svg data-component="blur" aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="blur">'
