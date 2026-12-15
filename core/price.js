@@ -1,5 +1,5 @@
 /*
- * Price (components/ui/price.js) in plain JS. The same markup the React component renders (markup/reference.json,
+ * Price (components/ui/price.js, removed by task 164) in plain JS. The same markup the React component renders (markup/reference.json,
  * "price"): an amount in any currency and locale (Intl), its cents raised and small, a sign after it on the line,
  * a period after it (/mo), and an old price struck through before it. Screen readers hear it whole.
  *

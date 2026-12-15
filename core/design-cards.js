@@ -1,4 +1,4 @@
-// The design styles in plain JS (components/theme/designs.js): DesignCards, a carousel of every style as a card that
+// The design styles in plain JS (components/theme/designs.js, removed by task 161): DesignCards, a carousel of every style as a card that
 // previews it with a Use toggle; DesignSelect, the style as an expand button with a select in it. Each element's scope
 // is its data-scope: "site" (the default) or an element's id. Markup is the React components'.
 import { SITE } from '../lib/singleton';

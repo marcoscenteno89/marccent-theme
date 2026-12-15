@@ -43,7 +43,7 @@ Status: docs, 2026-12-11 (Marcos: "check which are patterns and which are compon
 | `components/theme/palette-cards.js` | component | PaletteCards: add-palette form with state | core/ (task 074, #445) |
 | `components/theme/palette-swatches.js` | component | PaletteSwatches: pager and ResizeObserver | core/ (task 075, #452) |
 | `components/theme/toggles.js` | component | RainbowToggle, ModeToggle, GlassToggle, ThemeReset: state and animation frames | core/ (task 076, #779) |
-| `components/ui/accordion.js` | component | Accordion: structure for screen readers; native details per Marcos 2026-12-06 (no JS) | native details (markup only) |
+| `components/ui/accordion.js` | component | Accordion: structure for screen readers; native details per Marcos 2026-12-06 (no JS) | deleted in PR #990 (native details, no JS twin) |
 | `components/ui/blur.js` | component | Blur: SVG filter with state | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/ui/button.js` | component | Button: state table (STATES) and icon handling | core/ (no define yet; check) |
 | `components/ui/calendar.js` | component | Calendar: state and events, EventList and Details children | core/ (define exists; PR #469 status unchecked) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).

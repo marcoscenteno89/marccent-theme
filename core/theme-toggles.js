@@ -1,4 +1,4 @@
-// The theme toggles (components/theme/toggles.js) in plain JS: rainbow, mode (light / dark), glass and reset, each its own
+// The theme toggles (components/theme/toggles.js, removed by task 161) in plain JS: rainbow, mode (light / dark), glass and reset, each its own
 // setup on its own element (data-component: rainbow-toggle, mode-toggle, glass-toggle, theme-reset; data-scope: "site",
 // the default, or an element's id). The markup and classes are the React components'.
 import { SITE } from '../lib/singleton';
@@ -7,7 +7,7 @@ import { themeView } from './theme-view';
 // The mode toggle's label: the mode it switches to (dark while light is on, and the reverse). Exported for the test.
 export const modeLabel = (isDark) => (isDark ? 'Light' : 'Dark');
 
-// The glass toggle's own look, copied from the React GLASS object (components/theme/toggles.js).
+// The glass toggle's own look, copied from the React GLASS object (components/theme/toggles.js, removed by task 161).
 const GLASS = 'background:radial-gradient(120% 90% at 25% 0%, rgb(255 255 255 / .45), transparent 55%), '
   + 'linear-gradient(135deg, color-mix(in srgb, var(--light) 25%, transparent), color-mix(in srgb, var(--light) 5%, transparent));'
   + '-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%);'
