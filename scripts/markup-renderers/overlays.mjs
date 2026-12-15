@@ -1,6 +1,6 @@
 /*
  * Overlay, menu and navigation renderers for scripts/markup.mjs: the HTML the React components (components/ui/menu.js,
- * modal.js, accordion.js, popover.js, alert.js, toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
+ * modal.js, accordion.js (removed by task 141), popover.js, alert.js, toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
  * server, as plain strings, with the post-processing markup.mjs applies: ids are id-1, id-2… in order, the popover
  * target is the popovertarget attribute. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
@@ -128,7 +128,7 @@ const sidebar = (f) => {
     + `<div class="header">${brand}${collapse}</div>${nav}</aside>`;
 };
 
-// --- Accordion (components/ui/accordion.js) ---------------------------------------------------------------------------
+// --- Accordion (components/ui/accordion.js, removed by task 141) ---------------------------------------------------------------------------
 
 // Accordion: details rows sharing one name (so opening one closes the others), the default one open.
 const accordion = (f) => {
