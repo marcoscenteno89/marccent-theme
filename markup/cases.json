@@ -686,6 +686,46 @@
         "cols": 3,
         "gap": "gap-xs"
       }
+    },
+    {
+      "case": "no gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-0"
+      }
+    },
+    {
+      "case": "small gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-sm"
+      }
+    },
+    {
+      "case": "medium gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-md"
+      }
+    },
+    {
+      "case": "large gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-lg"
+      }
+    },
+    {
+      "case": "extra large gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-xl"
+      }
     }
   ],
   "carousel": [
@@ -1052,26 +1092,103 @@
       "fields": {
         "perRow": 3,
         "people": [
-          { "front": "AH", "back": "Ava Hansen, Owner", "label": "Ava Hansen, Owner" },
-          { "front": "LO", "back": "Leo Ortiz, Designer", "label": "Leo Ortiz, Designer" },
-          { "front": "MK", "back": "Mina Kato, Developer", "label": "Mina Kato, Developer" },
-          { "front": "JR", "back": "Jules Reyes, Editor", "label": "Jules Reyes, Editor" },
-          { "front": "SP", "back": "Sam Park, Support", "label": "Sam Park, Support" }
+          {
+            "front": "AH",
+            "back": "Ava Hansen, Owner",
+            "label": "Ava Hansen, Owner"
+          },
+          {
+            "front": "LO",
+            "back": "Leo Ortiz, Designer",
+            "label": "Leo Ortiz, Designer"
+          },
+          {
+            "front": "MK",
+            "back": "Mina Kato, Developer",
+            "label": "Mina Kato, Developer"
+          },
+          {
+            "front": "JR",
+            "back": "Jules Reyes, Editor",
+            "label": "Jules Reyes, Editor"
+          },
+          {
+            "front": "SP",
+            "back": "Sam Park, Support",
+            "label": "Sam Park, Support"
+          }
         ]
       }
     },
     {
       "case": "a flower: seven honeycombs at set positions",
       "fields": {
-        "at": [ [ 0, 1 ], [ 0, 3 ], [ 1, 0 ], [ 1, 2 ], [ 1, 4 ], [ 2, 1 ], [ 2, 3 ] ],
+        "at": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
         "people": [
-          { "front": "AH", "back": "Ava Hansen, Owner", "label": "Ava Hansen, Owner" },
-          { "front": "LO", "back": "Leo Ortiz, Designer", "label": "Leo Ortiz, Designer" },
-          { "front": "MK", "back": "Mina Kato, Developer", "label": "Mina Kato, Developer" },
-          { "front": "JR", "back": "Jules Reyes, Editor", "label": "Jules Reyes, Editor" },
-          { "front": "SP", "back": "Sam Park, Support", "label": "Sam Park, Support" },
-          { "front": "TB", "back": "Tara Bloom, Sales", "label": "Tara Bloom, Sales" },
-          { "front": "NW", "back": "Noah Wells, Finance", "label": "Noah Wells, Finance" }
+          {
+            "front": "AH",
+            "back": "Ava Hansen, Owner",
+            "label": "Ava Hansen, Owner"
+          },
+          {
+            "front": "LO",
+            "back": "Leo Ortiz, Designer",
+            "label": "Leo Ortiz, Designer"
+          },
+          {
+            "front": "MK",
+            "back": "Mina Kato, Developer",
+            "label": "Mina Kato, Developer"
+          },
+          {
+            "front": "JR",
+            "back": "Jules Reyes, Editor",
+            "label": "Jules Reyes, Editor"
+          },
+          {
+            "front": "SP",
+            "back": "Sam Park, Support",
+            "label": "Sam Park, Support"
+          },
+          {
+            "front": "TB",
+            "back": "Tara Bloom, Sales",
+            "label": "Tara Bloom, Sales"
+          },
+          {
+            "front": "NW",
+            "back": "Noah Wells, Finance",
+            "label": "Noah Wells, Finance"
+          }
         ]
       }
     }
@@ -1288,77 +1405,77 @@
         ]
       }
     },
-        {
-          "case": "a centre image and a wheel",
-          "fields": {
-            "items": [
-              {
-                "title": "Plan",
-                "text": "We listen first.",
-                "icon": "lightbulb"
-              },
-              {
-                "title": "Build",
-                "text": "Then we make it.",
-                "icon": "hammer"
-              },
-              {
-                "title": "Launch",
-                "text": "And ship it.",
-                "icon": "rocket"
-              }
-            ],
-            "center": "/media/after.webp",
-            "wheel": "/media/before.webp"
+    {
+      "case": "a centre image and a wheel",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
           }
-        },
-        {
-          "case": "a wheel turned 90 degrees more (offset)",
-          "fields": {
-            "items": [
-              {
-                "title": "Plan",
-                "text": "We listen first.",
-                "icon": "lightbulb"
-              },
-              {
-                "title": "Build",
-                "text": "Then we make it.",
-                "icon": "hammer"
-              },
-              {
-                "title": "Launch",
-                "text": "And ship it.",
-                "icon": "rocket"
-              }
-            ],
-            "wheel": "/media/before.webp",
-            "offset": 90
+        ],
+        "center": "/media/after.webp",
+        "wheel": "/media/before.webp"
+      }
+    },
+    {
+      "case": "a wheel turned 90 degrees more (offset)",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
           }
-        },
-        {
-          "case": "no hub: no title and text",
-          "fields": {
-            "items": [
-              {
-                "title": "Plan",
-                "text": "We listen first.",
-                "icon": "lightbulb"
-              },
-              {
-                "title": "Build",
-                "text": "Then we make it.",
-                "icon": "hammer"
-              },
-              {
-                "title": "Launch",
-                "text": "And ship it.",
-                "icon": "rocket"
-              }
-            ],
-            "hub": false
+        ],
+        "wheel": "/media/before.webp",
+        "offset": 90
+      }
+    },
+    {
+      "case": "no hub: no title and text",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
           }
-        }
+        ],
+        "hub": false
+      }
+    }
   ],
   "parallax": [
     {
