@@ -2,6 +2,7 @@
 Status: open
 Repo: marccent-theme
 Issue: #221; needs its own `ticket`-free issue (open one labeled `project: marccent-theme`, kind `feature`)
+Open question: no `active` false behaviour in the markup renderer, see issue #993. Not blocking: PR #992 proceeds; decide in #993 whether the renderer supports `active` false or the rule is dropped.
 Blocked by: none on task 073 (done, #956). Before the delete, the plain-JS twin named in Steps must be on master and its case must pass; if it is not, stop and say so in the PR body.
 Needs Marcos: none
 Branch base: master
