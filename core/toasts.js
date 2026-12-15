@@ -4,7 +4,7 @@ import { Store } from './store';
 
 dayjs.extend(relativeTime);
 
-// Tones with a color (defaults.css): toastSI.add(msg, 'success') fills it like <Alert tone="success">.
+// Tones with a color (defaults.css): toastSI.add(msg, 'success') fills it like the React Alert with tone="success" (components/ui/alert.js, removed by task 142).
 const TONES = [ 'primary', 'secondary', 'success', 'danger', 'info' ];
 
 // A new element with a class (and text).
