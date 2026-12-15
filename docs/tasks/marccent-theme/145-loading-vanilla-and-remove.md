@@ -2,7 +2,7 @@
 Status: open
 Repo: marccent-theme
 Issue: #221; open one labeled `project: marccent-theme`, kind `feature`
-Blocked by: none on task 073 (done, #956). Before the delete, the plain-JS twin named in Steps must be on master and its case must pass; if it is not, stop and say so in the PR body.
+Blocked by: task 163 (hoc.js, which imports Loading from ui/loading.js, is deleted there; or remove that one import from hoc.js first). Loading has no other importer on master. Task 073 is done (#956). Before the delete, the plain-JS twin named in Steps must be on master and its case must pass; if it is not, stop and say so in the PR body.
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme
