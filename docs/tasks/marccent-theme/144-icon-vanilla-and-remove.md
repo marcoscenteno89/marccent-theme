@@ -2,7 +2,7 @@
 Status: open
 Repo: marccent-theme
 Issue: #221; open one labeled `project: marccent-theme`, kind `feature`
-Blocked by: none on task 073 (done, #956). Before the delete, the plain-JS twin named in Steps must be on master and its case must pass; if it is not, stop and say so in the PR body.
+Blocked by: 021 (Button imports Icon; 021 runs last), 146 (rating.js imports Icon), 164 (slider-pager.js imports Icon), 149 (layout.js imports Icon), 166 (contact.js imports Icon). Do not start until all five are merged. Before the delete, the plain-JS twin named in Steps must be on master and its case must pass; if it is not, stop and say so in the PR body.
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme

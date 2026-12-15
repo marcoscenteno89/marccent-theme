@@ -22,7 +22,7 @@ Not carried: pagination (`core/pagination.js` in #641), which #620 owns.
 ## Steps
 1. From master, create a branch. Copy the four core files from PR #641's head (`gh api repos/marcoscenteno89/marccent-theme/pulls/641/files --paginate` lists them; read each one's full content from the head commit), and the `define()` lines for `gauge`, `radar`, `contact`, `date-time` in `core/components.js`. Do not copy `core/pagination.js` or any pagination line.
 2. Copy the `markup/reference.json` changes for those four components only. Run `npm run markup` and check that the diff is the four components and nothing else.
-3. Do not delete any React file in this task. The React `components/ui/radar.js`, `contact.js` and `date-time.js` are deleted by their removal tasks (`date-time.js` by task 152 step 2, after this task merges; `contact.js` and `radar.js` by the removal tasks in 154).
+3. Do not delete any React file in this task. The React `components/ui/radar.js`, `contact.js` and `date-time.js` are deleted by their removal tasks (`date-time.js` by task 152 step 2, after this task merges; `radar.js` by the removal task in 154; `contact.js` by task 166, which was missing from 154 until this PR).
 4. Run `npm run markup -- --check`, `npm run build`, `npm test`, `npm run conformance`, `npm run cases`. Paste each last line into the PR body.
 5. Playwright (no login) on the cases page at 375, 768 and 1280 px, light and dark, for each of the four cases: axe serious and critical pass, zero console errors, the component renders (no spinner). Record the output in the PR body.
 6. Open the PR with `Refs #221, #607`. Do not merge; Hub merges under the gate.
