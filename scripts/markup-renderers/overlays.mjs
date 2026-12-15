@@ -174,8 +174,9 @@ const popover = (f) => {
 
 // --- Alert (components/ui/alert.js) -----------------------------------------------------------------------------------
 
-// Alert: a box in its tone's fill; role alert for danger, status for the rest.
+// Alert: a box in its tone's fill; role alert for danger, status for the rest. active false renders nothing (as the component does).
 const alert = (f) => {
+  if (f.active === false) return '';
   const tone = f.tone ?? 'primary';
   const role = tone === 'danger' ? 'alert' : 'status';
   const variant = f.variant ? ` variant-${esc(f.variant)}` : '';
