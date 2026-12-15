@@ -34,6 +34,7 @@ import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
 import { setupPaletteSwatches } from './palette-swatches';
 import { setupDesignCards, setupDesignSelect } from './design-cards';
+import { setupMiniThemeEditor } from './theme-editor';
 import { setupPaletteCards } from './palette-cards';
 import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
@@ -175,10 +176,14 @@ define('rainbow-toggle', setupRainbowToggle);
 define('mode-toggle', setupModeToggle);
 define('glass-toggle', setupGlassToggle);
 define('theme-reset', setupThemeReset);
+
+// The mini theme editor's row (its one behaviour: the ring round the element it themes). The full editor has no setup:
+// its tiles are their own components.
+define('mini-theme-editor', setupMiniThemeEditor);
 define('drawer', dialog);
 
 /*
- * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
+ * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
@@ -246,10 +251,10 @@ define('anim-player', setupAnimPlayer);
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 
-// Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
+// Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
 define('gauge', setupGauge);
 define('radar', setupRadar);
-define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
+define('blur-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into

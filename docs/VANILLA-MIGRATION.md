@@ -116,7 +116,7 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/visuals/effects.js (Orbit) | 012 | |
 | components/ui/form.js, field.js, file-drop.js, toggle-button.js, rating.js | 014 | file-drop and toggle-button have a core twin. Rating is assigned here by Hub; check it. |
 | components/ui/counter.js, count-up.js, clock.js, blur.js, toast.js | 015 | count-up has a core twin |
-| components/ui/expand-button.js | 016 | accordion.js is not migrated (native details, Marcos 2026-12-06) |
+| components/ui/expand-button.js | 016 | accordion.js is not migrated (native details, Marcos 2026-12-06); the file is deleted in PR #990 |
 | components/widgets/nav.js, slider-pager.js | 016 | |
 | components/widgets/carousel.js, card-fan.js | 017 | carousel has a core twin |
 | components/visuals/scenery.js, ui/price.js, ui/typeset.js | 017 | typeset has a core twin |
@@ -169,7 +169,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | theme/palette-cards.js | yes | yes | state and handlers |
 | theme/palette-swatches.js | yes | yes | state and handlers |
 | theme/toggles.js | yes | yes | state and handlers |
-| ui/accordion.js | none | none | native details and summary (Marcos, 2026-12-06: skip, no twin in 016) |
+| ui/accordion.js | none | none | deleted in PR #990: native details and summary (Marcos, 2026-12-06: skip, no twin in 016) |
 | ui/alert.js | none | none | static markup |
 | ui/blur.js | yes | none | core define('blur') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/board.js | none | none | list of markup, no state |
