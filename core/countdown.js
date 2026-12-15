@@ -1,7 +1,7 @@
 /*
- * Countdown: a goo-digit (the bars of one digit, blurred together by the SVG goo filter in the markup) counted down from
+ * Countdown: a blur-digit (the bars of one digit, blurred together by the SVG filter in the markup) counted down from
  * data-from (default 5) to 0: the digit is set in its data-digit, collapsed to a dot between digits. The timer runs on
- * data-component="goo-digit" with data-name="countdown" (the markup Countdown renders). When 0 has shown it fires
+ * data-component="blur-digit" with data-name="countdown" (the markup Countdown renders). When 0 has shown it fires
  * "countdown-done" on the element (bubbling; the React Countdown's onDone) and stays on 0. The plain-JS twin of
  * effects.js's CountdownTimer. Returns a function that stops it.
  */

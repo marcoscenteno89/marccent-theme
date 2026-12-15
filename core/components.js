@@ -248,10 +248,10 @@ define('anim-player', setupAnimPlayer);
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 
-// Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
+// Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
 define('gauge', setupGauge);
 define('radar', setupRadar);
-define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
+define('blur-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
