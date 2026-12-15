@@ -1,5 +1,5 @@
 # Task 164: delete the React files that no task owns yet (price, carousel, slider-pager, toast, theme/core)
-Status: blocked
+Status: partly done: components/ui/toast.js deleted by PR #989 (2026-12-15). Rows still open: price, carousel, slider-pager, theme/core.
 Repo: marccent-theme
 Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this file merges)
 Branch base: master
