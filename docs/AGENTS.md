@@ -304,6 +304,9 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 - **Before queueing.** Unassign Marcos and remove `agent-review` from the issue. Only then is it queue-ready.
 - **Classify before listing (Marcos, 2026-12-11).** Before a file, component, pattern or React item is counted or listed as a component, classify it by PRODUCT-LINE.md 4.5 and `docs/PATTERNS.md` (component, container, pattern, helper or script), with its evidence. Do not go by name. The React classification is `docs/REACT-CLASSIFICATION.md`.
 
+## Removing React goes before 1.0 (Marcos, 2026-12-14)
+No release is made with React attached to the theme. Every React file (under `components/` and `lib/` that imports React) is ported to plain JS or deleted before 1.0 is released, so the 1.0 release has no React in it. A React file that is not yet ported is a ticket with the `code` label and a task in `docs/tasks/marccent-theme/`, and it is in the 1.0 milestone. Hub does not hold a React item back for a person's ownership (such as Orbit's hold) once the person has released it. Source: Marcos's card "Decision card on Orbit" (typed 2026-12-14, "removing react goes before 1.0"), recorded in PRODUCT-LINE.md section 3 and section 9.
+
 ## Decision register (Marcos, 2026-12-13)
 Every decision Marcos makes gets one line in `docs/DECISIONS-OPEN.md` and one ticket with the `decision` label, in the same round. The line states the decision, its date, the ticket or PR that carries it, and its status checked on master (executed or open). Update the line in the PR that executes it.
 
