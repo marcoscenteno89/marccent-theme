@@ -3,7 +3,7 @@
  *
  * A public component is a component a site can import: every key in markup/cases.json, and every .js file under
  * components/ (package.json exports "./components/*", so components/theme/, components/visuals/ and
- * components/pause-offscreen.js are public too; docs/TESTING.md section 0). A component is matched by its name in
+ * components/pause-offscreen.js (removed by task 163) are public too; docs/TESTING.md section 0). A component is matched by its name in
  * kebab-case: markup/cases.json's `codeTabs` is the CodeTabs component and its test file is
  * tests/e2e/code-tabs.spec.mjs. Two files with the same name count as one component.
  *
@@ -36,7 +36,7 @@ const allowlist = existsSync(join(ROOT, 'markup/coverage-gaps.json')) ? read('ma
 const testFiles = existsSync(join(ROOT, 'tests')) ? walk('tests', (f) => f.endsWith('.spec.mjs')) : [];
 const componentFiles = walk('components', (f) => f.endsWith('.js'));
 // Marcos's ruling (2026-12-08, docs/PRODUCT-LINE.md Decisions): these are helpers, not components. Not public.
-const INTERNAL_HELPERS = new Set([ 'core', 'designs', 'hoc', 'pause-offscreen' ]);
+const INTERNAL_HELPERS = new Set([ 'core', 'designs', 'hoc' ]);
 // The cases page (npm run cases) renders what markup/reference.json holds.
 const reference = existsSync(join(ROOT, 'markup/reference.json')) ? read('markup/reference.json') : {};
 

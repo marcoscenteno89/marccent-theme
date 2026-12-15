@@ -1,8 +1,8 @@
 # Task 141: Accordion and AccordionItem to plain JS, delete accordion.js
-Status: open
+Status: done (no twin: Marcos decided native details on 2026-12-06, so there is no define('accordion'). Code deleted components/ui/accordion.js in PR #990, 2026-12-15.)
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only); needs an issue before work (open one labeled `ticket` and `project: marccent-theme`)
-Blocked by: task 073 steps 3 to 7 (#764 to #768): scripts/markup.mjs imports accordion.js.
+Blocked by: none (task 073 done, #956; the file is deleted in #990).
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme

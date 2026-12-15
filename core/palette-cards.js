@@ -1,4 +1,4 @@
-// Palette cards (the React PaletteCards, components/theme/palette-cards.js) in plain JS: a heading, a carousel of the saved
+// Palette cards (the React PaletteCards, components/theme/palette-cards.js, removed by task 129) in plain JS: a heading, a carousel of the saved
 // palettes (each to use or delete) with an Add palette card first, and a dialog for a new palette. Its scope is the
 // element's data-scope: "site" (the default) or an element's id. Its markup is the React component's.
 import { SITE } from '../lib/singleton';

@@ -70,7 +70,7 @@ changed deliberately, here first.
 ## 3. The feature freeze (until 1.0 is released)
 
 1. **No new features, components, WordPress blocks, settings or functionality until 1.0 is released:** only debugging, fixing and
-   finishing what exists. **1.0 is the core, not the sites** (Marcos, 2026-11-13: the class, not its
+   finishing what exists. **1.0 exit includes no React:** the theme ships with no React file or React dependency (Marcos, 2026-12-14; AGENTS.md "Removing React goes before 1.0"). **1.0 is the core, not the sites** (Marcos, 2026-11-13: the class, not its
    instances): marccent-theme and its adapters for the two outputs, html (not a CMS Output) and wp (a CMS Output, the
    core later CMS Outputs follow), stable enough that a site is built from them without issues. 1.0 is released
    when marccent-theme 1.0.0 is released, Marccent Blocks, Marccent Content and marccent-wp are on it, and the wp test
@@ -338,6 +338,7 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-14: Orbit React code (components/visuals/effects.js, Orbit and OrbitItem) and every other React file: removing React goes before 1.0, so no release carries React (Marcos, decision card "Decision card on Orbit", typed 2026-12-14). Marcos released Orbit from his hold; its port is task 138 (marccent-theme). effects.js stays until task 138 merges.
 - 2026-12-13: Gauge speedometer settings (minimum, sweep angle, start angle, needle animation) before 1.0: a freeze exception (Marcos, card "Before 1.0, now"). Task 135 builds them; the needle animation goes in styles/base/animations.css (rule on animations, 2026-12-11). Gauge stays one component with face "speedometer".
 - 2026-12-11: the scene (`docs/specs/scene.md`, issue #819) and the Orbit content slot (#341's design without its nesting special case, #820) are in 1.0 before the unfreeze: a freeze exception. Marcos, typed in the project chat: "canvas comes after 1.0 i changed my mind, work on it now" and "it goes before 1.0". This replaces the 2026-12-01 line that put nesting (#341) and moons (#352) after 1.0. Also in this scope: the Scenery component and scenery-paths removed (task 104, #822), and the clock, solar system and atom built on the scene (task 105, #823). Still after 1.0: egg (#353), parallax children (#354), wrapped libraries (#357). #191 is not decided.
 - 2026-12-07: one children rule for shapes and containers (issue #476, #354): option (a). Plain text is a separate `text` setting next to the `content` setting (`sanitize: html`), and a shape's content stays inside its clip-path safe area (Marcos, 2026-12-07). The rule is in rule 12 (section 4). Open: whether Parallax's child layers, each with its own speed (#354), use the same `content` setting or their own fields; that is decided in #354, not here.

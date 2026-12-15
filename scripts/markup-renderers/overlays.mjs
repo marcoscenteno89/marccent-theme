@@ -86,7 +86,7 @@ const menu = (f) => {
     + `<div id="${id}" data-component="toggle-panel" popover="auto" role="group" aria-label="${esc(`${f.label} menu`)}" class="toggle-panel bg border round shadow pad-sm">${nav}</div></div>`;
 };
 
-// --- Modal and Drawer (components/ui/modal.js) ------------------------------------------------------------------------
+// --- Modal and Drawer (components/ui/modal.js, removed by task 129) ------------------------------------------------------------------------
 
 // Modal: a native dialog, closed (show false), in its default look or the ticket's.
 const modal = (f) => {
