@@ -5,6 +5,9 @@ Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, mil
 Branch base: master (after PR #620 is merged, so Pagination is not repeated here)
 Blocked by: none for gauge and radar. Contact and date-time have no blocker.
 Needs Marcos: none
+
+## Decision (Marcos, 2026-12-16)
+DateTime STAYS as a component, ported to plain JS. It outputs a native `<time datetime="ISO">` element. JS adds the formats, the visitor's time zone, relative time, ranges and single parts (docs/specs/value-formatting.md). This follows rule 13: native HTML first, JS for what HTML lacks, both together. There is no separate formatter helper: task 179 is folded in here. Options beyond the port go to #1068 (fix after the port). Do not remove DateTime anywhere in this task.
 Give to: Code in marccent-theme
 Refs #221, #607
 

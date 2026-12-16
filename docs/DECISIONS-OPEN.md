@@ -44,5 +44,7 @@ ID | Date | Decision (one line) | Marcos's words or card | Status | Executing ta
 | D-021 | 2026-12-13 | Two-track go-to-market: no niche beyond small business; local and remote kept separate | Marcos, 2026-12-13 | open | none | #804 (draft), #805 (open) | Hub | 2026-12-16 (merge thread audit) |
 | D-022 | 2026-12-10 | Media to R2 with a return-to-local script; Kamatera starts on the lowest plan | Marcos, 2026-12-10 | decided | none (devops docs) | log only | Hub | 2026-12-16 (merge thread audit) |
 | D-023 | 2026-12-07 | #446 and #447 stay closed; replaced by tasks 074, 075, 076 | Marcos, 2026-12-07 (superseded earlier 'keep') | executed | 074, 075, 076 | #445, #452, #779; both closed | Hub | 2026-12-13 |
+| D-024 | 2026-12-07 | Close #302, #312, #319, #471 | closed | executed | none | all four closed | Hub | 2026-12-13 |
+| D-025 | 2026-12-11 | Children rule: one content setting for containers (`content`, sanitize html); plain text is a separate `text` setting | Marcos, 2026-12-07 (issue #476, option a) and 2026-12-11 | executed | none | PRODUCT-LINE section 4 rule 12, #825 merged 64a2ee0 | Hub | 2026-12-13 |
 
 **Seeding note (2026-12-16):** rows D-004 to D-023 come from the merge thread's audit of master on 2026-12-16 and from earlier entries of this file. Only D-001 and D-003 were checked by grep of master by the thread that wrote this file. The merge thread's PR #1081 (task 198) covers rows D-017 to D-019 and two register fixes; edit those rows there, not here.
