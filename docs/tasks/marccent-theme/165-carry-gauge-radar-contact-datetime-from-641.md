@@ -15,7 +15,7 @@ PR #641 (task 030, part of #607) has five parts. Its pagination part duplicates 
 1. **gauge** (`core/gauge.js`): the dial's `--gauge-value` follows `aria-valuenow` over `aria-valuemax`, through `core/ring.js` `fraction`.
 2. **radar** (`core/radar.js`): the shape and the labels are drawn from the values (`core/ring.js` `angle` and `polar`). React adds `data-maximum` to the svg; that markup change comes with it.
 3. **contact** (`core/contact.js`): the contact form setup from #641.
-4. **date-time** (`core/date-time.js`): the date-time setup from #641.
+4. **date-time** (`core/date-time.js`): the date-time setup from #641, with two changes. (a) It reads the contract in `docs/specs/value-formatting.md` section 4: the value is the element's `datetime`, options are `data-show`, `data-time-zone` and `data-end`, and the server render (`scripts/markup-renderers/data.mjs`) writes the same. (b) The element is a native `<time datetime>`. Add NO new option: single parts (`show=year|month|weekday|day`), `timeZone=auto` and the relative refresh are NEW options, frozen until Marcos's freeze decision (spec section 6). Not in this task.
 
 Not carried: pagination (`core/pagination.js` in #641), which #620 owns.
 
