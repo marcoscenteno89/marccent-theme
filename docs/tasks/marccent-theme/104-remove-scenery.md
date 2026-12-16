@@ -1,5 +1,5 @@
 # Task 104: remove Scenery and scenery-paths; list their scenes for the scene patterns
-Status: blocked
+Status: done (Scenery and scenery-paths removed by PR #920, commit 44cf113, merged; this file was stale. Its blocker #819 is no longer needed for the removal.)
 Repo: marccent-theme
 Issue: #822
 Branch base: master
