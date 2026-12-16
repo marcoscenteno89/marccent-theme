@@ -1,6 +1,6 @@
 /*
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
- * (components/widgets/carousel.js, removed by task 164, slider-pager.js, card-fan.js, ui/board.js, ui/trace.js,
+ * (components/widgets/carousel.js, removed by task 164, slider-pager.js, ui/board.js, ui/trace.js,
  * effects.js Parallax) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
  * function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React, no components.
  */
@@ -42,7 +42,7 @@ export const renderers = {
   },
   // The pager on its own, after a Swiper of 30rem slides (renderers in markup.mjs: usePager runs in a wrapper component).
   sliderPager: (f) => swiper(f.slides, '30rem') + sliderPager({ compact: !!f.compact }),
-  // CardFan (components/widgets/card-fan.js): the cards stacked, each in its .card-fan-item (--i) of the fan (--cards).
+  // CardFan (markup and CSS only, card-fan.css): the cards stacked, each in its .card-fan-item (--i) of the fan (--cards).
   cardFan: (f) => {
     const cards = f.cards;
     const items = cards.map((title, i) =>
