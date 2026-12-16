@@ -27,6 +27,7 @@ import { tagInput } from './tag-input';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
+import { setupDateTime } from './date-time';
 import { setupRadar } from './radar';
 import { setupPagination } from './pagination';
 import { codeTabs } from './code-tabs';
@@ -396,6 +397,8 @@ define('data-table', dataTable);
 
 // Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
 define('pagination', setupPagination);
+// DateTime: a native <time datetime>; its text is set from the value and data-show, data-time-zone, data-end (core/date-time.js, task 165).
+define('date-time', setupDateTime);
 // Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
 define('price', setupPrice);
 // TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
