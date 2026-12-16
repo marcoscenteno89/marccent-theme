@@ -1,6 +1,6 @@
 # Values: one way to write each kind, and one helper for what only the visitor's browser can change
 
-Status: spec proposal, 2026-12-16. Docs only: no code. Nothing here is approved yet. The open questions are in section 8, and each one needs Marcos's answer before any code task is written (PRODUCT-LINE.md section 9).
+Status: spec, 2026-12-16. Docs only: no code. DECIDED 2026-12-16 (Marcos, decision card): the writer builds values in the HTML (option B of section 8, question 1 and 2). The PRODUCT-LINE.md section 9 line of 2026-12-10 is replaced by that decision in a separate docs PR; the helper timing (section 8, question 3) is still open. The open questions are in section 8, and each one needs Marcos's answer before any code task is written (PRODUCT-LINE.md section 9).
 Context: Marcos asked for one generic solution for values that are written one way for people and need another form for the browser (phone, email, address, date and time, price, URL, duration), not one helper per case. He chose the direction in section 2 ("lets go with your suggestion", 2026-12-16).
 Related: PRODUCT-LINE.md section 4 (rules 1, 4, 6, 7, 11), section 9 (decision 2026-12-10 on `<time datetime>`), tasks 063, 152, 165, 166, issue #776.
 
