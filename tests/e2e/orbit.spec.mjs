@@ -18,8 +18,10 @@ test('orbit: a click on an item marks it picked and shows its title and text in 
 
 // autoPlay (core/orbit.js, task 012): a copy of the Orbit case with data-autoplay and data-interval (ms), added to the page
 // after load, so the engine wires it as it would any Orbit from the server. Items: Plan, Build, Launch.
-const addAutoPlayOrbit = async (page, { interval = 300, offscreen = false, autoPlay = true, hoverable = false } = {}) => {
-  await page.evaluate(({ interval, offscreen, autoPlay, hoverable }) => {
+// focusItem (an index): that item is focused in the same task as the copy is added, so no interval can pass first. A
+// focus sent by a separate call arrives late on a loaded runner, after the first step has already moved on.
+const addAutoPlayOrbit = async (page, { interval = 300, offscreen = false, autoPlay = true, hoverable = false, focusItem = -1 } = {}) => {
+  await page.evaluate(async ({ interval, offscreen, autoPlay, hoverable, focusItem }) => {
     const root = document.querySelector('section[id="orbit"] [data-component="orbit"]').cloneNode(true);
     root.id = 'auto-orbit';
     if (autoPlay) {
@@ -34,7 +36,12 @@ const addAutoPlayOrbit = async (page, { interval = 300, offscreen = false, autoP
     wrap.append(root);
     document.body.append(wrap);
     if (!offscreen) wrap.scrollIntoView();
-  }, { interval, offscreen, autoPlay, hoverable });
+    if (focusItem >= 0) {
+      // The setup of the copy runs from a mutation observer, a microtask queued by the append: this await lets it run first.
+      await Promise.resolve();
+      root.querySelectorAll('[data-component="orbit-item"] button')[focusItem].focus();
+    }
+  }, { interval, offscreen, autoPlay, hoverable, focusItem });
   return page.locator('#auto-orbit');
 };
 // Moves the pointer to a spot on the page outside the Orbit (so it is no longer over it).
@@ -87,8 +94,7 @@ test('orbit autoPlay: waits while the pointer is over it', async ({ page }) => {
 
 test('orbit autoPlay: waits while an item has focus, and goes on when focus leaves', async ({ page }) => {
   await page.goto('/#orbit');
-  const orbit = await addAutoPlayOrbit(page, { interval: 300 });
-  await orbit.locator('[data-component="orbit-item"] button').nth(2).focus();
+  const orbit = await addAutoPlayOrbit(page, { interval: 300, focusItem: 2 });
   await page.waitForTimeout(1200);
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Plan');
   await page.evaluate(() => document.activeElement.blur());
