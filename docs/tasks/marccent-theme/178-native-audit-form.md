@@ -1,11 +1,11 @@
 # Task 178: Native-HTML audit of Form (pilot)
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: none
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none
-Needs Marcos: OK the rule text in PRODUCT-LINE.md section 4, rule 13 (decision card). Until then this task stays blocked. When the rule PR merges, Hub changes Status to open.
+Needs Marcos: none
 
 ## Goal
 Audit the Form component: which native HTML could replace each piece of its JS, what JS is still needed, and the list of changes. This is the pilot for the rule in PRODUCT-LINE.md section 4, rule 13. Read that rule first.
