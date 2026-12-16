@@ -3,6 +3,7 @@ Every decision Marcos makes gets one line here, and one ticket. Status is checke
 
 | Date | Decision (Marcos) | Carried by | Status on master (checked 2026-12-13) |
 |---|---|---|---|
+| 2026-12-16 | Native HTML first for every component: the browser's element, attribute or API comes first, JS only for what it cannot do (Marcos: "take full advantage of what html and js have to offer") | PRODUCT-LINE section 4 rule 13, AGENTS "Native HTML first"; audits in docs/audits/native-first/, Form first (task 178) | **OPEN.** Rule text waits for Marcos's OK on a decision card before the docs PR merges. No ticket yet. |
 | 2026-12-10 | Drop Graph: "get rid of it" (reiterated 2026-12-13) | task 064, #754, #868; PR #858 | **OPEN.** `components/visuals/graph.js` and `core/graph.js` still exist. PRODUCT-LINE log line (2026-12-10) says "deleted"; that line is wrong until 064 merges. |
 | 2026-12-13 | Dropped component: its related tickets go too; removal process (scan before and after) | AGENTS, PR #869 | **OPEN.** Not on master. |
 | 2026-12-13 | Every decision card option carries the full explanation: what it is, what happens if chosen, why it matters | none yet | **OPEN.** Not written in any docs file. |

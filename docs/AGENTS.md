@@ -307,6 +307,9 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 ## Removing React goes before 1.0 (Marcos, 2026-12-14)
 No release is made with React attached to the theme. Every React file (under `components/` and `lib/` that imports React) is ported to plain JS or deleted before 1.0 is released, so the 1.0 release has no React in it. A React file that is not yet ported is a ticket with the `code` label and a task in `docs/tasks/marccent-theme/`, and it is in the 1.0 milestone. Hub does not hold a React item back for a person's ownership (such as Orbit's hold) once the person has released it. Source: Marcos's card "Decision card on Orbit" (typed 2026-12-14, "removing react goes before 1.0"), recorded in PRODUCT-LINE.md section 3 and section 9.
 
+## Native HTML first (Marcos, 2026-12-16)
+Every component uses the browser's own element, attribute or API first, and adds JS only for what the browser cannot do. The rule and its examples are `PRODUCT-LINE.md` section 4, rule 13. When a task, PR or review adds JS that a native feature could replace, Hub says so and checks the component's audit in `docs/audits/native-first/` before the change merges. The audits are listed in `docs/audits/native-first/README.md`, one task each, Form first.
+
 ## Decision register (Marcos, 2026-12-13)
 Every decision Marcos makes gets one line in `docs/DECISIONS-OPEN.md` and one ticket with the `decision` label, in the same round. The line states the decision, its date, the ticket or PR that carries it, and its status checked on master (executed or open). Update the line in the PR that executes it.
 
