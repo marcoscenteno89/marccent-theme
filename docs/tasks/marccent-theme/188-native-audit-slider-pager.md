@@ -11,6 +11,8 @@ Needs Marcos: none
 Audit the SliderPager component: which native HTML element, attribute or browser API could replace each piece of its JS, what JS is still needed, and the list of changes. Rule: PRODUCT-LINE.md section 4, rule 13 (native HTML first; JS adds what HTML lacks, for more functionality with less work).
 
 ## Files
+Look up on MDN first: input element, type range, from https://developer.mozilla.org/en-US/docs/Web. Write the URL you used on the first line of the audit file as `MDN page checked:`.
+
 Write one file: `docs/audits/native-first/slider-pager.md` (from the template in `docs/tasks/templates/native-audit.md`, "Audit file template").
 
 Read (do not change): core/slider-pager.js; the SliderPager entry in `markup/settings.json`; the SliderPager styles under `styles/components/`; `docs/SUPPORT-MATRIX.md`. If a file named here does not exist on master, write that under "Searched" and continue. To find the rest, run `grep -rn "SliderPager" core components styles markup | head -80` and paste the output under "Searched".
