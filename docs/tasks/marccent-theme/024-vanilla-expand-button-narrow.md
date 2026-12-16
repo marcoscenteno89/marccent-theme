@@ -1,5 +1,6 @@
 # Task 024: vanilla JS for the Expand button (narrow-screen swap)
-Status: blocked
+Status: done
+Dependency: Prefer after task 016. If 016 is not merged, rebase on master when you start. Overlapping edits to core/components.js are expected: rebase on master, do not wait.
 Repo: marccent-theme
 Issue: #288 (opened with this task)
 Branch base: master
@@ -42,5 +43,6 @@ Task 016 (#286) must merge first, so the Expand button is written on the same `c
 - The PR body says whether the React `RowRoom` measure was matched, and how.
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #297, merge 43ed305.
 
 - Parallel rules: `docs/PARALLEL.md`. Rebase before the PR; regenerate `dist/` and `markup/reference.json` if they conflict.

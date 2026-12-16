@@ -1,5 +1,5 @@
 @import "../layers.css";
-/* ORBIT (Orbit in components/visuals/effects.js, and the vanilla player in core/orbit.js): the static parts of its
+/* ORBIT (the plain-JS player in core/orbit.js): the static parts of its
    markup. Dynamic values stay inline: the pointer's and the wheel's turn, each item's angle and size, and the
    pointer's wedge (its background). */
 @layer components {

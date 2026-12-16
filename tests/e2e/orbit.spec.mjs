@@ -85,6 +85,16 @@ test('orbit autoPlay: waits while the pointer is over it', async ({ page }) => {
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
 });
 
+test('orbit autoPlay: waits while an item has focus, and goes on when focus leaves', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = await addAutoPlayOrbit(page, { interval: 300 });
+  await orbit.locator('[data-component="orbit-item"] button').nth(2).focus();
+  await page.waitForTimeout(1200);
+  await expect(picked(orbit)).toHaveAttribute('aria-label', 'Plan');
+  await page.evaluate(() => document.activeElement.blur());
+  await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
+});
+
 test('orbit autoPlay: stays still for visitors who ask for reduced motion', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -252,4 +262,36 @@ test('orbit group: a pick names its planet in its own hub and clears the others 
   await expect(mercuryButton).toHaveAttribute('aria-pressed', 'false');
   await expect(mercury.locator('[aria-live] strong')).toHaveText('');
   await expect(mercury.locator('[aria-live] p')).toHaveText('');
+});
+
+// Task 158: the Orbit settings the renderer now emits (center, wheel, offset, hub), in the plain-JS player (core/orbit.js).
+test('orbit: the centre image sits in the middle of the ring', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-center)').first();
+  const img = orbit.locator('img.orbit-center');
+  await expect(img).toBeVisible();
+  const a = await img.boundingBox();
+  const b = await orbit.locator('.orbit-stack').boundingBox();
+  expect(Math.abs((a.x + a.width / 2) - (b.x + b.width / 2))).toBeLessThan(2);
+  expect(Math.abs((a.y + a.height / 2) - (b.y + b.height / 2))).toBeLessThan(2);
+});
+
+test('orbit: the wheel turns with the pick, and offset adds 90 degrees', async ({ page }) => {
+  await page.goto('/#orbit');
+  const plain = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-wheel):not([data-wheel-offset])').first();
+  const offset = page.locator('section[id="orbit"] [data-component="orbit"][data-wheel-offset="90"]').first();
+  await plain.locator('[data-component="orbit-item"] button').nth(1).click();
+  await offset.locator('[data-component="orbit-item"] button').nth(1).click();
+  const turn = (orbit) => orbit.locator('img.orbit-wheel').evaluate((img) => parseFloat(img.style.rotate));
+  await expect.poll(() => turn(plain)).not.toBe(0);
+  const a = await turn(plain);
+  const b = await turn(offset);
+  expect(b - a).toBeCloseTo(90, 0);
+});
+
+test('orbit: hub false leaves out the title and text', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub))');
+  await expect(orbit).toHaveCount(1);
+  await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
 });

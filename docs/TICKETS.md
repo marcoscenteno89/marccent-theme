@@ -20,7 +20,7 @@ new is added to it.
 | T-014 | [#13](https://github.com/marcoscenteno89/marccent-theme/issues/13) | Back-to-top button |
 | T-015 | [#14](https://github.com/marcoscenteno89/marccent-theme/issues/14) | Hero, bento, pricing, mini bar chart, CTA layouts |
 | T-016 | [#15](https://github.com/marcoscenteno89/marccent-theme/issues/15) | Pricing monthly/yearly switch, contact form thank-you |
-| T-017 | [#16](https://github.com/marcoscenteno89/marccent-theme/issues/16) | Stock chart layout around the theme's Graph |
+| T-017 | [#16](https://github.com/marcoscenteno89/marccent-theme/issues/16) | Stock chart layout around the theme's Graph (dropped 2026-12-10: Graph is cut, see docs/wishlist-components.md) |
 | T-018 | [#17](https://github.com/marcoscenteno89/marccent-theme/issues/17) | Calendar, count-up numbers, gauge / radar / speedometer, atom, clocks, flip clock, card fa… |
 | T-019 | [#18](https://github.com/marcoscenteno89/marccent-theme/issues/18) | Its own hovers: buttons lift onto a ledge, icon nudge, card top bar and photo zoom |
 | T-020 | [#19](https://github.com/marcoscenteno89/marccent-theme/issues/19) | Buttons aligned to the start of their cell |

@@ -81,7 +81,7 @@
 }
 
 /* COUNTDOWN (Countdown in components/visuals/effects.js), from the anthem site. Five bars sit in the middle as a
-   dot; each data-digit folds them into that number's strokes, one after another (the delays). The SVG goo filter
+   dot; each data-digit folds them into that number's strokes, one after another (the delays). The SVG blur filter
    melts them together while they move. Absolute positioning on purpose: the bars animate left/top/width/height. */
 .countdown { --countdown-size: 3.5rem; position: relative; width: var(--countdown-size); aspect-ratio: 1; }
 .countdown > i {
@@ -166,7 +166,7 @@
 /* PARALLAX (Parallax / useParallax in components/visuals/effects.js): the script sets translate every frame. */
 .parallax { will-change: translate; }
 
-/* DIVIDER MOTIONS (Divider in components/widgets/divider.js, data-motion). roll: the wave slides sideways; tide: three
+/* DIVIDER MOTIONS (Divider in divider.js (React, removed by task 128), data-motion). roll: the wave slides sideways; tide: three
    layers at three speeds, the middle one the other way; swell: a slow roll that bobs; breathe: the dome rises and
    settles. The rolling layers are two tiles wide (components/divider.css), so sliding by one loops. */
 @keyframes divider-roll { to { translate: -50% 0; } }
@@ -197,4 +197,12 @@
   .collapse,
   .accordion > details::details-content,
   .accordion > details > summary::after { transition: none; } /* beats the caret's transition (.caret, base.css) */
+}
+
+/* GAUGE NEEDLE SWEEP (Gauge, face speedometer, unless animate is false; gauge.css draws the needle from --gauge-needle).
+   The needle turns from the dial's minimum (0) to its value once, as the page shows it. */
+.motion-needle-sweep { animation: needle-sweep 1s cubic-bezier(.34, 1.3, .64, 1) both; }
+@keyframes needle-sweep { from { --gauge-needle: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .motion-needle-sweep { animation: none; }
 }

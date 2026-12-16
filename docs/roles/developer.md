@@ -120,3 +120,27 @@ The table is a snapshot from 2026-11-30. When an issue closes, update its row he
 - [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
 - [Core Web Vitals thresholds, web.dev](https://web.dev/articles/defining-core-web-vitals-thresholds)
 - [Google Search Central, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+## Tools
+
+The tools this role uses. The full table with cost and status is [TOOLS.md](TOOLS.md).
+
+| Tool | What the Developer uses it for | Cost | Status |
+|---|---|---|---|
+| git, with git worktrees | One branch and one worktree per task; commits and pushes | Free | In use |
+| GitHub and the `gh` CLI | Issues, labels, pull requests, CI results. Run `gh issue view <N> -R marcoscenteno89/marccent-theme` to read an issue | Free for public repos | In use |
+| GitHub Projects, "Marccent queue" (project 2) | Claim a task: assign the issue to yourself and set it In Progress. List: `gh project item-list 2 --owner marcoscenteno89` | Free | In use |
+| Node.js and npm | `npm run cases`, `npm test`, `npm run build`, `npm run affected` in marccent-theme | Free | In use |
+| WSL (Linux on Windows) | Marcos's machine runs the repos and the checks | Free | In use |
+| Docker, the `wp` stack | Local WordPress at `wp.localhost`, the test bed | Free for personal and small business use. To confirm the Docker Desktop licence | In use |
+| WP-CLI | Commands on the WordPress install (version, plugins, database export) | Free | In use on the wp stack. On hosts: to confirm |
+| Playwright | Width checks at 375, 768 and 1280 px (TESTING.md) | Free | In use |
+| axe | Accessibility scan (TESTING.md) | Free | In use |
+| Lighthouse or PageSpeed Insights | Speed numbers for the build hand-off (checklist, last items) | Free | Documented; in use to confirm |
+| Rank Math | SEO fields on wp pages (title, description, schema) | Free core. Pro price: to confirm | In use on the wp stack |
+| Turnstile (Cloudflare) | Spam check on forms (issue #54, marccent-blocks) | To confirm | Planned, not built |
+| Claude Code | The Code instance changes code in marccent-theme and the adapters | To confirm (depends on the Claude plan) | In use |
+
+Rules for this role's tools:
+- Do not add a tool that the theme does not use. A new tool is a decision for Marcos.
+- Do not install a plugin on wp.localhost by hand to get a result. Changes go to Code (AGENTS.md).

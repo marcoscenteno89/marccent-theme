@@ -10,12 +10,13 @@ import { cx } from '../../lib/cx';
  * @param {"primary"|"secondary"|"success"|"danger"|"info"} [props.tone="primary"]
  * @param {string} [props.className] - Extra classes; a bg-* class here replaces the tone's fill.
  * @param {boolean} [props.active=true] - false renders nothing.
+ * @param {string} [props.variant] - A variant's name (markup/variants.json): "ticket" gives it .variant-ticket.
  * @param {React.ReactNode} [props.children]
  */
-const Alert = ({ active = true, tone = 'primary', className, children }) => {
+const Alert = ({ active = true, tone = 'primary', variant, className, children }) => {
   if (!active) return null;
   const fill = /\bbg-/.test(className ?? '') ? null : `bg-${tone}`;
-  return <div data-component="alert" role={tone === 'danger' ? 'alert' : 'status'} className={cx('pad border round', fill, className)}>{children}</div>;
+  return <div data-component="alert" role={tone === 'danger' ? 'alert' : 'status'} className={cx('pad border round', fill, variant && `variant-${variant}`, className)}>{children}</div>;
 }
 
 export { Alert };

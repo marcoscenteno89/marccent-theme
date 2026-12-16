@@ -70,7 +70,7 @@ changed deliberately, here first.
 ## 3. The feature freeze (until 1.0 is released)
 
 1. **No new features, components, WordPress blocks, settings or functionality until 1.0 is released:** only debugging, fixing and
-   finishing what exists. **1.0 is the core, not the sites** (Marcos, 2026-11-13: the class, not its
+   finishing what exists. **1.0 exit includes no React:** the theme ships with no React file or React dependency (Marcos, 2026-12-14; AGENTS.md "Removing React goes before 1.0"). **1.0 is the core, not the sites** (Marcos, 2026-11-13: the class, not its
    instances): marccent-theme and its adapters for the two outputs, html (not a CMS Output) and wp (a CMS Output, the
    core later CMS Outputs follow), stable enough that a site is built from them without issues. 1.0 is released
    when marccent-theme 1.0.0 is released, Marccent Blocks, Marccent Content and marccent-wp are on it, and the wp test
@@ -195,11 +195,18 @@ changed deliberately, here first.
     - **Utilities** are classes that go on any component without being one, each doing one thing: a property
       (`utilities.css`: text, color, size, sticky, visibility), a hover (`hovers.css`). One that needs JS gets it
       from the theme, started by its class (`core/pointer.js` for `.hover-tilt`, `.hover-spotlight`, `.hover-magnet`).
+      `.hover-flip-x` (CSS only) turns an element to its back face on hover or focus; the back face is the element's
+      last child; the shape comes from a `shape-*` class.
 
     Utilities follow the components' rules: they live in the theme only; they draw from tokens; an adapter offers
     them as a setting's `choices` or the extra classes tune (5.3) and writes the class, nothing else (rule 6); and a
     site's own taste is a choice among them or its tokens, never a `site.css` rule (rule 1). One the theme lacks is a
-    ticket (rule 2), like rc-imp's hovers (#18). **A new kind of utility** (a behavior not mapped yet) is one more
+    ticket (rule 2), like rc-imp's hovers (#18). **All animations live in `styles/base/animations.css`** (Marcos, 2026-12-11): every new keyframe and animation class goes there, in its own section, with no new animation file. **All hovers live in `styles/hovers.css`** (Marcos, 2026-12-09): no
+    per-component hover CSS file. A hover that is generic (a flip, a tilt, a glow) is a class or a generic rule there, never
+    a rule named after one component; the shape a hover-ed element has (`shape-hexagon`) comes from `utilities.css`, not
+    from the hover. **Shapes** (Marcos, 2026-12-09): every shape class is named `shape-[full name]`, with full names and no abbreviations (`shape-hexagon`, not `shape-hex`). The shapes live in `styles/utilities.css`, and a new shape is one more `shape-*` rule there. The 39 shapes today are: `shape-arrow-left`, `shape-arrow-right`, `shape-bevel`, `shape-blob`, `shape-bookmark`, `shape-bubble`, `shape-chevron-left`, `shape-chevron-right`, `shape-circle`, `shape-cross`, `shape-diamond`, `shape-egg`, `shape-ellipse`, `shape-frame`, `shape-heart`, `shape-hexagon`, `shape-hexagon-flat`, `shape-leaf`, `shape-moon`, `shape-octagon`, `shape-parallelogram`, `shape-pentagon`, `shape-pill`, `shape-quarter`, `shape-ribbon`, `shape-ring`, `shape-semicircle`, `shape-slant`, `shape-squircle`, `shape-star`, `shape-tag`, `shape-teardrop`, `shape-ticket`, `shape-trapezoid`, `shape-triangle`, `shape-triangle-down`, `shape-triangle-left`, `shape-triangle-right`, `shape-wave`. None breaks the rule (checked 2026-12-09 against master). A shape on a component's face is a utility class, never a rule in the component's own CSS.
+    **The one content rule** (Marcos, 2026-12-07, issue #476, option a, edited 2026-12-11): a container that holds content (a shape, a canvas, and the components in rule 5) accepts any number of child blocks and containers, not one child and not only HTML, through one setting of type `content` with `sanitize: "html"`. Plain text is a separate setting of type `text` with `sanitize: "text"`, never a `content` setting. A canvas's children are a list of content items (`layers`), as `docs/specs/canvas.md` says. No new setting type is added. A shape's content stays inside the shape's clip-path safe area. The settings entry (`markup/settings.json`) for a shape is written when the Shape component is built (after 1.0, `docs/todo/after-1-0-shape-children.md`), because `npm run conformance` reads each setting from its component's props and no Shape component exists yet.
+    **A new kind of utility** that is not a hover (a behavior not mapped yet) is one more
     family: its own stylesheet or section, its class prefix (as `hover-`), its list in the `choices` of the
     settings that offer it (`markup/settings.json`, as Card's `hover`) and a line here; it isn't a component unless
     rule 5 says so.
@@ -331,6 +338,27 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-14: Orbit React code (components/visuals/effects.js, Orbit and OrbitItem) and every other React file: removing React goes before 1.0, so no release carries React (Marcos, decision card "Decision card on Orbit", typed 2026-12-14). Marcos released Orbit from his hold; its port is task 138 (marccent-theme). effects.js stays until task 138 merges.
+- 2026-12-13: Gauge speedometer settings (minimum, sweep angle, start angle, needle animation) before 1.0: a freeze exception (Marcos, card "Before 1.0, now"). Task 135 builds them; the needle animation goes in styles/base/animations.css (rule on animations, 2026-12-11). Gauge stays one component with face "speedometer".
+- 2026-12-11: the scene (`docs/specs/scene.md`, issue #819) and the Orbit content slot (#341's design without its nesting special case, #820) are in 1.0 before the unfreeze: a freeze exception. Marcos, typed in the project chat: "canvas comes after 1.0 i changed my mind, work on it now" and "it goes before 1.0". This replaces the 2026-12-01 line that put nesting (#341) and moons (#352) after 1.0. Also in this scope: the Scenery component and scenery-paths removed (task 104, #822), and the clock, solar system and atom built on the scene (task 105, #823). Still after 1.0: egg (#353), parallax children (#354), wrapped libraries (#357). #191 is not decided.
+- 2026-12-07: one children rule for shapes and containers (issue #476, #354): option (a). Plain text is a separate `text` setting next to the `content` setting (`sanitize: html`), and a shape's content stays inside its clip-path safe area (Marcos, 2026-12-07). The rule is in rule 12 (section 4). Open: whether Parallax's child layers, each with its own speed (#354), use the same `content` setting or their own fields; that is decided in #354, not here.
+- 2026-12-10: every date and time the page shows is a `<time datetime="ISO">` element; `DateTime` is the one way to show one (Marcos, in the project chat, "yes to <time datetime>", 2026-12-10). This is a rule change, OK'd by Marcos. Task 063 (Code) applies it.
+- 2026-12-10: the two default modes are named `basic` and `cta` (Marcos, 2026-12-10: "yes basic cta"). Not `primary` and `secondary`, which already name the two palette colours. Issue #372 and docs/todo/after-1-0-utilities.md follow this.
+- 2026-12-10: media goes to R2 with a return-to-local script (path B), and off-server backups go to R2 (Marcos, 2026-12-10). `sites.json` is the server inventory (docs/devops/server-setup-and-new-site.md, section 17).
+- 2026-12-10: Kamatera: start on the lowest plan ($4 a month), and upgrade when there is need (Marcos, 2026-12-10). Server region: still open.
+- 2026-12-10: prices are not decided for anything yet (Marcos, 2026-12-10). Pricing and business opportunities go to the business role (docs/todo/business-manager.md).
+- 2026-12-10: the ring helper (`core/ring.js`) is in before 1.0, and PR #604 (Orbit and radial menu on it, task 034, issue #523) is the freeze exception. Marcos, 2026-12-10: "ring helper yes". Merged as f337771 on the Chrome PASS and the 72-test orbit spec, both on 3d6bd16. The `after 1.0` label is removed from #523.
+- 2026-12-10: Graph is dropped, not postponed (Marcos, 2026-12-10: "get rid of it"). The React Graph, its canvas Chart and its CSS are deleted (task 064). PR #301 keeps only the AnimPlayer case. Ideas for later go to docs/wishlist-components.md, which is not the pipeline.
+- 2026-12-09: what "1.0" and "unfreeze" mean (Marcos, in the project chat, 2026-12-09: "also 1.0 or unfreeze, what it means it the starting point of a released product. that is why i call it 1.0"): the unfreeze and 1.0 are the same moment, the start of a released product. Before it the theme is in release candidates (`v1.0.0-rc.N`) and the freeze holds (section 3). At the 1.0.0 tag the freeze ends and new work resumes. Section 3's "until 1.0 is released" means this tag.
+- 2026-12-09: where live WordPress sites are hosted (Marcos, in the project chat): a VPS with the `wp` Docker stack behind Cloudflare, on Kamatera, "for now". Setup in docs/devops/server-setup-and-new-site.md. Hosting is not a rule, and the choice can change.
+- 2026-12-08: the four internal helpers (`core`, `designs`, `hoc`, `pause-offscreen`) leave the public component list on the cases page (Marcos, in his own message, relayed 2026-12-08): they are helpers, not components. Task 035 and the allowlist in `markup/coverage-gaps.json` follow this ruling.
+- 2026-12-08: the WordPress Playground demo (`docs/todo/after-1-0-wp-playground-demo.md`, PR #602): not part of marccent-theme. It is a plugin for one specific site. Its todo is removed from the theme docs; marccent-blocks issue #19 stays open unless Marcos says otherwise.
+- 2026-12-08: Chrome gate not met for PRs #300, #374, #375 and #384 (tasks 001, 009, 010 and 013): they merged without a recorded Chrome PASS, and Marcos does not remember one.
+- 2026-12-01: a parent's children in `markup/cases.json` (Orbit `items`, Timeline `events`, Dock `items`, Radial menu
+  `items`, Tab bar `tabs`, Accordion `items`, Step bar `steps`) and the settings key `content` (#193): both stay, for
+  different things. The case's list is the input the markup generator passes to the component, and `reference.json` is
+  rendered from it. `content` is the WordPress form (a Loop of children, or HTML). No change to the cases, settings,
+  adapters or reference. Revisit when task 021 removes the React generator (`scripts/markup.mjs`). Closes #193 as intended.
 - 2026-11-28: React in marccent-theme (Marcos, #221): the theme is vanilla JS only, no React in it. Adapters and sites may use React. Written as section 4, rule 11 (checked by task 021).
 - 2026-11-28: the `host` field in markup/outputs.json (Marcos, after Hub's question: does an output have a host or a platform?): remove it, since no script reads it and the output id already says wp, html or django. Done by task 008.
 - 2026-11-28: the terms (Marcos, after Hub's list). Each word means only this from now on:
@@ -401,6 +429,7 @@ test site working with every component). Ticked here as it's done; what's for af
 - 2026-11-29: fixing the bugs that task 006 (PR #183) finds, inside 006, is a one-time exception to the one-goal rule (WORKING.md rule 3). It is not a new rule. The PR body records it.
 - 2026-11-29: the APG pattern for `radialMenu` is the Menu Button, and for `tagInput` the Combobox (task 022). Their keyboard tests move out of task 006 into 022.
 - 2026-11-29: the plain-JS carousel (Swiper in `core/components.js`) stays in PR #183 (Marcos's call), and Swiper must load only on pages that have a carousel. It does not change task 017 or #221.
+- 2026-12-01: freeze exception (Marcos; confirmed by him on 2026-12-02), all in 1.0 before the unfreeze: (a) no new `layers` utility: `.stack` already puts every child in one cell (styles/layout.css:277-281), so #344 is superseded; (b) Orbit's smooth `period` setting (#270: a continuous turn, ported from Spins); (c) OrbitClock, SolarSystem and Atom become patterns of stacked Orbits on `period`, with their components and Spins removed. Not in this exception, after 1.0: nesting (a carried-content slot for moons, #341), moons (#352), egg (#353), parallax children (#354), wrapped libraries (#357).
 
 ### The order (the unfreeze plan, 2026-11-10)
 
@@ -433,7 +462,7 @@ belongs to a later step waits, and Claude says so when it's asked for early.
   and `minimumRowHeight`, Card's `padding`, Code's `language`, `maximum` on Rating, Stars, Tag input and Toast (and
   `toastSI.mount`), Scenery's `minimumHeight`; the cases' fields with them, settings.json's `prop` gone (conformance
   fails on one).
-- [x] **Countdown, Parallax and Stars** stay (Marcos, 2026-11-10): each has its settings entry and markup case. Stars
+- [x] **Countdown and Stars** stay (Marcos, 2026-11-10): each has its settings entry and markup case. Parallax was removed by Marcos on 2026-12-16 (task 173; see the 2026-12-16 line in section 9). Stars
   is a score to read; stars that lead somewhere are Rating's, after 1.0 (T-039).
 - [x] **Sites:** one list of every site and its stage ([SITES.md](SITES.md), 2026-11-09).
 - [x] **Kits:** decided 2026-11-10: the list is [KITS.md](KITS.md), each kit a folder in marccent-kits, a Marccent
@@ -485,3 +514,4 @@ belongs to a later step waits, and Claude says so when it's asked for early.
 **6. Release**
 - [ ] marccent-theme 1.0.0, and the wp adapters (Marccent Blocks, Marccent Content, marccent-wp) on it. The freeze
   ends.
+- 2026-12-16: Parallax (the plain-JS component `data-component="parallax"`) is removed, by Marcos's card choice (typed through the coordinator). It supersedes the 2026-11-10 line that kept Parallax. Task 173 (issue #1031) removes it. Scenery was already removed (PR #920, commit 44cf113). The divider's parallax scroll mode (`data-scroll="parallax"`) is not the component and stays.

@@ -1,12 +1,12 @@
 'use client';
-import { useState, Children, cloneElement } from 'react';
+import { Children, cloneElement } from 'react';
 import { cx } from '../../lib/cx';
 import { Icon } from '../ui/icon';
 
 /*
- * Layout widgets: honeycombs (HexGrid with HexFlip children: a team wall), a timeline and StatCard. No CSS of
+ * Layout widgets: honeycombs (HexGrid with HexFlip children: a team wall), and a timeline. No CSS of
  * their own: the theme's classes (grid, stack, shape, color: bg-primary-tint, glass-dark), and inline styles for what
- * only the component knows (positions, sizes, turns).
+ * only the component knows (positions, sizes). The flip is CSS (styles/hovers.css, HEX FLIP), so it works without JS.
  */
 
 /**
@@ -42,19 +42,12 @@ const HexGrid = ({ perRow = 5, at, gap = .94, className, style, children, 'data-
  * @param {string} [frontClass='bg-gradient'] @param {string} [backClass='bg-primary-darker'] - Their colors.
  * @param {string} [label] - Its name for screen readers (a person's name and role): what both faces say, read once.
  */
-const HexFlip = ({ front, back, frontClass = 'bg-gradient', backClass = 'bg-primary-darker', label }) => {
-  const [ flipped, setFlipped ] = useState(false);
-  const face = { backfaceVisibility: 'hidden', gridArea: '1 / 1' };
-  return (
-    <div data-component="hex-flip" className="grid" tabIndex={0} aria-label={label} onMouseEnter={() => setFlipped(true)} onMouseLeave={() => setFlipped(false)}
-      onFocus={() => setFlipped(true)} onBlur={() => setFlipped(false)}
-      style={{ transformStyle: 'preserve-3d', transform: `perspective(40rem) rotateY(${flipped ? 180 : 0}deg)`,
-        transition: 'transform var(--duration-slow) ease-in-out', cursor: 'pointer' }}>
-      <div className={cx('shape-hexagon col-center text-center', frontClass)} style={face}>{front}</div>
-      <div className={cx('shape-hexagon col-center text-center pad-x-sm', backClass)} style={{ ...face, transform: 'rotateY(180deg)' }}>{back}</div>
-    </div>
-  );
-}
+const HexFlip = ({ front, back, frontClass = 'bg-gradient', backClass = 'bg-primary-darker', label }) => (
+  <div data-component="hex-flip" className="grid hover-flip-x" tabIndex={0} aria-label={label}>
+    <div className={cx('shape-hexagon col-center text-center', frontClass)}>{front}</div>
+    <div className={cx('shape-hexagon col-center text-center pad-x-sm', backClass)}>{back}</div>
+  </div>
+);
 
 /**
  * Timeline: events down a gradient line, each marked by a hexagon with its icon and told in a card that points at it.
@@ -95,43 +88,4 @@ const TimelineItem = ({ date, title, text, icon = 'circle', first = false, last 
   </li>
 );
 
-/**
- * StatCard: a number that matters, with an icon in a ring (70% of its width) and a label, all centered. No box of its
- * own (T-033): it goes inside a Card, which gives it the background, corners, padding and hover; a group of Cards in a
- * .bg-gradient-run grid (colors.css) runs one gradient through them all. Its content is in the page's text color
- * (--body-color: light in dark mode, dark in light mode), so it reads on the mode's shades of the gradient.
- * @param {Object} props
- * @param {string} props.icon @param {React.ReactNode} [props.value] - The big line (a number, or a name).
- * @param {string} [props.label] - Small, under it.
- * @param {boolean} [props.accent] - The ring and icon in the theme gradient (for cards on a plain surface, where
- *   the gradient is the accent instead of the background).
- * @param {number} [props.fill] - 0..100: how far the light ring round the icon fills (a progress ring); without it
- *   the ring is a plain outline.
- * @param {React.ReactNode} [props.text] - A line or two under the label.
- * @param {React.ReactNode} [props.children] - Actions (buttons), in a row at the bottom.
- * @param {string} [props.className]
- * @param {string} [props.name] - Which card this is (data-name), when there are several: "humidity".
- */
-const StatCard = ({ icon, value, label, accent, fill, text, children, className, name }) => (
-  <div data-component="stat-card" data-name={name} className={cx('cq grid cols-1 gap-lg text-center', className)}
-    style={{ minHeight: '7rem', color: 'var(--body-color)', gridTemplateRows: '1fr auto' }}>
-    {/* Two rows: the content, then the actions pinned to the bottom, so buttons line up across a row of cards. */}
-    <div className="grid cols-1 gap-lg justify-center content-start">
-      {/* The icon inside a ring (.shape-ring), 70% of the card's width (at most 12rem on wide cards): a faint full
-          circle, and over it the filled part, if any. The ring is a container (.cq), so the icon scales with it. */}
-      <div className="stack cq" style={{ width: 'min(70%, 12rem)', aspectRatio: 1, placeItems: 'center' }}>
-        <div className="shape-ring w-100" style={{ '--ring-hole': '85%', background: accent ? 'linear-gradient(135deg, var(--primary), var(--secondary))' : 'color-mix(in srgb, currentColor 25%, transparent)' }} />
-        {fill != null && <div className="shape-ring w-100" style={{ '--ring-hole': '85%', background: `conic-gradient(currentColor ${fill}%, transparent 0)` }} />}
-        <Icon name={icon} className={accent ? 'text-gradient' : undefined} style={{ fontSize: '31cqi', '--icon-size': '1.2em' }} />
-      </div>
-      <div className="grid cols-1 gap-0 w-100">
-        {value != null && <strong className="display-sm">{value}</strong>}
-        {label && <small className="text-truncate opacity-75">{label}</small>}
-      </div>
-      {text && <div className="opacity-75">{text}</div>}
-    </div>
-    {children && <div className="row-wrap gap-sm w-100">{children}</div>}
-  </div>
-);
-
-export { HexGrid, HexFlip, Timeline, TimelineItem, StatCard };
+export { HexGrid, HexFlip, Timeline, TimelineItem };
