@@ -240,6 +240,9 @@ changed deliberately, here first.
     5. **Checked:** none by a script yet. Each component gets one audit task (`docs/tasks/templates/native-audit.md`) that lists
        the native feature for each JS piece and the JS still needed. Until a script checks this, the audit results are the
        check, and Hub reads them before a component's change merges.
+    6. **The reference is MDN** (Marcos, 2026-12-16). For what the platform offers (elements, attributes, APIs, their support),
+       the source is the MDN Web docs, https://developer.mozilla.org/en-US/docs/Web, read at the time of the question, not from
+       memory. Each audit names the MDN page it used.
     A component's kind does not change (rule 5): Modal is still a component, its markup is `<dialog>`.
 
 ## 5. Settings: one standard everywhere

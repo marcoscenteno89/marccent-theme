@@ -310,6 +310,8 @@ No release is made with React attached to the theme. Every React file (under `co
 ## Native HTML first (Marcos, 2026-12-16)
 Every component uses the browser's own element, attribute or API first, and adds JS only for what the browser cannot do. The rule and its examples are `PRODUCT-LINE.md` section 4, rule 13. When a task, PR or review adds JS that a native feature could replace, Hub says so and checks the component's audit in `docs/audits/native-first/` before the change merges. The audits are listed in `docs/audits/native-first/README.md`, one task each, Form first.
 
+**Where the facts come from (Marcos, 2026-12-16):** for any question about components, JS, HTML or CSS, the source is the MDN Web docs, https://developer.mozilla.org/en-US/docs/Web. Look it up each time; do not answer from memory. Start at the index page, then open the page for the element, attribute or API in question, and write its exact URL in the audit file (`MDN page checked:`). An answer that cites no MDN page is not a fact for this project.
+
 ## Decision register (Marcos, 2026-12-13)
 Every decision Marcos makes gets one line in `docs/DECISIONS-OPEN.md` and one ticket with the `decision` label, in the same round. The line states the decision, its date, the ticket or PR that carries it, and its status checked on master (executed or open). Update the line in the PR that executes it.
 

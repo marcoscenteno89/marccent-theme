@@ -28,7 +28,7 @@ Read (do not change):
 If a file listed here does not exist on master, write that in the audit under "Searched" and continue.
 
 ## Exact steps
-1. `git pull` on master. Read `docs/PRODUCT-LINE.md` section 4, rule 13, and `docs/audits/native-first/README.md`.
+1. `git pull` on master. Read `docs/PRODUCT-LINE.md` section 4, rule 13, and `docs/audits/native-first/README.md`. Look up Form on MDN first: https://developer.mozilla.org/en-US/docs/Web (the `form` and `input` elements, and the Constraint validation guide). Write the URL you used on the first line of the audit file as `MDN page checked:`.
 2. Run and paste the output under "Searched" in the audit file:
    `grep -n "addEventListener\|setTimeout\|setInterval\|function \|=>\|validity\|checkValidity\|setCustomValidity\|preventDefault\|FormData\|fetch(" components/ui/form.js components/ui/field.js core/forms.js core/file-drop.js core/tag-input.js`
 3. For every hit that is JS behavior (a handler, a validation rule, a submit, a step change), write one table row. For each row decide `Native?` as `yes`, `partly` or `no`. Name the native feature exactly.

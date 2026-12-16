@@ -30,6 +30,7 @@ This task writes an audit. It changes no code. The changes come later, as their 
 
 ## Exact steps
 1. Run `git pull` on master. Read `docs/PRODUCT-LINE.md` section 4, rule 13, and `docs/audits/native-first/README.md`.
+1a. Look up the native feature on MDN (https://developer.mozilla.org/en-US/docs/Web, from the index). Write its URL on the line `MDN page checked:` at the top of the audit file.
 2. List every function, event handler and timer in the component's JS. Run `grep -n "addEventListener\|setTimeout\|setInterval\|function \|=>" <JS files>` and paste the output into the audit file under "Searched".
 3. For each item from step 2, write one row in the table of the audit file (template below). Decide `Native?` as one of: `yes` (native does it fully), `partly` (native does part, JS does the rest), `no` (native cannot do it). For `yes` or `partly`, name the native feature exactly (element, attribute or API name).
 4. For each native feature named in step 3, check `docs/SUPPORT-MATRIX.md`. If the feature is not in that file, or its support is not listed there, write `support: unclear` in the row and do not decide it. The row goes to Marcos.
@@ -42,7 +43,7 @@ This task writes an audit. It changes no code. The changes come later, as their 
 
 ```
 # Native-HTML audit: <Component name>
-Task: NNN. Head: <full sha>. Date: <YYYY-MM-DD>.
+Task: NNN. MDN page checked: <exact URL>. Head: <full sha>. Date: <YYYY-MM-DD>.
 
 ## Searched
 <the grep output from step 2>
