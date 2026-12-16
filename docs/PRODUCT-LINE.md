@@ -128,7 +128,8 @@ changed deliberately, here first.
       CodeTabs: its editors are one value).
    2. It needs markup a layout of other things can't write (a dialog's, tabs' or disclosure's structure for screen
       readers, SVG, canvas; markup that depends on an item's place among the others) → a **component** (Accordion,
-      Divider, Animation, Timeline: its line runs through every row, trimmed at the first and the last).
+      Divider, Animation, Timeline: its line runs through every row, trimmed at the first and the last). Where a native
+      element writes that structure (`<dialog>`, `<details>`), it is used (rule 13); the component stays a component.
    3. It's one box that holds whatever content is put in it, its settings only classes (layout, spacing, background,
       alignment) → a **container** (Section, Grid, Card). One block or tag in every output; Section's dividers and
       background image are settings of that one box.
@@ -210,6 +211,36 @@ changed deliberately, here first.
     family: its own stylesheet or section, its class prefix (as `hover-`), its list in the `choices` of the
     settings that offer it (`markup/settings.json`, as Card's `hover`) and a line here; it isn't a component unless
     rule 5 says so.
+13. **Native first: the browser does it before our JS does** (Marcos, 2026-12-16). Each component is a mix of two parts: the
+    browser's own element, attribute or API, and our JS. The browser's part comes first, and JS is added only for what the
+    browser cannot do. Native HTML cannot do custom or dynamic behavior, so the mix is the design. Where native HTML has no
+    feature, JS adds it on top: the component gets more functionality for less code than JS written from nothing.
+    1. **Before writing any JS, find the native way.** Check the examples in 13.4. If a native element, attribute or browser
+       API does the job, the component's markup uses it.
+    2. **JS is only for what native cannot do:** custom messages, fields that are added or removed while the page runs,
+       checks that ask a server, positions the browser cannot compute, behavior that needs its own timing. The top of the
+       component's JS file says in one line what the JS is for (`JS for: custom error messages and the server check of a
+       coupon`). If nothing is left, the component has no JS, as Accordion has none (`<details>`).
+    3. **Browser support first.** A native feature is used only when every browser in [SUPPORT-MATRIX.md](SUPPORT-MATRIX.md)
+       has it, or when the component still works without it. If a feature is not in that list, or its support is unclear,
+       the component's audit says so and the question goes to Marcos (section 9). Nobody decides it alone.
+    4. **Examples** (a start, not the whole list):
+       - **Form:** validation uses the native attributes `required`, `type` (email, tel, url, number), `pattern`, `min`,
+         `max`, `minlength`, `maxlength`, and `autocomplete` and `inputmode` (which keyboard a phone shows). The browser checks
+         them on submit, and `:user-invalid` styles a field after the user has touched it. JS only for: its own messages
+         (`setCustomValidity`), fields that are added or removed, and checks that ask a server.
+       - **Modal:** the native `<dialog>` element, opened with `showModal()`. The browser gives focus, Escape to close and the
+         inert page behind it. JS only for: wiring an opener the attribute cannot reach, and what happens after close.
+       - **Accordion:** `<details>` and `<summary>`, no JS (Marcos, 2026-12-06).
+       - **Popover, Tooltip, a Menu's panel:** the `popover` attribute and `popovertarget` on the button. The browser opens,
+         closes and dismisses it on an outside click. JS only for placement the browser cannot compute.
+       - **Dates:** `<time datetime="ISO">` (2026-12-10 decision, section 9).
+       - **Phone, email:** `<a href="tel:…">` and `<a href="mailto:…">`, not a click handler.
+       - **Input type:** `inputmode` and the input's `type` for numbers, phones and emails, not a JS keyboard.
+    5. **Checked:** none by a script yet. Each component gets one audit task (`docs/tasks/templates/native-audit.md`) that lists
+       the native feature for each JS piece and the JS still needed. Until a script checks this, the audit results are the
+       check, and Hub reads them before a component's change merges.
+    A component's kind does not change (rule 5): Modal is still a component, its markup is `<dialog>`.
 
 ## 5. Settings: one standard everywhere
 
@@ -339,6 +370,7 @@ Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`
 everywhere becomes a rule above and its line goes.
 
 - 2026-12-16: the generic value helper (`data-component="format"`, core/format.js: a time in the visitor's zone and relative time, nothing else) is built now, before 1.0, as a freeze exception (Marcos, decision card, 2026-12-16: "Now, with a freeze exception"). The writer builds every other value in the HTML (phone, email, fixed date, duration, price text; spec `docs/specs/value-formatting.md`). Task 179 (Code) builds the helper. Contact's and DateTime's removal waits for it and for the writer rule, and runs the removal process.
+- 2026-12-16: native HTML first for every component (Marcos, in the project thread, 2026-12-16: "take full advantage of what html and js have to offer"; "why use js manual validation when html has great validation"). He thinks the rule was lost. The search found no written general rule, only per-component rulings: Accordion as native details (2026-12-06), Rating's native radios and Field's native inputs (VANILLA-MIGRATION rule 3). The general rule is section 4, rule 13, and AGENTS.md. Marcos chose the rule as written and added (2026-12-16, typed on the decision card): "using html first and add in js if that is missing adds more functionality with less work", now in rule 13's first paragraph. Audits go one component at a time, Form first (task 178). The rule text needs Marcos's OK on a decision card before this PR merges.
 - 2026-12-14: Orbit React code (components/visuals/effects.js, Orbit and OrbitItem) and every other React file: removing React goes before 1.0, so no release carries React (Marcos, decision card "Decision card on Orbit", typed 2026-12-14). Marcos released Orbit from his hold; its port is task 138 (marccent-theme). effects.js stays until task 138 merges.
 - 2026-12-13: Gauge speedometer settings (minimum, sweep angle, start angle, needle animation) before 1.0: a freeze exception (Marcos, card "Before 1.0, now"). Task 135 builds them; the needle animation goes in styles/base/animations.css (rule on animations, 2026-12-11). Gauge stays one component with face "speedometer".
 - 2026-12-11: the scene (`docs/specs/scene.md`, issue #819) and the Orbit content slot (#341's design without its nesting special case, #820) are in 1.0 before the unfreeze: a freeze exception. Marcos, typed in the project chat: "canvas comes after 1.0 i changed my mind, work on it now" and "it goes before 1.0". This replaces the 2026-12-01 line that put nesting (#341) and moons (#352) after 1.0. Also in this scope: the Scenery component and scenery-paths removed (task 104, #822), and the clock, solar system and atom built on the scene (task 105, #823). Still after 1.0: egg (#353), parallax children (#354), wrapped libraries (#357). #191 is not decided.

@@ -2,9 +2,9 @@
 Status: open
 Repo: marccent-theme
 Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this file merges)
-Branch base: master (this PR stacks on PR #1063, which adds docs/specs/value-formatting.md; merge #1063 first)
+Branch base: master
 Give to: Code in marccent-theme
-Blocked by: #1063 (the spec file must be on master)
+Blocked by: none (#1063 merged, the spec is on master)
 Needs Marcos: none
 Refs #221
 
