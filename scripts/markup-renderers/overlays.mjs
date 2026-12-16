@@ -1,6 +1,6 @@
 /*
  * Overlay, menu and navigation renderers for scripts/markup.mjs: the HTML the React components (components/ui/menu.js,
- * modal.js, accordion.js (removed by task 141), popover.js, alert.js, toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
+ * modal.js, accordion.js (removed by task 141), popover.js, alert.js (removed by task 142), toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
  * server, as plain strings, with the post-processing markup.mjs applies: ids are id-1, id-2… in order, the popover
  * target is the popovertarget attribute. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
@@ -79,7 +79,8 @@ const menu = (f) => {
   const layout = f.layout || undefined;
   if (!f.fold) return menuNav({ items: f.items, label: f.label, iconOnly: f.iconOnly, layout });
   const id = 'id-1';
-  const nav = menuNav({ items: f.items, label: f.label, iconOnly: f.iconOnly, layout, className: 'menu-fold' });
+  // The fold's nav gets its own name ("Main menu"), not the plain nav's: two navs named "Main" on one page fail axe's landmark-unique (#1014).
+  const nav = menuNav({ items: f.items, label: `${f.label} menu`, iconOnly: f.iconOnly, layout, className: 'menu-fold' });
   return '<div class="toggle-fold">'
     + `<button type="button" class="btn menu-fold-toggle" data-component="toggle-button" data-icon="bars" data-active-icon="xmark" aria-expanded="false" aria-controls="${id}" aria-label="${esc(`${f.label} menu`)}" id="${id}-toggle" popovertarget="${id}">`
     + `${icon('bars', { className: 'btn-icon' })}</button>`
@@ -172,10 +173,11 @@ const popover = (f) => {
     + `class="float bg border round shadow pad-sm">${f.content}</div>`;
 };
 
-// --- Alert (components/ui/alert.js) -----------------------------------------------------------------------------------
+// --- Alert (components/ui/alert.js, removed by task 142) -----------------------------------------------------------------------------------
 
-// Alert: a box in its tone's fill; role alert for danger, status for the rest.
+// Alert: a box in its tone's fill; role alert for danger, status for the rest. active false renders nothing (as the component does).
 const alert = (f) => {
+  if (f.active === false) return '';
   const tone = f.tone ?? 'primary';
   const role = tone === 'danger' ? 'alert' : 'status';
   const variant = f.variant ? ` variant-${esc(f.variant)}` : '';
