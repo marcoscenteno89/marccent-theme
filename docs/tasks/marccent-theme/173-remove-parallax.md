@@ -19,11 +19,12 @@ Before deleting, list every use. Hits on master at 2026-12-16 (`git grep -n -i p
 
 | File | Lines | Action |
 |---|---|---|
-| core/parallax.js | whole file | delete with `git rm` (it also exports `reducedMotion`, re-exported from motion.js; no other importer) |
+| core/parallax.js | whole file | `git rm` (it also exports `reducedMotion`, which is re-exported from motion.js; no other importer) |
 | core/components.js | 27 (`import { watchParallax } from './parallax';`), 251 (comment), 252 (`define('parallax', ...)`) | delete all three lines |
-| core/motion.js | 2 (comment names "Orbit, Parallax") | reword the comment to "(Orbit)" only; no code change |
+| core/motion.js | 2 (comment names "Orbit, Parallax") | reword the comment to name Orbit only; no code change |
 | markup/settings.json | the "Parallax" entry (line 48) | delete the entry; keep the file valid JSON |
-| markup/cases.json | the `"parallax": [ block (line 1535) | do NOT edit by hand: run `npm run markup` after the removal |
+| markup/cases.json | the `"parallax": [` block (line 1363) | delete the block |
+| markup/reference.json | the `"parallax": [` block (line 1535) | do NOT edit by hand: run `npm run markup` after the removal |
 | scripts/markup-renderers/motion.mjs | line 4 (comment), lines 66 to 67 (the `parallax:` renderer) | delete the renderer line and its comment line |
 | scripts/markup-renderers/README.md | line 28 (list that names `parallax`) | remove the word |
 | styles/base/animations.css | lines 166 to 167 (`/* PARALLAX ... */` comment and `.parallax` rule) | delete both lines |
@@ -42,7 +43,7 @@ Docs that name it are updated by the docs PR, not here.
 ## Pass when
 - The orphan scan shows only the "What stays" files.
 - `npm test` and `npm run markup -- --check` pass.
-- The divider cases still render (their cases are in markup/dividers.json and the cases page).
+- The divider cases still render (their cases are in markup/dividers.json and on the cases page).
 
 ## Report to
 The PR body (heading `Removal scan`) and issue #1031.
