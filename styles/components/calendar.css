@@ -38,7 +38,7 @@
 .calendar-day[aria-selected="true"] { background: color-mix(in srgb, var(--primary) 22%, transparent); }
 .calendar-day[aria-current="date"], .calendar-cell[aria-current="date"] { border-color: var(--primary); color: var(--primary-ink); font-weight: 700; }
 :is(.calendar-day, .calendar-cell).is-end { background: var(--gradient); color: var(--gradient-text); }
-.calendar-day.is-outside:not(.is-end), .calendar-cell.is-outside { opacity: .6; }
+.calendar-day.is-outside:not(.is-end), .calendar-cell.is-outside { color: var(--muted-color); }
 .calendar-day:disabled { opacity: .25; text-decoration: line-through; cursor: not-allowed; }
 .calendar-day:focus-visible, .calendar-cell:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: 1px; }
 .calendar-dots { display: flex; gap: 2px; min-height: 5px; }
