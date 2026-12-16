@@ -12,7 +12,7 @@ import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
 import { watchContact } from './contact';
-import { toastSI } from './toasts';
+import { toastSI, setupToast } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
@@ -29,10 +29,14 @@ import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
 import { setupRadar } from './radar';
 import { setupDateTime } from './date-time';
+import { setupPagination } from './pagination';
 import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
 import { setupPrice } from './price';
 import { setupAnimPlayer } from './anim-player';
+import { setupPaletteSwatches } from './palette-swatches';
+import { setupDesignCards, setupDesignSelect } from './design-cards';
+import { setupMiniThemeEditor } from './theme-editor';
 import { setupPaletteCards } from './palette-cards';
 import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
@@ -115,6 +119,9 @@ define('toggle-panel', (panel) => {
 define('menu', (menu) => closeMenus(menu));
 
 // Tooltip and LinkPreview: the box (role="tooltip") and its trigger (aria-describedby naming it).
+// The toast: its stack and a "Show toast" button (core/toasts.js).
+define('toast', setupToast);
+
 define('tooltip', (tip) => {
   const trigger = document.querySelector(`[aria-describedby~="${CSS.escape(tip.id)}"]`);
   if (!trigger) return;
@@ -158,6 +165,12 @@ const dialog = (el) => all([
 ]);
 define('modal', dialog);
 
+// PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
+define('palette-swatches', setupPaletteSwatches);
+
+// The design styles: a card per style with a Use toggle (design-cards), and the style as a select in an expand button (design-select).
+define('design-cards', setupDesignCards);
+define('design-select', setupDesignSelect);
 // PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
 define('palette-cards', setupPaletteCards);
 // The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
@@ -165,10 +178,14 @@ define('rainbow-toggle', setupRainbowToggle);
 define('mode-toggle', setupModeToggle);
 define('glass-toggle', setupGlassToggle);
 define('theme-reset', setupThemeReset);
+
+// The mini theme editor's row (its one behaviour: the ring round the element it themes). The full editor has no setup:
+// its tiles are their own components.
+define('mini-theme-editor', setupMiniThemeEditor);
 define('drawer', dialog);
 
 /*
- * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
+ * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
@@ -230,27 +247,16 @@ define('clock', setupClock);
 define('counter', setupCounter);
 define('stopwatch', setupStopwatch);
 
-// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
-// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
-// AnimPlayer (visuals/animations.js): the picked animation on the stage (core/anim-player.js).
+// AnimPlayer (visuals/animations.js, removed by task 163): the picked animation on the stage (core/anim-player.js).
 define('anim-player', setupAnimPlayer);
-
-define('blur', (svg) => {
-  const blur = svg.querySelector('feGaussianBlur');
-  if (!blur) return;
-  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
-  const observer = new ResizeObserver(size);
-  observer.observe(svg.parentNode);
-  return () => observer.disconnect();
-});
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 
-// Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
+// Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
 define('gauge', setupGauge);
 define('radar', setupRadar);
-define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
+define('blur-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
 
 // DateTime (core/date-time.js): the text of a date, a time or a range from the markup's data attributes.
 define('date-time', setupDateTime);
@@ -392,6 +398,8 @@ define('step-bar', stepBar);
 define('radial-menu', radialMenu);
 define('data-table', dataTable);
 
+// Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
+define('pagination', setupPagination);
 // Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
 define('price', setupPrice);
 // TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
@@ -400,16 +408,15 @@ define('tag-input', tagInput);
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
  * Google's embed without a key. data-key (or the page's window.marccentMapsKey), data-latitude, data-longitude, data-zoom;
- * data-marker for a pin on the center (data-title, data-link: a Google Maps address its click opens); data-markers,
- * pins as JSON ([{ "lat", "long", "title", "link" }]), clustered unless data-cluster="false", the map fitting them
- * unless data-fit="false"; data-embed for the fallback. What's in the box until then (a no-script link) stays when
- * nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
+ * data-rows: the places as JSON, one pin each ([{ "latitude", "longitude", "title", "link" }], a field group's rows),
+ * clustered unless data-cluster="false", the map fitting them unless data-fit="false"; data-title and data-embed for the
+ * fallback. What's in the box until then (a no-script link) stays when nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
  */
-// data-markers: the pins, or none when it isn't a JSON list.
-const places = (json) => {
+// data-rows: the places, or none when it isn't a JSON list (core/maps.js skips a row without a latitude and longitude).
+const rows = (json) => {
   try {
     const list = JSON.parse(json ?? '[]');
-    return Array.isArray(list) ? list.filter((p) => Number.isFinite(Number(p?.lat)) && Number.isFinite(Number(p?.long))) : [];
+    return Array.isArray(list) ? list : [];
   } catch {
     return [];
   }
@@ -422,8 +429,8 @@ define('map', (box) => {
     stopWatching();
     stopWatching = null;
     map = await drawMap(box, {
-      key: d.key || undefined, center: { lat: Number(d.latitude), long: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
-      marker: 'marker' in d ? { title: d.title, link: d.link } : undefined, markers: places(d.markers),
+      key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
+      rows: rows(d.rows),
       cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
     });
   }, '400px');

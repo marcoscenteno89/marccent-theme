@@ -11,20 +11,21 @@ This index says which task removes each React file that had no task, so nothing 
 | Alert | components/ui/alert.js | task 142 |
 | Board | components/ui/board.js | task 143 (decision first) |
 | Button, ButtonIcon | components/ui/button.js | task 021 (and 046 for lib helpers) |
-| Icon | components/ui/icon.js | task 144 |
+| Icon | components/ui/icon.js | task 144 (blocked by 021, 146, 164, 149, 166) |
+| Contact | components/ui/contact.js | task 166 (twin on master: core/contact.js) |
 | Loading | components/ui/loading.js | task 145 |
 | Rating, Stars | components/ui/rating.js | task 146 |
 | Marquee | components/widgets/marquee.js | task 147 |
 | CardFan | components/widgets/card-fan.js | task 148 |
-| HexGrid, HexFlip, Timeline, TimelineItem | components/widgets/layout.js | task 149 (layout.js itself: 150) |
-| Card, Grid | components/widgets/layout.js, board.js, section.js | task 150 |
+| HexGrid, HexFlip, Timeline, TimelineItem | components/widgets/layout.js | task 149 (then task 150 deletes the empty file) |
+| Card, Grid | components/widgets/layout.js (exports already gone on master); section.js deleted in #973 | task 150 (file deletion only) |
 | Dock, DockItem | components/widgets/nav.js | task 151, then task 131 |
 | Pagination | components/ui/pagination.js | task 152 (after PR #620) |
 | DateTime | components/ui/date-time.js | task 152 (after PR #641) |
 | Goo | components/ui/goo.js | task 152 (decision) |
 | LinkPreview | components/ui/popover.js | task 153 |
 | Compare, TagInput | components/ui/compare.js, tag-input.js | tasks 139 (PR #948) and 028 |
-| Toast | components/ui/toast.js | task 043 |
+| Toast | components/ui/toast.js | task 164 (task 043 adds the cases first) |
 | MiniThemeEditor | components/theme/mini-editor.js | task 098 (blocked) |
 | Stars (Rating file) | components/ui/rating.js | task 146 |
 | Animation | components/visuals/animations.js | task 019 |

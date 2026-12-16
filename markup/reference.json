@@ -399,7 +399,7 @@
           }
         ]
       },
-      "html": "<div class=\"toggle-fold\"><button type=\"button\" class=\"btn menu-fold-toggle\" data-component=\"toggle-button\" data-icon=\"bars\" data-active-icon=\"xmark\" aria-expanded=\"false\" aria-controls=\"id-1\" aria-label=\"Main menu\" id=\"id-1-toggle\" popovertarget=\"id-1\"><i data-component=\"icon\" class=\"fa-solid fa-bars btn-icon\" aria-hidden=\"true\"></i></button><div id=\"id-1\" data-component=\"toggle-panel\" popover=\"auto\" role=\"group\" aria-label=\"Main menu\" class=\"toggle-panel bg border round shadow pad-sm\"><nav data-component=\"menu\" class=\"menu grid gap-sm auto-cols menu-fold\" aria-label=\"Main\"><a data-component=\"menu-link\" href=\"/services/\" class=\"menu-link\"><span class=\"text-truncate\">Services</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">About</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/about/team/\" class=\"menu-link\"><span class=\"text-truncate\">Team</span></a></div></details><a data-component=\"menu-link\" href=\"/contact/\" class=\"menu-link\"><span class=\"text-truncate\">Contact</span></a></nav></div></div>"
+      "html": "<div class=\"toggle-fold\"><button type=\"button\" class=\"btn menu-fold-toggle\" data-component=\"toggle-button\" data-icon=\"bars\" data-active-icon=\"xmark\" aria-expanded=\"false\" aria-controls=\"id-1\" aria-label=\"Main menu\" id=\"id-1-toggle\" popovertarget=\"id-1\"><i data-component=\"icon\" class=\"fa-solid fa-bars btn-icon\" aria-hidden=\"true\"></i></button><div id=\"id-1\" data-component=\"toggle-panel\" popover=\"auto\" role=\"group\" aria-label=\"Main menu\" class=\"toggle-panel bg border round shadow pad-sm\"><nav data-component=\"menu\" class=\"menu grid gap-sm auto-cols menu-fold\" aria-label=\"Main menu\"><a data-component=\"menu-link\" href=\"/services/\" class=\"menu-link\"><span class=\"text-truncate\">Services</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">About</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/about/team/\" class=\"menu-link\"><span class=\"text-truncate\">Team</span></a></div></details><a data-component=\"menu-link\" href=\"/contact/\" class=\"menu-link\"><span class=\"text-truncate\">Contact</span></a></nav></div></div>"
     },
     {
       "case": "a mega dropdown: two columns of icon, name and a line",
@@ -586,6 +586,16 @@
       "html": "<div data-component=\"accordion\" class=\"accordion grid cols-1 gap-0 divide border round\"><details data-component=\"accordion-item\" name=\"id-1\" open=\"\"><summary class=\"header pad-sm caret hover-muted focus-inset\">What is it?</summary><div class=\"pad-sm border-top\"><p>Inside</p></div></details><details data-component=\"accordion-item\" name=\"id-1\"><summary class=\"header pad-sm caret hover-muted focus-inset\">Q&amp;A &lt;here&gt;</summary><div class=\"pad-sm border-top\"><p>Inside</p></div></details></div>"
     }
   ],
+  "toast": [
+    {
+      "case": "the stack with a Show toast button",
+      "fields": {
+        "title": "Marccent",
+        "maximum": 5
+      },
+      "html": "<div data-component=\"toast\" data-title=\"Marccent\" data-maximum=\"5\" class=\"grid gap-sm\"><button type=\"button\" class=\"btn primary\" data-component=\"button\" data-name=\"show-toast\" data-message=\"Saved\" data-tone=\"success\"><span class=\"btn-text\">Show toast</span></button></div>"
+    }
+  ],
   "tooltip": [
     {
       "case": "on top",
@@ -636,12 +646,18 @@
         "latitude": 43.49,
         "longitude": -112.034,
         "zoom": 12,
-        "marker": true,
         "title": "Our shop",
-        "link": "https://maps.google.com/?q=43.49,-112.034",
-        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed"
+        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed",
+        "rows": [
+          {
+            "latitude": 43.49,
+            "longitude": -112.034,
+            "title": "Our shop",
+            "link": "https://maps.google.com/?q=43.49,-112.034"
+          }
+        ]
       },
-      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"12\" data-marker=\"\" data-title=\"Our shop\" data-link=\"https://maps.google.com/?q=43.49,-112.034\" data-embed=\"https://www.google.com/maps?q=43.49,-112.034&amp;output=embed\"></div>"
+      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"12\" data-title=\"Our shop\" data-rows=\"[{&quot;latitude&quot;:43.49,&quot;longitude&quot;:-112.034,&quot;title&quot;:&quot;Our shop&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=43.49,-112.034&quot;}]\" data-embed=\"https://www.google.com/maps?q=43.49,-112.034&amp;output=embed\"></div>"
     },
     {
       "case": "no key: the embed only",
@@ -650,9 +666,7 @@
         "latitude": 40.7128,
         "longitude": -74.006,
         "zoom": 10,
-        "marker": false,
         "title": "New York",
-        "link": "",
         "embed": "https://www.google.com/maps?q=New+York&output=embed"
       },
       "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-latitude=\"40.7128\" data-longitude=\"-74.006\" data-zoom=\"10\" data-title=\"New York\" data-embed=\"https://www.google.com/maps?q=New+York&amp;output=embed\"></div>"
@@ -664,31 +678,29 @@
         "latitude": 43.49,
         "longitude": -112.034,
         "zoom": 8,
-        "marker": false,
         "title": "Our locations",
-        "link": "",
         "embed": "",
-        "markers": [
+        "rows": [
           {
-            "lat": 43.4917,
-            "long": -112.0339,
+            "latitude": 43.4917,
+            "longitude": -112.0339,
             "title": "Idaho Falls"
           },
           {
-            "lat": 43.6135,
-            "long": -116.2034,
+            "latitude": 43.6135,
+            "longitude": -116.2034,
             "title": "Boise",
             "link": "https://maps.google.com/?q=Boise"
           },
           {
-            "lat": 42.8713,
-            "long": -112.4455,
+            "latitude": 42.8713,
+            "longitude": -112.4455,
             "title": "Pocatello"
           }
         ],
         "cluster": true
       },
-      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"8\" data-title=\"Our locations\" data-markers=\"[{&quot;lat&quot;:43.4917,&quot;long&quot;:-112.0339,&quot;title&quot;:&quot;Idaho Falls&quot;},{&quot;lat&quot;:43.6135,&quot;long&quot;:-116.2034,&quot;title&quot;:&quot;Boise&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=Boise&quot;},{&quot;lat&quot;:42.8713,&quot;long&quot;:-112.4455,&quot;title&quot;:&quot;Pocatello&quot;}]\"></div>"
+      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"8\" data-title=\"Our locations\" data-rows=\"[{&quot;latitude&quot;:43.4917,&quot;longitude&quot;:-112.0339,&quot;title&quot;:&quot;Idaho Falls&quot;},{&quot;latitude&quot;:43.6135,&quot;longitude&quot;:-116.2034,&quot;title&quot;:&quot;Boise&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=Boise&quot;},{&quot;latitude&quot;:42.8713,&quot;longitude&quot;:-112.4455,&quot;title&quot;:&quot;Pocatello&quot;}]\"></div>"
     }
   ],
   "animation": [
@@ -711,16 +723,6 @@
         "classes": ""
       },
       "html": "<div data-component=\"animation\" data-name=\"fire\" data-frame-rate=\"24\" data-colors=\"#ff3d00, #ffb300\"></div>"
-    }
-  ],
-  "blur": [
-    {
-      "case": "a filter",
-      "fields": {
-        "id": "goo-filter",
-        "content": "<div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div>"
-      },
-      "html": "<div><svg data-component=\"blur\" class=\"d-none\"><defs><filter id=\"goo-filter\"><feGaussianBlur in=\"SourceGraphic\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" result=\"filter\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"filter\" operator=\"atop\"></feComposite></filter></defs></svg><div style=\"filter:url(#goo-filter)\"><div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div></div></div>"
     }
   ],
   "board": [
@@ -804,7 +806,7 @@
         "face": "flip",
         "format": "HH:mm:ss"
       },
-      "html": "<div data-component=\"clock\" data-face=\"flip\" data-format=\"HH:mm:ss\" class=\"clock-flip\" role=\"timer\" aria-label=\"Clock\"><div class=\"clock-flip-pair\"><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-1)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-2)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-2\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div><span class=\"clock-flip-colon\" aria-hidden=\"true\"><i></i><i></i></span><div class=\"clock-flip-pair\"><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-3)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-3\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-4)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-4\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div><span class=\"clock-flip-colon\" aria-hidden=\"true\"><i></i><i></i></span><div class=\"clock-flip-pair\"><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-5)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-5\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-6)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-6\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div></div>"
+      "html": "<div data-component=\"clock\" data-face=\"flip\" data-format=\"HH:mm:ss\" class=\"clock-flip\" role=\"timer\" aria-label=\"Clock\"><div class=\"clock-flip-pair\"><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-1)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-2)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-2\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div><span class=\"clock-flip-colon\" aria-hidden=\"true\"><i></i><i></i></span><div class=\"clock-flip-pair\"><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-3)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-3\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-4)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-4\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div><span class=\"clock-flip-colon\" aria-hidden=\"true\"><i></i><i></i></span><div class=\"clock-flip-pair\"><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-5)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-5\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-6)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-6\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div></div>"
     }
   ],
   "code": [
@@ -872,7 +874,7 @@
       "fields": {
         "from": 5
       },
-      "html": "<div data-component=\"goo-digit\" class=\"countdown\" style=\"filter:url(#gooid-1)\" data-name=\"countdown\" data-from=\"5\" role=\"timer\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
+      "html": "<div data-component=\"blur-digit\" class=\"countdown\" style=\"filter:url(#blurid-1)\" data-name=\"countdown\" data-from=\"5\" role=\"timer\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
     }
   ],
   "dataTable": [
@@ -1086,11 +1088,11 @@
       "html": "<form data-component=\"form\" class=\"grid gap-sm pairs\"><div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">Name</label><input id=\"id-1\" class=\"input\" required=\"\" name=\"name\"/></div><div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-2\">Email</label><input id=\"id-2\" class=\"input\" type=\"email\" required=\"\" name=\"email\"/></div><button type=\"submit\" class=\"btn primary\" aria-label=\"Send\" title=\"Send\" data-component=\"button\"><i data-component=\"icon\" class=\"fa-solid fa-paper-plane btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Send</span><span role=\"status\" class=\"visually-hidden\"></span></button></form>"
     }
   ],
-  "goo": [
+  "blur": [
     {
       "case": "the filter",
       "fields": {},
-      "html": "<svg data-component=\"goo\" aria-hidden=\"true\" width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"goo\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"10\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
+      "html": "<svg data-component=\"blur\" aria-hidden=\"true\" width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"blur\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"10\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
     }
   ],
   "hexFlip": [
@@ -1257,7 +1259,7 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div data-component=\"mini-theme-editor\" data-scope=\"site\" class=\"grid items-center gap-xs mini-theme-editor\" role=\"group\" aria-label=\"Site theme\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+      "html": "<div data-component=\"mini-theme-editor\" data-scope=\"site\" class=\"grid items-center gap-xs mini-theme-editor\" role=\"group\" aria-label=\"Site theme\"><div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"palette-swatches\" data-scope=\"site\" data-slider=\"true\" class=\"grid items-center gap-xs\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
     }
   ],
   "themeEditor": [
@@ -1266,7 +1268,25 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div data-component=\"theme-editor\" data-scope=\"site\" role=\"group\" aria-label=\"Site theme\" class=\"grid theme-editor dense\" style=\"--cols:6;--min:max(9rem, (60rem - 100%) * 999)\"><div class=\"bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 content-center\"><h2 class=\"h4\">Theme editor</h2><p class=\"fs-sm\">Pick a palette and a design style; every page changes with you. Saved in this browser.</p></div><div class=\"span-4 row-span-2\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"span-4 row-span-2\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Mode</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Glass</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center span-2\"><h3 class=\"h6 text-uppercase\">Start over</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
+      "html": "<div data-component=\"theme-editor\" data-scope=\"site\" role=\"group\" aria-label=\"Site theme\" class=\"grid theme-editor dense\" style=\"--cols:6;--min:max(9rem, (60rem - 100%) * 999)\"><div class=\"bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 content-center\"><h2 class=\"h4\">Theme editor</h2><p class=\"fs-sm\">Pick a palette and a design style; every page changes with you. Saved in this browser.</p></div><div class=\"span-4 row-span-2\"><div data-component=\"palette-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div><div class=\"span-4 row-span-2\"><div data-component=\"design-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Mode</h3><div data-component=\"mode-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Glass</h3><div data-component=\"glass-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center span-2\"><h3 class=\"h6 text-uppercase\">Start over</h3><div data-component=\"theme-reset\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div></div>"
+    }
+  ],
+  "designCards": [
+    {
+      "case": "the design styles",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div data-component=\"design-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+    }
+  ],
+  "designSelect": [
+    {
+      "case": "the design style, in a row",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "paletteCards": [
@@ -1285,7 +1305,7 @@
         "scope": "site",
         "slider": false
       },
-      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+      "html": "<div data-component=\"palette-swatches\" data-scope=\"site\" class=\"row-wrap gap-sm\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     },
     {
       "case": "the site's squares in a slider",
@@ -1293,7 +1313,7 @@
         "scope": "site",
         "slider": true
       },
-      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+      "html": "<div data-component=\"palette-swatches\" data-scope=\"site\" data-slider=\"true\" class=\"grid items-center gap-xs\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "toggles": [
@@ -1302,7 +1322,7 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div class=\"row-wrap gap-sm\"><div data-component=\"rainbow-toggle\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
+      "html": "<div class=\"row-wrap gap-sm\"><div data-component=\"rainbow-toggle\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
     }
   ],
   "orbit": [
@@ -1438,6 +1458,80 @@
         ]
       },
       "html": "<div data-component=\"orbit\" class=\"cq orbit\" style=\"rotate:30deg;scale:1 0.38\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary);scale:1 2.6315789473684212\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit;scale:1 2.6315789473684212\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit;scale:1 2.6315789473684212\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "a centre image and a wheel",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "center": "/media/after.webp",
+        "wheel": "/media/before.webp"
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><img src=\"/media/before.webp\" alt=\"\" class=\"w-100 h-100 orbit-wheel\" style=\"rotate:0deg\"><img src=\"/media/after.webp\" alt=\"\" class=\"orbit-center\"><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "a wheel turned 90 degrees more (offset)",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "wheel": "/media/before.webp",
+        "offset": 90
+      },
+      "html": "<div data-component=\"orbit\" data-wheel-offset=\"90\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><img src=\"/media/before.webp\" alt=\"\" class=\"w-100 h-100 orbit-wheel\" style=\"rotate:0deg\"><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "no hub: no title and text",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "hub": false
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
     }
   ],
   "parallax": [

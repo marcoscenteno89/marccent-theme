@@ -90,7 +90,7 @@ class CanvasBackground {
 /**
  * watchCanvases: a background on every animation element on the page now and later (navigation, sliders), rebuilt
  * when its name or colors change and removed when it leaves the page. React: CanvasScanner
- * (components/visuals/canvas-scanner.js).
+ * (components/visuals/canvas-scanner.js, removed by task 163).
  * @param {() => Object} getTheme - The theme to draw in (the Theme, lib/singleton.js), read as each one is built.
  * @returns {{ recolor: (theme: Object) => void, stop: () => void }} recolor: after a theme change. stop: removes them all.
  */

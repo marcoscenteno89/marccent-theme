@@ -112,7 +112,7 @@ lanes:
       - {rank: 4, issue: 370, status: open, note: "scroll-animation utility family"}
       - {rank: 5, issue: 369, status: open, note: "group the hovers"}
       - {rank: 6, issue: 357, status: open, note: "wrap JS libraries behind our settings"}
-      - {rank: 7, issue: 354, status: open, note: "Parallax child items"}
+      - {rank: 7, issue: 354, status: open, note: "Parallax child items: moot, Parallax removed 2026-12-16; proposed for closing"}
       - {rank: 8, issue: 353, status: open, note: "egg-shaped Orbit ring"}
       - {rank: 9, issue: 352, status: open, note: "moons on planets"}
       - {rank: 10, issue: 341, status: open, note: "Orbit takes child components"}

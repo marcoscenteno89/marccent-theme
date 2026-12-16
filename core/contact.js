@@ -1,5 +1,5 @@
 /*
- * Contact, in plain JS: the setup for data-component="contact" (components/ui/contact.js) on its server-rendered markup.
+ * Contact, in plain JS: the setup for data-component="contact" (components/ui/contact.js, removed by task 166) on its server-rendered markup.
  * The reference markup (markup/reference.json) has no kind or value attribute: the kind is the link's href scheme
  * (tel: or mailto:), and the value is what follows it. So the setup rewrites an <a>'s href to the same form the
  * component builds: tel: plus the digits (a leading + kept), mailto: plus the trimmed address. An <address> is left

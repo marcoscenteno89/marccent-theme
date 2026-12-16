@@ -19,11 +19,11 @@ const icon = (name, { style, className } = {}) => {
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
 };
 
-// Gooey digit (effects.js GooDigit): five bars in a .countdown, blurred together by its own filter (id gooid-N).
-let gooIds = 0;
-const gooDigit = (style) => {
-  const id = `gooid-${++gooIds}`;
-  return `<div data-component="goo-digit" class="countdown" style="${style}filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
+// Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N).
+let blurIds = 0;
+const blurDigit = (style) => {
+  const id = `blurid-${++blurIds}`;
+  return `<div data-component="blur-digit" class="countdown" style="${style}filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
     + `<svg class="countdown-filter" aria-hidden="true"><filter id="${id}"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>`
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>';
@@ -51,7 +51,7 @@ const clock = (f) => {
   if (face === 'flip') {
     const groups = format.split(':').map((g) => {
       const digits = [ g.slice(0, 1), g.slice(1, 2) ];
-      return `<div class="clock-flip-pair">${digits.map(() => gooDigit('--countdown-size:inherit;')).join('')}</div>`;
+      return `<div class="clock-flip-pair">${digits.map(() => blurDigit('--countdown-size:inherit;')).join('')}</div>`;
     });
     const colon = '<span class="clock-flip-colon" aria-hidden="true"><i></i><i></i></span>';
     return `<div data-component="clock" data-face="flip"${attr('data-format', format)} class="clock-flip" role="timer" aria-label="Clock">`
@@ -248,7 +248,7 @@ const price = (f) => {
   return `<span data-component="price" class="d-inline-grid auto-cols gap-x-sm items-end nums-tabular"><span class="visually-hidden">${esc(hidden)}</span>${was}${current}</span>`;
 };
 
-// Rating (components/widgets/rating.js): a row of radio stars, each labeled for a screen reader.
+// Rating (components/ui/rating.js, removed by task 146): a row of radio stars, each labeled for a screen reader.
 const rating = (f) => {
   const name = f.name ?? 'rating';
   const stars = Array.from({ length: f.maximum }, (_, i) => {
@@ -259,7 +259,7 @@ const rating = (f) => {
   return `<fieldset data-component="rating" class="rating d-inline-grid auto-cols gap-xs fs-lg"><legend class="visually-hidden">${esc(f.label)}</legend>${stars}</fieldset>`;
 };
 
-// Stars (components/widgets/stars.js): the value as a filled row over an empty one, the fill as wide as the value.
+// Stars (components/ui/rating.js, removed by task 146): the value as a filled row over an empty one, the fill as wide as the value.
 const stars = (f) => {
   const icons = Array.from({ length: f.maximum }, () => icon(f.icon ?? 'star')).join('');
   const pct = (f.value / f.maximum * 100);

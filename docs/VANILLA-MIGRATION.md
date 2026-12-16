@@ -116,14 +116,14 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/visuals/effects.js (Orbit) | 012 | |
 | components/ui/form.js, field.js, file-drop.js, toggle-button.js, rating.js | 014 | file-drop and toggle-button have a core twin. Rating is assigned here by Hub; check it. |
 | components/ui/counter.js, count-up.js, clock.js, blur.js, toast.js | 015 | count-up has a core twin |
-| components/ui/expand-button.js | 016 | accordion.js is not migrated (native details, Marcos 2026-12-06) |
+| components/ui/expand-button.js | 016 | accordion.js is not migrated (native details, Marcos 2026-12-06); the file is deleted in PR #990 |
 | components/widgets/nav.js, slider-pager.js | 016 | |
 | components/widgets/carousel.js, card-fan.js | 017 | carousel has a core twin |
 | components/visuals/scenery.js, ui/price.js, ui/typeset.js | 017 | typeset has a core twin |
 | components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js, editor.js, designs.js, mini-editor.js | 018 | |
 | components/visuals/canvas.js, canvas-scanner.js, animations.js | 019 | core/canvas-background.js exists: check |
 | components/pause-offscreen.js | 019 | core/offscreen.js exists: check |
-| components/visuals/effects.js (Countdown, Parallax) | 020 | |
+| components/visuals/effects.js (Countdown, Parallax) | 020 | Parallax removed by task 173 (2026-12-16); Countdown done |
 | components/ui/code.js, consent.js, modal.js, popover.js | 021 | core twin exists (define). Check and delete. |
 | components/widgets/divider.js, map.js, sidebar.js | 021 | core twin exists. Check and delete. |
 | lib/store.js, context.js, close-menus.js, scrolled.js, in-view.js, media.js, link.js, inverse-mode.js | 021 | shared helpers that import React. Rewrite as plain JS or delete with their last user. |
@@ -132,7 +132,7 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/widgets/layout.js | 029 | task 029 (2026-12-06), issue #265; also #201 (no case, no test file) |
 | components/ui/calendar.js | in flight | PR #469 (issue #434); no task file |
 | components/ui/compare.js | in flight | PR #440 (issue #262); no task file |
-| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06) |
+| components/ui/gauge.js, radar.js, code-tabs.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06). contact.js is task 166 (twin already on master) |
 
 ## Behavior tag (Marcos, 2026-12-06)
 
@@ -169,7 +169,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | theme/palette-cards.js | yes | yes | state and handlers |
 | theme/palette-swatches.js | yes | yes | state and handlers |
 | theme/toggles.js | yes | yes | state and handlers |
-| ui/accordion.js | none | none | native details and summary (Marcos, 2026-12-06: skip, no twin in 016) |
+| ui/accordion.js | none | none | deleted in PR #990: native details and summary (Marcos, 2026-12-06: skip, no twin in 016) |
 | ui/alert.js | none | none | static markup |
 | ui/blur.js | yes | none | core define('blur') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/board.js | none | none | list of markup, no state |
@@ -180,7 +180,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | ui/code.js | yes | none | core define('code') |
 | ui/compare.js | yes | none | core/compare.js |
 | ui/consent.js | yes | none | core define('consent') | Deleted in PR #934 (2026-12-14, task 125).
-| ui/contact.js | yes | yes | formats the tel or mailto value (replace) |
+| ui/contact.js | yes | yes | formats the tel or mailto value (replace). Done: twin `core/contact.js` on master; React file deleted by task 166 (PR #999) |
 | ui/count-up.js | yes | none | core define('count-up') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/counter.js | yes | none | core define('counter') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/data-table.js | yes | none | core/data-table.js | Deleted in PR #934 (2026-12-14, task 125).
@@ -228,7 +228,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030. Hub writes the tasks; Code does them in order.
+**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, date-time and pagination are in task 030. Contact is done (twin `core/contact.js`; React file deleted by task 166). Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 

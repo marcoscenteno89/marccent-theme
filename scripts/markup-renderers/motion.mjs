@@ -1,6 +1,6 @@
 /*
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
- * (components/widgets/carousel.js, slider-pager.js, card-fan.js, ui/board.js, ui/blur.js, ui/goo.js, ui/trace.js,
+ * (components/widgets/carousel.js, removed by task 164, slider-pager.js, ui/board.js, ui/trace.js,
  * effects.js Parallax) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
  * function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React, no components.
  */
@@ -35,14 +35,14 @@ const swiper = (slides, slideWidth) =>
   + '</div></div>';
 
 export const renderers = {
-  // Carousel (components/widgets/carousel.js): the slides in a Swiper, the pager below.
+  // Carousel (components/widgets/carousel.js, removed by task 164): the slides in a Swiper, the pager below.
   carousel: (f) => {
     const label = f.label ?? 'Carousel';
     return `<div data-component="carousel" class="grid cols-1 gap-sm">${swiper(f.slides, f.slideWidth ?? '17rem')}${sliderPager()}</div>`;
   },
   // The pager on its own, after a Swiper of 30rem slides (renderers in markup.mjs: usePager runs in a wrapper component).
   sliderPager: (f) => swiper(f.slides, '30rem') + sliderPager({ compact: !!f.compact }),
-  // CardFan (components/widgets/card-fan.js): the cards stacked, each in its .card-fan-item (--i) of the fan (--cards).
+  // CardFan (markup and CSS only, card-fan.css): the cards stacked, each in its .card-fan-item (--i) of the fan (--cards).
   cardFan: (f) => {
     const cards = f.cards;
     const items = cards.map((title, i) =>
@@ -56,16 +56,8 @@ export const renderers = {
       `<button type="button" class="btn-plain square bg border" aria-label="Cell ${i + 1}"></button>`).join('');
     return `<div data-component="board" class="board grid fixed" style="--cols:${f.cols}${gap}">${cells}</div>`;
   },
-  // Blur (components/ui/blur.js) with its wrapper: the goo filter (no stdDeviation on the server), applied to the content.
-  blur: (f) => {
-    const id = esc(f.id);
-    return `<div><svg data-component="blur" class="d-none"><defs><filter id="${id}"><feGaussianBlur in="SourceGraphic" result="blur"></feGaussianBlur>`
-      + '<feColorMatrix in="blur" mode="matrix" result="filter" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10"></feColorMatrix>'
-      + '<feComposite in="SourceGraphic" in2="filter" operator="atop"></feComposite></filter></defs></svg>'
-      + `<div style="filter:url(#${id})">${f.content}</div></div>`;
-  },
-  // Goo (components/ui/goo.js): the filter that melts touching shapes, rendered once in the layout.
-  goo: () => '<svg data-component="goo" aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="goo">'
+  // Blur: the filter that melts touching shapes (hover-blur, and hover-goo as its alias), rendered once in the layout.
+  blur: () => '<svg data-component="blur" aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="blur">'
     + '<feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"></feGaussianBlur>'
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',

@@ -28,7 +28,7 @@ Status: docs, 2026-12-11 (Marcos: "check which are patterns and which are compon
 1. **`components/widgets/layout.js` → `StatCard`**: a pattern in a component file, and in `markup/settings.json` as a component (kind `component`, cases `statCard`). It has no state; its markup is a Card-like box with a ring (`shape-ring`), an icon, a value, a label and actions. PATTERNS.md and PRODUCT-LINE 4.5.6 name "a stat card" as a pattern. Recommendation: move it to `marccent-patterns/patterns/stat-card.html` and remove it from the theme's components (decision needed; see the card in the thread). **Resolved by task 134:** moved to the pattern `stat-card`; removed from the theme.
 2. **`components/theme/core.js`, `components/theme/hoc.js`, `lib/*`, `react/index.js`**: helpers (React glue) sitting in `components/` or `lib/`. None of them is a component; all of them go with React (task 021, task 046). Their logic is already in `core/` or `lib/singleton.js`.
 3. **`components/widgets/section.js`**: three containers (Section, Grid, Card) in the component folder. Containers need no React and no `core/` twin; they are markup and CSS. Keep the markup, delete the React file (task 021).
-4. **`components/visuals/effects.js`**: holds Orbit, OrbitItem, GooDigit, Countdown and Parallax, all components. OrbitClock is not in it (removed by PR #349); the file is still in the React list only because of these five.
+4. **`components/visuals/effects.js`**: holds Orbit, OrbitItem, GooDigit and Countdown, all components. Parallax is removed (task 173, 2026-12-16). OrbitClock is not in it (removed by PR #349); the file is still in the React list only because of these five.
 
 ## Table
 
@@ -43,7 +43,7 @@ Status: docs, 2026-12-11 (Marcos: "check which are patterns and which are compon
 | `components/theme/palette-cards.js` | component | PaletteCards: add-palette form with state | core/ (task 074, #445) |
 | `components/theme/palette-swatches.js` | component | PaletteSwatches: pager and ResizeObserver | core/ (task 075, #452) |
 | `components/theme/toggles.js` | component | RainbowToggle, ModeToggle, GlassToggle, ThemeReset: state and animation frames | core/ (task 076, #779) |
-| `components/ui/accordion.js` | component | Accordion: structure for screen readers; native details per Marcos 2026-12-06 (no JS) | native details (markup only) |
+| `components/ui/accordion.js` | component | Accordion: structure for screen readers; native details per Marcos 2026-12-06 (no JS) | deleted in PR #990 (native details, no JS twin) |
 | `components/ui/blur.js` | component | Blur: SVG filter with state | core/ (define exists) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
 | `components/ui/button.js` | component | Button: state table (STATES) and icon handling | core/ (no define yet; check) |
 | `components/ui/calendar.js` | component | Calendar: state and events, EventList and Details children | core/ (define exists; PR #469 status unchecked) | **Deleted** in PR #934 (task 125, 2026-12-14, after an orphan scan in task 137).
