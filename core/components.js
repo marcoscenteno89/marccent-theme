@@ -28,6 +28,7 @@ import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
 import { setupRadar } from './radar';
+import { setupPagination } from './pagination';
 import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
 import { setupPrice } from './price';
@@ -393,6 +394,8 @@ define('step-bar', stepBar);
 define('radial-menu', radialMenu);
 define('data-table', dataTable);
 
+// Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
+define('pagination', setupPagination);
 // Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
 define('price', setupPrice);
 // TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
