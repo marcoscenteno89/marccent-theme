@@ -89,7 +89,7 @@ What this spec changes in #341's Design: nesting is no longer a special case. A 
 | #341 Orbit nesting (`After 1.0` title, now in 1.0 scope) | Orbit items with content; the nesting special case | Content slot kept (section 7). Nesting special case dropped. Task 102 ships the slot and says `Closes #341`. |
 | #352 Moons on the solar system planets (nested Orbits) | Moons as nested Orbits | Replaced: a moon ring is a scene in a planet's Orbit item content. Task 105 says `Closes #352`. |
 | #353 Egg-shaped ring setting | Orbit ring shape | Not replaced. Stays `After 1.0`. Marcos chose oval (2026-12-06); egg is parked. |
-| #354 Parallax takes child items | Parallax layers with speed | Not replaced: a different component (a parallax speed per layer). Stays `After 1.0`. |
+| #354 Parallax takes child items | Parallax layers with speed | Moot: Parallax is removed (2026-12-16, task 173). #354 is proposed for closing. |
 | #191 Position: fixed or absolute, top, bottom, left, right | A general position utility | Not replaced. The scene positions only its own children, with its own custom properties. #191 stays open for Marcos to decide later. |
 | #637 and #640 Scenery-paths (no render function) | Scenery paths have no case | Replaced: task 104 removes the Scenery component and scenery-paths and writes the scenes as scene patterns (task 105). #640 is a duplicate of #637 (the same text); under the duplicate rule the older one (#637) is the record and #640 closes with it. |
 | Scenery component (`components/visuals/scenery.js`) | Layered scenery with its own layers | Replaced by the scene. Removed in task 104. |

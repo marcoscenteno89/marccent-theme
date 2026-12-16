@@ -123,7 +123,7 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js, editor.js, designs.js, mini-editor.js | 018 | |
 | components/visuals/canvas.js, canvas-scanner.js, animations.js | 019 | core/canvas-background.js exists: check |
 | components/pause-offscreen.js | 019 | core/offscreen.js exists: check |
-| components/visuals/effects.js (Countdown, Parallax) | 020 | |
+| components/visuals/effects.js (Countdown, Parallax) | 020 | Parallax removed by task 173 (2026-12-16); Countdown done |
 | components/ui/code.js, consent.js, modal.js, popover.js | 021 | core twin exists (define). Check and delete. |
 | components/widgets/divider.js, map.js, sidebar.js | 021 | core twin exists. Check and delete. |
 | lib/store.js, context.js, close-menus.js, scrolled.js, in-view.js, media.js, link.js, inverse-mode.js | 021 | shared helpers that import React. Rewrite as plain JS or delete with their last user. |
