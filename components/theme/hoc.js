@@ -4,7 +4,6 @@ import { Scene, canvasObserver } from "@marccent/util/canvas";
 import { ThemeContext } from "../../lib/context";
 import { SITE } from "../../lib/singleton";
 import { cx } from '../../lib/cx';
-import { Loading } from '../ui/loading';
 import { decorativeObserver, DECORATIVE_FPS } from '../../core/canvas-background';
 
 const withLoader = (Component) => {
@@ -13,7 +12,7 @@ const withLoader = (Component) => {
     for (let i of Object.values(props.require)) {
       if (i === null) ready = false;
     }
-    return ready ? <Component {...props} /> : <Loading {...props} />;
+    return ready ? <Component {...props} /> : null;
   }
   return WithLoaderComponent;
 }
@@ -21,11 +20,7 @@ const withLoader = (Component) => {
 const withThemeRead = (Component) => {
   const WithThemeReadComponent = (props) => {
     const { theme } = useContext(ThemeContext);
-    return ( 
-      <Loading require={[theme]}>
-        <Component {...props} theme={theme} />
-      </Loading>
-    );
+    return theme ? <Component {...props} theme={theme} /> : null;
   }
   return WithThemeReadComponent;
 }
@@ -41,11 +36,7 @@ const withTheme = (Component) => {
     const what = scope === SITE ? 'Theme' : 'Section';
     const update = (obj) => { view.update(obj); notify(`${what} updated`); };
     const reset = () => { view.reset(); notify(scope === SITE ? 'Theme reset to the defaults' : 'Section reset to the site theme', 'success'); };
-    return (
-      <Loading require={[theme]}>
-        <Component {...props} theme={view} update={update} reset={reset} notify={notify} />
-      </Loading>
-    );
+    return theme ? <Component {...props} theme={view} update={update} reset={reset} notify={notify} /> : null;
   }
   return WiththemeComponent;
 }
@@ -99,9 +90,7 @@ const withCanvas = (Component, { decorative = true, name } = {}) => {
     return (
       <>
         <div data-component="canvas" data-name={name} style={props.style} className={cx(props.className, 'canvas w-100 h-100 overflow-hidden')} ref={ref}></div>
-        <Loading require={[sketch]}>
-          <Component {...props} canvasRef={ref} sketch={sketch} />
-        </Loading>
+        {sketch ? <Component {...props} canvasRef={ref} sketch={sketch} /> : null}
       </>
     );
   }
