@@ -206,3 +206,13 @@
 @media (prefers-reduced-motion: reduce) {
   .motion-needle-sweep { animation: none; }
 }
+
+/* MARQUEE (Marquee, styles/components/marquee.css): the track slides left by one copy (half the track) and starts over.
+   --marquee-duration is the seconds one copy takes to pass (the row's inline style when it isn't 30s). A reversed row
+   (data-reverse) runs the same slide backwards. Reduced motion stops it; the row scrolls by hand. */
+.marquee-track { animation: marquee var(--marquee-duration, 30s) linear infinite; }
+.marquee[data-reverse] > .marquee-track { animation-direction: reverse; }
+@keyframes marquee { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
