@@ -1,4 +1,4 @@
-# Task 178: the generic value helper (`data-component="format"`), a freeze exception
+# Task 179: the generic value helper (`data-component="format"`), a freeze exception
 Status: open
 Repo: marccent-theme
 Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this file merges)
