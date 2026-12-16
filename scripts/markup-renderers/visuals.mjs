@@ -115,20 +115,16 @@ const timeline = (events) => {
   return `<ol data-component="timeline" class="list-plain grid cols-1 gap-0">${rows}</ol>`;
 };
 
-// Map (components/widgets/map.js) as its data-* markup: the engine draws the map from it (core/maps.js).
+// Map (components/widgets/map.js) as its data-* markup: the engine draws the map from it (core/maps.js). The places are
+// the rows (data-rows, JSON), one pin each; no data-marker or data-markers.
 const map = (f) => {
-  const marker = !!f.marker;
-  const title = marker ? f.title : f.title;
-  const link = marker ? (f.link || undefined) : undefined;
-  const markers = f.markers?.length ? JSON.stringify(f.markers) : undefined;
+  const rows = f.rows?.length ? JSON.stringify(f.rows) : undefined;
   return '<div data-component="map" class="map col-center round overflow-hidden"'
     + attr('data-key', f.key || undefined)
     + attr('data-latitude', f.latitude) + attr('data-longitude', f.longitude) + attr('data-zoom', f.zoom)
-    + attr('data-marker', marker ? '' : undefined)
-    + attr('data-title', title)
-    + attr('data-link', link)
-    + attr('data-markers', markers)
-    + attr('data-cluster', markers && f.cluster === false ? 'false' : undefined)
+    + attr('data-title', f.title)
+    + attr('data-rows', rows)
+    + attr('data-cluster', rows && f.cluster === false ? 'false' : undefined)
     + attr('data-embed', f.embed || undefined)
     + '></div>';
 };
