@@ -13,7 +13,7 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 const icon = (name, { style } = {}) =>
   `<i data-component="icon" class="fa-solid fa-${name}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
 
-// SliderPager (components/widgets/slider-pager.js): previous, the position (empty on the server), next.
+// SliderPager (removed by task 164; core/slider-pager.js is the plain-JS pager): previous, the position (empty on the server), next.
 const sliderPager = ({ compact } = {}) => {
   const arrow = `border:0;background:none;color:inherit;cursor:pointer${compact ? ';padding:.3em .5em' : ''}`;
   const iconStyle = compact ? { style: 'width:1.75em' } : undefined;
