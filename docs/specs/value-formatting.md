@@ -1,7 +1,7 @@
 # Dates and times: DateTime stays, and it writes a native `<time>`
 
 Status: spec, 2026-12-16. This replaces the first version (merged as #1063), which proposed dropping DateTime. Marcos reversed that in the project thread on 2026-12-16: "keep datetime, and use `<time>` to output the result". Marcos's rule for this case: use HTML and JavaScript together, each for what it does best.
-Freeze: the options in section 3 marked NEW are new options, so they are frozen until 1.0 unless Marcos gives a freeze exception (PRODUCT-LINE.md section 3, rule 1). The port of the existing DateTime (section 5, step 1) is not new and is allowed now.
+Freeze: Marcos ruled on 2026-12-16 that the options in section 3 marked BUG are a bug in DateTime, not a new option and not a freeze exception (PRODUCT-LINE.md section 9, same date). They are fixed as a bug. The port (section 5, step 1) is allowed now.
 Related: PRODUCT-LINE.md section 9 (2026-12-10: DateTime is the one way to show a date, and it writes `<time datetime="ISO">`), task 063 (issue #776), task 165 (issue #1010), task 152, task 021.
 
 ## 1. The rule
@@ -29,11 +29,11 @@ Related: PRODUCT-LINE.md section 9 (2026-12-10: DateTime is the one way to show 
 | `show="relative"` | 3 days ago (refreshed each minute, `title` = full date) | Yes | Exists |
 | `end="…"` (range) | Nov 6 – 8, 2026 | Yes (formatRangeToParts) | Exists |
 | `timeZone="America/Boise"` | the zone's own time | Yes | Exists (default stays UTC) |
-| `timeZone="auto"` | the visitor's own zone | Yes | NEW, frozen |
-| `show="year"` | 2026 | Yes | NEW, frozen |
-| `show="month"` | November | Yes | NEW, frozen |
-| `show="weekday"` | Friday | Yes | NEW, frozen |
-| `show="day"` | 6 | Yes | NEW, frozen |
+| `timeZone="auto"` | the visitor's own zone | Yes | BUG (Marcos, 2026-12-16) |
+| `show="year"` | 2026 | Yes | BUG (Marcos, 2026-12-16) |
+| `show="month"` | November | Yes | BUG (Marcos, 2026-12-16) |
+| `show="weekday"` | Friday | Yes | BUG (Marcos, 2026-12-16) |
+| `show="day"` | 6 | Yes | BUG (Marcos, 2026-12-16) |
 
 - The default `timeZone` stays `UTC`. Today nothing reads the visitor's zone, and this spec does not change that default.
 - A date alone (`2026-11-06`) is its own day in every zone, as today.
@@ -50,16 +50,16 @@ Related: PRODUCT-LINE.md section 9 (2026-12-10: DateTime is the one way to show 
 
 1. **Task 165 (exists, vanilla port):** port DateTime to `core/` using the #641 setup, with the section 4 contract. It outputs `<time datetime>`. It adds no new option. Allowed now.
 2. **Task 152 (DateTime step):** no delete. The React file stays until step 4.
-3. **New options (section 3, NEW):** one task after the freeze decision (card). Frozen until then.
+3. **Bug fix (section 3, BUG):** one task after step 1 merges. Marcos ruled it a bug, not a new option.
 4. **Task 021:** deletes `components/ui/date-time.js` after step 1 merges (rule 11: no React in the theme). Removal process first (PRODUCT-LINE, AGENTS.md): every use listed, every file named, an orphan scan after. Known uses on 2026-12-16 of `grep -rn "date-time\|DateTime" components lib core scripts tests markup docs` and `grep -rln "date-time\|DateTime\|datetime" ../marccent-blocks` (run the same on the other repos when the task runs):
    - marccent-theme: `components/ui/date-time.js`; `scripts/markup-renderers/data.mjs` (keep: it is the build's output; fix its stale path comment `components/widgets/date-time.js`); `markup/cases.json` and `markup/reference.json` key `date-time` (keep); `markup/settings.json` `DateTime` entry (keep); `tests/e2e/date-time.spec.mjs` (keep); `docs/REACT-CLASSIFICATION.md` row (update the row).
    - marccent-blocks: `src/runtime/islands/date.js` imports `marccent-theme/components/ui/date-time`. It must move to the vanilla setup before task 021 merges (core first: its task waits for 165). Also `src/blocks/date/render.php`, `src/blocks/date/index.js`, `assets/editor-extras.js`, `tools/settings-map.json` (maps `date` to `DateTime`): read in the removal task.
    - marccent-content: `inc/hours.php` formats times with `wp_date` in UTC. It is not a DateTime user. It is a second time formatter: list it in the removal task and decide with Marcos whether it moves to DateTime.
    - django-marccent: built bundles only (frozen, PRODUCT-LINE section 9): a note.
 
-## 6. Decision for Marcos (card)
+## 6. Ruling (Marcos, 2026-12-16)
 
-The new options in section 3 (auto zone, single parts) are new options. Choice: (A) after 1.0, no exception; (B) now, with a freeze exception, as Scene and the gauge settings had. The port in step 1 does not need this decision.
+He chose "now" on the card and wrote: "it is not an exception, this is a bug". So the auto zone and single parts are a bug fix to DateTime, done now, with no freeze exception. Rule 1 lists "option" as new work, so this ruling is a judgement on DateTime's existing job, and it is written down in PRODUCT-LINE section 9.
 
 ## 7. Not decided here
 
