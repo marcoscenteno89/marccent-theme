@@ -1,6 +1,6 @@
 /*
  * Overlay, menu and navigation renderers for scripts/markup.mjs: the HTML the React components (components/ui/menu.js,
- * modal.js, accordion.js (removed by task 141), popover.js, alert.js, toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
+ * modal.js, accordion.js (removed by task 141), popover.js, alert.js (removed by task 142), toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
  * server, as plain strings, with the post-processing markup.mjs applies: ids are id-1, id-2… in order, the popover
  * target is the popovertarget attribute. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
@@ -172,7 +172,7 @@ const popover = (f) => {
     + `class="float bg border round shadow pad-sm">${f.content}</div>`;
 };
 
-// --- Alert (components/ui/alert.js) -----------------------------------------------------------------------------------
+// --- Alert (components/ui/alert.js, removed by task 142) -----------------------------------------------------------------------------------
 
 // Alert: a box in its tone's fill; role alert for danger, status for the rest.
 const alert = (f) => {
