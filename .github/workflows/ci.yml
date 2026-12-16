@@ -20,7 +20,40 @@ jobs:
         with:
           name: dist
           path: dist/
+  # Decides whether the e2e job is needed. Pull requests whose changed files all end in .md
+  # are docs-only and skip e2e. Anything else (components/, core/, scripts/, tests/, docs/*.json,
+  # dist/, package.json, ...) runs e2e, including scripts that read docs/. Pushes to master
+  # always run e2e. If the diff cannot be read, e2e runs.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          code=true
+          if [ "$EVENT" = "pull_request" ] && [ -n "$BASE" ] && [ -n "$HEAD" ] && files=$(git diff --name-only "$BASE...$HEAD"); then
+            code=false
+            while IFS= read -r file; do
+              [ -z "$file" ] && continue
+              case "$file" in
+                *.md) ;;
+                *) code=true; break ;;
+              esac
+            done <<< "$files"
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "event: $EVENT, code changed: $code"
   e2e:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
