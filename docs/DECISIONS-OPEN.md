@@ -1,29 +1,50 @@
-# Decision register (open and executed)
-Every decision Marcos makes gets one line here, and one ticket. Status is checked on master, not remembered: **executed** means the change is merged and visible on master; **open** means it is not yet. Update the line in the same PR that executes it. Label `decision` marks the ticket. Last checked: 2026-12-13 (Hub).
+# Decision register (the one log: card to execution)
 
-| Date | Decision (Marcos) | Carried by | Status on master (checked 2026-12-13) |
-|---|---|---|---|
-| 2026-12-16 | Native HTML first for every component: the browser's element, attribute or API comes first, JS only for what it cannot do (Marcos: "take full advantage of what html and js have to offer") | PRODUCT-LINE section 4 rule 13, AGENTS "Native HTML first"; audits in docs/audits/native-first/, Form first (task 178) | **OPEN.** Rule text waits for Marcos's OK on a decision card before the docs PR merges. No ticket yet. |
-| 2026-12-10 | Drop Graph: "get rid of it" (reiterated 2026-12-13) | task 064, #754, #868; PR #858 | **EXECUTED.** Checked 2026-12-16: `components/visuals/graph.js` and `core/graph.js` are gone from master. Audit 2026-12-16. |
-| 2026-12-13 | Dropped component: its related tickets go too; removal process (scan before and after) | AGENTS ("REMOVAL PROCESS"), PR #869 | **EXECUTED.** The process is on master in docs/AGENTS.md (checked 2026-12-16). Each removal still needs its own task. |
-| 2026-12-16 | Contact: "Writer builds values in the HTML". Phone and email are final tel: and mailto: links written by the writer and the server renderer; no script rewrites them | task 197 (issue #1079, removes core/contact.js and watchContact); task 165 no longer carries Contact | **OPEN.** Decided; task 197 not yet executed on master. Task 165 Contact part removed in this PR. |
-| 2026-12-13 | Every decision card option carries the full explanation: what it is, what happens if chosen, why it matters | none yet | **OPEN.** Not written in any docs file. |
-| 2026-12-13 | Cash cap: $200 per month before the first client, split between fixed costs and both tracks | none | **OPEN.** Not recorded on master. |
-| 2026-12-13 | 90-day go-to-market clock starts at the 1.0 release (Day 1) | none (docs/processes/new-site-launch.md says "first 90 days" but not the start) | **OPEN.** Not recorded as a rule. |
-| 2026-12-13 | No freeze exception for selling before 1.0 (only audits and proposals) | none | **OPEN.** Not recorded. |
-| 2026-12-13 | Spanish page: weeks 7 to 12 | none | **OPEN.** Not recorded. |
-| 2026-12-13 | Two-track go-to-market: no niche other than small business; local and remote strategies kept separate | #804 (draft), #805 (business admin, open) | **OPEN.** #804 is a draft; nothing on master. |
-| 2026-12-13 | Personal files never go in any repo: his guides, anything about him, live in ~/app/personal/docs/ | #855 closed without merge; the rule is not written | **OPEN.** Rule not on master. |
-| 2026-12-13 | When Marcos asks to remove or complete something, ask him once whether to process it right then; if yes, finish it in the same flow without asking again | AGENTS, PR #872 | **OPEN.** Not on master until #872 merges. |
-| 2026-12-11 | All animations live in `styles/base/animations.css` | PRODUCT-LINE rule (section 4), #838 | **EXECUTED.** File exists on master. |
-| 2026-12-09 | All hovers live in `styles/hovers.css`; no per-component hover CSS | PRODUCT-LINE, #482 closed, task 059 | **EXECUTED.** File exists on master. |
-| 2026-12-11 | Children rule: one content setting for containers | PRODUCT-LINE rule 12, #825 | **EXECUTED.** Merged 64a2ee0. |
-| 2026-12-11 | Canvas (scene) is in 1.0 before the unfreeze (freeze exception) | docs/specs/scene.md (#840), tasks 101-107, #834 | **OPEN.** Spec on master; implementation #834 is open and gated (task 110). |
-| 2026-12-10 | Default modes are named `basic` and `cta` | PRODUCT-LINE log, #372 | **OPEN.** Named in the log; implementation tracked in #372. |
-| 2026-12-10 | Ring helper is in before 1.0 | #604 | **EXECUTED.** Merged f337771. |
-| 2026-12-14 | Removing React goes before 1.0 (no release with React attached); Orbit released from Marcos's hold | AGENTS.md "Removing React goes before 1.0", PRODUCT-LINE 3 and 9, task 138 | **EXECUTED on master** when task 138 merges; the rule itself is in this PR. |
-| 2026-12-06 | Stop committing `dist/` | AGENTS (CI builds it), #657 | **EXECUTED.** `dist/` is not in git on master. |
-| 2026-12-07 | Close #302, #312, #319, #471 | closed | **EXECUTED.** All closed. |
-| 2026-12-07 | #446 and #447 stay closed (the 12-06 close stands; the 12-07 "keep" is superseded) | replaced by tasks 074, 075, 076 (#445, #452, #779) | **EXECUTED.** Both closed. |
+Every decision Marcos makes gets one row here, in the same turn it is made, by whoever receives it. Hub and every thread read this file before they answer what is open or done, and before they ask Marcos anything. Never ask him twice. This file replaces the separate "decision log" idea: there is one file, this one.
 
-Chain follow-ups closed by title and reopened on 2026-12-13 (#529, #546, #553, #513, #531, #552, #516, #536, #556, #530, #540, #548) are tracked as cases C1-C12 in task 097 (#802). Not a Marcos decision; listed so the trail is complete.
+## Rules (Marcos, 2026-12-16)
+1. **Every decision gets a row the same turn it is made**, by whoever receives it (Hub or a thread).
+2. **A decision is `executed` only when its PR is merged and a check on master confirms it.** "Recorded" is not "executed".
+3. **Read this file first.** Hub and every thread read it before answering what is open or done, and before asking Marcos anything.
+4. **A decision with no task after one working turn is a defect.** Flag it to Hub.
+
+## Status words
+- `open`: no task yet.
+- `decided`: Marcos decided it; no task (recorded only, or a business item).
+- `task written`: a task or issue exists, not yet executed.
+- `executed`: merged, and a check on master confirms it.
+
+## Columns
+ID | Date | Decision (one line) | Marcos's words or card | Status | Executing task | PR or issue | Verified by | Date verified
+
+## Log
+
+| ID | Date | Decision | Marcos's words or card | Status | Executing task | PR or issue | Verified by | Date verified |
+|---|---|---|---|---|---|---|---|---|
+| D-001 | 2026-12-16 | Native HTML first for every component: the browser's element, attribute or API first, JS only for what it cannot do | Card 'Approve as written' + typed 'do a, with an addition' (2026-12-16) | executed | none | #1064 (merged); rule on master | Hub | 2026-12-16 (grep of master d879de4) |
+| D-002 | 2026-12-16 | Audit each component against native HTML, one task each, in order (Form first) | With D-001 | task written | 178 (open), 180-195 | #1066 open (head 6517e74, checks green) | Hub | 2026-12-16 |
+| D-003 | 2026-12-16 | MDN is the reference for components, JS, HTML and CSS: look it up each time, never from memory | Marcos, 2026-12-16: 'read this documentation... that is a rule' | executed | none | #1069 (merged); AGENTS.md, PRODUCT-LINE rule 13 item 6 | Hub | 2026-12-16 (grep of master) |
+| D-004 | 2026-12-10 | Every date and time shown is a `<time datetime>`; DateTime is the one way to show one | Marcos, 2026-12-10: 'yes to <time datetime>'; 2026-12-16 'DateTime stays, outputs time' | task written | 063, 165 (#1010) | #1067 spec merged; #1070 open; bug #1068 for new options | Hub | 2026-12-16 (merge thread audit): React DateTime file still on master |
+| D-005 | 2026-12-10 | Basic and cta are the default variant names (not primary and secondary) | Card: 'yes basic cta' (2026-12-10) | decided | none | #372 open | Hub | 2026-12-16 (merge thread audit): recorded only |
+| D-006 | 2026-12-16 | Contact and watchContact are removed; the writer sets the values | Card/decision per merge thread (wording to confirm, see #1081) | task written | 197 | PR #1078 (not merged), issue #1079 | Hub | 2026-12-16 (merge thread audit) |
+| D-007 | 2026-12-16 | Parallax is removed | Decision recorded in docs #1032 | task written | 173 (blocked by #937, dirty) | #1031 open; docs #1032 merged | Hub | 2026-12-16 (merge thread audit) |
+| D-008 | 2026-12-16 | Scenery is removed | Decision recorded earlier (see PRODUCT-LINE section 9) | executed | none | #920 merged | Hub | 2026-12-16 (merge thread audit) |
+| D-009 | 2026-12-10 | Graph is dropped, not postponed ('get rid of it') | Marcos, 2026-12-10 | executed | 064 (rewritten in #858) | #868; files gone on master | Hub | 2026-12-16 (merge thread audit). Earlier 2026-12-13 check said open; now files are gone |
+| D-010 | 2026-12-10 | Ring helper (core/ring.js) is in before 1.0 | Marcos: 'ring helper yes' | executed | 034 | #604 merged f337771 | Hub | 2026-12-13 |
+| D-011 | 2026-12-11 | All animations and keyframes live in styles/base/animations.css | Marcos, 2026-12-11 | executed | 106 | #838 merged; file exists on master | Hub | 2026-12-13 |
+| D-012 | 2026-12-09 | All hovers live in styles/hovers.css; no per-component hover CSS | Marcos, 2026-12-09 | executed | 059 | #482 closed; file exists on master | Hub | 2026-12-13 |
+| D-013 | 2026-12-11 | Canvas (scene) is in 1.0 before the unfreeze (freeze exception) | Marcos, 2026-12-11 ('it goes before 1.0') | task written | 101-107, 110 | spec on master; #834 open and dirty | Hub | 2026-12-16 (merge thread audit) |
+| D-014 | 2026-12-13 | Removal process: list every use before removing, scan for orphans after | Marcos, 2026-12-13 ('make this a process') | executed | none | AGENTS.md on master (#869) | Hub | 2026-12-16 (merge thread audit) |
+| D-015 | 2026-12-14 | Removing React goes before 1.0; no release carries React | Card 'Decision card on Orbit', typed 2026-12-14 | task written | 138 and the React tasks | AGENTS.md on master | Hub | 2026-12-16 |
+| D-016 | 2026-12-06 | Stop committing dist/ | Marcos, 2026-12-06 and 2026-12-08 ('FINAL') | executed | 031, 503 | #657 merged; dist/ not in git | Hub | 2026-12-08 |
+| D-017 | 2026-12-13 | When Marcos asks to remove or complete something, ask him once whether to process it now; if yes, finish in the same flow | Marcos, 2026-12-13 | open | 198 (verify wording) | #872 merged; wording not found by grep | Hub | 2026-12-16 (merge thread audit); verify in #1081 |
+| D-018 | 2026-12-13 | Every decision card option carries the full explanation (what it is, what happens, why it matters) | Marcos, 2026-12-13 | open | 198 | not in docs; #1081 | Hub | 2026-12-16 (merge thread audit) |
+| D-019 | 2026-12-13 | Personal files never go in any repo | Marcos, 2026-12-13 | open | 198 | not in docs; #1081 | Hub | 2026-12-16 (merge thread audit) |
+| D-020 | 2026-12-13 | Business: $200 cap per month before the first client; 90-day clock starts at the 1.0 release; no selling before 1.0; Spanish page in weeks 7 to 12 | Cards, Marcos, 2026-12-13 | decided | none (business docs) | recorded only | Hub | 2026-12-16 (merge thread audit) |
+| D-021 | 2026-12-13 | Two-track go-to-market: no niche beyond small business; local and remote kept separate | Marcos, 2026-12-13 | open | none | #804 (draft), #805 (open) | Hub | 2026-12-16 (merge thread audit) |
+| D-022 | 2026-12-10 | Media to R2 with a return-to-local script; Kamatera starts on the lowest plan | Marcos, 2026-12-10 | decided | none (devops docs) | log only | Hub | 2026-12-16 (merge thread audit) |
+| D-023 | 2026-12-07 | #446 and #447 stay closed; replaced by tasks 074, 075, 076 | Marcos, 2026-12-07 (superseded earlier 'keep') | executed | 074, 075, 076 | #445, #452, #779; both closed | Hub | 2026-12-13 |
+| D-024 | 2026-12-07 | Close #302, #312, #319, #471 | closed | executed | none | all four closed | Hub | 2026-12-13 |
+| D-025 | 2026-12-11 | Children rule: one content setting for containers (`content`, sanitize html); plain text is a separate `text` setting | Marcos, 2026-12-07 (issue #476, option a) and 2026-12-11 | executed | none | PRODUCT-LINE section 4 rule 12, #825 merged 64a2ee0 | Hub | 2026-12-13 |
+
+**Seeding note (2026-12-16):** rows D-004 to D-023 come from the merge thread's audit of master on 2026-12-16 and from earlier entries of this file. Only D-001 and D-003 were checked by grep of master by the thread that wrote this file. The merge thread's PR #1081 (task 198) covers rows D-017 to D-019 and two register fixes; edit those rows there, not here.

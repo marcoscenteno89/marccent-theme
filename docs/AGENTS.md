@@ -313,7 +313,9 @@ Every component uses the browser's own element, attribute or API first, and adds
 **Where the facts come from (Marcos, 2026-12-16):** for any question about components, JS, HTML or CSS, the source is the MDN Web docs, https://developer.mozilla.org/en-US/docs/Web. Look it up each time; do not answer from memory. Start at the index page, then open the page for the element, attribute or API in question, and write its exact URL in the audit file (`MDN page checked:`). An answer that cites no MDN page is not a fact for this project.
 
 ## Decision register (Marcos, 2026-12-13)
-Every decision Marcos makes gets one line in `docs/DECISIONS-OPEN.md` and one ticket with the `decision` label, in the same round. The line states the decision, its date, the ticket or PR that carries it, and its status checked on master (executed or open). Update the line in the PR that executes it.
+Every decision Marcos makes gets one row in `docs/DECISIONS-OPEN.md` (the one decision log, card to execution) in the same turn it is made, by whoever receives it. Rules and status words are at the top of that file. A decision is `executed` only when its PR is merged and a check on master confirms it. Hub and every thread read that file before they answer what is open or done, and before they ask Marcos anything. A decision with no task after one working turn is a defect.
+
+**Answers reach the issues (Marcos, 2026-12-16).** (a) Every task file and every issue body names its log row in a `Decision:` line. (b) Whoever receives an answer from Marcos posts it as a comment on every related issue and updates the issue body; the log row lists those issue links. (c) Queue agents read `docs/DECISIONS-OPEN.md` before they start, as step 2 of "check docs" in `docs/tasks/README.md` says.
 
 When Marcos asks to remove or complete something, ask him once whether to process it right then. If he says yes, finish it in the same flow without asking again (Marcos, 2026-12-13).
 ## Dropped components take their tickets with them (Marcos, 2026-12-13)
