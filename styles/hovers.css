@@ -522,9 +522,6 @@
 /* SPIN: one full turn. */
 .hover-spin { transition: rotate var(--hover-duration) ease-in-out; }
 .hover-spin.hover-spin:is(:hover, :focus-visible, [aria-pressed="true"]) { rotate: 1turn; }
-/* FLIP: one turn round its vertical axis, like a coin. */
-.hover-flip { transition: rotate var(--hover-duration) ease-in-out; }
-.hover-flip.hover-flip:is(:hover, :focus-visible, [aria-pressed="true"]) { rotate: y 1turn; }
 /* MORPH: turns into --hover-shape (a clip-path, e.g. polygon(...)). It animates when both shapes are the same kind
    with the same number of points (a polygon to a polygon of as many corners); otherwise it switches at once.
    Clip-path shapes only, not the masked ones (heart, squircle, teardrop, moon, ticket, wave, ring).
@@ -553,7 +550,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hover-spin, .hover-flip { transition: none; }
+  .hover-spin { transition: none; }
   /* The shape switches at once; a button's colors still fade. */
   .hover-morph.hover-morph { transition: background-color var(--duration), border-color var(--duration), color var(--duration), box-shadow var(--duration); }
 }
