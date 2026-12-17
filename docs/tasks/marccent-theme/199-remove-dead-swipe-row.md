@@ -1,13 +1,13 @@
 # Task 199: delete core/swipe-row.js (no importer left)
 
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: marccent-theme#1092
 Branch base: master
 Give to: Code in marccent-theme
-Blocked by: Marcos's decision card "Delete core/swipe-row.js, or wire it in to replace Swiper?" (2026-12-17)
-Needs Marcos: Choose delete, wire in (replaces Swiper in the palette squares; reverses the 2026-12-06 Swiper decision), or keep.
-Decision: none
+Blocked by: none
+Needs Marcos: none
+Decision: Marcos, 2026-12-17 (typed, then the card "Delete core/swipe-row.js, or wire it in to replace Swiper?" closed as "Delete the file"): "i think we can get rid of it, i plan on using full swipper functionality". Keep Swiper.
 
 ## Facts (checked on origin/master, 2026-12-17)
 - core/swipe-row.js has no importer anywhere in core, components, lib, scripts, tests or markup.
