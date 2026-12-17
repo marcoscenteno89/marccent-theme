@@ -9,7 +9,7 @@ Why: the 2026-12-16 audit found decisions that were recorded but not carried int
 1. docs/PRODUCT-LINE.md section 9 and docs/AGENTS.md: write the decision-card rule as a rule. Text: "Every decision card option carries its full explanation: what the option is, what happens if it is chosen, and why it matters. Marcos breaks flow to ask otherwise." (Marcos, 2026-12-13.) Put it in AGENTS.md under the decision-card section; cite the date.
 2. docs/AGENTS.md: confirm the "ask once" rule (Marcos, 2026-12-13: when he asks to remove or finish something, ask once whether to process it now; if yes, finish in the same flow). It came in with PR #872 (merged). Check the wording is in AGENTS.md. If it is not, add it with the date.
 3. Personal files rule (Marcos, 2026-12-13): personal files never go in any repo; personal guides live in ~/app/personal/docs/ (WSL, no git). Write it in docs/AGENTS.md next to the file rules. The repo must not contain personal guides; the scan is `git ls-files | grep -i personal`, and it must list nothing.
-4. docs/DECISIONS-OPEN.md: each row whose status is "not recorded" or "none" gets the real status after steps 1 to 3 (cite the line or PR). Do not change any other row.
+4. The decision log, docs/DECISIONS-OPEN.md in marccent-company (moved from marccent-theme): each row whose status is "not recorded" or "none" gets the real status after steps 1 to 3 (cite the line or PR). Do not change any other row.
 
 ## Not for Code (business role; Hub will raise these with the coordinator)
 - Cash cap $200 a month, split between fixed costs and both tracks (2026-12-13).
