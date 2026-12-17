@@ -6,7 +6,8 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("hexFlip");
 
 // The turn's computed matrix: m11 is cos(angle), so 1 faces the reader (rest) and -1 is half a turn (the back shows).
-const turnOf = (locator) => locator.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m11);
+// The root never rotates (styles/hovers.css): its faces do. So the turn is read from the front face (the first child).
+const turnOf = (locator) => locator.locator('> :first-child').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m11);
 
 // Tab from the start of the page until the flip has focus (bounded, so a missing flip fails instead of hanging).
 const tabTo = async (page, flip, limit = 400) => {
@@ -140,7 +141,7 @@ test.describe('hexFlip under reduced motion', () => {
     await page.goto('/#hexFlip');
     const flip = page.locator('section[id="hexFlip"] .hover-flip-x').first();
     await expect(flip).toBeVisible();
-    await expect(flip).toHaveCSS('transition-duration', '0s');
+    await expect(flip.locator('> :first-child')).toHaveCSS('transition-duration', '0s');
 
     await flip.hover();
     expect(await turnOf(flip), 'hovered: the back faces the reader right away').toBeCloseTo(-1, 2);
