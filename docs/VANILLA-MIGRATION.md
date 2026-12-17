@@ -59,7 +59,7 @@ Hub changes a task to `open` when the task before it merges. Tasks 003, 007, 008
 | Slider pager (task 026) | #321 | queue. Chrome PASS needed on its head. |
 | Theme-view helper for 018a (#449) | #472 | queue |
 | Warnings: inline styles in components/theme and visuals (#421) | #471 | queue. Edits editor.js, mini-editor.js and designs.js, which task 021 deletes. Merge only if the warning fix is still wanted. |
-| Carousel swipe row (#470) | #474 | queue |
+| Carousel swipe row (#470) | #474 (closed) | Removed: core/swipe-row.js deleted by task 199 (#1092, PR #1099). Nothing left to do. |
 | Layout markup cases (#201) | #381 | Marcos's branch |
 | HexFlip hover and focus (#391) | #482 | queue |
 
