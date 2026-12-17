@@ -1,13 +1,15 @@
 # Task 203: ship Font Awesome icons the theme uses, not the whole set (only after Marcos's decision)
 
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: marccent-theme#1096
 Branch base: master
 Give to: Code in marccent-theme
-Blocked by: Marcos's decision card "Trim Font Awesome to only the icons the theme uses?" (posted 2026-12-17 in thread "Plan marccent-theme code optimization")
-Needs Marcos: Choose one: trim to used icons (recommended), keep full set, or ship a choice of full or trimmed.
+Blocked by: none
+Needs Marcos: none
 Decision: none
+
+## Decision (Marcos, 2026-12-17, card "Trim Font Awesome to only the icons the theme uses?"): Trim to used icons. Keep a documented way for hosts to load the full set.
 
 ## Goal
 If Marcos chooses trimming: `styles/fontawesome.css` imports every icon (`@fortawesome/fontawesome-free/css/all.css`, 74 KB minified of the 181 KB dist/marccent.css). Replace it with a build step that keeps only the icons named in markup and components, and keeps a documented way for a host to use the full set.

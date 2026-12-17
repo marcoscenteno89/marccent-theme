@@ -7,9 +7,20 @@ Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none
 Needs Marcos: none
-Decision: none
+Decision: Marcos, 2026-12-17 (typed, then the card "Delete core/swipe-row.js, or wire it in to replace Swiper?" closed as "Delete the file"): "i think we can get rid of it, i plan on using full swipper functionality". Keep Swiper.
 
-## Goal
+## Facts (checked on origin/master, 2026-12-17)
+- core/swipe-row.js has no importer anywhere in core, components, lib, scripts, tests or markup.
+- Its header says the palette squares in the mini editor are its first use. That is not the case now: the palette squares use Swiper through core/slider-pager.js (connectPager reads Swiper's snapIndex and snapGrid).
+- The React mini editor (components/theme/mini-editor.js) never imported it. Its vanilla root is setupMiniThemeEditor in core/theme-editor.js (ring only).
+- The file is therefore an unused helper that replaces Swiper for the palette squares, if Marcos chooses that.
+
+## Options (Marcos decides)
+- Delete: removal process below, then delete. Recommended.
+- Wire in: rewrite connectPager and the palette squares to use it, and reverse the 2026-12-06 decision to keep Swiper.
+- Keep: no change.
+
+## Original goal (delete option)
 Delete `core/swipe-row.js`, which nothing imports any more. Its only user, the mini editor, was removed by task 161 (PR #980). This is removal only: no behavior changes.
 
 ## REMOVAL PROCESS (docs/AGENTS.md, PR #869)
@@ -37,4 +48,4 @@ Re-run the grep in your branch. If it finds any use other than the file itself, 
 The file is gone from master, the grep is empty, and the PR is open with the output pasted.
 
 ## Notes
-Found by the 2026-12-17 optimization audit (thread "Plan marccent-theme code optimization"). Measured, not guessed.
+Found by the 2026-12-17 optimization audit, then withdrawn after the correction above. The first finding wrongly said the mini editor was its only user.
