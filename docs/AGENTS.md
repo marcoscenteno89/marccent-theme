@@ -149,6 +149,15 @@ Every instance reads the docs before it does anything, and looks at `docs/` agai
 - Hub writes Chrome's browser checks as files under `docs/tasks/chrome/`. When Marcos tells Chrome **"check docs"**, Chrome reads those files on github.com, on `master`, and runs the oldest open one. Its steps are in `docs/handoffs/chrome.md` ("Check docs") and its format in `docs/tasks/chrome/README.md`. Chrome reports to Marcos, not to Hub.
 - Blocked tasks are skipped. Only Hub changes a task's `Status:`.
 
+## Default branch is master, in every repo (Marcos, 2026-12-17: "make that a rule so we have a pattern")
+
+Every repo's default branch is named `master`. Not `main`, not any other name. This is the rule for every repo in the product line, with no exceptions:
+- A new repo is created with `master` as its default branch (`git init -b master`, and the GitHub default branch set to `master` before the first push).
+- Any command, workflow, doc or queue read that names a default branch uses `master`, never `main`.
+- Renaming an existing default branch is done by Marcos on his PC or in GitHub, not by Hub or a thread, because it changes open PRs and CI for that repo.
+
+Marcos's typed words are the approval for this rule (2026-12-17).
+
 ## Standing merge OK (Marcos, 2026-12-17: "standing merge OK")
 
 Marcos gave Hub a standing permission to merge, without asking him each time, including overnight. Hub merges any PR that passes every item of the merge gate below on its current head: CI green, diff read and matching its task, a Playwright or Chrome PASS on that head where the task needs one, and no open question for Marcos.
