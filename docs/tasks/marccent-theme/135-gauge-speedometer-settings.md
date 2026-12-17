@@ -3,7 +3,8 @@ Status: open
 Repo: marccent-theme
 Issue: a new issue is opened from this task (label code, project marccent-theme)
 Blocked by: PR #617 (task 117, gauge and radar setup) merged first. Marcos's order: #617 merges first, then this.
-Needs Marcos: none. Freeze exception decided by Marcos (card "Before 1.0, now", 2026-12-13); recorded in docs/PRODUCT-LINE.md section 9, Decisions.
+Priority: top of the queue (Marcos, 2026-12-17: "start now, I want this merged in an hour").
+Needs Marcos: one open card, the Gauge markup choice: keep master's markup (Hub recommendation) or carry PR #641's removal of the --gauge-* variables and motion-needle-sweep class. Until Marcos decides, do the parts that do not depend on it: the four props, styles/base/animations.css, the needle behaviour, and the cases. Do NOT remove or change any --gauge-* variable in the markup. Freeze exception decided by Marcos (card "Before 1.0, now", 2026-12-13); recorded in docs/PRODUCT-LINE.md section 9, Decisions.
 Branch base: master (after #617 has merged)
 Give to: Code in marccent-theme
 
