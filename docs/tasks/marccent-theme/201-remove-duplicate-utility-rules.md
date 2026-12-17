@@ -2,7 +2,7 @@
 
 Status: open
 Repo: marccent-theme
-Issue: none (Hub writes the issue after this docs PR merges)
+Issue: marccent-theme#1094
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none

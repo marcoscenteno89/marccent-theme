@@ -2,7 +2,7 @@
 
 Status: blocked
 Repo: marccent-theme
-Issue: none
+Issue: marccent-theme#1096
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: Marcos's decision card "Trim Font Awesome to only the icons the theme uses?" (posted 2026-12-17 in thread "Plan marccent-theme code optimization")

@@ -2,7 +2,7 @@
 
 Status: blocked
 Repo: marccent-theme
-Issue: none
+Issue: marccent-theme#1097
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: Marcos's decision card "Load each component's JavaScript only on pages that use it?" (posted 2026-12-17); and the benchmark the decision depends on (not yet written)
