@@ -10,7 +10,7 @@ Check each unit on its own, in the order below, against four bars:
 4. **Lean CSS and JS**: no duplicate rule, no class that repeats a utility, no unused code (the removal process in docs/AGENTS.md).
 
 ## Open decisions (Marcos)
-- Who emits page-level SEO tags: `<title>`, meta description, Open Graph, JSON-LD? Today the theme emits none; the hosts (WordPress, Django) do. Card to post.
+- DECIDED 2026-12-17 (Marcos, card): hosts (WordPress, Django) print the page head: `<title>`, meta description, Open Graph, JSON-LD. The theme supplies the markup that search and answer engines read (landmarks, headings, alt text, time tags, and a JSON-LD helper a host can call).
 - Which native elements to adopt: progress, meter, output, search (MDN read 2026-12-17: fits Gauge, Counter and a search landmark).
 
 ## Order (one unit per task; a group of related units may share a task)
