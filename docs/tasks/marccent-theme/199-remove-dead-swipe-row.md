@@ -5,18 +5,22 @@ Repo: marccent-theme
 Issue: marccent-theme#1092
 Branch base: master
 Give to: Code in marccent-theme
-Blocked by: task 098 (the vanilla mini theme editor, core/mini-theme-editor.js, which is the first planned user of swipeRow)
-Needs Marcos: none
+Blocked by: Marcos's decision card "Delete core/swipe-row.js, or wire it in to replace Swiper?" (2026-12-17)
+Needs Marcos: Choose delete, wire in (replaces Swiper in the palette squares; reverses the 2026-12-06 Swiper decision), or keep.
 Decision: none
 
-## WITHDRAWN (2026-12-17 correction): do not delete
-The first version of this task was wrong. Checked on origin/master (git show, log and grep):
-- The React mini editor (components/theme/mini-editor.js) never imported core/swipe-row.js. Its imports were ModeToggle, GlassToggle, ThemeReset, PaletteSwatches and DesignSelect.
-- The file's own header says swipeRow is for the palette squares in the mini editor, a vanilla version that task 098 still plans. It is the planned helper for that component, not a leftover.
-- The React mini editor itself was deleted in be03508 (task 161). No vanilla mini editor exists yet (core/mini-theme-editor.js is absent).
-So the file is an unused helper waiting for its consumer. Keep it. Re-check this task after task 098 lands; if 098 drops the palette squares, delete the file then.
+## Facts (checked on origin/master, 2026-12-17)
+- core/swipe-row.js has no importer anywhere in core, components, lib, scripts, tests or markup.
+- Its header says the palette squares in the mini editor are its first use. That is not the case now: the palette squares use Swiper through core/slider-pager.js (connectPager reads Swiper's snapIndex and snapGrid).
+- The React mini editor (components/theme/mini-editor.js) never imported it. Its vanilla root is setupMiniThemeEditor in core/theme-editor.js (ring only).
+- The file is therefore an unused helper that replaces Swiper for the palette squares, if Marcos chooses that.
 
-## Original goal (withdrawn)
+## Options (Marcos decides)
+- Delete: removal process below, then delete. Recommended.
+- Wire in: rewrite connectPager and the palette squares to use it, and reverse the 2026-12-06 decision to keep Swiper.
+- Keep: no change.
+
+## Original goal (delete option)
 Delete `core/swipe-row.js`, which nothing imports any more. Its only user, the mini editor, was removed by task 161 (PR #980). This is removal only: no behavior changes.
 
 ## REMOVAL PROCESS (docs/AGENTS.md, PR #869)
