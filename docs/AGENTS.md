@@ -149,6 +149,18 @@ Every instance reads the docs before it does anything, and looks at `docs/` agai
 - Hub writes Chrome's browser checks as files under `docs/tasks/chrome/`. When Marcos tells Chrome **"check docs"**, Chrome reads those files on github.com, on `master`, and runs the oldest open one. Its steps are in `docs/handoffs/chrome.md` ("Check docs") and its format in `docs/tasks/chrome/README.md`. Chrome reports to Marcos, not to Hub.
 - Blocked tasks are skipped. Only Hub changes a task's `Status:`.
 
+## Standing merge OK (Marcos, 2026-12-17: "standing merge OK")
+
+Marcos gave Hub a standing permission to merge, without asking him each time, including overnight. Hub merges any PR that passes every item of the merge gate below on its current head: CI green, diff read and matching its task, a Playwright or Chrome PASS on that head where the task needs one, and no open question for Marcos.
+
+Still never, even under the standing OK:
+- a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md), and CI workflow changes (such as `.github/workflows/`, PR #1052), without Marcos's OK for that PR;
+- a PR with a failing or missing check;
+- a force-push, or a rebase of someone else's branch;
+- a PR that needs a code conflict resolved (Hub merges master into a branch only when there is no conflict; otherwise the PR goes back to Code).
+
+After each merge, Hub reports the merge SHA to the coordinator.
+
 ## Merging: Hub is the release manager
 
 Hub merges PRs. Code never merges. Chrome never merges. Marcos decides open questions, and may merge any PR himself.
