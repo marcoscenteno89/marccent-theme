@@ -7,7 +7,7 @@ Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none
 Needs Marcos: none
-Decision: none
+Decision: Marcos, 2026-12-17 (card "Where should animation rules live"): animations.css only, as the 2026-12-11 rule is written. Component files keep only layout and colour.
 
 ## Goal
 The 2026-12-11 rule (docs/AGENTS.md rule 15): every keyframe and animation class lives in `styles/base/animations.css`. The move left copies in the component files. Delete the copies, so each animation is defined once. No visual change.
