@@ -31,4 +31,8 @@ Native first (docs/PRODUCT-LINE.md section 4, rule 13). If an MDN page does not 
 4. Open the PR. Body starts with `Closes #N` once the issue exists.
 
 ## Notes
-Not checked yet. Found by the 2026-12-17 optimization audit.
+MDN results (read by the coordinator, 2026-12-17; the cloud container cannot read developer.mozilla.org):
+- details name: YES for one open at a time (same name groups details, opening one closes the others). MDN: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details . NOT answered by MDN: outside-click and Escape, so close-menus.js keeps JS for those.
+- CSS scroll snap: NOT CHECKED (the page fetch failed). Slider part stays unverified.
+- ::scroll-button and ::scroll-marker: experimental, Limited availability, NOT Baseline. Not safe to replace the slider's prev, next or dots yet. https://developer.mozilla.org/en-US/docs/Web/CSS/::scroll-button and https://developer.mozilla.org/en-US/docs/Web/CSS/::scroll-marker
+- Native elements that fit existing components (from the same MDN read): progress (task progress), meter (scalar in a known range; gauge and battery), output (calculation result, live region; Counter-style results), search (search landmark, Baseline since Oct 2023). MDN links: /Element/progress, /Element/meter, /Element/output, /Element/search. Found by the 2026-12-17 optimization audit.

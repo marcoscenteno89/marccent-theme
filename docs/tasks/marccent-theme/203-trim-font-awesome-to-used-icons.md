@@ -14,6 +14,6 @@ If Marcos chooses trimming: `styles/fontawesome.css` imports every icon (`@forta
 
 ## Notes
 - This task stays blocked until the decision is recorded in this file (set `Status: open` and the answer in Notes).
-- The MDN check for `@font-face` `src` (does the `.ttf` fallback ever load in current browsers) is still open: MDN page https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/src . Record the result before writing the build step.
+- The MDN check for `@font-face` `src` (does the `.ttf` fallback ever load in current browsers): NOT CONFIRMED. The MDN page https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/src does not say all current browsers support woff2. Check browser support on that page or another source before removing the `.ttf` fallback.
 - A host that swaps `styles/fontawesome.css` (the WordPress plugin prints only a page's icons) must keep working. Test that path.
 - Found by the 2026-12-17 optimization audit.
