@@ -13,7 +13,7 @@ Status: proposal by Hub, for Marcos. It is a rule once merged, so it takes effec
 | Node engine field | None | `package.json` has no `engines` field | n/a | Yes (absent) |
 | Playwright | `@playwright/test` 1.65.1 | `package.json` `devDependencies` | CI `e2e` job (`npm run e2e`) | Yes |
 | axe accessibility engine | `@axe-core/playwright` 4.14.1 | `package.json` `devDependencies` | Playwright tests | Yes |
-| Browser in automated tests | Chromium only | `playwright.config.mjs` (`browserName: 'chromium'`); CI installs `chromium` only | CI `e2e` job | Yes |
+| Browser in automated tests | Chromium, Firefox and WebKit (the Safari engine) | `playwright.config.mjs` (six `firefox-*` and `webkit-*` projects); CI installs `chromium firefox webkit` | CI `e2e` job | Yes |
 | Screen widths | 375 × 812 (phone), 768 × 1024 (tablet), 1280 × 800 (desktop) | `playwright.config.mjs` `projects` | Every e2e test runs at all three | Yes |
 | Server for tests | `npm run cases` on port 4173 | `playwright.config.mjs` `webServer` | CI `e2e` job | Yes |
 | WordPress | 6.9 | `docs/TESTING.md` section 3b: the private-field test runs on WordPress 6.9 | CI of marccent-content (the `private-where` job), not this repo | No: this repo has no WordPress test |
@@ -21,7 +21,7 @@ Status: proposal by Hub, for Marcos. It is a rule once merged, so it takes effec
 | React (optional peer) | React 18 or 19 | `package.json` `peerDependencies` (optional) | none in CI | Yes. This goes away with the vanilla JS migration (`docs/VANILLA-MIGRATION.md`) |
 | Marccent Blocks (WP plugin) | Pinned at a theme tag | `docs/RELEASES.md` "What a dependent does" | `npm run status` | Partly: the WordPress plugin header is in marccent-blocks, not here |
 
-**Declared but not checked by any test in this repo:** WordPress version range, PHP version range, the browsers Firefox and Safari, and every host's PHP and WordPress versions (`docs/SITE-BUILD.md` section 11 says a site's host must match its plugin headers).
+**Declared but not checked by any test in this repo:** WordPress version range, PHP version range, Safari itself (WebKit is tested, Safari's own build is not), and every host's PHP and WordPress versions (`docs/SITE-BUILD.md` section 11 says a site's host must match its plugin headers).
 
 ## Part 2: Decisions
 
