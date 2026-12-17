@@ -77,7 +77,7 @@ Keep the existing tests: the hover turn, leaving turns back, focus turn with Tab
 5. Run the hex-flip spec: `npx playwright test tests/e2e/hex-flip.spec.mjs --trace off`. Paste the pass count.
 6. Run `npm test` in marccent-theme. Paste the pass count line.
 7. Confirm no other file changed: `git diff --stat` should show `styles/hovers.css` and `tests/e2e/hex-flip.spec.mjs` only.
-8. Open a PR. Do not merge. Do not commit `dist/`. Body: `Closes #N` (the issue the merge thread gives), the Step 2 and Step 5 outputs, the `npm test` line.
+8. Open a PR. Do not merge. Do not commit `dist/`. Body: `Closes #1106`, the Step 2 and Step 5 outputs, the `npm test` line.
 
 ## Pass when
 
