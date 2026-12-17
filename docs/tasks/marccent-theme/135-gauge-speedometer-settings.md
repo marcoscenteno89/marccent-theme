@@ -14,7 +14,19 @@ Gauge with face="speedometer" gets four settings, so a speedometer can be tuned 
 - `min` (number, default 0): the value at the start of the dial.
 - `sweep` (number, degrees, default 180): how far the dial turns from start to end.
 - `start` (number, degrees, default 180): the angle where the dial starts (180 = left, the current look).
-- `animate` (boolean, default true): the needle moves from `min` to the value when the page shows it, using a motion class in styles/base/animations.css. With false, the needle sits at the value.
+- `animate` (boolean, default true): turns the needle motion on or off (see Needle behaviour below). With false, the needle sits at the value at once.
+
+## Needle behaviour (Marcos, 2026-12-17, decision card; recorded in the decision log)
+
+- The value lives in the markup: `aria-valuenow` (the current value) and `aria-valuemax` (the top of the range), with `aria-valuemin` from `min`. JS may change `aria-valuenow` to move the needle. Native attributes first (rule 13).
+- Sweep in on scroll: the needle starts at `min` while the gauge is not in view, then moves once to its real value when the gauge scrolls into view. It is decorative but honest.
+- Move on change: when JS changes `aria-valuenow`, the needle eases to the new value.
+- No hover movement. Do not add any hover motion to the needle.
+- Without JS, or with `prefers-reduced-motion: reduce`, the needle shows the real value at once, with no motion.
+- Motion keyframes and classes live only in styles/base/animations.css.
+- Scope: the two-marker comparison ("your plan" against "the next plan") is after 1.0. Do not build it in this task.
+
+Browser APIs to use (check on MDN before writing the code, and name the MDN page checked in the PR body): IntersectionObserver (for the sweep on scroll) and the `prefers-reduced-motion` media query. Cloud threads cannot reach developer.mozilla.org (proxy 403, 2026-12-17). If the thread cannot reach MDN, say so in the PR body and stop at this point for the MDN step; do not write from memory and call it checked. Gauge markup choice (keep master's markup vs carry #641's removal of --gauge-* variables) is NOT decided here; this task keeps master's markup, as the Hub's recommendation until Marcos decides.
 
 The current look must not change when no new setting is given. The ring face is not touched.
 
@@ -42,4 +54,6 @@ The current look must not change when no new setting is given. The ring face is 
 
 - A default look changes (the ring face or the speedometer with no new setting).
 - The animation is outside styles/base/animations.css.
+- The needle does not start at zero on a scroll-in, or it moves on hover.
+- Reduced motion or no-JS does not show the real value at once.
 - Any check fails after one re-run.
