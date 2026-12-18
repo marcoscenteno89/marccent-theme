@@ -1,5 +1,5 @@
 # Task 004: expand button, wide row, on the cases page (PR #297, head 7f3fe5710)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #288 (task 024)
 Install: the cases server from head commit 7f3fe5710903b7ccf866d0a5b867b4ce61eeb859 (none needed on wp.localhost)

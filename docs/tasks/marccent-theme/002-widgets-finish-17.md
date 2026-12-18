@@ -1,5 +1,5 @@
 # Task 002: finish the widgets (#17, T-018)
-Status: done (PR #163, merge dd6aa19; Fixes #17, done not released)
+Status: done
 Repo: marccent-theme
 Issue: marccent-theme#17
 Branch base: master
@@ -42,6 +42,7 @@ From `f6e5fd2`: `components/ui/clock.js`, `dist/marccent.css`, `styles/component
 - Give Hub: the branch, the PR link, the table, and the check output. Hub verifies CI and merges.
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #163, merge dd6aa19; Fixes #17, done not released.
 
 - The freeze (PRODUCT-LINE.md section 3) applies. Do not add any widget that is not in #17. If you see something else that is missing, write it in the PR body as a note. Do not build it.
 - The flip clock sizing is `f6e5fd2`. Keep it in this PR; do not split it out.
