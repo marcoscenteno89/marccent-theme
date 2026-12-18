@@ -1844,7 +1844,7 @@
         "locale": "en-US",
         "timeZone": "UTC"
       },
-      "html": "<time data-component=\"date-time\" dateTime=\"2026-11-06\">Nov 6, 2026</time>"
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06\" data-show=\"date\" data-time-zone=\"UTC\" data-locale=\"en-US\">Nov 6, 2026</time>"
     },
     {
       "case": "a range in one month",
@@ -1855,7 +1855,7 @@
         "locale": "en-US",
         "timeZone": "UTC"
       },
-      "html": "<span data-component=\"date-time\">Nov <time dateTime=\"2026-11-06\">6</time> – <time dateTime=\"2026-11-08\">8</time>, 2026</span>"
+      "html": "<span data-component=\"date-time\" data-end=\"2026-11-08\" data-show=\"date\" data-time-zone=\"UTC\" data-locale=\"en-US\">Nov <time datetime=\"2026-11-06\">6</time> – <time datetime=\"2026-11-08\">8</time>, 2026</span>"
     },
     {
       "case": "an evening, in its zone",
@@ -1865,7 +1865,7 @@
         "locale": "en-US",
         "timeZone": "America/Boise"
       },
-      "html": "<time data-component=\"date-time\" dateTime=\"2026-11-06T18:30:00-07:00\">Nov 6, 2026, 6:30 PM</time>"
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"date-time\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">Nov 6, 2026, 6:30 PM</time>"
     },
     {
       "case": "relative, three days ago",
@@ -1876,7 +1876,7 @@
         "timeZone": "UTC",
         "now": "2026-11-06T12:00:00Z"
       },
-      "html": "<time data-component=\"date-time\" dateTime=\"2026-11-03T12:00:00Z\" title=\"Nov 3, 2026\">3 days ago</time>"
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-03T12:00:00Z\" data-show=\"relative\" data-time-zone=\"UTC\" data-locale=\"en-US\" data-now=\"2026-11-06T12:00:00Z\" title=\"Nov 3, 2026\">3 days ago</time>"
     },
     {
       "case": "another language",
@@ -1887,7 +1887,57 @@
         "locale": "es-MX",
         "timeZone": "UTC"
       },
-      "html": "<span data-component=\"date-time\"><time dateTime=\"2026-11-06\">6 de nov</time> – <time dateTime=\"2026-12-02\">2 de dic</time> 2026</span>"
+      "html": "<span data-component=\"date-time\" data-end=\"2026-12-02\" data-show=\"date\" data-time-zone=\"UTC\" data-locale=\"es-MX\"><time datetime=\"2026-11-06\">6 de nov</time> – <time datetime=\"2026-12-02\">2 de dic</time> 2026</span>"
+    },
+    {
+      "case": "the year",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "year",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"year\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">2026</time>"
+    },
+    {
+      "case": "the month",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "month",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"month\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">November</time>"
+    },
+    {
+      "case": "the weekday",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "weekday",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"weekday\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">Friday</time>"
+    },
+    {
+      "case": "the day",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "day",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"day\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">6</time>"
+    },
+    {
+      "case": "the visitor's own zone",
+      "fields": {
+        "value": "2026-11-06T18:30:00Z",
+        "show": "date-time",
+        "locale": "en-US",
+        "timeZone": "auto"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00Z\" data-show=\"date-time\" data-time-zone=\"auto\" data-locale=\"en-US\">Nov 6, 2026, 6:30 PM</time>"
     }
   ],
   "contact": [
