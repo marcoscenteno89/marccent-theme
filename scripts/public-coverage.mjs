@@ -34,6 +34,8 @@ function walk(dir, keep) {
 const cases = read('markup/cases.json');
 const allowlist = existsSync(join(ROOT, 'markup/coverage-gaps.json')) ? read('markup/coverage-gaps.json') : { gaps: [] };
 const testFiles = existsSync(join(ROOT, 'tests')) ? walk('tests', (f) => f.endsWith('.spec.mjs')) : [];
+// Unit tests: tests/unit/<name>.test.mjs, matched by the same kebab-case name as a .spec.mjs file.
+const unitTestFiles = existsSync(join(ROOT, 'tests/unit')) ? walk('tests/unit', (f) => f.endsWith('.test.mjs')) : [];
 const componentFiles = walk('components', (f) => f.endsWith('.js'));
 // Marcos's ruling (2026-12-08, docs/PRODUCT-LINE.md Decisions): these are helpers, not components. Not public.
 const INTERNAL_HELPERS = new Set([ 'core', 'designs', 'hoc' ]);
@@ -57,7 +59,8 @@ for (const file of componentFiles) {
   entry(name).file = relative(ROOT, join(ROOT, file));
 }
 for (const item of components.values()) {
-  const match = testFiles.find((f) => f.endsWith(`/${item.name}.spec.mjs`) || f === `tests/${item.name}.spec.mjs`);
+  const match = testFiles.find((f) => f.endsWith(`/${item.name}.spec.mjs`) || f === `tests/${item.name}.spec.mjs`)
+    ?? unitTestFiles.find((f) => f === `tests/unit/${item.name}.test.mjs`);
   item.tests = match ? relative(ROOT, join(ROOT, match)) : null;
 }
 
