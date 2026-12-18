@@ -23,3 +23,7 @@ The content folder described in `BUILD.md` step 3 (`sites/<key>/content`, with `
 
 - `RULES.md` (the Marccent-wide rules; these files cite its B6 and B9), in the wp repo at `docs/RULES.md`. The template's files link to it. It is not in this PR: it is a separate rule file, and moving it is a separate change.
 - The template's own folder, `wp/new-site-template`, stays where it is. This PR does not change the wp repo; the wp repo's template is a dependent (see the PR body).
+
+## Two of each kind: basic and cta (decided 2026-12-10, after 1.0)
+
+Every new site starts with two of each kind: a **basic** mode (the default look) and a **cta** mode (the one that draws more attention). The names are `basic` and `cta`, not `primary` and `secondary`, which already name the palette colours (Marcos, 2026-12-10: "yes basic cta"). This is after 1.0 work: nothing here changes the template until 1.0 is released. The full list is in `docs/todo/after-1-0-utilities.md`, section D, and the decision is in `docs/PRODUCT-LINE.md`, section 9.
