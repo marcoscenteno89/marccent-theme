@@ -1,11 +1,14 @@
 # Task 173: remove the vanilla Parallax component (core/parallax.js) and everything that names it
-Status: open
+Status: cancelled (Marcos, 2026-12-17)
 Repo: marccent-theme
 Issue: #1031 (labels `code`, `project: marccent-theme`)
 Blocked by: PR #937 (task 127, React effects.js) merged. The React Parallax lives in components/visuals/effects.js; this task must not run before it is gone.
 Needs Marcos: none (Marcos chose removal on 2026-12-16; PRODUCT-LINE.md section 9 has the decision line)
 Branch base: master
 Give to: Code in marccent-theme
+
+## Cancelled
+Marcos decided on 2026-12-17 that Orbit, Countdown and Parallax functionality must stay. Parallax is not removed. Keep the vanilla core/parallax.js and everything in the table above. Issue #1031 is closed as cancelled. Removal process (AGENTS.md, PR #869): this task removes nothing, so the scan is not needed. If a Parallax removal is wanted later, a new task must be written, and it must start from a fresh scan.
 
 ## Goal
 Parallax (the plain-JS component `data-component="parallax"`) is removed. Nothing else is removed. Scenery is already gone (PR #920).
