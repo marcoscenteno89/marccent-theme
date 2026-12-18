@@ -1477,6 +1477,29 @@
         ],
         "hub": false
       }
+    },
+    {
+      "case": "start at item 1: Build is picked and shown in the hub",
+      "fields": {
+        "start": 1,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
     }
   ],
   "parallax": [
