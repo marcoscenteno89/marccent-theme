@@ -1,7 +1,7 @@
 /*
  * Visual, animation and layout renderers for scripts/markup.mjs (task 073, piece 2, #765): the HTML the React components
- * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, components/widgets/layout.js HexGrid,
- * HexFlip, Timeline, components/widgets/map.js) render on the server, as plain strings, with the same
+ * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, HexGrid, HexFlip and Timeline
+ * (React, removed by task 149), and the Map (React, removed by task 162)) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
  */
@@ -22,13 +22,13 @@ const icon = (name, { style, className } = {}) => {
 // The Button a page gets (components/ui/button.js) for a plain text button, with the attributes given in order.
 const button = (attrs, label) => `<button data-component="button"${attrs}>${label}</button>`;
 
-// HexFlip (components/widgets/layout.js): a hexagon that turns over on hover or focus, front to back.
+// HexFlip (React, removed by task 149): a hexagon that turns over on hover or focus, front to back.
 const hexFlip = ({ front, back, label }) =>
   `<div data-component="hex-flip" class="grid hover-flip-x" tabindex="0"${attr('aria-label', label)}>`
   + `<div class="shape-hexagon col-center text-center bg-gradient">${esc(front)}</div>`
   + `<div class="shape-hexagon col-center text-center pad-x-sm bg-primary-darker">${esc(back)}</div></div>`;
 
-// HexGrid (components/widgets/layout.js): its children interlocked on a grid, each in a cell two columns wide, scaled .94.
+// HexGrid (React, removed by task 149): its children interlocked on a grid, each in a cell two columns wide, scaled .94.
 const hexGrid = (cells, { perRow, at }) => {
   const place = (i) => at ? at[i] : [ Math.floor(i / perRow), (i % perRow) * 2 + Math.floor(i / perRow) % 2 ];
   const cols = at ? Math.max(...at.map(([ , c ]) => c)) + 2 : perRow * 2 + 1;
@@ -94,7 +94,7 @@ const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   return `<li data-component="orbit-item"${text} class="stack orbit-item" style="--item:${size};transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">${inner}</li>`;
 };
 
-// Timeline and TimelineItem (layout.js): events down a gradient line, each told in a card that points at its hexagon marker.
+// Timeline and TimelineItem (React, removed by task 149): events down a gradient line, each told in a card that points at its hexagon marker.
 const timeline = (events) => {
   const rows = events.map((event, i) => {
     const first = i === 0;
@@ -115,20 +115,16 @@ const timeline = (events) => {
   return `<ol data-component="timeline" class="list-plain grid cols-1 gap-0">${rows}</ol>`;
 };
 
-// Map (components/widgets/map.js) as its data-* markup: the engine draws the map from it (core/maps.js).
+// Map as its data-* markup: the engine draws the map from it (core/maps.js). The places are
+// the rows (data-rows, JSON), one pin each; no data-marker or data-markers.
 const map = (f) => {
-  const marker = !!f.marker;
-  const title = marker ? f.title : f.title;
-  const link = marker ? (f.link || undefined) : undefined;
-  const markers = f.markers?.length ? JSON.stringify(f.markers) : undefined;
+  const rows = f.rows?.length ? JSON.stringify(f.rows) : undefined;
   return '<div data-component="map" class="map col-center round overflow-hidden"'
     + attr('data-key', f.key || undefined)
     + attr('data-latitude', f.latitude) + attr('data-longitude', f.longitude) + attr('data-zoom', f.zoom)
-    + attr('data-marker', marker ? '' : undefined)
-    + attr('data-title', title)
-    + attr('data-link', link)
-    + attr('data-markers', markers)
-    + attr('data-cluster', markers && f.cluster === false ? 'false' : undefined)
+    + attr('data-title', f.title)
+    + attr('data-rows', rows)
+    + attr('data-cluster', rows && f.cluster === false ? 'false' : undefined)
     + attr('data-embed', f.embed || undefined)
     + '></div>';
 };

@@ -1,6 +1,6 @@
 /*
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
- * (components/widgets/carousel.js, removed by task 164, slider-pager.js, card-fan.js, ui/board.js (removed by task 143), ui/trace.js,
+ * (components/widgets/carousel.js, removed by task 164, slider-pager.js, ui/board.js (removed by task 143), ui/trace.js,
  * effects.js Parallax) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
  * function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React, no components.
  */
@@ -13,7 +13,7 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 const icon = (name, { style } = {}) =>
   `<i data-component="icon" class="fa-solid fa-${name}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
 
-// SliderPager (components/widgets/slider-pager.js): previous, the position (empty on the server), next.
+// SliderPager (removed by task 164; core/slider-pager.js is the plain-JS pager): previous, the position (empty on the server), next.
 const sliderPager = ({ compact } = {}) => {
   const arrow = `border:0;background:none;color:inherit;cursor:pointer${compact ? ';padding:.3em .5em' : ''}`;
   const iconStyle = compact ? { style: 'width:1.75em' } : undefined;
@@ -42,7 +42,7 @@ export const renderers = {
   },
   // The pager on its own, after a Swiper of 30rem slides (renderers in markup.mjs: usePager runs in a wrapper component).
   sliderPager: (f) => swiper(f.slides, '30rem') + sliderPager({ compact: !!f.compact }),
-  // CardFan (components/widgets/card-fan.js): the cards stacked, each in its .card-fan-item (--i) of the fan (--cards).
+  // CardFan (markup and CSS only, card-fan.css): the cards stacked, each in its .card-fan-item (--i) of the fan (--cards).
   cardFan: (f) => {
     const cards = f.cards;
     const items = cards.map((title, i) =>

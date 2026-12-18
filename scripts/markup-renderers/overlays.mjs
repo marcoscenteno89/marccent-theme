@@ -79,7 +79,8 @@ const menu = (f) => {
   const layout = f.layout || undefined;
   if (!f.fold) return menuNav({ items: f.items, label: f.label, iconOnly: f.iconOnly, layout });
   const id = 'id-1';
-  const nav = menuNav({ items: f.items, label: f.label, iconOnly: f.iconOnly, layout, className: 'menu-fold' });
+  // The fold's nav gets its own name ("Main menu"), not the plain nav's: two navs named "Main" on one page fail axe's landmark-unique (#1014).
+  const nav = menuNav({ items: f.items, label: `${f.label} menu`, iconOnly: f.iconOnly, layout, className: 'menu-fold' });
   return '<div class="toggle-fold">'
     + `<button type="button" class="btn menu-fold-toggle" data-component="toggle-button" data-icon="bars" data-active-icon="xmark" aria-expanded="false" aria-controls="${id}" aria-label="${esc(`${f.label} menu`)}" id="${id}-toggle" popovertarget="${id}">`
     + `${icon('bars', { className: 'btn-icon' })}</button>`
@@ -174,8 +175,9 @@ const popover = (f) => {
 
 // --- Alert (components/ui/alert.js, removed by task 142) -----------------------------------------------------------------------------------
 
-// Alert: a box in its tone's fill; role alert for danger, status for the rest.
+// Alert: a box in its tone's fill; role alert for danger, status for the rest. active false renders nothing (as the component does).
 const alert = (f) => {
+  if (f.active === false) return '';
   const tone = f.tone ?? 'primary';
   const role = tone === 'danger' ? 'alert' : 'status';
   const variant = f.variant ? ` variant-${esc(f.variant)}` : '';

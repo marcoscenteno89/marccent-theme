@@ -15,16 +15,16 @@ Run the no-login browser check for PR #916 on its head commit and record the res
 ## Steps
 1. In the PR's worktree, fetch and check out the head: `git fetch origin && git checkout 808c83388ad51512807b007aab28a6e10af40ac8`. If the PR head is no longer `808c83388ad51512807b007aab28a6e10af40ac8`, stop and record the new head in the PR body; do not check another commit.
 2. `npm ci && npm run build && npm run cases` (the cases server runs on port 4321).
-3. Find the Map case key in `markup/cases.json` (the key that holds the map component). Playwright (Chrome channel, visible window) on http://localhost:4321/#<that key> at widths 375, 768 and 1280, light and dark: screenshot at deviceScaleFactor 2, run axe on the map's section, record console errors. If a map tile request fails because the sandbox has no network, record the failing URLs and treat them as an environment note, not a console error of the page.
+3. Find the Map case key in `markup/cases.json` (the key that holds the map component). Playwright (Chrome channel, visible window) on http://localhost:4321/#<that key> at widths 375, 768 and 1280, light and dark: screenshot at deviceScaleFactor 2, run axe on the map's section, record every violation by impact (`minor`, `moderate`, `serious`, `critical`), and record console errors. The gate is zero `serious` and zero `critical`. If a map tile request fails because the sandbox has no network, record the failing URLs and treat them as an environment note, not a console error of the page.
 4. Run `npx playwright test map --trace off` and record the pass count.
 
 ## Pass when
-- Six of six combinations: zero axe violations (any impact), zero console errors other than the tile-network note in step 3.
+- Six of six combinations: zero axe violations with impact `serious` or `critical`, zero console errors other than the tile-network note in step 3. Minor and moderate axe violations are recorded in the PR body but do not fail the check (Marcos, 2026-12-15: "Fail only serious/critical").
 - The map renders its places from the rows (the places are visible in the section, no empty panel).
 - The map spec passes.
 
 ## Fail when
-- Any axe violation or console error in any combination: FAIL, with the selector and the text.
+- Any `serious` or `critical` axe violation, or any console error in any combination: FAIL, with the selector and the text. Count `minor` and `moderate` violations and list them; they do not fail.
 - The map is empty or a spinner: FAIL.
 
 ## Not known

@@ -3,6 +3,11 @@
 Each release, newest first. From 1.0 the versions are semantic: what a patch, a minor and a major may change is in the
 README (Versions → What a version promises).
 
+## Unreleased
+
+### Changed
+- The ticket variant (`variant="ticket"`, `.variant-ticket`, markup/variants.json) is on Card, Section and Alert: Section and Alert take the `variant` setting now, rendered by the markup renderers (T-030a, #396). Modal's ticket look is still open (T-030b, #397), so Modal is not listed here yet.
+
 ## 1.0.0-rc.28
 
 ### Added
@@ -22,6 +27,12 @@ README (Versions → What a version promises).
   With `period`, `autoPlay` is not used; a pick only marks and shows the item (the pointer doesn't move).
 
 ### Changed
+- Map's places come from rows (settings version 2, refs #50, #400): the typed `marker` and `markers` settings are gone.
+  The places are a field group's rows, read whole: `data-rows` (JSON) in the markup, `rows` in React, each row
+  `{ latitude, longitude, title, link }` (a pin each; `link` is the Google Maps address its click opens). A single pin
+  is one row. Breaking for hand-written markup and React callers: `data-marker` and `data-markers` are removed, and
+  pins are no longer `{ lat, lng }`. `center` keeps `{ lat, lng }` (Google's shape). Cases: "a pin and an embed
+  fallback", "pins, clustered".
 - Orbit `sync` in the plain-JS engine (core/orbit.js), as the React Orbit's: a synced Orbit's pick is the clock's (item
   floor(local time / `interval`) mod the count), it moves on at each boundary, never pauses, and its items aren't
   clickable. Without items, `positions` and `startAngle` give a ring and a pointer alone (a clock's minutes). Cases:

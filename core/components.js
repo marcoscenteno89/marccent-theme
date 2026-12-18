@@ -11,7 +11,6 @@ import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
-import { watchContact } from './contact';
 import { toastSI, setupToast } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
@@ -28,6 +27,7 @@ import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
 import { setupRadar } from './radar';
+import { setupPagination } from './pagination';
 import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
 import { setupPrice } from './price';
@@ -229,9 +229,6 @@ define('file-drop', fileDrop);
 // Section divider (Divider): one that follows the scroll; the rest is CSS.
 define('divider', watchDivider);
 
-// Contact: a phone or email link's href, built from its value (core/contact.js).
-define('contact', watchContact);
-
 // Consent: the cookie banner (core/consent.js).
 define('consent', watchConsent);
 
@@ -393,6 +390,8 @@ define('step-bar', stepBar);
 define('radial-menu', radialMenu);
 define('data-table', dataTable);
 
+// Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
+define('pagination', setupPagination);
 // Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
 define('price', setupPrice);
 // TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
@@ -401,16 +400,15 @@ define('tag-input', tagInput);
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
  * Google's embed without a key. data-key (or the page's window.marccentMapsKey), data-latitude, data-longitude, data-zoom;
- * data-marker for a pin on the center (data-title, data-link: a Google Maps address its click opens); data-markers,
- * pins as JSON ([{ "lat", "long", "title", "link" }]), clustered unless data-cluster="false", the map fitting them
- * unless data-fit="false"; data-embed for the fallback. What's in the box until then (a no-script link) stays when
- * nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
+ * data-rows: the places as JSON, one pin each ([{ "latitude", "longitude", "title", "link" }], a field group's rows),
+ * clustered unless data-cluster="false", the map fitting them unless data-fit="false"; data-title and data-embed for the
+ * fallback. What's in the box until then (a no-script link) stays when nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
  */
-// data-markers: the pins, or none when it isn't a JSON list.
-const places = (json) => {
+// data-rows: the places, or none when it isn't a JSON list (core/maps.js skips a row without a latitude and longitude).
+const rows = (json) => {
   try {
     const list = JSON.parse(json ?? '[]');
-    return Array.isArray(list) ? list.filter((p) => Number.isFinite(Number(p?.lat)) && Number.isFinite(Number(p?.long))) : [];
+    return Array.isArray(list) ? list : [];
   } catch {
     return [];
   }
@@ -423,8 +421,8 @@ define('map', (box) => {
     stopWatching();
     stopWatching = null;
     map = await drawMap(box, {
-      key: d.key || undefined, center: { lat: Number(d.latitude), long: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
-      marker: 'marker' in d ? { title: d.title, link: d.link } : undefined, markers: places(d.markers),
+      key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
+      rows: rows(d.rows),
       cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
     });
   }, '400px');

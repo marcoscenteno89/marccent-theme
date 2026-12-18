@@ -59,7 +59,7 @@ Hub changes a task to `open` when the task before it merges. Tasks 003, 007, 008
 | Slider pager (task 026) | #321 | queue. Chrome PASS needed on its head. |
 | Theme-view helper for 018a (#449) | #472 | queue |
 | Warnings: inline styles in components/theme and visuals (#421) | #471 | queue. Edits editor.js, mini-editor.js and designs.js, which task 021 deletes. Merge only if the warning fix is still wanted. |
-| Carousel swipe row (#470) | #474 | queue |
+| Carousel swipe row (#470) | #474 (closed) | Removed: core/swipe-row.js deleted by task 199 (#1092, PR #1099). Nothing left to do. |
 | Layout markup cases (#201) | #381 | Marcos's branch |
 | HexFlip hover and focus (#391) | #482 | queue |
 
@@ -123,7 +123,7 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js, editor.js, designs.js, mini-editor.js | 018 | |
 | components/visuals/canvas.js, canvas-scanner.js, animations.js | 019 | core/canvas-background.js exists: check |
 | components/pause-offscreen.js | 019 | core/offscreen.js exists: check |
-| components/visuals/effects.js (Countdown, Parallax) | 020 | |
+| components/visuals/effects.js (Countdown, Parallax) | 020 | Parallax removed by task 173 (2026-12-16); Countdown done |
 | components/ui/code.js, consent.js, modal.js, popover.js | 021 | core twin exists (define). Check and delete. |
 | components/widgets/divider.js, map.js, sidebar.js | 021 | core twin exists. Check and delete. |
 | lib/store.js, context.js, close-menus.js, scrolled.js, in-view.js, media.js, link.js, inverse-mode.js | 021 | shared helpers that import React. Rewrite as plain JS or delete with their last user. |
@@ -132,7 +132,7 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/widgets/layout.js | 029 | task 029 (2026-12-06), issue #265; also #201 (no case, no test file) |
 | components/ui/calendar.js | in flight | PR #469 (issue #434); no task file |
 | components/ui/compare.js | in flight | PR #440 (issue #262); no task file |
-| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06) |
+| components/ui/gauge.js, radar.js, code-tabs.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06). contact.js is task 166 (twin already on master) |
 
 ## Behavior tag (Marcos, 2026-12-06)
 
@@ -180,7 +180,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | ui/code.js | yes | none | core define('code') |
 | ui/compare.js | yes | none | core/compare.js |
 | ui/consent.js | yes | none | core define('consent') | Deleted in PR #934 (2026-12-14, task 125).
-| ui/contact.js | yes | yes | formats the tel or mailto value (replace) |
+| ui/contact.js | yes | yes | formats the tel or mailto value (replace). Done: twin `core/contact.js` on master; React file deleted by task 166 (PR #999) |
 | ui/count-up.js | yes | none | core define('count-up') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/counter.js | yes | none | core define('counter') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/data-table.js | yes | none | core/data-table.js | Deleted in PR #934 (2026-12-14, task 125).
@@ -228,7 +228,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030. Hub writes the tasks; Code does them in order.
+**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, date-time and pagination are in task 030. Contact is done (twin `core/contact.js`; React file deleted by task 166). Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 
