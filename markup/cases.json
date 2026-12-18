@@ -1477,6 +1477,29 @@
         ],
         "hub": false
       }
+    },
+    {
+      "case": "a center image, no hub: the image replaces the title and text",
+      "fields": {
+        "center": "/media/hero.jpg",
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
     }
   ],
   "parallax": [
