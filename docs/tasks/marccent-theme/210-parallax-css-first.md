@@ -2,7 +2,7 @@
 Status: open
 Repo: marccent-theme
 Issue: none (this task file is the ticket)
-Supersedes: task 173 (remove Parallax). Marcos chose on 2026-12-18 to keep the Parallax component and make it CSS first. Task 173 must not run.
+Supersedes: task 173 (remove Parallax; already cancelled 2026-12-17, file unchanged). Marcos chose on 2026-12-18 to keep the Parallax component and make it CSS first.
 Blocked by: none
 Needs Marcos: none
 Branch base: master
