@@ -1,9 +1,10 @@
 /*
  * Countdown: a blur-digit (the bars of one digit, blurred together by the SVG filter in the markup) counted down from
  * data-from (default 5) to 0: the digit is set in its data-digit, collapsed to a dot between digits. The timer runs on
- * data-component="blur-digit" with data-name="countdown" (the markup Countdown renders). When 0 has shown it fires
- * "countdown-done" on the element (bubbling; the React Countdown's onDone) and stays on 0. The plain-JS twin of
- * effects.js's CountdownTimer. Returns a function that stops it.
+ * data-component="blur-digit" with data-name="countdown" (the markup Countdown renders). Once 0 has shown for its hold, it
+ * fires "countdown-done" once, on the .countdown element (a CustomEvent, bubbling; the React Countdown's onDone), and
+ * stays on 0. A page listens with element.addEventListener('countdown-done', …) or on any
+ * ancestor. The plain-JS twin of effects.js's CountdownTimer. Returns a function that stops it.
  */
 const COUNTDOWN_GAP = 600; // ms the bars sit collapsed between digits
 const COUNTDOWN_HOLD = 1000; // ms each digit holds
