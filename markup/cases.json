@@ -637,7 +637,7 @@
         "longitude": -112.034,
         "zoom": 8,
         "title": "Our locations",
-        "embed": "",
+        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed",
         "rows": [
           {
             "latitude": 43.4917,
