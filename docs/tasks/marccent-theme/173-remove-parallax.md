@@ -8,7 +8,7 @@ Branch base: master
 Give to: Code in marccent-theme
 
 ## Cancelled
-Marcos decided on 2026-12-17 that Orbit, Countdown and Parallax functionality must stay. Parallax is not removed. Keep the vanilla core/parallax.js and everything in the table above. Issue #1031 is closed as cancelled. Removal process (AGENTS.md, PR #869): this task removes nothing, so the scan is not needed. If a Parallax removal is wanted later, a new task must be written, and it must start from a fresh scan.
+Marcos decided on 2026-12-17 that Orbit, Countdown and Parallax functionality must stay. Parallax is not removed. Keep the vanilla core/parallax.js and everything in the table above. Issue #1031 is to be closed as cancelled by Marcos (he types the close). Removal process (AGENTS.md, PR #869): this task removes nothing, so the scan is not needed. If a Parallax removal is wanted later, a new task must be written, and it must start from a fresh scan.
 
 ## Goal
 Parallax (the plain-JS component `data-component="parallax"`) is removed. Nothing else is removed. Scenery is already gone (PR #920).
