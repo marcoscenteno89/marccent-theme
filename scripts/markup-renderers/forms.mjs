@@ -126,7 +126,8 @@ export const renderers = {
   form: (f) => form(f),
   stepForm: (f) => stepForm(f),
   tagInput: (f) => tagInput(f, idCounter()),
-  miniThemeEditor: (f) => miniThemeEditor(f),
+  // A section's editor sits in a wrapper with the section's id, as on a page: the editor themes that element (PR #426).
+  miniEditor: (f) => (f.scope === 'site' ? miniThemeEditor(f) : `<div id="${esc(f.scope)}"><h3>Section</h3>${miniThemeEditor(f)}</div>`),
   themeEditor: (f) => themeEditor(f),
   // Palette cards and swatches (theme/palette-cards.js, removed by task 129, palette-swatches.js): one loading spinner until the theme loads.
   // Design styles (theme/designs.js, removed by task 161): one loading spinner until the theme loads; the setups build the cards and the select.

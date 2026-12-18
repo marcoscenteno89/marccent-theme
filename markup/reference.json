@@ -1305,13 +1305,20 @@
       "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
     }
   ],
-  "miniThemeEditor": [
+  "miniEditor": [
     {
       "case": "the site's",
       "fields": {
         "scope": "site"
       },
       "html": "<div data-component=\"mini-theme-editor\" data-scope=\"site\" class=\"grid items-center gap-xs mini-theme-editor\" role=\"group\" aria-label=\"Site theme\"><div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"palette-swatches\" data-scope=\"site\" data-slider=\"true\" class=\"grid items-center gap-xs\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
+    },
+    {
+      "case": "a section's, under its heading",
+      "fields": {
+        "scope": "section-demo"
+      },
+      "html": "<div id=\"section-demo\"><h3>Section</h3><div data-component=\"mini-theme-editor\" data-scope=\"section-demo\" class=\"grid items-center gap-xs mini-theme-editor\" role=\"group\" aria-label=\"section-demo\"><div data-component=\"design-select\" data-scope=\"section-demo\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"section-demo\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"section-demo\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"palette-swatches\" data-scope=\"section-demo\" data-slider=\"true\" class=\"grid items-center gap-xs\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"section-demo\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div></div>"
     }
   ],
   "themeEditor": [

@@ -7,7 +7,7 @@ test.setTimeout(90000);
 test('the theme editor and the mini theme editor render with a theme, not spinners', async ({ page }) => {
   await page.goto('/#themeEditor');
   const full = page.locator('section[id="themeEditor"] [data-component="theme-editor"]').first();
-  const mini = page.locator('section[id="miniThemeEditor"] [data-component="mini-theme-editor"]').first();
+  const mini = page.locator('section[id="miniEditor"] [data-component="mini-theme-editor"]').first();
 
   await expect(full.locator('[data-component="palette-cards"] [data-palette]').first()).toBeAttached({ timeout: 10000 });
   await expect(mini.locator('[data-palette]').first()).toBeAttached({ timeout: 10000 });

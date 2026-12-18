@@ -24,7 +24,7 @@ Listed in the order they appear in `RENDER`, from `grep -n` on `scripts/markup.m
 button, cardButton, icon, section, grid, card, menu, toggleButton, modal, drawer, sidebar, accordion, tooltip,
 popover, alert, map, animation, graph, animations, board, carousel, sliderPager, clock, countUp, gauge,
 radar, cardFan, calendar, code, codeTabs, compare, countdown, counter, dataTable, marquee, divider, dock, nav,
-expandButton, field, fileDrop, form, blur, hexFlip, hexGrid, layout, linkPreview, loading, miniThemeEditor,
+expandButton, field, fileDrop, form, blur, hexFlip, hexGrid, layout, linkPreview, loading, miniEditor,
 themeEditor, paletteCards, paletteSwatches, toggles, orbit, solarSystem, pagination, parallax, date-time,
 consent, contact, price, radialMenu, rating, stars, stepBar, stepForm, tabBar, tagInput,
 timeline, trace, typeset

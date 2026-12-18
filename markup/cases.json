@@ -1221,11 +1221,17 @@
       }
     }
   ],
-  "miniThemeEditor": [
+  "miniEditor": [
     {
       "case": "the site's",
       "fields": {
         "scope": "site"
+      }
+    },
+    {
+      "case": "a section's, under its heading",
+      "fields": {
+        "scope": "section-demo"
       }
     }
   ],
