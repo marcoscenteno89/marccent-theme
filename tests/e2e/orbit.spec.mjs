@@ -297,7 +297,16 @@ test('orbit: the wheel turns with the pick, and offset adds 90 degrees', async (
 
 test('orbit: hub false leaves out the title and text', async ({ page }) => {
   await page.goto('/#orbit');
-  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub))');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub)):not(:has(img.orbit-center))');
   await expect(orbit).toHaveCount(1);
+  await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
+});
+
+// A center image replaces the hub: with center set, the Orbit has the image in the middle and no title and text (.orbit-hub).
+test('orbit: a center image replaces the hub', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-center):has(.orbit-list)').first();
+  await expect(orbit.locator('img.orbit-center')).toBeVisible();
+  await expect(orbit.locator('.orbit-hub')).toHaveCount(0);
   await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
 });
