@@ -301,3 +301,18 @@ test('orbit: hub false leaves out the title and text', async ({ page }) => {
   await expect(orbit).toHaveCount(1);
   await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
 });
+
+// The start setting (markup/cases.json, the case "start at item 1...": start 1 with three items): the item at that index is
+// picked on load, and the hub shows its title and text.
+test('orbit start: the item at start is picked and its title and text show in the hub on load', async ({ page }) => {
+  await page.goto('/#orbit');
+  // The case's article on the cases page; its first Orbit is the theme's (reference) copy, before the adapters' copies.
+  const orbit = page.locator('section[id="orbit"] article:has(h3:text-is("start at item 1: Build is picked and shown in the hub"))')
+    .locator('[data-component="orbit"]').first();
+  const items = orbit.locator('[data-component="orbit-item"] button');
+  await expect(items.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(items.nth(0)).toHaveAttribute('aria-pressed', 'false');
+  await expect(items.nth(2)).toHaveAttribute('aria-pressed', 'false');
+  await expect(orbit.locator('[aria-live] strong')).toHaveText('Build');
+  await expect(orbit.locator('[aria-live] p')).toHaveText('Then we make it.');
+});
