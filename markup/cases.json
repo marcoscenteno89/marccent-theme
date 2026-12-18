@@ -856,6 +856,12 @@
       "fields": {
         "from": 5
       }
+    },
+    {
+      "case": "from 1",
+      "fields": {
+        "from": 1
+      }
     }
   ],
   "dataTable": [
