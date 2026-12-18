@@ -1,4 +1,4 @@
-# Task 210: Orbit's `start` setting picks that item (issue #1145)
+# Task 214: Orbit's `start` setting picks that item (issue #1145)
 Status: open
 Repo: marccent-theme
 Issue: #1145 (labels `code`, `project: marccent-theme`). The PR says `Closes #1145`.

@@ -1,4 +1,4 @@
-# Task 213: document and test the `countdown-done` event (issue #1149)
+# Task 217: document and test the `countdown-done` event (issue #1149)
 Status: open
 Repo: marccent-theme
 Issue: #1149 (labels `code`, `project: marccent-theme`). The PR says `Closes #1149`.

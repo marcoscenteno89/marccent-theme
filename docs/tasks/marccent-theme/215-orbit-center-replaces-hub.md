@@ -1,4 +1,4 @@
-# Task 211: an Orbit's `center` image replaces the hub (issue #1146)
+# Task 215: an Orbit's `center` image replaces the hub (issue #1146)
 Status: open
 Repo: marccent-theme
 Issue: #1146 (labels `code`, `project: marccent-theme`). The PR says `Closes #1146`.

@@ -1,4 +1,4 @@
-# Task 212: Orbit `radius` and `wedge` settings (issue #1148)
+# Task 216: Orbit `radius` and `wedge` settings (issue #1148)
 Status: open
 Repo: marccent-theme
 Issue: #1148 (labels `code`, `project: marccent-theme`). The PR says `Closes #1148`.
