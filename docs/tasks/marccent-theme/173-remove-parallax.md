@@ -2,7 +2,7 @@
 Status: open
 Repo: marccent-theme
 Issue: #1031 (labels `code`, `project: marccent-theme`)
-Blocked by: PR #937 (task 127, React effects.js) merged. The React Parallax lives in components/visuals/effects.js; this task must not run before it is gone.
+Blocked by: none. Checked on master 5a4deec (2026-12-18): components/visuals/effects.js is already gone (GitHub returns 404), so the old PR #937 block is stale. Do not wait for PR #937; it is a stale PR for Marcos to decide (see task 127).
 Needs Marcos: none (Marcos chose removal on 2026-12-16; PRODUCT-LINE.md section 9 has the decision line)
 Branch base: master
 Give to: Code in marccent-theme
@@ -20,15 +20,21 @@ Before deleting, list every use. Hits on master at 2026-12-16 (`git grep -n -i p
 | File | Lines | Action |
 |---|---|---|
 | core/parallax.js | whole file | `git rm` (it also exports `reducedMotion`, which is re-exported from motion.js; no other importer) |
-| core/components.js | 27 (`import { watchParallax } from './parallax';`), 251 (comment), 252 (`define('parallax', ...)`) | delete all three lines |
+| core/components.js | 26 (`import { watchParallax } from './parallax';`), 248 (comment), 249 (`define('parallax', ...)`) | delete all three lines |
 | core/motion.js | 2 (comment names "Orbit, Parallax") | reword the comment to name Orbit only; no code change |
 | markup/settings.json | the "Parallax" entry (line 48) | delete the entry; keep the file valid JSON |
-| markup/cases.json | the `"parallax": [` block (line 1363) | delete the block |
-| markup/reference.json | the `"parallax": [` block (line 1535) | do NOT edit by hand: run `npm run markup` after the removal |
-| scripts/markup-renderers/motion.mjs | line 4 (comment), lines 66 to 67 (the `parallax:` renderer) | delete the renderer line and its comment line |
+| markup/cases.json | the `"parallax": [` block (line 1482) | delete the block |
+| markup/reference.json | the `"parallax": [` block (line 1582) | do NOT edit by hand: run `npm run markup` after the removal |
+| scripts/markup-renderers/motion.mjs | line 4 (comment), lines 67 to 68 (the comment and the `parallax:` renderer) | delete both lines |
 | scripts/markup-renderers/README.md | line 28 (list that names `parallax`) | remove the word |
 | styles/base/animations.css | lines 166 to 167 (`/* PARALLAX ... */` comment and `.parallax` rule) | delete both lines |
 | tests/e2e/parallax.spec.mjs | whole file | `git rm` |
+
+Line numbers above were re-checked on master 5a4deec (2026-12-18). Older numbers (27, 251, 252, 1363, 1535, 66 to 67) were stale.
+
+Other repos (scan 2026-12-18, code search on each repo's default branch; the search index may miss files, so re-grep before you rely on it):
+- marccent-blocks: `src/blocks/parallax/` (block.json, index.js, render.php) and `src/runtime/islands/parallax.js` use the theme's Parallax (render.php calls the island `parallax`). These are NOT removed by this task. They are a downstream dependent: marccent-blocks needs its own issue after this removal (core first, rule 7). Hub files it when this task merges.
+- marccent-wp, marccent-content, marccent-patterns, marccent-kits, django-marccent: no hit in code search.
 
 Docs that name it are updated by the docs PR, not here.
 
