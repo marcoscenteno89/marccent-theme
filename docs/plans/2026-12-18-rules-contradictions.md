@@ -5,6 +5,10 @@ winner the draft `docs/AGENTS.md` uses until Marcos decides. Nothing here is dec
 
 Line numbers are from `master` at 94e2095, before the draft.
 
+**Status (2026-12-18):** Marcos tapped "Accept all ten recommended answers" on the card. The draft applies each recommended winner.
+D5 and D6 take effect only after the Ai Agents Queue project confirms its runner reads issue bodies and `PRIORITY.md`.
+The merge of PR #1162 still needs Marcos's typed OK, because it changes rules.
+
 ## D1. Who merges, and does Hub read every diff?
 
 - **Side A:** Hub merges. `docs/AGENTS.md:42` ("Hub merges"); `:163` (standing OK, Hub merges any PR that passes the gate);
