@@ -1,8 +1,7 @@
 import { toHex } from '../lib/css-color';
 
 /*
- * Google Maps in the theme's colors, shared by Map (components/widgets/map.js) and the markup engine's map
- * (core/components.js): the Maps script loads once a page, the map's colors are read from the CSS where it sits (its
+ * Google Maps in the theme's colors, used by the markup engine's map (core/components.js): the Maps script loads once a page, the map's colors are read from the CSS where it sits (its
  * section's palette and mode, not the site-wide theme), a pin in the theme's secondary, and Google's plain embed
  * where there's no key or Google refuses it.
  */
