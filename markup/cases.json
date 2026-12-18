@@ -1477,6 +1477,29 @@
         ],
         "hub": false
       }
+    },
+    {
+      "case": "a custom radius: the ring at 30% of the box",
+      "fields": {
+        "radius": "30cqi",
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
     }
   ],
   "parallax": [
