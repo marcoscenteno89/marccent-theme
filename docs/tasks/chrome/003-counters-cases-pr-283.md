@@ -1,5 +1,5 @@
 # Task 003: counters, clock and blur on the cases page (PR #283, head cff9f75e5)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #221 (vanilla JS only; task 015); #294 (blur defect)
 Install: the cases server from head commit cff9f75e51e78782e97ee87f4dff620b1a53407e (none needed on wp.localhost)

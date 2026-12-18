@@ -1,15 +1,14 @@
 import {
   Ellipse, Rect, createColor, linearGradient, randomPosition, metaballPath, glowSprite, randomWanderPath, wander
 } from "@marccent/util/canvas";
-import { Grid } from "../lib/grid_helper";
 
 /*
  * Canvas animations on @marccent/util 2.x, each a class (extends Animation): setup() builds its objects once,
  * theme(t) takes the theme's colors, draw() draws a frame, destroy() cleans up. Plain JavaScript: the canvas
  * backgrounds run them from markup (watchCanvases, core/canvas-background.js) and React wraps them as components
- * (animate() in components/visuals/canvas.js). Animations with few objects use util Shapes (c.add(), c.run()); ones
+ * (animate() in components/visuals/canvas.js, removed by task 163). Animations with few objects use util Shapes (c.add(), c.run()); ones
  * with hundreds (Fire, ParticleFlowfield, OrbitAnim) keep them in a ParticlePool and draw straight to the 2D
- * context, since a Shape per item costs too much per frame. The stock chart is one too (Chart).
+ * context, since a Shape per item costs too much per frame.
  */
 
 /* ---------- helpers ---------- */
@@ -78,7 +77,7 @@ class ParticlePool {
 /**
  * Animation: the base class of every background. A subclass builds its objects once in setup(), takes per-theme
  * values (colors, gradients) in theme(t), draws one frame in draw() and undoes what setup started (timers, Scene
- * objects) in destroy(). animate() (components/visuals/canvas.js) runs it on a withThemeCanvas canvas, watchCanvases
+ * objects) in destroy(). animate() (components/visuals/canvas.js, removed by task 163) runs it on a withThemeCanvas canvas, watchCanvases
  * (core/canvas-background.js) behind any element. this.c is the util Scene, this.p its p5
  * instance and this.el the div the canvas sits in. colors: CSS colors that replace the theme's in theme(t), so the
  * animation keeps them whatever the theme (white snow, red fire over a photo); this.fixed, or null for the theme's.
@@ -720,65 +719,4 @@ class Bubbles extends Animation {
   }
 }
 
-/* ---------- chart ---------- */
-
-/**
- * Chart: the stock chart, an Animation like the backgrounds: the closing prices as a line, and a crosshair under the
- * pointer whose day and price it writes into the readout element (no React state, so hovering re-renders nothing).
- * data({ obj, base, pts }) takes a ticker: obj { data, min, max }, base price steps a column, pts a step's size.
- */
-class Chart extends Animation {
-  setup() {
-    const p = this.p;
-    p.frameRate(30);
-    p.textSize(10);
-    p.fill(255);
-    p.strokeWeight(1);
-    p.stroke(255);
-  }
-
-  theme(t) {
-    this.rgb = t.rev().rgb;
-  }
-
-  // Hover grid (grid_helper Grid): a column per day, a row per price step from max down.
-  data({ obj, base, pts }) {
-    const { data, max } = obj;
-    this.obj = obj;
-    this.grid = new Grid(base, data.length, (row, col) => ({ date: data[col].Date, price: max - row * pts }));
-    this.hovered = undefined;
-    this.select(this.grid.get(0, 0));
-  }
-
-  // draw runs every frame: only touch the readout when the hovered cell changes.
-  select(cell) {
-    if (cell === this.hovered) return;
-    this.hovered = cell;
-    this.readout.textContent = cell ? `${cell.date.format('dddd, DD MMMM YYYY')} ${cell.price.toFixed(4)}` : '';
-  }
-
-  draw() {
-    const { p, rgb, grid } = this;
-    const { data, min, max } = this.obj;
-    p.clear();
-    p.noFill();
-    p.beginShape();
-    p.stroke(rgb.r, rgb.g, rgb.b);
-    for (let i = 0; i < data.length; i++) {
-      const x = p.map(i, 0, data.length, 0, p.width);
-      const y = p.map(data[i].Close, min, max, p.height, 0);
-      p.vertex(x, y);
-    }
-    p.endShape();
-    if (p.mouseX > 0 && p.mouseX < p.width && p.mouseY > 0 && p.mouseY < p.height) {
-      p.line(0, p.mouseY, p.width, p.mouseY); // crosshair, in the stroke set above
-      p.line(p.mouseX, 0, p.mouseX, p.height);
-      const { row, col } = grid.cellAt(p.mouseX, p.mouseY, p.width, p.height);
-      this.select(grid.get(row, col));
-    } else {
-      this.select(null);
-    }
-  }
-}
-
-export { Animation, Blob, Fire, Wave, NetworkLoop, ParticleFlowfield, OrbitAnim, Snow, Fireflies, Leaves, Rain, Bubbles, Chart };
+export { Animation, Blob, Fire, Wave, NetworkLoop, ParticleFlowfield, OrbitAnim, Snow, Fireflies, Leaves, Rain, Bubbles };

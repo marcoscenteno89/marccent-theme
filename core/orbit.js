@@ -1,5 +1,5 @@
 /*
- * Orbit in plain JS (the markup engine's twin of the React Orbit in components/visuals/effects.js).
+ * Orbit in plain JS (the markup engine's Orbit; the React Orbit in components/visuals/effects.js was removed by task 138).
  *
  * The markup is the contract (task 012). An Orbit is [data-component="orbit"] holding, in its stack: the pointer (its
  * first .circle, turned by the inline rotate), the track, an optional wheel (an img with an inline rotate), the hub
@@ -22,6 +22,7 @@
 
 import { watchInView } from './in-view';
 import { reducedMotion } from './motion';
+import { angle, turn as shortestTurn, ringTransform } from './ring';
 
 // Local time in ms since 1970: its boundaries are the clock's (every whole second, minute, hour… of local time).
 const localMs = () => Date.now() - new Date().getTimezoneOffset() * 60000;
@@ -48,7 +49,9 @@ const setupOrbit = (root) => {
 
   // Each position's angle: an item's from its transform, a position's from the ring (data-start-angle).
   const startAngle = Number(root.dataset.startAngle) || 0;
-  const angles = Array.from({ length: count }, (_, i) => (lis[i] ? angleOf(lis[i]) : i * (360 / count) + startAngle));
+  // Degrees added to the wheel's turn, when the wheel image doesn't point right (data-wheel-offset, 0 by default).
+  const wheelOffset = Number(root.dataset.wheelOffset) || 0;
+  const angles = Array.from({ length: count }, (_, i) => (lis[i] ? angleOf(lis[i]) : angle(i / count, startAngle)));
   const sync = root.hasAttribute('data-sync');
   const interval = parseFloat(root.dataset.interval) || 4000;
   const clockIndex = () => Math.floor(localMs() / interval) % count;
@@ -87,10 +90,10 @@ const setupOrbit = (root) => {
   // on its own and the pointer stays put: a pick only marks the item and shows it. A synced Orbit turns to the clock's.
   const select = (i) => {
     if (!period) {
-      const delta = ((angles[i] - turn) % 360 + 540) % 360 - 180;
+      const delta = shortestTurn(turn, angles[i]);
       turn += delta;
       pointer.style.rotate = `${turn}deg`;
-      if (wheel) wheel.style.rotate = `${turn}deg`;
+      if (wheel) wheel.style.rotate = `${turn + wheelOffset}deg`;
     }
     active = i;
     show(i);
@@ -115,7 +118,7 @@ const setupOrbit = (root) => {
   const direction = Number(root.dataset.direction) === -1 ? -1 : 1;
   const turns = period > 0 && !reducedMotion()
     ? lis.map((li, i) => {
-      const at = (deg) => `rotate(${deg}deg) translate(var(--orbit-radius)) rotate(${-deg}deg)`;
+      const at = (deg) => ringTransform(deg, 'var(--orbit-radius)');
       const anim = li.animate([ { transform: at(angles[i]) }, { transform: at(angles[i] + 360 * direction) } ],
         { duration: period * 1000, iterations: Infinity, easing: 'linear' });
       anim.pause(); // starts once on screen and not hovered

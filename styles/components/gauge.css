@@ -4,6 +4,9 @@
    turning the ring's conic gradient or the needle. Ring: the number in the middle of the ring. Speedometer: a half dial
    (the box is 2:1, the dial's center its bottom middle), the number under it. Both fill their parent's width. */
 @property --gauge-fill { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* --gauge-needle: the needle's own fraction (0 to 1). It sweeps from 0 to the value when the needle has
+   motion-needle-sweep (animations.css); without it, the needle sits at the value. */
+@property --gauge-needle { syntax: "<number>"; inherits: false; initial-value: 0; }
 @keyframes gauge-fill { from { --gauge-fill: 0; } }
 @layer components {
 .gauge {
@@ -32,13 +35,15 @@
 }
 .gauge-ring .gauge-readout { line-height: 1.1; }
 
-/* Speedometer: the dial, then the readout. */
-.gauge-speedometer { gap: var(--space-sm); }
+/* Speedometer: the dial, then the readout. The hub hangs half its height (9% of the dial's width, so 4.5% of the
+   gauge's width) below the dial's bottom edge; the readout leaves that space so the hub never covers the number. */
+.gauge-speedometer { gap: var(--space-sm); container-type: inline-size; }
+.gauge-speedometer .gauge-readout { padding-top: 4.5cqi; }
 .gauge-speedometer .gauge-dial { display: grid; width: 100%; aspect-ratio: 2; }
 /* The colored arc on its own layer, so its mask doesn't cut the needle and hub. */
 .gauge-speedometer .gauge-dial::before {
   content: "";
-  background: conic-gradient(from -90deg at 50% 100%, var(--success), var(--primary), var(--danger) 180deg, transparent 0);
+  background: conic-gradient(from calc(90deg - var(--gauge-start) * 1deg) at 50% 100%, var(--success), var(--primary), var(--danger) calc(var(--gauge-sweep) * 1deg), transparent 0);
   mask: radial-gradient(farthest-side at 50% 100%, transparent 72%, #000 73%);
   border-radius: 999px 999px 0 0;
 }
@@ -47,7 +52,8 @@
   background: var(--body-color);
   opacity: .6;
   mask:
-    repeating-conic-gradient(from -90.5deg at 50% 100%, #000 0 1deg, transparent 0 18deg),
+    repeating-conic-gradient(from calc(90deg - var(--gauge-start) * 1deg - .5deg) at 50% 100%, #000 0 1deg, transparent 0 18deg),
+    conic-gradient(from calc(90deg - var(--gauge-start) * 1deg - .5deg) at 50% 100%, #000 0 calc(var(--gauge-sweep) * 1deg + 1deg), transparent 0),
     radial-gradient(farthest-side at 50% 100%, transparent 60%, #000 61% 68%, transparent 69%);
   mask-composite: intersect;
 }
@@ -57,8 +63,10 @@
   height: 88%;
   border-radius: 99px;
   background: var(--body-color);
+  --gauge-needle: var(--gauge-value, 0);
   transform-origin: 50% 100%;
-  rotate: calc(-90deg + var(--gauge-fill) * 180deg);
+  /* The needle points up at 90deg of the dial's angles; the dial's angle at the value is start - value * sweep. */
+  rotate: calc(90deg - var(--gauge-start) * 1deg + var(--gauge-needle) * var(--gauge-sweep) * 1deg);
 }
 .gauge-hub {
   place-self: end center;

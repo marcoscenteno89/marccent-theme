@@ -1,0 +1,5 @@
+{
+  "box": [
+    { "case": "one", "fields": {}, "html": "<div class=\"one two\" style=\"--radius: 4px\"></div>" }
+  ]
+}
