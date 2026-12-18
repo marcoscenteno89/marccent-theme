@@ -51,6 +51,16 @@
   cursor: pointer;
 }
 
+/* An item's content (a card, or a nested Orbit): centred on the item's position, so it is upright with the item (the li
+   already counter-rotates; this rule adds no turn). Its width is the ring's inner space: the radius less the item, twice. */
+.orbit-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: calc((var(--orbit-radius) - var(--item)) * 2);
+}
+
 /* A synced Orbit (a clock's hand) is a display: its items can't be clicked. */
 .orbit-synced { cursor: default; }
 }
