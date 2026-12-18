@@ -110,7 +110,8 @@ const radar = (f) => {
     const [ x, y ] = point(i, R);
     return `<line class="radar-web" x1="${C}" y1="${C}" x2="${x}" y2="${y}"></line>`;
   }).join('');
-  const area = f.axes.map((a, i) => point(i, R * a.value / 100).join(',')).join(' ');
+  const maximum = f.maximum ?? 100;
+  const area = f.axes.map((a, i) => point(i, R * Math.min(Math.max(a.value / maximum, 0), 1)).join(',')).join(' ');
   const labels = f.axes.map((a, i) => {
     const [ x, y ] = point(i, 48);
     const c = Math.cos((-90 + i * 360 / n) * Math.PI / 180);
@@ -119,7 +120,7 @@ const radar = (f) => {
       + `<tspan class="radar-value" dx="1.5">${a.value}</tspan></text>`;
   }).join('');
   const summary = f.axes.map((a) => `${a.label} ${a.value}`).join(', ');
-  return `<svg data-component="radar" class="radar" viewBox="-24 -6 148 112" role="img" aria-label="${esc(`${f.label}: ${summary}`)}">`
+  return `<svg data-component="radar" data-maximum="${esc(maximum)}" class="radar" viewBox="-24 -6 148 112" role="img" aria-label="${esc(`${f.label}: ${summary}`)}">`
     + rings + spokes + `<polygon class="radar-area" points="${area}"></polygon>` + labels + '</svg>';
 };
 
@@ -272,6 +273,12 @@ const dateTime = (f) => {
   const locale = f.locale ?? 'en-US';
   const date = (value, opts) => new Intl.DateTimeFormat(locale, { timeZone: zone, ...opts }).format(new Date(value));
   const medium = { dateStyle: 'medium' };
+  // The data the vanilla twin (core/date-time.js) formats from: the same attributes components/ui/date-time.js writes,
+  // in the same order, and an absent one left out.
+  const data = [
+    [ 'data-value', f.value ], [ 'data-end', f.end || null ], [ 'data-show', f.show ?? 'date' ],
+    [ 'data-locale', locale ], [ 'data-time-zone', zone ], [ 'data-now', f.now ?? null ],
+  ].map(([ name, v ]) => (v == null ? '' : ` ${name}="${esc(v)}"`)).join('');
   if (f.end) {
     const start = new Date(f.value);
     const stop = new Date(f.end);
@@ -282,15 +289,15 @@ const dateTime = (f) => {
     const b = `<time dateTime="${esc(f.end)}">${same ? date(stop, { day: 'numeric' }) : monthDay(stop)}</time>`;
     const lead = same ? `${date(start, { month: 'short' })} ` : '';
     const tail = same ? `${locale.startsWith('en') ? ', ' : ' '}${year}` : ` ${year}`;
-    return `<span data-component="date-time">${lead}${a}\u2009–\u2009${b}${tail}</span>`;
+    return `<span data-component="date-time"${data}>${lead}${a}\u2009–\u2009${b}${tail}</span>`;
   }
   if (f.show === 'relative') {
     const days = Math.round((new Date(f.value) - new Date(f.now)) / 86400000);
     const text = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(days, 'day');
-    return `<time data-component="date-time" dateTime="${esc(f.value)}" title="${esc(date(f.value, medium))}">${esc(text)}</time>`;
+    return `<time data-component="date-time"${data} dateTime="${esc(f.value)}" title="${esc(date(f.value, medium))}">${esc(text)}</time>`;
   }
   const opts = f.show === 'date-time' ? { dateStyle: 'medium', timeStyle: 'short' } : medium;
-  return `<time data-component="date-time" dateTime="${esc(f.value)}">${esc(date(f.value, opts))}</time>`;
+  return `<time data-component="date-time"${data} dateTime="${esc(f.value)}">${esc(date(f.value, opts))}</time>`;
 };
 
 // Contact (components/widgets/contact.js): a link to a phone or an email, or an address.

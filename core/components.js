@@ -27,6 +27,7 @@ import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
 import { setupRadar } from './radar';
+import { setupDateTime } from './date-time';
 import { setupPagination } from './pagination';
 import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
@@ -252,6 +253,9 @@ define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 define('gauge', setupGauge);
 define('radar', setupRadar);
 define('blur-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
+
+// DateTime (core/date-time.js): the text of a date, a time or a range from the markup's data attributes.
+define('date-time', setupDateTime);
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
