@@ -4,6 +4,7 @@ The one home for the product line's rules. The other projects keep none of their
 `CLAUDE.md` link here. The work itself is GitHub Issues in marccent-theme, on the
 [Marccent board](https://github.com/users/marcoscenteno89/projects/1) (PRODUCT-LINE.md section 8).
 
+- [PRIORITY.md](PRIORITY.md): the order work is picked up in, and the machine-readable block the queue app reads.
 - [WORKING.md](WORKING.md): how Claude works in every project; each project's `CLAUDE.md` imports it and names
   only its issue label, so a change to how Claude works is one edit here.
 - [PRODUCT-LINE.md](PRODUCT-LINE.md): the rules (stages, the freeze, components, settings, issues, how Claude works).

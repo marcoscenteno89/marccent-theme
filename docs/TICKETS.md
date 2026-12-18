@@ -20,7 +20,7 @@ new is added to it.
 | T-014 | [#13](https://github.com/marcoscenteno89/marccent-theme/issues/13) | Back-to-top button |
 | T-015 | [#14](https://github.com/marcoscenteno89/marccent-theme/issues/14) | Hero, bento, pricing, mini bar chart, CTA layouts |
 | T-016 | [#15](https://github.com/marcoscenteno89/marccent-theme/issues/15) | Pricing monthly/yearly switch, contact form thank-you |
-| T-017 | [#16](https://github.com/marcoscenteno89/marccent-theme/issues/16) | Stock chart layout around the theme's Graph |
+| T-017 | [#16](https://github.com/marcoscenteno89/marccent-theme/issues/16) | Stock chart layout around the theme's Graph (dropped 2026-12-10: Graph is cut, see docs/wishlist-components.md) |
 | T-018 | [#17](https://github.com/marcoscenteno89/marccent-theme/issues/17) | Calendar, count-up numbers, gauge / radar / speedometer, atom, clocks, flip clock, card fa… |
 | T-019 | [#18](https://github.com/marcoscenteno89/marccent-theme/issues/18) | Its own hovers: buttons lift onto a ledge, icon nudge, card top bar and photo zoom |
 | T-020 | [#19](https://github.com/marcoscenteno89/marccent-theme/issues/19) | Buttons aligned to the start of their cell |
@@ -32,7 +32,7 @@ new is added to it.
 | T-027 | [#25](https://github.com/marcoscenteno89/marccent-theme/issues/25) | Contact line: a phone, email or address as a link |
 | T-028 | [#26](https://github.com/marcoscenteno89/marccent-theme/issues/26) | Mixed styles inside one line of text (a raised currency, a muted unit, a badge or chip) |
 | T-029 | [#27](https://github.com/marcoscenteno89/marccent-theme/issues/27) | One standard set of settings per component, the same names, choices and defaults wherever … |
-| T-030 | [#28](https://github.com/marcoscenteno89/marccent-theme/issues/28) | Variants: one class that gives an item a distinct shape or frame of its own (a ticket firs… |
+| T-030 | [#28](https://github.com/marcoscenteno89/marccent-theme/issues/28) | Variants: one class that gives an item a distinct shape or frame of its own. Pieces (checked 2026-12-16): 030a, the `variant` setting on Section and Alert (#396, merged in PR #945 on 2026-12-14; Card already had it, so the ticket variant is on Card, Section and Alert); 030b, Modal's ticket look (#397, open: waiting for Marcos to answer keep or stub); 030c, WordPress block styles for the ticket (#398, adapter repo); 030d, this docs and status row (#399). |
 | T-031 | [#29](https://github.com/marcoscenteno89/marccent-theme/issues/29) | Looks to consider after the ticket (ideas, not decided) |
 | T-036 | [#31](https://github.com/marcoscenteno89/marccent-theme/issues/31) | Animated canvas backgrounds for parallax pages and other sections (Marcos, 2026-11-10): a … |
 | T-037 | [#32](https://github.com/marcoscenteno89/marccent-theme/issues/32) | Patterns in a repository of their own, written once as HTML (the theme's markup, no CSS or… |

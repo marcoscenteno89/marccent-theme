@@ -18,6 +18,13 @@ const args = process.argv.slice(2);
 const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4321);
 const SAVED = join(ROOT, 'node_modules/.cache/adapters');
 
+// dist/ (the theme the page loads) is built fresh before the page is served, so it never shows an old build.
+const built = spawnSync('node', [ 'scripts/build.mjs' ], { cwd: ROOT, stdio: 'inherit' });
+if (built.status !== 0) {
+  console.error('The build failed, so the cases page was not started. Fix the build (npm run build) and run npm run cases again.');
+  process.exit(built.status ?? 1);
+}
+
 // The adapters' markup, fresh (and whether each case matches, from the check's own comparison).
 let report = '';
 if (!args.includes('--no-adapters')) {

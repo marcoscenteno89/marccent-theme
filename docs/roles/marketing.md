@@ -24,3 +24,17 @@ Purpose (planned): find and keep clients for the sites a Marccent agency builds:
 - Whether a claim about a client's result needs written permission. Marcos decides.
 
 Status of this stub: waiting for the full guideline. It will be written after the Developer and SEO files are accepted.
+
+## Tools
+
+The tools this role may use. The full table with cost and status is [TOOLS.md](TOOLS.md). The stub is not finished, so these rows are a plan, not a decision.
+
+| Tool | What marketing would use it for | Cost | Status |
+|---|---|---|---|
+| Google Business Profile | Local listing: one name, address and phone, the same as the site | Free | Not in use yet. To confirm before any listing |
+| Google Search Console | Read-only: the search terms and pages (shared with SEO) | Free | Shared with SEO |
+| Consent-based analytics | Lead source per page (devops.md section 12) | To confirm | Not chosen (Marcos) |
+| CRM or lead record | Record of each lead from the form to the first call | To confirm | Not chosen (Marcos) |
+
+Rules for this role's tools:
+- No tool is set up for this role until Marcos chooses it.

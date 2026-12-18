@@ -18,9 +18,7 @@
   grid-auto-flow: column;
   justify-content: start;
   width: max-content;
-  animation: marquee var(--marquee-duration, 30s) linear infinite;
 }
-.marquee[data-reverse] > .marquee-track { animation-direction: reverse; }
 .marquee:is(:hover, :focus-within) > .marquee-track { animation-play-state: paused; }
 .marquee-group {
   display: grid;
@@ -33,10 +31,7 @@
 }
 }
 
-@keyframes marquee { to { translate: -50% 0; } }
-
 @media (prefers-reduced-motion: reduce) {
   .marquee { overflow-x: auto; mask: none; }
-  .marquee-track { animation: none; }
   .marquee-group[aria-hidden] { display: none; }
 }
