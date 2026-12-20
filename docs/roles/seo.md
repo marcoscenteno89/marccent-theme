@@ -184,3 +184,19 @@ The table is a snapshot from 2026-11-30. When an issue closes, update its row he
 
 
 This file and [SITE-BUILD.md](../SITE-BUILD.md) both cover search. Section 7 of SITE-BUILD.md is the short version. The length values live in this file only (sections 2.3 and 2.4, decided 2026-12-01). SITE-BUILD.md does not state them. The overlap with PR #231 is settled: its security, analytics, hosting and launch sections are in SITE-BUILD.md, sections 11 to 14 (see [README.md](README.md)).
+
+## Tools
+
+The tools this role uses. The full table with cost and status is [TOOLS.md](TOOLS.md).
+
+| Tool | What the SEO role uses it for | Cost | Status |
+|---|---|---|---|
+| Rank Math | The SEO plugin in the wp stack: titles, descriptions, canonical, noindex, sitemaps, redirects. Use it for the wp rows of section 5 | Free core. Pro price for the redirect CSV import: to confirm | In use on the wp stack. Pro decision open (section 7) |
+| Google Search Console | Verify the property (DNS TXT record), submit the sitemap, read queries, pages and Core Web Vitals, check indexing at 1, 4 and 12 weeks | Free | Documented; in use per site at launch |
+| PageSpeed Insights | Mobile and desktop speed on key pages, monthly | Free | Documented |
+| Google Search Central documentation | Rules for titles, sitemaps and structured data (see Sources) | Free | Reference |
+| Yoast SEO | Not used. Its names and help pages are the naming model in section 5 only | Free and paid tiers | Not used (see TOOLS.md, open point) |
+
+Rules for this role's tools:
+- Use the Rank Math names in wp. Do not install Yoast on a site (Marcos, 2026-12-01: Rank Math is the plugin).
+- Length limits come from section 3 of this file: title 60 characters, description 160 characters.

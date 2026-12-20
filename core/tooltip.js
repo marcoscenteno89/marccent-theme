@@ -4,7 +4,7 @@ import { place, keepPlaced } from './place';
  * tooltip: shows tip (a popover="manual" element) beside trigger while the mouse is on the trigger or it has
  * keyboard focus, placed by place() in the same frame it opens; Esc hides it. interactive: it stays while the
  * pointer moves from the trigger into it (a hover card). Touch has no hover: a tap that focuses the trigger shows it.
- * React: Tooltip (components/ui/popover.js); the plain-JS engine: [data-component="tooltip"] (core/components.js).
+ * React: Tooltip (popover.js (React, removed by task 131)); the plain-JS engine: [data-component="tooltip"] (core/components.js).
  * @param {HTMLElement} tip @param {HTMLElement} trigger
  * @param {{ side?: string, delay?: number, interactive?: boolean }} [opts] - side: 'top' (default), 'bottom', 'left',
  *   'right'. delay: ms on the trigger before it shows (150).

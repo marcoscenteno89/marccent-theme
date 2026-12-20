@@ -128,7 +128,7 @@
         "image": "",
         "imageAlt": "",
         "shade": 50,
-        "classes": "hero",
+        "classes": "",
         "content": "<p>Inside</p>"
       }
     },
@@ -166,6 +166,25 @@
         "shade": 40,
         "classes": "",
         "content": "<p>Inside</p>"
+      }
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tag": "section",
+        "width": "wrap",
+        "verticalPadding": "pad-y",
+        "gap": "gap-sm",
+        "surface": "bg-primary-tint",
+        "mode": "",
+        "center": true,
+        "minimumHeight": "",
+        "image": "",
+        "imageAlt": "",
+        "shade": 50,
+        "variant": "ticket",
+        "classes": "",
+        "content": "<p>Admit one</p>"
       }
     }
   ],
@@ -205,7 +224,7 @@
         "gap": "gap-sm",
         "alignItems": "",
         "center": true,
-        "classes": "tags",
+        "classes": "",
         "content": "<p>Inside</p><p>Inside</p>"
       }
     },
@@ -261,7 +280,7 @@
         "gap": "gap-0",
         "hover": "hover-holographic",
         "center": true,
-        "classes": "price",
+        "classes": "",
         "content": "<p>Inside</p>"
       }
     },
@@ -532,6 +551,15 @@
       }
     }
   ],
+  "toast": [
+    {
+      "case": "the stack with a Show toast button",
+      "fields": {
+        "title": "Marccent",
+        "maximum": 5
+      }
+    }
+  ],
   "tooltip": [
     {
       "case": "on top",
@@ -560,6 +588,14 @@
         "tone": "success",
         "content": "<strong>Saved.</strong> Your changes are live."
       }
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tone": "danger",
+        "variant": "ticket",
+        "content": "<strong>Sold out.</strong> Try again on Friday."
+      }
     }
   ],
   "map": [
@@ -570,10 +606,16 @@
         "latitude": 43.49,
         "longitude": -112.034,
         "zoom": 12,
-        "marker": true,
         "title": "Our shop",
-        "link": "https://maps.google.com/?q=43.49,-112.034",
-        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed"
+        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed",
+        "rows": [
+          {
+            "latitude": 43.49,
+            "longitude": -112.034,
+            "title": "Our shop",
+            "link": "https://maps.google.com/?q=43.49,-112.034"
+          }
+        ]
       }
     },
     {
@@ -583,9 +625,7 @@
         "latitude": 40.7128,
         "longitude": -74.006,
         "zoom": 10,
-        "marker": false,
         "title": "New York",
-        "link": "",
         "embed": "https://www.google.com/maps?q=New+York&output=embed"
       }
     },
@@ -596,25 +636,23 @@
         "latitude": 43.49,
         "longitude": -112.034,
         "zoom": 8,
-        "marker": false,
         "title": "Our locations",
-        "link": "",
-        "embed": "",
-        "markers": [
+        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed",
+        "rows": [
           {
-            "lat": 43.4917,
-            "lng": -112.0339,
+            "latitude": 43.4917,
+            "longitude": -112.0339,
             "title": "Idaho Falls"
           },
           {
-            "lat": 43.6135,
-            "lng": -116.2034,
+            "latitude": 43.6135,
+            "longitude": -116.2034,
             "title": "Boise",
             "link": "https://maps.google.com/?q=Boise"
           },
           {
-            "lat": 42.8713,
-            "lng": -112.4455,
+            "latitude": 42.8713,
+            "longitude": -112.4455,
             "title": "Pocatello"
           }
         ],
@@ -642,22 +680,53 @@
       }
     }
   ],
-  "blur": [
-    {
-      "case": "a filter",
-      "fields": {
-        "id": "goo-filter",
-        "content": "<div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div>"
-      }
-    }
-  ],
   "board": [
     {
       "case": "three by three",
       "fields": {
         "rows": 3,
         "cols": 3,
-        "gap": "2px"
+        "gap": "gap-xs"
+      }
+    },
+    {
+      "case": "no gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-0"
+      }
+    },
+    {
+      "case": "small gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-sm"
+      }
+    },
+    {
+      "case": "medium gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-md"
+      }
+    },
+    {
+      "case": "large gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-lg"
+      }
+    },
+    {
+      "case": "extra large gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-xl"
       }
     }
   ],
@@ -675,11 +744,41 @@
       }
     }
   ],
+  "sliderPager": [
+    {
+      "case": "in a bar",
+      "fields": {
+        "compact": false,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    },
+    {
+      "case": "compact",
+      "fields": {
+        "compact": true,
+        "slides": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    }
+  ],
   "clock": [
     {
       "case": "the default format",
       "fields": {
         "format": "h:mm:ss A"
+      }
+    },
+    {
+      "case": "a date line (a second Clock with a date format)",
+      "fields": {
+        "format": "dddd, MMMM D"
       }
     },
     {
@@ -757,6 +856,12 @@
       "fields": {
         "from": 5
       }
+    },
+    {
+      "case": "from 1",
+      "fields": {
+        "from": 1
+      }
     }
   ],
   "dataTable": [
@@ -798,6 +903,24 @@
             "orders": 2
           }
         ]
+      }
+    }
+  ],
+  "designs": [
+    {
+      "case": "the select, as the mini theme editor's row shows it",
+      "fields": {
+        "scope": "site",
+        "view": "select",
+        "design": "modern"
+      }
+    },
+    {
+      "case": "the cards, as the theme editor shows them",
+      "fields": {
+        "scope": "site",
+        "view": "cards",
+        "design": "modern"
       }
     }
   ],
@@ -885,6 +1008,22 @@
         "label": "Search",
         "content": "<input class=\"input\" aria-label=\"Search\">"
       }
+    },
+    {
+      "case": "a short text that fits beside the icon",
+      "fields": {
+        "icon": "circle-info",
+        "label": "About",
+        "content": "<span>Plain text</span>"
+      }
+    },
+    {
+      "case": "a long text that doesn't fit beside the icon",
+      "fields": {
+        "icon": "circle-info",
+        "label": "About this site",
+        "content": "<span>Read the full description of this site, its history, its team and the many projects it has delivered for clients over the years, with the awards it has won, the partners it works with, the offices it keeps and the way it approaches every new project it takes on</span>"
+      }
     }
   ],
   "field": [
@@ -942,7 +1081,7 @@
       }
     }
   ],
-  "goo": [
+  "blur": [
     {
       "case": "the filter",
       "fields": {}
@@ -973,6 +1112,113 @@
       }
     }
   ],
+  "layout": [
+    {
+      "case": "a team wall, three honeycombs a row",
+      "fields": {
+        "perRow": 3,
+        "people": [
+          {
+            "front": "AH",
+            "back": "Ava Hansen, Owner",
+            "label": "Ava Hansen, Owner"
+          },
+          {
+            "front": "LO",
+            "back": "Leo Ortiz, Designer",
+            "label": "Leo Ortiz, Designer"
+          },
+          {
+            "front": "MK",
+            "back": "Mina Kato, Developer",
+            "label": "Mina Kato, Developer"
+          },
+          {
+            "front": "JR",
+            "back": "Jules Reyes, Editor",
+            "label": "Jules Reyes, Editor"
+          },
+          {
+            "front": "SP",
+            "back": "Sam Park, Support",
+            "label": "Sam Park, Support"
+          }
+        ]
+      }
+    },
+    {
+      "case": "a flower: seven honeycombs at set positions",
+      "fields": {
+        "at": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "people": [
+          {
+            "front": "AH",
+            "back": "Ava Hansen, Owner",
+            "label": "Ava Hansen, Owner"
+          },
+          {
+            "front": "LO",
+            "back": "Leo Ortiz, Designer",
+            "label": "Leo Ortiz, Designer"
+          },
+          {
+            "front": "MK",
+            "back": "Mina Kato, Developer",
+            "label": "Mina Kato, Developer"
+          },
+          {
+            "front": "JR",
+            "back": "Jules Reyes, Editor",
+            "label": "Jules Reyes, Editor"
+          },
+          {
+            "front": "SP",
+            "back": "Sam Park, Support",
+            "label": "Sam Park, Support"
+          },
+          {
+            "front": "TB",
+            "back": "Tara Bloom, Sales",
+            "label": "Tara Bloom, Sales"
+          },
+          {
+            "front": "NW",
+            "back": "Noah Wells, Finance",
+            "label": "Noah Wells, Finance"
+          }
+        ]
+      }
+    }
+  ],
   "linkPreview": [
     {
       "case": "a link with a preview",
@@ -993,7 +1239,21 @@
       }
     }
   ],
-  "miniThemeEditor": [
+  "miniEditor": [
+    {
+      "case": "the site's",
+      "fields": {
+        "scope": "site"
+      }
+    },
+    {
+      "case": "a section's, under its heading",
+      "fields": {
+        "scope": "section-demo"
+      }
+    }
+  ],
+  "themeEditor": [
     {
       "case": "the site's",
       "fields": {
@@ -1001,9 +1261,49 @@
       }
     }
   ],
-  "themeEditor": [
+  "designCards": [
     {
-      "case": "the site's",
+      "case": "the design styles",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
+  "designSelect": [
+    {
+      "case": "the design style, in a row",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
+  "paletteCards": [
+    {
+      "case": "the site's palettes",
+      "fields": {
+        "scope": "site"
+      }
+    }
+  ],
+  "paletteSwatches": [
+    {
+      "case": "the site's squares in a row",
+      "fields": {
+        "scope": "site",
+        "slider": false
+      }
+    },
+    {
+      "case": "the site's squares in a slider",
+      "fields": {
+        "scope": "site",
+        "slider": true
+      }
+    }
+  ],
+  "toggles": [
+    {
+      "case": "the site's mode, glass, rainbow and reset in a row",
       "fields": {
         "scope": "site"
       }
@@ -1064,6 +1364,30 @@
       }
     },
     {
+      "case": "turning by itself, a pick every 4 seconds",
+      "fields": {
+        "autoPlay": true,
+        "interval": 4000,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
       "case": "synced to the clock, a tick every second",
       "fields": {
         "sync": true,
@@ -1102,6 +1426,100 @@
       "case": "tilted, like an atom's ring: squashed, then turned 30 degrees",
       "fields": {
         "tilt": 30,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "a centre image and a wheel",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "center": "/media/after.webp",
+        "wheel": "/media/before.webp"
+      }
+    },
+    {
+      "case": "a wheel turned 90 degrees more (offset)",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "wheel": "/media/before.webp",
+        "offset": 90
+      }
+    },
+    {
+      "case": "no hub: no title and text",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "hub": false
+      }
+    },
+    {
+      "case": "start at item 1: Build is picked and shown in the hub",
+      "fields": {
+        "start": 1,
         "items": [
           {
             "title": "Plan",
@@ -1198,19 +1616,6 @@
       }
     }
   ],
-  "scenery": [
-    {
-      "case": "three layers",
-      "fields": {
-        "layers": [
-          "stars",
-          "ranges",
-          "forest"
-        ],
-        "height": "16rem"
-      }
-    }
-  ],
   "stars": [
     {
       "case": "three and a half of five",
@@ -1226,18 +1631,6 @@
         "value": 8,
         "maximum": 10,
         "icon": "heart"
-      }
-    }
-  ],
-  "statCard": [
-    {
-      "case": "a progress ring",
-      "fields": {
-        "icon": "clipboard-list",
-        "value": "60%",
-        "label": "Done",
-        "fill": 60,
-        "text": "Six of ten."
       }
     }
   ],
@@ -1434,6 +1827,51 @@
         "locale": "es-MX",
         "timeZone": "UTC"
       }
+    },
+    {
+      "case": "the year",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "year",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      }
+    },
+    {
+      "case": "the month",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "month",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      }
+    },
+    {
+      "case": "the weekday",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "weekday",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      }
+    },
+    {
+      "case": "the day",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "day",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      }
+    },
+    {
+      "case": "the visitor's own zone",
+      "fields": {
+        "value": "2026-11-06T18:30:00Z",
+        "show": "date-time",
+        "locale": "en-US",
+        "timeZone": "auto"
+      }
     }
   ],
   "contact": [
@@ -1507,6 +1945,27 @@
         "value": 742,
         "maximum": 850,
         "label": "Very good"
+      }
+    },
+    {
+      "case": "a speedometer with a sweep of 270",
+      "fields": {
+        "face": "speedometer",
+        "value": 60,
+        "maximum": 100,
+        "sweep": 270,
+        "start": 135,
+        "label": "Sweep 270"
+      }
+    },
+    {
+      "case": "a speedometer that does not animate",
+      "fields": {
+        "face": "speedometer",
+        "value": 60,
+        "maximum": 100,
+        "animate": false,
+        "label": "No animation"
       }
     }
   ],
@@ -1601,6 +2060,31 @@
       "fields": {
         "mode": "range",
         "weekStart": 1
+      }
+    }
+  ],
+  "animations": [
+    {
+      "case": "three animations, the first picked",
+      "fields": {
+        "items": [
+          {
+            "key": "blob",
+            "name": "Blob",
+            "about": "Gradient shapes that merge and split"
+          },
+          {
+            "key": "wave",
+            "name": "Wave",
+            "about": "Layered waves rolling across"
+          },
+          {
+            "key": "snow",
+            "name": "Snow",
+            "about": "Flakes falling at three depths"
+          }
+        ],
+        "active": 0
       }
     }
   ]
