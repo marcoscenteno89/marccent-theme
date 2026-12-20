@@ -185,7 +185,7 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 
 ### Queue PRs merge by rule (Marcos, 2026-12-20)
 
-Marcos chose "merge on green" for the agent queue's PRs (decision card, 2026-12-20, once master CI was green at `069edb5`). The queue's engine merges its own PR, without Hub, when all of these hold on the PR's current head commit (agent-queue `policies/marccent.toml`, `merge_rule = "auto-on-green"`; the rule is in agent-queue `agentq/merge.py`):
+Marcos chose "merge on green" for the agent queue's PRs (decision card, 2026-12-20, once master CI was green at `069edb5`). The queue's engine merges its own PR, without Hub, when all of these hold on the PR's current head commit (agent-queue `customers/marccent/policy.toml`, `merge_rule = "auto-on-green"`; the rule is in agent-queue `agentq/merge.py`):
 
 1. It is not a draft, and GitHub says it can be merged. Post-freeze PRs are drafts, so they never merge this way.
 2. CI is green: at least one check ran, and every check passed. A repo with no CI never counts as green, so its PRs wait for Hub or Marcos.
