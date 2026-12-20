@@ -1,5 +1,5 @@
 # Task 039: merge master into PR #381 and rerun its checks
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #591
 Branch: claude/201-layout-case (PR #381). Do NOT open a new PR. Work on this branch only.

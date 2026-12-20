@@ -1,5 +1,5 @@
 # Task 045: plain-JS Calendar in core
-Status: blocked
+Status: done (the plain-JS calendar merged in #469, 22d1d84; its contrast fix is #752 on master)
 Repo: marccent-theme
 Issue: marccent-theme#261
 Branch base: master

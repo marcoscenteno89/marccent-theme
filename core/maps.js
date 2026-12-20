@@ -1,8 +1,7 @@
 import { toHex } from '../lib/css-color';
 
 /*
- * Google Maps in the theme's colors, shared by Map (components/widgets/map.js) and the markup engine's map
- * (core/components.js): the Maps script loads once a page, the map's colors are read from the CSS where it sits (its
+ * Google Maps in the theme's colors, used by the markup engine's map (core/components.js): the Maps script loads once a page, the map's colors are read from the CSS where it sits (its
  * section's palette and mode, not the site-wide theme), a pin in the theme's secondary, and Google's plain embed
  * where there's no key or Google refuses it.
  */
@@ -117,12 +116,12 @@ const extras = new WeakMap(); // map → { el, g, pins, clusterer }: what restyl
  * window.marccentMapsKey (a host sets it once, so the key stays out of the content); without either, the embed.
  * @param {HTMLElement} el
  * @param {{ key?: string, center: { lat: number, lng: number }, zoom?: number,
- *   marker?: { title?: string, link?: string }, markers?: { lat: number, lng: number, title?: string, link?: string }[],
- *   cluster?: boolean, fit?: boolean, embed?: string, title?: string }} options - marker: one pin on the center.
- *   markers: pins anywhere; cluster (default true) groups them.
+ *   rows?: { latitude: number, longitude: number, title?: string, link?: string }[],
+ *   cluster?: boolean, fit?: boolean, embed?: string, title?: string }} options - rows: the places, one pin each
+ *   (rows without a numeric latitude and longitude are skipped); cluster (default true) groups them.
  * @returns {Promise<google.maps.Map | undefined>}
  */
-const drawMap = async (el, { key = window.marccentMapsKey, center, zoom = 10, marker, markers = [], cluster = true, fit = true, embed, title }) => {
+const drawMap = async (el, { key = window.marccentMapsKey, center, zoom = 10, rows = [], cluster = true, fit = true, embed, title }) => {
   if (!key) return embedMap(el, embed, title);
   window.gm_authFailure = () => embedMap(el, embed, title);
   let g;
@@ -137,9 +136,9 @@ const drawMap = async (el, { key = window.marccentMapsKey, center, zoom = 10, ma
     center, zoom, styles: mapStyles(el),
     mapTypeControl: false, streetViewControl: false, fullscreenControl: false, clickableIcons: false,
   });
-  const places = [ ...(marker ? [ { ...center, ...marker } ] : []), ...markers ];
+  const places = rows.filter((p) => Number.isFinite(Number(p?.latitude)) && Number.isFinite(Number(p?.longitude)));
   const pins = places.map((p) => {
-    const pin = new g.Marker({ position: { lat: Number(p.lat), lng: Number(p.lng) }, title: p.title, icon: pinIcon(el, g) });
+    const pin = new g.Marker({ position: { lat: Number(p.latitude), lng: Number(p.longitude) }, title: p.title, icon: pinIcon(el, g) });
     const link = mapsUrl(p.link);
     if (link) pin.addListener('click', () => window.open(link, '_blank', 'noopener'));
     return pin;
@@ -151,7 +150,7 @@ const drawMap = async (el, { key = window.marccentMapsKey, center, zoom = 10, ma
   } else {
     pins.forEach((pin) => pin.setMap(map));
   }
-  if (fit && markers.length) {
+  if (fit && places.length) {
     const bounds = new g.LatLngBounds();
     pins.forEach((pin) => bounds.extend(pin.getPosition()));
     map.fitBounds(bounds, 48);

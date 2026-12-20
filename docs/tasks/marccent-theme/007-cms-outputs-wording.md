@@ -1,5 +1,5 @@
 # Task 007: Say "CMS Outputs" in code and code comments
-Status: open
+Status: in progress
 Repo: marccent-theme
 Issue: marccent-theme#332
 Branch base: master

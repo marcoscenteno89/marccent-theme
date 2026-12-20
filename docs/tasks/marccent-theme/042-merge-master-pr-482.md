@@ -1,5 +1,5 @@
 # Task 042: merge master into PR #482 and rerun its checks
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #594
 Branch: agentq/issue-391 (PR #482). Do NOT open a new PR. Work on this branch only.

@@ -1,5 +1,5 @@
 # Task 049: release PR for 1.0.0-rc.28 (no dist/ commit)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #503 (the release workflow attaches the dist asset; this PR is the first release to use it)
 Branch base: master (after task 048 is merged)

@@ -70,6 +70,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 12. **Frozen projects get no work** unless Marcos asks.
 13. **No model names** in commits, PR titles or bodies, code comments, or anything pushed to a repo. **One exception (Marcos, 2026-11-20):** the `Co-Authored-By: Claude …` trailer that Claude Code adds to a commit message is allowed. Do not remove it. It is the only model name a commit may carry. Everything else stays banned: the subject and body text, PR titles and bodies, code comments.
 14. **Read the docs first.** Before any action, read `docs/AGENTS.md` and your handoff in `docs/handoffs/`. Before taking a task, read `docs/tasks/README.md`.
+15. **All animations live in `styles/base/animations.css`** (Marcos, 2026-12-11, typed: "lets put animations there for now, any time we have an animation. so there will be no need to ask this question"). Every new keyframe and every animation class goes in that one file, in its own section. No new animation file and no per-component animation file, and no question to Marcos about it.
 
 ## Rules for Code specifically
 
@@ -79,6 +80,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Run the repo's checks before every push. In marccent-theme: `npm test` (it builds `dist/` first). Do not commit `dist/`: it is not in git, and CI builds it (`docs/RELEASES.md`, "Build output").
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
+- **New tickets go on the board at Todo.** Every issue Hub or a thread creates for a task is added to "Marccent queue" (project 2) with status Todo, the `code` label, and no assignee, so the queue can pick it up.
 - **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.
 - **Claim the task.** To start a task, assign its issue to yourself (`gh issue edit <N> -R marcoscenteno89/marccent-theme --add-assignee marcoscenteno89`) and set it In Progress on the board. Do this before the first commit.
 - **The PR says `Closes #N`.** The PR body names the task's issue as `Closes #N`, so merging the PR closes it.
@@ -97,11 +99,34 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 
 These were given in project chat and kept in project memory. They are moved here so that the process files can link to them. Moving them into this file is a rule change: it needs Marcos's OK (gate item 6).
 
-1. Every command goes in its own message, in a code block only. The explanation goes in a separate message.
+1. Every command goes in its own message, in a code block only. The explanation goes in a separate message. Exception: a handoff to the local runner is one self-contained task in one code block (see "Handoff format" below).
 2. Paste the full exact text Marcos must give, with real values (task path, head SHA, URL). Never "same as before" and never a placeholder.
 3. Keep chat replies short. Explain a doc's goal in one or two lines.
 4. Before Chrome runs, Hub says "confirmed, run on <head>", or updates the task file to the head that is running. Chrome refuses a task whose file names a different head.
 5. Never stall on Marcos: save, write the todo, move on (see "Progress: never stall on Marcos").
+
+## Handoff format: one task for the local runner (Marcos, 2026-12-10)
+
+Marcos's local runner is Claude Code on Windows. It runs shell steps in WSL as `wsl bash -lc "<command>"`. It has two browsers:
+
+- **Playwright** (Chrome channel, visible window, screenshots): for every check with no login, such as component pages, docs and static builds.
+- **Claude in Chrome** (Marcos's real logged-in Chrome): only for a step that needs a login (WordPress admin, Django admin, anything behind auth).
+
+Every handoff to the runner is **one self-contained task**, in **one code block**, with these five parts in this order:
+
+1. **Task id and head SHA**: the task id, and the full 40-character commit to test.
+2. **Code step**: the exact commands, in order, with real values, for example `cd ~/app/wt/chk301 && git fetch origin && git checkout <full sha> && npm ci && npm run build && npm run cases`.
+3. **Browser step**: which browser (Playwright or Claude in Chrome), the start URL, and the docs or task file to follow (for example `docs/handoffs/chrome.md` or `docs/tasks/marccent-theme/014`).
+4. **Pass and fail criteria** the runner can check by itself: each check with its exact PASS text and exact FAIL text.
+5. **What to report back**: pass or fail per check, screenshots (Playwright), console errors, and the exact failing output.
+
+Rules for every runner handoff:
+
+- If the code step fails, the runner stops, reports, and skips the browser step.
+- Never put a password or a token in a handoff. Claude in Chrome uses sessions that are already logged in.
+- No placeholders and no "same as before": the full text, with real values (chat rule 2 still holds).
+- This replaces the rule that each command goes in its own message, for runner handoffs only. The whole task goes in one block.
+- Existing Chrome task files keep their current format. Add the line "Browser: Playwright" or "Browser: Claude in Chrome" to a task file when it is next touched.
 
 ## Rules for Chrome specifically
 
@@ -124,6 +149,27 @@ Every instance reads the docs before it does anything, and looks at `docs/` agai
 - Hub writes Chrome's browser checks as files under `docs/tasks/chrome/`. When Marcos tells Chrome **"check docs"**, Chrome reads those files on github.com, on `master`, and runs the oldest open one. Its steps are in `docs/handoffs/chrome.md` ("Check docs") and its format in `docs/tasks/chrome/README.md`. Chrome reports to Marcos, not to Hub.
 - Blocked tasks are skipped. Only Hub changes a task's `Status:`.
 
+## Default branch is master, in every repo (Marcos, 2026-12-17: "make that a rule so we have a pattern")
+
+Every repo's default branch is named `master`. Not `main`, not any other name. This is the rule for every repo in the product line, with no exceptions:
+- A new repo is created with `master` as its default branch (`git init -b master`, and the GitHub default branch set to `master` before the first push).
+- Any command, workflow, doc or queue read that names a default branch uses `master`, never `main`.
+- Renaming an existing default branch is done by Marcos on his PC or in GitHub, not by Hub or a thread, because it changes open PRs and CI for that repo.
+
+Marcos's typed words are the approval for this rule (2026-12-17).
+
+## Standing merge OK (Marcos, 2026-12-17: "standing merge OK")
+
+Marcos gave Hub a standing permission to merge, without asking him each time, including overnight. Hub merges any PR that passes every item of the merge gate below on its current head: CI green, diff read and matching its task, a Playwright or Chrome PASS on that head where the task needs one, and no open question for Marcos.
+
+Still never, even under the standing OK:
+- a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md), and CI workflow changes (such as `.github/workflows/`, PR #1052), without Marcos's OK for that PR;
+- a PR with a failing or missing check;
+- a force-push, or a rebase of someone else's branch;
+- a PR that needs a code conflict resolved (Hub merges master into a branch only when there is no conflict; otherwise the PR goes back to Code).
+
+After each merge, Hub reports the merge SHA to the coordinator.
+
 ## Merging: Hub is the release manager
 
 Hub merges PRs. Code never merges. Chrome never merges. Marcos decides open questions, and may merge any PR himself.
@@ -132,10 +178,25 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 
 1. CI is green on the head commit: every check run has completed with success.
 2. Hub has read the diff, and it matches the issue and these rules (the freeze; one goal per PR).
-3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count).
+3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, the browser check is a queue task, not a Chrome task and not a hand-pasted command. A queue agent runs it in the PR's worktree: build, `npm run cases`, then Playwright at 375, 768 and 1280, light and dark, with axe, console errors and screenshots. The agent records PASS or FAIL, the head SHA and the screenshots in the PR body. A Playwright PASS on the exact head commit satisfies this gate. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin), and Marcos runs those himself. Marcos approved this on 2026-12-11.
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
+
+### Duplicates in code: read the code first (Marcos, 2026-12-09)
+
+Marcos's rule, for every instance (Hub, Code, Chrome, every thread): **read the code before you call anything a duplicate.** A name that looks the same is not a duplicate.
+
+Before you write "duplicate" about two classes, functions, components, or files:
+
+1. Open both, at their exact file and line (`file:line`).
+2. Compare what each one does: the properties (or the logic), the behavior (what a user sees or what a function returns), and the uses (where each one is used, by `git grep`).
+3. Show the two code blocks side by side in the note, and say plainly where they differ. If they differ, they are not duplicates, whatever their names say.
+4. Only when the code is the same in effect, call it a duplicate, and name what is the same.
+
+Example (2026-12-09): `.pill` and `.circle` in `styles/utilities.css` looked like the duplicates of `.shape-pill` and `.shape-circle`. They are not: `.pill` only rounds the ends (`border-radius: 100vmax`), while `.shape-pill` also sets a 5:2 box and clips its children (`overflow: clip`). `.circle` only rounds the corners, while `.shape-circle` cuts the shape with `clip-path`, which also cuts borders and shadows. Both pairs look the same by name and differ in effect.
+
+This applies to duplicate PRs too: the duplicate rule (above) compares the code in the two PRs, not their titles.
 
 ### Duplicate PRs: keep the original (Marcos, 2026-12-09)
 
@@ -255,3 +316,37 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 1. **Which projects are active?** Answer: **only the core is active** (`docs/WORKING.md` rule 9, `docs/PRODUCT-LINE.md` section 3.5, 2026-11-13). The active ones are marccent-theme (core), the WordPress adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django-marccent are frozen, and so is marccent.com. `docs/projects.json` `stage` agrees with this list. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
 2. **Can Hub and threads create issues?** Working answer: yes, when Marcos asks. Issues are not code (see "The docs exception" above).
 3. **The WSL workspace.** Working answer: only the Ubuntu distro was removed on 2026-11-19. The repos live in Debian WSL under `~/app`, and `~/app/wp` holds the WordPress submodules. Marcos to confirm if this is wrong.
+
+## Process rules added 2026-12-11 (Marcos)
+
+- **Browser checks for no-login pages are queue tasks.** Hub never pastes these checks to Marcos. An agent runs them in the PR worktree (Playwright) and records the result in the PR body. Chrome and Marcos keep only login steps.
+- **Board step.** Every issue created for a task is added to "Marccent queue" (project 2) at Todo, with the `code` label and no assignee.
+- **Issues that need Marcos.** An issue that needs an answer from Marcos carries a `Needs Marcos: <ask>` line in its task file and the `needs-input` label. Hub turns that line into a decision card for Marcos.
+- **Before queueing.** Unassign Marcos and remove `agent-review` from the issue. Only then is it queue-ready.
+- **Classify before listing (Marcos, 2026-12-11).** Before a file, component, pattern or React item is counted or listed as a component, classify it by PRODUCT-LINE.md 4.5 and `docs/PATTERNS.md` (component, container, pattern, helper or script), with its evidence. Do not go by name. The React classification is `docs/REACT-CLASSIFICATION.md`.
+
+## Removing React goes before 1.0 (Marcos, 2026-12-14)
+No release is made with React attached to the theme. Every React file (under `components/` and `lib/` that imports React) is ported to plain JS or deleted before 1.0 is released, so the 1.0 release has no React in it. A React file that is not yet ported is a ticket with the `code` label and a task in `docs/tasks/marccent-theme/`, and it is in the 1.0 milestone. Hub does not hold a React item back for a person's ownership (such as Orbit's hold) once the person has released it. Source: Marcos's card "Decision card on Orbit" (typed 2026-12-14, "removing react goes before 1.0"), recorded in PRODUCT-LINE.md section 3 and section 9.
+
+## Native HTML first (Marcos, 2026-12-16)
+Every component uses the browser's own element, attribute or API first, and adds JS only for what the browser cannot do. The rule and its examples are `PRODUCT-LINE.md` section 4, rule 13. When a task, PR or review adds JS that a native feature could replace, Hub says so and checks the component's audit in `docs/audits/native-first/` before the change merges. The audits are listed in `docs/audits/native-first/README.md`, one task each, Form first.
+
+**Where the facts come from (Marcos, 2026-12-16):** for any question about components, JS, HTML or CSS, the source is the MDN Web docs, https://developer.mozilla.org/en-US/docs/Web. Look it up each time; do not answer from memory. Start at the index page, then open the page for the element, attribute or API in question, and write its exact URL in the audit file (`MDN page checked:`). An answer that cites no MDN page is not a fact for this project.
+
+## Decision register (Marcos, 2026-12-13)
+Every decision Marcos makes gets one row in the one decision log, `docs/DECISIONS-OPEN.md` in marccent-company (card to execution; read it with `gh api "repos/marcoscenteno89/marccent-company/contents/docs/DECISIONS-OPEN.md?ref=main" --jq .content | base64 -d`) in the same turn it is made, by whoever receives it. Rules and status words are at the top of that file. A decision is `executed` only when its PR is merged and a check on master confirms it. Hub and every thread read that file before they answer what is open or done, and before they ask Marcos anything. A decision with no task after one working turn is a defect.
+
+**Answers reach the issues (Marcos, 2026-12-16).** (a) Every task file and every issue body names its log row in a `Decision:` line. (b) Whoever receives an answer from Marcos posts it as a comment on every related issue and updates the issue body; the log row lists those issue links. (c) Queue agents read `docs/DECISIONS-OPEN.md` before they start, as step 2 of "check docs" in `docs/tasks/README.md` says.
+
+When Marcos asks to remove or complete something, ask him once whether to process it right then. If he says yes, finish it in the same flow without asking again (Marcos, 2026-12-13).
+## Dropped components take their tickets with them (Marcos, 2026-12-13)
+Rule: once a component is dropped, every ticket, PR and task related to it is dropped in the same round. Related means it names the component's files, its exports, its cases or keys, its CSS classes, or its PR. The round is: search open issues and PRs, search docs/tasks and docs/todo, and check board items. Close each related issue or PR with a comment that lists the component and why it is related. Mark each related task file `Status: dropped (<date>, <reason>)`. Read both sides before calling a ticket related, and list anything unsure in the reply to Marcos instead of closing it.
+Applied 2026-12-13: Graph (task 064, #754, #868; closed #219; scope comments on #337, #607, #641, #719, #765); hex-flip (#482 closed; Chrome task 015 marked dropped).
+
+### Removal process (Marcos, 2026-12-13: "make this a process")
+When Marcos asks for something to be removed (a component, utility, case, key, file, setting or docs page), every Claude instance does these four steps in order. Hub writes the removal task; the queue does the code.
+1. **Before delete: list every use.** Run `git grep -n -i "<name>"` over the whole repo (code, markup, styles, scripts, tests, docs, tasks, todo) and over open issues and PRs (`gh api` search). Paste the list into the task. Anything not on the list is not removed.
+2. **The removal task names every file and edit** found in step 1, one line each. Files that are only the component's own are deleted whole; shared files are edited, with the lines given.
+3. **After delete: scan for orphans.** Look for files, styles, imports, markup keys, cases, tests, docs and tickets that now point at nothing, or that only the removed item used. Close or scope each related ticket with a comment that names the removed item and why it is related. Mark related task files `Status: dropped (<date>, <reason>)`.
+4. **Done only when** the scan in step 3 is clean and the removal PR is merged. The PR body lists the step-1 output, the step-3 scan output, and says "Closes #<issue>".
+Read both sides before calling anything related. Ask Marcos only when the list in step 1 cannot settle whether something is related.
