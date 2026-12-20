@@ -1,9 +1,9 @@
 import {
   Ellipse, Rect, createColor, linearGradient, randomPosition, metaballPath, glowSprite, randomWanderPath, wander
-} from "@marccent/util/canvas";
+} from "../lib/util/canvas.js";
 
 /*
- * Canvas animations on @marccent/util 2.x, each a class (extends Animation): setup() builds its objects once,
+ * Canvas animations on the Scene in lib/util/canvas.js, each a class (extends Animation): setup() builds its objects once,
  * theme(t) takes the theme's colors, draw() draws a frame, destroy() cleans up. Plain JavaScript: the canvas
  * backgrounds run them from markup (watchCanvases, core/canvas-background.js) and React wraps them as components
  * (animate() in components/visuals/canvas.js, removed by task 163). Animations with few objects use util Shapes (c.add(), c.run()); ones
