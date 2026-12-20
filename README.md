@@ -18,7 +18,7 @@ wired by `core/`; the theme has no React, PRODUCT-LINE 4.11).
 - **UI kit**: Button (with loading / done / error states), Icon (Font Awesome), Modal, Drawer, Tooltip, Popover, LinkPreview, Form, Field, FileDrop, Code (CodeMirror), Toast, Accordion, Pagination, Loading and more; Section, Grid and Card (the layout classes as components); a Menu that folds behind a menu button on narrow screens (the Header pattern), a Sidebar that collapses to its icons (the App frame pattern), a Dock, and a Map (Google, in the theme's colors).
 - **Patterns** ([docs/PATTERNS.md](docs/PATTERNS.md)): what a site arranges its own way from the components (a footer, a header), with their markup, instead of components.
 - **Typography**: text set the way print sets it, by itself: real dashes and ellipses, raised ordinals and ™ ®, m², primes, numbers that never split from their units, no one-word last lines; prices with the currency sign and cents raised (`$19⁹⁹/mo`). See [Typography](#typography).
-- **Animations**: canvas backgrounds on any element with `data-component="animation" data-name="snow"` (blob, snow…), effects and scenery. They only run while on screen and respect reduced motion.
+- **Animations**: canvas backgrounds on any element with `data-component="animation" data-name="snow"` (blob, snow…), and effects. They only run while on screen and respect reduced motion.
 
 ## Versions
 
@@ -29,8 +29,7 @@ npm install github:marcoscenteno89/marccent-theme#v1.0.0-rc.4
 ```
 
 A tag's `dist/` is on jsDelivr, pinned to it: `https://cdn.jsdelivr.net/gh/marcoscenteno89/marccent-theme@v1.0.0-rc.4/dist/marccent.css`.
-To release: set the version in `package.json`, add it to `CHANGELOG.md`, `npm run build`, commit (dist/ included), tag
-`v<version>` and push the tag. Then move the adapters to it: Marccent Blocks' `package.json` and django-marccent's
+To release: set the version in `package.json`, add it to `CHANGELOG.md`, merge to `master`, tag `v<version>` and push the tag. The release workflow builds `dist/` and attaches it to the tag's GitHub release (`docs/RELEASES.md`, "Build output"). Then move the adapters to it: Marccent Blocks' `package.json` and django-marccent's
 `THEME_VERSION`.
 
 ### What a version promises
@@ -131,6 +130,18 @@ export default function RootLayout({ children }) {
 `ThemeProvider` takes an optional `notify(msg, tone)` for the theme's messages; by default they go to its toasts. `link` is the router's link component: the links Button, Menu and the Dock render use it (`lib/link.js`); without it they are plain `<a>`s, and every link is a page load.
 
 To put your own styles between the theme's (overrides after the defaults, custom styles after the layout), import the files listed in `styles/core.css` one by one instead, in the same order, then `styles/designs.css`.
+
+## Testing
+
+`npm test` runs these checks, in order, and stops at the first one that fails:
+
+- `markup.mjs --check`: fails when `markup/reference.json` is not what the components render now.
+- `conformance.mjs --theme`: the theme's own Settings and Adapters checks (kinds, admin data, sizing, styles, breakpoints).
+- `typeset.mjs --check`: the typesetting cases in `core/typeset.js` still match, and PHP and Python set the same text.
+- `patterns.mjs`: runs the patterns' check against this theme (skipped, and said so, without a `marccent-patterns` checkout).
+- `public-coverage.mjs`: every public component has a case in `markup/cases.json` and a test file under `tests/`.
+
+`npm run e2e` runs the Playwright tests under `tests/e2e/`. It needs the Playwright browsers installed once, with `npx playwright install --with-deps chromium`.
 
 ## WordPress and Django
 

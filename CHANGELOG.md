@@ -5,6 +5,21 @@ README (Versions → What a version promises).
 
 ## Unreleased
 
+### Changed
+- The ticket variant (`variant="ticket"`, `.variant-ticket`, markup/variants.json) is on Card, Section and Alert: Section and Alert take the `variant` setting now, rendered by the markup renderers (T-030a, #396). Modal's ticket look is still open (T-030b, #397), so Modal is not listed here yet.
+
+## 1.0.0-rc.28
+
+### Added
+- #651: the release workflow builds `dist/` and attaches it to the tag's release (task 031, part 1).
+- #381: Layout markup cases and an e2e test (refs #201).
+
+### Changed
+- #657: `dist/` is no longer committed. CI builds it and uploads it as an artifact, `npm test` and the `prepare` script
+  build it first, and the release workflow attaches it (task 048, #503).
+
+## 1.0.0-rc.27
+
 ### Added
 - Orbit `period` (#270; settings version 4): seconds per full turn. Above 0 the ring turns on its own, smoothly (Web
   Animations API, as Spins), each item's face upright; it pauses on hover, focus and off screen and stays still for
@@ -12,6 +27,12 @@ README (Versions → What a version promises).
   With `period`, `autoPlay` is not used; a pick only marks and shows the item (the pointer doesn't move).
 
 ### Changed
+- Map's places come from rows (settings version 2, refs #50, #400): the typed `marker` and `markers` settings are gone.
+  The places are a field group's rows, read whole: `data-rows` (JSON) in the markup, `rows` in React, each row
+  `{ latitude, longitude, title, link }` (a pin each; `link` is the Google Maps address its click opens). A single pin
+  is one row. Breaking for hand-written markup and React callers: `data-marker` and `data-markers` are removed, and
+  pins are no longer `{ lat, lng }`. `center` keeps `{ lat, lng }` (Google's shape). Cases: "a pin and an embed
+  fallback", "pins, clustered".
 - Orbit `sync` in the plain-JS engine (core/orbit.js), as the React Orbit's: a synced Orbit's pick is the clock's (item
   floor(local time / `interval`) mod the count), it moves on at each boundary, never pauses, and its items aren't
   clickable. Without items, `positions` and `startAngle` give a ring and a pointer alone (a clock's minutes). Cases:

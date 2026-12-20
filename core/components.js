@@ -11,17 +11,33 @@ import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
-import { toastSI } from './toasts';
+import { toastSI, setupToast } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { calendar } from './calendar';
 import { setupClock } from './clock';
 import { setupCounter, setupStopwatch } from './counter';
 import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
+import { connectPager, setupSliderPager } from './slider-pager';
+import { tagInput } from './tag-input';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { setupGauge } from './gauge';
+import { setupDateTime } from './date-time';
+import { setupRadar } from './radar';
+import { setupPagination } from './pagination';
+import { codeTabs } from './code-tabs';
+import { dataTable } from './data-table';
+import { setupPrice } from './price';
+import { setupAnimPlayer } from './anim-player';
+import { setupPaletteSwatches } from './palette-swatches';
+import { setupDesignCards, setupDesignSelect } from './design-cards';
+import { setupMiniThemeEditor } from './theme-editor';
+import { setupPaletteCards } from './palette-cards';
+import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -36,7 +52,9 @@ const listen = (target, type, fn, opts) => {
   target.addEventListener(type, fn, opts);
   return () => target.removeEventListener(type, fn, opts);
 };
-const all = (stops) => () => stops.forEach((stop) => stop?.());
+// A teardown of several stops. A stop may be false (a setup's condition that didn't hold, as the toggle button's
+// `attr === 'aria-expanded' && listen(…)`), so only the functions are called.
+const all = (stops) => () => stops.forEach((stop) => { if (typeof stop === 'function') stop(); });
 
 // A toggle button's state: its attribute, its icon (data-icon / data-active-icon) and the marccent:toggle event.
 const setToggle = (btn, attr, on) => {
@@ -100,12 +118,18 @@ define('toggle-panel', (panel) => {
 define('menu', (menu) => closeMenus(menu));
 
 // Tooltip and LinkPreview: the box (role="tooltip") and its trigger (aria-describedby naming it).
+// The toast: its stack and a "Show toast" button (core/toasts.js).
+define('toast', setupToast);
+
 define('tooltip', (tip) => {
   const trigger = document.querySelector(`[aria-describedby~="${CSS.escape(tip.id)}"]`);
   if (!trigger) return;
   trigger.removeAttribute('title');
   return tooltip(tip, trigger, { side: tip.dataset.placement, interactive: tip.classList.contains('tooltip-card') });
 });
+
+// Calendar: the month grid in its element (core/calendar.js); data-mode, data-week-start… are its options.
+define('calendar', (el) => calendar(el));
 
 // Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
 define('orbit', setupOrbit);
@@ -139,10 +163,28 @@ const dialog = (el) => all([
   listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
+
+// PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
+define('palette-swatches', setupPaletteSwatches);
+
+// The design styles: a card per style with a Use toggle (design-cards), and the style as a select in an expand button (design-select).
+define('design-cards', setupDesignCards);
+define('design-select', setupDesignSelect);
+// PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
+define('palette-cards', setupPaletteCards);
+// The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
+define('rainbow-toggle', setupRainbowToggle);
+define('mode-toggle', setupModeToggle);
+define('glass-toggle', setupGlassToggle);
+define('theme-reset', setupThemeReset);
+
+// The mini theme editor's row (its one behaviour: the ring round the element it themes). The full editor has no setup:
+// its tiles are their own components.
+define('mini-theme-editor', setupMiniThemeEditor);
 define('drawer', dialog);
 
 /*
- * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
+ * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
@@ -152,42 +194,23 @@ const startCarousel = (root, Swiper, { A11y }) => {
   // Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
   root.dataset.pager = 'positions';
   const pager = root.querySelector(':scope > [data-component="slider-pager"]');
-  const count = pager?.querySelector('span');
   const swiper = new Swiper(container, {
     modules: [ A11y ],
     slidesPerView: 'auto',
     spaceBetween: 24,
+    watchSlidesProgress: true,
     a11y: { containerMessage: 'Carousel' },
   });
-  // With slidesPerView 'auto' the track can stop short of the last slide (its last position is the track's end), and Swiper's
-  // active slide stays on the slide at the left edge there. So the pager counts positions (snaps), not slides, and Next and
-  // Previous step one position at a time. Each slide is one position here (slidesPerGroup 1).
-  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
-  swiper.on('snapIndexChange', show);
-  swiper.on('slideChange', show);
-  swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
-  show();
-  const onPrev = () => swiper.slideTo(Math.max(swiper.snapIndex - 1, 0));
-  const onNext = () => swiper.slideTo(Math.min(swiper.snapIndex + 1, swiper.snapGrid.length - 1));
-  // The arrow keys, while the carousel is on screen (the same test Swiper's Keyboard module made).
-  const onKey = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const box = container.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
-    (e.key === 'ArrowRight' ? onNext : onPrev)();
-  };
-  const prev = pager?.querySelector('[data-name="prev"]');
-  const next = pager?.querySelector('[data-name="next"]');
-  prev?.addEventListener('click', onPrev);
-  next?.addEventListener('click', onNext);
-  window.addEventListener('keydown', onKey);
+  // The pager's count, prev and next (core/slider-pager.js, shared with the pager on its own).
+  const undo = connectPager(swiper, { container, pager });
   return () => {
-    prev?.removeEventListener('click', onPrev);
-    next?.removeEventListener('click', onNext);
-    window.removeEventListener('keydown', onKey);
+    undo();
     swiper.destroy(true, true);
   };
 };
+
+// SliderPager on its own: the Swiper before it is the slider it pages (core/slider-pager.js). Inside a carousel, the carousel's.
+define('slider-pager', setupSliderPager);
 
 define('carousel', (root) => {
   let stop = () => {};
@@ -220,22 +243,16 @@ define('clock', setupClock);
 define('counter', setupCounter);
 define('stopwatch', setupStopwatch);
 
-// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
-// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
-define('blur', (svg) => {
-  const blur = svg.querySelector('feGaussianBlur');
-  if (!blur) return;
-  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
-  const observer = new ResizeObserver(size);
-  observer.observe(svg.parentNode);
-  return () => observer.disconnect();
-});
+// AnimPlayer (visuals/animations.js, removed by task 163): the picked animation on the stage (core/anim-player.js).
+define('anim-player', setupAnimPlayer);
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 
-// Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
-define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
+// Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
+define('gauge', setupGauge);
+define('radar', setupRadar);
+define('blur-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
@@ -358,6 +375,9 @@ define('tab-bar', (box) => {
   ]);
 });
 
+// CodeTabs: the value per language is announced on each edit (core/code-tabs.js).
+define('code-tabs', codeTabs);
+
 // Inverse mode: the element in the mode opposite its surroundings' (core/inverse-mode.js).
 define('inverse-mode', watchInverseMode);
 
@@ -369,20 +389,29 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+define('data-table', dataTable);
+
+// Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
+define('pagination', setupPagination);
+// DateTime: a native <time datetime>; its text is set from the value and data-show, data-time-zone, data-end (core/date-time.js, task 165).
+define('date-time', setupDateTime);
+// Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
+define('price', setupPrice);
+// TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
+define('tag-input', tagInput);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
  * Google's embed without a key. data-key (or the page's window.marccentMapsKey), data-latitude, data-longitude, data-zoom;
- * data-marker for a pin on the center (data-title, data-link: a Google Maps address its click opens); data-markers,
- * pins as JSON ([{ "lat", "lng", "title", "link" }]), clustered unless data-cluster="false", the map fitting them
- * unless data-fit="false"; data-embed for the fallback. What's in the box until then (a no-script link) stays when
- * nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
+ * data-rows: the places as JSON, one pin each ([{ "latitude", "longitude", "title", "link" }], a field group's rows),
+ * clustered unless data-cluster="false", the map fitting them unless data-fit="false"; data-title and data-embed for the
+ * fallback. What's in the box until then (a no-script link) stays when nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
  */
-// data-markers: the pins, or none when it isn't a JSON list.
-const places = (json) => {
+// data-rows: the places, or none when it isn't a JSON list (core/maps.js skips a row without a latitude and longitude).
+const rows = (json) => {
   try {
     const list = JSON.parse(json ?? '[]');
-    return Array.isArray(list) ? list.filter((p) => Number.isFinite(Number(p?.lat)) && Number.isFinite(Number(p?.lng))) : [];
+    return Array.isArray(list) ? list : [];
   } catch {
     return [];
   }
@@ -396,7 +425,7 @@ define('map', (box) => {
     stopWatching = null;
     map = await drawMap(box, {
       key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
-      marker: 'marker' in d ? { title: d.title, link: d.link } : undefined, markers: places(d.markers),
+      rows: rows(d.rows),
       cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
     });
   }, '400px');

@@ -15,6 +15,6 @@
     "about": "A where on the current row's, post's or site's values (price>0): it renders only when it passes.",
     "type": "text",
     "sanitize": "text",
-    "on": "every component and container, on an output with an admin (WordPress: Marccent Content's Show if)"
+    "on": "every component and container, on a CMS Output (WordPress: Marccent Content's Show if)"
   }
 }
