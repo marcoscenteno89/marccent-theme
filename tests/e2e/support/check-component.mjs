@@ -74,7 +74,8 @@ export function checkComponent(key) {
 
           expect(errors, errors.join('\n')).toEqual([]);
 
-          await article.screenshot({ path: join(SHOTS, `${key}-${slug(item.case)}-${width}-${scheme}.png`) });
+          // animations: 'disabled' freezes the loops (a loader spins forever, so the screenshot never sees it stable).
+          await article.screenshot({ animations: 'disabled', path: join(SHOTS, `${key}-${slug(item.case)}-${width}-${scheme}.png`) });
         });
       });
     });

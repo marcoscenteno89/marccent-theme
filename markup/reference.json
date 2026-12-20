@@ -1323,6 +1323,62 @@
         "kind": "spinner"
       },
       "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a ring",
+      "fields": {
+        "kind": "ring"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-ring\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "dots",
+      "fields": {
+        "kind": "dots"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-dots\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "bars",
+      "fields": {
+        "kind": "bars"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-bars\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a pulse",
+      "fields": {
+        "kind": "pulse"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-pulse\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "an orbit",
+      "fields": {
+        "kind": "orbit"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-orbit\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a bar",
+      "fields": {
+        "kind": "bar"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-bar\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a flip",
+      "fields": {
+        "kind": "flip"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-flip\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "an unknown kind falls back to the spinner",
+      "fields": {
+        "kind": "not-a-kind"
+      },
+      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
     }
   ],
   "miniEditor": [

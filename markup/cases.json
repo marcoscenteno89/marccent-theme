@@ -1237,6 +1237,54 @@
       "fields": {
         "kind": "spinner"
       }
+    },
+    {
+      "case": "a ring",
+      "fields": {
+        "kind": "ring"
+      }
+    },
+    {
+      "case": "dots",
+      "fields": {
+        "kind": "dots"
+      }
+    },
+    {
+      "case": "bars",
+      "fields": {
+        "kind": "bars"
+      }
+    },
+    {
+      "case": "a pulse",
+      "fields": {
+        "kind": "pulse"
+      }
+    },
+    {
+      "case": "an orbit",
+      "fields": {
+        "kind": "orbit"
+      }
+    },
+    {
+      "case": "a bar",
+      "fields": {
+        "kind": "bar"
+      }
+    },
+    {
+      "case": "a flip",
+      "fields": {
+        "kind": "flip"
+      }
+    },
+    {
+      "case": "an unknown kind falls back to the spinner",
+      "fields": {
+        "kind": "not-a-kind"
+      }
     }
   ],
   "miniEditor": [

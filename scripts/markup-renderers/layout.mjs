@@ -133,9 +133,11 @@ const typeset = ({ as: tag = 'span', text, widow }) => {
   return `<${tag}>${inner}</${tag}>`;
 };
 
-// components/ui/loading.js: the spinner (or a loader of that kind) that stands in until the content is ready.
+// The Loading component (markup/settings.json, "Loading": its kind choices): the spinner, or a loader of that kind, that
+// stands in until the content is ready. A kind that is not in the list shows the spinner.
+const LOADING_KINDS = [ 'ring', 'dots', 'bars', 'pulse', 'orbit', 'bar', 'flip' ];
 const loading = ({ kind = 'spinner', className }) => {
-  const look = kind === 'spinner' ? 'square circle spinner' : `loader-${kind}`;
+  const look = LOADING_KINDS.includes(kind) ? `loader-${kind}` : 'square circle spinner';
   return el('div', [
     ['data-component', 'loading'],
     ['class', cx(look, className)],
