@@ -11,18 +11,33 @@ import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
-import { toastSI } from './toasts';
+import { toastSI, setupToast } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
 import { countUp } from './count-up';
+import { calendar } from './calendar';
 import { setupClock } from './clock';
 import { setupCounter, setupStopwatch } from './counter';
 import './forms'; // Form and StepForm: define() in core/forms.js
 import { stepBar } from './step-bar';
 import { radialMenu } from './radial';
 import { connectPager, setupSliderPager } from './slider-pager';
+import { tagInput } from './tag-input';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
+import { setupGauge } from './gauge';
+import { setupDateTime } from './date-time';
+import { setupRadar } from './radar';
+import { setupPagination } from './pagination';
+import { codeTabs } from './code-tabs';
+import { dataTable } from './data-table';
+import { setupPrice } from './price';
+import { setupAnimPlayer } from './anim-player';
+import { setupPaletteSwatches } from './palette-swatches';
+import { setupDesignCards, setupDesignSelect } from './design-cards';
+import { setupMiniThemeEditor } from './theme-editor';
+import { setupPaletteCards } from './palette-cards';
+import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -37,7 +52,9 @@ const listen = (target, type, fn, opts) => {
   target.addEventListener(type, fn, opts);
   return () => target.removeEventListener(type, fn, opts);
 };
-const all = (stops) => () => stops.forEach((stop) => stop?.());
+// A teardown of several stops. A stop may be false (a setup's condition that didn't hold, as the toggle button's
+// `attr === 'aria-expanded' && listen(…)`), so only the functions are called.
+const all = (stops) => () => stops.forEach((stop) => { if (typeof stop === 'function') stop(); });
 
 // A toggle button's state: its attribute, its icon (data-icon / data-active-icon) and the marccent:toggle event.
 const setToggle = (btn, attr, on) => {
@@ -101,12 +118,18 @@ define('toggle-panel', (panel) => {
 define('menu', (menu) => closeMenus(menu));
 
 // Tooltip and LinkPreview: the box (role="tooltip") and its trigger (aria-describedby naming it).
+// The toast: its stack and a "Show toast" button (core/toasts.js).
+define('toast', setupToast);
+
 define('tooltip', (tip) => {
   const trigger = document.querySelector(`[aria-describedby~="${CSS.escape(tip.id)}"]`);
   if (!trigger) return;
   trigger.removeAttribute('title');
   return tooltip(tip, trigger, { side: tip.dataset.placement, interactive: tip.classList.contains('tooltip-card') });
 });
+
+// Calendar: the month grid in its element (core/calendar.js); data-mode, data-week-start… are its options.
+define('calendar', (el) => calendar(el));
 
 // Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
 define('orbit', setupOrbit);
@@ -140,10 +163,28 @@ const dialog = (el) => all([
   listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
+
+// PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
+define('palette-swatches', setupPaletteSwatches);
+
+// The design styles: a card per style with a Use toggle (design-cards), and the style as a select in an expand button (design-select).
+define('design-cards', setupDesignCards);
+define('design-select', setupDesignSelect);
+// PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
+define('palette-cards', setupPaletteCards);
+// The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
+define('rainbow-toggle', setupRainbowToggle);
+define('mode-toggle', setupModeToggle);
+define('glass-toggle', setupGlassToggle);
+define('theme-reset', setupThemeReset);
+
+// The mini theme editor's row (its one behaviour: the ring round the element it themes). The full editor has no setup:
+// its tiles are their own components.
+define('mini-theme-editor', setupMiniThemeEditor);
 define('drawer', dialog);
 
 /*
- * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
+ * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
@@ -202,22 +243,16 @@ define('clock', setupClock);
 define('counter', setupCounter);
 define('stopwatch', setupStopwatch);
 
-// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
-// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
-define('blur', (svg) => {
-  const blur = svg.querySelector('feGaussianBlur');
-  if (!blur) return;
-  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
-  const observer = new ResizeObserver(size);
-  observer.observe(svg.parentNode);
-  return () => observer.disconnect();
-});
+// AnimPlayer (visuals/animations.js, removed by task 163): the picked animation on the stage (core/anim-player.js).
+define('anim-player', setupAnimPlayer);
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
 define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 
-// Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
-define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
+// Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
+define('gauge', setupGauge);
+define('radar', setupRadar);
+define('blur-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
@@ -340,6 +375,9 @@ define('tab-bar', (box) => {
   ]);
 });
 
+// CodeTabs: the value per language is announced on each edit (core/code-tabs.js).
+define('code-tabs', codeTabs);
+
 // Inverse mode: the element in the mode opposite its surroundings' (core/inverse-mode.js).
 define('inverse-mode', watchInverseMode);
 
@@ -351,6 +389,16 @@ define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 define('radial-menu', radialMenu);
+define('data-table', dataTable);
+
+// Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
+define('pagination', setupPagination);
+// DateTime: a native <time datetime>; its text is set from the value and data-show, data-time-zone, data-end (core/date-time.js, task 165).
+define('date-time', setupDateTime);
+// Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
+define('price', setupPrice);
+// TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
+define('tag-input', tagInput);
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;

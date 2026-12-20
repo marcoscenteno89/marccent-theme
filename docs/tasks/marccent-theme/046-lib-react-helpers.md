@@ -14,7 +14,7 @@ Remove React from `lib/`. Each file that imports React is either deleted (its co
 Blocked until 029 merges, and until all of these are done:
 
 - Tasks 018 and 019 (their components use `lib/context`, `lib/media`, `lib/in-view`, `lib/store`).
-- The OrbitClock decision: `components/visuals/effects.js` uses `lib/store`. OrbitClock stays React until Marcos finishes the Orbit-with-children work (decided 2026-12-01). If OrbitClock is still React, `lib/store.js` stays too, and this task is split: Notes below.
+- The OrbitClock decision is settled: OrbitClock is not on master (PR #359). `components/visuals/effects.js` still imports `lib/store` and `lib/in-view`, so check those imports after task 021.
 - The link decision in `docs/todo/review-for-marcos.md` (question 1): `lib/link.js` is used by `components/ui/button.js`, `menu.js` and `components/widgets/nav.js`, which import no React but render JSX.
 
 Hub sets this to `open` when all of these are true.
@@ -23,7 +23,7 @@ Hub sets this to `open` when all of these are true.
 
 | File | Core twin | Used by (outside lib/) | Action |
 |---|---|---|---|
-| `lib/store.js` | `core/store.js` | `components/visuals/effects.js` (OrbitClock), `react/index.js` | delete with its last user |
+| `lib/store.js` | `core/store.js` | `components/visuals/effects.js`, `react/index.js` | delete with its last user |
 | `lib/context.js` | none (ThemeProvider) | `components/pause-offscreen.js`, `components/visuals/canvas-scanner.js`, `react/index.js` | delete with its last user |
 | `lib/link.js` | none (router link) | `components/ui/button.js`, `menu.js`, `components/widgets/nav.js`, `lib/context.js` | depends on the link decision |
 | `lib/close-menus.js` | `core/close-menus.js` | `react/index.js` | delete |
@@ -41,11 +41,11 @@ Hub sets this to `open` when all of these are true.
 5. Run `npm run markup`, `npm run build`, `npm test`. Paste the last lines.
 6. Commit, push, open the PR with `Closes #266`.
 
-If OrbitClock stays React: keep `lib/store.js` and `lib/in-view.js` (OrbitClock uses them) and say so in the PR body. Hub then splits the task.
+If `components/visuals/effects.js` still imports `lib/store.js` or `lib/in-view.js` after task 021, keep them and name the file in the PR body.
 
 ## Checks
 
-- `grep -rl "from 'react'" lib` prints nothing (paste it), or prints only `lib/store.js` and the files OrbitClock needs (named in the PR).
+- `grep -rl "from 'react'" lib` prints nothing (paste it). Any file it prints is named in the PR.
 - `npm test` passes.
 
 ## Done when

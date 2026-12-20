@@ -5,6 +5,12 @@ Issue: #565
 Branch base: master
 Give to: Code in marccent-theme
 
+## Decision (Marcos, 2026-12-08, recommendation taken)
+
+Scope of this task now: only components that can render on the cases page today. Canvas and graph are NOT in this task: they move to task 019 (the canvas and visuals port), which adds their cases and specs. Scenery-paths has no render function, so it is NOT in this task either: it stays in `markup/coverage-gaps.json` with the reason "no render function".
+
+What this means for the steps below: steps 2 to 5, 7, 8 and 10 apply to canvas, graph and scenery-paths and are void for this task. Step 6 (the cases-page check in `scripts/public-coverage.mjs`) stays. Do not change the `coverage-gaps.json` entries for canvas and graph; leave them for task 019 to remove. Remove only the entries that this task actually covers, which is none for these three.
+
 ## Goal
 
 Marcos wants every public component on the cases page (`npm run cases`, http://localhost:4321/). Today 18 public components have no case and no test, and they are listed in `markup/coverage-gaps.json` so `npm test` passes. This task closes the three gaps that are plain visuals with no React in them: `canvas`, `graph` and `scenery-paths`. It also adds a second check so the cases page itself is covered by `npm test`. The other 15 gaps are listed in the "Other gaps" table below with the task that owns each one. Do not touch them here.

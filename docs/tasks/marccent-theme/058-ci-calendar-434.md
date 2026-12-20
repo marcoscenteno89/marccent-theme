@@ -1,5 +1,5 @@
 # Task 058: Fix red CI on the calendar month view PR (#469)
-Status: open
+Status: in progress
 Repo: marccent-theme
 Issue: marccent-theme#434
 Branch base: agentq/issue-434

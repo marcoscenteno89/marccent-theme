@@ -1,9 +1,9 @@
-# Task 014: Chrome check of PR #301 on head ad235ea73b6ea8e5862e5763b6b402a8b3c362d7
-Status: open
+# Task 014: Chrome check of PR #301 on head cc85a6c0db37a14e8f1a279145dfb10bdb447956
+Status: blocked (held by Marcos 2026-12-10: do not run. The Graph part is dropped by task 064. The AnimPlayer part waits on task 055 and the Swiper decision in docs/todo/019-anim-player-swiper.md.)
 Repo: marccent-theme
 Issue: #314
-Install: the cases server from head commit ad235ea73b6ea8e5862e5763b6b402a8b3c362d7 (PR #301, branch vanilla-visuals-019-markup). Start it in the worktree named in the PR body, with `npm run cases`.
-Notes: open on head ad235ea73b6ea8e5862e5763b6b402a8b3c362d7 (task 047, issue #652: the graph setup). This head replaces e1c9e86df, which the FAIL below was recorded on. Its CI fails only in the old dist/ up-to-date step (ci.yml), which task 048 removes; Chrome may run on the head regardless.
+Install: the cases server from head commit cc85a6c0db37a14e8f1a279145dfb10bdb447956 (PR #301). Marcos runs this on his computer in WSL: `cd ~/app/marccent-theme && git fetch origin && git worktree add --detach ~/app/wt/chk301 cc85a6c0db37a14e8f1a279145dfb10bdb447956 && cd ~/app/wt/chk301 && npm ci && npm run cases`. Then he gives Chrome the page at http://localhost:4321/.
+Notes: open on head cc85a6c0db37a14e8f1a279145dfb10bdb447956 (task 047, issue #652: the graph setup). This head replaces e1c9e86df, which the FAIL below was recorded on. Its CI fails only in the old dist/ up-to-date step (ci.yml), which task 048 removes; Chrome may run on the head regardless.
 Give to: Chrome
 
 Notes: open. Start only on the head commit in the Install line. If the URL does not open, report `UNCLEAR | <URL> did not open` and stop.
@@ -68,4 +68,6 @@ Marcos. Always.
 
 ## Re-run
 
-- Head `ad235ea73b6ea8e5862e5763b6b402a8b3c362d7` is the fix for #652 (core/graph.js, the graph spec, master merged in). Chrome runs task 014 on it. A PASS on e1c9e86df does not count for this head.
+- Head `cc85a6c0db37a14e8f1a279145dfb10bdb447956` is the fix for #652 (core/graph.js, the graph spec, master merged in). Chrome runs task 014 on it. A PASS on e1c9e86df does not count for this head.
+
+Record (2026-12-10, Hub): head moved from ad235ea to cc85a6c0db37a14e8f1a279145dfb10bdb447956 (PR #301, which merged master). The run must be on cc85a6c. Any later head voids it.

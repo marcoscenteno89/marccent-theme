@@ -48,3 +48,7 @@ Give to: Chrome
 ## The report
 
 Send the report to Marcos, in the format of [handoffs/chrome.md](../../handoffs/chrome.md): one line per step, `PASS`, `FAIL` or `UNCLEAR`, with what you saw. Start the report with the task path and the `Install:` value from the task header. Chrome cannot send it to Hub; Marcos relays it.
+
+## Two more header lines (2026-12-09)
+
+Since task 017, every Chrome task also carries `Blocked by: <#N or none>` and `Needs Marcos: <the exact ask, or none>` after `Give to: Chrome`, as in `docs/tasks/README.md`. A task with `Blocked by:` a PR that is not merged is `Status: blocked`, and Chrome skips it.

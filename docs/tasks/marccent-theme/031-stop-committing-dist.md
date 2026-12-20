@@ -1,5 +1,5 @@
 # Task 031: stop committing dist/ (build it in CI and on release)
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: #503
 Branch base: master

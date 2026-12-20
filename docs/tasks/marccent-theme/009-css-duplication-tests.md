@@ -1,5 +1,5 @@
 # Task 009: a script that finds duplicate CSS, inline styles and classes that duplicate a utility, in component source and in rendered markup
-Status: in progress (PR #328, refs #198)
+Status: in progress
 Repo: marccent-theme
 Issue: marccent-theme#198
 Branch base: master
@@ -138,6 +138,7 @@ Do NOT edit any file in `styles/`, `components/`, `markup/reference.json`, `mark
 - Give Hub: the branch, the PR link, the counts, the findings file, and the probe result.
 
 ## Notes
+- Status detail, moved out of the header (2026-12-09 cleanup): PR #328, refs #198.
 
 - Why the source scan comes first (Marcos, 2026-11-28): components with no case are invisible to the rendered scan. The source is where the styles are written.
 - Why the warnings are still cleaned up: Marcos wants each static inline declaration removed where it can be, but CI does not fail on them. A warning does not force the cleanup, so the cleanup is tracked by the issue and the fix tasks.
