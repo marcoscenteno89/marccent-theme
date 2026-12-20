@@ -70,6 +70,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 12. **Frozen projects get no work** unless Marcos asks.
 13. **No model names** in commits, PR titles or bodies, code comments, or anything pushed to a repo. **One exception (Marcos, 2026-11-20):** the `Co-Authored-By: Claude …` trailer that Claude Code adds to a commit message is allowed. Do not remove it. It is the only model name a commit may carry. Everything else stays banned: the subject and body text, PR titles and bodies, code comments.
 14. **Read the docs first.** Before any action, read `docs/AGENTS.md` and your handoff in `docs/handoffs/`. Before taking a task, read `docs/tasks/README.md`.
+15. **All animations live in `styles/base/animations.css`** (Marcos, 2026-12-11, typed: "lets put animations there for now, any time we have an animation. so there will be no need to ask this question"). Every new keyframe and every animation class goes in that one file, in its own section. No new animation file and no per-component animation file, and no question to Marcos about it.
 
 ## Rules for Code specifically
 
@@ -147,6 +148,27 @@ Every instance reads the docs before it does anything, and looks at `docs/` agai
 - A task exists only once its docs PR is merged to `master`. Before that it is a draft.
 - Hub writes Chrome's browser checks as files under `docs/tasks/chrome/`. When Marcos tells Chrome **"check docs"**, Chrome reads those files on github.com, on `master`, and runs the oldest open one. Its steps are in `docs/handoffs/chrome.md` ("Check docs") and its format in `docs/tasks/chrome/README.md`. Chrome reports to Marcos, not to Hub.
 - Blocked tasks are skipped. Only Hub changes a task's `Status:`.
+
+## Default branch is master, in every repo (Marcos, 2026-12-17: "make that a rule so we have a pattern")
+
+Every repo's default branch is named `master`. Not `main`, not any other name. This is the rule for every repo in the product line, with no exceptions:
+- A new repo is created with `master` as its default branch (`git init -b master`, and the GitHub default branch set to `master` before the first push).
+- Any command, workflow, doc or queue read that names a default branch uses `master`, never `main`.
+- Renaming an existing default branch is done by Marcos on his PC or in GitHub, not by Hub or a thread, because it changes open PRs and CI for that repo.
+
+Marcos's typed words are the approval for this rule (2026-12-17).
+
+## Standing merge OK (Marcos, 2026-12-17: "standing merge OK")
+
+Marcos gave Hub a standing permission to merge, without asking him each time, including overnight. Hub merges any PR that passes every item of the merge gate below on its current head: CI green, diff read and matching its task, a Playwright or Chrome PASS on that head where the task needs one, and no open question for Marcos.
+
+Still never, even under the standing OK:
+- a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md), and CI workflow changes (such as `.github/workflows/`, PR #1052), without Marcos's OK for that PR;
+- a PR with a failing or missing check;
+- a force-push, or a rebase of someone else's branch;
+- a PR that needs a code conflict resolved (Hub merges master into a branch only when there is no conflict; otherwise the PR goes back to Code).
+
+After each merge, Hub reports the merge SHA to the coordinator.
 
 ## Merging: Hub is the release manager
 
@@ -302,3 +324,29 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 - **Issues that need Marcos.** An issue that needs an answer from Marcos carries a `Needs Marcos: <ask>` line in its task file and the `needs-input` label. Hub turns that line into a decision card for Marcos.
 - **Before queueing.** Unassign Marcos and remove `agent-review` from the issue. Only then is it queue-ready.
 - **Classify before listing (Marcos, 2026-12-11).** Before a file, component, pattern or React item is counted or listed as a component, classify it by PRODUCT-LINE.md 4.5 and `docs/PATTERNS.md` (component, container, pattern, helper or script), with its evidence. Do not go by name. The React classification is `docs/REACT-CLASSIFICATION.md`.
+
+## Removing React goes before 1.0 (Marcos, 2026-12-14)
+No release is made with React attached to the theme. Every React file (under `components/` and `lib/` that imports React) is ported to plain JS or deleted before 1.0 is released, so the 1.0 release has no React in it. A React file that is not yet ported is a ticket with the `code` label and a task in `docs/tasks/marccent-theme/`, and it is in the 1.0 milestone. Hub does not hold a React item back for a person's ownership (such as Orbit's hold) once the person has released it. Source: Marcos's card "Decision card on Orbit" (typed 2026-12-14, "removing react goes before 1.0"), recorded in PRODUCT-LINE.md section 3 and section 9.
+
+## Native HTML first (Marcos, 2026-12-16)
+Every component uses the browser's own element, attribute or API first, and adds JS only for what the browser cannot do. The rule and its examples are `PRODUCT-LINE.md` section 4, rule 13. When a task, PR or review adds JS that a native feature could replace, Hub says so and checks the component's audit in `docs/audits/native-first/` before the change merges. The audits are listed in `docs/audits/native-first/README.md`, one task each, Form first.
+
+**Where the facts come from (Marcos, 2026-12-16):** for any question about components, JS, HTML or CSS, the source is the MDN Web docs, https://developer.mozilla.org/en-US/docs/Web. Look it up each time; do not answer from memory. Start at the index page, then open the page for the element, attribute or API in question, and write its exact URL in the audit file (`MDN page checked:`). An answer that cites no MDN page is not a fact for this project.
+
+## Decision register (Marcos, 2026-12-13)
+Every decision Marcos makes gets one row in the one decision log, `docs/DECISIONS-OPEN.md` in marccent-company (card to execution; read it with `gh api "repos/marcoscenteno89/marccent-company/contents/docs/DECISIONS-OPEN.md?ref=main" --jq .content | base64 -d`) in the same turn it is made, by whoever receives it. Rules and status words are at the top of that file. A decision is `executed` only when its PR is merged and a check on master confirms it. Hub and every thread read that file before they answer what is open or done, and before they ask Marcos anything. A decision with no task after one working turn is a defect.
+
+**Answers reach the issues (Marcos, 2026-12-16).** (a) Every task file and every issue body names its log row in a `Decision:` line. (b) Whoever receives an answer from Marcos posts it as a comment on every related issue and updates the issue body; the log row lists those issue links. (c) Queue agents read `docs/DECISIONS-OPEN.md` before they start, as step 2 of "check docs" in `docs/tasks/README.md` says.
+
+When Marcos asks to remove or complete something, ask him once whether to process it right then. If he says yes, finish it in the same flow without asking again (Marcos, 2026-12-13).
+## Dropped components take their tickets with them (Marcos, 2026-12-13)
+Rule: once a component is dropped, every ticket, PR and task related to it is dropped in the same round. Related means it names the component's files, its exports, its cases or keys, its CSS classes, or its PR. The round is: search open issues and PRs, search docs/tasks and docs/todo, and check board items. Close each related issue or PR with a comment that lists the component and why it is related. Mark each related task file `Status: dropped (<date>, <reason>)`. Read both sides before calling a ticket related, and list anything unsure in the reply to Marcos instead of closing it.
+Applied 2026-12-13: Graph (task 064, #754, #868; closed #219; scope comments on #337, #607, #641, #719, #765); hex-flip (#482 closed; Chrome task 015 marked dropped).
+
+### Removal process (Marcos, 2026-12-13: "make this a process")
+When Marcos asks for something to be removed (a component, utility, case, key, file, setting or docs page), every Claude instance does these four steps in order. Hub writes the removal task; the queue does the code.
+1. **Before delete: list every use.** Run `git grep -n -i "<name>"` over the whole repo (code, markup, styles, scripts, tests, docs, tasks, todo) and over open issues and PRs (`gh api` search). Paste the list into the task. Anything not on the list is not removed.
+2. **The removal task names every file and edit** found in step 1, one line each. Files that are only the component's own are deleted whole; shared files are edited, with the lines given.
+3. **After delete: scan for orphans.** Look for files, styles, imports, markup keys, cases, tests, docs and tickets that now point at nothing, or that only the removed item used. Close or scope each related ticket with a comment that names the removed item and why it is related. Mark related task files `Status: dropped (<date>, <reason>)`.
+4. **Done only when** the scan in step 3 is clean and the removal PR is merged. The PR body lists the step-1 output, the step-3 scan output, and says "Closes #<issue>".
+Read both sides before calling anything related. Ask Marcos only when the list in step 1 cannot settle whether something is related.

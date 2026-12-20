@@ -124,7 +124,7 @@
      <div class="overlay wrap col-center">…</div></section> */
 .media-cover,
 .media-cover > :is(img, video),
-.cover-img { /* .cover-img: Section's background image (components/widgets/section.js and the hosts' Section) */
+.cover-img { /* .cover-img: Section's background image (section.js (React, removed by task 128) and the hosts' Section) */
   display: block;
   width: 100%;
   height: 100%;
@@ -270,9 +270,6 @@
    the page's first section starts under it (a header floating over the hero). */
 .fixed-top { position: fixed; top: 0; right: 0; left: 0; z-index: 1030; }
 .fixed-bottom { position: fixed; right: 0; bottom: 0; left: 0; z-index: 1030; } /* Bootstrap's: the Call bar */
-/* POINTER EVENTS (Bootstrap's .pe-none, .pe-auto): a frame that lets clicks through to the page, content that doesn't. */
-.pe-none { pointer-events: none; }
-.pe-auto { pointer-events: auto; }
 /* SOLID ON SCROLL: see-through (no background, border, shadow or blur) while the page is at its top; its own bg,
    border and shadow classes once it scrolls (<html data-scrolled>, set by the engine: core/components.js). The
    Floating header pattern's pill. */

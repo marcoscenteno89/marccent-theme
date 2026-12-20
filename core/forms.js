@@ -1,5 +1,5 @@
 /*
- * Forms, in plain JS: the setups for Form and StepForm (components/ui/form.js) on their server-rendered markup. The
+ * Forms, in plain JS: the setups for Form and StepForm (components/ui/form.js, removed by task 129) on their server-rendered markup. The
  * browser validates the fields (required, type, pattern…) before a submit event, so there is no validation here.
  *
  * Events (bubble from the form):

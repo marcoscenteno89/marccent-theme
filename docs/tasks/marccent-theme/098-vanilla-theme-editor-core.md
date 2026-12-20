@@ -2,7 +2,7 @@
 Status: blocked
 Repo: marccent-theme
 Issue: none yet (under #336 and #221; Code opens none, Hub opens one with this PR if Marcos wants it tracked)
-Blocked by: #472 (task 065, 018a: the theme-access helper must be on master), tasks 074, 075, 076 (palette cards, swatches, toggles), task 099 (layouts, design cards, manual check)
+Blocked by: task 099 (layouts, design cards and their DesignSelect: the editor's design half, status open as of 2026-12-14) and task 140 (the narrow panel and the overflow-only pager of PaletteSwatches, which the mini editor's slider uses; PR #952 is its task file). Tasks 074, 075 and 076 are merged. The helper for scope and toasts is core/theme-view.js (the name core/theme-access.js in older notes is wrong).
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme

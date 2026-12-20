@@ -1,5 +1,5 @@
 # Task 073: the markup generator (scripts/markup.mjs) without React, before task 021
-Status: open
+Status: done (all steps merged on master, 2026-12-14: #769, #770, #771, #910, #923, #924, #925, #933; see Status update below)
 Priority: high (core; it blocks task 021, which deletes React)
 Repo: marccent-theme
 Issue: #759
@@ -45,3 +45,20 @@ So the only React in the build is `scripts/markup.mjs`, and it writes `markup/re
 - Deleting any React file. Task 021 does that after this merges.
 - Any change to a component's look or markup. If the React output and the plain output differ, stop and write the difference in the PR body. Do not change `reference.json` to match.
 - Task 046 (the React lib helpers): they go with task 021.
+
+## Status update (2026-12-14, checked on master 9d2d543)
+
+Task 073 is DONE. Its steps are issues #761 to #768 (one per renderer group, plus the switch), all merged. Checked on master: `git grep -n "from 'react'\|react-dom\|swiper/react\|from './components/" -- scripts` prints only the README comment (scripts/markup-renderers/README.md line 16) and one comment in scripts/markup-renderers/motion.mjs line 31; no import remains.
+
+| Step | Issue | PR | State |
+|---|---|---|---|
+| 0. baseline and shared contract | #761 | #769 | merged |
+| 1. layout and base renderers | #762 | #770 | merged |
+| 2. overlay, menu and navigation renderers | #763 | #771 | merged |
+| 3. carousel, board and decorative renderers (motion.mjs) | #764 | #910 | merged (5201866) |
+| 4. visual and animation renderers (visuals.mjs) | #765 | #923 | merged (5a48a4c) |
+| 5. data and display renderers (data.mjs) | #766 | #924 | merged (250165a) |
+| 6. forms and theme-editor renderers (forms.mjs) | #767 | #925 | merged (0bd4701) |
+| 7. switch scripts/markup.mjs to the modules and remove React | #768 | #933 | merged (9d2d543) |
+
+Task 073 is complete: step 7 (#768, PR #933) removed the React imports from scripts/markup.mjs, so the build no longer imports React. Tasks 125 and the other delete tasks can run. Issue #759 closes with this task.

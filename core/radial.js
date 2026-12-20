@@ -1,5 +1,5 @@
 /*
- * RadialMenu's ring (components/widgets/nav.js, plain JS here): on open, the items fan out around the round button.
+ * RadialMenu's ring (nav.js (React, removed by task 131), plain JS here): on open, the items fan out around the round button.
  * Item i sits at angle i * 360 / count - 90 (the top is first), out by the radius, and the transform React sets is
  * `rotate(angle) translate(radius) rotate(-angle)`. The radius is in the ring's markup: its width is
  * calc(R * 2 + 3rem), so R is read from there (5rem by default). The button toggles aria-expanded and turns its plus

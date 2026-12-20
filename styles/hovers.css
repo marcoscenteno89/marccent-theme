@@ -312,16 +312,16 @@
 
 /* Effects that draw past the element's edge (goo, pop, glow) turn off a .btn's overflow clipping; the icon's
    tinted cell then takes the button's rounding itself. */
-:is(.hover-goo, .hover-pop, .hover-glow) { overflow: visible; }
-:is(.hover-goo, .hover-pop, .hover-glow) > .btn-icon:first-child { border-start-start-radius: inherit; border-end-start-radius: inherit; }
-:where(.hover-goo, .hover-pop, .hover-glow) { position: relative; }
+:is(:is(.hover-blur, .hover-goo), .hover-pop, .hover-glow) { overflow: visible; }
+:is(:is(.hover-blur, .hover-goo), .hover-pop, .hover-glow) > .btn-icon:first-child { border-start-start-radius: inherit; border-end-start-radius: inherit; }
+:where(:is(.hover-blur, .hover-goo), .hover-pop, .hover-glow) { position: relative; }
 
 /* GOO: two blobs of the element's own background swell out of its top-left and bottom-right edges and melt into
-   it (the #goo SVG filter, components/ui/goo.js, rendered once in the layout). For filled elements: on a
+   it (the #blur SVG filter, rendered once in the layout by core/browser.js). For filled elements: on a
    transparent one the blobs don't show. Uses ::before and ::after. */
-.hover-goo { isolation: isolate; filter: url(#goo); }
-.hover-goo::before,
-.hover-goo::after {
+:is(.hover-blur, .hover-goo) { isolation: isolate; filter: url(#blur); }
+:is(.hover-blur, .hover-goo)::before,
+:is(.hover-blur, .hover-goo)::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -333,10 +333,10 @@
   pointer-events: none;
   transition: scale calc(var(--hover-duration) * 2) ease;
 }
-.hover-goo::before { top: -25%; left: 20%; }
-.hover-goo::after { bottom: -25%; right: 20%; }
-.hover-goo.hover-goo:is(:hover, :focus-visible, [aria-pressed="true"])::before,
-.hover-goo.hover-goo:is(:hover, :focus-visible, [aria-pressed="true"])::after { scale: 1; }
+:is(.hover-blur, .hover-goo)::before { top: -25%; left: 20%; }
+:is(.hover-blur, .hover-goo)::after { bottom: -25%; right: 20%; }
+:is(.hover-blur, .hover-goo):is(.hover-blur, .hover-goo):is(:hover, :focus-visible, [aria-pressed="true"])::before,
+:is(.hover-blur, .hover-goo):is(.hover-blur, .hover-goo):is(:hover, :focus-visible, [aria-pressed="true"])::after { scale: 1; }
 
 /* POP: rises with a shadow while a copy of its background swells outward and fades, like a pulse; pressing it
    settles it back down a little. Uses ::after. */
@@ -385,7 +385,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hover-goo::before, .hover-goo::after, .hover-pop, .hover-pop::after { transition: none; }
+  :is(.hover-blur, .hover-goo)::before, :is(.hover-blur, .hover-goo)::after, .hover-pop, .hover-pop::after { transition: none; }
   .hover-pop.hover-pop:is(:hover, :focus-visible, [aria-pressed="true"], :active) { translate: none; }
   .hover-glow::before { animation: none; }
 }
@@ -522,9 +522,6 @@
 /* SPIN: one full turn. */
 .hover-spin { transition: rotate var(--hover-duration) ease-in-out; }
 .hover-spin.hover-spin:is(:hover, :focus-visible, [aria-pressed="true"]) { rotate: 1turn; }
-/* FLIP: one turn round its vertical axis, like a coin. */
-.hover-flip { transition: rotate var(--hover-duration) ease-in-out; }
-.hover-flip.hover-flip:is(:hover, :focus-visible, [aria-pressed="true"]) { rotate: y 1turn; }
 /* MORPH: turns into --hover-shape (a clip-path, e.g. polygon(...)). It animates when both shapes are the same kind
    with the same number of points (a polygon to a polygon of as many corners); otherwise it switches at once.
    Clip-path shapes only, not the masked ones (heart, squircle, teardrop, moon, ticket, wave, ring).
@@ -553,7 +550,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hover-spin, .hover-flip { transition: none; }
+  .hover-spin { transition: none; }
   /* The shape switches at once; a button's colors still fade. */
   .hover-morph.hover-morph { transition: background-color var(--duration), border-color var(--duration), color var(--duration), box-shadow var(--duration); }
 }
