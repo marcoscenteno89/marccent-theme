@@ -2,7 +2,8 @@
 // port 4173, and each test runs at three widths: phone 375, tablet 768, desktop 1280.
 import { defineConfig } from '@playwright/test';
 
-const PORT = 4173;
+// CASES_PORT lets two local runs on one machine use different ports (docs/PARALLEL.md section 2); 4173 is the default.
+const PORT = Number(process.env.CASES_PORT || 4173);
 
 export default defineConfig({
   testDir: 'tests/e2e',
