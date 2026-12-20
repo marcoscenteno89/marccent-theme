@@ -316,3 +316,43 @@ test('orbit start: the item at start is picked and its title and text show in th
   await expect(orbit.locator('[aria-live] strong')).toHaveText('Build');
   await expect(orbit.locator('[aria-live] p')).toHaveText('Then we make it.');
 });
+
+// Sync (core/orbit.js, issue #1147): the picked item is the clock's, floor(local time / interval) mod the count, at every
+// tick, and `start` does not apply. The case is the "synced to the clock, a tick every second" Orbit (three items, 1000 ms).
+// A copy is added after load with item 2 marked as the server would mark start 2; the engine must move the mark to the
+// clock's item, so over three seconds the marked item equals the clock's item at each check (never the start mark).
+test('orbit sync: the picked item is the clock\'s, and start does not apply', async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+  await page.goto('/#orbit');
+  await page.locator('section[id="orbit"] article:has(h3:text-is("synced to the clock, a tick every second"))').waitFor();
+  await page.evaluate(() => {
+    const article = [ ...document.querySelectorAll('section[id="orbit"] article') ]
+      .find((el) => el.querySelector('h3')?.textContent.trim() === 'synced to the clock, a tick every second');
+    const source = article.querySelector('[data-component="orbit"]');
+    const copy = source.cloneNode(true);
+    copy.id = 'sync-orbit';
+    // The start mark: item 2 marked as a server-rendered start 2 would mark it.
+    copy.querySelectorAll('[data-component="orbit-item"] .orbit-button')[2].classList.add('bg-gradient');
+    const wrap = document.createElement('section');
+    wrap.id = 'sync-wrap';
+    wrap.style.pointerEvents = 'none';
+    wrap.append(copy);
+    document.body.append(wrap);
+    document.querySelector('#sync-orbit').scrollIntoView();
+  });
+  const orbit = page.locator('#sync-orbit');
+  const items = orbit.locator('[data-component="orbit-item"] .orbit-button');
+  await expect(items).toHaveCount(3);
+  // The clock's item now, read in the same instant as the marked one (a tick can pass between two reads, so poll).
+  const marked = () => items.evaluateAll((els) => els.findIndex((el) => el.classList.contains('bg-gradient')));
+  const clock = () => page.evaluate(() => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 1000) % 3);
+  for (let tick = 0; tick < 3; tick++) {
+    await expect.poll(async () => (await marked()) === (await clock()), { timeout: 8000 }).toBe(true);
+    // A clip, not an element screenshot: the ticking ring never holds still long enough for Playwright's stability wait.
+    await page.screenshot({ path: `test-results/shots/orbit-sync-clock-pick-${tick}.png`, clip: await orbit.boundingBox() });
+    await page.waitForTimeout(1100);
+  }
+  expect(errors).toEqual([]);
+});
