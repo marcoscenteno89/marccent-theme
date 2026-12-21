@@ -12,7 +12,8 @@ const FAMILIES = [
   [ 'regular', { name: 'star', family: 'fa-regular' }, 'fa-regular fa-star' ],
   [ 'extra classes', { name: 'star', className: 'fs-lg' }, 'fa-solid fa-star fs-lg' ],
   [ 'family false, full classes from data', { family: false, className: 'fa-brands fa-linkedin' }, 'fa-brands fa-linkedin' ],
-  [ 'a name starting with fa- is full classes', { name: 'fa-brands fa-github' }, 'fa-brands fa-github' ],
+  // As components/ui/icon.js: no special case, so the prefix is added again. Full classes go through className and family false.
+  [ 'a name starting with fa- is prefixed again, as React does', { name: 'fa-brands fa-github' }, 'fa-solid fa-fa-brands fa-github' ],
 ];
 
 for (const [ label, options, expected ] of FAMILIES) {
@@ -23,10 +24,15 @@ for (const [ label, options, expected ] of FAMILIES) {
 
 // The cases page renders the same classes as the plain-JS twin: the solid star and the brand github with fs-lg.
 test('icon cases: the solid and brand cases render their classes', async ({ page }) => {
+  const problems = [];
+  page.on('console', (msg) => { if (msg.type() === 'error') problems.push(`console: ${msg.text()}`); });
+  page.on('pageerror', (err) => problems.push(`pageerror: ${err.message}`));
   await page.goto('/#icon');
   const icons = page.locator('section[id="icon"] [data-component="icon"]');
   await expect(icons.nth(0)).toHaveClass('fa-solid fa-star');
   await expect(icons.nth(0)).toHaveAttribute('aria-hidden', 'true');
   await expect(icons.nth(1)).toHaveClass('fa-brands fa-github fs-lg');
   await expect(icons.nth(1)).toHaveAttribute('aria-hidden', 'true');
+  await page.locator('section[id="icon"]').screenshot({ path: 'test-results/shots/icon-cases.png' });
+  expect(problems).toEqual([]);
 });
