@@ -38,6 +38,7 @@ import { setupDesignCards, setupDesignSelect } from './design-cards';
 import { setupMiniThemeEditor } from './theme-editor';
 import { setupPaletteCards } from './palette-cards';
 import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
+import { setupIcon } from './icon';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -113,6 +114,9 @@ define('toggle-panel', (panel) => {
     listen(window, 'resize', place),
   ]);
 });
+
+// Icon: a Font Awesome <i> is static markup; the setup has nothing to wire (core/icon.js).
+define('icon', setupIcon);
 
 // Menu: its dropdowns close on an outside click and Esc, and a hover menu opens on hover.
 define('menu', (menu) => closeMenus(menu));
