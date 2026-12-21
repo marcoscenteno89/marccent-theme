@@ -119,7 +119,7 @@ const radar = (f) => {
       + `<tspan class="radar-value" dx="1.5">${a.value}</tspan></text>`;
   }).join('');
   const summary = f.axes.map((a) => `${a.label} ${a.value}`).join(', ');
-  return `<svg data-component="radar" class="radar" viewBox="-24 -6 148 112" role="img" aria-label="${esc(`${f.label}: ${summary}`)}">`
+  return `<svg data-component="radar" data-maximum="100" class="radar" viewBox="-24 -6 148 112" role="img" aria-label="${esc(`${f.label}: ${summary}`)}">`
     + rings + spokes + `<polygon class="radar-area" points="${area}"></polygon>` + labels + '</svg>';
 };
 
