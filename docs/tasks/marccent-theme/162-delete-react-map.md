@@ -1,7 +1,7 @@
 # Task 162: delete the React Map (components/widgets/map.js) after PR #916
-Status: blocked
+Status: done. Closed by #1059 (closed 2026-12-18); components/widgets/map.js is gone from master. Task 160's PASS is in PR #916's body.
 Repo: marccent-theme
-Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this file merges)
+Issue: #1059 (closed)
 Branch base: master
 Blocked by: PR #916 (Map: places come from rows; it changes components/widgets/map.js and core/maps.js) merged, and task 160 (the Map check on #916's head) passed
 Needs Marcos: none

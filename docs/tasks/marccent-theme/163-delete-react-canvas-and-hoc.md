@@ -1,7 +1,7 @@
 # Task 163: delete components/theme/hoc.js and its react/index.js export (after #985 removed the canvas files)
-Status: open
+Status: done. Closed by #1163 (closed 2026-12-18); components/theme/hoc.js is gone from master.
 Repo: marccent-theme
-Issue: opened with this task (see the PR body); Code closes it with `Closes #N` in its PR
+Issue: #1163 (closed)
 Branch base: master
 Blocked by: none. Checked 2026-12-18 on master 94e2095.
 Needs Marcos: none
