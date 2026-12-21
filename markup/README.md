@@ -24,6 +24,11 @@ The HTML the React components render, for hosts that write the same markup thems
   `npm test` fails when a format names a class the theme doesn't have.
 - `typeset.json`: the typeset cases the server ports are checked against (README, Typography).
 
+**Events.** A component that tells the page something fires a DOM event on its element (a `CustomEvent`, bubbling). A
+page listens for it with `addEventListener`; no script of the site copies the component's behavior. Today: the
+Countdown (a `blur-digit` named `countdown`, `data-from`) fires `countdown-done` once, after 0 has shown for its hold,
+and stays on 0 (`core/countdown.js`). Tested by `tests/e2e/countdown.spec.mjs`.
+
 `npm run conformance` (also in `npm test`, `scripts/conformance.mjs`) is the Settings and Adapters gates in
 PRODUCT-LINE.md: it runs each adapter and compares what it prints with `html`, one comparison for every adapter, and
 lists what each doesn't cover; it checks that every kind a component needs is defined, and lists the kinds a CMS

@@ -2,6 +2,7 @@
 name: CI
 on:
   push:
+    branches: [master]
   pull_request:
 jobs:
   check:
@@ -20,10 +21,9 @@ jobs:
         with:
           name: dist
           path: dist/
-  # Decides whether the e2e job is needed. Pull requests whose changed files all end in .md
-  # are docs-only and skip e2e. Anything else (components/, core/, scripts/, tests/, docs/*.json,
-  # dist/, package.json, ...) runs e2e, including scripts that read docs/. Pushes to master
-  # always run e2e. If the diff cannot be read, e2e runs.
+  # Decides whether the e2e job is needed. A change counts as docs-only only when every changed
+  # file is under docs/. Anything else (components/, core/, scripts/, tests/, README.md, ...)
+  # runs e2e. If the diff cannot be read, e2e runs.
   changes:
     runs-on: ubuntu-latest
     outputs:
@@ -34,26 +34,27 @@ jobs:
           fetch-depth: 0
       - id: filter
         env:
-          EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           code=true
-          if [ "$EVENT" = "pull_request" ] && [ -n "$BASE" ] && [ -n "$HEAD" ] && files=$(git diff --name-only "$BASE...$HEAD"); then
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ] && files=$(git diff --name-only "$BASE...$HEAD"); then
             code=false
             while IFS= read -r file; do
               [ -z "$file" ] && continue
               case "$file" in
-                *.md) ;;
+                docs/*) ;;
                 *) code=true; break ;;
               esac
             done <<< "$files"
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          echo "event: $EVENT, code changed: $code"
+          echo "code changed: $code"
+  # Skipped (not missing) when the change is docs-only, so the check still reports and a
+  # required-check rule is satisfied. e2e always runs on a push to master.
   e2e:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' || needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,7 +63,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Cache Playwright browsers
+        id: cache-playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # OS packages are installed on every run (a cache hit does not carry them).
+      - run: npx playwright install-deps chromium
+      - name: Install Chromium
+        if: steps.cache-playwright.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
       - run: npm run build
       - run: npm run e2e
       - name: Screenshots

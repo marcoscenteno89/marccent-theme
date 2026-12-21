@@ -1,6 +1,6 @@
 {
   "name": "marccent-theme",
-  "version": "1.0.0-rc.28",
+  "version": "1.0.0-rc.29",
   "description": "The Marccent theme: CSS (tokens, layout, utilities, hovers, 27 design styles), a plain-JS engine that wires up its markup, a live theme engine with editors, a React UI kit and canvas animations. Ships source for bundlers and a prebuilt dist/ for any page.",
   "author": "Marcos Centeno",
   "license": "ISC",
@@ -56,7 +56,7 @@
     "prepare": "npm run build",
     "markup": "node scripts/markup.mjs",
     "dividers": "node lib/dividers.gen.mjs",
-    "test": "npm run build && node scripts/markup.mjs --check && node scripts/conformance.mjs --theme && node scripts/typeset.mjs --check && node scripts/patterns.mjs && node scripts/public-coverage.mjs && node --test tests/unit/*.test.mjs",
+    "test": "npm run build && node scripts/markup.mjs --check && node scripts/conformance.mjs --theme && node scripts/typeset.mjs --check && node scripts/patterns.mjs && node scripts/public-coverage.mjs && node --test tests/unit/*.test.mjs && node --test tests/url-map.test.mjs",
     "conformance": "node scripts/conformance.mjs",
     "css-duplicates": "node scripts/css-duplicates.mjs",
     "css-duplicates:selftest": "node scripts/css-duplicates.mjs --selftest",
@@ -65,6 +65,7 @@
     "patterns": "node scripts/patterns.mjs",
     "affected": "node scripts/affected.mjs",
     "status": "node scripts/status.mjs",
+    "url-map": "node scripts/url-map.mjs",
     "e2e": "playwright test --trace off",
     "test:headed": "playwright test --headed --trace off",
     "test:ui": "playwright test --ui"
@@ -115,7 +116,6 @@
     "@fortawesome/fontawesome-free": "^6.5.1",
     "@googlemaps/markerclusterer": "^2.6.2",
     "@lezer/highlight": "^1.2.5",
-    "@marccent/util": "github:marcoscenteno89/util#v2.1.1",
     "dayjs": "^1.11.10",
     "js-beautify": "^2.0.3",
     "p5": "^1.9.0",

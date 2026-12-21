@@ -11,7 +11,6 @@ import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
-import { watchContact } from './contact';
 import { toastSI, setupToast } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
@@ -27,6 +26,7 @@ import { tagInput } from './tag-input';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
+import { setupDateTime } from './date-time';
 import { setupRadar } from './radar';
 import { setupPagination } from './pagination';
 import { codeTabs } from './code-tabs';
@@ -230,9 +230,6 @@ define('file-drop', fileDrop);
 // Section divider (Divider): one that follows the scroll; the rest is CSS.
 define('divider', watchDivider);
 
-// Contact: a phone or email link's href, built from its value (core/contact.js).
-define('contact', watchContact);
-
 // Consent: the cookie banner (core/consent.js).
 define('consent', watchConsent);
 
@@ -396,6 +393,8 @@ define('data-table', dataTable);
 
 // Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
 define('pagination', setupPagination);
+// DateTime: a native <time datetime>; its text is set from the value and data-show, data-time-zone, data-end (core/date-time.js, task 165).
+define('date-time', setupDateTime);
 // Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
 define('price', setupPrice);
 // TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).

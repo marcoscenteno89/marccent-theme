@@ -637,7 +637,7 @@
         "longitude": -112.034,
         "zoom": 8,
         "title": "Our locations",
-        "embed": "",
+        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed",
         "rows": [
           {
             "latitude": 43.4917,
@@ -856,6 +856,12 @@
       "fields": {
         "from": 5
       }
+    },
+    {
+      "case": "from 1",
+      "fields": {
+        "from": 1
+      }
     }
   ],
   "dataTable": [
@@ -897,6 +903,24 @@
             "orders": 2
           }
         ]
+      }
+    }
+  ],
+  "designs": [
+    {
+      "case": "the select, as the mini theme editor's row shows it",
+      "fields": {
+        "scope": "site",
+        "view": "select",
+        "design": "modern"
+      }
+    },
+    {
+      "case": "the cards, as the theme editor shows them",
+      "fields": {
+        "scope": "site",
+        "view": "cards",
+        "design": "modern"
       }
     }
   ],
@@ -1257,11 +1281,17 @@
       }
     }
   ],
-  "miniThemeEditor": [
+  "miniEditor": [
     {
       "case": "the site's",
       "fields": {
         "scope": "site"
+      }
+    },
+    {
+      "case": "a section's, under its heading",
+      "fields": {
+        "scope": "section-demo"
       }
     }
   ],
@@ -1518,6 +1548,29 @@
           }
         ],
         "hub": false
+      }
+    },
+    {
+      "case": "start at item 1: Build is picked and shown in the hub",
+      "fields": {
+        "start": 1,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
       }
     }
   ],
@@ -1807,6 +1860,51 @@
         "show": "date",
         "locale": "es-MX",
         "timeZone": "UTC"
+      }
+    },
+    {
+      "case": "the year",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "year",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      }
+    },
+    {
+      "case": "the month",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "month",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      }
+    },
+    {
+      "case": "the weekday",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "weekday",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      }
+    },
+    {
+      "case": "the day",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "day",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      }
+    },
+    {
+      "case": "the visitor's own zone",
+      "fields": {
+        "value": "2026-11-06T18:30:00Z",
+        "show": "date-time",
+        "locale": "en-US",
+        "timeZone": "auto"
       }
     }
   ],

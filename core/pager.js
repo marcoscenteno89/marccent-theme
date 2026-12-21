@@ -1,6 +1,6 @@
 /*
- * The slider pager (core/pager.js): previous | "2 / 8" | next under a Swiper. The plain-JS twin of usePager in
- * components/widgets/slider-pager.js (the React pager), so both run the same rules. Swiper must be created with
+ * The slider pager (core/pager.js): previous | "2 / 8" | next under a Swiper. It is the plain-JS pager (the React
+ * usePager was removed by task 164), so the carousel and the pager on its own run the same rules. Swiper must be created with
  * watchSlidesProgress: true, so each slide in view gets the class swiper-slide-visible.
  */
 

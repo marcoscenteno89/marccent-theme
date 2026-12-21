@@ -149,6 +149,27 @@ Every instance reads the docs before it does anything, and looks at `docs/` agai
 - Hub writes Chrome's browser checks as files under `docs/tasks/chrome/`. When Marcos tells Chrome **"check docs"**, Chrome reads those files on github.com, on `master`, and runs the oldest open one. Its steps are in `docs/handoffs/chrome.md` ("Check docs") and its format in `docs/tasks/chrome/README.md`. Chrome reports to Marcos, not to Hub.
 - Blocked tasks are skipped. Only Hub changes a task's `Status:`.
 
+## Default branch is master, in every repo (Marcos, 2026-12-17: "make that a rule so we have a pattern")
+
+Every repo's default branch is named `master`. Not `main`, not any other name. This is the rule for every repo in the product line, with no exceptions:
+- A new repo is created with `master` as its default branch (`git init -b master`, and the GitHub default branch set to `master` before the first push).
+- Any command, workflow, doc or queue read that names a default branch uses `master`, never `main`.
+- Renaming an existing default branch is done by Marcos on his PC or in GitHub, not by Hub or a thread, because it changes open PRs and CI for that repo.
+
+Marcos's typed words are the approval for this rule (2026-12-17).
+
+## Standing merge OK (Marcos, 2026-12-17: "standing merge OK")
+
+Marcos gave Hub a standing permission to merge, without asking him each time, including overnight. Hub merges any PR that passes every item of the merge gate below on its current head: CI green, diff read and matching its task, a Playwright or Chrome PASS on that head where the task needs one, and no open question for Marcos.
+
+Still never, even under the standing OK:
+- a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md), and CI workflow changes (such as `.github/workflows/`, PR #1052), without Marcos's OK for that PR;
+- a PR with a failing or missing check;
+- a force-push, or a rebase of someone else's branch;
+- a PR that needs a code conflict resolved (Hub merges master into a branch only when there is no conflict; otherwise the PR goes back to Code).
+
+After each merge, Hub reports the merge SHA to the coordinator.
+
 ## Merging: Hub is the release manager
 
 Hub merges PRs. Code never merges. Chrome never merges. Marcos decides open questions, and may merge any PR himself.
@@ -161,6 +182,17 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
+
+### Queue PRs merge by rule (Marcos, 2026-12-20)
+
+Marcos chose "merge on green" for the agent queue's PRs (decision card, 2026-12-20, once master CI was green at `069edb5`). The queue's engine merges its own PR, without Hub, when all of these hold on the PR's current head commit (agent-queue `customers/marccent/policy.toml`, `merge_rule = "auto-on-green"`; the rule is in agent-queue `agentq/merge.py`):
+
+1. It is not a draft, and GitHub says it can be merged. Post-freeze PRs are drafts, so they never merge this way.
+2. CI is green: at least one check ran, and every check passed. A repo with no CI never counts as green, so its PRs wait for Hub or Marcos.
+3. If the queue ran a Playwright check for its issue, that check passed on the same head.
+4. It touches no protected path: `.github/`, secrets, `AGENTS.md`, `CLAUDE.md` or `docs/PRIORITY.md`. Those PRs follow the gate above.
+
+Every other PR (Code's, Hub's docs PRs, and queue PRs the engine does not merge) still goes through the merge gate above.
 
 ### Duplicates in code: read the code first (Marcos, 2026-12-09)
 
@@ -310,8 +342,12 @@ No release is made with React attached to the theme. Every React file (under `co
 ## Native HTML first (Marcos, 2026-12-16)
 Every component uses the browser's own element, attribute or API first, and adds JS only for what the browser cannot do. The rule and its examples are `PRODUCT-LINE.md` section 4, rule 13. When a task, PR or review adds JS that a native feature could replace, Hub says so and checks the component's audit in `docs/audits/native-first/` before the change merges. The audits are listed in `docs/audits/native-first/README.md`, one task each, Form first.
 
+**Where the facts come from (Marcos, 2026-12-16):** for any question about components, JS, HTML or CSS, the source is the MDN Web docs, https://developer.mozilla.org/en-US/docs/Web. Look it up each time; do not answer from memory. Start at the index page, then open the page for the element, attribute or API in question, and write its exact URL in the audit file (`MDN page checked:`). An answer that cites no MDN page is not a fact for this project.
+
 ## Decision register (Marcos, 2026-12-13)
-Every decision Marcos makes gets one line in `docs/DECISIONS-OPEN.md` and one ticket with the `decision` label, in the same round. The line states the decision, its date, the ticket or PR that carries it, and its status checked on master (executed or open). Update the line in the PR that executes it.
+Every decision Marcos makes gets one row in the one decision log, `docs/DECISIONS-OPEN.md` in marccent-company (card to execution; read it with `gh api "repos/marcoscenteno89/marccent-company/contents/docs/DECISIONS-OPEN.md?ref=main" --jq .content | base64 -d`) in the same turn it is made, by whoever receives it. Rules and status words are at the top of that file. A decision is `executed` only when its PR is merged and a check on master confirms it. Hub and every thread read that file before they answer what is open or done, and before they ask Marcos anything. A decision with no task after one working turn is a defect.
+
+**Answers reach the issues (Marcos, 2026-12-16).** (a) Every task file and every issue body names its log row in a `Decision:` line. (b) Whoever receives an answer from Marcos posts it as a comment on every related issue and updates the issue body; the log row lists those issue links. (c) Queue agents read `docs/DECISIONS-OPEN.md` before they start, as step 2 of "check docs" in `docs/tasks/README.md` says.
 
 When Marcos asks to remove or complete something, ask him once whether to process it right then. If he says yes, finish it in the same flow without asking again (Marcos, 2026-12-13).
 ## Dropped components take their tickets with them (Marcos, 2026-12-13)

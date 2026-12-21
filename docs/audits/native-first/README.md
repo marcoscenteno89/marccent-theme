@@ -13,8 +13,26 @@
 
 ## Status
 
+Order: by the JS each component has. Form, then the dialog (Modal), then the components with the most JS in their own file, then the ones that are already native or share a file. Each task is blocked by the one before it.
+
 | Component | Task | Audit file | Status |
 |---|---|---|---|
-| Form (pilot) | 178 | `docs/audits/native-first/form.md` | Blocked until the rule PR merges |
+| Form (pilot) | 178 | `docs/audits/native-first/form.md` | Open (Code takes it after this PR merges) |
+| Modal | 180 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| DataTable | 181 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Calendar | 182 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Map | 183 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Toast (and Alert) | 184 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| TagInput | 185 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| FileDrop | 186 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Counter | 187 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| SliderPager | 188 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Typeset | 189 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Field | 190 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Rating (no JS left) | 191 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Accordion (no JS left) | 192 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Drawer | 193 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Popover | 194 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
+| Tooltip | 195 | `docs/audits/native-first/<slug>.md` | Blocked by the task before it |
 
-The other components are not listed yet. The list is written after the pilot is reviewed, so the rule can change first.
+The 'no JS left' rows (Rating, Accordion) confirm that nothing is left in JS. Components that are not listed are added after these are reviewed.

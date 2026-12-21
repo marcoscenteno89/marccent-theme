@@ -1,5 +1,5 @@
 # Task 138: port Orbit and OrbitItem to plain JS and delete effects.js (task 127 part 2)
-Status: open
+Status: done. Closed by #955 (issue closed); components/visuals/effects.js is gone from master.
 Repo: marccent-theme
 Issue: #221 (parent) and the task 127 issue; Orbit content slot is #820 (task 102, PR #835)
 Branch base: master
