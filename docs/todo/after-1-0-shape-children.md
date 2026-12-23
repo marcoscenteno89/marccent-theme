@@ -11,7 +11,9 @@ A shape (a clip-path cut, such as a hexagon, ring, blob or arrow) that holds con
 
 ## What exists today (checked on master, 2026-12-03)
 
-- **There is no `Shapes` component.** The shapes are CSS classes: 41 `shape-*` classes in `styles/utilities.css` (section "SHAPES"). A class holds no children. So this todo starts by defining a component, not by changing a class.
+- **There is no `Shapes` component.** The shapes are CSS classes: 39 `.shape-*` classes in `styles/utilities.css` (section "SHAPES"). A class holds no children. So this todo starts by defining a component, not by changing a class.
+  - Count (checked on master 861dc52, 2026-12-04): `grep -c "shape-" styles/utilities.css` gives 41 lines, but two of them are not class selectors (line 306, a comment, and line 311, `:where([class*="shape-"])`). `grep -c "^\.shape-" styles/utilities.css` gives 39 lines, and `grep -o "^\.shape-[a-z-]*" styles/utilities.css | sort -u | wc -l` gives 39 distinct classes. The correct count is 39.
+- **Not the same as `Divider`'s `shape` setting.** `markup/settings.json:24` (the `Divider` component) has a setting named `shape` whose values are edge shapes (hills, mountains, forest, skyline). That is an edge drawing for a section, not the `.shape-*` class family, and it does not hold children. Do not count it as a shape class.
 - The shape classes cut the element with `clip-path`. Content inside a clipped element is cut too, so the component must keep the content inside the shape's safe area.
 - Shapes already used in components: `shape-hexagon` (layout.js, the hex flip), `shape-ring` (effects.js and layout.js), `shape-chevron-right` (nav.js).
 
@@ -21,21 +23,21 @@ Marcos asked for the same approach as the Orbit children container. Orbit's chil
 
 ## Candidates: other components that can take the same pattern
 
-Checked by grep on master (2026-12-03). "Takes children" means the component file uses `children`; "content in settings" means `markup/settings.json` has a `content`, `children` or `html` field. Each candidate needs Code to confirm the details in its file before any work starts.
+Confirmed against each file on master at 861dc52 (2026-12-04). "Takes children" means the component's own props take `children` as a slot; "content in settings" means `markup/settings.json` has a `content`, `children` or `html` field (the line numbers are in that file). Each row's file:line is in its Component cell. Each candidate still needs Code to re-check its file before any work starts.
 
-| Component | Takes children today | Content in settings | Why it fits | Risk |
+| Component (file:line) | Takes children today | Content in settings | Why it fits | Risk |
 |---|---|---|---|---|
-| Card | yes (`components/ui/card` family) | yes | A card cut to a shape (a notched or ring card) | The shape must not clip the card's text or buttons |
-| Button | yes (`components/ui/button.js`) | yes | A button in a pill, notch or arrow shape | Clipped corners lose hit area; keep the tap target at 24 px at least (WCAG 2.2, 2.5.8) |
-| Section | yes (`components/widgets/section.js`) | yes | A section with a shaped top or bottom edge | Layout: the shape must not change the section's width (PRODUCT-LINE.md 4, rule 9) |
-| Carousel | yes (`components/widgets/carousel.js`) | yes | A slide cut to a shape | Slide widths and the pager must stay the same |
-| Marquee | yes (`components/widgets/marquee.js`) | yes | Shaped items in a scrolling row | Low; check the animation's clip |
-| Board | yes (`components/ui/board.js`) | yes | A shaped tile in a board | Board layout is a grid; shapes must not break the grid |
+| Card (`components/widgets/section.js:92`, not a `ui/card` file) | yes: `children` at section.js:92, kind `container` in `markup/settings.json:10` | yes (`content`, settings.json:10) | A card cut to a shape (a notched or ring card) | The shape must not clip the card's text or buttons |
+| Button (`components/ui/button.js:41`) | yes: `children` at button.js:41 (the label) | yes (`content`, settings.json:8) | A button in a pill, notch or arrow shape | Clipped corners lose hit area; keep the tap target at 24 px at least (WCAG 2.2, 2.5.8) |
+| Section (`components/widgets/section.js:35`) | yes: `children` at section.js:35 | yes (`content`, settings.json:56) | A section with a shaped top or bottom edge | Layout: the shape must not change the section's width (PRODUCT-LINE.md 4, rule 9) |
+| Carousel (`components/widgets/carousel.js:14`) | yes: `children` at carousel.js:14 | yes (`content`, settings.json:12) | A slide cut to a shape | Slide widths and the pager must stay the same |
+| Marquee (`components/widgets/marquee.js:20`) | yes: `children` at marquee.js:20 is a slot, rendered twice at lines 25-26 (the second copy is `aria-hidden` and `inert`) | yes (`content`, settings.json:41, required) | Shaped items in a scrolling row | Low; check the animation's clip. A shape around each item is drawn twice, once hidden |
+| Board (`components/ui/board.js:13`) | **render function**, not a slot: `children` is `(cell, index) => ReactNode` (board.js:10, used at line 15) | yes (`content`, settings.json:7) | Not a candidate until a slot rule is decided | Its children are a render function, so it does not fit the children rule as written |
 
 ## Steps for Code (after the freeze)
 
 1. Confirm the candidate table against each file. Mark any row wrong.
-2. Decide the one children rule (components, HTML or plain text) and its settings shape. Write it in `markup/settings.json` and `docs/PRODUCT-LINE.md` section 12, as a new utility family if it is one.
+2. **Decided (Marcos, 2026-12-07, issue #476, option a):** the rule is in `docs/PRODUCT-LINE.md` rule 12 (section 4). One `content` setting (type `content`, `sanitize: "html"`) holds any number of child blocks and containers (edited 2026-12-11; a canvas's children are the `layers` list in `docs/specs/canvas.md`); plain text is a separate `text` setting (`sanitize: "text"`). A shape's content stays inside its clip-path safe area. The `markup/settings.json` entry for Shape is written when the Shape component is built (no Shape component exists yet, and conformance reads props from source). Still open for #354: whether Parallax's child layers use the same `content` setting or their own fields.
 3. Build the Shape component in `components/`, with a markup case and a test under `tests/e2e`.
 4. Only then move the candidates, one per PR, core first.
 

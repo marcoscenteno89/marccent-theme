@@ -1,5 +1,5 @@
 /**
- * compare: Compare's behavior (components/ui/compare.js), for React and the plain-JS engine alike: the range input
+ * compare: Compare's behavior, for the plain-JS engine: the range input
  * inside a [data-component="compare"] moves the divide (--pos on the root, a percentage). Returns a function that
  * stops.
  * @param {HTMLElement} root

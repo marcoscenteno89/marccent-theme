@@ -1,8 +1,7 @@
 /*
  * CodeView: a CodeMirror 6 editor showing code, highlighted in the theme's colors; read-only, or editable with an
  * onChange (an admin's CSS field). CodeMirror and the
- * language load (their own chunks) on mount(). Plain JavaScript: React's Code (components/ui/code.js) and the markup
- * engine's code blocks (core/components.js) both use it.
+ * language load (their own chunks) on mount(). Plain JavaScript: the markup engine's code blocks (core/components.js) use it.
  */
 
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';

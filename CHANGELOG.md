@@ -3,7 +3,139 @@
 Each release, newest first. From 1.0 the versions are semantic: what a patch, a minor and a major may change is in the
 README (Versions → What a version promises).
 
-## Unreleased
+## 1.0.0-rc.29
+
+### Changed
+- The markup engine loads a component's setup JavaScript only when the page has its kind: `defineLazy(kind, load)` in core/enhance.js, used by core/components.js for the component modules (refs #1097, #1189). The main `dist/marccent.js` drops from 119,899 to 36,670 bytes; each setup loads in its own chunk.
+- The ticket variant (`variant="ticket"`, `.variant-ticket`, markup/variants.json) is on Card, Section and Alert: Section and Alert take the `variant` setting now, rendered by the markup renderers (T-030a, #396). Modal's ticket look is still open (T-030b, #397), so Modal is not listed here yet.
+
+### Merged since 1.0.0-rc.28
+- #321: Vanilla slider-pager: its own setup, a markup case and a test file (task 026)
+- #523: Orbit and radial menu use core/ring.js (task 034, refs #523)
+- #301: Markup cases for Graph and AnimPlayer (task 019, PR A)
+- #306: Markup cases and tests for palette cards, palette swatches and toggles (#215, #216, #217)
+- #328: CSS duplicates script and findings (task 009, refs #198)
+- #430: build.mjs: the font-subset comment cites PRODUCT-LINE 5.8, which is not that rule
+- #431: Map: rename the coordinate props from lng to long (lat/long is the rule)
+- #432: popovertarget: markup check warns on an invalid DOM property
+- #442: Orbit: add an autoPlay case to the cases page so Chrome can check it
+- #450: marccent-theme: code and code comments still say 'admin output' (task 007, CMS Outputs wording)
+- #460: Clock has no vanilla port: time (and a date format) in the markup
+- #461: Clock digital face shows the previous second: its ticks are not aligned to the second
+- #462: Blur case circles stack and nearly touch at cases width (follow-up to #382)
+- #464: Data table: rows come from field rows, not a CSV in the block (theme)
+- #469: Calendar in vanilla JS: month view, keys and picking (core/calendar.js, new)
+- #474: Carousel: swipe row for palette squares
+- #506: Follow-up to #421: Warnings: static inline styles in components/theme/ and components/visuals/
+- #508: Follow-up to #485: Follow-up to #271: Orbit: add an autoPlay case to the cases page so Chrome can check it
+- #510: Follow-up to #487: Follow-up to #298: Expand button cases page: add a wide case with full text (the swap needs a wide and a narrow case)
+- #551: Register DataTable's vanilla setup as data-table (task 027)
+- #554: Follow-up to #530: Follow-up to #511: Follow-up to #492: Follow-up to #338: marccent-theme: rest of effects.js (task 020) to plain JS, part of #221
+- #564: Follow-up to #547: Follow-up to #530: Follow-up to #511: Follow-up to #492: Follow-up to #338: marccent-theme: rest of effects.js (task 020) to plain JS, part of #221
+- #616: Task 036: unit tests for every internal helper and utility in core/ and lib/
+- #619: Task 030.3: vanilla setup for contact (core/contact.js)
+- #631: Follow-up to #612: Task 030.3: vanilla setup for contact (core/contact.js)
+- #693: Generic horizontal flip hover (hover-flip-x) replaces the hex-flip rules in hovers.css
+- #732: Calendar: pass color-contrast in both themes at all widths (#732)
+- #449: Theme view: plain-JS helper for one scope's theme (refs #449)
+- #784: test(hexFlip): check the turn by Tab-key focus in light and dark, at 375, 768, 1280 and 1936 px
+- #418: Markup cases: drop three extra classes no stylesheet defines (#418)
+- #565: Coverage: cases-page check; four internal helpers leave the public list (refs #565)
+- #874: Remove Graph (task 064)
+- #770: Add server renderers for the layout and base components (markup-renderers/layout.mjs)
+- #617: Task 030.1: vanilla setup for gauge and radar (core/gauge.js, core/radar.js)
+- #771: Overlay, menu and navigation renderers as plain strings (scripts/markup-renderers/overlays.mjs)
+- #774: Fold PR 633 gauge CSS fix into PR 617 (task 067)
+- #303: AnimPlayer as a plain-JS setup in core (task 019, from #303)
+- #603: Task 116: fix and check vanilla PR #603 (queue)
+- #881: Tests: unit tests for the exports of scenery-paths.js and canvas.js (refs #881)
+- #764: Add plain-HTML renderers for carousel, pager, card fan, board, blur, goo, trace, parallax (task 073, #764)
+- #920: Task 104: remove Scenery and scenery-paths
+- #765: Add plain-HTML renderers for animation, orbit, timeline, map and layout keys (task 073, #765)
+- #766: Task 073 piece 3 (#766): plain renderers for clock, gauge, radar, code, data table and more
+- #767: Task 073 piece 4 (#767): plain renderers for field, form, step form, tag input, theme editors
+- #894: Price in plain JS on current master (task 132, #894)
+- #902: Gauge speedometer settings on current master (task 135, #902)
+- #768: Task 073 (#768): markup.mjs renders plain HTML, not React (on current master)
+- #584: Task 115: fix and check vanilla PR #584 (queue)
+- #887: Task 125 (#887): delete the 11 React leaf files (on current master)
+- #899: Task 134 (#899): StatCard leaves the theme (on current master)
+- #221: Task 127 (part 1): Countdown and Parallax leave effects.js; Orbit stays until released (#221)
+- #618: Task 030.2 (#618): TabBar and CodeTabs render every panel, the unpicked ones hidden
+- #463: Task 030a (#463): variant on Section and Alert, rendered by the markup renderers
+- #779: Task 076 (#779): theme toggles as plain-JS setups in core/theme-toggles.js; all() calls only functions
+- #955: Task 138 (task 127 part 2): Orbit is plain JS only; delete components/visuals/effects.js
+- #262: Task 139 (#262, #264): delete the React Compare and TagInput; the plain-JS twins stay
+- #221: Task 126 (#221): delete the React Code and CodeTabs; the plain-JS setups stay
+- #445: Task 074 (#445, #454): palette cards as a plain-JS setup in core/palette-cards.js
+- #961: Task 155: delete the old Blur component (Goo becomes blur in task 156)
+- #452: Task 075 (#452): palette swatches as a plain-JS setup in core/palette-swatches.js
+- #964: Task 156 (#964): rename Goo to blur; hover-goo stays as an alias
+- #221: Task 128 (#221): delete the React section.js and divider.js; containers and the Divider setup stay
+- #221: Task 131 (#221): delete the React nav.js and popover.js; their plain-JS setups stay
+- #976: Task 099: design styles in plain JS (DesignCards, DesignSelect)
+- #221: Task 140 (#221): palette swatches narrow panel and overflow-only pager in plain JS
+- #221: Task 158 (#221): the Orbit centre, wheel, offset and hub settings work in the markup and the plain-JS player
+- #221: Task 076 (#221, #336): the plain-JS theme toggles take the element's own class (hover-expand), as the React className
+- #971: Task 157 (#971): rename goo-digit to blur-digit (gooid-N becomes blurid-N)
+- #976: Task 098: theme editor and mini editor in plain JS (stacked on #976, #977)
+- #978: Task 161: delete the React theme editors and toggles (stacked on #978)
+- #980: Task 129: delete the React palette cards, field, form and modal (stacked on #980)
+- #981: Task 164: delete the React price, carousel and theme core (stacked on #981)
+- #984: Task 163 (part 1): delete the React canvas, animations and pause-offscreen (stacked on #984)
+- #221: Task 166 (#221): delete the React Contact (components/ui/contact.js); the plain-JS twin core/contact.js is on master
+- #636: Task 043 (#636): toast case with a Show toast button; the toast component's setup mounts the stack and adds a toast on click
+- #989: Restack #989 on master: merge master in, then e2e (no force-push)
+- #221: Task 141 (#221): delete the React Accordion (components/ui/accordion.js); the markup stays native details and summary, with no plain-JS twin
+- #1033: Task 148: delete components/widgets/card-fan.js (CardFan is markup and CSS only)
+- #1040: Cases page: build dist/ before serving it (stale-dist guard, issue 1039)
+- #1050: CI: skip e2e for docs-only pull requests (issue 1048)
+- #221: Task 142 (#221): delete the React Alert on master (restack of #992, Alert only)
+- #221: Task 146 (#221): delete the React Rating and Stars (components/ui/rating.js); the markup is native radio inputs and a fill, with no plain-JS twin
+- #1008: Task 149: delete components/widgets/layout.js (HexGrid, HexFlip, Timeline, TimelineItem) (#1008)
+- #1012: Task 147: Marquee in plain CSS and static markup, delete marquee.js
+- #620: Task 119: fix and check vanilla PR #620 (queue)
+- #467: Merge master into PR #467 (Map: places come from rows, lat/lng renamed to latitude/longitude (theme))
+- #993: Alert renderer: active false renders nothing, as the component and markup/settings.json say (#993)
+- #1014: Menu fold: the fold's nav is named "<label> menu" so it is not a second "Main" landmark (#1014)
+- #1013: Calendar: outside days use the muted color, not opacity, so they pass color-contrast (#1013)
+- #1049: Test: focus the orbit item in the same task as the copy (orbit autoPlay focus flake, #1049)
+- #1046: Code: restack PR 996 onto master and drop the toast commits (Board only)
+- #267: CI: skip e2e for docs-only changes (refs #267)
+- #1099: Delete dead core/swipe-row.js (task 199)
+- #1110: Remove the unused coin flip hover (.hover-flip)
+- #1079: Code: remove watchContact (core/contact.js) (task 197, #1079)
+- #1095: CI: cache Playwright browsers in the e2e job (#1095)
+- #1059: Code: delete the React Map (components/widgets/map.js) (#1059, task 162)
+- #1060: Task 164 (#1060): delete the React slider-pager (components/widgets/slider-pager.js)
+- #892: Task 130 (#892): delete expand-button.js and toggle-button.js
+- #1165: Task 163: delete components/theme/hoc.js and its react/index.js export
+- #1161: PR #1080: date-time PR needs a Playwright PASS before merge
+- #1160: Orbit: the start setting is ignored (renderer always picks item 0)
+- #1155: Countdown: document and test the countdown-done event (replaces old onDone)
+- #1151: PR #426: merge master into branch, resolve conflicts, push, update PR body
+- #1141: PR #433: merge master into branch, resolve conflicts, push, update PR body
+- #1104: Map cases: empty "pins, clustered" panel and axe warnings inside the Google embed
+- #1103: Code: rebase PR 425 onto master and re-run its browser check
+- #1102: Remove duplicate utility rules (task 201)
+- #1090: Task 135: Gauge needle behaviour and speedometer settings (sweep in on scroll, ease on change)
+- #1077: Task 196: CI push trigger runs e2e on every branch push (defeats the docs-only skip)
+- #1054: Coverage gate accepts unit tests and the allowlist shrinks
+- #878: Commit the no-login browser checks as Playwright specs in tests/e2e so CI runs them
+- #835: Vanilla Orbit: .orbit-content block, :scope selectors and content width (issue 820, part 2)
+- #1170: Copy the code we use from @marccent/util into marccent-theme and drop the dependency
+
+## 1.0.0-rc.28
+
+### Added
+- #651: the release workflow builds `dist/` and attaches it to the tag's release (task 031, part 1).
+- #381: Layout markup cases and an e2e test (refs #201).
+
+### Changed
+- #657: `dist/` is no longer committed. CI builds it and uploads it as an artifact, `npm test` and the `prepare` script
+  build it first, and the release workflow attaches it (task 048, #503).
+
+## 1.0.0-rc.27
 
 ### Added
 - Orbit `period` (#270; settings version 4): seconds per full turn. Above 0 the ring turns on its own, smoothly (Web
@@ -12,6 +144,12 @@ README (Versions → What a version promises).
   With `period`, `autoPlay` is not used; a pick only marks and shows the item (the pointer doesn't move).
 
 ### Changed
+- Map's places come from rows (settings version 2, refs #50, #400): the typed `marker` and `markers` settings are gone.
+  The places are a field group's rows, read whole: `data-rows` (JSON) in the markup, `rows` in React, each row
+  `{ latitude, longitude, title, link }` (a pin each; `link` is the Google Maps address its click opens). A single pin
+  is one row. Breaking for hand-written markup and React callers: `data-marker` and `data-markers` are removed, and
+  pins are no longer `{ lat, lng }`. `center` keeps `{ lat, lng }` (Google's shape). Cases: "a pin and an embed
+  fallback", "pins, clustered".
 - Orbit `sync` in the plain-JS engine (core/orbit.js), as the React Orbit's: a synced Orbit's pick is the clock's (item
   floor(local time / `interval`) mod the count), it moves on at each boundary, never pauses, and its items aren't
   clickable. Without items, `positions` and `startAngle` give a ring and a pointer alone (a clock's minutes). Cases:

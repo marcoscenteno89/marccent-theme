@@ -1,7 +1,7 @@
 # Task 007: Say "CMS Outputs" in code and code comments
-Status: open
+Status: in progress
 Repo: marccent-theme
-Issue: none (wording only; Hub opens one if Marcos wants it tracked)
+Issue: marccent-theme#332
 Branch base: master
 Give to: Code in marccent-theme
 

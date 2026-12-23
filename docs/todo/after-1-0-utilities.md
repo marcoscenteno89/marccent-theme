@@ -52,8 +52,7 @@ the hovers are one file (`styles/hovers.css`, about 40 `.hover-*` classes). Marc
 - Meaning (Marcos, 2026-12-02): the basic mode is the default look. The cta mode is the one that draws more attention
   than the default (for a call to action). Within each kind, the site has many choices available; these two are the
   defaults it starts with (reading A, confirmed by Marcos).
-- Open naming question for Marcos: keep the names basic and cta, or use primary and secondary. Until he decides, the
-  names in the template are a placeholder and nothing is renamed.
+- Naming, decided 2026-12-10 (Marcos, "yes basic cta"): the two defaults are named `basic` and `cta`. Not `primary` and `secondary`, which already name the palette colours. The template uses these names.
 - Write this in `docs/site-template/` (the template's README and `content-rules.md`) and in `docs/SITES.md`, so every
   adapter and site reads it.
 - It changes nothing in the code. The template and the settings it writes follow from C.
