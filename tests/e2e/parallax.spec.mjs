@@ -23,11 +23,10 @@ const buildScene = () => {
   document.body.append(scene, spacer);
 };
 
-// The Y the computed translate gives for a layer (0 when none).
-const translateY = (node) => {
-  const value = getComputedStyle(node).translate;
-  return value === 'none' ? 0 : parseFloat(value.split(' ').pop());
-};
+// The Y a layer is drawn at, measured from its scene (its parent). The layers are absolute at inset 0 and the scene is
+// not moved, so this is the layer's translate. The computed `translate` is not used: Chrome reports it as a calc()
+// with percentages (e.g. "0px calc(-10% - 80px)"), which has no single number to read.
+const translateY = (node) => node.getBoundingClientRect().top - node.parentElement.getBoundingClientRect().top;
 
 const nextFrames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
