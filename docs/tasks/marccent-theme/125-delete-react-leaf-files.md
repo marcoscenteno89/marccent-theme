@@ -1,8 +1,8 @@
 # Task 125: delete the React files that nothing else imports (12 files)
-Status: open
+Status: done. Closed by #887 (merged 2026-12-14).
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only); split from task 021 on 2026-12-13
-Blocked by: task 073 steps 3 to 7 (issues #764, #765, #766, #767, #768; PRs not yet open). Steps 0 to 2 are merged as #769, #770, #771. scripts/markup.mjs imports these files today, so deleting them before 073 breaks the build.
+Blocked by: none. Task 073 is done (#956 merged).
 Needs Marcos: none
 Branch base: master
 Give to: Code in marccent-theme

@@ -1,6 +1,4 @@
-import { define } from './enhance';
-import { setupOrbit, setupOrbitItem } from './orbit';
-import { setupExpand } from './expand';
+import { define, defineLazy } from './enhance';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
@@ -9,34 +7,10 @@ import { watchScrolled } from './scrolled';
 import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
-import { fileDrop } from './file-drop';
-import { watchDivider } from './divider';
 import { toastSI, setupToast } from './toasts';
-import { drawMap, restyleMap } from './maps';
-import { watchConsent } from './consent';
-import { countUp } from './count-up';
-import { calendar } from './calendar';
-import { setupClock } from './clock';
-import { setupCounter, setupStopwatch } from './counter';
-import './forms'; // Form and StepForm: define() in core/forms.js
-import { stepBar } from './step-bar';
-import { radialMenu } from './radial';
+import { setupIcon } from './icon';
 import { connectPager, setupSliderPager } from './slider-pager';
-import { tagInput } from './tag-input';
-import { watchParallax } from './parallax';
-import { watchCountdown } from './countdown';
-import { setupGauge } from './gauge';
-import { setupRadar } from './radar';
-import { setupPagination } from './pagination';
-import { codeTabs } from './code-tabs';
-import { dataTable } from './data-table';
-import { setupPrice } from './price';
-import { setupAnimPlayer } from './anim-player';
-import { setupPaletteSwatches } from './palette-swatches';
-import { setupDesignCards, setupDesignSelect } from './design-cards';
-import { setupMiniThemeEditor } from './theme-editor';
-import { setupPaletteCards } from './palette-cards';
-import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
+import './forms'; // Form and StepForm: define() in core/forms.js
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -113,6 +87,9 @@ define('toggle-panel', (panel) => {
   ]);
 });
 
+// Icon: a Font Awesome <i> is static markup; the setup has nothing to wire (core/icon.js).
+define('icon', setupIcon);
+
 // Menu: its dropdowns close on an outside click and Esc, and a hover menu opens on hover.
 define('menu', (menu) => closeMenus(menu));
 
@@ -128,14 +105,14 @@ define('tooltip', (tip) => {
 });
 
 // Calendar: the month grid in its element (core/calendar.js); data-mode, data-week-start… are its options.
-define('calendar', (el) => calendar(el));
+defineLazy('calendar', () => import('./calendar').then(({ calendar }) => (el) => calendar(el)));
 
 // Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
-define('orbit', setupOrbit);
-define('orbit-item', setupOrbitItem);
+defineLazy('orbit', () => import('./orbit').then(({ setupOrbit }) => setupOrbit));
+defineLazy('orbit-item', () => import('./orbit').then(({ setupOrbitItem }) => setupOrbitItem));
 
 // Expand button: a wide row, or the toggle and its panel on a narrow screen or where the row has no room (core/expand.js, task 024).
-define('expand-button', setupExpand);
+defineLazy('expand-button', () => import('./expand').then(({ setupExpand }) => setupExpand));
 
 // Popover: the panel beside its button (popovertarget naming it); the browser opens and closes it.
 define('popover', (panel) => {
@@ -164,22 +141,22 @@ const dialog = (el) => all([
 define('modal', dialog);
 
 // PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
-define('palette-swatches', setupPaletteSwatches);
+defineLazy('palette-swatches', () => import('./palette-swatches').then(({ setupPaletteSwatches }) => setupPaletteSwatches));
 
 // The design styles: a card per style with a Use toggle (design-cards), and the style as a select in an expand button (design-select).
-define('design-cards', setupDesignCards);
-define('design-select', setupDesignSelect);
+defineLazy('design-cards', () => import('./design-cards').then(({ setupDesignCards }) => setupDesignCards));
+defineLazy('design-select', () => import('./design-cards').then(({ setupDesignSelect }) => setupDesignSelect));
 // PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
-define('palette-cards', setupPaletteCards);
+defineLazy('palette-cards', () => import('./palette-cards').then(({ setupPaletteCards }) => setupPaletteCards));
 // The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
-define('rainbow-toggle', setupRainbowToggle);
-define('mode-toggle', setupModeToggle);
-define('glass-toggle', setupGlassToggle);
-define('theme-reset', setupThemeReset);
+defineLazy('rainbow-toggle', () => import('./theme-toggles').then(({ setupRainbowToggle }) => setupRainbowToggle));
+defineLazy('mode-toggle', () => import('./theme-toggles').then(({ setupModeToggle }) => setupModeToggle));
+defineLazy('glass-toggle', () => import('./theme-toggles').then(({ setupGlassToggle }) => setupGlassToggle));
+defineLazy('theme-reset', () => import('./theme-toggles').then(({ setupThemeReset }) => setupThemeReset));
 
 // The mini theme editor's row (its one behaviour: the ring round the element it themes). The full editor has no setup:
 // its tiles are their own components.
-define('mini-theme-editor', setupMiniThemeEditor);
+defineLazy('mini-theme-editor', () => import('./theme-editor').then(({ setupMiniThemeEditor }) => setupMiniThemeEditor));
 define('drawer', dialog);
 
 /*
@@ -224,34 +201,34 @@ define('carousel', (root) => {
 });
 
 // FileDrop: drop zone, checks and the list of chosen files (core/file-drop.js).
-define('file-drop', fileDrop);
+defineLazy('file-drop', () => import('./file-drop').then(({ fileDrop }) => fileDrop));
 
 // Section divider (Divider): one that follows the scroll; the rest is CSS.
-define('divider', watchDivider);
+defineLazy('divider', () => import('./divider').then(({ watchDivider }) => watchDivider));
 
 // Consent: the cookie banner (core/consent.js).
-define('consent', watchConsent);
+defineLazy('consent', () => import('./consent').then(({ watchConsent }) => watchConsent));
 
 // CountUp: its number counts up from 0 the first time it scrolls into view (core/count-up.js).
-define('count-up', countUp);
+defineLazy('count-up', () => import('./count-up').then(({ countUp }) => countUp));
 
 // Clock: a live clock, digital, analog or flip (core/clock.js).
-define('clock', setupClock);
+defineLazy('clock', () => import('./clock').then(({ setupClock }) => setupClock));
 
 // Counter, and a Stopwatch with its own Start / Stop (core/counter.js).
-define('counter', setupCounter);
-define('stopwatch', setupStopwatch);
+defineLazy('counter', () => import('./counter').then(({ setupCounter }) => setupCounter));
+defineLazy('stopwatch', () => import('./counter').then(({ setupStopwatch }) => setupStopwatch));
 
 // AnimPlayer (visuals/animations.js, removed by task 163): the picked animation on the stage (core/anim-player.js).
-define('anim-player', setupAnimPlayer);
+defineLazy('anim-player', () => import('./anim-player').then(({ setupAnimPlayer }) => setupAnimPlayer));
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
-define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
+defineLazy('parallax', () => import('./parallax').then(({ watchParallax }) => (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2))));
 
 // Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
-define('gauge', setupGauge);
-define('radar', setupRadar);
-define('blur-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
+defineLazy('gauge', () => import('./gauge').then(({ setupGauge }) => setupGauge));
+defineLazy('radar', () => import('./radar').then(({ setupRadar }) => setupRadar));
+defineLazy('blur-digit', () => import('./countdown').then(({ watchCountdown }) => (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined)));
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
@@ -375,7 +352,7 @@ define('tab-bar', (box) => {
 });
 
 // CodeTabs: the value per language is announced on each edit (core/code-tabs.js).
-define('code-tabs', codeTabs);
+defineLazy('code-tabs', () => import('./code-tabs').then(({ codeTabs }) => codeTabs));
 
 // Inverse mode: the element in the mode opposite its surroundings' (core/inverse-mode.js).
 define('inverse-mode', watchInverseMode);
@@ -384,18 +361,20 @@ define('inverse-mode', watchInverseMode);
 define('typeset', (el) => { typesetElement(el); });
 
 // StepBar (widgets/nav.js): the picked step moves; the rest is CSS (core/step-bar.js).
-define('step-bar', stepBar);
+defineLazy('step-bar', () => import('./step-bar').then(({ stepBar }) => stepBar));
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
-define('radial-menu', radialMenu);
-define('data-table', dataTable);
+defineLazy('radial-menu', () => import('./radial').then(({ radialMenu }) => radialMenu));
+defineLazy('data-table', () => import('./data-table').then(({ dataTable }) => dataTable));
 
 // Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
-define('pagination', setupPagination);
+defineLazy('pagination', () => import('./pagination').then(({ setupPagination }) => setupPagination));
+// DateTime: a native <time datetime>; its text is set from the value and data-show, data-time-zone, data-end (core/date-time.js, task 165).
+defineLazy('date-time', () => import('./date-time').then(({ setupDateTime }) => setupDateTime));
 // Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
-define('price', setupPrice);
+defineLazy('price', () => import('./price').then(({ setupPrice }) => setupPrice));
 // TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
-define('tag-input', tagInput);
+defineLazy('tag-input', () => import('./tag-input').then(({ tagInput }) => tagInput));
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
@@ -413,26 +392,26 @@ const rows = (json) => {
     return [];
   }
 };
-define('map', (box) => {
-  const d = box.dataset;
-  let map = null;
-  let stopWatching = watchInView(box, async (near) => {
-    if (!near || map) return;
-    stopWatching();
-    stopWatching = null;
-    map = await drawMap(box, {
-      key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
-      rows: rows(d.rows),
-      cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
-    });
-  }, '400px');
-  const recolor = new MutationObserver(() => requestAnimationFrame(() => map && restyleMap(map)));
-  const options = { attributes: true, attributeFilter: [ 'style', 'class', 'data-theme', 'data-design' ] };
-  recolor.observe(document.documentElement, options);
-  const scope = box.parentElement?.closest('[data-theme], [data-design]');
-  if (scope && scope !== document.documentElement) recolor.observe(scope, options);
-  return all([ () => stopWatching?.(), () => recolor.disconnect() ]);
-});
+defineLazy('map', () => import('./maps').then(({ drawMap, restyleMap }) => (box) => {
+    const d = box.dataset;
+    let map = null;
+    let stopWatching = watchInView(box, async (near) => {
+      if (!near || map) return;
+      stopWatching();
+      stopWatching = null;
+      map = await drawMap(box, {
+        key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
+        rows: rows(d.rows),
+        cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
+      });
+    }, '400px');
+    const recolor = new MutationObserver(() => requestAnimationFrame(() => map && restyleMap(map)));
+    const options = { attributes: true, attributeFilter: [ 'style', 'class', 'data-theme', 'data-design' ] };
+    recolor.observe(document.documentElement, options);
+    const scope = box.parentElement?.closest('[data-theme], [data-design]');
+    if (scope && scope !== document.documentElement) recolor.observe(scope, options);
+    return all([ () => stopWatching?.(), () => recolor.disconnect() ]);
+}));
 
 // The page scrolled: <html data-scrolled> once it leaves its top, so .solid-on-scroll (utilities.css) turns solid with
 // it (the Floating header pattern, PATTERNS.md). One passive listener, started with the engine.

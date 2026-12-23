@@ -119,7 +119,7 @@ const radar = (f) => {
       + `<tspan class="radar-value" dx="1.5">${a.value}</tspan></text>`;
   }).join('');
   const summary = f.axes.map((a) => `${a.label} ${a.value}`).join(', ');
-  return `<svg data-component="radar" class="radar" viewBox="-24 -6 148 112" role="img" aria-label="${esc(`${f.label}: ${summary}`)}">`
+  return `<svg data-component="radar" data-maximum="100" class="radar" viewBox="-24 -6 148 112" role="img" aria-label="${esc(`${f.label}: ${summary}`)}">`
     + rings + spokes + `<polygon class="radar-area" points="${area}"></polygon>` + labels + '</svg>';
 };
 
@@ -266,31 +266,38 @@ const stars = (f) => {
     + `<span class="stars-empty">${icons}</span><span class="stars-fill">${icons}</span></span>`;
 };
 
-// Date and time (components/widgets/date-time.js): Intl in the case's locale and zone, the machine's own formats.
+// Date and time (core/date-time.js, the contract in docs/specs/value-formatting.md section 4): the machine value is the
+// datetime attribute; data-show, data-time-zone (when the case has one), data-locale and data-now (a relative's moment) are
+// the options; a range is a span with data-end holding one <time> per end. Intl in the case's locale and zone.
 const dateTime = (f) => {
-  const zone = f.timeZone ?? 'UTC';
+  // 'auto' is the visitor's own zone, which only the browser knows: the server writes UTC, and the setup sets the visitor's.
+  const zone = f.timeZone === 'auto' ? 'UTC' : f.timeZone ?? 'UTC';
   const locale = f.locale ?? 'en-US';
+  const show = f.show ?? 'date';
   const date = (value, opts) => new Intl.DateTimeFormat(locale, { timeZone: zone, ...opts }).format(new Date(value));
   const medium = { dateStyle: 'medium' };
+  const options = `data-show="${esc(show)}"${f.timeZone ? ` data-time-zone="${esc(f.timeZone)}"` : ''} data-locale="${esc(locale)}"`;
   if (f.end) {
     const start = new Date(f.value);
     const stop = new Date(f.end);
     const same = date(start, { year: 'numeric', month: 'numeric' }) === date(stop, { year: 'numeric', month: 'numeric' });
     const year = date(start, { year: 'numeric' });
     const monthDay = (d) => locale.startsWith('es') ? `${date(d, { day: 'numeric' })} de ${date(d, { month: 'short' })}` : date(d, { day: 'numeric', month: 'short' });
-    const a = `<time dateTime="${esc(f.value)}">${same ? date(start, { day: 'numeric' }) : monthDay(start)}</time>`;
-    const b = `<time dateTime="${esc(f.end)}">${same ? date(stop, { day: 'numeric' }) : monthDay(stop)}</time>`;
+    const a = `<time datetime="${esc(f.value)}">${same ? date(start, { day: 'numeric' }) : monthDay(start)}</time>`;
+    const b = `<time datetime="${esc(f.end)}">${same ? date(stop, { day: 'numeric' }) : monthDay(stop)}</time>`;
     const lead = same ? `${date(start, { month: 'short' })} ` : '';
     const tail = same ? `${locale.startsWith('en') ? ', ' : ' '}${year}` : ` ${year}`;
-    return `<span data-component="date-time">${lead}${a}\u2009–\u2009${b}${tail}</span>`;
+    return `<span data-component="date-time" data-end="${esc(f.end)}" ${options}>${lead}${a}\u2009–\u2009${b}${tail}</span>`;
   }
-  if (f.show === 'relative') {
+  if (show === 'relative') {
     const days = Math.round((new Date(f.value) - new Date(f.now)) / 86400000);
     const text = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(days, 'day');
-    return `<time data-component="date-time" dateTime="${esc(f.value)}" title="${esc(date(f.value, medium))}">${esc(text)}</time>`;
+    const now = f.now ? ` data-now="${esc(f.now)}"` : '';
+    return `<time data-component="date-time" datetime="${esc(f.value)}" ${options}${now} title="${esc(date(f.value, medium))}">${esc(text)}</time>`;
   }
-  const opts = f.show === 'date-time' ? { dateStyle: 'medium', timeStyle: 'short' } : medium;
-  return `<time data-component="date-time" dateTime="${esc(f.value)}">${esc(date(f.value, opts))}</time>`;
+  const parts = { year: { year: 'numeric' }, month: { month: 'long' }, weekday: { weekday: 'long' }, day: { day: 'numeric' } };
+  const opts = show === 'date-time' ? { dateStyle: 'medium', timeStyle: 'short' } : show === 'time' ? { timeStyle: 'short' } : parts[show] ?? medium;
+  return `<time data-component="date-time" datetime="${esc(f.value)}" ${options}>${esc(date(f.value, opts))}</time>`;
 };
 
 // Contact (components/widgets/contact.js): a link to a phone or an email, or an address.

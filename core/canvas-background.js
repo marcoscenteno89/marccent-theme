@@ -1,4 +1,4 @@
-import { Scene } from '@marccent/util/canvas';
+import { Scene } from '../lib/util/canvas.js';
 
 /*
  * Canvas backgrounds from markup, no component needed: data-component "animation" (a word of it: "button animation"
@@ -23,7 +23,7 @@ const NAMES = {
 // the same, and a 3x phone screen draws 9x fewer pixels.
 const DECORATIVE_FPS = 30;
 
-// Like canvasObserver (@marccent/util), but a decorative animation stays still while the visitor asks for
+// Like canvasObserver (lib/util/canvas.js), but a decorative animation stays still while the visitor asks for
 // reduced motion (OS setting): it keeps the frame already drawn and only animates when on screen and allowed.
 // Returns a function that stops watching.
 const decorativeObserver = (p, node) => {

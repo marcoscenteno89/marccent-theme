@@ -44,7 +44,7 @@
 @keyframes drawer-in { from { translate: 100% 0; } }
 @keyframes drawer-in-start { from { translate: -100% 0; } }
 
-/* SPINNER PULSE (Loading in components/ui/loading.js). Kept under reduced
+/* SPINNER PULSE (the loading component's spinner). Kept under reduced
    motion (it says the page is busy), just slower. */
 .spinner { animation: spinner-grow var(--spinner-duration) linear infinite; }
 @keyframes spinner-grow { 0% { transform: scale(0); } 50% { opacity: 1; transform: none; } }
@@ -199,12 +199,15 @@
   .accordion > details > summary::after { transition: none; } /* beats the caret's transition (.caret, base.css) */
 }
 
-/* GAUGE NEEDLE SWEEP (Gauge, face speedometer, unless animate is false; gauge.css draws the needle from --gauge-needle).
-   The needle turns from the dial's minimum (0) to its value once, as the page shows it. */
-.motion-needle-sweep { animation: needle-sweep 1s cubic-bezier(.34, 1.3, .64, 1) both; }
-@keyframes needle-sweep { from { --gauge-needle: 0; } }
+/* GAUGE NEEDLE (Gauge, face speedometer, unless animate is false; gauge.css draws the needle from --gauge-needle).
+   core/gauge.js sets data-needle="waiting" while the gauge is off screen: the needle sits at the dial's minimum (0).
+   When the gauge scrolls into view the attribute goes, and the needle eases to its value (the transition runs from the
+   0 it was held at). After that, every change to the value eases the needle to the new one. No hover motion.
+   Reduced motion: no transition, so the needle shows the value at once. */
+.motion-needle-sweep { transition: --gauge-needle var(--duration-slow) cubic-bezier(.34, 1.3, .64, 1); }
+.motion-needle-sweep[data-needle="waiting"] { --gauge-needle: 0; transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .motion-needle-sweep { animation: none; }
+  .motion-needle-sweep { transition: none; }
 }
 
 /* MARQUEE (Marquee, styles/components/marquee.css): the track slides left by one copy (half the track) and starts over.
