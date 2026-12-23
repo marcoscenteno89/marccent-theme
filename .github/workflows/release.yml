@@ -16,7 +16,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Test and build (npm test builds dist/ first)
+        run: npm test
       - name: Pack dist/
         run: |
           VERSION=$(node -p "require('./package.json').version")
