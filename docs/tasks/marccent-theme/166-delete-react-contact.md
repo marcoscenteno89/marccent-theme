@@ -1,7 +1,7 @@
 # Task 166: delete components/ui/contact.js (the plain-JS twin is already on master)
 Status: open
 Repo: marccent-theme
-Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this file merges)
+Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, when this file merges)
 Blocked by: none for the contact row. Task 144 (Icon) waits for this task, not the other way round.
 Needs Marcos: none
 Branch base: master

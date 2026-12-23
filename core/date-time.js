@@ -5,7 +5,7 @@
  * start's <time> carries the start value). data-locale (default en-US) and data-now (a relative's moment; default now)
  * are read too. A date alone is its own day wherever it's read. The text the markup carries is what shows without
  * JavaScript; this sets the text once, from those attributes. data-show also takes one part: year, month, weekday or day.
- * data-time-zone="auto" is the visitor's own zone (the server writes UTC until this runs). There is no refresh (frozen, spec section 6).
+ * data-time-zone="auto" is the visitor's own zone (the server writes UTC until this runs). There is no refresh (spec section 6).
  */
 const STYLES = {
   date: { dateStyle: 'medium' },

@@ -1,7 +1,7 @@
 # Task 156: rename the Goo component to blur (after task 155 is merged)
 Status: open
 Repo: marccent-theme
-Issue: none yet (create one, label `code`, `project: marccent-theme`, 1.0 milestone)
+Issue: none yet (create one, label `code`, `project: marccent-theme`)
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: task 155 merged (the old Blur is gone, so the name `blur` is free).
@@ -24,7 +24,7 @@ Step 1 list (before rename), checked on master 2026-12-14. Every use of Goo and 
 7. `scripts/markup-renderers/motion.mjs` lines 68 to 71: the `goo:` renderer. Rename the key to `blur:` and its filter id to `blur`. Note: the old `blur` renderer is deleted by task 155, so the key is free.
 8. `tests/e2e/goo.spec.mjs` line 4 (`checkComponent("goo")`): rename the file to `tests/e2e/blur.spec.mjs` and the call to `checkComponent("blur")`. (Task 155 deletes the old `blur.spec.mjs`, so the file name is free after 155.)
 9. The Clock flip and the countdown use the goo filter with ids `gooid-N` (see task 157). Do not change them here.
-10. Docs: `docs/roles/designer.md` line 104 (`.hover-goo` in the list): add `.hover-blur` and say `.hover-goo` is the alias. `docs/tasks/chrome/012-blur-goo-cases-pr-382.md` and `docs/PRIORITY.md` line 75: leave (historical Chrome task); the PR body says so.
+10. Docs: `docs/roles/designer.md` line 104 (`.hover-goo` in the list): add `.hover-blur` and say `.hover-goo` is the alias. `docs/tasks/chrome/012-blur-goo-cases-pr-382.md`: leave (historical Chrome task); the PR body says so.
 11. The saved theme hover value: the theme saves a hover choice in the browser for 7 days (Marcos's note, 2026-12-14). Code finds where (grep `hover` in `lib/singleton.js`, `lib/theme-scope.js` and `core/browser.js`), and the saved value `goo` must still work: read it as `blur`. Show the exact lines in the PR body. If it cannot be found, stop and say so.
 12. Tickets: #362 (blur case with no shapes) and #382 move to this task: their case is now the renamed `blur` case. Comment on each (Hub does the comment after merge).
 

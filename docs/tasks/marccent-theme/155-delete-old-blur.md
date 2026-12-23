@@ -1,7 +1,7 @@
 # Task 155: delete the old Blur component (first of the Blur and Goo steps)
 Status: open
 Repo: marccent-theme
-Issue: none yet (create one, label `code`, `project: marccent-theme`, 1.0 milestone; it is a removal)
+Issue: none yet (create one, label `code`, `project: marccent-theme`; it is a removal)
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none. Runs first; task 156 and 157 wait for this one.

@@ -1,6 +1,6 @@
 # Scene: a component of placed layers
 
-Status: spec, decided by Marcos on 2026-12-11 (typed: "canvas comes after 1.0 i changed my mind, work on it now", "it goes before 1.0"). Freeze exception: PRODUCT-LINE.md section 9, Decisions, 2026-12-11. Issues: #819 (core), #820 (Orbit content slot), #821 (layer list), #822 (Scenery removed), #823 (patterns). Tasks: docs/tasks/marccent-theme/101 to 104, docs/tasks/marccent-patterns/105-scene-patterns.md.
+Status: spec, decided by Marcos on 2026-12-11 (typed: "work on it now"). See PRODUCT-LINE.md section 9, Decisions, 2026-12-11. Issues: #819 (core), #820 (Orbit content slot), #821 (layer list), #822 (Scenery removed), #823 (patterns). Tasks: docs/tasks/marccent-theme/101 to 104, docs/tasks/marccent-patterns/105-scene-patterns.md.
 
 This file is the spec. A Code agent builds from it. Where it says "decided", do not change it without Marcos.
 
@@ -86,14 +86,14 @@ What this spec changes in #341's Design: nesting is no longer a special case. A 
 
 | Issue | What it is | Decision here |
 |---|---|---|
-| #341 Orbit nesting (`After 1.0` title, now in 1.0 scope) | Orbit items with content; the nesting special case | Content slot kept (section 7). Nesting special case dropped. Task 102 ships the slot and says `Closes #341`. |
+| #341 Orbit nesting | Orbit items with content; the nesting special case | Content slot kept (section 7). Nesting special case dropped. Task 102 ships the slot and says `Closes #341`. |
 | #352 Moons on the solar system planets (nested Orbits) | Moons as nested Orbits | Replaced: a moon ring is a scene in a planet's Orbit item content. Task 105 says `Closes #352`. |
-| #353 Egg-shaped ring setting | Orbit ring shape | Not replaced. Stays `After 1.0`. Marcos chose oval (2026-12-06); egg is parked. |
+| #353 Egg-shaped ring setting | Orbit ring shape | Not replaced. Its own issue. Marcos chose oval (2026-12-06); egg is parked. |
 | #354 Parallax takes child items | Parallax layers with speed | Moot: Parallax is removed (2026-12-16, task 173). #354 is proposed for closing. |
 | #191 Position: fixed or absolute, top, bottom, left, right | A general position utility | Not replaced. The scene positions only its own children, with its own custom properties. #191 stays open for Marcos to decide later. |
 | #637 and #640 Scenery-paths (no render function) | Scenery paths have no case | Replaced: task 104 removes the Scenery component and scenery-paths and writes the scenes as scene patterns (task 105). #640 is a duplicate of #637 (the same text); under the duplicate rule the older one (#637) is the record and #640 closes with it. |
 | Scenery component (`components/visuals/scenery.js`) | Layered scenery with its own layers | Replaced by the scene. Removed in task 104. |
-| `core/ring.js` (ring helper, freeze exception 2026-12-10) | Radial ring positions | Used by the scene Orbit items. Not changed by this spec. |
+| `core/ring.js` (ring helper, 2026-12-10) | Radial ring positions | Used by the scene Orbit items. Not changed by this spec. |
 
 ## 10. Patterns on the scene (marccent-patterns)
 
@@ -129,7 +129,7 @@ Every task that changes the scene or its children runs all of these before it me
 ## 13. Decisions
 
 - D1 (decided 2026-12-11, Marcos, typed: "same as other components parent sets the size"): option (a). The scene takes its container's width and its height comes from its ratio. A group scene's size (a moon ring, a planet's orbit) comes from the parent that holds it, the same as any other component. PRODUCT-LINE.md rule 9 is unchanged. Option (b), a size setting on the scene, is rejected.
-- D2 (decided 2026-12-11): the scene is in 1.0 scope before the unfreeze (freeze exception, Marcos's typed message).
+- D2 (decided 2026-12-11): the scene is worked on now (Marcos's typed message).
 - D3 (decided 2026-12-11): front and back are DOM order; tab order follows it.
 - D4 (decided 2026-12-11): the layer-list editor is a separate task (103) after the vanilla theme editors.
 - D5 (decided 2026-12-12, SUPERSEDED the same day by D6 for scene children; kept as the record, Marcos, typed: "I don't want to add a width setting when there is the styles setting in there. same as with margin or padding"): a scene item has no width setting. A child is sized like any component: by its parent. A full-width layer (a ground or sky layer that spans the scene) is made by the user, with CSS (for example `width: 100%`) in the default block's styles or classes setting, the same as margin and padding. Task 107 is cancelled. The x and y placement still has no written exception to rule 5 (PRODUCT-LINE section 4.5, rule 5); that question is asked on 2026-12-12 and is not decided here.

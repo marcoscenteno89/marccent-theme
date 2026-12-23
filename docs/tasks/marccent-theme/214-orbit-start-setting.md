@@ -5,7 +5,7 @@ Issue: #1145 (labels `code`, `project: marccent-theme`). The PR says `Closes #11
 Blocked by: none
 Needs Marcos: none
 Branch base: master
-Freeze: freeze-safe. This restores old React behaviour (parity with the deleted components/visuals/effects.js, `git show 61b5ef0:components/visuals/effects.js`). It adds no new option; `start` already exists in markup/settings.json.
+Scope: This restores old React behaviour (parity with the deleted components/visuals/effects.js, `git show 61b5ef0:components/visuals/effects.js`). It adds no new option; `start` already exists in markup/settings.json.
 MDN page checked: not needed (no new browser API; the change is in the markup renderer).
 Give to: Code in marccent-theme
 
