@@ -1,6 +1,6 @@
-# Threats for 1.0 (PROPOSAL, 2026-12-11)
+# Threats (PROPOSAL, 2026-12-11)
 
-**Summary:** One list of the security threats Marccent 1.0 must answer. For each threat: the role that owns it (from `docs/roles/`), what is in place now and where it is written, and what is missing. Exit criterion 14 in `docs/proposals/1.0-exit-criteria.md` asks for this list.
+**Summary:** One list of the security threats Marccent must answer. For each threat: the role that owns it (from `docs/roles/`), what is in place now and where it is written, and what is missing.
 
 Status: proposal by Hub, for Marcos. It is a rule once merged, so it takes effect only when Marcos OKs this PR (AGENTS.md, merge gate item 6). Every "in place" entry names its source file. A gap is written as "Missing", not as "fine". Where a fact was not checked, the row says "not checked".
 
@@ -50,5 +50,5 @@ The options as written below are kept for the record.
 
 ## Not in this list
 
-- Site-level threats that come from the content a client writes (spam pages, copied text). Those belong to the site's launch checks in `docs/SITE-BUILD.md`, not to the 1.0 product.
+- Site-level threats that come from the content a client writes (spam pages, copied text). Those belong to the site's launch checks in `docs/SITE-BUILD.md`, not to the core.
 - Physical or personal-device threats on Marcos's machines. They are out of scope for the product list.

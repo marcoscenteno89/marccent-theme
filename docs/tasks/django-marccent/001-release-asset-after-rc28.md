@@ -4,7 +4,7 @@ Repo: django-marccent
 Issue: marccent-theme#503 (open point: the consumers that read dist/ from git)
 Branch base: master
 Give to: Code in django-marccent
-Blocked by: core tasks 052 to 058 (docs/tasks/marccent-theme/052-*.md to 058-*.md, all Status open on master) and the open core PRs listed as "needed for 1.0" in docs/triage/2026-12-09.md, List 1. Do not start until those are done.
+Blocked by: core tasks 052 to 058 (docs/tasks/marccent-theme/052-*.md to 058-*.md, all Status open on master) and the open core PRs in docs/triage/2026-12-09.md, List 1. Do not start until those are done.
 Needs Marcos: none
 
 ## Why

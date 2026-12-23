@@ -1,7 +1,7 @@
 # Dates and times: DateTime stays, and it writes a native `<time>`
 
 Status: spec, 2026-12-16. This replaces the first version (merged as #1063), which proposed dropping DateTime. Marcos reversed that in the project thread on 2026-12-16: "keep datetime, and use `<time>` to output the result". Marcos's rule for this case: use HTML and JavaScript together, each for what it does best.
-Freeze: Marcos ruled on 2026-12-16 that the options in section 3 marked BUG are a bug in DateTime, not a new option and not a freeze exception (PRODUCT-LINE.md section 9, same date). They are fixed as a bug. The port (section 5, step 1) is allowed now.
+Scope: Marcos ruled on 2026-12-16 that the options in section 3 marked BUG are a bug in DateTime, not a new option (PRODUCT-LINE.md section 9, same date). They are fixed as a bug. The port (section 5, step 1) is allowed now.
 Related: PRODUCT-LINE.md section 9 (2026-12-10: DateTime is the one way to show a date, and it writes `<time datetime="ISO">`), task 063 (issue #776), task 165 (issue #1010), task 152, task 021.
 
 ## 1. The rule
@@ -55,11 +55,11 @@ Related: PRODUCT-LINE.md section 9 (2026-12-10: DateTime is the one way to show 
    - marccent-theme: `components/ui/date-time.js`; `scripts/markup-renderers/data.mjs` (keep: it is the build's output; fix its stale path comment `components/widgets/date-time.js`); `markup/cases.json` and `markup/reference.json` key `date-time` (keep); `markup/settings.json` `DateTime` entry (keep); `tests/e2e/date-time.spec.mjs` (keep); `docs/REACT-CLASSIFICATION.md` row (update the row).
    - marccent-blocks: `src/runtime/islands/date.js` imports `marccent-theme/components/ui/date-time`. It must move to the vanilla setup before task 021 merges (core first: its task waits for 165). Also `src/blocks/date/render.php`, `src/blocks/date/index.js`, `assets/editor-extras.js`, `tools/settings-map.json` (maps `date` to `DateTime`): read in the removal task.
    - marccent-content: `inc/hours.php` formats times with `wp_date` in UTC. It is not a DateTime user. It is a second time formatter: list it in the removal task and decide with Marcos whether it moves to DateTime.
-   - django-marccent: built bundles only (frozen, PRODUCT-LINE section 9): a note.
+   - django-marccent: built bundles only (inactive, PRODUCT-LINE section 3): a note.
 
 ## 6. Ruling (Marcos, 2026-12-16)
 
-He chose "now" on the card and wrote: "it is not an exception, this is a bug". So the auto zone and single parts are a bug fix to DateTime, done now, with no freeze exception. Rule 1 lists "option" as new work, so this ruling is a judgement on DateTime's existing job, and it is written down in PRODUCT-LINE section 9.
+He chose "now" on the card and wrote: "it is not an exception, this is a bug". So the auto zone and single parts are a bug fix to DateTime, done now. This ruling is a judgement on DateTime's existing job, and it is written down in PRODUCT-LINE section 9.
 
 ## 7. Not decided here
 

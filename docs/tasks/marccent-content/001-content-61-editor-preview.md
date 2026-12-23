@@ -2,7 +2,7 @@
 
 Status: blocked
 Repo: marccent-content
-Issue: marcoscenteno89/marccent-theme#61 (label `project: marccent-content`, milestone 1.0, kind `bug`)
+Issue: marcoscenteno89/marccent-theme#61 (label `project: marccent-content`, kind `bug`)
 Branch base: origin/main, after PR #5 is merged
 Give to: Code in marccent-content
 

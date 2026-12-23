@@ -4,7 +4,7 @@ Repo: marccent-hubspot
 Issue: none
 Branch base: master
 Give to: Code in marccent-hubspot
-Blocked by: none (blocked by the marccent-theme 1.0 release, see Notes)
+Blocked by: none (blocked by the answers to H1 and H3, see Notes)
 Needs Marcos: H1 and H3 in docs/adapters/hubspot.md section 5 (adapter kind and repo name)
 
 ## Goal
@@ -28,4 +28,4 @@ Check every item marked [verify] in docs/adapters/hubspot.md section 1, and writ
 The PR is open with docs/facts.md complete. Hub merges it after review.
 
 ## Notes
-Blocked until the marccent-theme 1.0 release and the answers to H1 and H3. Do not start before that.
+Blocked until the answers to H1 and H3. Do not start before that.

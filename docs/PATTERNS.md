@@ -9,7 +9,7 @@ made of, the admin data it needs, and its markup as the reference, and each outp
 One entry per pattern: what it's for, its parts, the admin data it needs (`markup/outputs.json`'s kinds), its markup
 (a file in the marccent-patterns repository, whose `npm test` fails on a class the theme doesn't define; the theme's
 `npm test` runs the same check against the theme as it's being changed) and where it's built (wp, html). The converter
-to each output's blocks and tags: after 1.0 (TICKETS.md T-037).
+to each output's blocks and tags: not built yet (TICKETS.md T-037).
 
 ## Footer
 
@@ -64,7 +64,7 @@ under 64rem (Menu `fold`), a call to action and the theme controls. Sticky at th
   (`auto-cols cols-between`: the brand at the start, the rest at the end), Menu (`fold`, `auto-cols`, `.menu-quiet`),
   Button, the theme controls (MiniThemeEditor, or a Popover holding it).
 - **Admin data:** menu (the main menu), site (the brand), theme (what visitors may change).
-- **Built in:** wp (marccent-wp's Header block pattern, the header template part); html: marccent.com (frozen; it
+- **Built in:** wp (marccent-wp's Header block pattern, the header template part); html: marccent.com (inactive; it
   still uses NavBar, T-032).
 
 Markup: [header.html](https://github.com/marcoscenteno89/marccent-patterns/blob/main/patterns/header.html) (marccent-patterns).

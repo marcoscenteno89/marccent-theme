@@ -1,7 +1,7 @@
 # Task 158: Orbit settings the renderer never emits: center, wheel, hub, offset
 Status: open
 Repo: marccent-theme
-Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this PR merges)
+Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, when this PR merges)
 Branch base: master (after PR #955, task 138, merged as 02112da)
 Blocked by: none
 Needs Marcos: none
@@ -10,7 +10,7 @@ Refs #221
 
 ## Why this task exists
 
-`markup/settings.json` declares four Orbit settings that `scripts/markup-renderers/visuals.mjs` (function `orbit`, around lines 42 to 76) never reads: `center`, `wheel`, `hub` and `offset`. The React Orbit rendered `center` and `wheel`; `components/visuals/effects.js` was deleted in PR #955 (task 138), so these now do nothing on the cases page and on any site that sets them. The PR #955 body records the `center` and `wheel` gap. Task 158 closes it before 1.0. Removing React goes before 1.0 (AGENTS.md, 2026-12-14), so the settings must work in plain JS.
+`markup/settings.json` declares four Orbit settings that `scripts/markup-renderers/visuals.mjs` (function `orbit`, around lines 42 to 76) never reads: `center`, `wheel`, `hub` and `offset`. The React Orbit rendered `center` and `wheel`; `components/visuals/effects.js` was deleted in PR #955 (task 138), so these now do nothing on the cases page and on any site that sets them. The PR #955 body records the `center` and `wheel` gap. Task 158 closes it before 1.0. No release carries React (AGENTS.md, 2026-12-14), so the settings must work in plain JS.
 
 ## What each setting must do (the settings text in markup/settings.json is the contract)
 
