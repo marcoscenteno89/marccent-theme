@@ -9,15 +9,17 @@ import localeData from 'dayjs/plugin/localeData';
 import minMax from 'dayjs/plugin/minMax';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import dayOfYear from 'dayjs/plugin/dayOfYear';
+import isLeapYear from 'dayjs/plugin/isLeapYear';
 import { cx } from '../lib/cx';
 
-[ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax, relativeTime, dayOfYear ]
+[ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax, relativeTime, dayOfYear, isLeapYear ]
   .forEach((plugin) => dayjs.extend(plugin));
 
 /*
- * Calendar, the month view in plain JS (the React Calendar in components/ui/calendar.js is its twin; the same classes and
- * attributes). It builds the month grid into an existing <div data-component="calendar">, with the events as dots and a
- * details panel for the pick. The year and decade views are not here yet.
+ * Calendar, in plain JS (the React Calendar in components/ui/calendar.js is its twin; the same classes and attributes).
+ * It builds the header (the title zooms month → year → decade, Previous and Next, Today), the month grid, the year and
+ * decade views, into an existing <div data-component="calendar">, with the events as dots and a details panel for the
+ * pick.
  */
 
 const KEY = 'YYYY-MM-DD';
@@ -65,7 +67,8 @@ const eventList = (list) => {
 };
 
 /**
- * calendar: the month grid in el, which stays as it is otherwise. Returns the undo (removes the grid and the details).
+ * calendar: the header and the month, year or decade view in el, which stays as it is otherwise. Returns the undo (removes
+ * the header, the grid, the cells and the details).
  * Options (each one also read from the element when not given: data-mode, data-minimum, data-maximum,
  * data-week-start, data-details, and data-week-numbers when present). The events come from the element's data-events
  * attribute (see readEvents):
@@ -103,20 +106,40 @@ export function calendar(el, options = {}) {
   const names = dayjs.weekdaysMin();
   const weekNo = (d) => (weekStart === 1 ? d.isoWeek() : d.week());
 
-  let cursor = dayjs().startOf('day');  // the focused day; its month is the one shown
+  const today = dayjs().startOf('day');
+  let cursor = today;     // the focused day; its month is the one shown
+  let view = 'month';     // month → year → decade (the title zooms out), back in by picking
   let picked = range ? [ null, null ] : null;
   let hover = null;
   let focusNext = false;  // move the browser's focus with the cursor only after a key press
   let built = null;       // the month the grid is built for
   let cells = [];         // { button, day }
 
+  // The header: the title (zooms out; disabled in the decade view), Previous and Next (a month, a year or ten years,
+  // by the view) and Today (the cursor to today, the view to month). Icon buttons, as Button in components/ui/button.js.
+  const iconButton = (icon, attrs, className) => {
+    const button = make('button', cx('btn', className), { type: 'button', 'data-component': 'button', ...attrs });
+    button.append(make('i', `fa-solid fa-${icon} btn-icon`, { 'data-component': 'icon', 'aria-hidden': 'true' }));
+    return button;
+  };
+  const header = make('div', 'header');
+  const titleText = make('span', 'text-gradient');
+  const titleButton = make('button', 'calendar-title', { type: 'button' });
+  titleButton.append(titleText);
+  const previous = iconButton('chevron-left', {});
+  const next = iconButton('chevron-right', {});
+  const todayButton = iconButton('calendar-day', { title: 'Today', 'aria-label': 'Today' }, 'outline-primary');
+  header.append(titleButton, previous, next, todayButton);
+  el.append(header);
+
   const grid = make('div', 'calendar-month', { role: 'grid' });
   grid.style.setProperty('--cols', weekNumbers ? 8 : 7);
   el.append(grid);
+  const cellsBox = make('div', 'calendar-cells');
+  el.append(cellsBox);
 
   // What's picked, in words: the day, how far from today, its week and day of the year and its events; for a range, its
   // ends, length and the events inside it (the same text as the React Details).
-  const today = dayjs().startOf('day');
   const panel = showDetails ? make('div', 'grid cols-1 gap-0 pad-y-sm', { 'aria-live': 'polite' }) : null;
   if (panel) el.append(panel);
   const from = (d) => (d.isSame(today, 'day') ? 'today' : d.from(today));
@@ -211,9 +234,64 @@ export function calendar(el, options = {}) {
     }
   };
 
+  // The year's twelve months, or a decade's twelve years (one year before and after it, dimmed), each a button.
+  const buildCells = () => {
+    const decadeStart = cursor.year() - cursor.year() % 10;
+    cellsBox.replaceChildren();
+    if (view === 'year') {
+      const count = (m) => Object.keys(byDay).filter((k) => dayjs(k).isSame(m, 'month'))
+        .reduce((n, k) => n + byDay[k].length, 0);
+      for (let i = 0; i < 12; i++) {
+        const m = cursor.month(i).startOf('month');
+        const n = count(m);
+        const cell = make('button', cx('calendar-cell', m.isSame(cursor, 'month') && 'is-end'), {
+          type: 'button', 'aria-current': m.isSame(today, 'month') ? 'date' : null,
+        }, m.format('MMM'));
+        cell.append(make('small', null, {}, n ? `${n} event${n > 1 ? 's' : ''}` : '—'));
+        cell.addEventListener('click', () => {
+          cursor = clamp(m.date(Math.min(cursor.date(), m.daysInMonth())));
+          view = 'month';
+          render();
+        });
+        cellsBox.append(cell);
+      }
+    } else {
+      for (let i = 0; i < 12; i++) {
+        const y = decadeStart - 1 + i;
+        const d = cursor.year(y);
+        const cell = make('button', cx('calendar-cell', y === cursor.year() && 'is-end', (y < decadeStart || y > decadeStart + 9) && 'is-outside'), {
+          type: 'button', 'aria-current': y === today.year() ? 'date' : null,
+        }, String(y));
+        cell.append(make('small', null, {}, d.isLeapYear() ? 'Leap year' : `${d.endOf('year').dayOfYear()} days`));
+        cell.addEventListener('click', () => {
+          cursor = clamp(d);
+          view = 'year';
+          render();
+        });
+        cellsBox.append(cell);
+      }
+    }
+  };
+
+  // The title, the step of Previous and Next, and the Today button, for the view.
+  const renderHeader = () => {
+    const decadeStart = cursor.year() - cursor.year() % 10;
+    const title = { month: cursor.format('MMM YYYY'), year: cursor.format('YYYY'), decade: `${decadeStart} – ${decadeStart + 9}` }[view];
+    const unit = view === 'decade' ? 'ten years' : view;
+    titleText.textContent = title;
+    titleButton.disabled = view === 'decade';
+    titleButton.setAttribute('aria-label', `${title}${view !== 'decade' ? ', zoom out' : ''}`);
+    previous.setAttribute('aria-label', `Previous ${unit}`);
+    next.setAttribute('aria-label', `Next ${unit}`);
+  };
+
   const render = () => {
+    renderHeader();
     if (built !== cursor.format('YYYY-MM')) build();
     paint();
+    grid.style.display = view === 'month' ? '' : 'none';
+    cellsBox.style.display = view === 'month' ? 'none' : '';
+    if (view !== 'month') buildCells();
     if (focusNext) {
       focusNext = false;
       cells.find(({ day }) => day.isSame(cursor, 'day'))?.button.focus();
@@ -286,11 +364,35 @@ export function calendar(el, options = {}) {
   grid.addEventListener('click', onClick);
   grid.addEventListener('mouseover', onMouseOver);
   grid.addEventListener('focusin', onFocusIn);
+
+  // The header: the title zooms out (month → year → decade); Previous and Next move by a month, a year or ten years,
+  // with the view; Today goes to today in the month view.
+  const step = { month: [ 1, 'month' ], year: [ 1, 'year' ], decade: [ 10, 'year' ] };
+  titleButton.addEventListener('click', () => {
+    view = view === 'month' ? 'year' : 'decade';
+    render();
+  });
+  previous.addEventListener('click', () => {
+    cursor = clamp(cursor.subtract(...step[view]));
+    render();
+  });
+  next.addEventListener('click', () => {
+    cursor = clamp(cursor.add(...step[view]));
+    render();
+  });
+  todayButton.addEventListener('click', () => {
+    cursor = today;
+    view = 'month';
+    render();
+  });
+
   render();
   paintDetails();
 
   return () => {
+    header.remove();
     grid.remove();
+    cellsBox.remove();
     panel?.remove();
   };
 }
