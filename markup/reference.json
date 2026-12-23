@@ -1717,7 +1717,7 @@
         "speed": 0.2,
         "content": "<p>Behind the text</p>"
       },
-      "html": "<div data-component=\"parallax\" data-speed=\"0.2\" class=\"parallax\"><p>Behind the text</p></div>"
+      "html": "<div data-component=\"parallax\" data-speed=\"0.2\" style=\"--speed: 0.2\" class=\"parallax\"><p>Behind the text</p></div>"
     }
   ],
   "pagination": [
