@@ -40,7 +40,7 @@ From 1.0 the versions are [semantic](https://semver.org/). The public part, what
   `markup/reference.json` is it written down, so a change there shows in the diff of a release.
 - **The CSS**: the class names (layout, utility classes, hovers, components) and the custom properties (tokens) documented
   here and in `styles/tokens/`, and the design style ids.
-- **The React props** of the components, and the JS of `core` (`marccent-theme`) and `react` (`marccent-theme/react`).
+- **The React props** of the components, and the JS of `core` (`marccent-theme`).
 - **The paths** in `package.json`'s `exports`: `components/*`, `styles/*`, `dist/*`, `markup/*`, `core/enhance`,
   `core/components` and the `lib/` modules listed there. Anything else (`scripts/`, the rest of `lib/`) is internal and
   can change in any release.
