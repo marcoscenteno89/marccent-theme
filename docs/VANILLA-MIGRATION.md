@@ -32,7 +32,8 @@ which still said 012 was open. Task 012 is done (PR #268, merge f6262fe).
 | 10 | 028 | open | TagInput (#264). New 2026-12-06. Run after 027 (both add a `define()` line). |
 | 11 | 029 | blocked until PR #381 and PR #482 merge | Layout (#265). New 2026-12-06. |
 | 11b | 030 | open (prefer after 020; rebase if not merged) | Leftovers with Needs migration: yes: gauge, radar, code-tabs, contact, date-time, pagination |
-| 12 | 021 | blocked until 010 to 020, 027 to 029 | Delete React from the theme. Closes #221. Includes lib/ helpers (#266). |
+| 11c | 073 | open, before 021 | scripts/markup.mjs without React (the only React the build still needs). |
+| 12 | 021 | blocked until 073 and 010 to 020, 027 to 029 | Delete React from the theme. Closes #221. Includes lib/ helpers (#266). |
 | 13 | 022 | blocked until 021 | APG keyboard tests (radialMenu, tagInput) |
 | queued | 003, 007, 008, 009 | blocked | Behind the migration (Marcos, 2026-12-01). Not vanilla work. |
 
@@ -53,12 +54,12 @@ Hub changes a task to `open` when the task before it merges. Tasks 003, 007, 008
 | Compare (#262) | #440 | queue (issue assigned to Marcos) |
 | Effects rest (task 020) | #459 | queue |
 | Palette cards, swatches and toggle cases (#215 to #217) | #306 | queue |
-| Plain-JS setup for AnimPlayer (task 019 part B; Graph dropped 2026-12-10) | #303 (draft, on #301) | queue. Waits on the Swiper decision. |
-| Markup case for AnimPlayer (task 019 part A; Graph dropped 2026-12-10, task 064) | #301 | queue. Swiper decision open. |
+| Plain-JS setup for AnimPlayer (task 019 part B) | #303 (draft, on #301) | queue. Waits on the Swiper decision. |
+| Markup case for AnimPlayer (task 019 part A) | #301 | queue. Swiper decision open. |
 | Slider pager (task 026) | #321 | queue. Chrome PASS needed on its head. |
 | Theme-view helper for 018a (#449) | #472 | queue |
 | Warnings: inline styles in components/theme and visuals (#421) | #471 | queue. Edits editor.js, mini-editor.js and designs.js, which task 021 deletes. Merge only if the warning fix is still wanted. |
-| Carousel swipe row (#470) | #474 | queue |
+| Carousel swipe row (#470) | #474 (closed) | Removed: core/swipe-row.js deleted by task 199 (#1092, PR #1099). Nothing left to do. |
 | Layout markup cases (#201) | #381 | Marcos's branch |
 | HexFlip hover and focus (#391) | #482 | queue |
 
@@ -115,14 +116,14 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/visuals/effects.js (Orbit) | 012 | |
 | components/ui/form.js, field.js, file-drop.js, toggle-button.js, rating.js | 014 | file-drop and toggle-button have a core twin. Rating is assigned here by Hub; check it. |
 | components/ui/counter.js, count-up.js, clock.js, blur.js, toast.js | 015 | count-up has a core twin |
-| components/ui/expand-button.js | 016 | accordion.js is not migrated (native details, Marcos 2026-12-06) |
+| components/ui/expand-button.js | 016 | accordion.js is not migrated (native details, Marcos 2026-12-06); the file is deleted in PR #990 |
 | components/widgets/nav.js, slider-pager.js | 016 | |
 | components/widgets/carousel.js, card-fan.js | 017 | carousel has a core twin |
 | components/visuals/scenery.js, ui/price.js, ui/typeset.js | 017 | typeset has a core twin |
 | components/theme/core.js, hoc.js, palette-cards.js, palette-swatches.js, toggles.js, editor.js, designs.js, mini-editor.js | 018 | |
 | components/visuals/canvas.js, canvas-scanner.js, animations.js | 019 | core/canvas-background.js exists: check |
 | components/pause-offscreen.js | 019 | core/offscreen.js exists: check |
-| components/visuals/effects.js (Countdown, Parallax) | 020 | |
+| components/visuals/effects.js (Countdown, Parallax) | 020 | Parallax removed by task 173 (2026-12-16); Countdown done |
 | components/ui/code.js, consent.js, modal.js, popover.js | 021 | core twin exists (define). Check and delete. |
 | components/widgets/divider.js, map.js, sidebar.js | 021 | core twin exists. Check and delete. |
 | lib/store.js, context.js, close-menus.js, scrolled.js, in-view.js, media.js, link.js, inverse-mode.js | 021 | shared helpers that import React. Rewrite as plain JS or delete with their last user. |
@@ -131,7 +132,7 @@ Scan: every file under `components/` and `lib/` that imports `react` (`grep -rl 
 | components/widgets/layout.js | 029 | task 029 (2026-12-06), issue #265; also #201 (no case, no test file) |
 | components/ui/calendar.js | in flight | PR #469 (issue #434); no task file |
 | components/ui/compare.js | in flight | PR #440 (issue #262); no task file |
-| components/ui/gauge.js, radar.js, code-tabs.js, contact.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06) |
+| components/ui/gauge.js, radar.js, code-tabs.js, date-time.js, pagination.js | 030 | found by the Behavior tag (2026-12-06). contact.js is task 166 (twin already on master) |
 
 ## Behavior tag (Marcos, 2026-12-06)
 
@@ -168,31 +169,31 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | theme/palette-cards.js | yes | yes | state and handlers |
 | theme/palette-swatches.js | yes | yes | state and handlers |
 | theme/toggles.js | yes | yes | state and handlers |
-| ui/accordion.js | none | none | native details and summary (Marcos, 2026-12-06: skip, no twin in 016) |
+| ui/accordion.js | none | none | deleted in PR #990: native details and summary (Marcos, 2026-12-06: skip, no twin in 016) |
 | ui/alert.js | none | none | static markup |
-| ui/blur.js | yes | none | core define('blur') |
+| ui/blur.js | yes | none | core define('blur') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/board.js | none | none | list of markup, no state |
 | ui/button.js | none | none | link or button markup, no state |
-| ui/calendar.js | yes | yes | state |
-| ui/clock.js | yes | none | core define('clock') |
+| ui/calendar.js | yes | yes | state | Deleted in PR #934 (2026-12-14, task 125).
+| ui/clock.js | yes | none | core define('clock') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/code-tabs.js | yes | yes | onChange handlers |
 | ui/code.js | yes | none | core define('code') |
 | ui/compare.js | yes | none | core/compare.js |
-| ui/consent.js | yes | none | core define('consent') |
-| ui/contact.js | yes | yes | formats the tel or mailto value (replace) |
-| ui/count-up.js | yes | none | core define('count-up') |
-| ui/counter.js | yes | none | core define('counter') |
-| ui/data-table.js | yes | none | core/data-table.js |
+| ui/consent.js | yes | none | core define('consent') | Deleted in PR #934 (2026-12-14, task 125).
+| ui/contact.js | yes | yes | formats the tel or mailto value (replace). Done: twin `core/contact.js` on master; React file deleted by task 166 (PR #999) |
+| ui/count-up.js | yes | none | core define('count-up') | Deleted in PR #934 (2026-12-14, task 125).
+| ui/counter.js | yes | none | core define('counter') | Deleted in PR #934 (2026-12-14, task 125).
+| ui/data-table.js | yes | none | core/data-table.js | Deleted in PR #934 (2026-12-14, task 125).
 | ui/date-time.js | yes | yes | formats dates (Intl, Date) |
 | ui/expand-button.js | yes | none | core define('expand-button') |
 | ui/field.js | none | none | native input markup (task 014) |
-| ui/file-drop.js | yes | none | core define('file-drop') |
+| ui/file-drop.js | yes | none | core define('file-drop') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/form.js | yes | none | core define('form') |
 | ui/gauge.js | yes | yes | computes the value (clamp, toFixed) |
 | ui/goo.js | none | none | SVG filter markup, no state (file says so) |
 | ui/icon.js | none | none | static markup |
 | ui/loading.js | none | none | static markup |
-| ui/menu.js | yes | none | core define('menu') |
+| ui/menu.js | yes | none | core define('menu') | Deleted in PR #934 (2026-12-14, task 125).
 | ui/modal.js | yes | none | core define('modal') |
 | ui/pagination.js | yes | yes | onClick sets the page |
 | ui/popover.js | yes | none | core define('popover') |
@@ -203,7 +204,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | ui/toast.js | yes | yes | useEffect timer |
 | ui/toggle-button.js | yes | none | core define('toggle-button') |
 | ui/trace.js | none | none | static markup |
-| ui/typeset.js | yes | none | core define('typeset') |
+| ui/typeset.js | yes | none | core define('typeset') | Deleted in PR #934 (2026-12-14, task 125).
 | visuals/animations.js | yes | yes | state |
 | visuals/canvas-scanner.js | yes | yes | state, effects |
 | visuals/canvas.js | yes | none | core/canvas.js |
@@ -219,7 +220,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 | widgets/marquee.js | none | none | static markup, no state |
 | widgets/nav.js | yes | yes | state and handlers |
 | widgets/section.js | none | none | container markup |
-| widgets/sidebar.js | yes | none | core define('sidebar') |
+| widgets/sidebar.js | yes | none | core define('sidebar') | Deleted in PR #934 (2026-12-14, task 125).
 | widgets/slider-pager.js | yes | yes | state and handlers |
 | pause-offscreen.js | yes | yes | useEffect and context. Check core/offscreen.js (task 019) |
 
@@ -227,7 +228,7 @@ A mark does not delete anything: `components/` files are still deleted by task 0
 support that: `components/ui/price.js` imports React and uses `Intl.NumberFormat`, and no `core/` file for price exists. So the
 table keeps Price at `yes`. Marcos decides: keep `yes`, or mark `no` and say where its JS lives.
 
-**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, contact, date-time and pagination are in task 030 (graph was dropped 2026-12-10, task 064). Hub writes the tasks; Code does them in order.
+**Every `Needs migration: yes` row is in a task or an open PR.** Designs and mini-editor are in task 018. Calendar is in PR #469 (issue #434). Layout is task 029. Gauge, radar, code-tabs, date-time and pagination are in task 030. Contact is done (twin `core/contact.js`; React file deleted by task 166). Hub writes the tasks; Code does them in order.
 
 ## Tasks that will be redone
 

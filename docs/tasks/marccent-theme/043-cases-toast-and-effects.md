@@ -13,16 +13,22 @@ Toast (`core/toasts.js`, from task 015) and effects (`core/effects.js` leftovers
 
 1. Read `markup/coverage-gaps.json`. Find the entries `toast` and `effects`. Note their reasons.
 2. Read `core/toasts.js` and `core/effects.js`. For each, write down the exported setup name and the markup it needs on the page (the element it attaches to, e.g. `data-component="toast"` or the effect's element).
-3. In `markup/cases.json`, add one case for `toast` and one for `effects`. Copy the shape of an existing small case (for example `scenery` or `counter`). Each case is `{ "case": "<short name>", "fields": { ... } }`.
-4. In `scripts/markup.mjs`, add a render entry for each (see how `RENDER` is written for other plain components). The output must be the markup the plain-JS setup attaches to. No React is used for these.
-5. Add `tests/e2e/toast.spec.mjs` and `tests/e2e/effects.spec.mjs`. Copy `tests/e2e/scenery.spec.mjs` as the model. Each spec runs `checkComponent` for its component.
-6. Remove the `toast` and `effects` entries from `markup/coverage-gaps.json`.
-7. Run `npm run markup`, then `npm test`. Both must exit 0. Run the two new specs with `npx playwright test tests/e2e/toast.spec.mjs tests/e2e/effects.spec.mjs --trace off`. Paste the summary line in the PR body.
+3. Marcos's choice (option 1, 2026-12-13): the toast gets a case with a trigger button. The case renders a button (`data-component="button"`, text "Show toast") and loads `core/toasts.js`; a click on the button calls `toastSI.add` (the same call the setup exports), so the toast appears on the page. Effects use the existing cases, with no new case: step 3 adds only the toast case.
+   Copy the shape of an existing small case (for example `scenery` or `counter`). Each case is `{ "case": "<short name>", "fields": { ... } }`.
+4. In `scripts/markup.mjs`, add a render entry for the toast (the button and the markup `core/toasts.js` attaches to). Effects need no render entry: they use existing cases. No React is used.
+5. Add `tests/e2e/toast.spec.mjs`, copying `tests/e2e/scenery.spec.mjs` as the model. Its test clicks the "Show toast" button and checks that the toast appears. Add `tests/e2e/effects.spec.mjs` only if the existing effects cases need a spec; otherwise say so in the PR body.
+6. Remove the `toast` and `effects` entries from `markup/coverage-gaps.json` once their cases exist.
+7. Run `npm run markup`, then `npm test`. Both must exit 0. Run the new specs with `npx playwright test tests/e2e/toast.spec.mjs --trace off` (and effects if added). Paste the summary line in the PR body.
 
 Do not change: `dist/`, `styles/`, `docs/`, the other entries in `coverage-gaps.json`.
+
+## PR body requirements
+
+- A line `Toast trigger: a button on the cases page calls toastSI.add on click` (Marcos's option 1).
+- A line `Effects: existing cases, no new case` (Marcos's option 1).
 
 ## Done when
 
 - `npm test` exits 0.
-- Both specs pass.
+- The new specs pass.
 - The PR body says `Closes #636` and lists the two cases added.

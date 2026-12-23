@@ -4,7 +4,7 @@ import { Store } from './store';
 
 dayjs.extend(relativeTime);
 
-// Tones with a color (defaults.css): toastSI.add(msg, 'success') fills it like <Alert tone="success">.
+// Tones with a color (defaults.css): toastSI.add(msg, 'success') fills it like the React Alert with tone="success" (components/ui/alert.js, removed by task 142).
 const TONES = [ 'primary', 'secondary', 'success', 'danger', 'info' ];
 
 // A new element with a class (and text).
@@ -128,4 +128,22 @@ class Toasts extends Store {
 // SI => Single Instance: one list for the whole site.
 const toastSI = new Toasts();
 
-export { toastSI, Toasts };
+/*
+ * The toast component (components/ui/toast.js, removed by task 164, the React Toast) in plain JS: its element mounts the stack (data-title,
+ * data-maximum), and its "Show toast" button (data-name="show-toast") adds one with its own message and tone.
+ * Teardown unmounts the stack.
+ */
+const setupToast = (root) => {
+  const title = root.dataset.title || undefined;
+  const maximum = Number(root.dataset.maximum) || undefined;
+  toastSI.mount(document.body, { title, maximum });
+  const trigger = root.querySelector('[data-name="show-toast"]');
+  const onClick = () => toastSI.add(trigger.dataset.message || 'Saved', trigger.dataset.tone || 'success');
+  trigger?.addEventListener('click', onClick);
+  return () => {
+    trigger?.removeEventListener('click', onClick);
+    toastSI.unmount();
+  };
+};
+
+export { toastSI, Toasts, setupToast };

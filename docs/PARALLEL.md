@@ -47,7 +47,7 @@ keep them in the file's order.
 | Session | Task | Starts from | Touches besides its own components |
 |---|---|---|---|
 | 1 | 010 Orbit classes | master (PR #268 merged) | Orbit CSS, `markup/reference.json` |
-| 2 | 015 counters, clock, blur, toast | master | `core/components.js`, generated files |
+| 2 | 015 counters, clock, toast | master | `core/components.js`, generated files |
 | 3 | 016 disclosure | master | `core/components.js`, generated files |
 | 4 | 017 carousels | master | `core/components.js`, generated files |
 | 5 | 018 theme editors | master | `core/components.js`, generated files |

@@ -4,7 +4,7 @@ The HTML the React components render, for hosts that write the same markup thems
 `render.php`, django-marccent's template tags), so their copies can't drift from the components unnoticed.
 
 - `cases.json`: the inputs, in fields every host has (a button's label, href, icon, newTab, trace and extra classes; an
-  icon's name, family and classes; a section's, grid's or card's settings, as `components/widgets/section.js` names
+  icon's name, family and classes; a section's, grid's or card's settings, as `section.js (React, removed by task 128)` names
   them, and its `content`, HTML the host puts inside as it is; a nav bar's brand (name, href, logo) and menu items).
 - `reference.json`: each case with the HTML the component renders for it. Written by `npm run markup`
   (`scripts/markup.mjs`, which maps the fields to the component's props); `npm test` fails when it's out of date.
@@ -23,6 +23,11 @@ The HTML the React components render, for hosts that write the same markup thems
   theme's classes on it. An editor offers them on selected text (WordPress: a format type each, `registerFormatType`);
   `npm test` fails when a format names a class the theme doesn't have.
 - `typeset.json`: the typeset cases the server ports are checked against (README, Typography).
+
+**Events.** A component that tells the page something fires a DOM event on its element (a `CustomEvent`, bubbling). A
+page listens for it with `addEventListener`; no script of the site copies the component's behavior. Today: the
+Countdown (a `blur-digit` named `countdown`, `data-from`) fires `countdown-done` once, after 0 has shown for its hold,
+and stays on 0 (`core/countdown.js`). Tested by `tests/e2e/countdown.spec.mjs`.
 
 `npm run conformance` (also in `npm test`, `scripts/conformance.mjs`) is the Settings and Adapters gates in
 PRODUCT-LINE.md: it runs each adapter and compares what it prints with `html`, one comparison for every adapter, and

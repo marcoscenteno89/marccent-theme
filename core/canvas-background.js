@@ -1,4 +1,4 @@
-import { Scene } from '@marccent/util/canvas';
+import { Scene } from '../lib/util/canvas.js';
 
 /*
  * Canvas backgrounds from markup, no component needed: data-component "animation" (a word of it: "button animation"
@@ -23,7 +23,7 @@ const NAMES = {
 // the same, and a 3x phone screen draws 9x fewer pixels.
 const DECORATIVE_FPS = 30;
 
-// Like canvasObserver (@marccent/util), but a decorative animation stays still while the visitor asks for
+// Like canvasObserver (lib/util/canvas.js), but a decorative animation stays still while the visitor asks for
 // reduced motion (OS setting): it keeps the frame already drawn and only animates when on screen and allowed.
 // Returns a function that stops watching.
 const decorativeObserver = (p, node) => {
@@ -90,7 +90,7 @@ class CanvasBackground {
 /**
  * watchCanvases: a background on every animation element on the page now and later (navigation, sliders), rebuilt
  * when its name or colors change and removed when it leaves the page. React: CanvasScanner
- * (components/visuals/canvas-scanner.js).
+ * (components/visuals/canvas-scanner.js, removed by task 163).
  * @param {() => Object} getTheme - The theme to draw in (the Theme, lib/singleton.js), read as each one is built.
  * @returns {{ recolor: (theme: Object) => void, stop: () => void }} recolor: after a theme change. stop: removes them all.
  */
