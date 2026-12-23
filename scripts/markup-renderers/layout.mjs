@@ -133,7 +133,7 @@ const typeset = ({ as: tag = 'span', text, widow }) => {
   return `<${tag}>${inner}</${tag}>`;
 };
 
-// components/ui/loading.js: the spinner (or a loader of that kind) that stands in until the content is ready.
+// The loading component: the spinner (or a loader of that kind) that stands in until the content is ready.
 const loading = ({ kind = 'spinner', className }) => {
   const look = kind === 'spinner' ? 'square circle spinner' : `loader-${kind}`;
   return el('div', [

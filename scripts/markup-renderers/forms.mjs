@@ -23,7 +23,7 @@ const icon = (name, { className, extra } = {}) => {
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${extra ?? ''}></i>`;
 };
 
-// The loading spinner a theme component shows until the theme loads on the page (components/ui/loading.js).
+// The loading spinner a theme component shows until the theme loads on the page (the loading component's spinner kind).
 const spinner = () => '<div data-component="loading" class="square circle spinner" role="status" aria-label="Loading"></div>';
 
 // Field (components/ui/field.js, removed by task 129): a label and its input, or a textarea. Ids are id-1, id-2… in order on the page.
