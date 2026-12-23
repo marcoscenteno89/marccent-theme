@@ -6,6 +6,7 @@ README (Versions → What a version promises).
 ## 1.0.0-rc.29
 
 ### Changed
+- The markup engine loads a component's setup JavaScript only when the page has its kind: `defineLazy(kind, load)` in core/enhance.js, used by core/components.js for the component modules (refs #1097, #1189). The main `dist/marccent.js` drops from 119,899 to 36,670 bytes; each setup loads in its own chunk.
 - The ticket variant (`variant="ticket"`, `.variant-ticket`, markup/variants.json) is on Card, Section and Alert: Section and Alert take the `variant` setting now, rendered by the markup renderers (T-030a, #396). Modal's ticket look is still open (T-030b, #397), so Modal is not listed here yet.
 
 ### Merged since 1.0.0-rc.28
