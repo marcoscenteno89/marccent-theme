@@ -89,20 +89,20 @@ const menu = (f) => {
 
 // --- Modal and Drawer (components/ui/modal.js, removed by task 129) ------------------------------------------------------------------------
 
-// Modal: a native dialog, closed (show false), in its default look or the ticket's.
+// Modal: a native dialog, closed (show false), in its default look or the ticket variant (markup/variants.json): the
+// dialog takes .variant-ticket, whose mask gives the stub, and its own background fills the stub.
 const modal = (f) => {
   const ticket = f.variant === 'ticket';
   const body = ticket
     ? '<div data-component="modal-panel" class="grid cols-1 gap-0">'
       + `<div class="header pad bg-gradient text-center"><h2 id="id-1" class="h4">${esc(f.title)}</h2></div>`
-      + '<div class="notch-bottom bg-gradient"></div><div class="notch-top bg"></div>'
       + `<div class="bg pad-x grid cols-1">${f.content}</div>`
       + `<div class="bg pad grid auto-cols cols-center gap-sm">${closeLabeled('gradient')}</div></div>`
     : '<div data-component="modal-panel" class="grid cols-1 gap-0 divide">'
       + `<div class="header pad"><h2 id="id-1" class="h5">${esc(f.title)}</h2>${closeIcon()}</div>`
       + `<div class="pad grid cols-1">${f.content}</div>`
       + `<div class="grid auto-cols cols-end items-center gap-sm pad">${closeLabeled()}</div></div>`;
-  const classes = cx('modal', ticket ? 'ticket' : 'bg-page border round shadow');
+  const classes = cx('modal', ticket ? 'bg variant-ticket' : 'bg-page border round shadow');
   return `<dialog data-component="modal" class="${classes}" aria-labelledby="id-1">${body}</dialog>`;
 };
 
