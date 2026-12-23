@@ -79,8 +79,9 @@ changed deliberately, here first.
    output are built or brought up to 1.0 once, instead of after every change.
 2. **The first item is completing the product line** (this document): its stages, shapes and checks. That isn't a
    new feature; it's what makes new features fit.
-3. **Anything new asked for goes to Wanted** (an issue labeled `after 1.0`, section 8), and Claude says so before
-   doing anything else.
+3. **Anything new asked for goes to Wanted** (an issue labeled `after 1.0`, section 8), and Claude says so. The
+   freeze sorts issues; it doesn't order or stop the agent queue, whose rules are all in agent-queue's
+   `docs/SERVICE.md` (Marcos, 2026-12-23).
 4. **Test tools are allowed** when they find bugs and are thrown away after (the kitchen-sink page,
    `wp/sites/wp/content/kitchen-sink.php`).
 5. **Only the core is worked on** (2026-11-13; was marccent.com and the wp site, 2026-11-09): the theme, the wp
@@ -327,8 +328,7 @@ keep no list: their `CLAUDE.md` names their label.
    issue the work happens in is a separate one, it's marked blocked by the theme issue (GitHub's relationships).
 5. **The board's columns are the issue's status:** After 1.0 → Open for 1.0 → In progress → Done, not released →
    Released. A new issue starts in Open for 1.0 (a bug or request) or After 1.0 (`after 1.0`, `idea`), and moves
-   from After 1.0 only when the freeze ends. It goes to In progress when work starts on it, and **In progress holds
-   at most 3** (Kanban's work-in-progress limit: finish before starting). A commit or PR that says `Closes #N` closes
+   from After 1.0 only when the freeze ends. It goes to In progress when work starts on it. A commit or PR that says `Closes #N` closes
    it into Done, not released; when a release is tagged, its issues move to Released.
 6. **A closed issue is the record.** The CHANGELOG names the issue (`#N`) for each change it ships; nothing is
    ticked or deleted by hand.
@@ -371,6 +371,10 @@ rule settles.
 
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
+
+- 2026-12-23: the agent queue's rules (Marcos, in the project chat, 2026-12-23: "okay can we overwrite those"): every
+  queue rule lives in agent-queue's `docs/SERVICE.md`. Only issue priority and "Blocked by" order queue work. The
+  freeze, the PRIORITY.md lanes, the queue inbox (QUEUE-INBOX.md) and the In progress limit of 3 no longer apply.
 
 - 2026-12-16: native HTML first for every component (Marcos, in the project thread, 2026-12-16: "take full advantage of what html and js have to offer"; "why use js manual validation when html has great validation"). He thinks the rule was lost. The search found no written general rule, only per-component rulings: Accordion as native details (2026-12-06), Rating's native radios and Field's native inputs (VANILLA-MIGRATION rule 3). The general rule is section 4, rule 13, and AGENTS.md. Marcos chose the rule as written and added (2026-12-16, typed on the decision card): "using html first and add in js if that is missing adds more functionality with less work", now in rule 13's first paragraph. Audits go one component at a time, Form first (task 178). The rule text needs Marcos's OK on a decision card before this PR merges.
 - 2026-12-16: DateTime stays the one component for every date and time (Marcos, in the project thread, 2026-12-16: "keep datetime, and use <time> to output the result"). It outputs a native `<time datetime="ISO">`; JavaScript adds the formats, the visitor's zone, relative time, ranges and single parts (`docs/specs/value-formatting.md`). Marcos ruled on the card (2026-12-16: "it is not an exception, this is a bug"): the missing single parts and the visitor zone are a bug in DateTime, so they are fixed as a bug, not held by the freeze and not a freeze exception. The vanilla port is task 165.

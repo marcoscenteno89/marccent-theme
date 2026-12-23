@@ -56,7 +56,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 
 ## Rules for every instance
 
-1. **Freeze.** Until marccent-theme 1.0 is released, only fix and finish what exists (`PRODUCT-LINE.md` section 3). A request for anything new is an issue labeled `after 1.0` and the project's label. Say it is frozen, then stop unless Marcos confirms it is finishing existing work.
+1. **The agent queue follows only [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md)** (Marcos, 2026-12-23). Only issue priority and "Blocked by" order queue work; there is no freeze, lane or board order for it. A request for anything new is still an issue labeled `after 1.0` and the project's label (`PRODUCT-LINE.md` section 3), not a refusal.
 2. **Issues** follow `PRODUCT-LINE.md` section 8: one issue per piece of work, in marccent-theme; a `project:` label; one kind label (`bug`, `feature`, `after 1.0`, `idea`); `ticket` for theme fixes that projects wait on. Bugs and features go to the 1.0 milestone.
 3. **Do only what was asked.** Anything else found becomes an issue and is named in the reply. It is not fixed in the same change.
 4. **No custom assets.** When marccent-theme cannot do something, open a `ticket` issue in marccent-theme. Never work around it with CSS, JS or a copied component.
@@ -80,7 +80,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Run the repo's checks before every push. In marccent-theme: `npm test` (it builds `dist/` first). Do not commit `dist/`: it is not in git, and CI builds it (`docs/RELEASES.md`, "Build output").
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
-- **New tickets go on the board at Todo.** Every issue Hub or a thread creates for a task is added to "Marccent queue" (project 2) with status Todo, the `code` label, and no assignee, so the queue can pick it up.
+- **New tickets go on the board at Todo.** Every issue Hub or a thread creates for a task is added to "Marccent queue" (project 2) with status Todo, the `code` label, and no assignee. The queue doesn't read the board: it takes every open issue that its guide allows.
 - **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.
 - **Claim the task.** To start a task, assign its issue to yourself (`gh issue edit <N> -R marcoscenteno89/marccent-theme --add-assignee marcoscenteno89`) and set it In Progress on the board. Do this before the first commit.
 - **The PR says `Closes #N`.** The PR body names the task's issue as `Closes #N`, so merging the PR closes it.
@@ -177,22 +177,15 @@ Hub merges PRs. Code never merges. Chrome never merges. Marcos decides open ques
 Hub merges a PR only when every item below is true on the PR's **current head commit**:
 
 1. CI is green on the head commit: every check run has completed with success.
-2. Hub has read the diff, and it matches the issue and these rules (the freeze; one goal per PR).
+2. Hub has read the diff, and it matches the issue and these rules (one goal per PR).
 3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, the browser check is a queue task, not a Chrome task and not a hand-pasted command. A queue agent runs it in the PR's worktree: build, `npm run cases`, then Playwright at 375, 768 and 1280, light and dark, with axe, console errors and screenshots. The agent records PASS or FAIL, the head SHA and the screenshots in the PR body. A Playwright PASS on the exact head commit satisfies this gate. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin), and Marcos runs those himself. Marcos approved this on 2026-12-11.
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
 
-### Queue PRs merge by rule (Marcos, 2026-12-20)
+### Queue PRs merge by rule
 
-Marcos chose "merge on green" for the agent queue's PRs (decision card, 2026-12-20, once master CI was green at `069edb5`). The queue's engine merges its own PR, without Hub, when all of these hold on the PR's current head commit (agent-queue `customers/marccent/policy.toml`, `merge_rule = "auto-on-green"`; the rule is in agent-queue `agentq/merge.py`):
-
-1. It is not a draft, and GitHub says it can be merged. Post-freeze PRs are drafts, so they never merge this way.
-2. CI is green: at least one check ran, and every check passed. A repo with no CI never counts as green, so its PRs wait for Hub or Marcos.
-3. If the queue ran a Playwright check for its issue, that check passed on the same head.
-4. It touches no protected path: `.github/`, secrets, `AGENTS.md`, `CLAUDE.md` or `docs/PRIORITY.md`. Those PRs follow the gate above.
-
-Every other PR (Code's, Hub's docs PRs, and queue PRs the engine does not merge) still goes through the merge gate above.
+The queue's engine merges its own PRs by the merge rule in [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md). Every other PR (Code's, Hub's docs PRs, and queue PRs the engine does not merge) still goes through the merge gate above.
 
 ### Duplicates in code: read the code first (Marcos, 2026-12-09)
 
@@ -220,20 +213,9 @@ When two PRs do the same job:
 3. If the newer PR has anything the original lacks (code, tests, cases, docs), write a task file in `docs/tasks/<repo>/` for the original PR, with explicit steps: the files, what to carry over, and the branch to start from. Do not copy the newer PR into the original by hand.
 4. If the comparison finds nothing, say so in one line in the close comment.
 
-### The queue never stops on work it can do (Marcos, 2026-12-09: "this is a fucking rule")
+### The agent queue
 
-The only reasons a queue stops are these:
-
-1. It needs something from Marcos.
-2. A different ticket blocks the work.
-
-When a ticket is blocked by another ticket, the queue moves to the blocking ticket and starts it. A ticket says which ticket blocks it, in its header line `Blocked by: #N` (or `Blocked by: none`). Never idle while a blocker is workable.
-
-When a ticket needs Marcos, it says so in its header line `Needs Marcos: <the exact question or action>` (or `Needs Marcos: none`). Marcos must see these on the queue page, so the runner writes each one as a row in the NEEDS-MARCOS list (ticket, exact ask, how to answer).
-
-The queue stops only when every remaining ticket is either needs-Marcos or blocked by one that is. Then the NEEDS-MARCOS list is the whole report.
-
-Every task file and every ticket carries both header lines. `docs/tasks/FIELDS-AUDIT.md` lists the open task files that do not yet have them.
+Every rule of the agent queue (what it takes, its order, questions, stops and alarms) is in [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md). This file holds none of them.
 
 ### Speed-ups (Marcos, 2026-12-08)
 
@@ -305,22 +287,6 @@ Chrome is the browser verifier for the cases-page checks of a PR, as well as for
 - **Cannot do:** resize the window to a given width, or emulate reduced motion. Those steps come from the Playwright e2e runs (3 widths, light and dark), and are marked "from the harness" in the report.
 - **A PASS counts only on its SHA.** If the head changes, the PASS is void until run again.
 - **Merge:** the gate still applies (AGENTS.md, "Merging"). Hub merges one PR per call, after CI is green and the PASS is on the head.
-
-## Idle agents: work on after-freeze issues (Marcos, 2026-12-03)
-
-When an agent slot is waiting or idle, it may take work from issues due after the freeze, under these rules:
-
-1. **In-freeze core work comes first.** Any eligible core task (a `bug`, `ticket` or freeze-scope issue in the 1.0 milestone, with no open PR on it) is always given to a slot before after-freeze work.
-2. **Only when no eligible core task remains.** After-freeze work is in marccent-theme (the core) only. Adapters, sites and kits wait for the release.
-3. **Any kind of work, lowest priority.** After-freeze work may be code, docs, a plan or a design. It is the lowest-priority lane: an agent takes it only when no in-freeze work is eligible (`docs/PRIORITY.md`, the `post-freeze` lane). Docs PRs follow the docs exception (this file, "The docs exception").
-4. **A PR for after-freeze work is a draft**, opened on a branch and labeled `after freeze`. It is never merged before the unfreeze (1.0 released). At the unfreeze, the branch is rebased on master, then the gate applies as usual.
-5. **Never downstream of open core.** An after-freeze item that depends on an open core task (PRODUCT-LINE.md section 4.4, core first) waits until that task is merged.
-6. **Roadblock: save and move.** If an agent hits a roadblock, it saves its work (a commit and push to its branch, or a note on the issue) and moves to another task. It does not stall. This is the same rule as "never stall" (#292, #317).
-7. **Unfreeze task opens: save and go back.** When an in-freeze task opens up, the agent saves its post-freeze work the same way (rule 6), and goes back to the in-freeze task.
-8. **Same guard rails as any agent.** One agent per worktree and per PR; never merge; never force-push; no model name in a commit or PR; a PR says what it closes, or that it does not close anything.
-9. **Hub's hourly report** names idle slots and the next after-freeze candidate, under the rules above.
-
-The `after freeze` label is created in marccent-theme before the first draft PR uses it. It is a label only: it does not change the 1.0 milestone or the `after 1.0` label, which still marks an issue as after the release.
 
 ## Open questions for Marcos (not settled by these rules)
 
