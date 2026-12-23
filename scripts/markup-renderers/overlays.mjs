@@ -46,7 +46,7 @@ const menuLink = (item, iconOnly, className) => {
   let text = '';
   if (!iconOnly) {
     text = item.description
-      ? `<span class="menu-link-text"><span>${esc(item.name)}</span><small class="opacity-75">${esc(item.description)}</small></span>`
+      ? `<span class="menu-link-text d-grid"><span>${esc(item.name)}</span><small class="opacity-75">${esc(item.description)}</small></span>`
       : `<span class="text-truncate">${esc(item.name)}</span>`;
   }
   return `<a data-component="menu-link"${attr('href', item.href)} class="${esc(cx('menu-link', className, item.className))}"`
@@ -55,7 +55,7 @@ const menuLink = (item, iconOnly, className) => {
 
 // A dropdown (a <details>); sub: it sits in another dropdown's panel. Its children render the same way.
 const menuDropdown = (item, { sub = false, className, panelClassName, linkClassName }) => {
-  const classes = cx('menu-dropdown', sub && 'menu-sub', item.columns > 1 && 'menu-mega', className, item.className);
+  const classes = cx('menu-dropdown position-relative', sub && 'menu-sub', item.columns > 1 && 'menu-mega', className, item.className);
   const iconHtml = item.icon ? `<i class="${esc(item.icon)}" aria-hidden="true"></i>` : '';
   const style = item.columns > 1 ? ` style="--cols:${item.columns}"` : '';
   const children = item.children.map((child) => child.children
@@ -124,7 +124,7 @@ const sidebar = (f) => {
   const brand = f.brand ? `<a href="${esc(f.brand.href)}">${esc(f.brand.name)}</a>` : '';
   const collapse = '<button type="button" class="btn" data-component="button" aria-label="Collapse sidebar" aria-expanded="true" data-collapse="true">'
     + `${icon('angles-left', { className: 'btn-icon' })}</button>`;
-  const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical' });
+  const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical content-start' });
   return `<aside data-component="sidebar" aria-label="${esc(label)}" class="sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end">`
     + `<div class="header">${brand}${collapse}</div>${nav}</aside>`;
 };
