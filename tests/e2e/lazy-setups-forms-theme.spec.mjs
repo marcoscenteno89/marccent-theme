@@ -1,8 +1,9 @@
 // The lazy setups of the forms, maps and theme kinds on the cases page (issue #1193, part of #1097), at 375, 768 and 1280
 // (the three projects in playwright.config.mjs). Each kind does its basic step and asserts the state it reaches. Any
 // console error or uncaught page error fails the test. A screenshot of each checked state goes to test-results/shots/.
-// The page is `npm run cases` (port 4321 by default; set CASES_URL to use another port). The test first checks the page
-// was built from this checkout's HEAD, so it never passes against another checkout's server.
+// The page is the `npm run cases` server that playwright.config.mjs starts for this checkout (baseURL, on a free port),
+// so a server another checkout runs on 4321 is never used. The test first checks the page was built from this
+// checkout's HEAD, so it never passes against another checkout's server.
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -10,7 +11,6 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const CASES = process.env.CASES_URL ?? 'http://localhost:4321/';
 const SHOTS = join(ROOT, 'test-results', 'shots');
 const WIDTHS = [ 375, 768, 1280 ];
 const head = execFileSync('git', [ 'rev-parse', '--short', 'HEAD' ], { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -24,7 +24,7 @@ const open = async (page) => {
   const errors = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
-  await page.goto(CASES);
+  await page.goto('/');
   await expect(page.getByText(/Built from commit/)).toContainText(`Built from commit ${head}.`);
   return errors;
 };
