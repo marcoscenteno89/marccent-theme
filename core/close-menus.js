@@ -18,8 +18,7 @@ const hoverDropdown = (target, root) => {
  * closeMenus: the Menu's dropdowns are <details>, which the browser opens and closes on their own; this closes the
  * ones inside el the way a site menu should. A click outside an open one: that one (so opening another dropdown, or
  * a sibling submenu, closes the first; its own submenus count as inside). Escape: all of them, then onEscape (e.g.
- * to close a panel the site opened as well). Returns a function that stops. React: useCloseMenus (lib/close-menus.js),
- * which also closes them all after navigating.
+ * to close a panel the site opened as well). Returns a function that stops.
  *
  * click, not pointerdown: on a phone an open dropdown pushes the menu down, and closing it on press would move the
  * next summary out from under the finger before the click lands.
