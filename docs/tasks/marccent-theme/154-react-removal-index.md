@@ -3,7 +3,7 @@ Status: open (index only, no code)
 Repo: marccent-theme
 Issue: #221
 
-This index says which task removes each React file that had no task, so nothing is left without an owner before 1.0.
+This index says which task removes each React file that had no task, so nothing is left without an owner.
 
 | Component | React file | Removed by |
 |---|---|---|

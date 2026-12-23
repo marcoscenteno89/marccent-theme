@@ -1,4 +1,4 @@
-# Todo: marccent-blocks, the Blur and Goo renames (parked until core 1.0)
+# Todo: marccent-blocks, the Blur and Goo renames (parked until the core work is done)
 Set 2026-12-14, Marcos: core first, Blocks later. Read with docs/todo/marccent-blocks.md (PR #950), which has the pin bump and the Scenery and Stat card items.
 Status: parked. Start only after tasks 155, 156 and 157 (marccent-theme) are on master and the pin contains them.
 

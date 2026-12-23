@@ -1,6 +1,6 @@
 # Role: SEO
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Use this to plan and check work.
+Status: guideline (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Use this to plan and check work.
 
 Purpose: make each page findable by search engines for the topic it is about, without tricks, and keep it that way after launch or a remake.
 
@@ -148,7 +148,7 @@ Sources: Yoast's help pages, and Rank Math's knowledge base (links in each row).
 | XML sitemaps | Settings > Site features: "XML sitemaps" toggle; `/sitemap_index.xml`; 1,000 URLs per sitemap; noindex pages left out ([Yoast](https://yoast.com/features/xml-sitemaps/)) | `/sitemap_index.xml` and `local-sitemap.xml`; Google's limit is 50,000 URLs per sitemap; Rank Math recommends 200 links per sitemap ([Rank Math](https://rankmath.com/kb/configure-sitemaps/)). Enabled by default and noindex exclusion not stated on the page read | A generated sitemap of canonical, indexable URLs | wp (Rank Math, or core as a fallback), html and django each their own | yes | (none; check first) |
 | Breadcrumbs | Settings > Advanced > Breadcrumbs ([Yoast](https://yoast.com/help/yoast-seo-settings-breadcrumbs/)) | General Settings > Breadcrumbs, off by default, no PRO tag ([Rank Math](https://rankmath.com/kb/general-settings/)) | A breadcrumb trail from the page's parents | wp (needs theme support), others their own | yes | (none yet) |
 | Schema | Settings > Advanced > Schema: "Enable Schema Framework" ([Yoast](https://yoast.com/help/yoast-seo-settings-schema/)) | Schema module; its Blocks settings need it enabled. Free or Pro not stated on the page read ([Rank Math](https://rankmath.com/kb/general-settings/)) | JSON-LD from each field group's schema (marccent-content `inc/schema.php`, #84) | content | the framework: WP only | #84 (existing) |
-| Social and Open Graph | Social media appearance (Premium per the Yoast templates page) | Social Meta section in Titles & Meta; not read in detail | `og:` fields per page | blocks, content (SITE-BUILD.md section 7 lists it as after 1.0) | the controls: WP only | #75 (existing) |
+| Social and Open Graph | Social media appearance (Premium per the Yoast templates page) | Social Meta section in Titles & Meta; not read in detail | `og:` fields per page | blocks, content (SITE-BUILD.md section 7 lists it) | the controls: WP only | #75 (existing) |
 | Redirects | No redirect manager found on Yoast's pages | Redirections module: 301, 302, 307; match types Exact, Contains, Start With, End With, Regex; 410 and 451 maintenance codes. Free: add, status, 404 monitor. **Bulk CSV import is PRO** ([Rank Math](https://rankmath.com/kb/setting-up-redirections/)) | A redirect list: old address, new address, status 301 | wp, and Site DevOps for every output | the list format is ours; the wp side is WP only | #250 |
 | robots.txt | Tools > File Editor > "Create robots.txt file". Yoast writes `User-agent: *`, an empty `Disallow:`, and a `Sitemap:` line ([Yoast](https://yoast.com/help/how-to-edit-robots-txt-through-yoast-seo/)) | General Settings > Edit Robots.txt. Free users get the default settings; PRO has a fuller editor ([Rank Math](https://rankmath.com/kb/general-settings/)) | A robots.txt from the site's settings: allow the site, link the sitemap | wp, and each output its own file | yes | (check first) |
 | Special pages (404, search) | Advanced > Special pages ([Yoast](https://yoast.com/help/yoast-seo-settings-special-pages/)) | 404 Monitor, in the Redirections module | A real 404 page and a search results template (SITE-BUILD.md section 9) | all | no | (existing in SITE-BUILD.md section 9) |
@@ -168,11 +168,11 @@ Each row is a need. Before relying on one, check it in the code or the `npm run 
 |---|---|---|
 | Title and meta description per page, set from the fields | To confirm | marccent-content (fields), marccent-wp (output) |
 | Structured data from the fields, checked with the Rich Results Test | Tracked (#84) | marccent-content |
-| Social image per page | Tracked (#75, after 1.0) | marccent-content, marccent-wp |
+| Social image per page | Tracked (#75) | marccent-content, marccent-wp |
 | Canonical tag and `noindex` as a field per page | To confirm | marccent-content |
 | `sitemap.xml` and `robots.txt` generated from the site | To confirm; if the adapter does not, a ticket | marccent-wp |
 | Redirect manager (301 rules from a list) | Not tracked | marccent-wp (idea) |
-| `hreflang` as a field per page | Not tracked | marccent-content (after 1.0 unless a site needs it now) |
+| `hreflang` as a field per page | Not tracked | marccent-content |
 | Heading check (one h1, order) in the theme's checks | Not tracked | marccent-theme (idea) |
 
 The table is a snapshot from 2026-11-30. When an issue closes, update its row here.

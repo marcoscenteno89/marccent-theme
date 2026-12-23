@@ -1,6 +1,6 @@
 # Role: Content writer
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Use this to plan and check work; do not build a site from it until the freeze ends.
+Status: guideline (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Use this to plan and check work; do not build a site from it unless Marcos asks.
 
 **In short:** the content writer turns the offer and the SEO topic of each page into the words a visitor reads, the alt text, the form texts and the case studies, and hands them over as one content sheet per site. The writer never invents a fact, a number, a client or a review.
 
@@ -343,7 +343,7 @@ A change to copy after the hand-off goes back through the sheet first. The devel
 
 ## 16. Open points for Marcos
 
-1. **Who types the content into wp-admin.** Options: (a) the developer enters every value from the sheet (recommended: one person sees every value once, and the sheet is the record); (b) the writer enters the values with its own login, which adds a role to the site's users and a step to the freeze check. Give to: Marcos. Decision needed before the first site.
+1. **Who types the content into wp-admin.** Options: (a) the developer enters every value from the sheet (recommended: one person sees every value once, and the sheet is the record); (b) the writer enters the values with its own login, which adds a role to the site's users and a step to the feature check. Give to: Marcos. Decision needed before the first site.
 2. **Readability and sentence targets (section 3, section 5 item 3, section 13).** The 15-word average, the 25-word limit and the 125-character alt limit are proposals of this team (our check). They need Marcos's OK before a test enforces them.
 3. **Spanish version.** Section 17 describes the process. Its timing and whether a site is bilingual from launch is Marcos's decision (the business plan holds it). Give to: Marcos.
 4. **Legal text.** Privacy and terms are written from the client's practice and checked by the client's own adviser. Marcos decides whether the business checks this itself. Give to: Marcos.
@@ -361,7 +361,7 @@ The process, once a site is bilingual:
 ## 18. What this role does not do
 
 - It does not choose the topic of a page (SEO), the look (designer), the build or the entry into WordPress (developer, with the decision in section 16), the tests (QA), or the server (devops).
-- It does not write code, CSS, or a copied component. A copy that needs a new block or a setting is a `ticket` or `after 1.0` issue in marccent-theme, never a workaround in the text.
+- It does not write code, CSS, or a copied component. A copy that needs a new block or a setting is a `ticket` or `feature` issue in marccent-theme, never a workaround in the text.
 - It does not publish. Publishing a page is the developer's step after QA.
 
 ## Tools

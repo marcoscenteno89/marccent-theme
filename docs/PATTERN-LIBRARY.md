@@ -32,7 +32,7 @@ marccent-theme LICENSE (ISC). Marketplace facts from web search, listed under "M
 4. **Kits already carry patterns in WordPress's format.** docs/KITS.md defines a kit file: `parts.patterns`, each with
    `title`, `categories`, `description`, `keywords` and block markup `content`. A site imports it today through Tools →
    Marccent export.
-5. **Converter** (theme markup → WordPress block markup) is **after 1.0 (TICKETS.md T-037)**: "Patterns in a repository of
+5. **Converter** (theme markup → WordPress block markup) is **not built yet (TICKETS.md T-037)**: "Patterns in a repository of
    their own, written once as HTML".
 6. **The site template** (docs/site-template/: BUILD.md, README.md, content-rules.md) already describes a starter site. Part of
    the template-for-sale idea exists there; read it before task 7 below.
@@ -43,7 +43,7 @@ marccent-theme LICENSE (ISC). Marketplace facts from web search, listed under "M
   registers no pattern at all** (no `register_block_pattern` in its `inc/` or main file). A site with the Marccent plugins
   and another theme sees no Marccent patterns. This contradicts "visible when the Marccent tools are installed".
 - **Build order.** PATTERNS.md says "written once as HTML", but the WordPress side is written the other way (a JavaScript
-  list, then serialized). HTML-first for WordPress means building the converter, which is after 1.0 (T-037).
+  list, then serialized). HTML-first for WordPress means building the converter, which is not built yet (T-037).
 - **Non-WordPress sales need a neutral source, and today there is none for anything but HTML.** The only neutral form is the
   theme's markup (markup/reference.json, data-component markup). The WordPress list is WordPress-shaped, so it can't be the
   source for other platforms. This is a contradiction with the wish to sell elsewhere, not just a gap: option C below fails
@@ -51,15 +51,13 @@ marccent-theme LICENSE (ISC). Marketplace facts from web search, listed under "M
 - **"Many variations of components" versus the rules.** Rules order (PRODUCT-LINE 4.5): behavior makes a component; markup a
   layout of other things can't write makes a component; a new shape or frame makes a variant (T-030, `markup/variants.json`,
   one today: `ticket`); an arrangement with nothing new is a pattern. A variation that rearranges existing classes is a
-  pattern. One that needs a new shape is a variant, a theme change, frozen.
+  pattern. One that needs a new shape is a variant, a theme change (its own issue).
 - **Selling needs a stylesheet, and rule 4.1 bans one.** PRODUCT-LINE 4.1 bans `site.css` and any custom CSS. A template for
   sale is styled by the theme's `dist/` CSS plus tokens generated from the template's settings (4.3: "the theme's tokens set
   in its own settings"). That works only if the template never needs a hand-written stylesheet. Marcos must confirm this
   reading (decision 4).
-- **The freeze.** Finishing the 18 listed patterns and the 10 WordPress ones is "finishing what exists" (3.1). New patterns,
-  a new repository for them, a packaging step for sale, and any new platform output are new work: `after 1.0` (3.3). The
-  html output is part of 1.0 (3.1 names it as a core output), so the HTML source and its static build are in scope; a
-  sellable bundle as a product is after 1.0.
+- **Scope.** Finishing the 18 listed patterns and the 10 WordPress ones comes first. New patterns, a new repository for
+  them, a packaging step for sale and any new platform output are new work, each its own issue with a priority.
 
 ## Options (compared on: one source, the outputs it needs, cost per platform)
 
@@ -89,8 +87,8 @@ HTML from it.
 1. **Now (in scope):** finish the 18 existing entries as HTML in marccent-patterns. Move WordPress registration into
    marccent-blocks (`register_block_pattern()`), so the patterns show with the plugins. Make the static HTML build (the
    bundle's `dist/` and pages) the first sellable output, since HTML needs no converter.
-2. **After 1.0:** the WordPress converter (T-037), then new layouts and variations, then the template bundle as a product.
-3. **After 1.0 and only with a chosen marketplace:** Shopify, Webflow or Framer converters, one at a time, each its own
+2. **Then:** the WordPress converter (T-037), then new layouts and variations, then the template bundle as a product.
+3. **Only with a chosen marketplace:** Shopify, Webflow or Framer converters, one at a time, each its own
    task, when sales justify the work.
 
 Reasons: it is what PATTERNS.md and KITS.md already say; it is the only option where one neutral source serves every output,
@@ -132,7 +130,7 @@ One zip per template, built by a script from the HTML source (no hand-made files
   providers are not researched here.
 
 Realistic first targets, in my reading: the HTML bundle (own store and ThemeForest's HTML category, both need no converter),
-then WordPress (already planned). Webflow, Shopify and Framer each need their own converter and are after 1.0.
+then WordPress (already planned). Webflow, Shopify and Framer each need their own converter and are not built yet.
 
 ## Folder layout (marccent-patterns, option A)
 
@@ -177,8 +175,8 @@ useless, and each must pass the checks. A generator may fill a variation's HTML 
 ## Extending to the other outputs
 
 - **html / static:** the HTML source is the output (marccent-html and marccent/next use it with no converter; markup/outputs.json).
-- **django:** frozen (markup/outputs.json, `frozen`); its patterns output is null. Nothing until django unfreezes.
-- **Shopify, Webflow, Framer:** new outputs, each a new entry in markup/outputs.json and a converter. After 1.0 and per
+- **django:** inactive (markup/outputs.json, `inactive`); its patterns output is null. Nothing until Marcos asks.
+- **Shopify, Webflow, Framer:** new outputs, each a new entry in markup/outputs.json and a converter. Per
   marketplace decision.
 
 ## Testing
@@ -193,7 +191,7 @@ useless, and each must pass the checks. A generator may fill a variation's HTML 
 
 ## Task breakdown (drafts for the agent queue; not opened)
 
-Ordered core first. **Now** means in scope under the freeze; **after 1.0** waits for the freeze to end.
+Ordered core first. **Now** is what comes first; **later** follows it.
 
 1. **Patterns: write the 18 listed patterns as HTML** in marccent-patterns, one per file, meta.json filled, `npm run patterns`
    green. **Now.** Input: PATTERNS.md's Parts line for each entry.
@@ -203,15 +201,15 @@ Ordered core first. **Now** means in scope under the freeze; **after 1.0** waits
 3. **License audit for resale:** list every package and font/icon/image in `dist/` and the templates, with its license, in a
    doc file in marccent-theme (`docs/RESALE-LICENSES.md`, a docs PR). **Now** (a read-only check). Blocks task 6 and any sale.
 4. **Patterns: named variations** (`variations.json`, first two: card/ticket, button/outline). **Now** only if it uses existing
-   variants; a new variant is after 1.0.
+   variants; a new variant is its own issue.
 5. **Static HTML build** of the patterns and a sample page, with `dist/` from marccent-theme and no hand CSS (rule 4.1).
-   **After 1.0** (the bundle is new product work). The html output's pages stay in 1.0 as they are.
+   **Later** (the bundle is new product work). The html output's pages stay as they are.
 6. **Template bundle script** `scripts/bundle.mjs`: template folder to zip with the layout in "How a template is packaged".
-   **After 1.0.**
-7. **First template for sale** (content, settings, the zip, LICENSE.md, a chosen marketplace or direct shop). **After 1.0**, and
+   **Later.**
+7. **First template for sale** (content, settings, the zip, LICENSE.md, a chosen marketplace or direct shop). **Later**, and
    only after task 3 passes and decision 1 is made.
-8. **WordPress converter HTML → block markup** (T-037). **After 1.0.**
-9. **Shopify, Webflow or Framer converter** (one issue each, only if decision 2 picks it). **After 1.0.**
+8. **WordPress converter HTML → block markup** (T-037). **Later.**
+9. **Shopify, Webflow or Framer converter** (one issue each, only if decision 2 picks it). **Later.**
 10. **WordPress pattern import check**: confirm the JSON shape on wp.localhost and write it in this doc. **Now** (docs).
 
 Each task becomes a GitHub issue in marccent-theme labeled `project: <repo>` and a kind label, per PRODUCT-LINE 8, only after
@@ -223,7 +221,7 @@ Marcos approves this doc.
 - Selling a template needs a stylesheet, and rule 4.1 bans hand CSS. The reading that allows it (generated tokens only) is
   Marcos's call.
 - Visibility: the plugin should provide the patterns; the theme provides them today.
-- "Variations of components" is partly a pattern and partly a variant (a theme change, frozen).
+- "Variations of components" is partly a pattern and partly a variant (a theme change).
 - Kits (WordPress only, KITS.md) and templates for sale (every platform) overlap. A kit is a WordPress export; a template is
   a bundle. Decision 5.
 
@@ -234,8 +232,8 @@ Marcos approves this doc.
    needs no converter. **Give to: Marcos.**
 2. **When to build marketplace converters.** Options: (a) only after a sale is proven, one platform at a time (recommended).
    (b) build all now. **Give to: Marcos.**
-3. **Library timing.** Options: (a) finish the 18 patterns and the plugin registration now; everything else after 1.0
-   (recommended, PRODUCT-LINE 3.1 and 3.3). (b) all after 1.0. **Give to: Marcos.**
+3. **Library timing.** Options: (a) finish the 18 patterns and the plugin registration now; everything else later
+   (recommended, PRODUCT-LINE 3.1 and 3.3). (b) all of it later. **Give to: Marcos.**
 4. **Stylesheet for templates.** Options: (a) the look comes only from theme `dist/` and generated tokens (recommended; keeps
    rule 4.1 as written). (b) a template may carry its own CSS (breaks rule 4.1; needs a rule change, which Marcos approves
    under the merge gate). **Give to: Marcos.**

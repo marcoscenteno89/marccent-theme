@@ -42,7 +42,7 @@ A file that mixes both is **split**: the public part stays, the internal part mo
 |---|---|---|
 | AGENTS.md | **move** | Rules for Hub, Code and Chrome. Internal. |
 | WORKING.md | **move** | How Claude works in every project. Internal. Imported by seven `CLAUDE.md` files (section 4). |
-| PRODUCT-LINE.md | **split** (D5) | Its component and settings rules describe the theme and could be public. Its stages, freeze, issue rules, decisions and "how Claude works" are internal. |
+| PRODUCT-LINE.md | **split** (D5) | Its component and settings rules describe the theme and could be public. Its stages, issue rules, decisions and "how Claude works" are internal. |
 | TESTING.md | **split** (D5) | The commands and the widths are public (a contributor runs them). The Chrome, wp-env and agent steps are internal. |
 | RELEASES.md | **split** (D5) | The versions and tags a user pins are public. "Marcos cuts the tag", hub merges and the hotfix flow are internal. |
 | PATTERNS.md | **keep, public** | What a pattern is, with its parts. Users of the patterns read it. Remove any internal decision notes first. |
@@ -52,9 +52,7 @@ A file that mixes both is **split**: the public part stays, the internal part mo
 | PATTERN-LIBRARY.md | **UNCLEAR (D6)** | An options memo for selling templates outside WordPress. A business decision. Internal. |
 | VANILLA-MIGRATION.md, VANILLA-HANDOUTS.md | **move** | The migration order and the handouts for tasks. Internal. |
 | TICKETS.md | **move** | Old ticket IDs mapped to issues. Internal. |
-| PRIORITY.md | **move** | Was the order of work; the agent queue no longer reads it (only issue priority and "Blocked by" order queue work). Internal. |
 | PARALLEL.md | **move** | Agent worktrees and ports. Internal. |
-| GOALS.md | **move** | The 1.0 goals and their tasks. Internal. |
 | ISSUE-TEMPLATE.md | **move** | The template for the company's issues. Internal. (A public contributor template can be added later.) |
 | SITE-BUILD.md | **move** | Building a client site. Company. |
 | SITES.md | **move** | Every site and its stage, its hosts. Company. The stage rule in PRODUCT-LINE stays. |
@@ -73,7 +71,6 @@ A file that mixes both is **split**: the public part stays, the internal part mo
 | `devops/` | 4 | **move** | Servers, DNS, backups, hosting. Company. |
 | `site-template/` | 3 | **move** | Client site rules. Company. |
 | `plans/` | 3 | **move** | Hosting options, the agent queue plan, the site launch stub. Company. |
-| `proposals/` | 1 | **move** | 1.0 exit criteria. Internal. |
 | `todo/` | 8 | **move** | Work lists. Internal. Also holds the wishlist (section 5). |
 | `triage/` | 1 | **move** | Triage of open PRs and issues. Internal. |
 | `audits/` | 2 | **move** | Audits of the cases page and of task status. Internal. |
@@ -96,7 +93,7 @@ These are new public files. Writing them is a separate task, not part of this pl
 
 | File | Public part (stays) | Internal part (moves to `marccent-company`) |
 |---|---|---|
-| PRODUCT-LINE.md | Component and settings rules (sections 4 and 5), the components' shapes. | Stages, freeze, issues, decisions, "How Claude works" (sections 2, 3, 8, 9). |
+| PRODUCT-LINE.md | Component and settings rules (sections 4 and 5), the components' shapes. | Stages, issues, decisions, "How Claude works" (sections 2, 3, 8, 9). |
 | TESTING.md | Commands and the three widths; what a contributor runs. | Chrome steps, wp-env, agent checks. |
 | RELEASES.md | Versions, tags, what a user pins, `dist/` assets. | Who cuts tags, hub merges, hotfix flow. |
 | adapters/html.md, wordpress.md | How to install and use. | Open decisions and the company's choices of host. |
@@ -215,8 +212,8 @@ Still open: none of D1 to D8. Timing: Marcos wants the move before going public.
 
 There is no wishlist file on `master`. The closest things are:
 
-- `docs/todo/after-1-0-*.md` (four files): items due after 1.0 (loading styles, ring reuse, shape children, utilities). Not a list of components.
-- GitHub issues labeled `after 1.0` or `idea` in marccent-theme (PRODUCT-LINE section 8): the wanted stage. Those are issues, not a file.
+- `docs/todo/` (four files): work items (loading styles, ring reuse, shape children, utilities). Not a list of components.
+- GitHub issues labeled `feature` or `idea` in marccent-theme (PRODUCT-LINE section 8): the wanted stage. Those are issues, not a file.
 
 Proposed: one file, `marccent-company/docs/todo/wishlist.md`, with a table "component or utility, what it does, why maybe, status: maybe / no plan". It is internal. It is not in the theme, so the public repo never lists an unplanned component. Writing it is a separate task after Marcos's OK (D7).
 

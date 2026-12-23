@@ -1,6 +1,6 @@
-# After 1.0: more loading styles, chosen by one setting
+# More loading styles, chosen by one setting
 
-Status: not started. The work waits until the freeze ends (1.0.0 released, PRODUCT-LINE.md section 3). Issue #526 (marccent-theme, labels `after 1.0` and `project: marccent-theme`) tracks it. Written by Hub on 2026-12-06 from Marcos's request: "we need more loading options, same component with a drop down or something."
+Status: not started. Normal priority. Issue #526 (marccent-theme, label `project: marccent-theme`) tracks it. Written by Hub on 2026-12-06 from Marcos's request: "we need more loading options, same component with a drop down or something."
 
 Marcos's idea, in plain words: no new components. The one `Loading` component offers more looks, and a single setting picks the look (a dropdown in the settings and the editor).
 
@@ -57,12 +57,12 @@ Recommended new variant: `skeleton` only. Keep the set small. Each new kind need
 
 1. **Which new variants.** Recommended: `skeleton` only. Other options: none, or `skeleton` plus `progress` as a separate component (decision 3).
 2. **The default.** Recommended: keep `spinner`. Changing it changes every site that does not set `kind`.
-3. **`progress`.** Recommended: no. It needs a value, so it is a different component (a Progress bar), and a new public component needs its own tests. Options: (a) leave it out; (b) its own `after 1.0` issue; (c) use StatCard's `fill` (already a 0 to 100 ring) and nothing new.
-4. **The 7 missing cases.** These finish an existing feature, so they can go in before 1.0 as a `bug`/`feature` issue instead of waiting. Recommended: before 1.0, since the freeze allows finishing what exists (PRODUCT-LINE.md section 3). Marcos decides; Hub then moves the cases out of this todo.
+3. **`progress`.** Recommended: no. It needs a value, so it is a different component (a Progress bar), and a new public component needs its own tests. Options: (a) leave it out; (b) its own issue; (c) use StatCard's `fill` (already a 0 to 100 ring) and nothing new.
+4. **The 7 missing cases.** These finish an existing feature, so they can go in first as a `bug`/`feature` issue. Marcos decides; Hub then moves the cases out of this todo.
 
 ## Order
 
-1. Freeze ends (1.0.0 released). Or, if Marcos decides (decision 4), the 7 cases go in earlier as a `feature`.
+1. The 7 missing cases, if Marcos decides so (decision 4).
 2. Add `skeleton` (CSS, keyframe, reduced-motion entry, `choices`, JSDoc, one case).
 3. Run `npm test` (conformance included). Chrome checks `/#loading` on the head commit. Merge gate as in AGENTS.md.
 4. Adapters (Marccent Blocks, then the others) only after the theme release (PRODUCT-LINE.md section 4.4). Marccent Blocks picks the new choice up from `settings.json` through its pin.
@@ -72,4 +72,3 @@ Recommended new variant: `skeleton` only. Keep the set small. Each new kind need
 - Do not add a second dropdown, a new component, or new JavaScript for these looks.
 - Do not stop a loader under reduced motion. Slow it, as the others do.
 - Do not add `progress` to Loading.
-- Do not start before the freeze ends, unless decision 4 says so.
