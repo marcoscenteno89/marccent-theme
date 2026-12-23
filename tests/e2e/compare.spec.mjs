@@ -5,6 +5,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkComponent } from "./support/check-component.mjs";
 
+// Each check loads the whole cases page (every component, fonts and the map stub) and runs axe on one case, which takes
+// about a minute here; the default 30 s test timeout fails it before its assertions run. The timeout only covers this
+// file; the assertions themselves are unchanged.
+test.setTimeout(180_000);
+
 checkComponent("compare");
 
 // The range input moves the divide: --pos on the component's root follows it (core/compare.js, registered in
@@ -33,13 +38,14 @@ for (const scheme of [ 'light', 'dark' ]) {
       const pos = () => root.evaluate((el) => el.style.getPropertyValue('--pos'));
 
       // The case starts at 50 (markup/cases.json, "start").
-      await expect.poll(pos).toBe('50%');
+      // The component's code loads on demand (defineLazy), so the first value can come a few seconds after the page.
+      await expect.poll(pos, { timeout: 30_000 }).toBe('50%');
 
       await range.fill('80');
-      await expect.poll(pos, `--pos after range 80 at ${width}, ${scheme}`).toBe('80%');
+      await expect.poll(pos, { timeout: 30_000, message: `--pos after range 80 at ${width}, ${scheme}` }).toBe('80%');
 
       await range.fill('20');
-      await expect.poll(pos, `--pos after range 20 at ${width}, ${scheme}`).toBe('20%');
+      await expect.poll(pos, { timeout: 30_000, message: `--pos after range 20 at ${width}, ${scheme}` }).toBe('20%');
 
       await root.screenshot({ path: join(SHOTS, `compare-divide-${width}-${scheme}.png`) });
       expect(errors, errors.join('\n')).toEqual([]);
