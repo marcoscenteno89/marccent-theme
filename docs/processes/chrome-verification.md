@@ -50,7 +50,7 @@ Chrome reports to Marcos only; Marcos relays.
 
 - **Cases server on the exact head.** The PASS counts only on its SHA. Any new commit (a merge of master, a fix) voids it. This is the largest single wait. Heads changed between task write and run (see [OPTIMIZATION.md](OPTIMIZATION.md) item 3).
 - **One PR at a time.** The server serves one head. Two runs on one machine clash on ports 4173 and 4321 (`docs/PARALLEL.md` section 2).
-- **Blocked by another task.** Example: task 008 is blocked by task 037 (cases page spinners, issue #586). Task 014 is blocked by task 047 (the graph draws no line on the head).
+- **Blocked by another task.** Example: task 008 is blocked by task 037 (cases page spinners, issue #586). Task 014 is blocked by task 047 (the AnimPlayer setup on the PR's head; task 047 was dropped with Graph, so this example is history).
 - **Marcos's time.** Chrome runs only when Marcos is at the machine.
 - **Timing checks** (animation speed, reduced motion, resize) come from Playwright. Chrome reports those steps as not run.
 

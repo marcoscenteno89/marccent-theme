@@ -1,6 +1,6 @@
 # Role: Developer
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3), so use this to plan and check work; do not start a site build until the freeze ends, unless Marcos asks for it.
+Status: guideline (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3), so use this to plan and check work; do not start a site build unless Marcos asks for it.
 
 Purpose: build a new site, or rebuild an old one, from the theme and its adapters, with no custom code for anything the theme can do.
 
@@ -22,10 +22,10 @@ If any input is missing, the Developer asks for it. The Developer does not inven
 
 Do the steps in this order. Record the result of each step in the site's row in [SITES.md](../SITES.md).
 
-**Step 1. Check the freeze.**
+**Step 1. Check the features.**
 1. List every component, setting and block the brief needs.
 2. Open `npm run cases` in marccent-theme and find each one. Record the name of the case that shows it.
-3. For each one that does not exist: do not build it. Open a GitHub issue in marccent-theme labeled `after 1.0` and the `project:` label of the repo it belongs to. Name it in the reply. Continue with the rest.
+3. For each one that does not exist: do not build it. Open a GitHub issue in marccent-theme labeled `feature` and the `project:` label of the repo it belongs to. Name it in the reply. Continue with the rest.
 4. If the theme has it but it does not work in the output (for example, the wp adapter lacks it): open a `ticket` issue in marccent-theme, labeled with the project that needs it. Add a "Waiting on this" line in the ticket. Do not work around it (PRODUCT-LINE.md section 4, rule 2).
 
 **Step 2. Choose the output and the adapter.**
@@ -74,7 +74,7 @@ is re-tested by QA, not by the Developer alone.
 Copy this into the site's notes and tick each line with a date.
 
 - [ ] Brief has every page, the output and the launch date
-- [ ] Every needed component exists in `npm run cases`; the missing ones have `after 1.0` issues
+- [ ] Every needed component exists in `npm run cases`; the missing ones have `feature` issues
 - [ ] Every missing adapter feature has a `ticket` issue with a "Waiting on this" line
 - [ ] SITES.md row added and set to `building`
 - [ ] (Remake) URL map complete: every old URL has a new URL or a 301

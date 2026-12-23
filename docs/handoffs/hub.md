@@ -56,7 +56,7 @@ You are in charge of every change's downstream effect. You make none of the chan
 2. In marccent-theme run `npm run affected`. It lists the projects that use those parts. If it cannot run, read `uses` and `via` in `docs/projects.json` and say so.
 3. Run `npm run status`. It shows each project's pin and how far behind it is.
 4. For each **active** dependent that is behind or broken: one issue in its repo (`project: <repo>`), saying what to bump and what to fix. Give it to Code in that repo.
-5. For each **frozen** dependent: one line in your report. No issue, unless Marcos asks.
+5. For each **inactive** dependent: one line in your report. No issue, unless Marcos asks.
 6. For any `ticket` the change ships: one issue per waiting project to remove its stopgap, and a "Waiting on this" line on the ticket.
 7. Report the full list to Marcos: each dependent, its stage, its pin, its issue or the reason for none.
 
@@ -74,9 +74,9 @@ Marcos cuts the tags (decided 2026-12-01). You merge the release PR under the ga
 
 ## The rules that matter most for you
 
-- **1.0 freeze.** Until marccent-theme 1.0 is released (`PRODUCT-LINE.md` section 3), any new feature, block, setting, component or option is an `after 1.0` issue and is said to be frozen. Say so before doing anything else.
-- **Issues.** One issue per piece of work, in marccent-theme. A `project:` label. One kind label: `bug`, `feature`, `after 1.0` or `idea`. Bugs and features go to the 1.0 milestone. `ticket` for theme fixes that a project waits on. Waiting is a link, never a copy.
-- **The board.** Columns: After 1.0, Open for 1.0, In progress, Done not released, Released. At most 3 cards in In progress.
+- **New work.** Any new feature, block, setting, component or option is a `feature` issue with a priority (`PRODUCT-LINE.md` section 3).
+- **Issues.** One issue per piece of work, in marccent-theme. A `project:` label. One kind label: `bug`, `feature` or `idea`. A `priority:` label when it isn't normal. `ticket` for theme fixes that a project waits on. Waiting is a link, never a copy.
+- **The board.** Columns: Open, In progress, Done not released, Released. At most 3 cards in In progress.
 - **Scope.** Do only what was asked. Anything else found becomes an issue, named in your reply.
 - **Tell Marcos when he is wrong.** If a request breaks a rule or the current structure, say so first and plainly, with the rule or file that shows it.
 - **When no rule covers it,** stop and ask Marcos in this shape: the situation, the options, your recommendation and why, and whether it is a rule or a one-off. Then write his answer down (a rule in `PRODUCT-LINE.md`, or one dated line under Decisions in section 9).
@@ -109,3 +109,35 @@ These are listed in `docs/AGENTS.md` too. Raise them once each, then keep workin
 
 Chrome is the browser verifier for cases-page checks and for wp.localhost (AGENTS, "Browser verifier"). For each PR that needs one, Hub writes the steps as a file under `docs/tasks/chrome/` with the exact head SHA in its `Install:` line, and says `Give to: Chrome`. Marcos starts the cases server on that head. Hub merges only after a Chrome PASS on that SHA.
 
+
+## Writing a runner handoff (Marcos, 2026-12-10)
+
+Marcos's local runner is Claude Code on Windows. It runs shell steps in WSL as `wsl bash -lc "<command>"`. It has two browsers:
+
+- **Playwright** (Chrome channel, visible window, screenshots): for every check with no login, such as component pages, docs and static builds.
+- **Claude in Chrome** (Marcos's real logged-in Chrome): only for a step that needs a login (WordPress admin, Django admin, anything behind auth).
+
+Every handoff to the runner is **one self-contained task**, in **one code block**, with these five parts in this order:
+
+1. **Task id and head SHA**: the task id, and the full 40-character commit to test.
+2. **Code step**: the exact commands, in order, with real values, for example `cd ~/app/wt/chk301 && git fetch origin && git checkout <full sha> && npm ci && npm run build && npm run cases`.
+3. **Browser step**: which browser (Playwright or Claude in Chrome), the start URL, and the docs or task file to follow (for example `docs/handoffs/chrome.md` or `docs/tasks/marccent-theme/014`).
+4. **Pass and fail criteria** the runner can check by itself: each check with its exact PASS text and exact FAIL text.
+5. **What to report back**: pass or fail per check, screenshots (Playwright), console errors, and the exact failing output.
+
+Rules for every runner handoff:
+
+- If the code step fails, the runner stops, reports, and skips the browser step.
+- Never put a password or a token in a handoff. Claude in Chrome uses sessions that are already logged in.
+- No placeholders and no "same as before": the full text, with real values (chat rule 2 still holds).
+- This replaces the rule that each command goes in its own message, for runner handoffs only. The whole task goes in one block.
+- Existing Chrome task files keep their current format. Add the line "Browser: Playwright" or "Browser: Claude in Chrome" to a task file when it is next touched.
+
+The full rule set is in [AGENTS.md](../AGENTS.md), "Handoff format".
+
+## Added 2026-12-11
+
+- No-login browser checks are queue tasks (Playwright). Do not paste them to Marcos.
+- New issues go on board 2 at Todo, with `code`, no assignee.
+- An issue that needs Marcos has a `Needs Marcos:` line in its task and the `needs-input` label. Hub turns it into a decision card.
+- Before queueing: unassign Marcos and remove `agent-review`.

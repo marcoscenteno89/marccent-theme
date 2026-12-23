@@ -18,8 +18,10 @@ test('orbit: a click on an item marks it picked and shows its title and text in 
 
 // autoPlay (core/orbit.js, task 012): a copy of the Orbit case with data-autoplay and data-interval (ms), added to the page
 // after load, so the engine wires it as it would any Orbit from the server. Items: Plan, Build, Launch.
-const addAutoPlayOrbit = async (page, { interval = 300, offscreen = false, autoPlay = true, hoverable = false } = {}) => {
-  await page.evaluate(({ interval, offscreen, autoPlay, hoverable }) => {
+// focusItem (an index): that item is focused in the same task as the copy is added, so no interval can pass first. A
+// focus sent by a separate call arrives late on a loaded runner, after the first step has already moved on.
+const addAutoPlayOrbit = async (page, { interval = 300, offscreen = false, autoPlay = true, hoverable = false, focusItem = -1 } = {}) => {
+  await page.evaluate(async ({ interval, offscreen, autoPlay, hoverable, focusItem }) => {
     const root = document.querySelector('section[id="orbit"] [data-component="orbit"]').cloneNode(true);
     root.id = 'auto-orbit';
     if (autoPlay) {
@@ -34,7 +36,12 @@ const addAutoPlayOrbit = async (page, { interval = 300, offscreen = false, autoP
     wrap.append(root);
     document.body.append(wrap);
     if (!offscreen) wrap.scrollIntoView();
-  }, { interval, offscreen, autoPlay, hoverable });
+    if (focusItem >= 0) {
+      // The setup of the copy runs from a mutation observer, a microtask queued by the append: this await lets it run first.
+      await Promise.resolve();
+      root.querySelectorAll('[data-component="orbit-item"] button')[focusItem].focus();
+    }
+  }, { interval, offscreen, autoPlay, hoverable, focusItem });
   return page.locator('#auto-orbit');
 };
 // Moves the pointer to a spot on the page outside the Orbit (so it is no longer over it).
@@ -87,8 +94,7 @@ test('orbit autoPlay: waits while the pointer is over it', async ({ page }) => {
 
 test('orbit autoPlay: waits while an item has focus, and goes on when focus leaves', async ({ page }) => {
   await page.goto('/#orbit');
-  const orbit = await addAutoPlayOrbit(page, { interval: 300 });
-  await orbit.locator('[data-component="orbit-item"] button').nth(2).focus();
+  const orbit = await addAutoPlayOrbit(page, { interval: 300, focusItem: 2 });
   await page.waitForTimeout(1200);
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Plan');
   await page.evaluate(() => document.activeElement.blur());
@@ -262,4 +268,51 @@ test('orbit group: a pick names its planet in its own hub and clears the others 
   await expect(mercuryButton).toHaveAttribute('aria-pressed', 'false');
   await expect(mercury.locator('[aria-live] strong')).toHaveText('');
   await expect(mercury.locator('[aria-live] p')).toHaveText('');
+});
+
+// Task 158: the Orbit settings the renderer now emits (center, wheel, offset, hub), in the plain-JS player (core/orbit.js).
+test('orbit: the centre image sits in the middle of the ring', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-center)').first();
+  const img = orbit.locator('img.orbit-center');
+  await expect(img).toBeVisible();
+  const a = await img.boundingBox();
+  const b = await orbit.locator('.orbit-stack').boundingBox();
+  expect(Math.abs((a.x + a.width / 2) - (b.x + b.width / 2))).toBeLessThan(2);
+  expect(Math.abs((a.y + a.height / 2) - (b.y + b.height / 2))).toBeLessThan(2);
+});
+
+test('orbit: the wheel turns with the pick, and offset adds 90 degrees', async ({ page }) => {
+  await page.goto('/#orbit');
+  const plain = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-wheel):not([data-wheel-offset])').first();
+  const offset = page.locator('section[id="orbit"] [data-component="orbit"][data-wheel-offset="90"]').first();
+  await plain.locator('[data-component="orbit-item"] button').nth(1).click();
+  await offset.locator('[data-component="orbit-item"] button').nth(1).click();
+  const turn = (orbit) => orbit.locator('img.orbit-wheel').evaluate((img) => parseFloat(img.style.rotate));
+  await expect.poll(() => turn(plain)).not.toBe(0);
+  const a = await turn(plain);
+  const b = await turn(offset);
+  expect(b - a).toBeCloseTo(90, 0);
+});
+
+test('orbit: hub false leaves out the title and text', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub))');
+  await expect(orbit).toHaveCount(1);
+  await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
+});
+
+// The start setting (markup/cases.json, the case "start at item 1...": start 1 with three items): the item at that index is
+// picked on load, and the hub shows its title and text.
+test('orbit start: the item at start is picked and its title and text show in the hub on load', async ({ page }) => {
+  await page.goto('/#orbit');
+  // The case's article on the cases page; its first Orbit is the theme's (reference) copy, before the adapters' copies.
+  const orbit = page.locator('section[id="orbit"] article:has(h3:text-is("start at item 1: Build is picked and shown in the hub"))')
+    .locator('[data-component="orbit"]').first();
+  const items = orbit.locator('[data-component="orbit-item"] button');
+  await expect(items.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(items.nth(0)).toHaveAttribute('aria-pressed', 'false');
+  await expect(items.nth(2)).toHaveAttribute('aria-pressed', 'false');
+  await expect(orbit.locator('[aria-live] strong')).toHaveText('Build');
+  await expect(orbit.locator('[aria-live] p')).toHaveText('Then we make it.');
 });

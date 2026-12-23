@@ -1,7 +1,6 @@
 /**
  * Store: base class for plain-JS state (the theme, toasts, games) that any UI renders. A subclass changes its own
- * fields and calls this.emit(); every subscriber is called. React subscribes through useStore (lib/store.js);
- * plain JS calls subscribe itself. destroy() undoes what it started.
+ * fields and calls this.emit(); every subscriber is called. Callers subscribe themselves. destroy() undoes what it started.
  */
 class Store {
   #listeners = new Set();

@@ -4,7 +4,7 @@
  * For each project that pins the theme, reads its pin from its checkout (its workspace path, or a folder named after
  * its repo next to the theme), finds that commit in the theme, and lists the theme commits since then that touch what
  * the project uses ("uses"). A project that gets the theme through another ("via") is as current as that one. Fails
- * (exit 1) when an active project is behind, so nothing in the pipeline is left out; frozen ones are reported only
+ * (exit 1) when an active project is behind, so nothing in the pipeline is left out; inactive ones are reported only
  * (PRODUCT-LINE.md 3.5), retired ones skipped. A project not checked out here is said so, never guessed.
  *
  *   node scripts/status.mjs [--root <folder>] [--against <git ref>]   (default: the workspace; origin/master)
@@ -61,7 +61,7 @@ for (const p of projects) {
     s = from ? { ...from, via: p.via[0] } : { behind: null, note: 'gets the theme through a project not listed' };
   }
   if (!s) s = { behind: null, note: 'no pin in projects.json yet' };
-  const tag = p.stage === 'frozen' ? ' (frozen)' : '';
+  const tag = p.stage === 'inactive' ? ' (inactive)' : '';
   const through = s.via ? ` through ${s.via}` : '';
   if (s.behind === null) {
     console.log(`?    ${p.repo}${tag}${through}: ${s.note}`);

@@ -4,21 +4,19 @@ Every project's `CLAUDE.md` imports this file, and it is the only copy. To chang
 change it here, in marccent-theme, and in one commit. The projects reach it through their `docs/` link. Never copy
 these rules into a project's `CLAUDE.md`.
 
-The rule set for every Claude instance (Hub, Code, Chrome) is [AGENTS.md](AGENTS.md): who may change what, the handoff flow, and the freeze. Each instance's handoff is in [handoffs/](handoffs/). Read AGENTS.md before any change.
+The rule set for every Claude instance (Hub, Code, Chrome) is [AGENTS.md](AGENTS.md): who may change what, and the handoff flow. Each instance's handoff is in [handoffs/](handoffs/). Read AGENTS.md before any change.
 
 The rules themselves live in [PRODUCT-LINE.md](PRODUCT-LINE.md). Read it before any change, and don't copy its rules here
-either. What follows is how to apply them, and it isn't optional. **Your work** is the open issues in marccent-theme
-labeled with your project (`project: <repo>`, the label your `CLAUDE.md` names), on the Marccent board
-(PRODUCT-LINE.md section 8).
+either. What follows is how to apply them, and it isn't optional. **Your work** is the open issues in your own
+repo, on the Marccent board (PRODUCT-LINE.md section 8).
 
-1. **Feature freeze until 1.0 is released** (PRODUCT-LINE.md section 3). Only debugging, fixing and finishing what
-   exists. When someone asks for anything new (a feature, block, setting, component, option), say it's frozen and
-   open an issue for it labeled `after 1.0` and your project. Then
-   stop there, unless the person confirms it's finishing existing work.
-2. **Issues follow PRODUCT-LINE.md section 8 strictly:** a `project:` label and one kind label each, the 1.0
-   milestone for bugs and features. Work the theme fixes is one `ticket` issue; a project waiting on it gets its
-   label and a line under "Waiting on this", never a copy. Move the card to In progress when you start (at most 3
-   there), close it with `Closes #N` (Done, not released) and move it to Released with the tag; the stopgaps go in the same round.
+1. **Queue work follows only [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md)** (Marcos, 2026-12-23). It holds every rule of the agent queue. Only two
+   things order the work: the issue's priority label (`priority: high`, none, `priority: low`) and "Blocked by".
+   An issue the queue must not take carries `agent-skip`. Something new that someone asks for is filed as a
+   `feature` issue in your repo (PRODUCT-LINE.md section 3); it isn't refused.
+2. **Issues follow PRODUCT-LINE.md section 8 strictly:** in your own repo, one kind label each, a
+   `priority:` label when it isn't normal. Work the theme fixes is one `ticket` issue; a project waiting on it gets its
+   label and a line under "Waiting on this", never a copy. Move the card to In progress when you start, close it with `Closes #N` (Done, not released) and move it to Released with the tag; the stopgaps go in the same round.
 3. **Don't run on your own.** Do what was asked and nothing more. Anything else you find (a bug, a cleanup, a
    missing component) becomes an issue and is named in your reply; it isn't fixed in the same change.
 4. **No custom assets; adapters only translate** (section 4). When marccent-theme can't do something, open a `ticket`
@@ -41,4 +39,4 @@ labeled with your project (`project: <repo>`, the label your `CLAUDE.md` names),
      answer down in the same round. Never settle it in one project alone.
    - Section 9 also holds: no claim without output (name the command you ran and what it printed), one goal per
      change, and nothing removed without an issue or Marcos's OK.
-9. **Only the core is active** (`stage` in [projects.json](projects.json); PRODUCT-LINE.md 3.5, 2026-11-13): marccent-theme (core), the wp adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django are frozen. Frozen projects get no pin bumps, no rule copies and no work unless Marcos asks for it. Work flows downstream: core first (AGENTS.md, top).
+9. **Only the core is active** (`stage` in [projects.json](projects.json); PRODUCT-LINE.md 3.5, 2026-11-13): marccent-theme (core), the wp adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django are inactive. Inactive projects get no pin bumps, no rule copies and no work unless Marcos asks for it. Work flows downstream: core first (AGENTS.md, top).

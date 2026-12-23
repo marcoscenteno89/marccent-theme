@@ -29,7 +29,6 @@ button.menu-link { border: 0; background: none; font: inherit; text-align: start
 /* Vertical (.menu-vertical, with layout cols-1: a Sidebar's or a Drawer's links): packed at the top, each link's
    text at the start, an icon-only one centered; dropdowns open in place under their row, a line down their side
    instead of the floating panel's frame. */
-.menu-vertical { align-content: start; }
 .menu-vertical > .menu-link,
 .menu-vertical > .menu-dropdown > summary { justify-content: start; }
 .menu-vertical > .menu-link:is(:has(> i:only-child), :has(> .text-truncate[hidden])) { justify-content: center; }
@@ -40,7 +39,6 @@ button.menu-link { border: 0; background: none; font: inherit; text-align: start
 /* A link with a description (.menu-link-text): its name over a line about it, wrapping, the icon at the top beside
    them. */
 .menu-link:has(> .menu-link-text) { align-items: start; white-space: normal; }
-.menu-link-text { display: grid; }
 
 /* Mega panel (.menu-mega: a dropdown with columns, its links with descriptions): --cols columns side by side in a
    wide container, each at least 14rem; one column in a narrow one (below). */
@@ -48,8 +46,8 @@ button.menu-link { border: 0; background: none; font: inherit; text-align: start
   .menu-mega > .menu-panel { grid-template-columns: repeat(var(--cols), minmax(14rem, 1fr)); }
 }
 
-/* Dropdown: the panel floats over the page (the one non-grid rule: an overlay can't take grid space). */
-.menu-dropdown { position: relative; }
+/* Dropdown: the panel floats over the page (the one non-grid rule: an overlay can't take grid space), so the markup
+   gives it .position-relative (a utility), not a rule here. */
 /* Its summary is a .caret (base.css): ▾ after it, turned while open. */
 
 .menu-panel {

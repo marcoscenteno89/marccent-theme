@@ -1,8 +1,7 @@
 /**
  * watchInverseMode: el in the mode opposite its surroundings' (the data-theme of its nearest ancestor that has one,
  * else <html>): dark on a light page, light on a dark one, switching when they do. Sets el's data-theme, so the
- * theme's colors inside follow (tokens/defaults.css). Returns a function that stops watching. React: useInverseMode
- * (lib/inverse-mode.js); the markup engine: data-component="inverse-mode".
+ * theme's colors inside follow (tokens/defaults.css). Returns a function that stops watching. The markup engine: data-component="inverse-mode".
  * @param {HTMLElement} el
  * @returns {() => void}
  */
