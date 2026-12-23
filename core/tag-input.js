@@ -1,5 +1,5 @@
 /*
- * TagInput's rules (components/ui/tag-input.js), shared with the plain-JS engine: typed text becomes tags.
+ * TagInput's rules, for the plain-JS engine: typed text becomes tags.
  */
 
 /**

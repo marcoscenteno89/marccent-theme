@@ -49,5 +49,5 @@ On wp.localhost, Chrome checks each of the nine widgets in the block editor and 
 ## Notes
 
 - Unblocked (2026-11-27): `v1.0.0-rc.26` is on origin, at `ba5aa11` (release PR #178). Verified with `git ls-remote --tags origin 'refs/tags/v1.0.0-rc.26*'`, which printed `ba5aa11a8179ecc72b0fa688e7be7c408ad772b7 refs/tags/v1.0.0-rc.26`. Marcos pushed the tag after Hub's push was refused (HTTP 403 from the sandbox proxy). Task 004 (#156) is merged (93cce40). Task 005 is done.
-- Not in this task: marccent-html and marccent/next (marccent.com). Both are frozen until after 1.0 (PRODUCT-LINE.md 3.5). They keep their `components/widgets` copies until they unfreeze.
-- Freeze applies (PRODUCT-LINE.md section 3). No new widget, setting or block.
+- Not in this task: marccent-html and marccent/next (marccent.com). Both are inactive (PRODUCT-LINE.md 3.5). They keep their `components/widgets` copies.
+- No new widget, setting or block.

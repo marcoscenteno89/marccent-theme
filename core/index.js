@@ -1,7 +1,6 @@
 /*
- * The theme without React: for plain JS pages (a WordPress theme, server-rendered templates). React uses the same
- * pieces through marccent-theme/react (ThemeProvider and the hooks). The styles load on their own
- * (styles/index.css).
+ * The theme without React: for plain JS pages (a WordPress theme, server-rendered templates). The styles load on
+ * their own (styles/index.css).
  *
  *   import { startTheme } from 'marccent-theme/core';
  *   const theme = await startTheme();

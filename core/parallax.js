@@ -8,7 +8,7 @@ import { reducedMotion } from './motion';
  * the page got there. It is recomputed on every scroll, resize and reduced-motion change, once per frame, and set once
  * at start. (No visibility gate: an IntersectionObserver flag lags the scroll, and a scroll that skipped the update
  * left the element at a stale translate.) Stays still for reduced motion. The parent should have overflow: clip (the
- * Parallax and Scenery components set it). The plain-JS twin of effects.js's ParallaxMotion, run by
+ * Parallax component sets it). The plain-JS twin of effects.js's ParallaxMotion, run by
  * data-component="parallax" (data-speed, default 0.2).
  * @param {HTMLElement} node
  * @param {number} [speed=0.2]

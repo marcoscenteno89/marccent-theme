@@ -4,7 +4,7 @@ Repo: marccent-theme (the runner is in ~/app/tools/loop on Marcos's computer, no
 Issue: none yet (Hub opens one if Marcos wants it tracked)
 Branch base: master
 Give to: Marcos (the runner is his; Code is not asked to change it unless Marcos says so)
-Blocked by: #682 (the queue rule and header fields in docs/AGENTS.md and docs/tasks/README.md; the runner follows that rule)
+Blocked by: none (#682 is closed; the queue rule and header fields are on master)
 Needs Marcos: set up the runner on your computer (ticket-driven loop, the status table path, and lane count N in ~/app/tools/loop/config), then say yes to auto-merge or no. Until you answer, the runner never merges.
 
 ## Why
@@ -53,7 +53,7 @@ The board is no longer the gate. The runner works from GitHub issues, not from p
 
 1. List open issues in each code repo: `gh issue list --repo <owner>/<repo> --state open --limit 200 --json number,title,labels,milestone`. Repos: marccent-theme, marccent-blocks, marccent-content, marccent-wp, marccent-patterns, marccent-kits, django-marccent.
 2. Skip an issue when ANY of these is true:
-   - it has the label `blocked`, `needs-decision`, or `after 1.0`;
+   - it has the label `blocked`, or `needs-decision`;
    - it has an assignee that is a person (not a runner lane);
    - it has an open PR that says `Closes #N` (the PR is the work now);
    - its task file in `docs/tasks/<repo>/` has `Status:` other than `open` (for example `done`, `blocked`, `parked`), or no task file exists and the issue has no `ready` label.
@@ -68,12 +68,7 @@ The board is no longer the gate. The runner works from GitHub issues, not from p
 |---|---|---|
 | `blocked` | waits on something else | skip |
 | `needs-decision` | Marcos must decide first | skip |
-| `after 1.0` | frozen until 1.0 (PRODUCT-LINE section 3) | skip |
 | `ready` | task file is complete and the issue may start | start, even without a task file |
-
-### The 1.0 list
-
-The first source of "needed for 1.0 versus parked" is the triage output `docs/triage/2026-12-09.md` (written by the triage thread). At the time of writing that file is NOT on master, nor on any remote branch or open PR. Until it appears, the runner uses the issue label `after 1.0` and the milestone `1.0` as the only signal. When the file is on master, the runner reads it and treats an issue listed there as parked as skipped, and an issue listed as 1.0 as eligible.
 
 ### Status table Hub reads
 

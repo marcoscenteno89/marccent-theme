@@ -5,7 +5,7 @@
 
 > **CODE: COMMIT, PUSH, PR, STOP.** Every change Code makes ends with: commit on a branch, `git push -u origin <branch>`, open a PR, report the PR link with a "Give to: Hub" line. Code NEVER merges any PR, even if asked; if asked, reply "Hub merges; I've stopped at the PR." Code never ends a session with uncommitted or unpushed work; if work can't be finished, commit it as WIP on its own branch and push it.
 >
-> **Why:** PR #155 (fonts per style) was merged to master at 2026-11-20 01:02 UTC with no review, one minute after it was opened. Hub's review after the merge found issue #156 (fonts never load unless `window.marccentFontsBase` is set). #155 also added a new site-level setting, `theme.fonts` (body, heading, display and mono roles), read in `core/apply.js`, during the feature freeze (PRODUCT-LINE.md 3.1 and 3.3). Under the merge gate, Hub reviews and merges, so Code should have stopped at the PR.
+> **Why:** PR #155 (fonts per style) was merged to master at 2026-11-20 01:02 UTC with no review, one minute after it was opened. Hub's review after the merge found issue #156 (fonts never load unless `window.marccentFontsBase` is set). #155 also added a new site-level setting, `theme.fonts` (body, heading, display and mono roles), read in `core/apply.js`. Under the merge gate, Hub reviews and merges, so Code should have stopped at the PR.
 
 Read `docs/AGENTS.md` first. This file is the facts you need. Where a fact is inferred or not checked, it says so.
 
@@ -30,7 +30,7 @@ Your work arrives as task files under `docs/tasks/<repo>/`. The format, the life
 When Marcos says **"check docs"**, do exactly these steps, in order (the full text is in `docs/tasks/README.md`):
 
 1. `cd ~/app/marccent-theme && git pull`. Run it even if the repo you are in is marccent-theme. If `~/app/marccent-theme` does not exist, stop and tell Marcos.
-2. Read `docs/AGENTS.md`, `docs/handoffs/code.md` and `docs/tasks/README.md`.
+2. Read `docs/AGENTS.md`, `docs/handoffs/code.md`, `docs/tasks/README.md` and the decision log `docs/DECISIONS-OPEN.md` in marccent-company (read it with `gh api "repos/marcoscenteno89/marccent-company/contents/docs/DECISIONS-OPEN.md?ref=main" --jq .content | base64 -d`). Find the task's `Decision:` line and its row, and stop and report if the row is open or contradicts the task.
 3. List the task files in `docs/tasks/<this repo>/`, and keep the ones whose header says `Status: open`.
 4. Take the open task with the lowest number, and say its path in your reply.
    **If that task already has an open PR** (search the PRs for the task's path or number, for example `gh api repos/<owner>/<repo>/pulls` and the PR body), do not report "waiting on Hub" yet. Re-read the task file on `master` (it may have been amended since the PR was opened), and read the PR's review comments and conversation comments for Hub's decisions. If Hub has posted required changes, make them on the PR's branch (rebase onto `master` if the PR is `dirty`), check, push, and report. Only if there are no new decisions or required changes, report that the PR waits on Hub.
@@ -44,7 +44,7 @@ You change code and docs in **one repo per VS Code session**. You make a branch,
 
 ## The ecosystem in one paragraph
 
-Marccent is a product line. **marccent-theme** is the shared core: design tokens, components and utility classes. Every adapter builds on it. The WordPress adapters (Marccent Blocks plugin, Marccent WP block theme, Marccent Content plugin) run together on one local site, **wp.localhost**, on Marcos's PC. Nothing is live. **1.0 = the template** (the theme plus its adapters). A **feature freeze** is on until 1.0 is live: only fix and finish what exists.
+Marccent is a product line. **marccent-theme** is the shared core: design tokens, components and utility classes. Every adapter builds on it. The WordPress adapters (Marccent Blocks plugin, Marccent WP block theme, Marccent Content plugin) run together on one local site, **wp.localhost**, on Marcos's PC. Nothing is live. The core (the theme plus its adapters) is what is worked on; sites are inactive.
 
 ## The repos
 
@@ -58,7 +58,7 @@ From `docs/projects.json` (the list is the source of truth; stages may change):
 | `marccent-wp` | WordPress block theme: page frame, templates, patterns | active | Requires Marccent Blocks. |
 | `marccent-patterns` | Pattern markup reference (HTML in `patterns/`) | active per projects.json | Pins marccent-theme by commit. |
 | `marccent-kits` | Kits: bundles a site imports (`kits/local-business/`) | active per projects.json | Pins marccent-theme by commit. |
-| `django-marccent` | Django adapter | frozen | Do not work on it unless Marcos asks. |
+| `django-marccent` | Django adapter | inactive | Do not work on it unless Marcos asks. |
 | `marccent` (marccent.com) | Next.js site | per SITES.md: building | Confirm stage with Marcos before any work. |
 
 **Open conflict (ask Marcos before acting on it):** `docs/WORKING.md` rule 9 says only wp and marccent-theme are active. `docs/PRODUCT-LINE.md` section 3.5 says only marccent.com and the wp site are worked on. `projects.json` marks patterns and kits as active. Until Marcos answers, work only on the repo your task names, and say which stage you assumed.
@@ -76,7 +76,7 @@ From the repo layout and Marcos's notes. **Not verified in this container. Confi
 ## Rules you must follow
 
 1. **Read first:** `docs/WORKING.md`, the `CLAUDE.md` in the repo you are in, and the issue your task names. `WORKING.md` is imported by every repo's `CLAUDE.md`.
-2. **The freeze.** Until 1.0 is released, you do not add features, blocks, settings, components or options. If a task asks for one, stop and say it is frozen. Hub will turn it into an `after 1.0` issue.
+2. **Only what the issue asks.** Do not add a feature, block, setting, component or option that the issue or task does not ask for. If you find one is needed, say so; Hub turns it into a `feature` issue.
 3. **One goal per change.** One branch, one PR, one thing. A fix and a cleanup are two PRs.
 4. **Do only what the task says.** If you find something else, write it in your reply as a new issue for Hub. Do not fix it.
 5. **Never work around a missing theme feature** with CSS, JS or a copied component. Say a `ticket` issue is needed in marccent-theme.
