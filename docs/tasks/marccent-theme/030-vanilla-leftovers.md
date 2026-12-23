@@ -7,7 +7,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-Six React components still have JavaScript and no vanilla twin in `core/`, and no other task writes one. Write the twins. Each
+Five React components still have JavaScript and no vanilla twin in `core/`, and no other task writes one. Write the twins. Each
 one is listed as `Needs migration: yes` in `docs/VANILLA-MIGRATION.md` ("Behavior tag"), with the reason.
 
 ## Why blocked
@@ -21,7 +21,6 @@ This is the last task in the vanilla order before 021 (delete React).
 - `components/ui/gauge.js`: computes the value (clamp, toFixed). Built in task 002.
 - `components/ui/radar.js`: computes values (toFixed rounding). Built in task 002.
 - `components/ui/code-tabs.js`: onChange handlers.
-- `components/ui/contact.js`: formats the tel or mailto value (replace).
 - `components/ui/date-time.js`: formats dates (Intl, Date).
 - `components/ui/pagination.js`: onClick sets the page.
 

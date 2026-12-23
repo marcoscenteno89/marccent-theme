@@ -2,7 +2,7 @@
 
 **Summary:** The designer picks how a site looks from the theme's tokens, presets and components, and never adds a new colour, font or size. Every choice is written in the site's design sheet (section 5), checked at 375, 768 and 1280 px in light and dark mode, and handed to the Developer as a list of components and settings.
 
-Status: **guideline** (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Use this to plan and check work. Do not start a site build until the freeze ends, unless Marcos asks.
+Status: **guideline** (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Use this to plan and check work. Do not start a site build unless Marcos asks.
 
 Purpose: a site's look comes from the theme. The designer chooses from what the theme already has, so every site stays on the same tokens, components and checks.
 
@@ -26,7 +26,7 @@ If an input is missing, the designer asks for it. The designer does not invent b
 |---|---|---|
 | Design sheet (section 5) | Developer | Every choice: preset, tokens, fonts, colours used, patterns, layouts, components and their settings |
 | Page layouts (one per page type) | Developer | Each page as a list of sections, in order, with each section's container, pattern or component |
-| Gap list | Marcos (and the theme issue queue) | What the design needs that the theme lacks. Each item is a `ticket` issue (the theme cannot do it, and a site needs it now) or an `after 1.0` issue (a new feature) in marccent-theme. Never a custom style |
+| Gap list | Marcos (and the theme issue queue) | What the design needs that the theme lacks. Each item is a `ticket` issue (the theme cannot do it, and a site needs it now) or an `feature` issue (a new feature) in marccent-theme. Never a custom style |
 | Review notes | Developer, QA | Each finding with the width, the mode, the element and the expected result |
 
 ## 3. What the designer may and may not do
@@ -46,6 +46,78 @@ If an input is missing, the designer asks for it. The designer does not invent b
 - Set a width or an outer margin on a component (section 4, rule 9): layout comes from the grid, the containers and the utility classes.
 - Use a value from a design tool export without matching it to a token. Exports are untested (section 7).
 - Decide a rule. A design choice that needs a rule change goes to Marcos (AGENTS.md, rule 6).
+
+## 3a. Site personality
+
+**Status:** guideline (docs only). A site's personality is the set of 3 to 5 traits that its look must show, for example "calm, plain, local". It is written in the design sheet (section 5, B) before the preset is chosen. A trait changes choices the theme already has. It never adds a value.
+
+### 3a.1 Trait words and sliders
+
+Each slider has two opposite ends. A trait is one end of a slider. Position 3 means the slider is neutral and gives no trait.
+
+| Slider | Position 1 (left end) | Position 5 (right end) |
+|---|---|---|
+| Calm vs energetic | calm | energetic |
+| Formal vs casual | formal | casual |
+| Minimal vs rich | minimal | rich |
+| Serious vs playful | serious | playful |
+| Bold vs passive | bold | passive |
+| Matter-of-fact vs warm | matter-of-fact | warm |
+
+Other trait words the designer may use, when a slider is not enough: strong, gentle, precise, quiet. A word outside this list is written as a note in the design sheet, not used as a trait, until Marcos adds it.
+
+Position 2 and position 4 mean a light version of the trait (for example "a little calm"). Write the position as a number from 1 to 5 next to each trait.
+
+### 3a.2 How a site picks its traits
+
+1. Start from the three feel words in the brand intake (section 4, step 1).
+2. Pick 3 to 5 traits. Each trait is one slider end, with its position (1, 2, 4 or 5).
+3. Check the picks. At most one trait per slider: opposite ends of one slider cannot both be picked. If the feel words conflict (for example "calm" and "energetic" both come from the brief), write the conflict in the design sheet and ask Marcos. Do not pick one silently.
+4. Read the header comment of each preset in `styles/themes/` (27 files). Pick the preset whose header fits the traits best. The preset decides the base type, radius and spacing; the traits then choose among the choices below.
+5. Write the picks in design sheet B (section 5), one line each: trait, slider position, and the choice it set (from section 3a.3).
+
+### 3a.3 What each trait changes
+
+Each trait acts only through these theme places. Every name below was checked in the repo. Before a name is used in a design sheet, open the file and confirm it still exists.
+
+**Colour** (`styles/tokens/colors.css`, `styles/tokens/defaults.css`)
+- Surfaces and text: `--body-bg`, `--body-color`, `--muted-bg`, `--muted-color`, `--border-color`.
+- Accent: `--primary`, and `--gradient` for a strong accent.
+- Calm, serious, matter-of-fact: keep the accent to one token, and use `--muted-bg` for surfaces.
+- Energetic, playful, rich: a second accent token is allowed only from the theme's palette choices, and only where the contrast check (section 6, rule 1) passes in both modes.
+
+**Type** (`styles/tokens/defaults.css`, `styles/utilities.css`)
+- Fonts: `--font-body`, `--font-heading`. Weight: `--weight-heading` (set by the preset).
+- Formal, serious: a heading font from the theme's font choices, with `.fw-semibold` or `.fw-bold` on headings.
+- Casual, warm: body text with `.fw-normal`, and the body font.
+- Minimal, quiet: `.fw-light`, with more space around text.
+- Bold, strong: `.fw-black` or `.fw-bold` on headings only. Never on body text.
+- Line length is set by `.measure`, `.measure-sm` or `.measure-lg`, not by a width.
+
+**Space and shape** (`styles/tokens/defaults.css`, `styles/designs.css`)
+- Space: `--space` (set by the preset), `--grid-gap`, `--section-space`.
+- Radius: `--radius` (set by the preset).
+- Depth: `--shadow`.
+- Minimal, calm: a larger `--section-space` from the preset, and no `--shadow` on cards. Rich, playful: `--shadow` on cards and media.
+
+**Hover** (`styles/hovers.css`)
+- Every hover is one of the classes in `styles/hovers.css` (for example `.hover-underline`, `.hover-pop`, `.hover-tilt`, `.hover-blur` (`.hover-goo` still works as its alias), `.hover-flip-x`). A hover class is picked by its own effect: open its rule in `styles/hovers.css` and read it before choosing. A name alone is not enough.
+- Calm, minimal: small, quiet hovers. Energetic, playful: larger hovers. Bold: a hover that changes the shape or the colour fully.
+- A hover never comes from CSS in a site. If no hover fits a trait, it is a gap-list item.
+
+**Motion** (`styles/base/animations.css`, `styles/tokens/defaults.css`)
+- Durations: `--duration`, `--hover-duration` (defaults.css), `--duration-slow` (designs.css).
+- Calm, serious: long durations (`--duration-slow`), and only the motion the theme's components already have.
+- Energetic, playful: the theme's own animated components (for example the divider motions in `styles/base/animations.css`). A site adds no keyframe.
+- All motion comes from `styles/base/animations.css`. A new animation is a gap-list item, never a designer's CSS (AGENTS.md, rule 15).
+- Every motion must stop or reduce when the visitor asks for reduced motion. Check it in section 4, step 8.
+
+### 3a.4 Rules for personality
+
+1. A trait is a choice from the theme. A trait that needs a colour, a size, a font, a radius, a shadow or a motion the theme lacks is a gap-list item (section 2).
+2. The traits go in the design sheet and the page layouts. They are not written into a site's CSS or a setting that the theme does not have.
+3. Contrast (section 6, rule 1) and reduced motion (section 6, rule 6) apply to every trait, in both modes.
+4. A new setting to switch a trait on a site is a gap-list item, not a designer task. Marcos decides whether such a setting is built (AGENTS.md, rule 8).
 
 ## 4. Process for a new site
 
@@ -123,6 +195,7 @@ A. Brand intake
 B. Preset and mode
 - Preset (file name in styles/themes/):
 - Default mode (light or dark):
+- Personality (3 to 5 traits, each with its slider and position, section 3a):
 - Other mode checked (yes or no, date):
 
 C. Tokens (from ThemeEditor, theme choices only)
@@ -148,7 +221,7 @@ F. Page layouts
 G. Responsive and interaction notes (section 4, step 8)
 
 H. Gap list
-- Item, why the theme lacks it, issue link (ticket or after 1.0):
+- Item, why the theme lacks it, issue link (ticket or feature):
 
 I. Review (section 4, step 9)
 - Date, width, mode, page, element, expected, result (PASS or FAIL), next step:
@@ -202,6 +275,7 @@ Give to: Marcos (confirm pricing and exports before any site uses Paper).
 ## 8. Checklist (per site)
 
 - [ ] Brand intake complete (section 5, A)
+- [ ] Personality: 3 to 5 traits, one per slider, each mapped to theme places (section 3a)
 - [ ] Preset chosen from `styles/themes/`; both modes reviewed
 - [ ] Tokens set only from the theme's choices; contrast pairs checked with axe in both modes
 - [ ] Kit and patterns chosen from KITS.md and PATTERNS.md
@@ -209,14 +283,14 @@ Give to: Marcos (confirm pricing and exports before any site uses Paper).
 - [ ] Every setting value comes from its `choices` or its type
 - [ ] Images listed with size, crop and alt text
 - [ ] Focus, target size and reduced motion checked (section 6, rules 2, 3, 6)
-- [ ] Gap list empty, or each item has an issue link (ticket or after 1.0)
+- [ ] Gap list empty, or each item has an issue link (ticket or feature)
 - [ ] Reviewed at 375, 768 and 1280 px in light and dark mode
 - [ ] No CSS, JS, inline style or copied component proposed anywhere in the design
 
 ## 9. Open decisions (Marcos)
 
 1. **Brand colours beyond the tokens.** A site may not use its own colours beyond the theme's tokens under the current rules (PRODUCT-LINE.md section 4). Marcos decides whether that changes. Until then, every brand colour is matched to the nearest token, and the gap is recorded.
-2. **Names of the two default modes.** Every site ships a basic mode and a cta mode for each utility kind (after-1-0-utilities.md, section D). The names are open: basic and cta, or primary and secondary. Until Marcos decides, use neither name in a design sheet; write the mode as "default" and record it as open.
+2. **Names of the two default modes.** Every site ships a basic mode and a cta mode for each utility kind (utilities.md, section D). The names are open: basic and cta, or primary and secondary. Until Marcos decides, use neither name in a design sheet; write the mode as "default" and record it as open.
 3. **Paper.** Pricing, limits and export tests (section 7).
 
 ## 10. Hands to the next role

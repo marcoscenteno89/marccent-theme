@@ -1,5 +1,5 @@
 /*
- * Forms, in plain JS: the setups for Form and StepForm (components/ui/form.js) on their server-rendered markup. The
+ * Forms, in plain JS: the setups for Form and StepForm (components/ui/form.js, removed by task 129) on their server-rendered markup. The
  * browser validates the fields (required, type, pattern…) before a submit event, so there is no validation here.
  *
  * Events (bubble from the form):
@@ -10,7 +10,7 @@
  */
 import { define } from './enhance';
 
-// A Button's state (components/ui/button.js STATES): its icon, color class and what its live region says.
+// A Button's state (the React Button's STATES, removed by #1213): its icon, color class and what its live region says.
 const STATES = {
   loading: { icon: 'fa-solid fa-circle-notch fa-spin', say: 'Working…' },
   done: { icon: 'fa-solid fa-check', color: 'success', say: 'Done' },
