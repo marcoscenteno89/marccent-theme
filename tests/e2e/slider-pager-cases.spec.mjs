@@ -16,6 +16,9 @@ for (const name of CASES) {
   const slug = name.replace(/[^a-z0-9]+/g, '-');
 
   test(`slider pager, ${name}: count, Next and Previous move the slider, bar not clipped`, async ({ page }, testInfo) => {
+    // The default 30 s is too short when the machine is busy (other worktrees run their own cases pages and browsers, and
+    // a page can take many seconds to be ready). Every assertion below still has to pass.
+    test.setTimeout(120_000);
     const width = testInfo.project.name;
     const errors = [];
     page.on('console', (message) => {
@@ -33,6 +36,10 @@ for (const name of CASES) {
     const count = pager.locator('span');
     const prev = pager.locator('[data-name="prev"]');
     const next = pager.locator('[data-name="next"]');
+
+    // The cases page has a fixed cookie banner at the bottom of the viewport, which can sit over the bar when Playwright
+    // scrolls it to the edge. Centre the bar first, so the clicks reach the bar itself.
+    await pager.evaluate((bar) => bar.scrollIntoView({ block: 'center', inline: 'nearest' }));
 
     // Swiper measures asynchronously: wait until the total is the number of positions Swiper reports.
     await expect.poll(async () => Number((await count.textContent()).split('/')[1]), { timeout: 20000 }).toBeGreaterThan(1);
