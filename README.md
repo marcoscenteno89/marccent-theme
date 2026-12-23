@@ -248,6 +248,9 @@ gives its own element, so `.justify-self-end` moves a button and `.pad-xs` pads 
   colors swapped: a tooltip), `.bg-scrim` and `.glass-dark` (text over a photo), `.tint-current` (the `aria-current`
   one tinted), `.border-start` / `-end`, `.border-dashed` (dashes only the sides a border class draws), `.hover-muted`,
   `.hover-opaque`. A Menu takes `.menu-quiet` for Bootstrap's nav-link look (the Header pattern's main menu).
+- **Motion** (styles/base/animations.css, GENERIC MOTION): `.motion-fade` (fades in), `.motion-spin` (one turn a second,
+  forever), `.motion-breathe` (scales down and dims, then back), `.motion-bob` (drops 10% and back). Each works on any element
+  with no `data-component`; reduced motion stops them.
 
 ## Tokens worth knowing
 

@@ -3,6 +3,11 @@
 Each release, newest first. From 1.0 the versions are semantic: what a patch, a minor and a major may change is in the
 README (Versions → What a version promises).
 
+## Unreleased
+
+### Added
+- Generic motion classes for any element, in styles/base/animations.css (GENERIC MOTION): `.motion-fade`, `.motion-spin`, `.motion-breathe`, `.motion-bob`. Reduced motion stops them (task 106, #837).
+
 ## 1.0.0-rc.29
 
 ### Changed
