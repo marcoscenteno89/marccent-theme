@@ -1,6 +1,12 @@
 // The palette cards setup (core/palette-cards.js) on the cases page: the cards render from the theme, the Add dialog
 // makes a palette and puts it in use, and the palette in use can't be deleted (the toast says so).
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SHOTS = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'test-results', 'shots');
 
 const section = (page) => page.locator('section[id="paletteCards"]');
 const cards = (page) => section(page).locator('[data-component="palette-card"]');
@@ -32,3 +38,35 @@ test('palette cards render, add a palette, and keep the one in use', async ({ pa
   await expect(page.getByText("The palette in use can't be deleted")).toBeVisible(T);
   await expect(cards(page)).toHaveCount(before + 1, T);
 });
+
+// The palette cards check on the cases page (queue task 159): at each width (the project name: phone 375, tablet 768,
+// desktop 1280) and in light and dark, the cards render, no loading spinner remains in the section, axe finds no
+// violation of any impact in the section, no console error or uncaught page error, and a screenshot is saved to
+// test-results/shots/palette-cards-<width>-<scheme>.png.
+for (const scheme of [ 'light', 'dark' ]) {
+  test.describe(`palette cards check, ${scheme}`, () => {
+    test.use({ colorScheme: scheme, deviceScaleFactor: 2 });
+
+    test('the cards render, nothing spins, no axe violation, no console error', async ({ page }, testInfo) => {
+      const errors = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+      });
+      page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+
+      await page.goto('/#paletteCards');
+      await expect(cards(page).first()).toBeVisible(T);
+      await expect(section(page).locator('[role="status"][aria-label="Loading"]')).toHaveCount(0, T);
+      expect(await cards(page).count()).toBeGreaterThan(0);
+
+      const scan = await new AxeBuilder({ page }).include('section[id="paletteCards"]').analyze();
+      const found = scan.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+      expect(found, `axe: ${found.join(' | ')}`).toEqual([]);
+
+      expect(errors, errors.join('\n')).toEqual([]);
+
+      mkdirSync(SHOTS, { recursive: true });
+      await section(page).screenshot({ path: join(SHOTS, `palette-cards-${testInfo.project.name}-${scheme}.png`) });
+    });
+  });
+}
