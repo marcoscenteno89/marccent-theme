@@ -27,3 +27,4 @@
    for a hovered card (its glow reaches 2.5rem out, hovers.css, and it grows 5%). Each card's animation is 160px tall. */
 .animation-picker { padding: 3.5rem; }
 .animation-picker-art { height: 160px; }
+.animation-caption { color: var(--light); }

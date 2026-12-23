@@ -17,7 +17,8 @@
 .theme-swatch-slide { width: auto; }
 .theme-swatch-pager { margin-top: 0; }
 
-.theme-design-card { grid-template-rows: auto 1fr auto; }
+.theme-design-card { grid-template-rows: auto 1fr auto; color: var(--body-color); }
+.theme-design-select option { color: var(--body-color); background: var(--body-bg); }
 .theme-design-text {
   display: -webkit-box;
   -webkit-line-clamp: 2;

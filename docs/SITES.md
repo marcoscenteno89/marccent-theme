@@ -15,3 +15,5 @@ work until 1.0, then brought up to it once: PRODUCT-LINE.md 3.5).
 | marccent-web | wp | Marccent Blocks, Marccent Content, marccent-wp | marccent-web.localhost | frozen | no content folder yet |
 | the 2024 site | wp | its own (before Marccent) | localhost | frozen | the 2024 redesign, the `wordpress` service |
 | Fernway | wp, html | its own WordPress and `html/` | its own compose project | frozen | tickets T-009 to T-016 |
+
+Host for live WordPress sites (Marcos, 2026-12-09): a Kamatera VPS running the `wp` Docker stack behind Cloudflare, "for now". Setup: [devops/server-setup-and-new-site.md](devops/server-setup-and-new-site.md). A site's server is named in `sites.json` on the server.

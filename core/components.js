@@ -1,6 +1,4 @@
-import { define } from './enhance';
-import { setupOrbit, setupOrbitItem } from './orbit';
-import { setupExpand } from './expand';
+import { define, defineLazy } from './enhance';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
@@ -9,19 +7,9 @@ import { watchScrolled } from './scrolled';
 import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
-import { fileDrop } from './file-drop';
-import { watchDivider } from './divider';
-import { toastSI } from './toasts';
-import { drawMap, restyleMap } from './maps';
-import { watchConsent } from './consent';
-import { countUp } from './count-up';
-import { setupClock } from './clock';
-import { setupCounter, setupStopwatch } from './counter';
+import { toastSI, setupToast } from './toasts';
+import { connectPager, setupSliderPager } from './slider-pager';
 import './forms'; // Form and StepForm: define() in core/forms.js
-import { stepBar } from './step-bar';
-import { radialMenu } from './radial';
-import { watchParallax } from './parallax';
-import { watchCountdown } from './countdown';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -36,7 +24,9 @@ const listen = (target, type, fn, opts) => {
   target.addEventListener(type, fn, opts);
   return () => target.removeEventListener(type, fn, opts);
 };
-const all = (stops) => () => stops.forEach((stop) => stop?.());
+// A teardown of several stops. A stop may be false (a setup's condition that didn't hold, as the toggle button's
+// `attr === 'aria-expanded' && listen(…)`), so only the functions are called.
+const all = (stops) => () => stops.forEach((stop) => { if (typeof stop === 'function') stop(); });
 
 // A toggle button's state: its attribute, its icon (data-icon / data-active-icon) and the marccent:toggle event.
 const setToggle = (btn, attr, on) => {
@@ -100,6 +90,9 @@ define('toggle-panel', (panel) => {
 define('menu', (menu) => closeMenus(menu));
 
 // Tooltip and LinkPreview: the box (role="tooltip") and its trigger (aria-describedby naming it).
+// The toast: its stack and a "Show toast" button (core/toasts.js).
+define('toast', setupToast);
+
 define('tooltip', (tip) => {
   const trigger = document.querySelector(`[aria-describedby~="${CSS.escape(tip.id)}"]`);
   if (!trigger) return;
@@ -107,12 +100,15 @@ define('tooltip', (tip) => {
   return tooltip(tip, trigger, { side: tip.dataset.placement, interactive: tip.classList.contains('tooltip-card') });
 });
 
+// Calendar: the month grid in its element (core/calendar.js); data-mode, data-week-start… are its options.
+defineLazy('calendar', () => import('./calendar').then(({ calendar }) => (el) => calendar(el)));
+
 // Orbit: its pointer and hub turn to the picked item; a click on an item picks it (core/orbit.js, task 012).
-define('orbit', setupOrbit);
-define('orbit-item', setupOrbitItem);
+defineLazy('orbit', () => import('./orbit').then(({ setupOrbit }) => setupOrbit));
+defineLazy('orbit-item', () => import('./orbit').then(({ setupOrbitItem }) => setupOrbitItem));
 
 // Expand button: a wide row, or the toggle and its panel on a narrow screen or where the row has no room (core/expand.js, task 024).
-define('expand-button', setupExpand);
+defineLazy('expand-button', () => import('./expand').then(({ setupExpand }) => setupExpand));
 
 // Popover: the panel beside its button (popovertarget naming it); the browser opens and closes it.
 define('popover', (panel) => {
@@ -139,10 +135,28 @@ const dialog = (el) => all([
   listen(el, 'close', () => returnFocus(el)),
 ]);
 define('modal', dialog);
+
+// PaletteSwatches: the saved palettes as squares to use, a swiped row with the slider (core/palette-swatches.js).
+defineLazy('palette-swatches', () => import('./palette-swatches').then(({ setupPaletteSwatches }) => setupPaletteSwatches));
+
+// The design styles: a card per style with a Use toggle (design-cards), and the style as a select in an expand button (design-select).
+defineLazy('design-cards', () => import('./design-cards').then(({ setupDesignCards }) => setupDesignCards));
+defineLazy('design-select', () => import('./design-cards').then(({ setupDesignSelect }) => setupDesignSelect));
+// PaletteCards: the saved palettes to use or delete, with the Add palette dialog (core/palette-cards.js).
+defineLazy('palette-cards', () => import('./palette-cards').then(({ setupPaletteCards }) => setupPaletteCards));
+// The theme toggles: rainbow, mode, glass and reset, each on its own element (core/theme-toggles.js).
+defineLazy('rainbow-toggle', () => import('./theme-toggles').then(({ setupRainbowToggle }) => setupRainbowToggle));
+defineLazy('mode-toggle', () => import('./theme-toggles').then(({ setupModeToggle }) => setupModeToggle));
+defineLazy('glass-toggle', () => import('./theme-toggles').then(({ setupGlassToggle }) => setupGlassToggle));
+defineLazy('theme-reset', () => import('./theme-toggles').then(({ setupThemeReset }) => setupThemeReset));
+
+// The mini theme editor's row (its one behaviour: the ring round the element it themes). The full editor has no setup:
+// its tiles are their own components.
+defineLazy('mini-theme-editor', () => import('./theme-editor').then(({ setupMiniThemeEditor }) => setupMiniThemeEditor));
 define('drawer', dialog);
 
 /*
- * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, uses the same Swiper), with the
+ * Carousel: its slides in a Swiper (the React Carousel, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
@@ -152,42 +166,23 @@ const startCarousel = (root, Swiper, { A11y }) => {
   // Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
   root.dataset.pager = 'positions';
   const pager = root.querySelector(':scope > [data-component="slider-pager"]');
-  const count = pager?.querySelector('span');
   const swiper = new Swiper(container, {
     modules: [ A11y ],
     slidesPerView: 'auto',
     spaceBetween: 24,
+    watchSlidesProgress: true,
     a11y: { containerMessage: 'Carousel' },
   });
-  // With slidesPerView 'auto' the track can stop short of the last slide (its last position is the track's end), and Swiper's
-  // active slide stays on the slide at the left edge there. So the pager counts positions (snaps), not slides, and Next and
-  // Previous step one position at a time. Each slide is one position here (slidesPerGroup 1).
-  const show = () => { if (count) count.textContent = `${swiper.snapIndex + 1} / ${swiper.snapGrid.length}`; };
-  swiper.on('snapIndexChange', show);
-  swiper.on('slideChange', show);
-  swiper.on('snapGridLengthChange', show); // a resize can change the number of positions (it depends on the width)
-  show();
-  const onPrev = () => swiper.slideTo(Math.max(swiper.snapIndex - 1, 0));
-  const onNext = () => swiper.slideTo(Math.min(swiper.snapIndex + 1, swiper.snapGrid.length - 1));
-  // The arrow keys, while the carousel is on screen (the same test Swiper's Keyboard module made).
-  const onKey = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const box = container.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
-    (e.key === 'ArrowRight' ? onNext : onPrev)();
-  };
-  const prev = pager?.querySelector('[data-name="prev"]');
-  const next = pager?.querySelector('[data-name="next"]');
-  prev?.addEventListener('click', onPrev);
-  next?.addEventListener('click', onNext);
-  window.addEventListener('keydown', onKey);
+  // The pager's count, prev and next (core/slider-pager.js, shared with the pager on its own).
+  const undo = connectPager(swiper, { container, pager });
   return () => {
-    prev?.removeEventListener('click', onPrev);
-    next?.removeEventListener('click', onNext);
-    window.removeEventListener('keydown', onKey);
+    undo();
     swiper.destroy(true, true);
   };
 };
+
+// SliderPager on its own: the Swiper before it is the slider it pages (core/slider-pager.js). Inside a carousel, the carousel's.
+define('slider-pager', setupSliderPager);
 
 define('carousel', (root) => {
   let stop = () => {};
@@ -202,40 +197,34 @@ define('carousel', (root) => {
 });
 
 // FileDrop: drop zone, checks and the list of chosen files (core/file-drop.js).
-define('file-drop', fileDrop);
+defineLazy('file-drop', () => import('./file-drop').then(({ fileDrop }) => fileDrop));
 
 // Section divider (Divider): one that follows the scroll; the rest is CSS.
-define('divider', watchDivider);
+defineLazy('divider', () => import('./divider').then(({ watchDivider }) => watchDivider));
 
 // Consent: the cookie banner (core/consent.js).
-define('consent', watchConsent);
+defineLazy('consent', () => import('./consent').then(({ watchConsent }) => watchConsent));
 
 // CountUp: its number counts up from 0 the first time it scrolls into view (core/count-up.js).
-define('count-up', countUp);
+defineLazy('count-up', () => import('./count-up').then(({ countUp }) => countUp));
 
 // Clock: a live clock, digital, analog or flip (core/clock.js).
-define('clock', setupClock);
+defineLazy('clock', () => import('./clock').then(({ setupClock }) => setupClock));
 
 // Counter, and a Stopwatch with its own Start / Stop (core/counter.js).
-define('counter', setupCounter);
-define('stopwatch', setupStopwatch);
+defineLazy('counter', () => import('./counter').then(({ setupCounter }) => setupCounter));
+defineLazy('stopwatch', () => import('./counter').then(({ setupStopwatch }) => setupStopwatch));
 
-// Blur: the goo filter's blur, sized to its parent (components/ui/blur.js: 5 + the parent's width / 75). Measured
-// once layout has settled (the first ResizeObserver callback, not at init) and again on every resize.
-define('blur', (svg) => {
-  const blur = svg.querySelector('feGaussianBlur');
-  if (!blur) return;
-  const size = () => blur.setAttribute('stdDeviation', String(parseInt(5 + svg.parentNode.offsetWidth / 75)));
-  const observer = new ResizeObserver(size);
-  observer.observe(svg.parentNode);
-  return () => observer.disconnect();
-});
+// AnimPlayer (visuals/animations.js, removed by task 163): the picked animation on the stage (core/anim-player.js).
+defineLazy('anim-player', () => import('./anim-player').then(({ setupAnimPlayer }) => setupAnimPlayer));
 
 // Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
-define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
+defineLazy('parallax', () => import('./parallax').then(({ watchParallax }) => (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2))));
 
-// Countdown: a goo-digit named "countdown" counts down from data-from (core/countdown.js). Other goo-digits stay as they are.
-define('goo-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
+// Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
+defineLazy('gauge', () => import('./gauge').then(({ setupGauge }) => setupGauge));
+defineLazy('radar', () => import('./radar').then(({ setupRadar }) => setupRadar));
+defineLazy('blur-digit', () => import('./countdown').then(({ watchCountdown }) => (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined)));
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
@@ -358,6 +347,9 @@ define('tab-bar', (box) => {
   ]);
 });
 
+// CodeTabs: the value per language is announced on each edit (core/code-tabs.js).
+defineLazy('code-tabs', () => import('./code-tabs').then(({ codeTabs }) => codeTabs));
+
 // Inverse mode: the element in the mode opposite its surroundings' (core/inverse-mode.js).
 define('inverse-mode', watchInverseMode);
 
@@ -365,48 +357,57 @@ define('inverse-mode', watchInverseMode);
 define('typeset', (el) => { typesetElement(el); });
 
 // StepBar (widgets/nav.js): the picked step moves; the rest is CSS (core/step-bar.js).
-define('step-bar', stepBar);
+defineLazy('step-bar', () => import('./step-bar').then(({ stepBar }) => stepBar));
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
-define('radial-menu', radialMenu);
+defineLazy('radial-menu', () => import('./radial').then(({ radialMenu }) => radialMenu));
+defineLazy('data-table', () => import('./data-table').then(({ dataTable }) => dataTable));
+
+// Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
+defineLazy('pagination', () => import('./pagination').then(({ setupPagination }) => setupPagination));
+// DateTime: a native <time datetime>; its text is set from the value and data-show, data-time-zone, data-end (core/date-time.js, task 165).
+defineLazy('date-time', () => import('./date-time').then(({ setupDateTime }) => setupDateTime));
+// Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
+defineLazy('price', () => import('./price').then(({ setupPrice }) => setupPrice));
+// TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).
+defineLazy('tag-input', () => import('./tag-input').then(({ tagInput }) => tagInput));
 
 /*
  * Map: the Google map (core/maps.js) when the box comes near the screen, so the page doesn't pay for it up front;
  * Google's embed without a key. data-key (or the page's window.marccentMapsKey), data-latitude, data-longitude, data-zoom;
- * data-marker for a pin on the center (data-title, data-link: a Google Maps address its click opens); data-markers,
- * pins as JSON ([{ "lat", "lng", "title", "link" }]), clustered unless data-cluster="false", the map fitting them
- * unless data-fit="false"; data-embed for the fallback. What's in the box until then (a no-script link) stays when
- * nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
+ * data-rows: the places as JSON, one pin each ([{ "latitude", "longitude", "title", "link" }], a field group's rows),
+ * clustered unless data-cluster="false", the map fitting them unless data-fit="false"; data-title and data-embed for the
+ * fallback. What's in the box until then (a no-script link) stays when nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
  */
-// data-markers: the pins, or none when it isn't a JSON list.
-const places = (json) => {
+// data-rows: the places, or none when it isn't a JSON list (core/maps.js skips a row without a latitude and longitude).
+const rows = (json) => {
   try {
     const list = JSON.parse(json ?? '[]');
-    return Array.isArray(list) ? list.filter((p) => Number.isFinite(Number(p?.lat)) && Number.isFinite(Number(p?.lng))) : [];
+    return Array.isArray(list) ? list : [];
   } catch {
     return [];
   }
 };
-define('map', (box) => {
-  const d = box.dataset;
-  let map = null;
-  let stopWatching = watchInView(box, async (near) => {
-    if (!near || map) return;
-    stopWatching();
-    stopWatching = null;
-    map = await drawMap(box, {
-      key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
-      marker: 'marker' in d ? { title: d.title, link: d.link } : undefined, markers: places(d.markers),
-      cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
-    });
-  }, '400px');
-  const recolor = new MutationObserver(() => requestAnimationFrame(() => map && restyleMap(map)));
-  const options = { attributes: true, attributeFilter: [ 'style', 'class', 'data-theme', 'data-design' ] };
-  recolor.observe(document.documentElement, options);
-  const scope = box.parentElement?.closest('[data-theme], [data-design]');
-  if (scope && scope !== document.documentElement) recolor.observe(scope, options);
-  return all([ () => stopWatching?.(), () => recolor.disconnect() ]);
-});
+defineLazy('map', () => import('./maps').then(({ drawMap, restyleMap }) => (box) => {
+    const d = box.dataset;
+    let map = null;
+    let stopWatching = watchInView(box, async (near) => {
+      if (!near || map) return;
+      stopWatching();
+      stopWatching = null;
+      map = await drawMap(box, {
+        key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
+        rows: rows(d.rows),
+        cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
+      });
+    }, '400px');
+    const recolor = new MutationObserver(() => requestAnimationFrame(() => map && restyleMap(map)));
+    const options = { attributes: true, attributeFilter: [ 'style', 'class', 'data-theme', 'data-design' ] };
+    recolor.observe(document.documentElement, options);
+    const scope = box.parentElement?.closest('[data-theme], [data-design]');
+    if (scope && scope !== document.documentElement) recolor.observe(scope, options);
+    return all([ () => stopWatching?.(), () => recolor.disconnect() ]);
+}));
 
 // The page scrolled: <html data-scrolled> once it leaves its top, so .solid-on-scroll (utilities.css) turns solid with
 // it (the Floating header pattern, PATTERNS.md). One passive listener, started with the engine.

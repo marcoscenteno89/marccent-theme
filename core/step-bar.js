@@ -1,5 +1,5 @@
 /*
- * StepBar (components/widgets/nav.js): steps as chevrons; clicking one picks it. The steps before the current one are
+ * StepBar (nav.js (React, removed by task 131)): steps as chevrons; clicking one picks it. The steps before the current one are
  * filled and show a check, the current one takes the gradient and aria-current="step", the rest are a neutral.
  * The markup has every step (the React one renders the same); this only moves the current one. A pick fires
  * marccent:pick (detail: { index }), bubbling from the bar.

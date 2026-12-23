@@ -111,6 +111,17 @@ Status: plan. Task 009 builds `scripts/css-duplicates.mjs` (not yet run in `npm 
 
 The check reads rendered markup, not the JavaScript that builds it. A component that has no case in `markup/cases.json` is not covered by it; section 0's coverage check is where that gap is closed. Fixes for the failing findings are tasks in `docs/tasks/marccent-theme/`, in order.
 
+## 3d. Manual check: the theme editor (task 099, #457)
+
+A person runs this on the cases page after tasks 074 to 076, 098 and 099 merge. Code does not run it in its own task.
+
+1. Open the cases page at phone, tablet and desktop widths, in light and dark.
+2. Design cards: every design style shows a card with its name, its description and a Use button. The style in use shows "In use" and is pressed. Press Use on another card: the page takes that design, and the heading names it.
+3. Design select: the expand button shows the swatchbook icon. On a wide row it widens to show the select. Choosing a style changes the page design.
+4. Carousel: the pager arrows move the slides, and the cards keep their order.
+5. Palette cards and palette swatches still switch palettes as before.
+6. Report each item as PASS or FAIL, with the width and the mode.
+
 ## 4. How Code writes a test for a task
 
 1. Read this file and the task's **Checks** section. Every check in the task maps to a test or to a named Chrome step.

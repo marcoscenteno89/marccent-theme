@@ -10,8 +10,8 @@
  * 4.5); the patterns and variants still listed are reported, waiting to leave.
  *
  * Admin: every kind of admin data a component needs (markup/settings.json) is one of outputs.json's kinds, and every
- * output with an admin says which of its tools provides each kind. Fails on a kind that isn't defined; reports (and
- * with --strict fails on) a kind an admin output has no tool for yet, and components whose settings aren't written.
+ * CMS Output says which of its tools provides each kind. Fails on a kind that isn't defined; reports (and
+ * with --strict fails on) a kind a CMS Output has no tool for yet, and components whose settings aren't written.
  *
  * Sizing (PRODUCT-LINE.md section 4, rule 9): no component in styles/components sets its own width or outer margin.
  * Fails on a width, max-width, min-width or margin on a component's root (the selector is the root itself, with no
@@ -127,7 +127,7 @@ if (option('--render')) {
     }
   }
 
-  // The admin pattern: what each component needs, and which tool gives it on each output that has an admin.
+  // The admin pattern: what each component needs, and which tool gives it on each CMS Output.
   if (!option('--adapter')) {
     const settings = JSON.parse(readFileSync(join(ROOT, 'markup/settings.json'), 'utf8'));
     const needs = {};
@@ -210,11 +210,14 @@ if (option('--render')) {
     }
     // Each setting is a prop of its component by the same full-word name (5.4; content is its children), read from the
     // component's source: the settings can't drift from the code, and a short prop can't come back.
-    const sources = readdirSync(join(ROOT, 'components'), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(ROOT, 'components', f), 'utf8'));
+    // components/ is gone (#1213): no source is left to read, so the props check is reported, not run, for those components.
+    const sourceDir = join(ROOT, 'components');
+    const sources = existsSync(sourceDir) ? readdirSync(sourceDir, { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(sourceDir, f), 'utf8')) : [];
+    const unread = [];
     for (const [component, s] of Object.entries(settings)) {
       if (!s.settings || !Object.keys(s.settings).length) continue;
       const source = sources.find((t) => new RegExp(`^(?:export )?(?:const|function) ${component} = \\(\\{`, 'm').test(t));
-      if (!source) continue; // no props to read (an element, a filter): written by hand
+      if (!source) { unread.push(component); continue; } // no props to read (an element, a filter), or no source left: written by hand
       const head = source.match(new RegExp(`^(?:export )?(?:const|function) ${component} = \\(\\{([\\s\\S]*?)\\}\\) =>`, 'm'))?.[1] ?? '';
       const names = (h) => h.split(/,(?![^{[]*[}\]])/).map((p) => p.split('=')[0].split(':')[0].trim().replace(/'/g, ''));
       const props = new Set(names(head));
@@ -231,6 +234,7 @@ if (option('--render')) {
         if (!props.has(prop)) { console.log(`FAIL settings: ${component}.${key} isn't one of its props (${prop})`); failed++; }
       }
     }
+    if (unread.length) console.log(`todo props: ${unread.length} components' settings aren't checked against their props: components/ (the only source) is gone since #1213`);
     const unwritten = Object.entries(settings).filter(([, s]) => s.settings === null && [ 'component', 'container' ].includes(s.kind) && !s.planned).map(([c]) => c);
     missing += unwritten.length;
     console.log(unwritten.length ? `todo settings: ${unwritten.join(', ')} not written yet (T-029)` : `ok   settings: every component that stays (${Object.values(settings).filter((s) => s.settings).length}), ${Object.values(settings).reduce((n, s) => n + Object.keys(s.settings ?? {}).length, 0)} settings`);
@@ -241,9 +245,9 @@ if (option('--render')) {
 // to say what it is. Other classes (parts, modifiers, states) aren't roots: a rule on a part is sized inside its root.
 const ROOTS = {
   block: ['board', 'swiper', 'compare', 'divider', 'dock-items', 'field', 'inline-form', 'pairs', 'header',
-    'graph', 'map', 'marquee', 'menu', 'spinner', 'loader-bar', 'loader-bars', 'loader-dots', 'loader-flip', 'loader-orbit',
+    'map', 'marquee', 'menu', 'spinner', 'loader-bar', 'loader-bars', 'loader-dots', 'loader-flip', 'loader-orbit',
     'loader-pulse', 'loader-ring', 'calendar', 'card-fan', 'clock-analog', 'clock-flip', 'gauge', 'orbit', 'radar',
-    'theme-editor', 'mini-theme-editor', 'scenery-layer'],
+    'theme-editor', 'mini-theme-editor'],
   replaced: ['input', 'table'], // a form control or a table: auto doesn't fill, so 100% is how they fill (it's the parent's width)
   inline: ['btn', 'chip', 'avatar', 'rating', 'fa', 'fa-solid', 'fa-regular', 'fa-brands'],
   overlay: ['consent', 'modal', 'float', 'toast', 'toggle-panel', 'menu-panel'], // outside the flow: sized against the screen
@@ -260,6 +264,48 @@ const ALLOWED = {
 };
 // Open tickets that excuse a declaration until they ship: "root property" → ticket. Delete the line with the fix.
 const SIZING_EXCEPTIONS = {};
+// Component hovers still outside styles/hovers.css on master (38 rules, checked 2026-12-09 at 059), as "file | selector"
+// (see the hovers check below). Each moves into hovers.css in its own change; no new one may be added.
+const HOVER_EXCEPTIONS = [
+  'styles/components/button.css | .btn-link:hover',
+  'styles/components/button.css | .btn:hover, .btn[aria-pressed="true"]',
+  'styles/components/card-fan.css | .card-fan:is(:hover, :focus-within) .card-fan-item',
+  'styles/components/dock.css | .dock-items > li:has(> .dock-item:is(:hover, :focus-visible))',
+  'styles/components/dock.css | .dock-items > li:has(+ li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li',
+  'styles/components/dock.css | .dock-items > li:has(+ li + li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li + li',
+  'styles/components/marquee.css | .marquee:is(:hover, :focus-within) > .marquee-track',
+  'styles/components/menu.css | .menu-link:hover',
+  'styles/components/menu.css | .menu-quiet > :is(.menu-link, .menu-dropdown > summary):is(:hover, :focus-visible)',
+  'styles/components/menu.css | .btn.menu-fold-toggle:hover',
+  'styles/components/rating.css | .rating-star:hover',
+  'styles/components/rating.css | .rating:not(:disabled):hover .rating-star',
+  'styles/components/rating.css | .rating:not(:disabled) .rating-star:hover, .rating:not(:disabled) .rating-star:has(~ .rating-star:hover)',
+  'styles/components/table.css | .table tbody tr:hover > *',
+  'styles/designs.css | main a:not(.btn):hover',
+  'styles/designs.css | .btn:hover .btn-icon',
+  'styles/designs.css | .btn:hover',
+  'styles/designs.css | :where(:scope)[data-theme=light] .btn:is(:hover, [aria-pressed="true"]), [data-theme=light] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/designs.css | :where(:scope)[data-theme=dark] .btn:is(:hover, [aria-pressed="true"]), [data-theme=dark] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/designs/kinetic.css | main a:not(.btn):hover',
+  'styles/designs/kinetic.css | .btn:hover .btn-icon',
+  'styles/designs/liquid-glass.css | .btn:hover',
+  'styles/designs/modern.css | .btn:hover',
+  'styles/designs/neumorphism.css | :where(:scope)[data-theme=light] .btn:is(:hover, [aria-pressed="true"]), [data-theme=light] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/designs/neumorphism.css | :where(:scope)[data-theme=dark] .btn:is(:hover, [aria-pressed="true"]), [data-theme=dark] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/designs/playful.css | .btn:hover',
+  'styles/themes/kinetic.css | main a:not(.btn):hover',
+  'styles/themes/kinetic.css | .btn:hover .btn-icon',
+  'styles/themes/liquid-glass.css | .btn:hover',
+  'styles/themes/modern.css | .btn:hover',
+  'styles/themes/neumorphism.css | [data-theme=light] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/themes/neumorphism.css | [data-theme=dark] .btn:is(:hover, [aria-pressed="true"])',
+  'styles/themes/playful.css | .btn:hover',
+  'styles/tokens/colors.css | .btn:is(.primary, .secondary, .danger, .success, .info):is(:hover, [aria-pressed="true"])',
+  'styles/tokens/colors.css | .btn.light:is(:hover, [aria-pressed="true"])',
+  'styles/tokens/colors.css | .btn.dark:is(:hover, [aria-pressed="true"])',
+  'styles/tokens/colors.css | .btn.gradient:is(:hover, [aria-pressed="true"])',
+  'styles/tokens/colors.css | .btn:is(.outline-primary, .outline-secondary, .outline-danger, .outline-success, .outline-info):is(:hover, [aria-pressed="true"])',
+];
 
 if (!option('--adapter') && !option('--render')) {
   const kindOf = Object.fromEntries(Object.entries(ROOTS).flatMap(([kind, roots]) => roots.map((r) => [r, kind])));
@@ -394,6 +440,34 @@ if (!option('--adapter') && !option('--render')) {
   for (const f of left) console.log(`FAIL imports: styles/components/${f} isn't in styles/components.css, so dist/ and server-rendered pages lack it`);
   failed += left.length;
   if (!left.length) console.log('ok   imports: every component stylesheet is in components.css');
+}
+
+// Hovers (PRODUCT-LINE.md section 4, rule 12, 2026-12-09): every hover lives in styles/hovers.css. A :hover rule in
+// another file of styles/ fails when its selector names a component: a data-component, or a class of a component in
+// styles/components (.btn, .rating-star). HOVER_EXCEPTIONS lists the ones already on master, to move into hovers.css;
+// a new one fails. Delete a line when its rule moves.
+if (!option('--adapter') && !option('--render')) {
+  const COMPONENT_CLASSES = { button: [ 'btn' ] }; // a component whose class isn't its file's name
+  const components = readdirSync(join(ROOT, 'styles/components')).filter((f) => f.endsWith('.css')).map((f) => f.slice(0, -4))
+    .flatMap((n) => [ n, ...(COMPONENT_CLASSES[n] ?? []) ]);
+  const namesComponent = (selector) => /\[data-component[=\]]/.test(selector)
+    || [ ...selector.matchAll(/\.([a-z][\w-]*)/g) ].some(([ , c ]) => components.some((n) => c === n || c.startsWith(`${ n }-`)));
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.css') ? [ join(d, e.name) ] : []));
+  const before = failed;
+  for (const file of walk(join(ROOT, 'styles'))) {
+    const rel = file.slice(ROOT.length + 1);
+    if (rel === 'styles/hovers.css') continue;
+    const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+      const selector = m[1].replace(/\s+/g, ' ').trim();
+      if (!/:hover\b/.test(selector) || !namesComponent(selector)) continue;
+      const key = `${ rel } | ${ selector }`;
+      if (HOVER_EXCEPTIONS.includes(key)) continue;
+      console.log(`FAIL hovers: ${ key }: a component's hover belongs in styles/hovers.css (PRODUCT-LINE.md 4, rule 12)`);
+      failed++;
+    }
+  }
+  if (failed === before) console.log('ok   hovers: every component hover is in styles/hovers.css');
 }
 
 // Text formats (#26): each names an element and classes the theme has, so an editor's format gets the theme's look.
