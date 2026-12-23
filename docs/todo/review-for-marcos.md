@@ -6,7 +6,7 @@ Each question gives the situation, the options, Hub's recommendation, and whethe
 
 - **Situation.** `scripts/markup.mjs` renders each component with React's `renderToStaticMarkup`, and `npm test` runs it. 32 files under `components/` and `lib/` use JSX without importing React, so the grep in task 021 does not find them (the list is in `docs/VANILLA-MIGRATION.md`). Deleting the React files breaks `npm run markup` and `npm test`.
 - **Options.** (a) Keep React only as a build-time renderer in `scripts/`. The shipped theme has no React at runtime. (b) Write the markup source as HTML templates, with a small generator. (c) Keep JSX and the React JSX runtime as a dependency. (c) contradicts #221 ("no exceptions").
-- **Hub recommends (a) for 1.0.** It is the smallest change, `markup/reference.json` stays the same, and nothing shipped contains React. Revisit (b) after 1.0.
+- **Hub recommends (a).** It is the smallest change, `markup/reference.json` stays the same, and nothing shipped contains React. Revisit (b) later.
 - **Rule or one-off.** A rule. It decides what "no React" means in PRODUCT-LINE.md section 4, rule 11.
 
 ## 2. OrbitClock (#270): resolved, not a theme blocker (Hub, 2026-12-11)
@@ -16,24 +16,17 @@ Each question gives the situation, the options, Hub's recommendation, and whethe
 - **Open.** Whether the pattern's `<time data-component="clock">` has a vanilla setup in core is not checked by this note.
 - **Rule or one-off.** A correction of a task fact. Marcos confirms on the PR.
 
-## 3. The 1.0 exit criteria (proposal: `docs/proposals/1.0-exit-criteria.md`)
-
-- **Situation.** PRODUCT-LINE.md 3.1 defines 1.0 as theme 1.0.0 plus the wp adapters on it, and the wp test site working with every component. It has no exit criteria for accessibility, performance, browser or PHP support, or test coverage.
-- **Options.** Adopt the table as written. Adopt it with changes. Keep 3.1 as it is.
-- **Hub recommends.** Adopt, with the owners changed where you want. This is in the proposal only and does not change PRODUCT-LINE.md. Adopting it later is a rule change, which needs your OK on that PR.
-- **Rule or one-off.** A rule, if adopted.
-
 ## 4. Who cuts release tags: decided (Marcos, 2026-12-01)
 
 - **Decided.** Marcos cuts the tags. `docs/RELEASES.md` and `docs/AGENTS.md` said Hub did; both are changed in this PR. Hub still merges release PRs and tells you the merge commit.
 - **Check.** Confirm the two changed lines in this PR are what you want.
 
-## 5. The Next site (`marccent`) and the other frozen sites
+## 5. The Next site (`marccent`) and the other inactive sites
 
-- **Situation.** The Next site is the `marccent` repo, which is frozen in `docs/projects.json`. It still uses `react/`, so task 021 breaks it. The frozen-project rule (WORKING.md rule 9, AGENTS.md rule 12) says no work on a frozen project unless you ask. So no task was written for it.
-- **Options.** (a) You say "write it now", and Hub writes a blocked task. (b) Wait until you unfreeze it.
+- **Situation.** The Next site is the `marccent` repo, which is inactive in `docs/projects.json`. It still uses `react/`, so task 021 breaks it. The inactive-project rule (WORKING.md rule 9, AGENTS.md rule 12) says no work on an inactive project unless you ask. So no task was written for it.
+- **Options.** (a) You say "write it now", and Hub writes a blocked task. (b) Wait until you ask for it.
 - **Hub recommends (b).** This line records the break now, so it is not lost.
-- **Rule or one-off.** Your call on the freeze, which is a rule.
+- **Rule or one-off.** Your call: which projects are active is a rule.
 
 ## 6. Scenery parallax in task 020
 

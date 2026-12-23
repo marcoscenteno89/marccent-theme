@@ -5,7 +5,7 @@ Issue: #1149 (labels `code`, `project: marccent-theme`). The PR says `Closes #11
 Blocked by: none
 Needs Marcos: none
 Branch base: master
-Freeze: freeze-safe. The React Countdown's `onDone` callback is restored as the DOM event `countdown-done` that core/countdown.js already fires. This adds a test and docs; no new option.
+Scope: The React Countdown's `onDone` callback is restored as the DOM event `countdown-done` that core/countdown.js already fires. This adds a test and docs; no new option.
 MDN page checked: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent (check before writing the test). If developer.mozilla.org cannot be reached from the cloud, say so in the PR body and stop at the MDN step.
 Give to: Code in marccent-theme
 

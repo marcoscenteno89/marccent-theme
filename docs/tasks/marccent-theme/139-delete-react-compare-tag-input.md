@@ -9,7 +9,7 @@ Needs Marcos: none
 
 ## Why
 
-Both React files still exist on master and no removal task names them (task 125 and 126 list other leaf files). Removing React goes before 1.0 (AGENTS.md, 2026-12-14). Their plain-JS twins are already on master:
+Both React files still exist on master and no removal task names them (task 125 and 126 list other leaf files). No release carries React (AGENTS.md, 2026-12-14). Their plain-JS twins are already on master:
 - `core/compare.js` (Compare)
 - `core/tag-input.js` (TagInput), registered as `define('tag-input')` in `core/components.js`
 

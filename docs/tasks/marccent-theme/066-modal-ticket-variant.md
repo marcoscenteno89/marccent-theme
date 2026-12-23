@@ -1,5 +1,5 @@
 # Task 066: Modal's ticket look onto the ticket variant
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: marccent-theme#733
 Branch base: master
@@ -11,9 +11,9 @@ Modal's ticket look is a second copy of the ticket design. The ticket design is 
 
 Marcos, 2026-12-10: ticket is a design utility; most items should be able to use it, and more variants will be added later. Keep it as one design, not a shape.
 
-## Why blocked
+## Watch out
 
-It is a post-1.0 change (`after 1.0` label on issue #733). The two looks are built differently, so the Modal's look will change on screen: its notched edges are two boxes (`.notch-bottom` and `.notch-top` in `styles/utilities.css`) with a band in the theme gradient, while the variant is one masked box with a stub (`styles/variants.css`). Pick one construction and check it in Chrome before the switch. Do not start until the freeze ends.
+The two looks are built differently, so the Modal's look will change on screen: its notched edges are two boxes (`.notch-bottom` and `.notch-top` in `styles/utilities.css`) with a band in the theme gradient, while the variant is one masked box with a stub (`styles/variants.css`). Pick one construction and check it in Chrome before the switch.
 
 ## Files
 
