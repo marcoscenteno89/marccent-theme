@@ -56,6 +56,15 @@
         "classes": "primary",
         "align": "justify-self-start"
       }
+    },
+    {
+      "case": "lifts onto a ledge, the icon steps forward",
+      "fields": {
+        "label": "Message me",
+        "href": "/contact",
+        "icon": "message",
+        "classes": "primary hover-lift hover-nudge"
+      }
     }
   ],
   "cardButton": [
@@ -296,6 +305,19 @@
         "variant": "ticket",
         "classes": "",
         "content": "<p>Admit one</p>"
+      }
+    },
+    {
+      "case": "a top bar on hover, a photo that zooms",
+      "fields": {
+        "surface": "bg border",
+        "round": true,
+        "padding": "pad",
+        "gap": "gap-sm",
+        "hover": "hover-bar",
+        "center": false,
+        "classes": "hover-zoom",
+        "content": "<img src=\"/media/hero.jpg\" alt=\"A field at dawn\" width=\"1600\" height=\"900\" loading=\"lazy\"><p>Inside</p>"
       }
     }
   ],
