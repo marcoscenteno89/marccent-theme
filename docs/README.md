@@ -1,7 +1,7 @@
 # Marccent docs
 
 The one home for the product line's rules. The other projects keep none of their own: their `docs/README.md` and
-`CLAUDE.md` link here. The work itself is GitHub Issues in marccent-theme, on the
+`CLAUDE.md` link here. The work itself is GitHub Issues, each in its own project's repo, on the
 [Marccent board](https://github.com/users/marcoscenteno89/projects/1) (PRODUCT-LINE.md section 8).
 
 - [PRIORITY.md](PRIORITY.md): replaced; the agent queue's order is in agent-queue's `docs/SERVICE.md`.

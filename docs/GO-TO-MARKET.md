@@ -222,7 +222,7 @@ the browser; Marcos does everything that needs his accounts, money, customers or
 | 8 | Ask whether each family site may go public, and when (for case studies) | Marcos, then Devops | Now, within 30 days |
 | 9 | Write `docs/roles/marketing.md` in full (the stub has no procedure) | Hub (docs PR) | After D2, D3 and D5 to D9 |
 | 10 | Write the after-1.0 issues for ad-click capture on forms, conversion event on submit, per-page tracking codes and A/B tests. Label `after 1.0` and the `project:` label of the repo that owns each | Hub (issues), only after Marcos says go | After Marcos says go |
-| 11 | Theme gate and wp gate (step C) | Code in marccent-theme, marccent-blocks, marccent-wp; Chrome for the browser checks | Already the queue's work (PRIORITY.md) |
+| 11 | Theme gate and wp gate (step C) | Code in marccent-theme, marccent-blocks, marccent-wp; Chrome for the browser checks | Queue work, ordered by issue priority and "Blocked by" |
 | 12 | Hosting decision (the devops open decision) | Marcos | Now, within 30 days |
 | 13 | Release 1.0.0 (step D, Day 1) | Devops (Hub gate and release) | When step C passes |
 | 14 | Build marccent-web to 1.0 (step E) | Code in marccent-wp (or the site's own repo), with the Developer and SEO role docs | Day 1 to 30 |
@@ -277,7 +277,7 @@ Opened or checked:
 - docs/SITES.md (site statuses, addresses).
 - docs/roles/seo.md (Rank Math decision; title 60 and description 160), docs/roles/devops.md (hosting is Marcos's open decision),
   docs/roles/marketing.md (stub).
-- docs/PRIORITY.md (queue order, updated 2026-12-04).
+- docs/PRIORITY.md (the old queue order, updated 2026-12-04; the queue no longer reads it).
 - Business plan and marketing plan (Claude Docs: https://claude.ai/artifact/RVrySA7GSZaBebE3aRZWwt and
   https://claude.ai/artifact/36ugpwSHkgcVr8Z44TLfrc).
 
