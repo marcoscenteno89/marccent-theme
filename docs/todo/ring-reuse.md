@@ -1,18 +1,18 @@
-# After 1.0: one helper for items and values that move by angle (decision pending)
+# One helper for items and values that move by angle (decision pending)
 
-Status: decided 2026-12-06 (Marcos: option C; freeze exception to open the tasks now, decision card). Helper now, after 1.0. Queue tasks: 033 (`core/ring.js`, issue #522) and 034 (Orbit and radial switch, issue #523), opened 2026-12-06 as a freeze exception (Marcos, decision card "Open now as a freeze exception"); 034 prefers after 033 and rebases if 033 or PR #323 is unmerged. Task 030 (radar, gauge) uses the helper. The thin `data-component="ring"` (layered option) stays a later decision, not in any task.
+Status: decided 2026-12-06 (Marcos: option C, decision card). Queue tasks: 033 (`core/ring.js`, issue #522) and 034 (Orbit and radial switch, issue #523), opened 2026-12-06 (Marcos, decision card); 034 prefers after 033 and rebases if 033 or PR #323 is unmerged. Task 030 (radar, gauge) uses the helper. The thin `data-component="ring"` (layered option) stays a later decision, not in any task.
 Found 2026-12-06. First draft (Orbit as the base) was wrong: Marcos (2026-12-06) meant a generic helper for "items that move in
 circles", which Orbit, the radial menu, the radar, the gauge and the clock could all use. Orbit is one consumer, not the base.
 Code facts read on master 2010fb7.
 
 ## Short answer
 
-- Yes, a small generic helper is doable and worth it, but only as a sequenced change after 1.0.
+- Yes, a small generic helper is doable and worth it, but only as a sequenced change.
 - The helper is five pure functions in `core/ring.js`: a fraction from a value, an angle from a fraction, a shortest turn,
   a transform string for a point on a ring, and a polar point for SVG. No DOM, no timers, no state.
 - Today the same angle rules are written in six places. Two are duplicates of each other (the shortest-turn line), and the
   rest are per-component. Four of the six are React and go away with task 021.
-- Recommendation: after 1.0, write `core/ring.js` with its first two consumers, the vanilla Orbit and radial menu, after task
+- Recommendation: write `core/ring.js` with its first two consumers, the vanilla Orbit and radial menu, after task
   021 and after the radial ring in PR #323 lands. Radar and gauge use it when their vanilla ports (task 030) happen.
   The clock, the progress rings and the speedometer keep their CSS math (see "Stays out").
 
@@ -91,7 +91,7 @@ Not a consumer: `components/ui/clock.js` and `core/clock.js` (the clock's time m
 - A. Keep as is. The duplicates die with React (#6-#9). Vanilla keeps #1-#3 and #5 as separate copies. Lowest risk, no gain beyond 021.
 - B. `core/ring.js` now, with all consumers. Not recommended: it adds a file to a migration that is still moving (tasks 010, 022,
   025, 030), so the same files change twice.
-- C. (recommended) `core/ring.js` after 1.0, written with its first consumers (orbit, radial) after task 021 and the radial ring
+- C. (recommended) `core/ring.js`, written with its first consumers (orbit, radial) after task 021 and the radial ring
   (PR #323) land. Radar and gauge use it in their task 030 port.
 
 ## Three shapes compared
@@ -114,7 +114,7 @@ Not a consumer: `components/ui/clock.js` and `core/clock.js` (the clock's time m
    - Makes sense: yes, for the ring part only. Gauge, clock and the conic rings stay helper-only (no component).
 
 **Recommendation: 3, but with the component kept thin and only where two ring users need the same markup.** Build the helper
-first (after 1.0). Add the generic ring component only if the radial menu's ring and Orbit's `positions` mode end up with the
+first. Add the generic ring component only if the radial menu's ring and Orbit's `positions` mode end up with the
 same markup, and only then. Until then, the helper alone (1) is enough.
 
 Props of the generic ring component (`data-component="ring"`, markup-engine attributes, all optional):
@@ -132,15 +132,14 @@ reduced motion (`core/motion.js`), the pointer and hub (Orbit).
 
 ## Recommendation summary
 
-- After 1.0: `core/ring.js` (helper), first with its two vanilla users, orbit and radial, after task 021 and PR #323 land.
-- The generic component is a second step, only if option 3's condition holds. Not in 1.0.
+- First: `core/ring.js` (helper), first with its two vanilla users, orbit and radial, after task 021 and PR #323 land.
+- The generic component is a second step, only if option 3's condition holds.
 - Radar and gauge use the helper in their task 030 port. Gauge and clock do not become components.
 - Honest cons: the gain is small (about 15 lines and one angle rule), it touches Orbit and the radial menu (both have Chrome
-  checks), and bundle size is not measured. Not in 1.0: the freeze allows finishing, not refactoring, and both files are in
-  active PRs.
+  checks), and bundle size is not measured. Both files were in active PRs when this was written.
 
 ## Decision for Marcos
 
-Option C after 1.0 (helper now, component later only if the condition holds), option A (no helper), or option 2 (component only, which I advise against). One answer on this file's status line.
+Option C (helper now, component later only if the condition holds), option A (no helper), or option 2 (component only, which I advise against). One answer on this file's status line.
 
 Give to: Marcos

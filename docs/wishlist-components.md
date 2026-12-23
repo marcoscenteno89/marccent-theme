@@ -6,7 +6,7 @@ description: Components we might build someday, not in the pipeline. Read before
 # Wishlist components: maybe someday, not in the pipeline
 
 This file lists components the theme might get later. Nothing here is planned, scheduled or in a task. A component moves
-out of this file only when Marcos asks for it, and then it becomes an issue labeled `after 1.0` (or a task, after 1.0).
+out of this file only when Marcos asks for it, and then it becomes a `feature` issue (or a task).
 
 It is an internal note now. It moves to the company repo with the other internal docs (see the open decision in
 docs/PRODUCT-LINE.md, section 9).
@@ -25,7 +25,7 @@ docs/PRODUCT-LINE.md, section 9).
 It never shipped as a case on master. Its last states were PR #301 (cases, open), PR #303 (draft, closed 2026-12-10) and
 issues #652, #615 and #593 (closed 2026-12-10).
 
-**Why it was dropped:** no site needed it. It was never in the 1.0 pipeline.
+**Why it was dropped:** no site needed it. It was never in the pipeline.
 
 **How to get it back:** the code is in git history. Look for the last commit before the merge of task 064, and restore the
 files listed above. Its open-ended bits to revisit: the readout's date format (task 063 rules say every shown date is a

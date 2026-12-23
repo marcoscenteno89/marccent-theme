@@ -7,12 +7,11 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-The terms decision (PRODUCT-LINE.md section 9, 2026-11-28, the glossary) names four things in the code and the data that
+The terms decision (PRODUCT-LINE.md section 9, 2026-11-28, the glossary) names three things in the code and the data that
 still use the old names. Rename them so the code matches the docs. Nothing else changes: no behavior, no new feature.
 
-1. The `stage` key in `docs/projects.json` becomes `status`. Its values stay (`active`, `frozen`, `retired`).
+1. The `stage` key in `docs/projects.json` becomes `status`. Its values stay (`active`, `inactive`, `retired`).
 2. The file `markup/tunes.json` becomes `markup/common-settings.json`. Its content stays the same.
-3. The `frozen` text in `markup/outputs.json` (the django output) says "until 1.0 is live". It becomes "until 1.0 is released".
 4. The `host` field is removed from `markup/outputs.json` (Marcos's decision, 2026-11-28; see Files, step 10).
 
 Task 007 (CMS Outputs wording) already covers `markup/tunes.json` line 18, `scripts/conformance.mjs` lines 13, 14 and 130,
@@ -31,8 +30,6 @@ do it under 007, not here.
    use with the same meaning.
 4. `markup/tunes.json` renamed to `markup/common-settings.json` with `git mv`. No content change.
 5. `markup/README.md`, line 23: "`tunes.json`:" becomes "`common-settings.json`:".
-6. `markup/outputs.json`, the `frozen` value under `django` (line 56): "until 1.0 is live: no work on it, its gaps aren't counted"
-   becomes "until 1.0 is released: no work on it, its gaps aren't counted".
 7. `docs/WORKING.md` (the rule text, the item about `stage` in projects.json): "`stage` in projects.json" becomes
    "`status` in projects.json". Search the rest of `docs/` for `stage` used for a project's state (not for the seven product
    steps) and change those the same way.
@@ -56,11 +53,10 @@ do it under 007, not here.
 3. Make the edits in Files, steps 1 to 10.
 4. Run `git mv markup/tunes.json markup/common-settings.json`. Then search for `tunes.json` and fix every hit outside `CHANGELOG.md`
    and the 2026-11-11 history line.
-5. Run `npm run build`, then `git diff --exit-code -- dist`. Paste the output. If `dist/` changes only because the `frozen` text
-   or a file name is in the build output, commit the rebuilt `dist/` too.
+5. Run `npm run build`, then `git diff --exit-code -- dist`. Paste the output. If `dist/` changes only because a file name is in the build output, commit the rebuilt `dist/` too.
 6. Run `npm test` and paste its last 20 lines.
 7. Run `npm run affected` and `npm run status`, and paste the output. The projects must list the same as before the change.
-8. Commit with message `Rename code-side terms: status, common-settings, until 1.0 is released`. Push
+8. Commit with message `Rename code-side terms: status, common-settings`. Push
    `claude/code-side-terms`. Open a PR into `master` whose body starts with the two attribution lines and then
    `Refs docs/tasks/marccent-theme/008-code-side-terms.md`.
 
@@ -75,7 +71,6 @@ do it under 007, not here.
 
 - `docs/projects.json` has `status` keys and no `stage` keys for projects.
 - `markup/common-settings.json` exists and `markup/tunes.json` does not.
-- The django `frozen` text says "until 1.0 is released".
 - The checks above pass and are pasted into the PR body.
 - The `host` field is gone from `markup/outputs.json` (`grep -c '"host"' markup/outputs.json` prints 0).
 - The PR is open. Code does not merge it; Hub does.
@@ -83,11 +78,11 @@ do it under 007, not here.
 ## Notes
 
 - `host`: Marcos decided on 2026-11-28 to remove it ("get rid of it"). No script reads it. PRODUCT-LINE.md section 9 logs the decision.
-- django-marccent is frozen (PRODUCT-LINE.md section 3, `markup/outputs.json`). Its CLAUDE.md still names `docs/todo/`. That
-  change waits until django is unfrozen. Do not change django-marccent in this task.
+- django-marccent is inactive (PRODUCT-LINE.md section 3, `markup/outputs.json`). Its CLAUDE.md still names `docs/todo/`. That
+  change waits until django is active again. Do not change django-marccent in this task.
 - The `request` label on GitHub stays as it is. Renaming it is a GitHub change for Marcos.
 - The `ticket` label and the old T-IDs stay.
-- This is naming only and sits inside the feature freeze (PRODUCT-LINE.md section 3). If a step is unclear, stop and ask Hub.
+- This is naming only. If a step is unclear, stop and ask Hub.
   Do not guess.
 - Report in the PR body with `Give to: Hub`.
 

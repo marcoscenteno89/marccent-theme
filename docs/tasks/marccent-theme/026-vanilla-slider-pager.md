@@ -88,5 +88,5 @@ task 024 (#288).
 - Parallel rules: `docs/PARALLEL.md`. Start from `origin/master` in its own worktree. Rebase before the PR. If `dist/` or
   `markup/reference.json` conflict, run `npm run build` and `npm run markup` again and commit the regenerated files. Never
   resolve them by hand.
-- Feature freeze (PRODUCT-LINE section 3): this adds no new feature. It gives an existing public component its case and
+- This adds no new feature. It gives an existing public component its case and
   finishes its plain-JS setup.

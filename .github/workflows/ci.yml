@@ -55,7 +55,9 @@ jobs:
   e2e:
     needs: changes
     if: github.event_name == 'push' && github.ref == 'refs/heads/master' || needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is now 26.04, where `playwright install --with-deps` can fail on
+    # font packages Playwright 1.65 does not list for that release. 24.04 is a supported host.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

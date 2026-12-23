@@ -7,7 +7,7 @@ Give to: Code in marccent-theme
 
 ## Goal
 
-Finish issue #21 (T-022: Admin and editor screens are hand-built) with Option A: the theme's `SettingsPanel` is generated from the settings files, and each adapter passes only its own controls. Marcos ruled 2026-11-12 that #21 is in 1.0.
+Finish issue #21 (T-022: Admin and editor screens are hand-built) with Option A: the theme's `SettingsPanel` is generated from the settings files, and each adapter passes only its own controls. Marcos ruled 2026-11-12 that #21 gets done.
 
 Marcos decided on 2026-11-20 that the four role fonts (body, heading, display, mono) live in the site settings, so the panel generates their controls like every other setting. This replaces the ad-hoc `theme.fonts` path that PR #155 added to `core/apply.js`.
 
@@ -82,7 +82,7 @@ Chrome reports to Marcos. Hub then sets this task to `done`.
 ## Notes
 
 - rc.26 is tagged (`v1.0.0-rc.26` at `ba5aa11`, PR #178). Unblocked: Status is `open`.
-- Freeze applies (PRODUCT-LINE.md section 3). The four role fonts are the only new settings. Anything beyond #21 is an issue, not part of this change.
+- The four role fonts are the only new settings. Anything beyond #21 is an issue, not part of this change.
 - The Decisions line for this choice is in PRODUCT-LINE.md section 9 (added in the same docs PR as this task).
 
 ## Queue note (Hub, 2026-12-01)

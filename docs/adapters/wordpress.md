@@ -2,7 +2,7 @@
 
 **Summary:** This is the rulebook for the WordPress adapter (Marccent Blocks, Marccent Content, marccent-wp). It sets out what WordPress requires and recommends, cites the official sources, and says how each rule applies to Marccent. It is docs only. Code changes go to Code through a task in `docs/tasks/`.
 
-Status: guideline (docs only). Researched 2026-12-08 from the official WordPress handbooks. Sites and adapters are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Read this before changing any WordPress code. Rules in PRODUCT-LINE.md win over this file where they differ (section 6 below lists the conflicts).
+Status: guideline (docs only). Researched 2026-12-08 from the official WordPress handbooks. Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Read this before changing any WordPress code. Rules in PRODUCT-LINE.md win over this file where they differ (section 6 below lists the conflicts).
 
 Scope: the three WordPress projects.
 

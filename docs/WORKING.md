@@ -12,11 +12,10 @@ repo, on the Marccent board (PRODUCT-LINE.md section 8).
 
 1. **Queue work follows only [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md)** (Marcos, 2026-12-23). It holds every rule of the agent queue. Only two
    things order the work: the issue's priority label (`priority: high`, none, `priority: low`) and "Blocked by".
-   There is no freeze, lane or board order for queue work. An issue the queue must not take carries `agent-skip`.
-   Something new that someone asks for is still filed as an issue labeled `after 1.0`, in your repo
-   (PRODUCT-LINE.md section 3); it isn't refused.
-2. **Issues follow PRODUCT-LINE.md section 8 strictly:** in your own repo, one kind label each, the 1.0
-   milestone for bugs and features. Work the theme fixes is one `ticket` issue; a project waiting on it gets its
+   An issue the queue must not take carries `agent-skip`. Something new that someone asks for is filed as a
+   `feature` issue in your repo (PRODUCT-LINE.md section 3); it isn't refused.
+2. **Issues follow PRODUCT-LINE.md section 8 strictly:** in your own repo, one kind label each, a
+   `priority:` label when it isn't normal. Work the theme fixes is one `ticket` issue; a project waiting on it gets its
    label and a line under "Waiting on this", never a copy. Move the card to In progress when you start, close it with `Closes #N` (Done, not released) and move it to Released with the tag; the stopgaps go in the same round.
 3. **Don't run on your own.** Do what was asked and nothing more. Anything else you find (a bug, a cleanup, a
    missing component) becomes an issue and is named in your reply; it isn't fixed in the same change.
@@ -40,4 +39,4 @@ repo, on the Marccent board (PRODUCT-LINE.md section 8).
      answer down in the same round. Never settle it in one project alone.
    - Section 9 also holds: no claim without output (name the command you ran and what it printed), one goal per
      change, and nothing removed without an issue or Marcos's OK.
-9. **Only the core is active** (`stage` in [projects.json](projects.json); PRODUCT-LINE.md 3.5, 2026-11-13): marccent-theme (core), the wp adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django are frozen. Frozen projects get no pin bumps, no rule copies and no work unless Marcos asks for it. Work flows downstream: core first (AGENTS.md, top).
+9. **Only the core is active** (`stage` in [projects.json](projects.json); PRODUCT-LINE.md 3.5, 2026-11-13): marccent-theme (core), the wp adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django are inactive. Inactive projects get no pin bumps, no rule copies and no work unless Marcos asks for it. Work flows downstream: core first (AGENTS.md, top).
