@@ -1,5 +1,5 @@
 /*
- * Pagination (components/ui/pagination.js) on its server-rendered markup: first, previous, one button per page, next,
+ * Pagination (the React Pagination, removed by #1213) on its server-rendered markup: first, previous, one button per page, next,
  * last. A click on a [data-page] button that isn't disabled sets the current page to its value. Only the buttons'
  * state changes (data-page, disabled, aria-current, --cols); the nav is not re-rendered. A data table's pager
  * (core/data-table.js) has its own setup, so this one leaves navs inside a data table alone.

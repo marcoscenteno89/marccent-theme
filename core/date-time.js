@@ -1,5 +1,5 @@
 /*
- * DateTime (components/ui/date-time.js) in plain JS. Contract: docs/specs/value-formatting.md section 4.
+ * DateTime (the React DateTime, removed by #1213) in plain JS. Contract: docs/specs/value-formatting.md section 4.
  * The element is a native <time datetime="ISO">; its datetime is the value. Options: data-show (date, date-time, time,
  * relative), data-time-zone (default UTC), data-end (a range: the element is a span holding one <time> per end, and the
  * start's <time> carries the start value). data-locale (default en-US) and data-now (a relative's moment; default now)

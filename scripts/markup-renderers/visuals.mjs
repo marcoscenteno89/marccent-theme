@@ -13,13 +13,13 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
 
-// An Icon (components/ui/icon.js), with an optional inline style.
+// An Icon (the React Icon, removed by #1213), with an optional inline style.
 const icon = (name, { style, className } = {}) => {
   const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
 };
 
-// The Button a page gets (components/ui/button.js) for a plain text button, with the attributes given in order.
+// The Button a page gets (the React Button, removed by #1213) for a plain text button, with the attributes given in order.
 const button = (attrs, label) => `<button data-component="button"${attrs}>${label}</button>`;
 
 // HexFlip (React, removed by task 149): a hexagon that turns over on hover or focus, front to back.

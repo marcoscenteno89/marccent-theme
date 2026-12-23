@@ -10,7 +10,7 @@
  */
 import { define } from './enhance';
 
-// A Button's state (components/ui/button.js STATES): its icon, color class and what its live region says.
+// A Button's state (the React Button's STATES, removed by #1213): its icon, color class and what its live region says.
 const STATES = {
   loading: { icon: 'fa-solid fa-circle-notch fa-spin', say: 'Working…' },
   done: { icon: 'fa-solid fa-check', color: 'success', say: 'Done' },

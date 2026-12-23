@@ -8,7 +8,6 @@ import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { toastSI, setupToast } from './toasts';
-import { setupIcon } from './icon';
 import { connectPager, setupSliderPager } from './slider-pager';
 import './forms'; // Form and StepForm: define() in core/forms.js
 
@@ -87,9 +86,6 @@ define('toggle-panel', (panel) => {
   ]);
 });
 
-// Icon: a Font Awesome <i> is static markup; the setup has nothing to wire (core/icon.js).
-define('icon', setupIcon);
-
 // Menu: its dropdowns close on an outside click and Esc, and a hover menu opens on hover.
 define('menu', (menu) => closeMenus(menu));
 
@@ -160,7 +156,7 @@ defineLazy('mini-theme-editor', () => import('./theme-editor').then(({ setupMini
 define('drawer', dialog);
 
 /*
- * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, removed by task 164, uses the same Swiper), with the
+ * Carousel: its slides in a Swiper (the React Carousel, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).

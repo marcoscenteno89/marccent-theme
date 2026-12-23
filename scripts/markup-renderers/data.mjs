@@ -13,7 +13,7 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
 
-// An Icon (components/ui/icon.js).
+// An Icon (the React Icon, removed by #1213).
 const icon = (name, { style, className } = {}) => {
   const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;

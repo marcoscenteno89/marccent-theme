@@ -10,7 +10,7 @@ export const canDelete = (id, inUse) => id !== inUse;
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
-// An Icon (components/ui/icon.js) and a Button's icon (the same classes, btn-icon, as the button sets them).
+// An Icon (the React Icon, removed by #1213) and a Button's icon (the same classes, btn-icon, as the button sets them).
 const icon = (name, className = '') => `<i data-component="icon" class="fa-solid fa-${esc(name)}${className ? ` ${className}` : ''}" aria-hidden="true"></i>`;
 const buttonIcon = (name) => `<i class="fa-solid fa-${esc(name)} btn-icon" aria-hidden="true"></i>`;
 
