@@ -15,7 +15,6 @@
     "./core": "./core/index.js",
     "./core/enhance": "./core/enhance.js",
     "./core/components": "./core/components.js",
-    "./react": "./react/index.js",
     "./lib/cx": "./lib/cx.js",
     "./lib/context": "./lib/context.js",
     "./lib/link": "./lib/link.js",
@@ -38,7 +37,6 @@
   "files": [
     "core",
     "lib",
-    "react",
     "styles",
     "dist",
     "markup",
