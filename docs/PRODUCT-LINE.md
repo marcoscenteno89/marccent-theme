@@ -42,7 +42,7 @@ changed deliberately, here first.
 
 | # | Stage | Home (its list) | An entry has | Check (the gate to the next stage) | State |
 |---|---|---|---|---|---|
-| 1 | **Wanted** | GitHub Issues in marccent-theme, on the Marccent board (section 8) | an issue: what, where, its `project:` and kind labels, the 1.0 milestone or none | its labels and milestone (section 8); then a decision to build it (none before 1.0 but product-line work) | moved to GitHub Issues (2026-11-11) |
+| 1 | **Wanted** | GitHub Issues in each project's own repo, on the Marccent board (section 8) | an issue: what, where, its kind label, the 1.0 milestone or none | its labels and milestone (section 8); then a decision to build it (none before 1.0 but product-line work) | moved to GitHub Issues (2026-11-11) |
 | 2 | **Component** | `markup/cases.json` → `markup/reference.json` | its markup cases (the HTML for each set of inputs) | `npm test` (reference up to date) | every component with a case in `markup/cases.json` (64 entries); the pending ones once built |
 | 3 | **Settings** | `markup/settings.json`, `markup/tunes.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 75 entries in `markup/settings.json` (72 components, 3 containers, 295 settings); Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
 | 4 | **Adapters** | `markup/outputs.json` (each output's adapters) | its output, its folder, the command that renders the cases (or that it uses the components) | `npm run conformance` (`npm test` runs it with `--theme`, without the adapters): every adapter's markup against the reference, and what it doesn't cover (`--strict` fails on it); the kitchen-sink page's "Not shown yet" for the rest of Marccent Blocks | automatic: Marccent Blocks 29 of 33 cases (no menu, toggleButton), django-marccent 19 of 33; marccent/next and marccent-html use the components |
@@ -70,7 +70,7 @@ changed deliberately, here first.
 ## 3. The feature freeze (until 1.0 is released)
 
 1. **No new features, components, WordPress blocks, settings or functionality until 1.0 is released:** only debugging, fixing and
-   finishing what exists. **1.0 is the core, not the sites** (Marcos, 2026-11-13: the class, not its
+   finishing what exists. **1.0 exit includes no React:** the theme ships with no React file or React dependency (Marcos, 2026-12-14; AGENTS.md "Removing React goes before 1.0"). **1.0 is the core, not the sites** (Marcos, 2026-11-13: the class, not its
    instances): marccent-theme and its adapters for the two outputs, html (not a CMS Output) and wp (a CMS Output, the
    core later CMS Outputs follow), stable enough that a site is built from them without issues. 1.0 is released
    when marccent-theme 1.0.0 is released, Marccent Blocks, Marccent Content and marccent-wp are on it, and the wp test
@@ -79,8 +79,9 @@ changed deliberately, here first.
    output are built or brought up to 1.0 once, instead of after every change.
 2. **The first item is completing the product line** (this document): its stages, shapes and checks. That isn't a
    new feature; it's what makes new features fit.
-3. **Anything new asked for goes to Wanted** (an issue labeled `after 1.0`, section 8), and Claude says so before
-   doing anything else.
+3. **Anything new asked for goes to Wanted** (an issue labeled `after 1.0`, section 8), and Claude says so. The
+   freeze sorts issues; it doesn't order or stop the agent queue, whose rules are all in agent-queue's
+   `docs/SERVICE.md` (Marcos, 2026-12-23).
 4. **Test tools are allowed** when they find bugs and are thrown away after (the kitchen-sink page,
    `wp/sites/wp/content/kitchen-sink.php`).
 5. **Only the core is worked on** (2026-11-13; was marccent.com and the wp site, 2026-11-09): the theme, the wp
@@ -128,7 +129,8 @@ changed deliberately, here first.
       CodeTabs: its editors are one value).
    2. It needs markup a layout of other things can't write (a dialog's, tabs' or disclosure's structure for screen
       readers, SVG, canvas; markup that depends on an item's place among the others) → a **component** (Accordion,
-      Divider, Animation, Timeline: its line runs through every row, trimmed at the first and the last).
+      Divider, Animation, Timeline: its line runs through every row, trimmed at the first and the last). Where a native
+      element writes that structure (`<dialog>`, `<details>`), it is used (rule 13); the component stays a component.
    3. It's one box that holds whatever content is put in it, its settings only classes (layout, spacing, background,
       alignment) → a **container** (Section, Grid, Card). One block or tag in every output; Section's dividers and
       background image are settings of that one box.
@@ -205,11 +207,44 @@ changed deliberately, here first.
     per-component hover CSS file. A hover that is generic (a flip, a tilt, a glow) is a class or a generic rule there, never
     a rule named after one component; the shape a hover-ed element has (`shape-hexagon`) comes from `utilities.css`, not
     from the hover. **Shapes** (Marcos, 2026-12-09): every shape class is named `shape-[full name]`, with full names and no abbreviations (`shape-hexagon`, not `shape-hex`). The shapes live in `styles/utilities.css`, and a new shape is one more `shape-*` rule there. The 39 shapes today are: `shape-arrow-left`, `shape-arrow-right`, `shape-bevel`, `shape-blob`, `shape-bookmark`, `shape-bubble`, `shape-chevron-left`, `shape-chevron-right`, `shape-circle`, `shape-cross`, `shape-diamond`, `shape-egg`, `shape-ellipse`, `shape-frame`, `shape-heart`, `shape-hexagon`, `shape-hexagon-flat`, `shape-leaf`, `shape-moon`, `shape-octagon`, `shape-parallelogram`, `shape-pentagon`, `shape-pill`, `shape-quarter`, `shape-ribbon`, `shape-ring`, `shape-semicircle`, `shape-slant`, `shape-squircle`, `shape-star`, `shape-tag`, `shape-teardrop`, `shape-ticket`, `shape-trapezoid`, `shape-triangle`, `shape-triangle-down`, `shape-triangle-left`, `shape-triangle-right`, `shape-wave`. None breaks the rule (checked 2026-12-09 against master). A shape on a component's face is a utility class, never a rule in the component's own CSS.
-    **The one content rule** (Marcos, 2026-12-07, issue #476, option a, edited 2026-12-11): a container that holds content (a shape, Parallax's layers, a canvas, and the components in rule 5) accepts any number of child blocks and containers, not one child and not only HTML, through one setting of type `content` with `sanitize: "html"`. Plain text is a separate setting of type `text` with `sanitize: "text"`, never a `content` setting. A canvas's children are a list of content items (`layers`), as `docs/specs/canvas.md` says. No new setting type is added. A shape's content stays inside the shape's clip-path safe area. The settings entry (`markup/settings.json`) for a shape is written when the Shape component is built (after 1.0, `docs/todo/after-1-0-shape-children.md`), because `npm run conformance` reads each setting from its component's props and no Shape component exists yet.
+    **The one content rule** (Marcos, 2026-12-07, issue #476, option a, edited 2026-12-11): a container that holds content (a shape, a canvas, and the components in rule 5) accepts any number of child blocks and containers, not one child and not only HTML, through one setting of type `content` with `sanitize: "html"`. Plain text is a separate setting of type `text` with `sanitize: "text"`, never a `content` setting. A canvas's children are a list of content items (`layers`), as `docs/specs/canvas.md` says. No new setting type is added. A shape's content stays inside the shape's clip-path safe area. The settings entry (`markup/settings.json`) for a shape is written when the Shape component is built (after 1.0, `docs/todo/after-1-0-shape-children.md`), because `npm run conformance` reads each setting from its component's props and no Shape component exists yet.
     **A new kind of utility** that is not a hover (a behavior not mapped yet) is one more
     family: its own stylesheet or section, its class prefix (as `hover-`), its list in the `choices` of the
     settings that offer it (`markup/settings.json`, as Card's `hover`) and a line here; it isn't a component unless
     rule 5 says so.
+13. **Native first: the browser does it before our JS does** (Marcos, 2026-12-16). Each component is a mix of two parts: the
+    browser's own element, attribute or API, and our JS. The browser's part comes first, and JS is added only for what the
+    browser cannot do. Native HTML cannot do custom or dynamic behavior, so the mix is the design. Where native HTML has no
+    feature, JS adds it on top: the component gets more functionality for less code than JS written from nothing.
+    1. **Before writing any JS, find the native way.** Check the examples in 13.4. If a native element, attribute or browser
+       API does the job, the component's markup uses it.
+    2. **JS is only for what native cannot do:** custom messages, fields that are added or removed while the page runs,
+       checks that ask a server, positions the browser cannot compute, behavior that needs its own timing. The top of the
+       component's JS file says in one line what the JS is for (`JS for: custom error messages and the server check of a
+       coupon`). If nothing is left, the component has no JS, as Accordion has none (`<details>`).
+    3. **Browser support first.** A native feature is used only when every browser in [SUPPORT-MATRIX.md](SUPPORT-MATRIX.md)
+       has it, or when the component still works without it. If a feature is not in that list, or its support is unclear,
+       the component's audit says so and the question goes to Marcos (section 9). Nobody decides it alone.
+    4. **Examples** (a start, not the whole list):
+       - **Form:** validation uses the native attributes `required`, `type` (email, tel, url, number), `pattern`, `min`,
+         `max`, `minlength`, `maxlength`, and `autocomplete` and `inputmode` (which keyboard a phone shows). The browser checks
+         them on submit, and `:user-invalid` styles a field after the user has touched it. JS only for: its own messages
+         (`setCustomValidity`), fields that are added or removed, and checks that ask a server.
+       - **Modal:** the native `<dialog>` element, opened with `showModal()`. The browser gives focus, Escape to close and the
+         inert page behind it. JS only for: wiring an opener the attribute cannot reach, and what happens after close.
+       - **Accordion:** `<details>` and `<summary>`, no JS (Marcos, 2026-12-06).
+       - **Popover, Tooltip, a Menu's panel:** the `popover` attribute and `popovertarget` on the button. The browser opens,
+         closes and dismisses it on an outside click. JS only for placement the browser cannot compute.
+       - **Dates:** `<time datetime="ISO">` (2026-12-10 decision, section 9).
+       - **Phone, email:** `<a href="tel:…">` and `<a href="mailto:…">`, not a click handler.
+       - **Input type:** `inputmode` and the input's `type` for numbers, phones and emails, not a JS keyboard.
+    5. **Checked:** none by a script yet. Each component gets one audit task (`docs/tasks/templates/native-audit.md`) that lists
+       the native feature for each JS piece and the JS still needed. Until a script checks this, the audit results are the
+       check, and Hub reads them before a component's change merges.
+    6. **The reference is MDN** (Marcos, 2026-12-16). For what the platform offers (elements, attributes, APIs, their support),
+       the source is the MDN Web docs, https://developer.mozilla.org/en-US/docs/Web, read at the time of the question, not from
+       memory. Each audit names the MDN page it used.
+    A component's kind does not change (rule 5): Modal is still a component, its markup is `<dialog>`.
 
 ## 5. Settings: one standard everywhere
 
@@ -268,21 +303,22 @@ changed deliberately, here first.
 
 Not repeated here, only named (no custom assets and gaps going to the theme are in section 4): Marccent's blocks first; what repeats is data; full words in every name; only the tools people have; data
 into field groups first; two plugins plus kits; everything visitors see built in the block editor until handover;
-every image search-ready; every project's work an issue in marccent-theme, with its label (section 8).
+every image search-ready; every project's work an issue in its own repo (section 8).
 
 ## 8. Work: GitHub Issues on a Kanban board
 
-All work, for every project, is a GitHub issue in marccent-theme
-([issues](https://github.com/marcoscenteno89/marccent-theme/issues)), shown on the **Marccent** project board
+All work is a GitHub issue in the repo of the project that does it (Marcos, 2026-12-23: each project keeps its own
+issues), shown on the **Marccent** project board
 ([board](https://github.com/users/marcoscenteno89/projects/1)). It's the Kanban Method (David J. Anderson, *Kanban*,
 2010) on GitHub's own tools: no list, check or dashboard of our own. The issues are the Wanted stage. The projects
-keep no list: their `CLAUDE.md` names their label.
+keep no list of their own: their work is their repo's issues.
 
-1. **One issue per piece of work, in marccent-theme.** Its title says what's wrong or wanted; its body says where,
+1. **One issue per piece of work, in the repo that does it.** Its title says what's wrong or wanted; its body says where,
    and how it shows. A theme issue keeps its old ID in the title (`T-002: …`; [TICKETS.md](TICKETS.md) maps the
    old IDs to issues).
 2. **Labels say whose and what kind:**
-   - `project: <repo>`: every project that fixes it or waits on it (`project: marccent-theme`, `project: marccent-blocks`…).
+   - `project: <repo>`: only on a marccent-theme `ticket`, every project that waits on it (`project: marccent-blocks`…).
+     An issue in a project's own repo needs no project label.
    - one kind: `bug`, `feature` (an improvement to what exists), `after 1.0` (new: the freeze, section 3) or
      `idea` (not decided yet: once it is, it becomes a bug, feature or after 1.0 issue).
    - `ticket`: the theme fixes it (section 4, rule 2) and projects may wait on it.
@@ -293,8 +329,7 @@ keep no list: their `CLAUDE.md` names their label.
    issue the work happens in is a separate one, it's marked blocked by the theme issue (GitHub's relationships).
 5. **The board's columns are the issue's status:** After 1.0 → Open for 1.0 → In progress → Done, not released →
    Released. A new issue starts in Open for 1.0 (a bug or request) or After 1.0 (`after 1.0`, `idea`), and moves
-   from After 1.0 only when the freeze ends. It goes to In progress when work starts on it, and **In progress holds
-   at most 3** (Kanban's work-in-progress limit: finish before starting). A commit or PR that says `Closes #N` closes
+   from After 1.0 only when the freeze ends. It goes to In progress when work starts on it. A commit or PR that says `Closes #N` closes
    it into Done, not released; when a release is tagged, its issues move to Released.
 6. **A closed issue is the record.** The CHANGELOG names the issue (`#N`) for each change it ships; nothing is
    ticked or deleted by hand.
@@ -338,6 +373,18 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-23: where issues live (Marcos, in the project chat, 2026-12-23: "each project needs to have its own issues
+  in its own repo"): every project's issues are in its own repo, and the agent queue works each issue in the repo it
+  is in (no routing by `project:` label or title). Section 8 says so. The open issues filed in marccent-theme for
+  other projects are moved to those repos.
+
+- 2026-12-23: the agent queue's rules (Marcos, in the project chat, 2026-12-23: "okay can we overwrite those"): every
+  queue rule lives in agent-queue's `docs/SERVICE.md`. Only issue priority and "Blocked by" order queue work. The
+  freeze, the PRIORITY.md lanes, the queue inbox (QUEUE-INBOX.md) and the In progress limit of 3 no longer apply.
+
+- 2026-12-16: native HTML first for every component (Marcos, in the project thread, 2026-12-16: "take full advantage of what html and js have to offer"; "why use js manual validation when html has great validation"). He thinks the rule was lost. The search found no written general rule, only per-component rulings: Accordion as native details (2026-12-06), Rating's native radios and Field's native inputs (VANILLA-MIGRATION rule 3). The general rule is section 4, rule 13, and AGENTS.md. Marcos chose the rule as written and added (2026-12-16, typed on the decision card): "using html first and add in js if that is missing adds more functionality with less work", now in rule 13's first paragraph. Audits go one component at a time, Form first (task 178). The rule text needs Marcos's OK on a decision card before this PR merges.
+- 2026-12-16: DateTime stays the one component for every date and time (Marcos, in the project thread, 2026-12-16: "keep datetime, and use <time> to output the result"). It outputs a native `<time datetime="ISO">`; JavaScript adds the formats, the visitor's zone, relative time, ranges and single parts (`docs/specs/value-formatting.md`). Marcos ruled on the card (2026-12-16: "it is not an exception, this is a bug"): the missing single parts and the visitor zone are a bug in DateTime, so they are fixed as a bug, not held by the freeze and not a freeze exception. The vanilla port is task 165.
+- 2026-12-14: Orbit React code (components/visuals/effects.js, Orbit and OrbitItem) and every other React file: removing React goes before 1.0, so no release carries React (Marcos, decision card "Decision card on Orbit", typed 2026-12-14). Marcos released Orbit from his hold; its port is task 138 (marccent-theme). effects.js stays until task 138 merges.
 - 2026-12-13: Gauge speedometer settings (minimum, sweep angle, start angle, needle animation) before 1.0: a freeze exception (Marcos, card "Before 1.0, now"). Task 135 builds them; the needle animation goes in styles/base/animations.css (rule on animations, 2026-12-11). Gauge stays one component with face "speedometer".
 - 2026-12-11: the scene (`docs/specs/scene.md`, issue #819) and the Orbit content slot (#341's design without its nesting special case, #820) are in 1.0 before the unfreeze: a freeze exception. Marcos, typed in the project chat: "canvas comes after 1.0 i changed my mind, work on it now" and "it goes before 1.0". This replaces the 2026-12-01 line that put nesting (#341) and moons (#352) after 1.0. Also in this scope: the Scenery component and scenery-paths removed (task 104, #822), and the clock, solar system and atom built on the scene (task 105, #823). Still after 1.0: egg (#353), parallax children (#354), wrapped libraries (#357). #191 is not decided.
 - 2026-12-07: one children rule for shapes and containers (issue #476, #354): option (a). Plain text is a separate `text` setting next to the `content` setting (`sanitize: html`), and a shape's content stays inside its clip-path safe area (Marcos, 2026-12-07). The rule is in rule 12 (section 4). Open: whether Parallax's child layers, each with its own speed (#354), use the same `content` setting or their own fields; that is decided in #354, not here.
@@ -461,7 +508,7 @@ belongs to a later step waits, and Claude says so when it's asked for early.
   and `minimumRowHeight`, Card's `padding`, Code's `language`, `maximum` on Rating, Stars, Tag input and Toast (and
   `toastSI.mount`), Scenery's `minimumHeight`; the cases' fields with them, settings.json's `prop` gone (conformance
   fails on one).
-- [x] **Countdown, Parallax and Stars** stay (Marcos, 2026-11-10): each has its settings entry and markup case. Stars
+- [x] **Countdown and Stars** stay (Marcos, 2026-11-10): each has its settings entry and markup case. Parallax was removed by Marcos on 2026-12-16 (task 173; see the 2026-12-16 line in section 9). Stars
   is a score to read; stars that lead somewhere are Rating's, after 1.0 (T-039).
 - [x] **Sites:** one list of every site and its stage ([SITES.md](SITES.md), 2026-11-09).
 - [x] **Kits:** decided 2026-11-10: the list is [KITS.md](KITS.md), each kit a folder in marccent-kits, a Marccent
@@ -513,3 +560,4 @@ belongs to a later step waits, and Claude says so when it's asked for early.
 **6. Release**
 - [ ] marccent-theme 1.0.0, and the wp adapters (Marccent Blocks, Marccent Content, marccent-wp) on it. The freeze
   ends.
+- 2026-12-16: Parallax (the plain-JS component `data-component="parallax"`) is removed, by Marcos's card choice (typed through the coordinator). It supersedes the 2026-11-10 line that kept Parallax. Task 173 (issue #1031) removes it. Scenery was already removed (PR #920, commit 44cf113). The divider's parallax scroll mode (`data-scroll="parallax"`) is not the component and stays.

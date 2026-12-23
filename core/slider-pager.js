@@ -1,6 +1,6 @@
 /*
- * The slider pager (SliderPager, components/widgets/slider-pager.js): previous | "2 / 8" | next, wired to the Swiper
- * before it. The React usePager hook is the same wiring for React; this is the plain-JS twin, shared by the carousel
+ * The slider pager (SliderPager, removed by task 164): previous | "2 / 8" | next, wired to the Swiper
+ * before it. This is the plain-JS pager, shared by the carousel
  * (core/components.js startCarousel, whose pager sits after its Swiper) and the pager on its own (setupSliderPager).
  */
 

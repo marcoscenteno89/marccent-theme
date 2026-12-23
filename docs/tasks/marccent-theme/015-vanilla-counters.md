@@ -19,7 +19,7 @@ Task 014 (forms) must merge first. Its PR is #489 (docs: task 014 done), which i
 
 Notes for Code:
 - The clock port is merged (PR #283, merge 5e985dd: `core/clock.js`, `define('clock')`). Do not redo it. PR #460 is open and only adds a date-format case (issue #348); PR #461 is open (ticks aligned to the second, issue #373). Leave both to their PRs.
-- Blur (`components/ui/blur.js`): the case circles are being fixed in PR #462 (issue #392). Do not change the case.
+- Blur: removed by task 155 (the old Blur is deleted; Goo becomes blur in task 156). Nothing to do here.
 - Toast (`components/ui/toast.js`): keep its current props (the success prop question, #279, is not decided). Default: do
   not change the props. A change to them is a new task.
 
@@ -28,7 +28,7 @@ Notes for Code:
 - `components/ui/counter.js`
 - `components/ui/count-up.js`
 - `components/ui/clock.js`
-- `components/ui/blur.js`
+- `components/ui/blur.js`: removed by task 155.
 - `components/ui/toast.js`
 
 ## Steps (for each component, one PR per component or per small group)

@@ -52,7 +52,7 @@ A file that mixes both is **split**: the public part stays, the internal part mo
 | PATTERN-LIBRARY.md | **UNCLEAR (D6)** | An options memo for selling templates outside WordPress. A business decision. Internal. |
 | VANILLA-MIGRATION.md, VANILLA-HANDOUTS.md | **move** | The migration order and the handouts for tasks. Internal. |
 | TICKETS.md | **move** | Old ticket IDs mapped to issues. Internal. |
-| PRIORITY.md | **move** | The order of work. The queue app reads its YAML block. Internal. |
+| PRIORITY.md | **move** | Was the order of work; the agent queue no longer reads it (only issue priority and "Blocked by" order queue work). Internal. |
 | PARALLEL.md | **move** | Agent worktrees and ports. Internal. |
 | GOALS.md | **move** | The 1.0 goals and their tasks. Internal. |
 | ISSUE-TEMPLATE.md | **move** | The template for the company's issues. Internal. (A public contributor template can be added later.) |

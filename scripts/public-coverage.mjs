@@ -2,9 +2,8 @@
  * npm test: every public component has a case (markup/cases.json) and a test file under tests/.
  *
  * A public component is a component a site can import: every key in markup/cases.json, and every .js file under
- * components/ (package.json exports "./components/*", so components/theme/, components/visuals/ and
- * components/pause-offscreen.js are public too; docs/TESTING.md section 0). A component is matched by its name in
- * kebab-case: markup/cases.json's `codeTabs` is components/ui/code-tabs.js and its test file is
+ * components/ while that folder exists (it was removed by #1213; the package no longer exports "./components/*").
+ * A component is matched by its name in kebab-case: markup/cases.json's `codeTabs` is the CodeTabs component and its test file is
  * tests/e2e/code-tabs.spec.mjs. Two files with the same name count as one component.
  *
  * A gap (no case, or no test file) fails the check unless markup/coverage-gaps.json names it with its issue. The
@@ -34,9 +33,11 @@ function walk(dir, keep) {
 const cases = read('markup/cases.json');
 const allowlist = existsSync(join(ROOT, 'markup/coverage-gaps.json')) ? read('markup/coverage-gaps.json') : { gaps: [] };
 const testFiles = existsSync(join(ROOT, 'tests')) ? walk('tests', (f) => f.endsWith('.spec.mjs')) : [];
-const componentFiles = walk('components', (f) => f.endsWith('.js'));
+// Unit tests: tests/unit/<name>.test.mjs, matched by the same kebab-case name as a .spec.mjs file.
+const unitTestFiles = existsSync(join(ROOT, 'tests/unit')) ? walk('tests/unit', (f) => f.endsWith('.test.mjs')) : [];
+const componentFiles = existsSync(join(ROOT, 'components')) ? walk('components', (f) => f.endsWith('.js')) : [];
 // Marcos's ruling (2026-12-08, docs/PRODUCT-LINE.md Decisions): these are helpers, not components. Not public.
-const INTERNAL_HELPERS = new Set([ 'core', 'designs', 'hoc', 'pause-offscreen' ]);
+const INTERNAL_HELPERS = new Set([ 'core', 'designs', 'hoc' ]);
 // The cases page (npm run cases) renders what markup/reference.json holds.
 const reference = existsSync(join(ROOT, 'markup/reference.json')) ? read('markup/reference.json') : {};
 
@@ -57,7 +58,8 @@ for (const file of componentFiles) {
   entry(name).file = relative(ROOT, join(ROOT, file));
 }
 for (const item of components.values()) {
-  const match = testFiles.find((f) => f.endsWith(`/${item.name}.spec.mjs`) || f === `tests/${item.name}.spec.mjs`);
+  const match = testFiles.find((f) => f.endsWith(`/${item.name}.spec.mjs`) || f === `tests/${item.name}.spec.mjs`)
+    ?? unitTestFiles.find((f) => f === `tests/unit/${item.name}.test.mjs`);
   item.tests = match ? relative(ROOT, join(ROOT, match)) : null;
 }
 

@@ -1,12 +1,12 @@
 import {
   Ellipse, Rect, createColor, linearGradient, randomPosition, metaballPath, glowSprite, randomWanderPath, wander
-} from "@marccent/util/canvas";
+} from "../lib/util/canvas.js";
 
 /*
- * Canvas animations on @marccent/util 2.x, each a class (extends Animation): setup() builds its objects once,
+ * Canvas animations on the Scene in lib/util/canvas.js, each a class (extends Animation): setup() builds its objects once,
  * theme(t) takes the theme's colors, draw() draws a frame, destroy() cleans up. Plain JavaScript: the canvas
  * backgrounds run them from markup (watchCanvases, core/canvas-background.js) and React wraps them as components
- * (animate() in components/visuals/canvas.js). Animations with few objects use util Shapes (c.add(), c.run()); ones
+ * (animate() in components/visuals/canvas.js, removed by task 163). Animations with few objects use util Shapes (c.add(), c.run()); ones
  * with hundreds (Fire, ParticleFlowfield, OrbitAnim) keep them in a ParticlePool and draw straight to the 2D
  * context, since a Shape per item costs too much per frame.
  */
@@ -77,7 +77,7 @@ class ParticlePool {
 /**
  * Animation: the base class of every background. A subclass builds its objects once in setup(), takes per-theme
  * values (colors, gradients) in theme(t), draws one frame in draw() and undoes what setup started (timers, Scene
- * objects) in destroy(). animate() (components/visuals/canvas.js) runs it on a withThemeCanvas canvas, watchCanvases
+ * objects) in destroy(). animate() (components/visuals/canvas.js, removed by task 163) runs it on a withThemeCanvas canvas, watchCanvases
  * (core/canvas-background.js) behind any element. this.c is the util Scene, this.p its p5
  * instance and this.el the div the canvas sits in. colors: CSS colors that replace the theme's in theme(t), so the
  * animation keeps them whatever the theme (white snow, red fire over a photo); this.fixed, or null for the theme's.

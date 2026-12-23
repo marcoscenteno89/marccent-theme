@@ -3,7 +3,7 @@ Status: blocked
 Repo: marccent-patterns
 Issue: #823 (theme side: the markup reference and the cases; patterns repo: the pattern files)
 Branch base: main
-Blocked by: #819 (task 101, scene), #820 (task 102, Orbit content slot), #822 (task 104, Scenery removed and its scene list written)
+Blocked by: #819 (task 101, scene), #820 (task 102, Orbit content slot). Task 104 (#822) is done: Scenery is removed (PR #920). Parallax is removed (task 173); the parallax scenes are dropped with it.
 Needs Marcos: none
 Give to: Code in marccent-patterns
 
@@ -16,7 +16,7 @@ Rebuild the orbit clock, solar system and atom patterns, and the scenery scenes,
 3. `patterns/orbit-clock.html`: keep the three stacked Orbits; add a scene layer at the centre holding the time and date.
 4. `patterns/solar-system.html`: sun and planets as Orbit items; each planet with moons holds a scene (its moon ring) in its content slot.
 5. `patterns/atom.html`: electron rings as Orbits; the nucleus as a scene layer at the centre.
-6. Scenery scenes: one pattern file per scene listed in `docs/specs/scene.md` section 14.
+6. (Dropped 2026-12-14: Marcos approved removing Scenery with no replacement, so there are no scenery scenes; do not write them.) Scenery scenes: one pattern file per scene listed in `docs/specs/scene.md` section 14.
 7. Each pattern uses only theme components and classes (no CSS of its own; PATTERNS.md).
 8. Run `npm test` in marccent-patterns and record the output. Then, in marccent-theme, `npm run conformance`.
 9. Commit, push, open the PR with `Closes #823` and `Closes #352` in the body. Stop at the PR.

@@ -1,5 +1,5 @@
 @import "../layers.css";
-/* FLOATING BOXES (Tooltip, LinkPreview, Popover in components/ui/popover.js). Native popovers, placed by script
+/* FLOATING BOXES (Tooltip, LinkPreview, Popover in popover.js (React, removed by task 131)). Native popovers, placed by script
    (place(), core/place.js: left / top, and data-side, the side it took). Hidden until placed, so a box never flashes
    in the browser's default spot (the middle of the screen). */
 @layer components {

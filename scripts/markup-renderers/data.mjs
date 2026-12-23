@@ -13,17 +13,17 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
 
-// An Icon (components/ui/icon.js).
+// An Icon (the React Icon, removed by #1213).
 const icon = (name, { style, className } = {}) => {
   const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
 };
 
-// Gooey digit (effects.js GooDigit): five bars in a .countdown, blurred together by its own filter (id gooid-N).
-let gooIds = 0;
-const gooDigit = (style) => {
-  const id = `gooid-${++gooIds}`;
-  return `<div data-component="goo-digit" class="countdown" style="${style}filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
+// Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N).
+let blurIds = 0;
+const blurDigit = (style) => {
+  const id = `blurid-${++blurIds}`;
+  return `<div data-component="blur-digit" class="countdown" style="${style}filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
     + `<svg class="countdown-filter" aria-hidden="true"><filter id="${id}"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>`
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>';
@@ -51,7 +51,7 @@ const clock = (f) => {
   if (face === 'flip') {
     const groups = format.split(':').map((g) => {
       const digits = [ g.slice(0, 1), g.slice(1, 2) ];
-      return `<div class="clock-flip-pair">${digits.map(() => gooDigit('--countdown-size:inherit;')).join('')}</div>`;
+      return `<div class="clock-flip-pair">${digits.map(() => blurDigit('--countdown-size:inherit;')).join('')}</div>`;
     });
     const colon = '<span class="clock-flip-colon" aria-hidden="true"><i></i><i></i></span>';
     return `<div data-component="clock" data-face="flip"${attr('data-format', format)} class="clock-flip" role="timer" aria-label="Clock">`
@@ -119,7 +119,7 @@ const radar = (f) => {
       + `<tspan class="radar-value" dx="1.5">${a.value}</tspan></text>`;
   }).join('');
   const summary = f.axes.map((a) => `${a.label} ${a.value}`).join(', ');
-  return `<svg data-component="radar" class="radar" viewBox="-24 -6 148 112" role="img" aria-label="${esc(`${f.label}: ${summary}`)}">`
+  return `<svg data-component="radar" data-maximum="100" class="radar" viewBox="-24 -6 148 112" role="img" aria-label="${esc(`${f.label}: ${summary}`)}">`
     + rings + spokes + `<polygon class="radar-area" points="${area}"></polygon>` + labels + '</svg>';
 };
 
@@ -144,17 +144,20 @@ const codeTabs = (f) => {
     return `<button data-component="button" data-name="${name}" type="button" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" class="btn-plain center gap-sm pad-sm icon-only-sm ${on ? 'text-primary fw-bold' : 'opacity-75'}">`
       + `${icon(TAB_ICONS[lang] ?? 'code')}<span class="btn-text">${name}</span></button>`;
   }).join('');
-  const current = languages[active];
-  const source = f.value[current] ?? '';
-  const panel = `<div data-component="code" data-language="${esc(current)}" class="grid cols-1 gap-0 bg border round">`
-    + `<pre tabindex="0" class="fs-sm font-mono pad-sm overflow-auto" style="min-height:12em"><code>${esc(source)}</code></pre>`
-    + '<div data-code-host="true" class="overflow-hidden"></div>'
-    + '<div class="grid cols-1 pad-xs border-top"><button type="button" class="btn justify-self-end" aria-label="Format" title="Lay the code out (Shift+Alt+F)" data-component="button" data-format="true">'
-    + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
+  // One panel per language, as TabBar writes them: the picked one shows, the others carry hidden.
+  const codePanel = (current) => {
+    const source = f.value[current] ?? '';
+    return `<div data-component="code" data-language="${esc(current)}" class="grid cols-1 gap-0 bg border round">`
+      + `<pre tabindex="0" class="fs-sm font-mono pad-sm overflow-auto" style="min-height:12em"><code>${esc(source)}</code></pre>`
+      + '<div data-code-host="true" class="overflow-hidden"></div>'
+      + '<div class="grid cols-1 pad-xs border-top"><button type="button" class="btn justify-self-end" aria-label="Format" title="Lay the code out (Shift+Alt+F)" data-component="button" data-format="true">'
+      + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
+  };
+  const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
   return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
     + `<div class="bg-gradient" aria-hidden="true" style="height:3px;width:${100 / languages.length}%;translate:${active * 100}% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>`
-    + `</div><div data-component="tab" role="tabpanel" class="pad-sm">${panel}</div></div>`;
+    + `</div>${panels}</div>`;
 };
 
 // Compare (components/widgets/compare.js): two images, one over the other, a range input to slide the line.
@@ -244,7 +247,7 @@ const price = (f) => {
   return `<span data-component="price" class="d-inline-grid auto-cols gap-x-sm items-end nums-tabular"><span class="visually-hidden">${esc(hidden)}</span>${was}${current}</span>`;
 };
 
-// Rating (components/widgets/rating.js): a row of radio stars, each labeled for a screen reader.
+// Rating (components/ui/rating.js, removed by task 146): a row of radio stars, each labeled for a screen reader.
 const rating = (f) => {
   const name = f.name ?? 'rating';
   const stars = Array.from({ length: f.maximum }, (_, i) => {
@@ -255,7 +258,7 @@ const rating = (f) => {
   return `<fieldset data-component="rating" class="rating d-inline-grid auto-cols gap-xs fs-lg"><legend class="visually-hidden">${esc(f.label)}</legend>${stars}</fieldset>`;
 };
 
-// Stars (components/widgets/stars.js): the value as a filled row over an empty one, the fill as wide as the value.
+// Stars (components/ui/rating.js, removed by task 146): the value as a filled row over an empty one, the fill as wide as the value.
 const stars = (f) => {
   const icons = Array.from({ length: f.maximum }, () => icon(f.icon ?? 'star')).join('');
   const pct = (f.value / f.maximum * 100);
@@ -263,31 +266,38 @@ const stars = (f) => {
     + `<span class="stars-empty">${icons}</span><span class="stars-fill">${icons}</span></span>`;
 };
 
-// Date and time (components/widgets/date-time.js): Intl in the case's locale and zone, the machine's own formats.
+// Date and time (core/date-time.js, the contract in docs/specs/value-formatting.md section 4): the machine value is the
+// datetime attribute; data-show, data-time-zone (when the case has one), data-locale and data-now (a relative's moment) are
+// the options; a range is a span with data-end holding one <time> per end. Intl in the case's locale and zone.
 const dateTime = (f) => {
-  const zone = f.timeZone ?? 'UTC';
+  // 'auto' is the visitor's own zone, which only the browser knows: the server writes UTC, and the setup sets the visitor's.
+  const zone = f.timeZone === 'auto' ? 'UTC' : f.timeZone ?? 'UTC';
   const locale = f.locale ?? 'en-US';
+  const show = f.show ?? 'date';
   const date = (value, opts) => new Intl.DateTimeFormat(locale, { timeZone: zone, ...opts }).format(new Date(value));
   const medium = { dateStyle: 'medium' };
+  const options = `data-show="${esc(show)}"${f.timeZone ? ` data-time-zone="${esc(f.timeZone)}"` : ''} data-locale="${esc(locale)}"`;
   if (f.end) {
     const start = new Date(f.value);
     const stop = new Date(f.end);
     const same = date(start, { year: 'numeric', month: 'numeric' }) === date(stop, { year: 'numeric', month: 'numeric' });
     const year = date(start, { year: 'numeric' });
     const monthDay = (d) => locale.startsWith('es') ? `${date(d, { day: 'numeric' })} de ${date(d, { month: 'short' })}` : date(d, { day: 'numeric', month: 'short' });
-    const a = `<time dateTime="${esc(f.value)}">${same ? date(start, { day: 'numeric' }) : monthDay(start)}</time>`;
-    const b = `<time dateTime="${esc(f.end)}">${same ? date(stop, { day: 'numeric' }) : monthDay(stop)}</time>`;
+    const a = `<time datetime="${esc(f.value)}">${same ? date(start, { day: 'numeric' }) : monthDay(start)}</time>`;
+    const b = `<time datetime="${esc(f.end)}">${same ? date(stop, { day: 'numeric' }) : monthDay(stop)}</time>`;
     const lead = same ? `${date(start, { month: 'short' })} ` : '';
     const tail = same ? `${locale.startsWith('en') ? ', ' : ' '}${year}` : ` ${year}`;
-    return `<span data-component="date-time">${lead}${a}\u2009–\u2009${b}${tail}</span>`;
+    return `<span data-component="date-time" data-end="${esc(f.end)}" ${options}>${lead}${a}\u2009–\u2009${b}${tail}</span>`;
   }
-  if (f.show === 'relative') {
+  if (show === 'relative') {
     const days = Math.round((new Date(f.value) - new Date(f.now)) / 86400000);
     const text = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(days, 'day');
-    return `<time data-component="date-time" dateTime="${esc(f.value)}" title="${esc(date(f.value, medium))}">${esc(text)}</time>`;
+    const now = f.now ? ` data-now="${esc(f.now)}"` : '';
+    return `<time data-component="date-time" datetime="${esc(f.value)}" ${options}${now} title="${esc(date(f.value, medium))}">${esc(text)}</time>`;
   }
-  const opts = f.show === 'date-time' ? { dateStyle: 'medium', timeStyle: 'short' } : medium;
-  return `<time data-component="date-time" dateTime="${esc(f.value)}">${esc(date(f.value, opts))}</time>`;
+  const parts = { year: { year: 'numeric' }, month: { month: 'long' }, weekday: { weekday: 'long' }, day: { day: 'numeric' } };
+  const opts = show === 'date-time' ? { dateStyle: 'medium', timeStyle: 'short' } : show === 'time' ? { timeStyle: 'short' } : parts[show] ?? medium;
+  return `<time data-component="date-time" datetime="${esc(f.value)}" ${options}>${esc(date(f.value, opts))}</time>`;
 };
 
 // Contact (components/widgets/contact.js): a link to a phone or an email, or an address.

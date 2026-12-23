@@ -3,7 +3,7 @@
  * card, toggleButton, typeset, loading, expandButton, marquee, divider). Each one writes, as a string, the HTML its
  * component renders (components/…, named in scripts/markup.mjs), with React's rules: the attributes in the order the
  * component sets them, the values escaped as renderToStaticMarkup escapes them, and no whitespace between tags.
- * No React: the plain helpers are lib/cx.js, core/typeset.js, components/widgets/card-button.js and markup/dividers.json
+ * No React: the plain helpers are lib/cx.js, core/typeset.js and markup/dividers.json
  * (generated from lib/divider-shapes.js by npm run dividers).
  *
  * Each renderer takes a case's fields (markup/cases.json) and returns the HTML. A content field is HTML the host
@@ -12,7 +12,6 @@
 import { readFileSync } from 'node:fs';
 import { cx } from '../../lib/cx.js';
 import { typesetParts } from '../../core/typeset.js';
-import { CARD_BUTTON } from '../../components/widgets/card-button.js';
 
 const DIVIDERS = JSON.parse(readFileSync(new URL('../../markup/dividers.json', import.meta.url), 'utf8'));
 
@@ -43,14 +42,21 @@ const iconEl = (name, family = 'fa-solid', className) => `<i${attrs([
   ['aria-hidden', 'true'],
 ])}></i>`;
 
-// A Button's icon (components/ui/button.js, ButtonIcon): full classes when the name starts with "fa-", else a name.
+// A Button's icon (the React ButtonIcon, removed by #1213): full classes when the name starts with "fa-", else a name.
 const buttonIcon = (name) => (name.startsWith('fa-')
   ? iconEl(undefined, false, cx(name, 'btn-icon'))
   : iconEl(name, 'fa-solid', 'btn-icon'));
 
+// The two button looks for a card (a pattern in marccent-patterns), in the mode's text color: filled (light in dark mode, dark in light mode) and
+// outlined. One-offs as inline styles: <Button style={CARD_BUTTON.filled} …>.
+const CARD_BUTTON = {
+  filled: { backgroundColor: 'var(--body-color)', color: 'var(--body-bg)', borderColor: 'var(--body-color)' },
+  outline: { borderColor: 'currentColor', color: 'inherit', '--muted-bg': 'color-mix(in srgb, currentColor 15%, transparent)' },
+};
+
 const TRACE = '<svg data-component="trace" class="trace" aria-hidden="true"><rect pathLength="100"></rect></svg>';
 
-// components/ui/button.js. A link when href is given (else a button). Without an icon it's a text link (btn-link) and
+// The React Button, removed by #1213. A link when href is given (else a button). Without an icon it's a text link (btn-link) and
 // has no trace; with one it's a .btn: the icon, the label (also its aria-label and title), then the trace if asked.
 // rest: the attributes Button passes on, after its own, in order.
 const button = ({ href, icon = false, label, align, className, trace = false, rest = [] }) => {
@@ -69,10 +75,10 @@ const button = ({ href, icon = false, label, align, className, trace = false, re
   return el(tag, [...head, ...props], inner);
 };
 
-// components/widgets/section.js, Section: the band (wrap wrap-fluid, or stack with an image), its inner wrap (the
+// section.js (React, removed by task 128), Section: the band (wrap wrap-fluid, or stack with an image), its inner wrap (the
 // width, the padding, the grid and the gap), and an image (cover, with a shade) when there is one.
 const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-section', gap, surface, mode, center, minimumHeight,
-  image, imageAlt = '', shade = 50, className, content }) => {
+  image, imageAlt = '', shade = 50, variant, className, content }) => {
   const media = image
     ? `<img${attrs([['class', 'cover-img'], ['src', image], ['alt', imageAlt], ['loading', 'lazy'], ['decoding', 'async']])}/>`
       + el('div', [['aria-hidden', 'true'], ['style', style({ background: `rgb(0 0 0 / ${shade}%)` })]])
@@ -83,12 +89,12 @@ const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-sec
   ], content);
   return el(tag, [
     ['data-theme', mode || undefined],
-    ['class', cx('wrap wrap-fluid', image ? 'stack' : surface, className)],
+    ['class', cx('wrap wrap-fluid', image ? 'stack' : surface, variant && `variant-${variant}`, className)],
     ['style', style(minimumHeight ? { minHeight: minimumHeight, ...(!image && { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }) } : undefined)],
   ], media + inner);
 };
 
-// components/widgets/section.js, Grid: equal columns (cols-N, fixed), a row that wraps, or a named layout.
+// section.js (React, removed by task 128), Grid: equal columns (cols-N, fixed), a row that wraps, or a named layout.
 const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItems, center, dense, minimumRowHeight, className, content }) => {
   const equal = layout === 'cols' || layout === 'fixed';
   const shape = equal ? cx('grid', layout === 'fixed' && 'fixed', `cols-${columns}`) : layout === 'row-wrap' ? 'row-wrap' : cx('grid', layout);
@@ -101,7 +107,7 @@ const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItem
   ], content);
 };
 
-// components/widgets/section.js, Card: an article with a surface, its padding and a column of content.
+// section.js (React, removed by task 128), Card: an article with a surface, its padding and a column of content.
 const card = ({ surface = 'bg border', round = true, padding = 'pad', gap = 'gap-sm', hover, center, variant, className, content }) => el('article', [
   ['class', cx(surface, round && 'round', padding, cx('grid cols-1 content-start', gap), hover,
     center && 'text-center justify-center', variant && `variant-${variant}`, className)],
@@ -133,7 +139,7 @@ const typeset = ({ as: tag = 'span', text, widow }) => {
   return `<${tag}>${inner}</${tag}>`;
 };
 
-// components/ui/loading.js: the spinner (or a loader of that kind) that stands in until the content is ready.
+// The loading component: the spinner (or a loader of that kind) that stands in until the content is ready.
 const loading = ({ kind = 'spinner', className }) => {
   const look = kind === 'spinner' ? 'square circle spinner' : `loader-${kind}`;
   return el('div', [
@@ -155,7 +161,7 @@ const expandButton = ({ icon, label, content }) => el('div', [
   ['class', 'btn hover-expand'],
 ], `${buttonIcon(icon)}<span class="btn-text">${content}</span>`);
 
-// components/widgets/marquee.js: two copies of the content in a track, the second hidden from assistive tech and inert.
+// Marquee (styles/components/marquee.css, animation in styles/base/animations.css): two copies of the content in a track, the second hidden from assistive tech and inert.
 const marquee = ({ duration = 30, reverse, label, classes, content }) => el('div', [
   ['data-component', 'marquee'],
   ['role', label ? 'group' : undefined],
@@ -165,7 +171,7 @@ const marquee = ({ duration = 30, reverse, label, classes, content }) => el('div
   ['style', style(duration !== 30 ? { '--marquee-duration': `${duration}s` } : undefined)],
 ], `<div class="marquee-track"><div class="marquee-group">${content}</div><div class="marquee-group" aria-hidden="true" inert="">${content}</div></div>`);
 
-// components/widgets/divider.js: the shape's layers (markup/dividers.json), each a mask; with parallax, its data-x and
+// divider.js (React, removed by task 128): the shape's layers (markup/dividers.json), each a mask; with parallax, its data-x and
 // data-y. Nothing when the shape isn't one of them (the component returns null).
 const divider = ({ shape, edge = 'top', size = 'md', motion, scroll, flip, page }) => {
   const def = DIVIDERS[shape];
@@ -188,6 +194,20 @@ const divider = ({ shape, edge = 'top', size = 'md', motion, scroll, flip, page 
   ], layers);
 };
 
+// The canvas (settings.json: Canvas, CanvasItem): no React component, the markup is the contract. Each layer is placed by
+// its x and y (percent, default 50: its centre); the ratio is the canvas's --canvas-ratio (default wide, 16 / 9).
+const CANVAS_RATIO = { square: '1 / 1', wide: '16 / 9', tall: '4 / 5' };
+const canvas = ({ ratio = 'wide', label, layers }) => el('div', [
+  ['class', 'canvas'],
+  ['data-component', 'canvas'],
+  ['style', style({ '--canvas-ratio': CANVAS_RATIO[ratio] })],
+  ['role', label ? 'group' : undefined],
+  ['aria-label', label || undefined],
+], layers.map((layer) => el('div', [
+  ['class', 'canvas-item'],
+  ['style', style({ '--x': layer.x ?? 50, '--y': layer.y ?? 50 })],
+], layer.content)).join(''));
+
 // The fields the markup script (scripts/markup.mjs) maps to each component's props, as this renderer reads them.
 export const renderers = {
   button: (f) => button({
@@ -199,7 +219,7 @@ export const renderers = {
     className: f.classes || undefined,
     rest: [['data-component', 'button'], ...(f.newTab ? [['target', '_blank'], ['rel', 'noopener noreferrer']] : [])],
   }),
-  // The two looks of a StatCard's button: inline styles (components/widgets/card-button.js).
+  // The two looks of a StatCard's button: inline styles (CARD_BUTTON, above).
   cardButton: (f) => button({
     href: f.href,
     icon: f.icon || false,
@@ -209,7 +229,7 @@ export const renderers = {
   icon: (f) => iconEl(f.name, f.family, f.classes || undefined),
   section: (f) => section({
     tag: f.tag, width: f.width, verticalPadding: f.verticalPadding, gap: f.gap, surface: f.surface, mode: f.mode, center: f.center,
-    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, className: f.classes || undefined,
+    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, variant: f.variant || undefined, className: f.classes || undefined,
     content: f.content,
   }),
   grid: (f) => grid({
@@ -231,4 +251,5 @@ export const renderers = {
     duration: f.duration, reverse: f.reverse, label: f.label || undefined, classes: f.classes || undefined, content: f.content,
   }),
   divider: (f) => divider({ shape: f.shape, edge: f.edge, size: f.size, motion: f.motion || undefined, scroll: f.scroll || undefined, flip: f.flip }),
+  canvas: (f) => canvas({ ratio: f.ratio, label: f.label, layers: f.layers }),
 };

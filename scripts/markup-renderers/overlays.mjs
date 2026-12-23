@@ -1,6 +1,6 @@
 /*
  * Overlay, menu and navigation renderers for scripts/markup.mjs: the HTML the React components (components/ui/menu.js,
- * modal.js, accordion.js, popover.js, alert.js, toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
+ * modal.js, accordion.js (removed by task 141), popover.js, alert.js (removed by task 142), toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
  * server, as plain strings, with the post-processing markup.mjs applies: ids are id-1, id-2… in order, the popover
  * target is the popovertarget attribute. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
@@ -16,7 +16,7 @@ const attr = (name, value) => value === undefined || value === null || value ===
 // Joins class names, skipping falsy ones (components/lib/cx.js).
 const cx = (...classes) => classes.filter(Boolean).join(' ');
 
-// Font Awesome classes as <Icon name family className> writes them (components/ui/icon.js).
+// Font Awesome classes as <Icon name family className> writes them (the React Icon, removed by #1213).
 const icon = (name, { family = 'fa-solid', className } = {}) => {
   const classes = [ family, name && `fa-${name}`, className ].filter(Boolean).join(' ');
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"></i>`;
@@ -46,7 +46,7 @@ const menuLink = (item, iconOnly, className) => {
   let text = '';
   if (!iconOnly) {
     text = item.description
-      ? `<span class="menu-link-text"><span>${esc(item.name)}</span><small class="opacity-75">${esc(item.description)}</small></span>`
+      ? `<span class="menu-link-text d-grid"><span>${esc(item.name)}</span><small class="opacity-75">${esc(item.description)}</small></span>`
       : `<span class="text-truncate">${esc(item.name)}</span>`;
   }
   return `<a data-component="menu-link"${attr('href', item.href)} class="${esc(cx('menu-link', className, item.className))}"`
@@ -55,7 +55,7 @@ const menuLink = (item, iconOnly, className) => {
 
 // A dropdown (a <details>); sub: it sits in another dropdown's panel. Its children render the same way.
 const menuDropdown = (item, { sub = false, className, panelClassName, linkClassName }) => {
-  const classes = cx('menu-dropdown', sub && 'menu-sub', item.columns > 1 && 'menu-mega', className, item.className);
+  const classes = cx('menu-dropdown position-relative', sub && 'menu-sub', item.columns > 1 && 'menu-mega', className, item.className);
   const iconHtml = item.icon ? `<i class="${esc(item.icon)}" aria-hidden="true"></i>` : '';
   const style = item.columns > 1 ? ` style="--cols:${item.columns}"` : '';
   const children = item.children.map((child) => child.children
@@ -79,14 +79,15 @@ const menu = (f) => {
   const layout = f.layout || undefined;
   if (!f.fold) return menuNav({ items: f.items, label: f.label, iconOnly: f.iconOnly, layout });
   const id = 'id-1';
-  const nav = menuNav({ items: f.items, label: f.label, iconOnly: f.iconOnly, layout, className: 'menu-fold' });
+  // The fold's nav gets its own name ("Main menu"), not the plain nav's: two navs named "Main" on one page fail axe's landmark-unique (#1014).
+  const nav = menuNav({ items: f.items, label: `${f.label} menu`, iconOnly: f.iconOnly, layout, className: 'menu-fold' });
   return '<div class="toggle-fold">'
     + `<button type="button" class="btn menu-fold-toggle" data-component="toggle-button" data-icon="bars" data-active-icon="xmark" aria-expanded="false" aria-controls="${id}" aria-label="${esc(`${f.label} menu`)}" id="${id}-toggle" popovertarget="${id}">`
     + `${icon('bars', { className: 'btn-icon' })}</button>`
     + `<div id="${id}" data-component="toggle-panel" popover="auto" role="group" aria-label="${esc(`${f.label} menu`)}" class="toggle-panel bg border round shadow pad-sm">${nav}</div></div>`;
 };
 
-// --- Modal and Drawer (components/ui/modal.js) ------------------------------------------------------------------------
+// --- Modal and Drawer (components/ui/modal.js, removed by task 129) ------------------------------------------------------------------------
 
 // Modal: a native dialog, closed (show false), in its default look or the ticket's.
 const modal = (f) => {
@@ -123,12 +124,12 @@ const sidebar = (f) => {
   const brand = f.brand ? `<a href="${esc(f.brand.href)}">${esc(f.brand.name)}</a>` : '';
   const collapse = '<button type="button" class="btn" data-component="button" aria-label="Collapse sidebar" aria-expanded="true" data-collapse="true">'
     + `${icon('angles-left', { className: 'btn-icon' })}</button>`;
-  const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical' });
+  const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical content-start' });
   return `<aside data-component="sidebar" aria-label="${esc(label)}" class="sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end">`
     + `<div class="header">${brand}${collapse}</div>${nav}</aside>`;
 };
 
-// --- Accordion (components/ui/accordion.js) ---------------------------------------------------------------------------
+// --- Accordion (components/ui/accordion.js, removed by task 141) ---------------------------------------------------------------------------
 
 // Accordion: details rows sharing one name (so opening one closes the others), the default one open.
 const accordion = (f) => {
@@ -140,7 +141,7 @@ const accordion = (f) => {
   return `<div data-component="accordion" class="${classes}">${items}</div>`;
 };
 
-// --- Tooltip, LinkPreview and Popover (components/ui/popover.js) ------------------------------------------------------
+// --- Tooltip, LinkPreview and Popover (popover.js (React, removed by task 131)) ------------------------------------------------------
 
 // The box a tooltip shows, as Tooltip writes it (id and placement; the classes by look).
 const tooltipBox = (id, side, classes, content) => `<div id="${id}" role="tooltip" popover="manual" data-component="tooltip" `
@@ -172,16 +173,18 @@ const popover = (f) => {
     + `class="float bg border round shadow pad-sm">${f.content}</div>`;
 };
 
-// --- Alert (components/ui/alert.js) -----------------------------------------------------------------------------------
+// --- Alert (components/ui/alert.js, removed by task 142) -----------------------------------------------------------------------------------
 
-// Alert: a box in its tone's fill; role alert for danger, status for the rest.
+// Alert: a box in its tone's fill; role alert for danger, status for the rest. active false renders nothing (as the component does).
 const alert = (f) => {
+  if (f.active === false) return '';
   const tone = f.tone ?? 'primary';
   const role = tone === 'danger' ? 'alert' : 'status';
-  return `<div data-component="alert" role="${role}" class="pad border round bg-${esc(tone)}">${f.content}</div>`;
+  const variant = f.variant ? ` variant-${esc(f.variant)}` : '';
+  return `<div data-component="alert" role="${role}" class="pad border round bg-${esc(tone)}${variant}">${f.content}</div>`;
 };
 
-// --- Dock and nav (components/widgets/nav.js) -------------------------------------------------------------------------
+// --- Dock and nav (nav.js (React, removed by task 131)) -------------------------------------------------------------------------
 
 // One round item of a dock: a link (or a button) with its icon, and its name in a tooltip above it.
 const dockItem = (item, i) => {
@@ -236,7 +239,8 @@ const tabBar = (f) => {
     + 'transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>';
   return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${count}">${tabs}</div>${bar}</div>`
-    + `<div data-component="tab" role="tabpanel" class="pad-sm">${f.tabs[active].content}</div></div>`;
+    + f.tabs.map((tab, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${tab.content}</div>`).join('')
+    + '</div>';
 };
 
 // StepBar: chevrons chained into one bar: the steps before the current one done (a check), the current one the
@@ -267,8 +271,14 @@ const stepBar = (f) => {
   return `<nav data-component="step-bar" aria-label="Steps" class="grid fixed gap-0" style="--cols:${count * 3 + 1};column-gap:.2rem">${steps}</nav>`;
 };
 
+// The toast (components/ui/toast.js, removed by task 164, core/toasts.js): the element that mounts the stack, and a button that adds a toast.
+const toast = (f) => `<div data-component="toast" data-title="${esc(f.title)}" data-maximum="${esc(f.maximum)}" class="grid gap-sm">`
+  + '<button type="button" class="btn primary" data-component="button" data-name="show-toast" data-message="Saved" data-tone="success">'
+  + '<span class="btn-text">Show toast</span></button></div>';
+
 const renderers = {
   menu,
+  toast,
   modal,
   drawer,
   sidebar,

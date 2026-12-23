@@ -181,6 +181,26 @@
         "content": "<p>Inside</p>"
       },
       "html": "<header class=\"wrap wrap-fluid stack\" style=\"min-height:80vh\"><img class=\"cover-img\" src=\"/media/hero.jpg\" alt=\"A field at dawn\" loading=\"lazy\" decoding=\"async\"/><div aria-hidden=\"true\" style=\"background:rgb(0 0 0 / 40%)\"></div><div class=\"wrap wrap-lg pad-y-lg grid cols-1 bg-gradient\" style=\"position:relative;align-content:center;color:#fff\"><p>Inside</p></div></header>"
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tag": "section",
+        "width": "wrap",
+        "verticalPadding": "pad-y",
+        "gap": "gap-sm",
+        "surface": "bg-primary-tint",
+        "mode": "",
+        "center": true,
+        "minimumHeight": "",
+        "image": "",
+        "imageAlt": "",
+        "shade": 50,
+        "variant": "ticket",
+        "classes": "",
+        "content": "<p>Admit one</p>"
+      },
+      "html": "<section class=\"wrap wrap-fluid bg-primary-tint variant-ticket\"><div class=\"wrap pad-y grid cols-1 gap-sm text-center justify-center\"><p>Admit one</p></div></section>"
     }
   ],
   "grid": [
@@ -326,7 +346,7 @@
           }
         ]
       },
-      "html": "<nav data-component=\"menu\" class=\"menu grid gap-sm fixed\" style=\"--cols:2\" aria-label=\"Footer\"><a data-component=\"menu-link\" href=\"/about/\" class=\"menu-link\"><span class=\"text-truncate\">About</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">Help</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/help/faq/\" class=\"menu-link\"><span class=\"text-truncate\">FAQ</span></a></div></details></nav>"
+      "html": "<nav data-component=\"menu\" class=\"menu grid gap-sm fixed\" style=\"--cols:2\" aria-label=\"Footer\"><a data-component=\"menu-link\" href=\"/about/\" class=\"menu-link\"><span class=\"text-truncate\">About</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown position-relative\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">Help</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/help/faq/\" class=\"menu-link\"><span class=\"text-truncate\">FAQ</span></a></div></details></nav>"
     },
     {
       "case": "icon-only social links, external",
@@ -379,7 +399,7 @@
           }
         ]
       },
-      "html": "<div class=\"toggle-fold\"><button type=\"button\" class=\"btn menu-fold-toggle\" data-component=\"toggle-button\" data-icon=\"bars\" data-active-icon=\"xmark\" aria-expanded=\"false\" aria-controls=\"id-1\" aria-label=\"Main menu\" id=\"id-1-toggle\" popovertarget=\"id-1\"><i data-component=\"icon\" class=\"fa-solid fa-bars btn-icon\" aria-hidden=\"true\"></i></button><div id=\"id-1\" data-component=\"toggle-panel\" popover=\"auto\" role=\"group\" aria-label=\"Main menu\" class=\"toggle-panel bg border round shadow pad-sm\"><nav data-component=\"menu\" class=\"menu grid gap-sm auto-cols menu-fold\" aria-label=\"Main\"><a data-component=\"menu-link\" href=\"/services/\" class=\"menu-link\"><span class=\"text-truncate\">Services</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">About</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/about/team/\" class=\"menu-link\"><span class=\"text-truncate\">Team</span></a></div></details><a data-component=\"menu-link\" href=\"/contact/\" class=\"menu-link\"><span class=\"text-truncate\">Contact</span></a></nav></div></div>"
+      "html": "<div class=\"toggle-fold\"><button type=\"button\" class=\"btn menu-fold-toggle\" data-component=\"toggle-button\" data-icon=\"bars\" data-active-icon=\"xmark\" aria-expanded=\"false\" aria-controls=\"id-1\" aria-label=\"Main menu\" id=\"id-1-toggle\" popovertarget=\"id-1\"><i data-component=\"icon\" class=\"fa-solid fa-bars btn-icon\" aria-hidden=\"true\"></i></button><div id=\"id-1\" data-component=\"toggle-panel\" popover=\"auto\" role=\"group\" aria-label=\"Main menu\" class=\"toggle-panel bg border round shadow pad-sm\"><nav data-component=\"menu\" class=\"menu grid gap-sm auto-cols menu-fold\" aria-label=\"Main menu\"><a data-component=\"menu-link\" href=\"/services/\" class=\"menu-link\"><span class=\"text-truncate\">Services</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown position-relative\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">About</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/about/team/\" class=\"menu-link\"><span class=\"text-truncate\">Team</span></a></div></details><a data-component=\"menu-link\" href=\"/contact/\" class=\"menu-link\"><span class=\"text-truncate\">Contact</span></a></nav></div></div>"
     },
     {
       "case": "a mega dropdown: two columns of icon, name and a line",
@@ -425,7 +445,7 @@
           }
         ]
       },
-      "html": "<nav data-component=\"menu\" class=\"menu grid gap-sm auto-cols\" aria-label=\"Main\"><details data-component=\"menu-dropdown\" class=\"menu-dropdown menu-mega\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">Trips</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\" style=\"--cols:2\"><a data-component=\"menu-link\" href=\"/trips/mountains/\" class=\"menu-link\"><i class=\"fa-solid fa-mountain\" aria-hidden=\"true\"></i><span class=\"menu-link-text\"><span>Mountains</span><small class=\"opacity-75\">Hikes and huts above the tree line</small></span></a><a data-component=\"menu-link\" href=\"/trips/coast/\" class=\"menu-link\"><i class=\"fa-solid fa-water\" aria-hidden=\"true\"></i><span class=\"menu-link-text\"><span>Coast</span><small class=\"opacity-75\">Beaches, ferries and cliff walks</small></span></a><a data-component=\"menu-link\" href=\"/trips/cities/\" class=\"menu-link\"><i class=\"fa-solid fa-city\" aria-hidden=\"true\"></i><span class=\"menu-link-text\"><span>Cities</span><small class=\"opacity-75\">Food, museums and night trains</small></span></a><a data-component=\"menu-link\" href=\"/trips/islands/\" class=\"menu-link\"><i class=\"fa-solid fa-umbrella-beach\" aria-hidden=\"true\"></i><span class=\"menu-link-text\"><span>Islands</span><small class=\"opacity-75\">Slow days a boat ride away</small></span></a></div></details><a data-component=\"menu-link\" href=\"/about/\" class=\"menu-link\"><span class=\"text-truncate\">About</span></a></nav>"
+      "html": "<nav data-component=\"menu\" class=\"menu grid gap-sm auto-cols\" aria-label=\"Main\"><details data-component=\"menu-dropdown\" class=\"menu-dropdown position-relative menu-mega\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">Trips</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\" style=\"--cols:2\"><a data-component=\"menu-link\" href=\"/trips/mountains/\" class=\"menu-link\"><i class=\"fa-solid fa-mountain\" aria-hidden=\"true\"></i><span class=\"menu-link-text d-grid\"><span>Mountains</span><small class=\"opacity-75\">Hikes and huts above the tree line</small></span></a><a data-component=\"menu-link\" href=\"/trips/coast/\" class=\"menu-link\"><i class=\"fa-solid fa-water\" aria-hidden=\"true\"></i><span class=\"menu-link-text d-grid\"><span>Coast</span><small class=\"opacity-75\">Beaches, ferries and cliff walks</small></span></a><a data-component=\"menu-link\" href=\"/trips/cities/\" class=\"menu-link\"><i class=\"fa-solid fa-city\" aria-hidden=\"true\"></i><span class=\"menu-link-text d-grid\"><span>Cities</span><small class=\"opacity-75\">Food, museums and night trains</small></span></a><a data-component=\"menu-link\" href=\"/trips/islands/\" class=\"menu-link\"><i class=\"fa-solid fa-umbrella-beach\" aria-hidden=\"true\"></i><span class=\"menu-link-text d-grid\"><span>Islands</span><small class=\"opacity-75\">Slow days a boat ride away</small></span></a></div></details><a data-component=\"menu-link\" href=\"/about/\" class=\"menu-link\"><span class=\"text-truncate\">About</span></a></nav>"
     }
   ],
   "toggleButton": [
@@ -508,7 +528,7 @@
           }
         ]
       },
-      "html": "<aside data-component=\"sidebar\" aria-label=\"Docs\" class=\"sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end\"><div class=\"header\"><a href=\"/docs/\">Marccent docs</a><button type=\"button\" class=\"btn\" data-component=\"button\" aria-label=\"Collapse sidebar\" aria-expanded=\"true\" data-collapse=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-angles-left btn-icon\" aria-hidden=\"true\"></i></button></div><nav data-component=\"menu\" class=\"menu grid gap-sm cols-1 menu-vertical\" aria-label=\"Docs\"><a data-component=\"menu-link\" href=\"/docs/start/\" class=\"menu-link\"><span class=\"text-truncate\">Getting started</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">Components</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/docs/components/button/\" class=\"menu-link\"><span class=\"text-truncate\">Button</span></a><a data-component=\"menu-link\" href=\"/docs/components/menu/\" class=\"menu-link\"><span class=\"text-truncate\">Menu</span></a></div></details><a data-component=\"menu-link\" href=\"/changelog/\" class=\"menu-link\"><span class=\"text-truncate\">Changelog</span></a></nav></aside>"
+      "html": "<aside data-component=\"sidebar\" aria-label=\"Docs\" class=\"sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end\"><div class=\"header\"><a href=\"/docs/\">Marccent docs</a><button type=\"button\" class=\"btn\" data-component=\"button\" aria-label=\"Collapse sidebar\" aria-expanded=\"true\" data-collapse=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-angles-left btn-icon\" aria-hidden=\"true\"></i></button></div><nav data-component=\"menu\" class=\"menu grid gap-sm cols-1 menu-vertical content-start\" aria-label=\"Docs\"><a data-component=\"menu-link\" href=\"/docs/start/\" class=\"menu-link\"><span class=\"text-truncate\">Getting started</span></a><details data-component=\"menu-dropdown\" class=\"menu-dropdown position-relative\"><summary class=\"menu-link caret\"><span class=\"text-truncate\">Components</span></summary><div class=\"menu-panel bg border round shadow pad grid cols-1 gap-sm\"><a data-component=\"menu-link\" href=\"/docs/components/button/\" class=\"menu-link\"><span class=\"text-truncate\">Button</span></a><a data-component=\"menu-link\" href=\"/docs/components/menu/\" class=\"menu-link\"><span class=\"text-truncate\">Menu</span></a></div></details><a data-component=\"menu-link\" href=\"/changelog/\" class=\"menu-link\"><span class=\"text-truncate\">Changelog</span></a></nav></aside>"
     },
     {
       "case": "icon links, no brand",
@@ -532,7 +552,7 @@
           }
         ]
       },
-      "html": "<aside data-component=\"sidebar\" aria-label=\"App\" class=\"sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end\"><div class=\"header\"><button type=\"button\" class=\"btn\" data-component=\"button\" aria-label=\"Collapse sidebar\" aria-expanded=\"true\" data-collapse=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-angles-left btn-icon\" aria-hidden=\"true\"></i></button></div><nav data-component=\"menu\" class=\"menu grid gap-sm cols-1 menu-vertical\" aria-label=\"App\"><a data-component=\"menu-link\" href=\"/\" class=\"menu-link\"><i class=\"fa-solid fa-house\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Home</span></a><a data-component=\"menu-link\" href=\"/messages/\" class=\"menu-link\"><i class=\"fa-solid fa-envelope\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Messages</span></a><a data-component=\"menu-link\" href=\"/settings/\" class=\"menu-link\"><i class=\"fa-solid fa-gear\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Settings</span></a></nav></aside>"
+      "html": "<aside data-component=\"sidebar\" aria-label=\"App\" class=\"sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end\"><div class=\"header\"><button type=\"button\" class=\"btn\" data-component=\"button\" aria-label=\"Collapse sidebar\" aria-expanded=\"true\" data-collapse=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-angles-left btn-icon\" aria-hidden=\"true\"></i></button></div><nav data-component=\"menu\" class=\"menu grid gap-sm cols-1 menu-vertical content-start\" aria-label=\"App\"><a data-component=\"menu-link\" href=\"/\" class=\"menu-link\"><i class=\"fa-solid fa-house\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Home</span></a><a data-component=\"menu-link\" href=\"/messages/\" class=\"menu-link\"><i class=\"fa-solid fa-envelope\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Messages</span></a><a data-component=\"menu-link\" href=\"/settings/\" class=\"menu-link\"><i class=\"fa-solid fa-gear\" aria-hidden=\"true\"></i><span class=\"text-truncate\">Settings</span></a></nav></aside>"
     }
   ],
   "drawer": [
@@ -566,6 +586,16 @@
       "html": "<div data-component=\"accordion\" class=\"accordion grid cols-1 gap-0 divide border round\"><details data-component=\"accordion-item\" name=\"id-1\" open=\"\"><summary class=\"header pad-sm caret hover-muted focus-inset\">What is it?</summary><div class=\"pad-sm border-top\"><p>Inside</p></div></details><details data-component=\"accordion-item\" name=\"id-1\"><summary class=\"header pad-sm caret hover-muted focus-inset\">Q&amp;A &lt;here&gt;</summary><div class=\"pad-sm border-top\"><p>Inside</p></div></details></div>"
     }
   ],
+  "toast": [
+    {
+      "case": "the stack with a Show toast button",
+      "fields": {
+        "title": "Marccent",
+        "maximum": 5
+      },
+      "html": "<div data-component=\"toast\" data-title=\"Marccent\" data-maximum=\"5\" class=\"grid gap-sm\"><button type=\"button\" class=\"btn primary\" data-component=\"button\" data-name=\"show-toast\" data-message=\"Saved\" data-tone=\"success\"><span class=\"btn-text\">Show toast</span></button></div>"
+    }
+  ],
   "tooltip": [
     {
       "case": "on top",
@@ -597,6 +627,15 @@
         "content": "<strong>Saved.</strong> Your changes are live."
       },
       "html": "<div data-component=\"alert\" role=\"status\" class=\"pad border round bg-success\"><strong>Saved.</strong> Your changes are live.</div>"
+    },
+    {
+      "case": "the ticket variant",
+      "fields": {
+        "tone": "danger",
+        "variant": "ticket",
+        "content": "<strong>Sold out.</strong> Try again on Friday."
+      },
+      "html": "<div data-component=\"alert\" role=\"alert\" class=\"pad border round bg-danger variant-ticket\"><strong>Sold out.</strong> Try again on Friday.</div>"
     }
   ],
   "map": [
@@ -607,12 +646,18 @@
         "latitude": 43.49,
         "longitude": -112.034,
         "zoom": 12,
-        "marker": true,
         "title": "Our shop",
-        "link": "https://maps.google.com/?q=43.49,-112.034",
-        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed"
+        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed",
+        "rows": [
+          {
+            "latitude": 43.49,
+            "longitude": -112.034,
+            "title": "Our shop",
+            "link": "https://maps.google.com/?q=43.49,-112.034"
+          }
+        ]
       },
-      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"12\" data-marker=\"\" data-title=\"Our shop\" data-link=\"https://maps.google.com/?q=43.49,-112.034\" data-embed=\"https://www.google.com/maps?q=43.49,-112.034&amp;output=embed\"></div>"
+      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"12\" data-title=\"Our shop\" data-rows=\"[{&quot;latitude&quot;:43.49,&quot;longitude&quot;:-112.034,&quot;title&quot;:&quot;Our shop&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=43.49,-112.034&quot;}]\" data-embed=\"https://www.google.com/maps?q=43.49,-112.034&amp;output=embed\"></div>"
     },
     {
       "case": "no key: the embed only",
@@ -621,9 +666,7 @@
         "latitude": 40.7128,
         "longitude": -74.006,
         "zoom": 10,
-        "marker": false,
         "title": "New York",
-        "link": "",
         "embed": "https://www.google.com/maps?q=New+York&output=embed"
       },
       "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-latitude=\"40.7128\" data-longitude=\"-74.006\" data-zoom=\"10\" data-title=\"New York\" data-embed=\"https://www.google.com/maps?q=New+York&amp;output=embed\"></div>"
@@ -635,31 +678,29 @@
         "latitude": 43.49,
         "longitude": -112.034,
         "zoom": 8,
-        "marker": false,
         "title": "Our locations",
-        "link": "",
-        "embed": "",
-        "markers": [
+        "embed": "https://www.google.com/maps?q=43.49,-112.034&output=embed",
+        "rows": [
           {
-            "lat": 43.4917,
-            "long": -112.0339,
+            "latitude": 43.4917,
+            "longitude": -112.0339,
             "title": "Idaho Falls"
           },
           {
-            "lat": 43.6135,
-            "long": -116.2034,
+            "latitude": 43.6135,
+            "longitude": -116.2034,
             "title": "Boise",
             "link": "https://maps.google.com/?q=Boise"
           },
           {
-            "lat": 42.8713,
-            "long": -112.4455,
+            "latitude": 42.8713,
+            "longitude": -112.4455,
             "title": "Pocatello"
           }
         ],
         "cluster": true
       },
-      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"8\" data-title=\"Our locations\" data-markers=\"[{&quot;lat&quot;:43.4917,&quot;long&quot;:-112.0339,&quot;title&quot;:&quot;Idaho Falls&quot;},{&quot;lat&quot;:43.6135,&quot;long&quot;:-116.2034,&quot;title&quot;:&quot;Boise&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=Boise&quot;},{&quot;lat&quot;:42.8713,&quot;long&quot;:-112.4455,&quot;title&quot;:&quot;Pocatello&quot;}]\"></div>"
+      "html": "<div data-component=\"map\" class=\"map col-center round overflow-hidden\" data-key=\"AIza-example\" data-latitude=\"43.49\" data-longitude=\"-112.034\" data-zoom=\"8\" data-title=\"Our locations\" data-rows=\"[{&quot;latitude&quot;:43.4917,&quot;longitude&quot;:-112.0339,&quot;title&quot;:&quot;Idaho Falls&quot;},{&quot;latitude&quot;:43.6135,&quot;longitude&quot;:-116.2034,&quot;title&quot;:&quot;Boise&quot;,&quot;link&quot;:&quot;https://maps.google.com/?q=Boise&quot;},{&quot;latitude&quot;:42.8713,&quot;longitude&quot;:-112.4455,&quot;title&quot;:&quot;Pocatello&quot;}]\" data-embed=\"https://www.google.com/maps?q=43.49,-112.034&amp;output=embed\"></div>"
     }
   ],
   "animation": [
@@ -684,25 +725,60 @@
       "html": "<div data-component=\"animation\" data-name=\"fire\" data-frame-rate=\"24\" data-colors=\"#ff3d00, #ffb300\"></div>"
     }
   ],
-  "blur": [
-    {
-      "case": "a filter",
-      "fields": {
-        "id": "goo-filter",
-        "content": "<div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div>"
-      },
-      "html": "<div><svg data-component=\"blur\" class=\"d-none\"><defs><filter id=\"goo-filter\"><feGaussianBlur in=\"SourceGraphic\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" result=\"filter\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"filter\" operator=\"atop\"></feComposite></filter></defs></svg><div style=\"filter:url(#goo-filter)\"><div class=\"row-wrap gap-0\"><div class=\"square w-50 circle bg-primary\"></div><div class=\"square w-50 circle bg-primary\"></div></div></div></div>"
-    }
-  ],
   "board": [
     {
       "case": "three by three",
       "fields": {
         "rows": 3,
         "cols": 3,
-        "gap": "2px"
+        "gap": "gap-xs"
       },
-      "html": "<div data-component=\"board\" class=\"board grid fixed\" style=\"--cols:3;--gap:2px\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 7\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 8\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 9\"></button></div>"
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-xs\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 7\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 8\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 9\"></button></div>"
+    },
+    {
+      "case": "no gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-0"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-0\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
+    },
+    {
+      "case": "small gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-sm"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-sm\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
+    },
+    {
+      "case": "medium gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-md"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-md\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
+    },
+    {
+      "case": "large gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-lg"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-lg\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
+    },
+    {
+      "case": "extra large gap",
+      "fields": {
+        "rows": 2,
+        "cols": 3,
+        "gap": "gap-xl"
+      },
+      "html": "<div data-component=\"board\" class=\"board grid fixed gap-xl\" style=\"--cols:3\"><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 1\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 2\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 3\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 4\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 5\"></button><button type=\"button\" class=\"btn-plain square bg border\" aria-label=\"Cell 6\"></button></div>"
     }
   ],
   "carousel": [
@@ -775,7 +851,7 @@
         "face": "flip",
         "format": "HH:mm:ss"
       },
-      "html": "<div data-component=\"clock\" data-face=\"flip\" data-format=\"HH:mm:ss\" class=\"clock-flip\" role=\"timer\" aria-label=\"Clock\"><div class=\"clock-flip-pair\"><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-1)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-2)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-2\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div><span class=\"clock-flip-colon\" aria-hidden=\"true\"><i></i><i></i></span><div class=\"clock-flip-pair\"><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-3)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-3\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-4)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-4\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div><span class=\"clock-flip-colon\" aria-hidden=\"true\"><i></i><i></i></span><div class=\"clock-flip-pair\"><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-5)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-5\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"goo-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#gooid-6)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-6\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div></div>"
+      "html": "<div data-component=\"clock\" data-face=\"flip\" data-format=\"HH:mm:ss\" class=\"clock-flip\" role=\"timer\" aria-label=\"Clock\"><div class=\"clock-flip-pair\"><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-1)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-2)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-2\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div><span class=\"clock-flip-colon\" aria-hidden=\"true\"><i></i><i></i></span><div class=\"clock-flip-pair\"><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-3)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-3\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-4)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-4\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div><span class=\"clock-flip-colon\" aria-hidden=\"true\"><i></i><i></i></span><div class=\"clock-flip-pair\"><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-5)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-5\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg><div data-component=\"blur-digit\" class=\"countdown\" style=\"--countdown-size:inherit;filter:url(#blurid-6)\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-6\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg></div></div>"
     }
   ],
   "code": [
@@ -804,7 +880,7 @@
           "js": ""
         }
       },
-      "html": "<div data-component=\"tab-bar\" class=\"grid cols-1 gap-sm\"><div class=\"grid cols-1 gap-0 border-bottom\"><div role=\"tablist\" class=\"grid fixed gap-0\" style=\"--cols:3\"><button data-component=\"button\" data-name=\"HTML\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\" class=\"btn-plain center gap-sm pad-sm icon-only-sm text-primary fw-bold\"><i data-component=\"icon\" class=\"fa-solid fa-code\" aria-hidden=\"true\"></i><span class=\"btn-text\">HTML</span></button><button data-component=\"button\" data-name=\"CSS\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-paintbrush\" aria-hidden=\"true\"></i><span class=\"btn-text\">CSS</span></button><button data-component=\"button\" data-name=\"JS\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-bolt\" aria-hidden=\"true\"></i><span class=\"btn-text\">JS</span></button></div><div class=\"bg-gradient\" aria-hidden=\"true\" style=\"height:3px;width:33.333333333333336%;translate:0% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px\"></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\"><div data-component=\"code\" data-language=\"html\" class=\"grid cols-1 gap-0 bg border round\"><pre tabindex=\"0\" class=\"fs-sm font-mono pad-sm overflow-auto\" style=\"min-height:12em\"><code>&lt;p&gt;Hi&lt;/p&gt;</code></pre><div data-code-host=\"true\" class=\"overflow-hidden\"></div><div class=\"grid cols-1 pad-xs border-top\"><button type=\"button\" class=\"btn justify-self-end\" aria-label=\"Format\" title=\"Lay the code out (Shift+Alt+F)\" data-component=\"button\" data-format=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-wand-magic-sparkles btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Format</span></button></div></div></div></div>"
+      "html": "<div data-component=\"tab-bar\" class=\"grid cols-1 gap-sm\"><div class=\"grid cols-1 gap-0 border-bottom\"><div role=\"tablist\" class=\"grid fixed gap-0\" style=\"--cols:3\"><button data-component=\"button\" data-name=\"HTML\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\" class=\"btn-plain center gap-sm pad-sm icon-only-sm text-primary fw-bold\"><i data-component=\"icon\" class=\"fa-solid fa-code\" aria-hidden=\"true\"></i><span class=\"btn-text\">HTML</span></button><button data-component=\"button\" data-name=\"CSS\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-paintbrush\" aria-hidden=\"true\"></i><span class=\"btn-text\">CSS</span></button><button data-component=\"button\" data-name=\"JS\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-bolt\" aria-hidden=\"true\"></i><span class=\"btn-text\">JS</span></button></div><div class=\"bg-gradient\" aria-hidden=\"true\" style=\"height:3px;width:33.333333333333336%;translate:0% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px\"></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\"><div data-component=\"code\" data-language=\"html\" class=\"grid cols-1 gap-0 bg border round\"><pre tabindex=\"0\" class=\"fs-sm font-mono pad-sm overflow-auto\" style=\"min-height:12em\"><code>&lt;p&gt;Hi&lt;/p&gt;</code></pre><div data-code-host=\"true\" class=\"overflow-hidden\"></div><div class=\"grid cols-1 pad-xs border-top\"><button type=\"button\" class=\"btn justify-self-end\" aria-label=\"Format\" title=\"Lay the code out (Shift+Alt+F)\" data-component=\"button\" data-format=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-wand-magic-sparkles btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Format</span></button></div></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\" hidden=\"\"><div data-component=\"code\" data-language=\"css\" class=\"grid cols-1 gap-0 bg border round\"><pre tabindex=\"0\" class=\"fs-sm font-mono pad-sm overflow-auto\" style=\"min-height:12em\"><code>p { color: red; }</code></pre><div data-code-host=\"true\" class=\"overflow-hidden\"></div><div class=\"grid cols-1 pad-xs border-top\"><button type=\"button\" class=\"btn justify-self-end\" aria-label=\"Format\" title=\"Lay the code out (Shift+Alt+F)\" data-component=\"button\" data-format=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-wand-magic-sparkles btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Format</span></button></div></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\" hidden=\"\"><div data-component=\"code\" data-language=\"js\" class=\"grid cols-1 gap-0 bg border round\"><pre tabindex=\"0\" class=\"fs-sm font-mono pad-sm overflow-auto\" style=\"min-height:12em\"><code></code></pre><div data-code-host=\"true\" class=\"overflow-hidden\"></div><div class=\"grid cols-1 pad-xs border-top\"><button type=\"button\" class=\"btn justify-self-end\" aria-label=\"Format\" title=\"Lay the code out (Shift+Alt+F)\" data-component=\"button\" data-format=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-wand-magic-sparkles btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Format</span></button></div></div></div></div>"
     }
   ],
   "compare": [
@@ -843,7 +919,14 @@
       "fields": {
         "from": 5
       },
-      "html": "<div data-component=\"goo-digit\" class=\"countdown\" style=\"filter:url(#gooid-1)\" data-name=\"countdown\" data-from=\"5\" role=\"timer\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"gooid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
+      "html": "<div data-component=\"blur-digit\" class=\"countdown\" style=\"filter:url(#blurid-1)\" data-name=\"countdown\" data-from=\"5\" role=\"timer\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
+    },
+    {
+      "case": "from 1",
+      "fields": {
+        "from": 1
+      },
+      "html": "<div data-component=\"blur-digit\" class=\"countdown\" style=\"filter:url(#blurid-1)\" data-name=\"countdown\" data-from=\"1\" role=\"timer\"><i></i><i></i><i></i><i></i><i></i></div><svg class=\"countdown-filter\" aria-hidden=\"true\"><filter id=\"blurid-1\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"3\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
     }
   ],
   "dataTable": [
@@ -887,6 +970,26 @@
         ]
       },
       "html": "<div data-component=\"data-table\" data-page-size=\"10\" class=\"grid cols-1 gap-sm\"><input data-component=\"input\" class=\"input\" aria-label=\"Filter accounts\" placeholder=\"Filter accounts\" type=\"search\" name=\"filter\" value=\"\"/><div class=\"overflow-auto border round\"><table class=\"table\"><caption class=\"visually-hidden\">Accounts</caption><thead><tr><th scope=\"col\"><button type=\"button\" data-component=\"button\" data-name=\"name\" data-sort=\"true\" class=\"btn-plain d-inline-grid auto-cols items-center gap-xs\">Name<i data-component=\"icon\" class=\"fa-solid fa-sort opacity-50\" aria-hidden=\"true\"></i></button></th><th scope=\"col\"><button type=\"button\" data-component=\"button\" data-name=\"city\" data-sort=\"true\" class=\"btn-plain d-inline-grid auto-cols items-center gap-xs\">City<i data-component=\"icon\" class=\"fa-solid fa-sort opacity-50\" aria-hidden=\"true\"></i></button></th><th scope=\"col\" class=\"text-end\"><button type=\"button\" data-component=\"button\" data-name=\"orders\" data-sort=\"true\" class=\"btn-plain d-inline-grid auto-cols items-center gap-xs\">Orders<i data-component=\"icon\" class=\"fa-solid fa-sort opacity-50\" aria-hidden=\"true\"></i></button></th></tr></thead><tbody><tr><td data-value=\"Teton Ridge\">Teton Ridge</td><td data-value=\"Idaho Falls\">Idaho Falls</td><td data-value=\"4\" class=\"text-end\">4</td></tr><tr><td data-value=\"Snake River\">Snake River</td><td data-value=\"Pocatello\">Pocatello</td><td data-value=\"2\" class=\"text-end\">2</td></tr><tr><td data-value=\"Wasatch Lodge\">Wasatch Lodge</td><td data-value=\"Salt Lake City\">Salt Lake City</td><td data-value=\"2\" class=\"text-end\">2</td></tr></tbody></table></div><p aria-live=\"polite\" class=\"fs-sm opacity-75\">Showing 1–3 of 3</p></div>"
+    }
+  ],
+  "designs": [
+    {
+      "case": "the select, as the mini theme editor's row shows it",
+      "fields": {
+        "scope": "site",
+        "view": "select",
+        "design": "modern"
+      },
+      "html": "<div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+    },
+    {
+      "case": "the cards, as the theme editor shows them",
+      "fields": {
+        "scope": "site",
+        "view": "cards",
+        "design": "modern"
+      },
+      "html": "<div data-component=\"design-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "divider": [
@@ -1057,11 +1160,11 @@
       "html": "<form data-component=\"form\" class=\"grid gap-sm pairs\"><div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">Name</label><input id=\"id-1\" class=\"input\" required=\"\" name=\"name\"/></div><div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-2\">Email</label><input id=\"id-2\" class=\"input\" type=\"email\" required=\"\" name=\"email\"/></div><button type=\"submit\" class=\"btn primary\" aria-label=\"Send\" title=\"Send\" data-component=\"button\"><i data-component=\"icon\" class=\"fa-solid fa-paper-plane btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Send</span><span role=\"status\" class=\"visually-hidden\"></span></button></form>"
     }
   ],
-  "goo": [
+  "blur": [
     {
       "case": "the filter",
       "fields": {},
-      "html": "<svg data-component=\"goo\" aria-hidden=\"true\" width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"goo\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"10\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
+      "html": "<svg data-component=\"blur\" aria-hidden=\"true\" width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"blur\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"10\" result=\"blur\"></feGaussianBlur><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9\" result=\"goo\"></feColorMatrix><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"></feComposite></filter></svg>"
     }
   ],
   "hexFlip": [
@@ -1220,15 +1323,71 @@
         "kind": "spinner"
       },
       "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a ring loader",
+      "fields": {
+        "kind": "ring"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-ring\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a dots loader",
+      "fields": {
+        "kind": "dots"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-dots\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a bars loader",
+      "fields": {
+        "kind": "bars"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-bars\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a pulse loader",
+      "fields": {
+        "kind": "pulse"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-pulse\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a orbit loader",
+      "fields": {
+        "kind": "orbit"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-orbit\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a bar loader",
+      "fields": {
+        "kind": "bar"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-bar\" role=\"status\" aria-label=\"Loading\"></div>"
+    },
+    {
+      "case": "a flip loader",
+      "fields": {
+        "kind": "flip"
+      },
+      "html": "<div data-component=\"loading\" class=\"loader-flip\" role=\"status\" aria-label=\"Loading\"></div>"
     }
   ],
-  "miniThemeEditor": [
+  "miniEditor": [
     {
       "case": "the site's",
       "fields": {
         "scope": "site"
       },
-      "html": "<div data-component=\"mini-theme-editor\" data-scope=\"site\" class=\"grid items-center gap-xs mini-theme-editor\" role=\"group\" aria-label=\"Site theme\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+      "html": "<div data-component=\"mini-theme-editor\" data-scope=\"site\" class=\"grid items-center gap-xs mini-theme-editor\" role=\"group\" aria-label=\"Site theme\"><div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"palette-swatches\" data-scope=\"site\" data-slider=\"true\" class=\"grid items-center gap-xs\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
+    },
+    {
+      "case": "a section's, under its heading",
+      "fields": {
+        "scope": "section-demo"
+      },
+      "html": "<div id=\"section-demo\"><h3>Section</h3><div data-component=\"mini-theme-editor\" data-scope=\"section-demo\" class=\"grid items-center gap-xs mini-theme-editor\" role=\"group\" aria-label=\"section-demo\"><div data-component=\"design-select\" data-scope=\"section-demo\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"section-demo\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"section-demo\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"palette-swatches\" data-scope=\"section-demo\" data-slider=\"true\" class=\"grid items-center gap-xs\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"section-demo\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div></div>"
     }
   ],
   "themeEditor": [
@@ -1237,7 +1396,25 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div data-component=\"theme-editor\" data-scope=\"site\" role=\"group\" aria-label=\"Site theme\" class=\"grid theme-editor dense\" style=\"--cols:6;--min:max(9rem, (60rem - 100%) * 999)\"><div class=\"bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 content-center\"><h2 class=\"h4\">Theme editor</h2><p class=\"fs-sm\">Pick a palette and a design style; every page changes with you. Saved in this browser.</p></div><div class=\"span-4 row-span-2\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"span-4 row-span-2\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Mode</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Glass</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center span-2\"><h3 class=\"h6 text-uppercase\">Start over</h3><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
+      "html": "<div data-component=\"theme-editor\" data-scope=\"site\" role=\"group\" aria-label=\"Site theme\" class=\"grid theme-editor dense\" style=\"--cols:6;--min:max(9rem, (60rem - 100%) * 999)\"><div class=\"bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 content-center\"><h2 class=\"h4\">Theme editor</h2><p class=\"fs-sm\">Pick a palette and a design style; every page changes with you. Saved in this browser.</p></div><div class=\"span-4 row-span-2\"><div data-component=\"palette-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div><div class=\"span-4 row-span-2\"><div data-component=\"design-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Mode</h3><div data-component=\"mode-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center \"><h3 class=\"h6 text-uppercase\">Glass</h3><div data-component=\"glass-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div><div class=\"bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center span-2\"><h3 class=\"h6 text-uppercase\">Start over</h3><div data-component=\"theme-reset\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div></div>"
+    }
+  ],
+  "designCards": [
+    {
+      "case": "the design styles",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div data-component=\"design-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+    }
+  ],
+  "designSelect": [
+    {
+      "case": "the design style, in a row",
+      "fields": {
+        "scope": "site"
+      },
+      "html": "<div data-component=\"design-select\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "paletteCards": [
@@ -1246,7 +1423,7 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+      "html": "<div data-component=\"palette-cards\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "paletteSwatches": [
@@ -1256,7 +1433,7 @@
         "scope": "site",
         "slider": false
       },
-      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+      "html": "<div data-component=\"palette-swatches\" data-scope=\"site\" class=\"row-wrap gap-sm\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     },
     {
       "case": "the site's squares in a slider",
@@ -1264,7 +1441,7 @@
         "scope": "site",
         "slider": true
       },
-      "html": "<div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div>"
+      "html": "<div data-component=\"palette-swatches\" data-scope=\"site\" data-slider=\"true\" class=\"grid items-center gap-xs\" role=\"group\" aria-label=\"Theme colors\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
     }
   ],
   "toggles": [
@@ -1273,7 +1450,7 @@
       "fields": {
         "scope": "site"
       },
-      "html": "<div class=\"row-wrap gap-sm\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div>"
+      "html": "<div class=\"row-wrap gap-sm\"><div data-component=\"rainbow-toggle\" data-scope=\"site\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"mode-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"glass-toggle\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div><div data-component=\"theme-reset\" data-scope=\"site\" data-class=\"hover-expand\"><div data-component=\"loading\" class=\"square circle spinner\" role=\"status\" aria-label=\"Loading\"></div></div></div>"
     }
   ],
   "orbit": [
@@ -1409,6 +1586,128 @@
         ]
       },
       "html": "<div data-component=\"orbit\" class=\"cq orbit\" style=\"rotate:30deg;scale:1 0.38\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary);scale:1 2.6315789473684212\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit;scale:1 2.6315789473684212\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit;scale:1 2.6315789473684212\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "a centre image and a wheel",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "center": "/media/after.webp",
+        "wheel": "/media/before.webp"
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><img src=\"/media/before.webp\" alt=\"\" class=\"w-100 h-100 orbit-wheel\" style=\"rotate:0deg\"><img src=\"/media/after.webp\" alt=\"\" class=\"orbit-center\"><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "a wheel turned 90 degrees more (offset)",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "wheel": "/media/before.webp",
+        "offset": 90
+      },
+      "html": "<div data-component=\"orbit\" data-wheel-offset=\"90\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><img src=\"/media/before.webp\" alt=\"\" class=\"w-100 h-100 orbit-wheel\" style=\"rotate:0deg\"><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "no hub: no title and text",
+      "fields": {
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "hub": false
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "start at item 1: Build is picked and shown in the hub",
+      "fields": {
+        "start": 1,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Build</strong><p>Then we make it.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Plan\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Build\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
+    },
+    {
+      "case": "a custom radius: the ring at 30% of the box",
+      "fields": {
+        "radius": "30cqi",
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      },
+      "html": "<div data-component=\"orbit\" class=\"cq orbit\" style=\"--orbit-radius:30cqi\"><div class=\"stack square circle orbit-stack\"><div class=\"circle orbit-pointer\" style=\"background:conic-gradient(from calc(90deg - var(--wedge, 40deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, 40deg), transparent 0);rotate:0deg;transition:rotate calc(var(--duration-slow) * 3) ease-in-out\"></div><div class=\"shape-ring orbit-ring\"></div><div class=\"grid cols-1 gap-sm text-center orbit-hub\" aria-live=\"polite\"><strong class=\"fs-lg\">Plan</strong><p>We listen first.</p></div><ul class=\"stack w-100 h-100 orbit-list\"><li data-component=\"orbit-item\" data-text=\"We listen first.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(0deg) translate(var(--orbit-radius)) rotate(0deg)\"><button data-component=\"button\" data-name=\"Plan\" type=\"button\" class=\"circle border bg orbit-button bg-gradient\" style=\"color:inherit;border-color:var(--primary)\" aria-label=\"Plan\" aria-pressed=\"true\"><i data-component=\"icon\" class=\"fa-solid fa-lightbulb\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"Then we make it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(120deg) translate(var(--orbit-radius)) rotate(-120deg)\"><button data-component=\"button\" data-name=\"Build\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Build\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-hammer\" aria-hidden=\"true\"></i></button></li><li data-component=\"orbit-item\" data-text=\"And ship it.\" class=\"stack orbit-item\" style=\"--item:min(20cqi, calc(var(--orbit-radius) * 2.3000));transform:rotate(240deg) translate(var(--orbit-radius)) rotate(-240deg)\"><button data-component=\"button\" data-name=\"Launch\" type=\"button\" class=\"circle border bg orbit-button\" style=\"color:inherit\" aria-label=\"Launch\" aria-pressed=\"false\"><i data-component=\"icon\" class=\"fa-solid fa-rocket\" aria-hidden=\"true\"></i></button></li></ul></div></div>"
     }
   ],
   "parallax": [
@@ -1513,19 +1812,6 @@
       "html": "<span data-component=\"stars\" role=\"img\" aria-label=\"8 out of 10\" class=\"stack d-inline-grid w-max text-nowrap justify-self-start\" style=\"--value:80%\"><span class=\"stars-empty\"><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i></span><span class=\"stars-fill\"><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i><i data-component=\"icon\" class=\"fa-solid fa-heart\" aria-hidden=\"true\"></i></span></span>"
     }
   ],
-  "statCard": [
-    {
-      "case": "a progress ring",
-      "fields": {
-        "icon": "clipboard-list",
-        "value": "60%",
-        "label": "Done",
-        "fill": 60,
-        "text": "Six of ten."
-      },
-      "html": "<div data-component=\"stat-card\" class=\"cq grid cols-1 gap-lg text-center\" style=\"min-height:7rem;color:var(--body-color);grid-template-rows:1fr auto\"><div class=\"grid cols-1 gap-lg justify-center content-start\"><div class=\"stack cq\" style=\"width:min(70%, 12rem);aspect-ratio:1;place-items:center\"><div class=\"shape-ring w-100\" style=\"--ring-hole:85%;background:color-mix(in srgb, currentColor 25%, transparent)\"></div><div class=\"shape-ring w-100\" style=\"--ring-hole:85%;background:conic-gradient(currentColor 60%, transparent 0)\"></div><i data-component=\"icon\" class=\"fa-solid fa-clipboard-list\" aria-hidden=\"true\" style=\"font-size:31cqi;--icon-size:1.2em\"></i></div><div class=\"grid cols-1 gap-0 w-100\"><strong class=\"display-sm\">60%</strong><small class=\"text-truncate opacity-75\">Done</small></div><div class=\"opacity-75\">Six of ten.</div></div></div>"
-    }
-  ],
   "stepBar": [
     {
       "case": "the second of four",
@@ -1594,7 +1880,7 @@
           }
         ]
       },
-      "html": "<div data-component=\"tab-bar\" class=\"grid cols-1 gap-sm\"><div class=\"grid cols-1 gap-0 border-bottom\"><div role=\"tablist\" class=\"grid fixed gap-0\" style=\"--cols:3\"><button data-component=\"button\" data-name=\"Overview\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\" class=\"btn-plain center gap-sm pad-sm icon-only-sm text-primary fw-bold\"><i data-component=\"icon\" class=\"fa-solid fa-house\" aria-hidden=\"true\"></i><span class=\"btn-text\">Overview</span></button><button data-component=\"button\" data-name=\"Billing\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-credit-card\" aria-hidden=\"true\"></i><span class=\"btn-text\">Billing</span></button><button data-component=\"button\" data-name=\"Settings\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-gear\" aria-hidden=\"true\"></i><span class=\"btn-text\">Settings</span></button></div><div class=\"bg-gradient\" aria-hidden=\"true\" style=\"height:3px;width:33.333333333333336%;translate:0% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px\"></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\"><p>One.</p></div></div>"
+      "html": "<div data-component=\"tab-bar\" class=\"grid cols-1 gap-sm\"><div class=\"grid cols-1 gap-0 border-bottom\"><div role=\"tablist\" class=\"grid fixed gap-0\" style=\"--cols:3\"><button data-component=\"button\" data-name=\"Overview\" type=\"button\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\" class=\"btn-plain center gap-sm pad-sm icon-only-sm text-primary fw-bold\"><i data-component=\"icon\" class=\"fa-solid fa-house\" aria-hidden=\"true\"></i><span class=\"btn-text\">Overview</span></button><button data-component=\"button\" data-name=\"Billing\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-credit-card\" aria-hidden=\"true\"></i><span class=\"btn-text\">Billing</span></button><button data-component=\"button\" data-name=\"Settings\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" class=\"btn-plain center gap-sm pad-sm icon-only-sm opacity-75\"><i data-component=\"icon\" class=\"fa-solid fa-gear\" aria-hidden=\"true\"></i><span class=\"btn-text\">Settings</span></button></div><div class=\"bg-gradient\" aria-hidden=\"true\" style=\"height:3px;width:33.333333333333336%;translate:0% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px\"></div></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\"><p>One.</p></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\" hidden=\"\"><p>Two.</p></div><div data-component=\"tab\" role=\"tabpanel\" class=\"pad-sm\" hidden=\"\"><p>Three.</p></div></div>"
     }
   ],
   "tagInput": [
@@ -1689,7 +1975,7 @@
         "locale": "en-US",
         "timeZone": "UTC"
       },
-      "html": "<time data-component=\"date-time\" dateTime=\"2026-11-06\">Nov 6, 2026</time>"
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06\" data-show=\"date\" data-time-zone=\"UTC\" data-locale=\"en-US\">Nov 6, 2026</time>"
     },
     {
       "case": "a range in one month",
@@ -1700,7 +1986,7 @@
         "locale": "en-US",
         "timeZone": "UTC"
       },
-      "html": "<span data-component=\"date-time\">Nov <time dateTime=\"2026-11-06\">6</time> – <time dateTime=\"2026-11-08\">8</time>, 2026</span>"
+      "html": "<span data-component=\"date-time\" data-end=\"2026-11-08\" data-show=\"date\" data-time-zone=\"UTC\" data-locale=\"en-US\">Nov <time datetime=\"2026-11-06\">6</time> – <time datetime=\"2026-11-08\">8</time>, 2026</span>"
     },
     {
       "case": "an evening, in its zone",
@@ -1710,7 +1996,7 @@
         "locale": "en-US",
         "timeZone": "America/Boise"
       },
-      "html": "<time data-component=\"date-time\" dateTime=\"2026-11-06T18:30:00-07:00\">Nov 6, 2026, 6:30 PM</time>"
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"date-time\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">Nov 6, 2026, 6:30 PM</time>"
     },
     {
       "case": "relative, three days ago",
@@ -1721,7 +2007,7 @@
         "timeZone": "UTC",
         "now": "2026-11-06T12:00:00Z"
       },
-      "html": "<time data-component=\"date-time\" dateTime=\"2026-11-03T12:00:00Z\" title=\"Nov 3, 2026\">3 days ago</time>"
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-03T12:00:00Z\" data-show=\"relative\" data-time-zone=\"UTC\" data-locale=\"en-US\" data-now=\"2026-11-06T12:00:00Z\" title=\"Nov 3, 2026\">3 days ago</time>"
     },
     {
       "case": "another language",
@@ -1732,7 +2018,57 @@
         "locale": "es-MX",
         "timeZone": "UTC"
       },
-      "html": "<span data-component=\"date-time\"><time dateTime=\"2026-11-06\">6 de nov</time> – <time dateTime=\"2026-12-02\">2 de dic</time> 2026</span>"
+      "html": "<span data-component=\"date-time\" data-end=\"2026-12-02\" data-show=\"date\" data-time-zone=\"UTC\" data-locale=\"es-MX\"><time datetime=\"2026-11-06\">6 de nov</time> – <time datetime=\"2026-12-02\">2 de dic</time> 2026</span>"
+    },
+    {
+      "case": "the year",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "year",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"year\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">2026</time>"
+    },
+    {
+      "case": "the month",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "month",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"month\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">November</time>"
+    },
+    {
+      "case": "the weekday",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "weekday",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"weekday\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">Friday</time>"
+    },
+    {
+      "case": "the day",
+      "fields": {
+        "value": "2026-11-06T18:30:00-07:00",
+        "show": "day",
+        "locale": "en-US",
+        "timeZone": "America/Boise"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00-07:00\" data-show=\"day\" data-time-zone=\"America/Boise\" data-locale=\"en-US\">6</time>"
+    },
+    {
+      "case": "the visitor's own zone",
+      "fields": {
+        "value": "2026-11-06T18:30:00Z",
+        "show": "date-time",
+        "locale": "en-US",
+        "timeZone": "auto"
+      },
+      "html": "<time data-component=\"date-time\" datetime=\"2026-11-06T18:30:00Z\" data-show=\"date-time\" data-time-zone=\"auto\" data-locale=\"en-US\">Nov 6, 2026, 6:30 PM</time>"
     }
   ],
   "contact": [
@@ -1868,7 +2204,7 @@
           }
         ]
       },
-      "html": "<svg data-component=\"radar\" class=\"radar\" viewBox=\"-24 -6 148 112\" role=\"img\" aria-label=\"Account health: Usage 86, Seats 70, Support 62, Billing 94, NPS 77\"><polygon class=\"radar-web\" points=\"50,10 88.04,37.64 73.51,82.36 26.49,82.36 11.96,37.64\"></polygon><polygon class=\"radar-web\" points=\"50,20 78.53,40.73 67.63,74.27 32.37,74.27 21.47,40.73\"></polygon><polygon class=\"radar-web\" points=\"50,30 69.02,43.82 61.76,66.18 38.24,66.18 30.98,43.82\"></polygon><polygon class=\"radar-web\" points=\"50,40 59.51,46.91 55.88,58.09 44.12,58.09 40.49,46.91\"></polygon><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"50\" y2=\"10\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"88.04\" y2=\"37.64\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"73.51\" y2=\"82.36\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"26.49\" y2=\"82.36\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"11.96\" y2=\"37.64\"></line><polygon class=\"radar-area\" points=\"50,15.6 76.63,41.35 64.58,70.06 27.9,80.42 20.71,40.48\"></polygon><text class=\"radar-label\" x=\"50\" y=\"2\" text-anchor=\"middle\" dominant-baseline=\"middle\" aria-hidden=\"true\">Usage<tspan class=\"radar-value\" dx=\"1.5\">86</tspan></text><text class=\"radar-label\" x=\"95.65\" y=\"35.17\" text-anchor=\"start\" dominant-baseline=\"middle\" aria-hidden=\"true\">Seats<tspan class=\"radar-value\" dx=\"1.5\">70</tspan></text><text class=\"radar-label\" x=\"78.21\" y=\"88.83\" text-anchor=\"start\" dominant-baseline=\"middle\" aria-hidden=\"true\">Support<tspan class=\"radar-value\" dx=\"1.5\">62</tspan></text><text class=\"radar-label\" x=\"21.79\" y=\"88.83\" text-anchor=\"end\" dominant-baseline=\"middle\" aria-hidden=\"true\">Billing<tspan class=\"radar-value\" dx=\"1.5\">94</tspan></text><text class=\"radar-label\" x=\"4.35\" y=\"35.17\" text-anchor=\"end\" dominant-baseline=\"middle\" aria-hidden=\"true\">NPS<tspan class=\"radar-value\" dx=\"1.5\">77</tspan></text></svg>"
+      "html": "<svg data-component=\"radar\" data-maximum=\"100\" class=\"radar\" viewBox=\"-24 -6 148 112\" role=\"img\" aria-label=\"Account health: Usage 86, Seats 70, Support 62, Billing 94, NPS 77\"><polygon class=\"radar-web\" points=\"50,10 88.04,37.64 73.51,82.36 26.49,82.36 11.96,37.64\"></polygon><polygon class=\"radar-web\" points=\"50,20 78.53,40.73 67.63,74.27 32.37,74.27 21.47,40.73\"></polygon><polygon class=\"radar-web\" points=\"50,30 69.02,43.82 61.76,66.18 38.24,66.18 30.98,43.82\"></polygon><polygon class=\"radar-web\" points=\"50,40 59.51,46.91 55.88,58.09 44.12,58.09 40.49,46.91\"></polygon><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"50\" y2=\"10\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"88.04\" y2=\"37.64\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"73.51\" y2=\"82.36\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"26.49\" y2=\"82.36\"></line><line class=\"radar-web\" x1=\"50\" y1=\"50\" x2=\"11.96\" y2=\"37.64\"></line><polygon class=\"radar-area\" points=\"50,15.6 76.63,41.35 64.58,70.06 27.9,80.42 20.71,40.48\"></polygon><text class=\"radar-label\" x=\"50\" y=\"2\" text-anchor=\"middle\" dominant-baseline=\"middle\" aria-hidden=\"true\">Usage<tspan class=\"radar-value\" dx=\"1.5\">86</tspan></text><text class=\"radar-label\" x=\"95.65\" y=\"35.17\" text-anchor=\"start\" dominant-baseline=\"middle\" aria-hidden=\"true\">Seats<tspan class=\"radar-value\" dx=\"1.5\">70</tspan></text><text class=\"radar-label\" x=\"78.21\" y=\"88.83\" text-anchor=\"start\" dominant-baseline=\"middle\" aria-hidden=\"true\">Support<tspan class=\"radar-value\" dx=\"1.5\">62</tspan></text><text class=\"radar-label\" x=\"21.79\" y=\"88.83\" text-anchor=\"end\" dominant-baseline=\"middle\" aria-hidden=\"true\">Billing<tspan class=\"radar-value\" dx=\"1.5\">94</tspan></text><text class=\"radar-label\" x=\"4.35\" y=\"35.17\" text-anchor=\"end\" dominant-baseline=\"middle\" aria-hidden=\"true\">NPS<tspan class=\"radar-value\" dx=\"1.5\">77</tspan></text></svg>"
     }
   ],
   "solarSystem": [
@@ -1962,6 +2298,80 @@
         "active": 0
       },
       "html": "<div data-component=\"anim-player\" data-active=\"0\" class=\"grid cols-1 gap-sm\"><article class=\"bg border round shadow overflow-hidden stack\" style=\"aspect-ratio:16 / 9\"><div data-component=\"animation\" data-name=\"blob\" role=\"img\" aria-label=\"Blob animation\" class=\"w-100 h-100\"></div><div class=\"overlay overlay-sm\"></div><div class=\"grid cols-1 gap-sm pad self-end\" style=\"color:var(--light)\"><small class=\"text-uppercase fw-bold tracking-wide opacity-75\">Now playing · 1 / 3</small><h3 class=\"display-sm\" style=\"margin:0\">Blob</h3><p style=\"margin:0\">Gradient shapes that merge and split</p></div></article><div class=\"grid cols-1 gap-sm\"><div class=\"bg border round grid cols-1 gap-0 overflow-hidden hover-holographic shadow-lg\" style=\"border-color:var(--primary)\"><div data-component=\"animation\" data-name=\"blob\" data-frame-rate=\"20\" class=\"border-bottom\" style=\"height:160px\"></div><div class=\"header pad\"><div class=\"grid cols-1 gap-0\"><span class=\"fw-bold\">Blob</span><span class=\"fs-sm opacity-75 text-truncate\">Gradient shapes that merge and split</span></div><button data-component=\"button\" data-name=\"play\" type=\"button\" aria-pressed=\"true\" class=\"gradient\">Play</button></div></div><div class=\"bg border round grid cols-1 gap-0 overflow-hidden hover-holographic shadow\"><div data-component=\"animation\" data-name=\"wave\" data-frame-rate=\"20\" class=\"border-bottom\" style=\"height:160px\"></div><div class=\"header pad\"><div class=\"grid cols-1 gap-0\"><span class=\"fw-bold\">Wave</span><span class=\"fs-sm opacity-75 text-truncate\">Layered waves rolling across</span></div><button data-component=\"button\" data-name=\"play\" type=\"button\" aria-pressed=\"false\" class=\"outline-primary\">Play</button></div></div><div class=\"bg border round grid cols-1 gap-0 overflow-hidden hover-holographic shadow\"><div data-component=\"animation\" data-name=\"snow\" data-frame-rate=\"20\" class=\"border-bottom\" style=\"height:160px\"></div><div class=\"header pad\"><div class=\"grid cols-1 gap-0\"><span class=\"fw-bold\">Snow</span><span class=\"fs-sm opacity-75 text-truncate\">Flakes falling at three depths</span></div><button data-component=\"button\" data-name=\"play\" type=\"button\" aria-pressed=\"false\" class=\"outline-primary\">Play</button></div></div></div></div>"
+    }
+  ],
+  "canvas": [
+    {
+      "case": "three layers at default positions",
+      "fields": {
+        "layers": [
+          {
+            "content": "<span class=\"h4\">Back</span>"
+          },
+          {
+            "content": "<span class=\"h4\">Middle</span>"
+          },
+          {
+            "content": "<span class=\"h4\">Front</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:16 / 9\"><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Back</span></div><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Middle</span></div><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Front</span></div></div>"
+    },
+    {
+      "case": "two layers in opposite corners",
+      "fields": {
+        "label": "Corners",
+        "layers": [
+          {
+            "x": 0,
+            "y": 0,
+            "content": "<span class=\"h4\">Top left</span>"
+          },
+          {
+            "x": 100,
+            "y": 100,
+            "content": "<span class=\"h4\">Bottom right</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:16 / 9\" role=\"group\" aria-label=\"Corners\"><div class=\"canvas-item\" style=\"--x:0;--y:0\"><span class=\"h4\">Top left</span></div><div class=\"canvas-item\" style=\"--x:100;--y:100\"><span class=\"h4\">Bottom right</span></div></div>"
+    },
+    {
+      "case": "square",
+      "fields": {
+        "ratio": "square",
+        "layers": [
+          {
+            "content": "<span class=\"h4\">Square</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:1 / 1\"><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Square</span></div></div>"
+    },
+    {
+      "case": "wide",
+      "fields": {
+        "ratio": "wide",
+        "layers": [
+          {
+            "content": "<span class=\"h4\">Wide</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:16 / 9\"><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Wide</span></div></div>"
+    },
+    {
+      "case": "tall",
+      "fields": {
+        "ratio": "tall",
+        "layers": [
+          {
+            "content": "<span class=\"h4\">Tall</span>"
+          }
+        ]
+      },
+      "html": "<div class=\"canvas\" data-component=\"canvas\" style=\"--canvas-ratio:4 / 5\"><div class=\"canvas-item\" style=\"--x:50;--y:50\"><span class=\"h4\">Tall</span></div></div>"
     }
   ]
 }

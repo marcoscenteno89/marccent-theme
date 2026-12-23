@@ -1,5 +1,5 @@
 # Task 100: move StatCard from the theme's components to a pattern
-Status: open
+Status: superseded by task 134 (docs/tasks/marccent-theme/134-statcard-to-pattern-and-remove.md)
 Repo: marccent-theme (and marccent-patterns, step 4)
 Issue: none yet (Hub opens one with this PR; no Closes line)
 Blocked by: none
