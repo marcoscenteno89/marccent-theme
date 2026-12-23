@@ -16,14 +16,7 @@
     "./core/enhance": "./core/enhance.js",
     "./core/components": "./core/components.js",
     "./lib/cx": "./lib/cx.js",
-    "./lib/context": "./lib/context.js",
-    "./lib/link": "./lib/link.js",
-    "./lib/store": "./lib/store.js",
     "./lib/toasts": "./lib/toasts.js",
-    "./lib/in-view": "./lib/in-view.js",
-    "./lib/inverse-mode": "./lib/inverse-mode.js",
-    "./lib/scrolled": "./lib/scrolled.js",
-    "./lib/close-menus": "./lib/close-menus.js",
     "./lib/design": "./lib/design.js",
     "./lib/css-color": "./lib/css-color.js",
     "./lib/theme-scope": "./lib/theme-scope.js",
@@ -118,24 +111,10 @@
     "parse5": "^7.3.0",
     "swiper": "^12.2.0"
   },
-  "peerDependencies": {
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19"
-  },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
-    },
-    "react-dom": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
     "esbuild": "^0.25.11",
-    "postcss": "^8",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "postcss": "^8"
   }
 }

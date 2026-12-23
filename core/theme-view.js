@@ -2,7 +2,7 @@
 import { themeSI, SITE } from '../lib/singleton';
 import { toastSI } from './toasts';
 
-// The theme's messages go to the site's toasts, as ThemeProvider's default notify does (lib/context.js).
+// The theme's messages go to the site's toasts, as the theme always has.
 const notify = (msg, tone) => toastSI.add(msg, tone);
 
 /**
