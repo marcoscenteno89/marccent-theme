@@ -11,7 +11,6 @@ import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { fileDrop } from './file-drop';
 import { watchDivider } from './divider';
-import { watchContact } from './contact';
 import { toastSI, setupToast } from './toasts';
 import { drawMap, restyleMap } from './maps';
 import { watchConsent } from './consent';
@@ -27,8 +26,8 @@ import { tagInput } from './tag-input';
 import { watchParallax } from './parallax';
 import { watchCountdown } from './countdown';
 import { setupGauge } from './gauge';
-import { setupRadar } from './radar';
 import { setupDateTime } from './date-time';
+import { setupRadar } from './radar';
 import { setupPagination } from './pagination';
 import { codeTabs } from './code-tabs';
 import { dataTable } from './data-table';
@@ -39,6 +38,7 @@ import { setupDesignCards, setupDesignSelect } from './design-cards';
 import { setupMiniThemeEditor } from './theme-editor';
 import { setupPaletteCards } from './palette-cards';
 import { setupRainbowToggle, setupModeToggle, setupGlassToggle, setupThemeReset } from './theme-toggles';
+import { setupIcon } from './icon';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -114,6 +114,9 @@ define('toggle-panel', (panel) => {
     listen(window, 'resize', place),
   ]);
 });
+
+// Icon: a Font Awesome <i> is static markup; the setup has nothing to wire (core/icon.js).
+define('icon', setupIcon);
 
 // Menu: its dropdowns close on an outside click and Esc, and a hover menu opens on hover.
 define('menu', (menu) => closeMenus(menu));
@@ -231,9 +234,6 @@ define('file-drop', fileDrop);
 // Section divider (Divider): one that follows the scroll; the rest is CSS.
 define('divider', watchDivider);
 
-// Contact: a phone or email link's href, built from its value (core/contact.js).
-define('contact', watchContact);
-
 // Consent: the cookie banner (core/consent.js).
 define('consent', watchConsent);
 
@@ -257,9 +257,6 @@ define('parallax', (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)));
 define('gauge', setupGauge);
 define('radar', setupRadar);
 define('blur-digit', (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined));
-
-// DateTime (core/date-time.js): the text of a date, a time or a range from the markup's data attributes.
-define('date-time', setupDateTime);
 
 /*
  * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
@@ -400,6 +397,8 @@ define('data-table', dataTable);
 
 // Pagination: its page buttons set the current page; the nav's state follows (core/pagination.js, task 030.5).
 define('pagination', setupPagination);
+// DateTime: a native <time datetime>; its text is set from the value and data-show, data-time-zone, data-end (core/date-time.js, task 165).
+define('date-time', setupDateTime);
 // Price: the markup the server writes is final; the setup only rewrites an element that carries its data-amount (core/price.js).
 define('price', setupPrice);
 // TagInput: typed text becomes tags, with a hidden input that holds them (core/tag-input.js).

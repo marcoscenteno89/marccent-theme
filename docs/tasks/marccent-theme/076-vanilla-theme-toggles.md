@@ -1,7 +1,7 @@
 # Task 076: theme toggles (mode, glass, rainbow, reset) as plain-JS setups in core/ (task 018, part d)
-Status: open
+Status: done. Closed by #954 (issue #779 closed; follow-up #979 closed); components/theme/toggles.js is gone from master.
 Repo: marccent-theme
-Issue: #779 (Refs #779, #336, #221; replaces #447 and #451, which are closed and point here)
+Issue: #779 (closed; the work landed in #954)
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none. Task 065 is met: #472 was closed as superseded by #729, and `core/theme-view.js` (the theme helper, `themeView`) is on master. (The task 065 note that names `core/theme-access.js` is wrong: that file does not exist.)

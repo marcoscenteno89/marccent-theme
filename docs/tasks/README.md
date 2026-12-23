@@ -37,6 +37,8 @@ Needs Marcos: <the exact question or action, or none>
 
 `Blocked by` names the ticket that must merge first, or `none`. `Needs Marcos` names what only Marcos can answer or do, or `none`. Both are required on every task file, from 2026-12-09.
 
+**`Decision:` line (Marcos, 2026-12-16).** Every task written from 2026-12-16 also has a `Decision: <log row IDs, for example D-001, or none>` line under `Needs Marcos:`. The row is in the decision log, `docs/DECISIONS-OPEN.md` in marccent-company (read it with `gh api "repos/marcoscenteno89/marccent-company/contents/docs/DECISIONS-OPEN.md?ref=main" --jq .content | base64 -d`). Tasks written before that date keep their header as it is.
+
 Then these sections, in this order: **Goal**, **Files**, **Exact steps**, **Checks**, **Done when**, and **Notes** (the reason for `blocked`, and anything else the owner needs).
 
 ## Lifecycle
@@ -56,7 +58,7 @@ Then these sections, in this order: **Goal**, **Files**, **Exact steps**, **Chec
 When Marcos tells Code **"check docs"**, Code does these steps in order, and nothing else:
 
 1. `cd ~/app/marccent-theme && git pull`. Run the pull even if the repo you are in is marccent-theme. If `~/app/marccent-theme` does not exist, stop and tell Marcos.
-2. Read `docs/AGENTS.md`, `docs/handoffs/code.md` and `docs/tasks/README.md`.
+2. Read `docs/AGENTS.md`, `docs/handoffs/code.md`, `docs/tasks/README.md` and the decision log `docs/DECISIONS-OPEN.md` in marccent-company (open decisions and their rows; read it with `gh api "repos/marcoscenteno89/marccent-company/contents/docs/DECISIONS-OPEN.md?ref=main" --jq .content | base64 -d`). Before you start a task, find its `Decision:` line and the row for its component in the decision log in marccent-company; if the row says a decision is open, or it contradicts the task, stop and report it.
 3. List the task files in `docs/tasks/<this repo>/`, where `<this repo>` is the folder name of the repo you opened in VS Code. Keep only the files whose header says `Status: open`.
 4. Take the open task with the lowest number. Say its path in your reply, for example: "Taking docs/tasks/marccent-content/003-search-leak-group-rows.md".
 5. Do the task (above). If there is no open task, say so and stop.

@@ -1,5 +1,5 @@
 # Task 075: palette swatches (squares, slider, narrow panel) as a plain-JS setup in core/ (task 018, part c)
-Status: open
+Status: done. Closed by #951 (issue #452 closed); components/theme/palette-swatches.js is gone from master.
 Repo: marccent-theme
 Issue: #452 (Refs #452, #336, #221; also closes #446 and #453 when the work lands, which are closed and point here)
 Branch base: master

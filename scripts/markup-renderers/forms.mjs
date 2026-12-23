@@ -120,18 +120,24 @@ const themeEditor = (f) => {
     + '</div>';
 };
 
+const designCards = (f) => `<div data-component="design-cards" data-scope="${esc(f.scope)}">${spinner()}</div>`;
+const designSelect = (f) => `<div data-component="design-select" data-scope="${esc(f.scope)}">${spinner()}</div>`;
+
 export const renderers = {
   field: (f) => field(f, idCounter()),
   fileDrop: (f) => fileDrop(f, idCounter()),
   form: (f) => form(f),
   stepForm: (f) => stepForm(f),
   tagInput: (f) => tagInput(f, idCounter()),
-  miniThemeEditor: (f) => miniThemeEditor(f),
+  // A section's editor sits in a wrapper with the section's id, as on a page: the editor themes that element (PR #426).
+  miniEditor: (f) => (f.scope === 'site' ? miniThemeEditor(f) : `<div id="${esc(f.scope)}"><h3>Section</h3>${miniThemeEditor(f)}</div>`),
   themeEditor: (f) => themeEditor(f),
   // Palette cards and swatches (theme/palette-cards.js, removed by task 129, palette-swatches.js): one loading spinner until the theme loads.
   // Design styles (theme/designs.js, removed by task 161): one loading spinner until the theme loads; the setups build the cards and the select.
-  designCards: (f) => `<div data-component="design-cards" data-scope="${esc(f.scope)}">${spinner()}</div>`,
-  designSelect: (f) => `<div data-component="design-select" data-scope="${esc(f.scope)}">${spinner()}</div>`,
+  designCards,
+  designSelect,
+  // The designs case (markup/cases.json): the select or the cards, as designSelect and designCards render them (view says which).
+  designs: (f) => (f.view === 'cards' ? designCards(f) : designSelect(f)),
   paletteCards: (f) => `<div data-component="palette-cards" data-scope="${esc(f.scope)}">${spinner()}</div>`,
   paletteSwatches: (f) => (f.slider
     ? `<div data-component="palette-swatches" data-scope="${esc(f.scope)}" data-slider="true" class="grid items-center gap-xs" role="group" aria-label="Theme colors">${spinner()}</div>`

@@ -1,7 +1,7 @@
 /*
  * Visual, animation and layout renderers for scripts/markup.mjs (task 073, piece 2, #765): the HTML the React components
  * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, HexGrid, HexFlip and Timeline
- * (React, removed by task 149), components/widgets/map.js) render on the server, as plain strings, with the same
+ * (React, removed by task 149), and the Map (React, removed by task 162)) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
  * No imports: no React, no components.
  */
@@ -43,6 +43,7 @@ const hexGrid = (cells, { perRow, at }) => {
 const ORBIT_SQUASH = 0.38;
 const orbit = (f) => {
   const items = f.items ?? [];
+  const start = f.start ?? 0;
   const count = items.length || f.positions;
   const startAngle = f.startAngle ?? 0;
   const angleOf = (i) => i * (360 / count) + startAngle;
@@ -71,11 +72,11 @@ const orbit = (f) => {
   // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
   const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
   const hub = items.length && f.hub !== false
-    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[0].title)}</strong><p>${esc(items[0].text ?? '')}</p></div>`
+    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
     : '';
   const list = items.length
     ? `<ul class="stack w-100 h-100 orbit-list">${items.map((item, i) => orbitItem(item, {
-      angle: angleOf(i), size: itemSize, picked: i === 0, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
+      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
     })).join('')}</ul>`
     : '';
   return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
@@ -115,7 +116,7 @@ const timeline = (events) => {
   return `<ol data-component="timeline" class="list-plain grid cols-1 gap-0">${rows}</ol>`;
 };
 
-// Map (components/widgets/map.js) as its data-* markup: the engine draws the map from it (core/maps.js). The places are
+// Map as its data-* markup: the engine draws the map from it (core/maps.js). The places are
 // the rows (data-rows, JSON), one pin each; no data-marker or data-markers.
 const map = (f) => {
   const rows = f.rows?.length ? JSON.stringify(f.rows) : undefined;
