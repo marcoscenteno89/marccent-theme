@@ -1,5 +1,5 @@
 # Task 149: Timeline, TimelineItem, HexGrid and HexFlip to plain JS, delete their code from layout.js
-Status: open
+Status: done. Closed by #1008 (closed 2026-12-16); components/widgets/layout.js is gone from master.
 Repo: marccent-theme
 Issue: #221; open one labeled `project: marccent-theme`, kind `feature`
 Blocked by: none on task 073 (done, #956). Before the delete, the plain-JS twin named in Steps must be on master and its case must pass; if it is not, stop and say so in the PR body.

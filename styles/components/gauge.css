@@ -4,8 +4,8 @@
    turning the ring's conic gradient or the needle. Ring: the number in the middle of the ring. Speedometer: a half dial
    (the box is 2:1, the dial's center its bottom middle), the number under it. Both fill their parent's width. */
 @property --gauge-fill { syntax: "<number>"; inherits: true; initial-value: 0; }
-/* --gauge-needle: the needle's own fraction (0 to 1). It sweeps from 0 to the value when the needle has
-   motion-needle-sweep (animations.css); without it, the needle sits at the value. */
+/* --gauge-needle: the needle's own fraction (0 to 1). With motion-needle-sweep (animations.css) it waits at 0 until the
+   gauge scrolls into view, then eases to the value and to each new value; without it, the needle sits at the value. */
 @property --gauge-needle { syntax: "<number>"; inherits: false; initial-value: 0; }
 @keyframes gauge-fill { from { --gauge-fill: 0; } }
 @layer components {

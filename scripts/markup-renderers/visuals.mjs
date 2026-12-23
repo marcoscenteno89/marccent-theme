@@ -43,6 +43,7 @@ const hexGrid = (cells, { perRow, at }) => {
 const ORBIT_SQUASH = 0.38;
 const orbit = (f) => {
   const items = f.items ?? [];
+  const start = f.start ?? 0;
   const count = items.length || f.positions;
   const startAngle = f.startAngle ?? 0;
   const angleOf = (i) => i * (360 / count) + startAngle;
@@ -72,11 +73,11 @@ const orbit = (f) => {
   const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
   // A center image replaces the hub (the React Orbit showed the hub only without a center).
   const hub = items.length && f.hub !== false && !f.center
-    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[0].title)}</strong><p>${esc(items[0].text ?? '')}</p></div>`
+    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
     : '';
   const list = items.length
     ? `<ul class="stack w-100 h-100 orbit-list">${items.map((item, i) => orbitItem(item, {
-      angle: angleOf(i), size: itemSize, picked: i === 0, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
+      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
     })).join('')}</ul>`
     : '';
   return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;

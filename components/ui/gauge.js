@@ -6,6 +6,7 @@ import '../../styles/components/gauge.css';
  * --gauge-value (0 to 1) on the root, and the dial fills (ring) or the needle swings (speedometer) to it, so a server
  * writes the same markup and nothing needs a script. The speedometer's needle sweeps from the minimum to the value as
  * the page shows it (animations.css, motion-needle-sweep) unless animate is false. The number is the value as given.
+ * React renders the markup only: the vanilla twin (core/gauge.js) adds the scroll-in wait and the easing.
  */
 
 const clamp = (n) => Math.min(Math.max(n, 0), 1);

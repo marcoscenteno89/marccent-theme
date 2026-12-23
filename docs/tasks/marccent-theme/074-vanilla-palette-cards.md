@@ -1,5 +1,5 @@
 # Task 074: palette cards with the Add palette form as a plain-JS setup in core/ (task 018, part b)
-Status: open
+Status: done. Closed by #949 (issue #445 closed); components/theme/palette-cards.js is gone from master.
 Repo: marccent-theme
 Issue: #445 (Refs #445, #336, #221; also closes #454, which is folded in here)
 Branch base: master

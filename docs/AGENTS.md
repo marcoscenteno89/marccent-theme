@@ -183,6 +183,17 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
 
+### Queue PRs merge by rule (Marcos, 2026-12-20)
+
+Marcos chose "merge on green" for the agent queue's PRs (decision card, 2026-12-20, once master CI was green at `069edb5`). The queue's engine merges its own PR, without Hub, when all of these hold on the PR's current head commit (agent-queue `customers/marccent/policy.toml`, `merge_rule = "auto-on-green"`; the rule is in agent-queue `agentq/merge.py`):
+
+1. It is not a draft, and GitHub says it can be merged. Post-freeze PRs are drafts, so they never merge this way.
+2. CI is green: at least one check ran, and every check passed. A repo with no CI never counts as green, so its PRs wait for Hub or Marcos.
+3. If the queue ran a Playwright check for its issue, that check passed on the same head.
+4. It touches no protected path: `.github/`, secrets, `AGENTS.md`, `CLAUDE.md` or `docs/PRIORITY.md`. Those PRs follow the gate above.
+
+Every other PR (Code's, Hub's docs PRs, and queue PRs the engine does not merge) still goes through the merge gate above.
+
 ### Duplicates in code: read the code first (Marcos, 2026-12-09)
 
 Marcos's rule, for every instance (Hub, Code, Chrome, every thread): **read the code before you call anything a duplicate.** A name that looks the same is not a duplicate.
