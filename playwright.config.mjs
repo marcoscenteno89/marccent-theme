@@ -28,6 +28,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
+  // The cases page renders every component at once: measured 2026-12-23 on the shared WSL machine, under load from other
+  // runs, it took about 12 s to load and about 9 s for document.fonts.ready, so the default 30 s per test was spent before
+  // the first assertion. Assertions keep their own 5 s; only the whole-test budget is raised.
+  timeout: 120_000,
   reporter: process.env.CI ? [ [ 'list' ], [ 'github' ] ] : [ [ 'list' ] ],
   use: {
     baseURL: `http://localhost:${PORT}`,
