@@ -45,5 +45,5 @@ Needs Marcos: none
 
 ## Notes
 
-- This is a rule change in a frozen project. Marcos approved it by decision card, so no further OK is needed.
+- This is a rule change in an inactive project. Marcos approved it by decision card, so no further OK is needed.
 - Do not change `docs/` in this repo. The docs are a symlink to marccent-theme; the file that names the step there is `docs/REORGANIZATION-PLAN.md`, a historical note, which is left alone.

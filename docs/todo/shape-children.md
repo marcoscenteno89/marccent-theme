@@ -1,6 +1,6 @@
-# After 1.0: a shape that takes children (components, HTML or plain text)
+# A shape that takes children (components, HTML or plain text)
 
-Status: not started. Waits until the freeze ends (1.0.0 released, PRODUCT-LINE.md section 3). Documentation first (AGENTS.md, "Idle agents"); draft code only after this todo is merged. The issue is in marccent-theme, labeled `after 1.0`, `feature`, `code`, `project: marccent-theme`.
+Status: not started. Normal priority. Documentation first (AGENTS.md, "Idle agents"); draft code only after this todo is merged. The issue is in marccent-theme, labeled `feature`, `code`, `project: marccent-theme`.
 
 ## What is wanted
 
@@ -34,7 +34,7 @@ Confirmed against each file on master at 861dc52 (2026-12-04). "Takes children" 
 | Marquee (`components/widgets/marquee.js:20`) | yes: `children` at marquee.js:20 is a slot, rendered twice at lines 25-26 (the second copy is `aria-hidden` and `inert`) | yes (`content`, settings.json:41, required) | Shaped items in a scrolling row | Low; check the animation's clip. A shape around each item is drawn twice, once hidden |
 | Board (`components/ui/board.js:13`) | **render function**, not a slot: `children` is `(cell, index) => ReactNode` (board.js:10, used at line 15) | yes (`content`, settings.json:7) | Not a candidate until a slot rule is decided | Its children are a render function, so it does not fit the children rule as written |
 
-## Steps for Code (after the freeze)
+## Steps for Code
 
 1. Confirm the candidate table against each file. Mark any row wrong.
 2. **Decided (Marcos, 2026-12-07, issue #476, option a):** the rule is in `docs/PRODUCT-LINE.md` rule 12 (section 4). One `content` setting (type `content`, `sanitize: "html"`) holds any number of child blocks and containers (edited 2026-12-11; a canvas's children are the `layers` list in `docs/specs/canvas.md`); plain text is a separate `text` setting (`sanitize: "text"`). A shape's content stays inside its clip-path safe area. The `markup/settings.json` entry for Shape is written when the Shape component is built (no Shape component exists yet, and conformance reads props from source). Still open for #354: whether Parallax's child layers use the same `content` setting or their own fields.
@@ -45,4 +45,3 @@ Confirmed against each file on master at 861dc52 (2026-12-04). "Takes children" 
 
 - Do not copy a shape's CSS into a component. Use the classes in `styles/utilities.css`.
 - Do not allow HTML without the settings' sanitize step.
-- Do not start this before the freeze ends.
