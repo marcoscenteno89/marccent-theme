@@ -1,6 +1,6 @@
 # Role: Marketing (go-to-market)
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Decided by Marcos on 2026-12-13: no freeze exception before 1.0. Outreach, sales and the 90-day clock start on Day 1, the 1.0.0 release (section 14). Decided by Marcos on 2026-12-13: no niche; two tracks, local and remote (section 5). Sources: the business plan (2026-11-09) and the low-budget marketing plan, both kept by Marcos.
+Status: guideline (docs only). Sites are inactive (PRODUCT-LINE.md section 3). Outreach, sales and the 90-day clock start on Day 1, January 10, 2027 (Marcos, 2026-12-23, provisional; section 14). Decided by Marcos on 2026-12-13: no exception before Day 1. Decided by Marcos on 2026-12-13: no niche; two tracks, local and remote (section 5). Sources: the business plan (2026-11-09) and the low-budget marketing plan, both kept by Marcos.
 
 **Summary:** Marketing finds small businesses that need a site, sends each one a free speed report and a concept mock-up, and turns the replies into signed care plans. It sells one offer to small businesses through two tracks: local (in person) and remote (email and partners). Paid ads wait until a site converts.
 
@@ -206,7 +206,7 @@ Rules:
 - Keep a partner record: name, company, referral date, client, signed date, payment due date and amount. Each referred client is recorded with its track (remote, unless Marcos decides otherwise).
 - Start with the referral program now. It needs nothing new.
 
-What is missing for white-label pages. The following are new features, so they wait for 1.0 and are filed as `after 1.0` issues:
+What is missing for white-label pages. The following are new features, filed as `feature` issues with a priority:
 - Saving ad click data (UTM tags, gclid, fbclid) with each form entry.
 - A conversion event when a form is sent.
 - Tracking codes per page.
@@ -254,7 +254,7 @@ Weekly review (our proposal, Marcos decides): if a track gets no reply after 30 
 
 ## 14. The 90-day launch plan
 
-Day 1 is the 1.0.0 release, decided by Marcos on 2026-12-13. The 90-day clock starts on Day 1. No outreach, sales, listings or site launch happens before Day 1, because there is no freeze exception before 1.0.
+Day 1 is January 10, 2027, set by Marcos on 2026-12-23 ("for now lets try a date 1-10-27"). Only Marcos moves it. The 90-day clock starts on Day 1 and ends on April 9, 2027. No outreach, sales, listings or site launch happens before Day 1 (Marcos, 2026-12-13).
 
 Before Day 1 (preparation only: nothing is sent, published or built for a client):
 - Lead lists: 30 local prospects (local track) and 30 US prospects (remote track), researched and scored (section 7). Nobody is contacted.
@@ -264,7 +264,7 @@ Before Day 1 (preparation only: nothing is sent, published or built for a client
 - Referral and partner wording, drafted (section 10). Nothing is sent.
 
 Days 1 to 14: marccent-web.com and Site 1.
-- marccent-web.com goes live with the migration offer, the approved plan prices, the family sites as portfolio, and a contact form with a booking link. The site is built under the freeze rules, so this runs on Day 1 at the earliest.
+- marccent-web.com goes live with the migration offer, the approved plan prices, the family sites as portfolio, and a contact form with a booking link. The site build starts on Day 1 at the earliest.
 - Site 1, the first of Marcos's five sites (name pending from Marcos).
 - Sign the contract and take the first payment (business-admin.md, section 8).
 - Listings and profiles go live with marccent-web.com (section 12).
@@ -289,17 +289,17 @@ Gate at Day 90: two signed clients (the target). If there are fewer than two, st
 
 ## 15. Decisions, conflicts and open items
 
-Settled by Marcos on 2026-12-13 (cards):
+Settled by Marcos on 2026-12-13 (cards; item 3 on 2026-12-23):
 1. **Monthly cash cap: $200.** This is decided. How it is split is open (item 1 below).
 2. **Spanish page: weeks 7 to 12**, after Day 1 (section 14).
-3. **The 90-day clock starts on the 1.0 release**, which is Day 1 (section 14). The first draft's date (early February 2027, counted from 2026-11-09) is withdrawn.
-4. **No freeze exception before 1.0.** Outreach and sales wait for Day 1. Preparation is allowed only as listed in section 14.
+3. **The 90-day clock starts on January 10, 2027**, which is Day 1 (section 14; Marcos, 2026-12-23, provisional). The first draft's date (early February 2027, counted from 2026-11-09) is withdrawn.
+4. **No exception before Day 1.** Outreach and sales wait for Day 1. Preparation is allowed only as listed in section 14.
 5. **No niche.** Two tracks, local and remote (section 5). The earlier recommendation of landscaping and trades is withdrawn. The two-niche plan no longer applies, and the rules that depended on it are rewritten in sections 5, 6, 7, 9, 13 and 14.
 
 Conflicts that the new decisions create. Each needs Marcos's decision. Give to: Marcos.
 
 1. **The cap does not leave room for both tracks.** The business plan budgets $100 to $200 a month for fixed costs before the first client (domain, business email, backups, uptime monitoring, invoicing tool, contract template). The cap is $200 in total. If fixed costs are $150, about $50 is left for both tracks, and the month-3 paid test ($50 to $100) does not fit. Recommendation: fixed costs come first, then the rest is split 40% local and 60% remote. Decision: does the cap include fixed costs, and how is the rest split?
-2. **Industry kits assume a niche.** Section 4 offers a site "from the template and a kit", and the business plan says kits are the product's real advantage. Industry kits are chosen by industry, which no longer matches "no niche". Recommendation: sell "a kit" in outreach without naming an industry, and keep industry kits as a product decision for after 1.0. Decision: which kit is used for a client's site.
+2. **Industry kits assume a niche.** Section 4 offers a site "from the template and a kit", and the business plan says kits are the product's real advantage. Industry kits are chosen by industry, which no longer matches "no niche". Recommendation: sell "a kit" in outreach without naming an industry, and keep industry kits as a later product decision. Decision: which kit is used for a client's site.
 3. **The remote track has no proof.** The three case studies (section 11) are local-business sites. The remote track has no case study until its first client signs. Recommendation: no remote outreach claim of results until then.
 4. **The scraper list has no industry filter.** A Maps export needs a category term, and with no niche the list is picked by the score in section 7 and by review count. Recommendation: accept a score-based list, and set the score threshold. Decision: the threshold and the categories used for the export.
 5. **Targets per track are not set.** The 90-day targets are for both tracks together. Recommendation: split the two-client target as one local and one remote, to be checked on Day 90. Decision: the per-track targets.
@@ -333,5 +333,5 @@ Open decisions (Marcos):
 - Read the lead's own words before you reply. Do not send a template to someone who has already answered.
 - A claim that is not measured is not sent.
 - A price that is not approved is not sent.
-- Marketing adds no feature to the theme. A need for a feature is an `after 1.0` issue in marccent-theme.
+- Marketing adds no feature to the theme. A need for a feature is a `feature` issue in marccent-theme, with a priority.
 - Keep a record of every contact (section 7), with its track.

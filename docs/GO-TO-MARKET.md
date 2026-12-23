@@ -2,18 +2,18 @@
 
 Status: **draft; decisions D1, D2, D4 and the clock are set by Marcos (2026-12-13); D3 and D5 to D9 are open**
 (section 10). Docs only: no site, code, rule or issue changed by this file.
-Written 2026-12-11, updated 2026-12-13. Sources: the business plan and the low-budget marketing plan (both Claude Docs,
+Written 2026-12-11, updated 2026-12-23 (Day 1 is a date). Sources: the business plan and the low-budget marketing plan (both Claude Docs,
 dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and the sources in section 11.
 
 ## 0. Read this first
 
-- **Nothing is sold on a live Marccent site yet, and before 1.0.0 only audits and proposals are sold.** PRODUCT-LINE.md
-  stage 7 says "none live yet", and every site is frozen until 1.0.0 is released (PRODUCT-LINE.md 3.5). Both plans
-  assume a site is live in weeks 1 to 2. Marcos decided on 2026-12-13 that there is no freeze exception (D1), so that
-  work starts at Day 1 (section 7).
-- **The 1.0 gate does not include the four WP sites.** PRODUCT-LINE.md 3.1 (decided 2026-11-13): "1.0 is the core,
-  not the sites". 1.0.0 needs the theme on its release and the wp adapters on it, plus the wp test site working. The
-  older definition ("theme + marccent.com + four WP sites") is superseded. The sites come after 1.0.0.
+- **Day 1 is January 10, 2027 (Marcos, 2026-12-23: "for now lets try a date 1-10-27").** The date is provisional: only
+  Marcos moves it. It replaces the release that Day 1 used to wait for. The 90 days end on April 9, 2027.
+- **Nothing is sold on a live Marccent site yet, and before Day 1 only audits and proposals are sold.** PRODUCT-LINE.md
+  stage 7 says "none live yet", and every site is inactive (PRODUCT-LINE.md section 3). Both plans assume a site is live
+  in weeks 1 to 2. Marcos decided on 2026-12-13 that there is no exception (D1), so that work starts at Day 1 (section 7).
+- **The date does not make the system ready.** The theme and wp checks (step C) are queue work with no end date. If they
+  are not done on Day 1, marccent-web is built on the newest release tag, or Marcos moves the date.
 - **Two numbers in the plans contradict each other.** Monthly cash budget: $20 (marketing plan) vs $100 to $200 (business
   plan) vs "under $100" (marketing plan goal). Marcos decided $200 a month (D4, 2026-12-13). Migration fee: $500
   (marketing plan) vs $1,500 to $3,500 build (business plan). Still open: D3.
@@ -22,10 +22,9 @@ dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and th
   50 clients cannot both give the same build count. Recompute it with an explicit "new builds per year" input (section 3).
 - **The case studies need public sites.** The family sites (rc-imp, rimrock, cr-landscape) have only `.localhost`
   addresses (SITES.md). A before-and-after PageSpeed score needs a public URL. Until one is public, there are no case studies.
-- **The 90-day clock starts at the 1.0.0 release (decided 2026-12-13).** Day 1 is the unfreeze. The marketing plan's
-  old goal ("by early February 2027", counted from 2026-11-09) no longer applies.
-- **The outreach itself is not frozen.** Finding prospects, sending speed reports and talking to owners does not change
-  a site or the core. Only the site build and the site's live address are frozen.
+- **The marketing plan's old goal no longer applies** ("by early February 2027", counted from 2026-11-09).
+- **The outreach itself does not wait.** Finding prospects, sending speed reports and talking to owners does not change
+  a site or the core. Only the site build and the site's live address wait for Day 1.
 - **No niche, only small business, and two tracks (Marcos, 2026-12-13, D2).** He does not limit the offer to one
   niche, not even for remote clients. The plan runs a local track and a remote track with separate strategies (section 2).
 
@@ -33,10 +32,10 @@ dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and th
 
 | # | Offer | What the client gets | Status today |
 |---|---|---|---|
-| 1 | **Care plan** (hosting included) | Hosting, SSL, backups, WordPress and plugin updates, uptime checks, a monthly edit allowance, form entries kept | Sellable only once a site is live on 1.0.0 |
-| 2 | **Site migration / build** (setup fee) | A site from the template and an industry kit, their content, launch. Always with a 12-month care plan | Sellable after 1.0.0 |
-| 3 | **Add-ons** (hourly or fixed) | Extra pages, local SEO set-up, Google Business Profile, a kit section | After 1.0.0 |
-| - | **Audits and proposals** | A free speed and SEO report, a mock-up, and a written proposal for a plan | The only things sold before 1.0.0 (D1) |
+| 1 | **Care plan** (hosting included) | Hosting, SSL, backups, WordPress and plugin updates, uptime checks, a monthly edit allowance, form entries kept | Sellable only once marccent-web is live (step E) |
+| 2 | **Site migration / build** (setup fee) | A site from the template and an industry kit, their content, launch. Always with a 12-month care plan | Sellable after step E |
+| 3 | **Add-ons** (hourly or fixed) | Extra pages, local SEO set-up, Google Business Profile, a kit section | After step E |
+| - | **Audits and proposals** | A free speed and SEO report, a mock-up, and a written proposal for a plan | The only things sold before Day 1 (D1) |
 | later | **The system for other builders** | Theme, plugins and kits for freelancers and agencies | Not before 10 to 20 client sites run for 6+ months (business plan gate) |
 
 Rules that go with the offer (business plan, kept here):
@@ -114,36 +113,36 @@ Each claim below is either checked in section 11 or marked "not verified".
 | PageSpeed Insights (free, API) | Free | Gives lab scores; the report is a claim, so only state what it measured | Ready |
 | Ad Library (Meta) and Google Ads Transparency Center | Free | Shows businesses already paying for ads and where the ad sends people | Ready |
 | Cold email | Low | US: CAN-SPAM rules apply (section 11). Use a real sender address, a postal address and a working opt-out. Non-US prospects: local rules (GDPR for EU contacts) | Needs Marcos's check (D8, open) |
-| Ad-marketer partners | 10% to 20% of care plan | The marketer needs fast pages and conversion tracking that holds. Tracking tags exist (Consent Mode v2 and GTM in marccent-wp). UTM and click-ID capture with each form entry does not, and is an after-1.0 item | Partners can be found now; white-label pages wait for after-1.0 items |
+| Ad-marketer partners | 10% to 20% of care plan | The marketer needs fast pages and conversion tracking that holds. Tracking tags exist (Consent Mode v2 and GTM in marccent-wp). UTM and click-ID capture with each form entry does not, and is not built yet | Partners can be found now; white-label pages wait until it is built |
 | Google Business Profile, Bing Places, Clutch, UpCity, Bark | Free listings; some paid lead products | Bark and Clutch terms not verified here. Google Local Services Ads has category and verification rules, not verified here | Free listings now; paid ones only after the site converts |
 | LinkedIn and Facebook posts | Free | Marketing plan: one post a week, English and Spanish. Remote track: LinkedIn; local track: Facebook | After the first case study |
 
-## 5. Launch sequence, tied to the 1.0.0 unfreeze
+## 5. Launch sequence, from Day 1 (January 10, 2027)
 
 Today's state (PRODUCT-LINE.md, "The order", 2026-11-10): step 1 (theme gate: `npm test` passes, every theme line ticked,
 release tagged) and step 2 (wp gate: `npm run status`, `npm run conformance`, kitchen sink shows every component) are
-not both passed. Step 3 is the 1.0.0 release, which is Day 1 of the clock.
+not both passed. They no longer set Day 1: the date does (Marcos, 2026-12-23).
 
 | Step | What happens | Who can start it | Gate |
 |---|---|---|---|
-| A. Now (freeze on) | Decisions D3 and D5 to D9; pricing check; contract and invoice template; PayPal subscription check; prospect lists; speed-report template (PageSpeed Insights, no Marccent site) | Marcos, with Hub docs | Decisions written in section 10 |
-| B. Freeze on | Audits and proposals only: 10 speed reports a week; referrals; partner search; listings that point at a contact page or booking link that is not a Marccent site. No care plan is signed and nothing is built on Marccent | Marcos | None: this is not a site or a feature |
-| C. Theme and wp gates pass | Theme 1.0.0 tag; Blocks, Content and marccent-wp on it; kitchen sink checked | Agent queue (Code) and Chrome (checks) | PRODUCT-LINE.md "The order" steps 1 and 2 |
-| D. 1.0.0 released (Day 1) | The freeze ends. Sites are built or brought up to 1.0 once (3.1) | Devops (release); Developer (site) | Release tagged (docs/RELEASES.md) |
+| A. Now | Decisions D3 and D5 to D9; pricing check; contract and invoice template; PayPal subscription check; prospect lists; speed-report template (PageSpeed Insights, no Marccent site) | Marcos, with Hub docs | Decisions written in section 10 |
+| B. Until Day 1 | Audits and proposals only: 10 speed reports a week; referrals; partner search; listings that point at a contact page or booking link that is not a Marccent site. No care plan is signed and nothing is built on Marccent | Marcos | None: this is not a site or a feature |
+| C. Theme and wp gates pass | Theme release tagged; Blocks, Content and marccent-wp on it; kitchen sink checked | Agent queue (Code) and Chrome (checks) | PRODUCT-LINE.md "The order" steps 1 and 2 |
+| D. Day 1 | Site work starts, on the newest release tag | Marcos (asks for the site); Developer (site) | January 10, 2027 |
 | E. marccent-web live | The business site: offer, plan prices, portfolio, contact form, booking link. Hosting decided first (devops, section 0 of devops.md) | Developer, SEO, Devops; Chrome checks the live pages | Devops checklist in `docs/roles/devops.md` |
 | F. First non-family client | Sign on the care plan, first build, first case study | Marcos | Contract and invoice ready (step A) |
 | G. Family sites public | rc-imp, rimrock and cr-landscape go live (or stay private), so their before-and-after scores can be published | Devops, with the owners' OK | Each site's devops checklist |
 
 **Where this differs from the plans.** The business plan says to "sign clients on what exists today". Marcos decided
-on 2026-12-13 (D1) that before 1.0.0 only audits and proposals are sold. A client signs for a care plan only after
-step E, when marccent-web is live on 1.0.0.
+on 2026-12-13 (D1) that before Day 1 only audits and proposals are sold. A client signs for a care plan only after
+step E, when marccent-web is live.
 
 ## 6. Content and SEO
 
 - **SEO plugin: Rank Math**, not Yoast (Marcos, 2026-12-01; `docs/roles/seo.md` section 5). Title 60 characters, meta
   description 160 characters (Marcos's decision, `docs/roles/seo.md` section 2.3 and 2.4). The seo.md role documents
   Yoast's names as the model; the plugin in use is Rank Math.
-- **Pages on marccent-web** (first build, after 1.0.0): home (offer and call to action), prices, one set of pages per track (section 2),
+- **Pages on marccent-web** (first build, after Day 1): home (offer and call to action), prices, one set of pages per track (section 2),
   portfolio (case studies), speed audit (lead page for the report), contact and booking, and the Spanish page (weeks 7
   to 12 from Day 1, decided 2026-12-13).
 - **Local data**: one name, address and phone number, the same on every profile and on the site (`docs/roles/marketing.md`).
@@ -154,7 +153,7 @@ step E, when marccent-web is live on 1.0.0.
 
 ## 7. Metrics and the 30/60/90 plan
 
-Day 1 is the 1.0.0 release (the unfreeze), decided 2026-12-13. The 30/60/90 windows count from Day 1. Work before Day 1
+Day 1 is January 10, 2027 (Marcos, 2026-12-23, provisional). The 30/60/90 windows count from Day 1. Work before Day 1
 is set-up and audits, and is in the first row.
 
 **Weekly numbers** (one sheet, five rows, from the marketing plan): reports sent, replies, calls booked, proposals sent,
@@ -168,20 +167,20 @@ the price or tighten the plan (business plan).
 
 | Window | Goal | Done when |
 |---|---|---|
-| Before Day 1 (now until 1.0.0) | Decisions D3 and D5 to D9 made; pricing and contract checked; prospect list of 30 per track; speed-report template; 10 audits a week; proposals; referral asks sent to family-site owners; hosting decided; theme and wp gates passed (step C) | Decisions written in section 10; weekly sheet has the audit numbers; step C passed |
-| Days 1 to 30 | 1.0.0 released (step D, Day 1); marccent-web built and live (step E); booking link live; 10 audits a week; listings live; 2 ad-marketer conversations | marccent-web live with a contact form; 20 or more replies logged |
-| Days 31 to 60 | First client signed and first build (step F); case studies once one family site is public (step G) | First client on a care plan; support hours logged |
-| Days 61 to 90 | 2 or 3 more clients or proposals; ad-marketer partners on referral; Spanish page in weeks 7 to 12 (days 43 to 84) | Support hours per client against the edit allowance; the weekly sheet shows which niche gets replies |
+| Before Day 1 (until January 9) | Decisions D3 and D5 to D9 made; pricing and contract checked; prospect list of 30 per track; speed-report template; 10 audits a week; proposals; referral asks sent to family-site owners; hosting decided | Decisions written in section 10; weekly sheet has the audit numbers |
+| Days 1 to 30 (January 10 to February 8) | marccent-web built and live (step E); booking link live; 10 audits a week; listings live; 2 ad-marketer conversations | marccent-web live with a contact form; 20 or more replies logged |
+| Days 31 to 60 (February 9 to March 10) | First client signed and first build (step F); case studies once one family site is public (step G) | First client on a care plan; support hours logged |
+| Days 61 to 90 (March 11 to April 9) | 2 or 3 more clients or proposals; ad-marketer partners on referral; Spanish page in weeks 7 to 12 (February 21 to April 3) | Support hours per client against the edit allowance; the weekly sheet shows which niche gets replies |
 
 If a track gets no replies after 30 days, change its lead list and channel before dropping it.
 
 ## 8. Risks
 
 1. **Building instead of selling.** The marketing plan names this risk. Audits and proposals do not need a site, so start them now.
-2. **Selling on a stack that is not released.** A client signed on 1.0-rc work means fixes land on a live client. Decided (D1, 2026-12-13): no client signs before step E, and step E follows step D.
+2. **Selling on a stack that is not released.** A client signed on unfinished work means fixes land on a live client. No client signs before step E (D1, 2026-12-13), and a site uses only a release tag (`docs/roles/devops.md`). Since 2026-12-23 the date, not a final release, starts step E, so this risk is higher than before.
 3. **Support load eats the margin.** Track support hours from the first client, from day one.
 4. **Price competition from global builders** once the offer goes global. Sell an outcome for a small business, not a price.
-5. **Mock-ups count as site work.** Mock-ups of a prospect's homepage built on Marccent are a site under the freeze. Until 1.0.0 they must be made another way (D6, open).
+5. **Mock-ups count as site work.** Mock-ups of a prospect's homepage built on Marccent are site work. Until Day 1 they must be made another way (D6, open).
 6. **Claims.** A speed report must say what it measured. "Your site is slow" is a claim; the score and the date are the evidence.
 7. **Family sites are not public.** No case study until one is public (section 0).
 8. **Cold-email compliance** in the US and the EU (section 11).
@@ -202,7 +201,7 @@ happen to land in my website").
   Disclose the commission in the contract and on the site.
 - **Not allowed:** reselling hosting, a standalone hosting product, or any hosting offer without a care plan (business plan:
   never sell hosting alone).
-- **When:** after marccent-web is live and at least one client is on a plan. It is not part of the 1.0.0 launch.
+- **When:** after marccent-web is live and at least one client is on a plan. It is not part of the launch.
 - **Open:** which hosts. This is part of D5 (hosting), which stays open.
 
 ## 9. Task list, by who does it
@@ -221,17 +220,17 @@ the browser; Marcos does everything that needs his accounts, money, customers or
 | 7 | Ask family-site owners for testimonials and 2 referrals each | Marcos | Now, within 14 days |
 | 8 | Ask whether each family site may go public, and when (for case studies) | Marcos, then Devops | Now, within 30 days |
 | 9 | Write `docs/roles/marketing.md` in full (the stub has no procedure) | Hub (docs PR) | After D2, D3 and D5 to D9 |
-| 10 | Write the after-1.0 issues for ad-click capture on forms, conversion event on submit, per-page tracking codes and A/B tests. Label `after 1.0` and the `project:` label of the repo that owns each | Hub (issues), only after Marcos says go | After Marcos says go |
+| 10 | Write the feature issues for ad-click capture on forms, conversion event on submit, per-page tracking codes and A/B tests. Each goes in the repo that owns it, with a priority | Hub (issues), only after Marcos says go | After Marcos says go |
 | 11 | Theme gate and wp gate (step C) | Code in marccent-theme, marccent-blocks, marccent-wp; Chrome for the browser checks | Queue work, ordered by issue priority and "Blocked by" |
 | 12 | Hosting decision (the devops open decision) | Marcos | Now, within 30 days |
-| 13 | Release 1.0.0 (step D, Day 1) | Devops (Hub gate and release) | When step C passes |
-| 14 | Build marccent-web to 1.0 (step E) | Code in marccent-wp (or the site's own repo), with the Developer and SEO role docs | Day 1 to 30 |
+| 13 | Confirm or move Day 1 (step D) | Marcos | Before January 10, 2027 |
+| 14 | Build marccent-web (step E) | Code in marccent-wp (or the site's own repo), with the Developer and SEO role docs | Day 1 to 30 |
 | 15 | Check marccent-web's live pages: forms, booking link, speed, Rank Math titles | Chrome | After step E |
 | 16 | Revise section 3's revenue table with an explicit "builds per year" input | Hub (docs PR) | Now |
 | 17 | Re-check the facts in section 11 before the first public page | Hub (docs PR) | Before step E |
 | 18 | Spanish page on marccent-web for the remote track: the text (reviewed) and the page build | Marcos (text, reviewed); Code in marccent-wp (page, after step E) | Weeks 7 to 12 from Day 1 |
 
-Nothing in this list asks the freeze to end early. Items 10 and 14 need Marcos's word first.
+Items 10 and 14 need Marcos's word first.
 
 ## 10. Decisions for Marcos
 
@@ -239,7 +238,7 @@ Each decision has a recommendation and the reason. Each is either a rule (it cha
 WORKING.md, and needs a written OK and a Decisions line) or a one-off. D1 and D4 and the clock were decided by Marcos
 by cards on 2026-12-13, and D2 in his own words the same day; the rest are open.
 
-- **D1. Sell before 1.0.0?** DECIDED 2026-12-13: no freeze exception. Before 1.0.0 only audits and proposals are sold;
+- **D1. Sell before Day 1?** DECIDED 2026-12-13: no exception. Before Day 1 only audits and proposals are sold;
   marccent-web is built after Day 1 (step E). No rule changes.
 - **D2. First niche.** DECIDED 2026-12-13 (Marcos, in his own words): no niche other than small business, even for remote
   clients. Two separate strategies, a local track and a remote track (section 2). Its one-niche assumptions are split in
@@ -254,8 +253,8 @@ by cards on 2026-12-13, and D2 in his own words the same day; the rest are open.
   managed WordPress hosting. **Recommendation: managed hosting until about 10 sites.** One person runs every site, and
   the fewer servers to patch and back up, the less support time. The care plan price must cover the hosting cost either way.
   **Rule-free, devops decision.**
-- **D6. Mock-ups before 1.0.0.** OPEN. Options: (a) mock-ups built with Marccent (a site, frozen); (b) mock-ups made with a
-  general design tool from screenshots of the prospect's site. **Recommendation: (b) until 1.0.0.** **One-off, but
+- **D6. Mock-ups before Day 1.** OPEN. Options: (a) mock-ups built with Marccent (site work); (b) mock-ups made with a
+  general design tool from screenshots of the prospect's site. **Recommendation: (b) until Day 1.** **One-off, but
   (a) would need a rule exception.**
 - **D7. Speed reports per week.** OPEN. The business plan says 20 a week; the marketing plan says 10 a week in its channels
   table and schedule. **Recommendation: 10 a week**, which matches the 100-reports target over 10 weeks. **One-off.**
@@ -264,7 +263,7 @@ by cards on 2026-12-13, and D2 in his own words the same day; the rest are open.
 - **D9. Case-study and testimonial wording.** OPEN. Options: an agreement per client, with the scores and photos they allow.
   **Recommendation: a one-page permission form per client, signed before anything is published.** The marketing stub says
   Marcos decides this. **One-off.**
-- **Clock (decided 2026-12-13).** The 90-day clock starts at the 1.0.0 release (Day 1). Spanish page in weeks 7 to 12 from Day 1.
+- **Clock (decided 2026-12-23, provisional).** The 90-day clock starts on January 10, 2027 (Day 1). Spanish page in weeks 7 to 12 from Day 1.
 
 Also open from the older plans (not new): the migration offer as headline (business plan, yes), tiers and prices, and
 whether the business plan's "Rank Math Pro on client sites" cost is included in the budget (it is listed in section 7 of the
@@ -273,11 +272,10 @@ business plan; check the price).
 ## 11. Sources and what is not verified
 
 Opened or checked:
-- docs/PRODUCT-LINE.md sections 1, 3, 4 and "The order" (1.0 gate, freeze, stage 7).
+- docs/PRODUCT-LINE.md sections 1, 3, 4 and "The order" (stage 7).
 - docs/SITES.md (site statuses, addresses).
 - docs/roles/seo.md (Rank Math decision; title 60 and description 160), docs/roles/devops.md (hosting is Marcos's open decision),
   docs/roles/marketing.md (stub).
-- docs/PRIORITY.md (the old queue order, updated 2026-12-04; the queue no longer reads it).
 - Business plan and marketing plan (Claude Docs: https://claude.ai/artifact/RVrySA7GSZaBebE3aRZWwt and
   https://claude.ai/artifact/36ugpwSHkgcVr8Z44TLfrc).
 
@@ -294,4 +292,4 @@ Not verified here (from general knowledge, check before use):
 - Competitor prices in any niche.
 - Affiliate hosting: the host programs' terms and commission rates (section 8a). Not checked here; check each program.
 - `docs/PATTERN-LIBRARY.md` (the coordinator's note mentions PR #501) is not in this checkout; `docs/PATTERNS.md` exists and is the file read for patterns.
-- Current 1.0.0 release state: the latest tag is not checked in this file. Read `docs/RELEASES.md` and the tags before step C.
+- The latest release tag is not checked in this file. Read `docs/RELEASES.md` and the tags before step E.

@@ -364,6 +364,9 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-23: when selling starts (Marcos, in the project chat: "for now lets try a date 1-10-27"): Day 1 is January 10,
+  2027, provisional. It replaces the release Day 1 used to wait for ([GO-TO-MARKET.md](GO-TO-MARKET.md) section 0).
+
 - 2026-12-23: how work is ordered (Marcos, in the project chat): by priority only. What was needed first is
   `priority: high`, everything else is normal, and the old release gate and its rules are removed (section 3).
 
