@@ -7,15 +7,17 @@ import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isToday from 'dayjs/plugin/isToday';
 import localeData from 'dayjs/plugin/localeData';
 import minMax from 'dayjs/plugin/minMax';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import dayOfYear from 'dayjs/plugin/dayOfYear';
 import { cx } from '../lib/cx';
 
-[ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax ]
+[ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax, relativeTime, dayOfYear ]
   .forEach((plugin) => dayjs.extend(plugin));
 
 /*
  * Calendar, the month view in plain JS (the React Calendar in components/ui/calendar.js is its twin; the same classes and
- * attributes). It builds the month grid into an existing <div data-component="calendar">. The year and decade views and
- * the details line are not here yet.
+ * attributes). It builds the month grid into an existing <div data-component="calendar">, with the events as dots and a
+ * details panel for the pick. The year and decade views are not here yet.
  */
 
 const KEY = 'YYYY-MM-DD';
@@ -31,17 +33,49 @@ const make = (tag, className, attrs = {}, text) => {
   return node;
 };
 
+/*
+ * The events, from the element's data-events attribute: a JSON list of { date, title, color? } (date: anything dayjs
+ * reads; color: a bg-* class, bg-secondary by default). A list that isn't JSON is ignored, with a console warning.
+ */
+const readEvents = (el) => {
+  if (!el.dataset.events) return [];
+  try {
+    const list = JSON.parse(el.dataset.events);
+    return (Array.isArray(list) ? list : [])
+      .map((ev) => ({ ...ev, at: dayjs(ev.date) }))
+      .filter((ev) => ev.at.isValid());
+  } catch {
+    console.warn('calendar: data-events is not valid JSON, so no events are shown.');
+    return [];
+  }
+};
+
+// The events in a list (the day's, or a range's), as a list with the dot, the title and the time.
+const eventList = (list) => {
+  if (!list.length) return null;
+  const ul = make('ul', 'grid cols-1 gap-sm pad-y-sm');
+  for (const ev of list) {
+    const li = make('li', 'grid auto-cols gap-sm items-center');
+    li.append(make('i', cx('calendar-dot calendar-dot-lg', ev.color ?? 'bg-secondary')));
+    li.append(make('span', null, {}, ev.title));
+    li.append(make('small', 'opacity-75', {}, ev.at.format(ev.at.hour() || ev.at.minute() ? 'ddd D · h:mm A' : 'ddd D')));
+    ul.append(li);
+  }
+  return ul;
+};
+
 /**
- * calendar: the month grid in el, which stays as it is otherwise. Returns the undo (removes the grid).
+ * calendar: the month grid in el, which stays as it is otherwise. Returns the undo (removes the grid and the details).
  * Options (each one also read from the element when not given: data-mode, data-minimum, data-maximum,
- * data-week-start, and data-week-numbers when present):
+ * data-week-start, data-details, and data-week-numbers when present). The events come from the element's data-events
+ * attribute (see readEvents):
  * @param {'single'|'range'} [options.mode='single'] - One day, or a start and an end (the second pick; hovering previews it).
  * @param {(value: dayjs | dayjs[]) => void} [options.onChange] - (day) in single mode, ([start, end]) in range mode. Also
  *   dispatched as a marccent:change event on el (detail: the same value).
- * @param {{ date: string, title: string, color?: string }[]} [options.events] - Dots on their days (color: a bg-* class).
  * @param {string} [options.minimum] @param {string} [options.maximum] - Days outside them can't be picked.
  * @param {0|1} [options.weekStart=0] - 0 Sunday (weeks numbered by weekOfYear), 1 Monday (ISO).
  * @param {boolean} [options.weekNumbers] - A column of week numbers.
+ * @param {boolean} [options.details=true] - The details panel under the grid (false, or data-details="false", hides it).
  * @param {(day: dayjs) => boolean} [options.disable] - true for a day that can't be picked.
  * Keyboard: arrows move a day or a week, Page Up / Down a month (with Shift a year), Home / End the week's ends, Enter
  * or Space picks.
@@ -52,12 +86,13 @@ export function calendar(el, options = {}) {
   const maximum = options.maximum ?? el.dataset.maximum;
   const weekStart = Number(options.weekStart ?? el.dataset.weekStart ?? 0) === 1 ? 1 : 0;
   const weekNumbers = options.weekNumbers ?? el.hasAttribute('data-week-numbers');
+  const showDetails = options.details ?? el.dataset.details !== 'false';
   const { onChange, disable } = options;
 
+  const events = readEvents(el);
   const byDay = {};
-  for (const ev of options.events ?? []) {
-    const at = dayjs(ev.date);
-    (byDay[at.format(KEY)] ??= []).push({ ...ev, at });
+  for (const ev of events) {
+    (byDay[ev.at.format(KEY)] ??= []).push(ev);
   }
 
   const lo = minimum ? dayjs(minimum).startOf('day') : null;
@@ -78,6 +113,42 @@ export function calendar(el, options = {}) {
   const grid = make('div', 'calendar-month', { role: 'grid' });
   grid.style.setProperty('--cols', weekNumbers ? 8 : 7);
   el.append(grid);
+
+  // What's picked, in words: the day, how far from today, its week and day of the year and its events; for a range, its
+  // ends, length and the events inside it (the same text as the React Details).
+  const today = dayjs().startOf('day');
+  const panel = showDetails ? make('div', 'grid cols-1 gap-0 pad-y-sm', { 'aria-live': 'polite' }) : null;
+  if (panel) el.append(panel);
+  const from = (d) => (d.isSame(today, 'day') ? 'today' : d.from(today));
+  const eventsIn = (s, e) => events.filter((ev) => ev.at.isBetween(s, e, 'day', '[]'))
+    .sort((x, y) => x.at.valueOf() - y.at.valueOf());
+  const paintDetails = () => {
+    if (!panel) return;
+    const note = (text) => make('small', 'opacity-75', {}, text);
+    const nodes = [];
+    if (!range) {
+      if (!picked) {
+        nodes.push(note('Pick a day.'));
+      } else {
+        nodes.push(make('strong', null, {}, picked.format('dddd, MMMM Do, YYYY')));
+        nodes.push(note(`${from(picked)} · week ${weekNo(picked)} · day ${picked.dayOfYear()} of ${picked.endOf('year').dayOfYear()}`));
+        nodes.push(eventList(eventsIn(picked, picked)));
+      }
+    } else {
+      const [ s, e ] = picked;
+      if (!s) {
+        nodes.push(note('Pick a start day, then an end day.'));
+      } else if (!e) {
+        nodes.push(note(`From ${s.format('MMM Do')}: now pick an end day.`));
+      } else {
+        const n = e.diff(s, 'day') + 1;
+        nodes.push(make('strong', null, {}, `${s.format('MMM Do')} – ${e.format('MMM Do, YYYY')}`));
+        nodes.push(note(`${n} day${n > 1 ? 's' : ''} · starts ${from(s)} · ${n > 7 ? `${Math.ceil(n / 7)} weeks` : 'within a week'}`));
+        nodes.push(eventList(eventsIn(s, e)));
+      }
+    }
+    panel.replaceChildren(...nodes.filter(Boolean));
+  };
 
   // The grid's rows and day buttons for the cursor's month (static parts: the dots and the labels).
   const build = () => {
@@ -160,6 +231,7 @@ export function calendar(el, options = {}) {
     if (!range) {
       picked = d;
       render();
+      paintDetails();
       emit(d);
       return;
     }
@@ -167,6 +239,7 @@ export function calendar(el, options = {}) {
     const next = !s || e ? [ d, null ] : [ dayjs.min(s, d), dayjs.max(s, d) ];
     picked = next;
     render();
+    paintDetails();
     if (next[1]) emit(next);
   };
 
@@ -214,6 +287,10 @@ export function calendar(el, options = {}) {
   grid.addEventListener('mouseover', onMouseOver);
   grid.addEventListener('focusin', onFocusIn);
   render();
+  paintDetails();
 
-  return () => grid.remove();
+  return () => {
+    grid.remove();
+    panel?.remove();
+  };
 }
