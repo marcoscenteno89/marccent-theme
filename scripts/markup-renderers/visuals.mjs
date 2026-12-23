@@ -146,18 +146,18 @@ export const renderers = {
     const cards = f.items.map((anim, i) => {
       const picked = i === f.active;
       return `<div class="bg border round grid cols-1 gap-0 overflow-hidden hover-holographic ${picked ? 'shadow-lg' : 'shadow'}"${picked ? ' style="border-color:var(--primary)"' : ''}>`
-        + `<div data-component="animation" data-name="${esc(anim.key)}" data-frame-rate="20" class="border-bottom" style="height:160px"></div>`
+        + `<div data-component="animation" data-name="${esc(anim.key)}" data-frame-rate="20" class="border-bottom animation-picker-art"></div>`
         + '<div class="header pad"><div class="grid cols-1 gap-0">'
         + `<span class="fw-bold">${esc(anim.name)}</span><span class="fs-sm opacity-75 text-truncate">${esc(anim.about)}</span>`
         + `</div><button data-component="button" data-name="play" type="button" aria-pressed="${picked}" class="${picked ? 'gradient' : 'outline-primary'}">Play</button></div></div>`;
     }).join('');
     return `<div data-component="anim-player" data-active="${f.active}" class="grid cols-1 gap-sm">`
-      + '<article class="bg border round shadow overflow-hidden stack" style="aspect-ratio:16 / 9">'
+      + '<article class="bg border round shadow overflow-hidden stack ratio-16x9">'
       + `<div data-component="animation" data-name="${esc(cur.key)}" role="img" aria-label="${esc(cur.name)} animation" class="w-100 h-100"></div>`
       + '<div class="overlay overlay-sm"></div>'
       + '<div class="grid cols-1 gap-sm pad self-end" style="color:var(--light)">'
       + `<small class="text-uppercase fw-bold tracking-wide opacity-75">Now playing · ${f.active + 1} / ${f.items.length}</small>`
-      + `<h3 class="display-sm" style="margin:0">${esc(cur.name)}</h3><p style="margin:0">${esc(cur.about)}</p>`
+      + `<h3 class="display-sm">${esc(cur.name)}</h3><p>${esc(cur.about)}</p>`
       + '</div></article>'
       + `<div class="grid cols-1 gap-sm">${cards}</div></div>`;
   },
