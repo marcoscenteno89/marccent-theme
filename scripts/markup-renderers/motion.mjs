@@ -1,6 +1,6 @@
 /*
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
- * (components/widgets/carousel.js, removed by task 164, slider-pager.js, ui/board.js (removed by task 143), ui/trace.js,
+ * (components/widgets/carousel.js, removed by task 164, slider-pager.js, ui/board.js (removed by task 143), the React Trace (removed by #1213),
  * effects.js Parallax) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
  * function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React, no components.
  */
@@ -9,7 +9,7 @@
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
-// An Icon (components/ui/icon.js), with an optional inline style (React writes style="width:1.75em").
+// An Icon (the React Icon, removed by #1213), with an optional inline style (React writes style="width:1.75em").
 const icon = (name, { style } = {}) =>
   `<i data-component="icon" class="fa-solid fa-${name}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
 
@@ -62,7 +62,7 @@ export const renderers = {
     + '<feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"></feGaussianBlur>'
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',
-  // Trace (components/ui/trace.js): the outline drawn over its parent, for the stroke hover effects.
+  // Trace (the React Trace, removed by #1213): the outline drawn over its parent, for the stroke hover effects.
   trace: () => '<svg data-component="trace" class="trace" aria-hidden="true"><rect pathLength="100"></rect></svg>',
   // Parallax (components/effects.js): its content, lagging the scroll by its speed (a data attribute).
   parallax: (f) => `<div data-component="parallax" data-speed="${f.speed}" class="parallax">${f.content}</div>`,

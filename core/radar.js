@@ -1,7 +1,7 @@
 import { angle, fraction, polar } from './ring';
 
 /*
- * Radar (components/ui/radar.js): the server writes each axis's label and value (.radar-label, with .radar-value inside)
+ * Radar (the React Radar, removed by #1213): the server writes each axis's label and value (.radar-label, with .radar-value inside)
  * and the scale (data-maximum). This draws the shape (.radar-area) from the values, and places each label past the end
  * of its axis, as the React Radar does: the web's radius is 40 of the 100-unit box, axis 0 at 12 o'clock, clockwise.
  */

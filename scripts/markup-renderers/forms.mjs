@@ -17,7 +17,7 @@ const attr = (name, value) => value === undefined || value === null || value ===
 // Boolean attribute, as React writes it: name="" when true.
 const flag = (name, on) => on ? ` ${name}=""` : '';
 
-// An Icon (components/ui/icon.js).
+// An Icon (the React Icon, removed by #1213).
 const icon = (name, { className, extra } = {}) => {
   const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${extra ?? ''}></i>`;

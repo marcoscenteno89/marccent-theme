@@ -16,7 +16,7 @@ const attr = (name, value) => value === undefined || value === null || value ===
 // Joins class names, skipping falsy ones (components/lib/cx.js).
 const cx = (...classes) => classes.filter(Boolean).join(' ');
 
-// Font Awesome classes as <Icon name family className> writes them (components/ui/icon.js).
+// Font Awesome classes as <Icon name family className> writes them (the React Icon, removed by #1213).
 const icon = (name, { family = 'fa-solid', className } = {}) => {
   const classes = [ family, name && `fa-${name}`, className ].filter(Boolean).join(' ');
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"></i>`;

@@ -113,7 +113,7 @@ const make = (tag, className, attrs = {}) => {
   return node;
 };
 
-// One Pagination button (components/ui/pagination.js renders the same).
+// One Pagination button (the React Pagination, removed by #1213, rendered the same).
 const pageButton = (page, text, { label, disabled, current }) => {
   const button = make('button', 'btn-plain col-center w-100 h-100 pad-y-control pad-x-xs text-primary hover-muted tint-current', {
     type: 'button',

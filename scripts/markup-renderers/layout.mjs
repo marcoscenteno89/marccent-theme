@@ -3,7 +3,7 @@
  * card, toggleButton, typeset, loading, expandButton, marquee, divider). Each one writes, as a string, the HTML its
  * component renders (components/…, named in scripts/markup.mjs), with React's rules: the attributes in the order the
  * component sets them, the values escaped as renderToStaticMarkup escapes them, and no whitespace between tags.
- * No React: the plain helpers are lib/cx.js, core/typeset.js, components/widgets/card-button.js and markup/dividers.json
+ * No React: the plain helpers are lib/cx.js, core/typeset.js and markup/dividers.json
  * (generated from lib/divider-shapes.js by npm run dividers).
  *
  * Each renderer takes a case's fields (markup/cases.json) and returns the HTML. A content field is HTML the host
@@ -12,7 +12,6 @@
 import { readFileSync } from 'node:fs';
 import { cx } from '../../lib/cx.js';
 import { typesetParts } from '../../core/typeset.js';
-import { CARD_BUTTON } from '../../components/widgets/card-button.js';
 
 const DIVIDERS = JSON.parse(readFileSync(new URL('../../markup/dividers.json', import.meta.url), 'utf8'));
 
@@ -43,14 +42,21 @@ const iconEl = (name, family = 'fa-solid', className) => `<i${attrs([
   ['aria-hidden', 'true'],
 ])}></i>`;
 
-// A Button's icon (components/ui/button.js, ButtonIcon): full classes when the name starts with "fa-", else a name.
+// A Button's icon (the React ButtonIcon, removed by #1213): full classes when the name starts with "fa-", else a name.
 const buttonIcon = (name) => (name.startsWith('fa-')
   ? iconEl(undefined, false, cx(name, 'btn-icon'))
   : iconEl(name, 'fa-solid', 'btn-icon'));
 
+// The two button looks for a card (a pattern in marccent-patterns), in the mode's text color: filled (light in dark mode, dark in light mode) and
+// outlined. One-offs as inline styles: <Button style={CARD_BUTTON.filled} …>.
+const CARD_BUTTON = {
+  filled: { backgroundColor: 'var(--body-color)', color: 'var(--body-bg)', borderColor: 'var(--body-color)' },
+  outline: { borderColor: 'currentColor', color: 'inherit', '--muted-bg': 'color-mix(in srgb, currentColor 15%, transparent)' },
+};
+
 const TRACE = '<svg data-component="trace" class="trace" aria-hidden="true"><rect pathLength="100"></rect></svg>';
 
-// components/ui/button.js. A link when href is given (else a button). Without an icon it's a text link (btn-link) and
+// The React Button, removed by #1213. A link when href is given (else a button). Without an icon it's a text link (btn-link) and
 // has no trace; with one it's a .btn: the icon, the label (also its aria-label and title), then the trace if asked.
 // rest: the attributes Button passes on, after its own, in order.
 const button = ({ href, icon = false, label, align, className, trace = false, rest = [] }) => {
@@ -213,7 +219,7 @@ export const renderers = {
     className: f.classes || undefined,
     rest: [['data-component', 'button'], ...(f.newTab ? [['target', '_blank'], ['rel', 'noopener noreferrer']] : [])],
   }),
-  // The two looks of a StatCard's button: inline styles (components/widgets/card-button.js).
+  // The two looks of a StatCard's button: inline styles (CARD_BUTTON, above).
   cardButton: (f) => button({
     href: f.href,
     icon: f.icon || false,
