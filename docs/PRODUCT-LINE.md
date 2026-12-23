@@ -42,7 +42,7 @@ changed deliberately, here first.
 
 | # | Stage | Home (its list) | An entry has | Check (the gate to the next stage) | State |
 |---|---|---|---|---|---|
-| 1 | **Wanted** | GitHub Issues in marccent-theme, on the Marccent board (section 8) | an issue: what, where, its `project:` and kind labels, the 1.0 milestone or none | its labels and milestone (section 8); then a decision to build it (none before 1.0 but product-line work) | moved to GitHub Issues (2026-11-11) |
+| 1 | **Wanted** | GitHub Issues in each project's own repo, on the Marccent board (section 8) | an issue: what, where, its kind label, the 1.0 milestone or none | its labels and milestone (section 8); then a decision to build it (none before 1.0 but product-line work) | moved to GitHub Issues (2026-11-11) |
 | 2 | **Component** | `markup/cases.json` → `markup/reference.json` | its markup cases (the HTML for each set of inputs) | `npm test` (reference up to date) | every component with a case in `markup/cases.json` (64 entries); the pending ones once built |
 | 3 | **Settings** | `markup/settings.json`, `markup/tunes.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 75 entries in `markup/settings.json` (72 components, 3 containers, 295 settings); Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
 | 4 | **Adapters** | `markup/outputs.json` (each output's adapters) | its output, its folder, the command that renders the cases (or that it uses the components) | `npm run conformance` (`npm test` runs it with `--theme`, without the adapters): every adapter's markup against the reference, and what it doesn't cover (`--strict` fails on it); the kitchen-sink page's "Not shown yet" for the rest of Marccent Blocks | automatic: Marccent Blocks 29 of 33 cases (no menu, toggleButton), django-marccent 19 of 33; marccent/next and marccent-html use the components |
@@ -303,21 +303,22 @@ changed deliberately, here first.
 
 Not repeated here, only named (no custom assets and gaps going to the theme are in section 4): Marccent's blocks first; what repeats is data; full words in every name; only the tools people have; data
 into field groups first; two plugins plus kits; everything visitors see built in the block editor until handover;
-every image search-ready; every project's work an issue in marccent-theme, with its label (section 8).
+every image search-ready; every project's work an issue in its own repo (section 8).
 
 ## 8. Work: GitHub Issues on a Kanban board
 
-All work, for every project, is a GitHub issue in marccent-theme
-([issues](https://github.com/marcoscenteno89/marccent-theme/issues)), shown on the **Marccent** project board
+All work is a GitHub issue in the repo of the project that does it (Marcos, 2026-12-23: each project keeps its own
+issues), shown on the **Marccent** project board
 ([board](https://github.com/users/marcoscenteno89/projects/1)). It's the Kanban Method (David J. Anderson, *Kanban*,
 2010) on GitHub's own tools: no list, check or dashboard of our own. The issues are the Wanted stage. The projects
-keep no list: their `CLAUDE.md` names their label.
+keep no list of their own: their work is their repo's issues.
 
-1. **One issue per piece of work, in marccent-theme.** Its title says what's wrong or wanted; its body says where,
+1. **One issue per piece of work, in the repo that does it.** Its title says what's wrong or wanted; its body says where,
    and how it shows. A theme issue keeps its old ID in the title (`T-002: …`; [TICKETS.md](TICKETS.md) maps the
    old IDs to issues).
 2. **Labels say whose and what kind:**
-   - `project: <repo>`: every project that fixes it or waits on it (`project: marccent-theme`, `project: marccent-blocks`…).
+   - `project: <repo>`: only on a marccent-theme `ticket`, every project that waits on it (`project: marccent-blocks`…).
+     An issue in a project's own repo needs no project label.
    - one kind: `bug`, `feature` (an improvement to what exists), `after 1.0` (new: the freeze, section 3) or
      `idea` (not decided yet: once it is, it becomes a bug, feature or after 1.0 issue).
    - `ticket`: the theme fixes it (section 4, rule 2) and projects may wait on it.
@@ -371,6 +372,11 @@ rule settles.
 
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
+
+- 2026-12-23: where issues live (Marcos, in the project chat, 2026-12-23: "each project needs to have its own issues
+  in its own repo"): every project's issues are in its own repo, and the agent queue works each issue in the repo it
+  is in (no routing by `project:` label or title). Section 8 says so. The open issues filed in marccent-theme for
+  other projects are moved to those repos.
 
 - 2026-12-23: the agent queue's rules (Marcos, in the project chat, 2026-12-23: "okay can we overwrite those"): every
   queue rule lives in agent-queue's `docs/SERVICE.md`. Only issue priority and "Blocked by" order queue work. The
