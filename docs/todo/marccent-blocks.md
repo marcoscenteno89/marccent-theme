@@ -1,13 +1,13 @@
 # Todo: marccent-blocks, after core is done (kept out of the active queue)
 Set by Marcos, 2026-12-14: "make a todo for later; marccent-theme comes first, blocks come later."
-Status: parked. Start only when the core (marccent-theme) work for 1.0 is done.
+Status: parked. Start only when the core (marccent-theme) work is done.
 Repo: marccent-blocks
 Give to: Code in marccent-blocks (later)
-Blocked by: core 1.0 work (marccent-theme). Do not queue these items before then.
+Blocked by: core work (marccent-theme). Do not queue these items before then.
 
 ## Items, in order
 
-1. **Bump the theme pin in Blocks to the marccent-theme commit that holds PR #945 and later (currently pinned tests fail on 0057af3).** Issue: create one on marccent-blocks labelled `project: marccent-blocks`, `after 1.0`. Code's findings on pin 0057af3: `test:settings` and `test:blocks` fail.
+1. **Bump the theme pin in Blocks to the marccent-theme commit that holds PR #945 and later (currently pinned tests fail on 0057af3).** Issue: create one on marccent-blocks labelled `project: marccent-blocks`. Code's findings on pin 0057af3: `test:settings` and `test:blocks` fail.
 2. **Fix the settings that go red on the bump:**
    - Clock (face setting),
    - DataTable (rows setting),
@@ -19,5 +19,5 @@ Blocked by: core 1.0 work (marccent-theme). Do not queue these items before then
 
 ## Notes
 
-- Blocks stays out of the active queue until core is done. Its issues carry `after 1.0`, not `code`, until then.
-- Task 005 is blocked by core 1.0 work (see its header).
+- Blocks stays out of the active queue until core is done.
+- Task 005 is blocked by core work (see its header).

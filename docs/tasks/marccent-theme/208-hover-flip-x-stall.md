@@ -1,7 +1,7 @@
 # Task 208: hover-flip-x stalls when the pointer moves during the turn (fix the hover, not the angle)
 Status: open
 Repo: marccent-theme
-Issue: marccent-theme#1106 (bug, `project: marccent-theme`, `code`). The code PR says `Closes #1106`. It is not on the 1.0 milestone yet; the merge thread sets it.
+Issue: marccent-theme#1106 (bug, `project: marccent-theme`, `code`). The code PR says `Closes #1106`.
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none

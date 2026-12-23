@@ -1,6 +1,6 @@
 # Support matrix (PROPOSAL, 2026-12-11)
 
-**Summary:** This file lists what Marccent declares it supports (Node, WordPress, PHP, browsers, screen widths), where each value is written down, and whether a check runs it. Exit criterion 13 in `docs/proposals/1.0-exit-criteria.md` asks for this matrix, with CI running it.
+**Summary:** This file lists what Marccent declares it supports (Node, WordPress, PHP, browsers, screen widths), where each value is written down, and whether a check runs it.
 
 Status: proposal by Hub, for Marcos. It is a rule once merged, so it takes effect only when Marcos OKs this PR (AGENTS.md, merge gate item 6). Every value in Part 1 was read from the file named in its row on 2026-12-11. Nothing in Part 1 is a promise yet: Part 2 holds the choices Marcos must make.
 
@@ -55,7 +55,7 @@ Until the Code tasks above are merged, the matrix is not yet true. No page or do
 - A. Add `"engines": { "node": ">=22" }`. Code task. **Recommended:** the declaration matches CI, and an install on an older Node fails early.
 - B. Leave it out, and keep Node 22 only in CI.
 
-**Q5. Which WordPress host is used for a site?** This is open (`docs/plans/hosting-options.md`). Each host's PHP and WordPress versions must match the plugin headers (`docs/SITE-BUILD.md` section 11). Decide the host before any site moves past the freeze. Owner: devops.
+**Q5. Which WordPress host is used for a site?** This is open (`docs/plans/hosting-options.md`). Each host's PHP and WordPress versions must match the plugin headers (`docs/SITE-BUILD.md` section 11). Decide the host before any site is launched. Owner: devops.
 
 ## Who keeps this file true
 

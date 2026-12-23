@@ -1,7 +1,7 @@
 # Task 161: delete the React theme editors and their helpers (after tasks 098, 099 and 140)
 Status: blocked
 Repo: marccent-theme
-Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this task is written into docs)
+Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, when this task is written into docs)
 Branch base: master
 Blocked by: task 098 (theme editor and mini editor as plain JS), task 099 (design cards and select), task 140 (palette swatches' narrow panel and overflow pager)
 Needs Marcos: none
@@ -9,7 +9,7 @@ Give to: Code in marccent-theme
 Refs #221
 
 ## Why
-Removing React goes before 1.0 (AGENTS.md, 2026-12-14). After 098 and 099 are merged, these files have plain-JS twins on master and nothing needs them:
+No release carries React (AGENTS.md, 2026-12-14). After 098 and 099 are merged, these files have plain-JS twins on master and nothing needs them:
 - `components/theme/editor.js` (ThemeEditor)
 - `components/theme/mini-editor.js` (MiniThemeEditor)
 - `components/theme/designs.js` (DesignCards, DesignSelect)
