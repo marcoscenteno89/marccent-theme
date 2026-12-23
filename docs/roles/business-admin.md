@@ -1,6 +1,6 @@
 # Role: Business admin
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). This file is a procedure. It is not legal or tax advice.
+Status: guideline (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). This file is a procedure. It is not legal or tax advice.
 
 **Summary:** Business admin sets the price sheet, the contract, the billing and the records for every client, so each client is sold and billed the same way. Every item marked **CONFIRM** needs a professional (lawyer, accountant or insurance broker) before it is used.
 

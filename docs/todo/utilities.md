@@ -1,7 +1,7 @@
-# After 1.0: utilities as groups, scroll animations, and two of each per site
+# Utilities as groups, scroll animations, and two of each per site
 
-Status: not started. Every item waits until the freeze ends (1.0.0 released, PRODUCT-LINE.md section 3). Hub wrote this
-on 2026-12-02 from Marcos's request. Each item below is a GitHub issue labeled `after 1.0` (see the issue links in the
+Status: not started. Normal priority. Hub wrote this
+on 2026-12-02 from Marcos's request. Each item below is a GitHub issue (see the issue links in the
 PR that added this file). Work them core first (AGENTS.md, top): A, B and C are in marccent-theme; D is in marccent-theme
 too, because the site template lives in `docs/site-template/` (PRODUCT-LINE.md, #241 note).
 
@@ -61,8 +61,7 @@ the hovers are one file (`styles/hovers.css`, about 40 `.hover-*` classes). Marc
 
 ## Order
 
-1. Freeze ends (1.0.0 released).
-2. A (group the hovers, with the Hub decision on names) and B (scroll family, with the Hub decision on the prefix).
-3. C (the settings switch) after A and B.
-4. D (the template rule) after C.
-5. Adapters (blocks, content, wp) only after the theme work above is released (PRODUCT-LINE.md section 4.4).
+1. A (group the hovers, with the Hub decision on names) and B (scroll family, with the Hub decision on the prefix).
+2. C (the settings switch) after A and B.
+3. D (the template rule) after C.
+4. Adapters (blocks, content, wp) only after the theme work above is released (PRODUCT-LINE.md section 4.4).

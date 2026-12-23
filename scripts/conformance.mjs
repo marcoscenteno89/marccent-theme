@@ -20,7 +20,7 @@
  *
  *   node scripts/conformance.mjs [--strict] [--theme] [--adapter <name>] [--reference <file>] [--save <dir>] [--render <command…>]
  *
- * --theme: the theme's own checks only, no adapter's markup (npm test: the theme's gate, phase 1 of the unfreeze plan;
+ * --theme: the theme's own checks only, no adapter's markup (npm test: the theme's gate, the product line;
  * an adapter on an older pin is phase 2's gate, npm run conformance).
  *
  * Itself only (section 4, rule 10): no stylesheet in styles/components reaches another component's root from outside
@@ -110,8 +110,8 @@ if (option('--render')) {
 } else {
   const { admin, outputs } = JSON.parse(readFileSync(join(ROOT, 'markup/outputs.json'), 'utf8'));
   for (const [output, o] of Object.entries(outputs)) {
-    if (o.frozen) {
-      console.log(`skip ${output}: frozen (${o.frozen})`);
+    if (o.inactive) {
+      console.log(`skip ${output}: inactive (${o.inactive})`);
       continue;
     }
     for (const [name, a] of Object.entries(o.adapters)) {
@@ -145,7 +145,7 @@ if (option('--render')) {
         console.log(`ok   admin ${output}: no admin (data comes with the page)`);
         continue;
       }
-      if (o.frozen) continue;
+      if (o.inactive) continue;
       const lacking = Object.keys(needs).filter((kind) => !admin[kind]?.[output]);
       missing += lacking.length;
       console.log(`${lacking.length ? 'todo' : 'ok  '} admin ${output}: ${Object.keys(needs).length - lacking.length} of ${Object.keys(needs).length} kinds have a tool`);

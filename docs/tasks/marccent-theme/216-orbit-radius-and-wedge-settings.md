@@ -5,7 +5,7 @@ Issue: #1148 (labels `code`, `project: marccent-theme`). The PR says `Closes #11
 Blocked by: none
 Needs Marcos: `pointer` (the pointer colour) and the pointer fade are NOT in this task. They are a styling choice and need Marcos's OK first. Add them only after he says so.
 Branch base: master
-Freeze: freeze-safe. Parity with the deleted React Orbit, whose `style` prop set `--orbit-radius`, `--wedge` and others. Adding the two settings to markup is restoring what the React Orbit had. The pointer colour and fade are left out.
+Scope: Parity with the deleted React Orbit, whose `style` prop set `--orbit-radius`, `--wedge` and others. Adding the two settings to markup is restoring what the React Orbit had. The pointer colour and fade are left out.
 MDN page checked: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_custom_properties_for_cascading_variables (CSS custom properties; check before writing). If developer.mozilla.org cannot be reached from the cloud, say so in the PR body and stop at the MDN step.
 Give to: Code in marccent-theme
 

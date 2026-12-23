@@ -5,7 +5,7 @@ Read this with `docs/AGENTS.md`. It says where code is built, where it is releas
 ## The three rules
 
 1. **master is the default branch.** Every merged change lands on `master` first. It is tested and it is the place the next version is built. **master is never production.** Nothing is installed or deployed from a branch.
-2. **Production is a semver tag.** A release is a git tag: `v1.0.0`, or a release candidate while 1.0 is not released (`v1.0.0-rc.28` is the latest tag as of 2026-12-11). Dependents install a tag, never a branch (see the "Versions" section of `README.md`).
+2. **Production is a semver tag.** A release is a git tag: `v1.0.0`, or a release candidate until then (`v1.0.0-rc.28` is the latest tag as of 2026-12-11). Dependents install a tag, never a branch (see the "Versions" section of `README.md`).
 3. **No long-lived production branch.** There is no `production` or `stable` branch. A tag is the record.
 
 ## Who does what
@@ -47,9 +47,8 @@ Use this only when a released tag needs a fix and `master` already has changes t
 
 ## Version rules
 
-- Before 1.0: release candidates (`v1.0.0-rc.N`). They are tags like any other. The feature freeze holds until the 1.0.0 tag (PRODUCT-LINE.md section 3).
-- `v1.0.0` is the unfreeze: the start of a released product (Marcos, 2026-12-09). At that tag the freeze ends and new work resumes under the rules for a released product.
-- From 1.0: semver, as `README.md` "What a version promises" says. The CHANGELOG names each release and its issues.
+- Before `v1.0.0`: release candidates (`v1.0.0-rc.N`). They are tags like any other.
+- From `v1.0.0`: semver, as `README.md` "What a version promises" says. The CHANGELOG names each release and its issues.
 
 ## Checks before a tag
 
@@ -59,7 +58,7 @@ Use this only when a released tag needs a fix and `master` already has changes t
 
 ## Promotion and rollback (PROPOSAL, 2026-12-11)
 
-Status: proposal by Hub, for Marcos. It is a rule, so it takes effect only when Marcos OKs this PR (AGENTS.md, merge gate item 6). It meets exit criterion 12 in `docs/proposals/1.0-exit-criteria.md` once merged.
+Status: proposal by Hub, for Marcos. It is a rule, so it takes effect only when Marcos OKs this PR (AGENTS.md, merge gate item 6).
 
 ### Promotion: from a merged change to a tag
 
@@ -77,7 +76,7 @@ Do the steps in order. If a step fails, stop there and report which step.
 7. **Hub** checks the asset is there: `gh release view v<version> --json assets --jq '.assets[].name'` must print `marccent-theme-<version>-dist.tar.gz`. If it does not, Hub gives Marcos the failing run. No dependent moves until the asset exists.
 8. **Each active dependent** moves by a task. The task changes its pin to `#v<version>`, rebuilds, and runs its checks. Dependents move in the order `npm run affected` gives.
 
-`v1.0.0` is step 5 with `<version>` set to `1.0.0`. It ends the feature freeze (see "Version rules" above).
+`v1.0.0` is step 5 with `<version>` set to `1.0.0`.
 
 Gap: `release.yml` builds but does not run `npm test`. Decision D1 (below) adds the test run as task 068 (issue #742). Until that task is merged, the test gate is steps 2 and 3 only.
 
@@ -109,5 +108,5 @@ Two rules hold in every case:
 
 ## Open points (not settled here)
 
-- `docs/PRODUCT-LINE.md` section 6 ("Release") says the 1.0.0 release is the last step before the freeze ends. It does not say which branch a release comes from. This file says: from `master`, by tag.
+- `docs/PRODUCT-LINE.md` section 6 ("Release") lists the 1.0.0 release. It does not say which branch a release comes from. This file says: from `master`, by tag.
 - The architecture plan (a claude.ai artifact, linked from the project) was not readable from this repo, so this file was not checked against it.
