@@ -45,6 +45,8 @@
   place-items: center;
   width: 70%;
   aspect-ratio: 1;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   font-size: min(var(--text-lg), calc(var(--item) * .3));
   --icon-size: 100%;
