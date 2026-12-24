@@ -129,6 +129,7 @@
    .center: children side by side (like flex-center). With several children the columns share the width.
    .col-center: children stacked and packed in the middle (like flex-col-center). */
 .center { display: grid; place-items: center; grid-auto-flow: column; }
+.place-center { place-items: center; }
 .col-center { display: grid; place-items: center; align-content: center; }
 .inline-row { display: inline-grid; grid-auto-flow: column; align-items: center; }
 
