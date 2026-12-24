@@ -4,9 +4,9 @@ Set by Marcos on 2026-12-01: the theme is vanilla JS only (PRODUCT-LINE section 
 
 This file was regenerated from the task headers on master (commit of this PR). The table below is the header of each task file. A task with an open PR is marked `in progress` in its header, and the PR is named here.
 
-## Orbit and SolarSystem: claimed by Marcos (2026-12-01)
+## Orbit and SolarSystem: released to the queue
 
-Marcos is working on Orbit and SolarSystem himself, in Code (#192, #270, #341). Agents do not take them: no Orbit task, PR or issue, and no runner or fixer on them, until he releases them.
+Marcos claimed Orbit and SolarSystem on 2026-12-01 (#192, #270, #341). He released Orbit on 2026-12-14 (decision card "Decision card on Orbit"; task 127 and task 138 say so in their headers). On 2026-12-24 he tapped "Released, queue owns Orbit" on a card: the agent queue owns Orbit now. The queue merged #1154; #1157 and #1172 are open. Orbit tasks and PRs go through the queue like any other task. Hub does not change the queue loop.
 
 ## Order
 
@@ -14,6 +14,8 @@ Code takes the lowest-numbered task with `Status: open`. Tasks in order (the num
 
 Status as of 2026-12-06, read from master (`docs/tasks/marccent-theme/*.md`). This table replaces the 2026-12-01 table,
 which still said 012 was open. Task 012 is done (PR #268, merge f6262fe).
+
+**Stale as of 2026-12-24.** The rows below are a snapshot from 2026-12-06 and are no longer the current status. The current status is the `Status:` line in each task file on master. Orbit is released to the queue (see the Orbit section above), so the Orbit rows here are not an instruction to Code.
 
 | Order | Task | Status on master | What it does |
 |---|---|---|---|
