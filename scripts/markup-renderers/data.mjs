@@ -81,7 +81,7 @@ const gauge = (f) => {
     [ '--gauge-value', Number(fraction.toFixed(4)) ], [ '--gauge-min', min ], [ '--gauge-sweep', sweep ], [ '--gauge-start', start ],
   ].map(([name, value]) => `${name}:${value}`).join(';');
   const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}" role="meter" aria-valuenow="${f.value}" aria-valuemin="${min}" aria-valuemax="${max}"${attr('aria-label', f.label || undefined)} style="${style}"`;
-  const label = f.label ? `<small class="gauge-label">${esc(f.label)}</small>` : '';
+  const label = f.label ? `<small class="opacity-75">${esc(f.label)}</small>` : '';
   if (face === 'speedometer') {
     const needle = animate ? 'gauge-needle motion-needle-sweep' : 'gauge-needle';
     return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"><i class="gauge-ticks"></i><i class="${needle}"></i><i class="gauge-hub"></i></div>`

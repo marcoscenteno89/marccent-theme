@@ -18,7 +18,7 @@
   animation: gauge-fill 1s cubic-bezier(.34, 1.3, .64, 1) both;
 }
 .gauge-readout { display: grid; justify-items: center; }
-.gauge-unit, .gauge-label { opacity: .75; }
+.gauge-unit { opacity: .75; }
 .gauge-unit { margin-inline-start: .2em; }
 
 /* Ring: the dial and the readout in one cell. */
