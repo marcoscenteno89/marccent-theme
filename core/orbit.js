@@ -24,6 +24,7 @@
 
 import { watchInView } from './in-view';
 import { reducedMotion } from './motion';
+import { listen } from '../lib/util/listen';
 import { angle, turn as shortestTurn, ringTransform } from './ring';
 
 // Local time in ms since 1970: its boundaries are the clock's (every whole second, minute, hour… of local time).
@@ -111,13 +112,12 @@ const setupOrbit = (root) => {
 
   // A listener on the Orbit, removed when it is undone.
   const cleanup = [];
-  const listen = (type, fn) => { root.addEventListener(type, fn); cleanup.push(() => root.removeEventListener(type, fn)); };
   let hovered = false; // the pointer is over it, or focus is inside it: both pause the motion
   const pausedByVisitor = (on) => { hovered = on; scheduleOrTurn(); };
-  listen('mouseenter', () => pausedByVisitor(true));
-  listen('mouseleave', () => pausedByVisitor(false));
-  listen('focusin', () => pausedByVisitor(true));
-  listen('focusout', (e) => !root.contains(e.relatedTarget) && pausedByVisitor(false));
+  cleanup.push(listen(root, 'mouseenter', () => pausedByVisitor(true)));
+  cleanup.push(listen(root, 'mouseleave', () => pausedByVisitor(false)));
+  cleanup.push(listen(root, 'focusin', () => pausedByVisitor(true)));
+  cleanup.push(listen(root, 'focusout', (e) => !root.contains(e.relatedTarget) && pausedByVisitor(false)));
 
   // period (data-period: seconds per full turn; data-direction -1: counter-clockwise). The ring turns on its own: each
   // item's li animates its transform from its angle to a full turn, the same rotate, translate and counter-rotate at

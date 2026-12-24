@@ -5,11 +5,7 @@
  * does: the whole { html, css, js } (each language's code, from its editor), announced as marccent:change on the box
  * (detail: the value), bubbling. The tabs are the TabBar's (define 'tab-bar').
  */
-
-const listen = (target, type, fn) => {
-  target.addEventListener(type, fn);
-  return () => target.removeEventListener(type, fn);
-};
+import { listen } from '../lib/util/listen.js';
 
 // Every language's code now: its editor's textarea (the field, once an editor has opened) or its read-only <pre>.
 const valueOf = (box) => Object.fromEntries(

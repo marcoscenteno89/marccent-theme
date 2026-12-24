@@ -1,5 +1,6 @@
 import { define, defineLazy } from './enhance';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
+import { listen } from '../lib/util/listen';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
 import { tooltip } from './tooltip';
@@ -20,10 +21,6 @@ import './forms'; // Form and StepForm: define() in core/forms.js
 
 // A Button icon by name ("bars") or full classes ("fa-brands fa-github"), as ButtonIcon renders it.
 const iconClass = (icon) => `${icon.startsWith('fa-') ? icon : `fa-solid fa-${icon}`} btn-icon`;
-const listen = (target, type, fn, opts) => {
-  target.addEventListener(type, fn, opts);
-  return () => target.removeEventListener(type, fn, opts);
-};
 // A teardown of several stops. A stop may be false (a setup's condition that didn't hold, as the toggle button's
 // `attr === 'aria-expanded' && listen(…)`), so only the functions are called.
 const all = (stops) => () => stops.forEach((stop) => { if (typeof stop === 'function') stop(); });
