@@ -15,6 +15,7 @@
  *                                       [--findings file]
  *        node scripts/css-duplicates.mjs --selftest
  * Prints FAIL and WARN lines, then a summary. Exits 1 when a check fails. Warnings and unknowns never change the exit code.
+ * Each inline-* WARN line names the renderer file (scripts/markup-renderers/*.mjs) that defines its case's render key, or '(no renderer file)'.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -75,6 +76,33 @@ function walk(dir, keep) {
 }
 
 const rel = (path) => relative(ROOT, path);
+
+// The renderer files (scripts/markup-renderers/*.mjs): each render key (a property of its exported renderers object) -> its file, relative to the repo root.
+const RENDERER_DIR = join(ROOT, 'scripts/markup-renderers');
+const NO_RENDERER_FILE = '(no renderer file)';
+function rendererFiles() {
+  const files = new Map();
+  const entries = readdirSync(RENDERER_DIR).filter((name) => name.endsWith('.mjs')).sort();
+  for (const name of entries) {
+    const file = join(RENDERER_DIR, name);
+    // Whole-line comments go first: an apostrophe in one ("React's") would confuse the quote tracking in matchBrace and splitTop.
+    const text = readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    const start = text.search(/\brenderers\s*=\s*\{/);
+    if (start < 0) continue;
+    const open = text.indexOf('{', start);
+    const close = matchBrace(text, open);
+    if (close < 0) continue;
+    for (let entry of splitTop(text.slice(open + 1, close), ',')) {
+      // Read the entry's key: name: value, 'name': value, "name": value, name(...) {}, or a shorthand name alone.
+      entry = entry.trim();
+      const match = entry.match(/^(?:'([^']+)'|"([^"]+)"|([\w$]+))\s*(?:[:(]|$)/);
+      if (!match) continue;
+      const key = match[1] ?? match[2] ?? match[3];
+      if (!files.has(key)) files.set(key, rel(file));
+    }
+  }
+  return files;
+}
 
 // A declaration as "prop:value", the form every comparison uses: lowercase property, one-space values.
 const declKey = (prop, value) => `${prop.trim().toLowerCase()}:${value.replace(/\s+/g, ' ').trim()}`;
@@ -360,8 +388,13 @@ function analyze(opts) {
   const usedClasses = new Set();
   const inlineCount = new Map();
   const inlineStatic = [];
+  const inlineComponents = new Map(); // declaration -> the components whose cases carry it
   const { allowed, problems } = readAllowlist(opts.allowlist);
   for (const problem of problems) add('allowlist', problem);
+  const renderFiles = rendererFiles();
+  const fileOf = (component) => renderFiles.get(component) ?? NO_RENDERER_FILE;
+  // The renderer files of every case that carries a declaration, sorted and joined.
+  const filesOf = (key) => [...new Set([...(inlineComponents.get(key) ?? [])].map(fileOf))].sort().join(', ');
 
   for (const [component, cases] of Object.entries(reference)) {
     for (const item of cases) {
@@ -376,8 +409,9 @@ function analyze(opts) {
             if (!decl || isDynamic(decl.prop, decl.value)) continue;
             const key = declKey(decl.prop, decl.value);
             if (allowed.has(key)) continue;
-            inlineStatic.push({ caseKey, key });
+            inlineStatic.push({ caseKey, component, key });
             inlineCount.set(key, (inlineCount.get(key) ?? 0) + 1);
+            addToSet(inlineComponents, key, component);
           }
         }
       }
@@ -394,7 +428,7 @@ function analyze(opts) {
   }
   for (const [key] of inlineCount) {
     const util = byDeclaration.get(key);
-    if (util) add('inline-duplicates-utility', `${key} = .${util}`);
+    if (util) add('inline-duplicates-utility', `${filesOf(key)} | ${key} = .${util}`);
   }
 
   // C2: a class in the markup that no stylesheet defines (Font Awesome and script hooks are not styles).
@@ -404,8 +438,8 @@ function analyze(opts) {
   }
 
   // B: static inline styles, each occurrence, and the ones that repeat.
-  for (const { caseKey, key } of inlineStatic) add('inline-static', `${caseKey} | ${key}`);
-  for (const [key, count] of inlineCount) if (count >= 2) add('inline-repeated', key);
+  for (const { caseKey, component, key } of inlineStatic) add('inline-static', `${fileOf(component)} | ${caseKey} | ${key}`);
+  for (const [key, count] of inlineCount) if (count >= 2) add('inline-repeated', `${filesOf(key)} | ${key}`);
 
   // S: the component source.
   const sourceFiles = existsSync(opts.components) ? walk(opts.components, (path) => path.endsWith('.js')) : [];
