@@ -4,7 +4,7 @@ Repo: marccent-theme
 Issue: marccent-theme#1353
 Branch base: master
 Give to: Code in marccent-theme
-Blocked by: task 228 (PR #1340), and task 230 (same file)
+Blocked by: task 228 (merged in #1340), and task 230 (same file)
 Needs Marcos: none
 Decision: Marcos, 2026-12-24: "this is ultimately a grid with buttons"; existing generics only.
 
