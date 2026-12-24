@@ -27,5 +27,6 @@
 .rating:not(:disabled) .rating-star:has(~ .rating-star:hover) { color: var(--secondary); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .rating-star { transition: none; }
   .rating-star:hover { scale: none; }
 }
