@@ -4,6 +4,7 @@
  * `rotate(angle) translate(radius) rotate(-angle)`. The radius is in the ring's markup: its width is
  * calc(R * 2 + 3rem), so R is read from there (5rem by default). The button toggles aria-expanded and turns its plus
  * into an x (rotate 135deg); Escape closes and gives focus back to the button; a picked item closes the ring.
+ * ArrowDown on the closed button opens the ring and focuses its first item (APG Menu Button).
  * Everything else the markup has as inline styles (the delays, the sizes) stays as it is.
  */
 import { angle, ringTransform } from './ring';
@@ -44,13 +45,21 @@ const radialMenu = (ring) => {
     button.focus();
   };
   const onPick = () => set(false);
+  const onArrowDown = (e) => {
+    if (e.key !== 'ArrowDown' || open || !items.length) return;
+    e.preventDefault();
+    set(true);
+    items[0].focus();
+  };
 
   button.addEventListener('click', onButton);
+  button.addEventListener('keydown', onArrowDown);
   document.addEventListener('keydown', onEscape);
   items.forEach((item) => item.addEventListener('click', onPick));
   paint();
   return () => {
     button.removeEventListener('click', onButton);
+    button.removeEventListener('keydown', onArrowDown);
     document.removeEventListener('keydown', onEscape);
     items.forEach((item) => item.removeEventListener('click', onPick));
   };
