@@ -49,7 +49,7 @@ const menuLink = (item, iconOnly, className) => {
       ? `<span class="menu-link-text d-grid"><span>${esc(item.name)}</span><small class="opacity-75">${esc(item.description)}</small></span>`
       : `<span class="text-truncate">${esc(item.name)}</span>`;
   }
-  return `<a data-component="menu-link"${attr('href', item.href)} class="${esc(cx('menu-link', className, item.className))}"`
+  return `<a data-component="menu-link"${attr('href', item.href)} class="${esc(cx('menu-link inline-row', className, item.className))}"`
     + `${attr('aria-label', label)}${attr('title', title)}${external}>${iconHtml}${text}</a>`;
 };
 
@@ -62,7 +62,7 @@ const menuDropdown = (item, { sub = false, className, panelClassName, linkClassN
     ? menuDropdown(child, { sub: true, className, panelClassName, linkClassName })
     : menuLink(child, false, linkClassName)).join('');
   return `<details data-component="menu-dropdown" class="${esc(classes)}">`
-    + `<summary class="${esc(cx('menu-link caret', linkClassName))}">${iconHtml}<span class="text-truncate">${esc(item.name)}</span></summary>`
+    + `<summary class="${esc(cx('menu-link inline-row caret', linkClassName))}">${iconHtml}<span class="text-truncate">${esc(item.name)}</span></summary>`
     + `<div class="${esc(cx('menu-panel bg border round shadow pad grid cols-1 gap-sm', panelClassName))}"${style}>${children}</div></details>`;
 };
 

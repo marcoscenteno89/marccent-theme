@@ -1,7 +1,9 @@
 /*
  * DataTable's rules (components/ui/data-table.js), shared with the plain-JS engine: filter, sort and page rows. The
  * engine's setup (dataTable, below) does the same to a server-rendered <table>, moving its <tr>s instead of data.
+ * Its pager is a Pagination (core/pagination.js): that draws the buttons and says the page; this keeps the rows.
  */
+import { drawPagination, wirePagination } from './pagination';
 
 // A cell value as a number when it reads as one ("12", "-3.5"), else null.
 const asNumber = (value) => {
@@ -113,21 +115,6 @@ const make = (tag, className, attrs = {}) => {
   return node;
 };
 
-// One Pagination button (the React Pagination, removed by #1213, rendered the same).
-const pageButton = (page, text, { label, disabled, current }) => {
-  const button = make('button', 'btn-plain col-center w-100 h-100 pad-y-control pad-x-xs text-primary hover-muted tint-current', {
-    type: 'button',
-    'data-component': 'button',
-    'data-name': label ?? page,
-    'aria-label': label,
-    'aria-current': page === current && !label ? 'page' : undefined,
-  });
-  button.disabled = disabled;
-  button.dataset.page = page;
-  button.textContent = text;
-  return button;
-};
-
 /**
  * dataTable: DataTable's behavior on its server-rendered markup, for the plain-JS engine: a
  * [data-component="data-table"] holding a <table class="table"> whose sortable headers hold a [data-sort] button (the
@@ -157,24 +144,11 @@ const dataTable = (root) => {
   let page = 1;
 
   const pager = make('nav', 'pagination grid fixed gap-0 divide border round', { 'data-component': 'pagination', 'aria-label': 'Pages' });
+  let stopPager = () => {};
   if (pageSize) {
     root.insertBefore(pager, status);
+    stopPager = wirePagination(pager);
   }
-
-  const drawPager = (pages) => {
-    pager.hidden = pages < 2;
-    pager.style.setProperty('--cols', pages + 4);
-    const first = page === 1;
-    const last = page === pages;
-    const state = { current: page };
-    pager.replaceChildren(
-      pageButton(1, '«', { ...state, label: 'First page', disabled: first }),
-      pageButton(page - 1, '‹', { ...state, label: 'Previous page', disabled: first }),
-      ...Array.from({ length: pages }, (_, i) => pageButton(i + 1, String(i + 1), state)),
-      pageButton(page + 1, '›', { ...state, label: 'Next page', disabled: last }),
-      pageButton(pages, '»', { ...state, label: 'Last page', disabled: last }),
-    );
-  };
 
   const draw = () => {
     const shown = tableRows(rows, { query: search?.value ?? '', value, keys, sort });
@@ -197,7 +171,8 @@ const dataTable = (root) => {
       icon.parentElement.classList.toggle('text-primary', !!sorted);
     });
     if (pageSize) {
-      drawPager(pages);
+      pager.hidden = pages < 2;
+      drawPagination(pager, pages, page);
     }
     if (status) {
       status.textContent = rangeText(page, size, shown.length);
@@ -212,12 +187,9 @@ const dataTable = (root) => {
     sort = nextSort(sort, String(headers.indexOf(button.closest('th'))));
     draw();
   };
+  // The pager says the page it went to (marccent:page, from wirePagination).
   const turn = (e) => {
-    const button = e.target.closest('[data-page]');
-    if (!button || button.disabled) {
-      return;
-    }
-    page = Number(button.dataset.page);
+    page = e.detail;
     draw();
   };
   const filter = () => {
@@ -226,13 +198,14 @@ const dataTable = (root) => {
   };
 
   table.tHead.addEventListener('click', click);
-  pager.addEventListener('click', turn);
+  pager.addEventListener('marccent:page', turn);
   search?.addEventListener('input', filter);
   draw();
   return () => {
     table.tHead.removeEventListener('click', click);
-    pager.removeEventListener('click', turn);
+    pager.removeEventListener('marccent:page', turn);
     search?.removeEventListener('input', filter);
+    stopPager();
     pager.remove();
     body.replaceChildren(...rows);
   };
