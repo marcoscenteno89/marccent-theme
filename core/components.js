@@ -333,7 +333,7 @@ define('tab-bar', (box) => {
       t.classList.toggle('opacity-75', !on);
     });
     panels.forEach((p, n) => { p.hidden = n !== i; });
-    if (bar) bar.style.translate = `${i * 100}% 0`;
+    if (bar) bar.style.setProperty('--code-tab-index', i);
   };
   pick(active);
   return all([

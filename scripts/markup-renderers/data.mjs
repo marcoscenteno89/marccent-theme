@@ -19,11 +19,12 @@ const icon = (name, { style, className } = {}) => {
   return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
 };
 
-// Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N).
+// Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N). The filter's url is per digit,
+// so it is the custom property --clock-digit-filter (styles/components/clock.css reads it as the filter).
 let blurIds = 0;
 const blurDigit = (style) => {
   const id = `blurid-${++blurIds}`;
-  return `<div data-component="blur-digit" class="countdown" style="${style}filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
+  return `<div data-component="blur-digit" class="countdown clock-flip-digit" style="${style}--clock-digit-filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
     + `<svg class="countdown-filter" aria-hidden="true"><filter id="${id}"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>`
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>';
@@ -148,15 +149,17 @@ const codeTabs = (f) => {
   const codePanel = (current) => {
     const source = f.value[current] ?? '';
     return `<div data-component="code" data-language="${esc(current)}" class="grid cols-1 gap-0 bg border round">`
-      + `<pre tabindex="0" class="fs-sm font-mono pad-sm overflow-auto" style="min-height:12em"><code>${esc(source)}</code></pre>`
+      + `<pre tabindex="0" class="fs-sm font-mono pad-sm overflow-auto code-tabs-source"><code>${esc(source)}</code></pre>`
       + '<div data-code-host="true" class="overflow-hidden"></div>'
       + '<div class="grid cols-1 pad-xs border-top"><button type="button" class="btn justify-self-end" aria-label="Format" title="Lay the code out (Shift+Alt+F)" data-component="button" data-format="true">'
       + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
   };
   const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
-  return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
+  return '<div data-component="tab-bar" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
-    + `<div class="bg-gradient" aria-hidden="true" style="height:3px;width:${100 / languages.length}%;translate:${active * 100}% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>`
+    // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its offset is the picked tab's index
+    // (--code-tab-index), which the runtime sets on every pick (core/components.js); styles/components/code-tabs.css turns it into translate.
+    + `<div class="bg-gradient code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};--code-tab-index:${active}"></div>`
     + `</div>${panels}</div>`;
 };
 

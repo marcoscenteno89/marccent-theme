@@ -40,3 +40,32 @@ test('util copy: Storage expires values and drops unreadable ones', () => {
   assert.equal(data.has('c'), false);
   delete globalThis.localStorage;
 });
+
+test('util copy: Color.init returns false for an unreadable colour and true for a readable one, with no console output', () => {
+  const logged = [];
+  const original = { log: console.log, warn: console.warn, error: console.error };
+  console.log = (...args) => logged.push(args);
+  try {
+    const color = new Color('#046bd2');
+    assert.equal(color.init('not a colour'), false);
+    assert.equal(color.init('#046bd2'), true);
+  } finally {
+    Object.assign(console, original);
+  }
+  assert.deepEqual(logged, []);
+});
+
+test('util copy: storageAvailable returns false without console output when localStorage throws', async () => {
+  const { storageAvailable } = await import('../../lib/util/util.js');
+  const logged = [];
+  const original = console.log;
+  console.log = (...args) => logged.push(args);
+  globalThis.localStorage = { setItem: () => { throw new Error('denied'); } };
+  try {
+    assert.equal(storageAvailable(), false);
+  } finally {
+    console.log = original;
+    delete globalThis.localStorage;
+  }
+  assert.deepEqual(logged, []);
+});
