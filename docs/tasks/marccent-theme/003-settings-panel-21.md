@@ -85,7 +85,3 @@ Chrome reports to Marcos. Hub then sets this task to `done`.
 - rc.26 is tagged (`v1.0.0-rc.26` at `ba5aa11`, PR #178). Unblocked: Status is `open`.
 - The four role fonts are the only new settings. Anything beyond #21 is an issue, not part of this change.
 - The Decisions line for this choice is in PRODUCT-LINE.md section 9 (added in the same docs PR as this task).
-
-## Queue note (Hub, 2026-12-01)
-
-Queued behind the vanilla JS migration (Marcos, 2026-12-01: "give vanilla js priority"). Resume only after task 021 merges. Hub changes this Status line.
