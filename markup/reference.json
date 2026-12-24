@@ -1790,6 +1790,22 @@
         "icon": "star"
       },
       "html": "<fieldset data-component=\"rating\" class=\"rating d-inline-grid auto-cols gap-xs fs-lg\"><legend class=\"visually-hidden\">How are we doing?</legend><label for=\"id-1-1\" class=\"rating-star\"><input id=\"id-1-1\" type=\"radio\" class=\"visually-hidden\" name=\"rating\" value=\"1\"/><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">1 star</span></label><label for=\"id-1-2\" class=\"rating-star\"><input id=\"id-1-2\" type=\"radio\" class=\"visually-hidden\" name=\"rating\" value=\"2\"/><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">2 stars</span></label><label for=\"id-1-3\" class=\"rating-star\"><input id=\"id-1-3\" type=\"radio\" class=\"visually-hidden\" name=\"rating\" value=\"3\"/><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">3 stars</span></label><label for=\"id-1-4\" class=\"rating-star\"><input id=\"id-1-4\" type=\"radio\" class=\"visually-hidden\" name=\"rating\" value=\"4\"/><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">4 stars</span></label><label for=\"id-1-5\" class=\"rating-star\"><input id=\"id-1-5\" type=\"radio\" class=\"visually-hidden\" name=\"rating\" value=\"5\"/><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">5 stars</span></label></fieldset>"
+    },
+    {
+      "case": "a link per star",
+      "fields": {
+        "name": "rating",
+        "label": "How did we do?",
+        "icon": "star",
+        "links": [
+          "https://example.com/review/1",
+          "https://example.com/review/2",
+          "https://example.com/review/3",
+          "https://example.com/review/4",
+          "https://example.com/review/5"
+        ]
+      },
+      "html": "<div data-component=\"rating\" class=\"rating d-inline-grid auto-cols gap-xs fs-lg\" role=\"group\" aria-label=\"How did we do?\"><a href=\"https://example.com/review/1\" class=\"rating-star\"><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">1 star</span></a><a href=\"https://example.com/review/2\" class=\"rating-star\"><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">2 stars</span></a><a href=\"https://example.com/review/3\" class=\"rating-star\"><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">3 stars</span></a><a href=\"https://example.com/review/4\" class=\"rating-star\"><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">4 stars</span></a><a href=\"https://example.com/review/5\" class=\"rating-star\"><i data-component=\"icon\" class=\"fa-solid fa-star\" aria-hidden=\"true\"></i><span class=\"visually-hidden\">5 stars</span></a></div>"
     }
   ],
   "stars": [

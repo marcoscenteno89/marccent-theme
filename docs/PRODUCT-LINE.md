@@ -493,7 +493,7 @@ component. Ticked here as it's done.
   `toastSI.mount`), Scenery's `minimumHeight`; the cases' fields with them, settings.json's `prop` gone (conformance
   fails on one).
 - [x] **Countdown and Stars** stay (Marcos, 2026-11-10): each has its settings entry and markup case. Parallax was removed by Marcos on 2026-12-16 (task 173; see the 2026-12-16 line in section 9). Stars
-  is a score to read; stars that lead somewhere are Rating's (T-039, not built yet).
+  is a score to read; stars that lead somewhere are Rating's (T-039: its `links` setting, one link per star, built 2026-12-23, issue #34).
 - [x] **Sites:** one list of every site and its stage ([SITES.md](SITES.md), 2026-11-09).
 - [x] **Kits:** decided 2026-11-10: the list is [KITS.md](KITS.md), each kit a folder in marccent-kits, a Marccent
   export file with a `kit` header; checked by `npm run kits`. The check and the Local business kit are
