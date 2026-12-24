@@ -53,6 +53,11 @@ for (const [ className, keyframe ] of Object.entries(CLASSES)) {
     });
 
     test(`reduced motion stops ${className}`, async ({ page }, testInfo) => {
+      const errors = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+      });
+      page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto('/');
       const id = `motion-probe-reduced-${className}`;
@@ -67,6 +72,8 @@ for (const [ className, keyframe ] of Object.entries(CLASSES)) {
       const probe = page.locator(`#${id}`);
       await expect(probe).toHaveCSS('animation-name', 'none');
       await page.screenshot({ path: join(SHOTS, `motion-${className}-reduced-${testInfo.project.name}.png`), clip: await clipOf(probe) });
+
+      expect(errors, errors.join('\n')).toEqual([]);
     });
   });
 }
