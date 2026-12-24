@@ -52,6 +52,7 @@
     "conformance": "node scripts/conformance.mjs",
     "css-duplicates": "node scripts/css-duplicates.mjs",
     "css-duplicates:selftest": "node scripts/css-duplicates.mjs --selftest",
+    "contrast": "node scripts/contrast.mjs",
     "cases": "node scripts/cases.mjs",
     "typeset": "node scripts/typeset.mjs",
     "patterns": "node scripts/patterns.mjs",
