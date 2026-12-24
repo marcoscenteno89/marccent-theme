@@ -91,6 +91,10 @@
 
 /* Button without an icon (components/ui/button.js): a plain text link, whether it renders <a> or <button>. */
 .btn-link {
+  display: inline-flex;   /* the text centered in its box, which is a touch target: at least 44 by 44 px (rule 16) */
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
