@@ -34,7 +34,7 @@ Edit these files:
 
 Docs that name Graph as live (update the row or sentence to say "dropped 2026-12-10, task 064"; do not rewrite history):
 - `docs/REACT-CLASSIFICATION.md` lines 32, 74 and 76: the Graph row says "task 064 deletes it". Mark it deleted by task 064.
-- `docs/VANILLA-MIGRATION.md` line 231: remove the phrase "graph was dropped 2026-12-10, task 064" if it reads as live. Keep it as a dated note.
+- the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24) line 231: remove the phrase "graph was dropped 2026-12-10, task 064" if it reads as live. Keep it as a dated note.
 - `docs/specs/scene-inventory.md` line 27: change "Graph, Radar, Gauge" to "Radar, Gauge (Graph deleted by task 064)".
 - Historical task files (019, 035, 047, 055, 014 chrome) keep their text. Do not edit them.
 

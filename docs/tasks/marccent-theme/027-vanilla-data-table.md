@@ -16,7 +16,7 @@ change those rules. The React file `components/ui/data-table.js` stays in place 
 
 No task before it. It touches only `core/data-table.js`, `core/components.js` and the markup/cases for data-table. It
 does not depend on tasks 014 to 020. It does add one `define()` line to `core/components.js`, which every core task
-also edits: start it after the PR before it in the queue merges (see the order in `docs/VANILLA-MIGRATION.md`), or
+also edits: start it after the PR before it in the queue merges (see the order in the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24)), or
 rebase after it.
 
 ## Components in this task
