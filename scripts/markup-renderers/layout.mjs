@@ -194,18 +194,26 @@ const divider = ({ shape, edge = 'top', size = 'md', motion, scroll, flip, page 
   ], layers);
 };
 
-// The canvas (settings.json: Canvas, CanvasItem): no React component, the markup is the contract. Each layer is placed by
-// its x and y (percent, default 50: its centre); the ratio is the canvas's --canvas-ratio (default wide, 16 / 9).
-const CANVAS_RATIO = { square: '1 / 1', wide: '16 / 9', tall: '4 / 5' };
-const canvas = ({ ratio = 'wide', label, layers }) => el('div', [
-  ['class', 'canvas'],
-  ['data-component', 'canvas'],
-  ['style', style({ '--canvas-ratio': CANVAS_RATIO[ratio] })],
+// The scene (settings.json: Scene, SceneItem): no React component, the markup is the contract. Each layer is placed by the
+// edges it sets (percent of the scene, in --scene-top and so on; an unset edge writes nothing, and the CSS centres it).
+// The ratio is the scene's --scene-ratio (default wide, 16 / 9). Spec: docs/specs/scene.md, section 2.
+const SCENE_RATIO = { square: '1 / 1', wide: '16 / 9', tall: '4 / 5' };
+const scene = ({ ratio = 'wide', label, layers }) => el('div', [
+  ['class', 'scene'],
+  ['data-component', 'scene'],
+  ['style', style({ '--scene-ratio': SCENE_RATIO[ratio] })],
   ['role', label ? 'group' : undefined],
   ['aria-label', label || undefined],
 ], layers.map((layer) => el('div', [
-  ['class', 'canvas-item'],
-  ['style', style({ '--x': layer.x ?? 50, '--y': layer.y ?? 50 })],
+  ['class', 'scene-item'],
+  ['style', style({
+    '--scene-top': layer.top,
+    '--scene-bottom': layer.bottom,
+    '--scene-left': layer.left,
+    '--scene-right': layer.right,
+    '--scene-width': layer.width,
+    '--scene-height': layer.height,
+  })],
 ], layer.content)).join(''));
 
 // The fields the markup script (scripts/markup.mjs) maps to each component's props, as this renderer reads them.
@@ -252,5 +260,5 @@ export const renderers = {
     duration: f.duration, reverse: f.reverse, label: f.label || undefined, classes: f.classes || undefined, content: f.content,
   }),
   divider: (f) => divider({ shape: f.shape, edge: f.edge, size: f.size, motion: f.motion || undefined, scroll: f.scroll || undefined, flip: f.flip }),
-  canvas: (f) => canvas({ ratio: f.ratio, label: f.label, layers: f.layers }),
+  scene: (f) => scene({ ratio: f.ratio, label: f.label, layers: f.layers }),
 };
