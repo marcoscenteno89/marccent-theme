@@ -13,6 +13,7 @@ checkComponent("parallax");
 // --speed while the page scrolls; with reduced motion neither moves. Passes when the faster layer moves three times as
 // far as the slower one (0.6 / 0.2) over the same scroll, and both move at all.
 const SHOTS = join(process.cwd(), 'test-results/shots');
+mkdirSync(SHOTS, { recursive: true });
 
 // Builds the scene at the end of the page, with a 100vh spacer after it so the page can scroll past it.
 const buildScene = () => {
@@ -54,6 +55,8 @@ test.describe('parallax scene (.parallax class)', () => {
 
     const scene = page.locator('#parallax-scene');
     const [slow, fast] = [ scene.locator('.parallax').nth(0), scene.locator('.parallax').nth(1) ];
+    // What this browser can do, so a failure says why the layers did not move (for example, no animation-timeline).
+    const support = await page.evaluate(() => ({ viewSupported: CSS.supports('animation-timeline', 'view()'), agent: navigator.userAgent }));
     const samples = [];
     for (const offset of [ 'below', 'middle', 'top' ]) {
       await page.evaluate((where) => {
@@ -72,9 +75,9 @@ test.describe('parallax scene (.parallax class)', () => {
       });
       await shot(page, scene, join(SHOTS, `parallax-scene-${width}-${offset}.png`));
     }
-    testInfo.annotations.push({ type: 'samples', description: JSON.stringify(samples) });
+    testInfo.annotations.push({ type: 'samples', description: JSON.stringify({ support, samples }) });
 
-    expect(samples.every((s) => s.animation === 'parallax-lag'), JSON.stringify(samples)).toBe(true);
+    expect(samples.every((s) => s.animation === 'parallax-lag'), JSON.stringify({ support, samples })).toBe(true);
     // Scrolling moved both layers, and the faster one moved three times as far (0.6 / 0.2).
     const slowMove = samples[0].slow - samples[2].slow;
     const fastMove = samples[0].fast - samples[2].fast;
