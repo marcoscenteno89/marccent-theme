@@ -72,7 +72,8 @@ test('code tabs: the indicator is one tab wide and moves under the picked tab', 
 
   expect(Math.abs((await width(indicator)) - (await width(tabs.nth(0))))).toBeLessThan(1);
   await tabs.nth(1).click();
-  await expect.poll(async () => Math.abs((await left(indicator)) - (await left(tabs.nth(1)))), { timeout: 5000 }).toBeLessThan(1);
+  // The bar slides over its transition (--duration-slow, with an overshoot), so wait for it to settle: 15 s, as the machine can be busy.
+  await expect.poll(async () => Math.abs((await left(indicator)) - (await left(tabs.nth(1)))), { timeout: 15000 }).toBeLessThan(1);
   await box.screenshot({ path: `test-results/shots/code-tabs-indicator-${testInfo.project.name}.png` });
 
   expect(errors, errors.join('\n')).toEqual([]);

@@ -9,6 +9,7 @@
   height: 3px;
   width: calc(100% / var(--cols));
   border-radius: 3px;
+  translate: calc(var(--code-tab-index, 0) * 100%) 0;
   transition: translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);
 }
 }

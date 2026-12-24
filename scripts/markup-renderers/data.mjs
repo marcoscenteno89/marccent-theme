@@ -157,9 +157,9 @@ const codeTabs = (f) => {
   const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
   return '<div data-component="tab-bar" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
-    // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its translate is the picked tab's offset,
-    // which the runtime writes to this element's style on every pick (core/components.js), so it stays inline.
-    + `<div class="bg-gradient code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};translate:${active * 100}% 0"></div>`
+    // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its offset is the picked tab's index
+    // (--code-tab-index), which the runtime sets on every pick (core/components.js); styles/components/code-tabs.css turns it into translate.
+    + `<div class="bg-gradient code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};--code-tab-index:${active}"></div>`
     + `</div>${panels}</div>`;
 };
 
