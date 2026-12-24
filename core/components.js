@@ -218,8 +218,14 @@ defineLazy('stopwatch', () => import('./counter').then(({ setupStopwatch }) => s
 // AnimPlayer (visuals/animations.js, removed by task 163): the picked animation on the stage (core/anim-player.js).
 defineLazy('anim-player', () => import('./anim-player').then(({ setupAnimPlayer }) => setupAnimPlayer));
 
-// Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
-defineLazy('parallax', () => import('./parallax').then(({ watchParallax }) => (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2))));
+// Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js). Where the CSS class moves it
+// (animation-timeline: view(), styles/base/animations.css), the script does nothing, so the box never moves twice.
+defineLazy('parallax', () => (CSS.supports('animation-timeline', 'view()')
+  ? Promise.resolve(() => undefined)
+  : import('./parallax').then(({ watchParallax }) => (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)))));
+
+// Compare: the range input moves the divide (--pos on the root), without React (core/compare.js).
+defineLazy('compare', () => import('./compare').then(({ compare }) => compare));
 
 // Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
 defineLazy('gauge', () => import('./gauge').then(({ setupGauge }) => setupGauge));

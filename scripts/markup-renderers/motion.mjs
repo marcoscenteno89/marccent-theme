@@ -64,6 +64,6 @@ export const renderers = {
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',
   // Trace (the React Trace, removed by #1213): the outline drawn over its parent, for the stroke hover effects.
   trace: () => '<svg data-component="trace" class="trace" aria-hidden="true"><rect pathLength="100"></rect></svg>',
-  // Parallax (components/effects.js): its content, lagging the scroll by its speed (a data attribute).
-  parallax: (f) => `<div data-component="parallax" data-speed="${f.speed}" class="parallax">${f.content}</div>`,
+  // Parallax: its content, lagging the scroll by its speed (the --speed property the .parallax class reads, and the data attribute).
+  parallax: (f) => `<div data-component="parallax" data-speed="${f.speed}" style="--speed: ${f.speed}" class="parallax">${f.content}</div>`,
 };

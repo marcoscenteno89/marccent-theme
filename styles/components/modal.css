@@ -27,14 +27,9 @@
   margin-inline: 0 auto;
   border-radius: 0 var(--radius-card) var(--radius-card) 0;
 }
-/* Ticket (variant="ticket", after the old client's PopUp): a band in the theme gradient with the title, then a
-   .notch-bottom and a .notch-top (utilities.css) whose cut corners make a half-circle notch on each side, then the
-   body. The dialog itself is clear (the notches show the backdrop) and its drop-shadow follows the whole outline. */
-.modal.ticket {
-  --notch: 2rem;
+/* Ticket (variant="ticket", the ticket variant in styles/variants.css): the dialog takes .variant-ticket, so its
+   notches and stub are the variant's. The look here is only its width. The title band and body are the markup's. */
+.modal.variant-ticket {
   width: min(var(--modal-ticket-width), 100% - var(--space-lg));
-  overflow: hidden;
-  background: transparent;
-  filter: drop-shadow(0 0 .6rem rgb(0 0 0 / .6));
 }
 }

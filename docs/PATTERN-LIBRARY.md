@@ -345,7 +345,7 @@ theme's `styles/` and `core/` with an empty `components/` folder. Fixing the che
 | Bento grid | `bento.html` | none | ok (12 classes) | styles/ | none found |
 | Call bar | `call-bar.html` | button x2, icon x2 | ok (16 classes, 4 components) | core/components.js | none found |
 | Call to action | `call-to-action.html` | button | ok (13 classes, 1 component) | core/components.js | none found |
-| Collage | **no file** | (PATTERNS.md: Grid dense, Cards, size classes) | not run | styles/ (Grid, Card classes) | decision D1 |
+| Collage | **no file** | (PATTERNS.md: Grid dense, Cards, size classes) | not run | styles/ (Grid, Card classes) | decided 2026-12-24: write the file (issue #24 in marccent-patterns; task 140, blocked by marccent-patterns PR #21) |
 | Footer | `footer.html` | menu x3 | ok (22 classes, 3 components) | core/components.js | none found |
 | Floating header | `header-floating.html` | none | ok (17 classes) | styles/ | none found |
 | Header | `header.html` | menu, mini-theme-editor, toggle-button | ok (23 classes, 3 components) | core/theme-editor.js, core/expand.js | none found |
@@ -379,7 +379,8 @@ been run in this update; the rest are listed, not run.
 5. Login steps only (WordPress admin) go to Claude in Chrome; no-login pages go to Playwright (`docs/WORKING.md`, 2026-12-11 rule).
 
 **Decisions for Marcos, added 2026-12-24.** Each becomes a decision card in the thread.
-- **D1. Collage.** PATTERNS.md lists Collage, but there is no `patterns/collage.html`. Options: (a) write the file from Grid and Card classes
+- **D1. Collage. Decided 2026-12-24 by Marcos: option (a), write the file.** Issue #24 in marccent-patterns; task 140
+  (`docs/tasks/marccent-patterns/140-collage-pattern.md`); blocked by marccent-patterns PR #21. The text below is the question as it was asked. Options: (a) write the file from Grid and Card classes
   (recommended: the parts are listed in PATTERNS.md, and the file is the last one the list promised); (b) remove Collage from the list
   (needs the removal process in AGENTS.md). **Give to: Marcos.**
 - **D2. Canvas name.** The canvas spec's name clashes with the existing Canvas visual (task 019). The name is an open card in the
