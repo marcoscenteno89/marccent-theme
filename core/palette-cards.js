@@ -45,6 +45,66 @@ const carousel = (slides) => '<div data-component="carousel" class="grid cols-1 
 // Each element gets its own dialog id, so two palette cards on a page don't share one.
 let dialogs = 0;
 
+// The Add palette button, which opens the dialog (by its id).
+const addPaletteButton = (dialogId) => '<button type="button" data-component="button" data-name="add" class="bg border round shadow col-center gap-sm h-100 w-100 hover-holographic"'
+  + ` data-opens="${dialogId}">${icon('circle-plus')}<span class="fs-sm">Add palette</span></button>`;
+
+// The dialog for a new palette: its two colors start at the palette in use (black when there is none).
+const addPaletteDialog = (dialogId, current) => `<dialog data-component="modal" id="${dialogId}" class="bg border round shadow pad">`
+  + '<div class="row gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
+  + '<button type="button" data-close class="btn-plain" aria-label="Close">' + buttonIcon('xmark') + '</button></div>'
+  + '<form data-palette-form class="grid cols-1 gap-sm">'
+  + '<label class="grid cols-1 gap-xs">Primary color<input type="color" name="primary" required value="' + esc(current?.primary.hex ?? '#000000') + '"></label>'
+  + '<label class="grid cols-1 gap-xs">Secondary color<input type="color" name="secondary" required value="' + esc(current?.secondary.hex ?? '#000000') + '"></label>'
+  + '<p class="fs-sm opacity-75">Pick the same color twice for a single-color theme.</p>'
+  + `<button type="submit" class="btn" data-component="button">${icon('circle-plus', 'btn-icon')}<span class="btn-text">Create Theme</span></button>`
+  + '</form></dialog>';
+
+// The whole component's markup into the element: the heading (the palette in use), the carousel, then the dialog.
+const renderPalettes = (root, view, dialogId) => {
+  const { theme } = view;
+  const current = theme.getPalette(theme.value('palette'));
+  const cards = theme.palettes.map((p) => paletteCard(p, p.id === current?.id));
+  root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
+    + `<h3 class="h6 text-uppercase">Palette: ${esc(current?.id ?? '')}</h3>`
+    + carousel([ addPaletteButton(dialogId), ...cards ])
+    + '</div>' + addPaletteDialog(dialogId, current);
+};
+
+// A use toggle: its palette becomes the scope's. The toggle has already flipped itself, so an off press re-renders
+// to put the pressed state back.
+const toggleFromCard = (event, view, render) => {
+  const button = event.target.closest('[data-palette]');
+  if (!button) return;
+  if (event.detail) view.update({ palette: button.dataset.palette });
+  else render();
+};
+
+// Delete: the palette in use is kept (with a message); any other is removed (with a message).
+const deleteFromCard = (event, view) => {
+  const button = event.target.closest('[data-name="delete"]');
+  if (!button) return;
+  event.stopPropagation();
+  const id = button.dataset.palette;
+  const current = view.theme.getPalette(view.theme.value('palette'));
+  if (!canDelete(id, current?.id)) {
+    view.notify("The palette in use can't be deleted", 'danger');
+    return;
+  }
+  view.theme.remove(id);
+  view.notify('Palette deleted', 'success');
+};
+
+// Add palette: the form's colors make a new palette, which is put in use. The dialog closes first.
+const addFromDialog = (event, root, view, dialogId) => {
+  const form = event.target.closest('[data-palette-form]');
+  if (!form) return;
+  event.preventDefault();
+  root.querySelector(`#${dialogId}`)?.close();
+  view.theme.add({ primary: form.primary.value, secondary: form.secondary.value });
+  view.notify('Palette created', 'success');
+};
+
 const setupPaletteCards = (root) => {
   const scope = root.dataset.scope || 'site';
   const dialogId = `palette-add-${++dialogs}`;
@@ -52,62 +112,13 @@ const setupPaletteCards = (root) => {
   let gone = false;
   let unsubscribe = () => {};
 
-  // The whole component, from the theme as this scope sees it.
   const render = () => {
     if (!view || gone) return;
-    const { theme } = view;
-    const current = theme.getPalette(theme.value('palette'));
-    const add = '<button type="button" data-component="button" data-name="add" class="bg border round shadow col-center gap-sm h-100 w-100 hover-holographic"'
-      + ` data-opens="${dialogId}">${icon('circle-plus')}<span class="fs-sm">Add palette</span></button>`;
-    const cards = theme.palettes.map((p) => paletteCard(p, p.id === current?.id));
-    const dialog = `<dialog data-component="modal" id="${dialogId}" class="bg border round shadow pad">`
-      + '<div class="row gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
-      + '<button type="button" data-close class="btn-plain" aria-label="Close">' + buttonIcon('xmark') + '</button></div>'
-      + '<form data-palette-form class="grid cols-1 gap-sm">'
-      + '<label class="grid cols-1 gap-xs">Primary color<input type="color" name="primary" required value="' + esc(current?.primary.hex ?? '#000000') + '"></label>'
-      + '<label class="grid cols-1 gap-xs">Secondary color<input type="color" name="secondary" required value="' + esc(current?.secondary.hex ?? '#000000') + '"></label>'
-      + '<p class="fs-sm opacity-75">Pick the same color twice for a single-color theme.</p>'
-      + `<button type="submit" class="btn" data-component="button">${icon('circle-plus', 'btn-icon')}<span class="btn-text">Create Theme</span></button>`
-      + '</form></dialog>';
-    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
-      + `<h3 class="h6 text-uppercase">Palette: ${esc(current?.id ?? '')}</h3>`
-      + carousel([ add, ...cards ])
-      + '</div>' + dialog;
+    renderPalettes(root, view, dialogId);
   };
-
-  // A use toggle: its palette becomes the scope's. The toggle has already flipped itself, so an off press re-renders
-  // to put the pressed state back.
-  const onToggle = (event) => {
-    const button = event.target.closest('[data-palette]');
-    if (!button) return;
-    if (event.detail) view.update({ palette: button.dataset.palette });
-    else render();
-  };
-
-  // Delete: the palette in use is kept (with a message); any other is removed (with a message).
-  const onClick = (event) => {
-    const button = event.target.closest('[data-name="delete"]');
-    if (!button) return;
-    event.stopPropagation();
-    const id = button.dataset.palette;
-    const current = view.theme.getPalette(view.theme.value('palette'));
-    if (!canDelete(id, current?.id)) {
-      view.notify("The palette in use can't be deleted", 'danger');
-      return;
-    }
-    view.theme.remove(id);
-    view.notify('Palette deleted', 'success');
-  };
-
-  // Add palette: the form's colors make a new palette, which is put in use. The dialog closes first.
-  const onSubmit = (event) => {
-    const form = event.target.closest('[data-palette-form]');
-    if (!form) return;
-    event.preventDefault();
-    root.querySelector(`#${dialogId}`)?.close();
-    view.theme.add({ primary: form.primary.value, secondary: form.secondary.value });
-    view.notify('Palette created', 'success');
-  };
+  const onToggle = (event) => toggleFromCard(event, view, render);
+  const onClick = (event) => deleteFromCard(event, view);
+  const onSubmit = (event) => addFromDialog(event, root, view, dialogId);
 
   root.addEventListener('marccent:toggle', onToggle);
   root.addEventListener('click', onClick);
