@@ -199,7 +199,7 @@ export function calendar(el, options = {}) {
         const list = byDay[day.format(KEY)] ?? [];
         const label = `${day.format('D MMMM YYYY, dddd')}${list.length ? `, ${list.length} event${list.length > 1 ? 's' : ''}` : ''}`;
         const button = make('button', null, { type: 'button', 'data-date': day.format(KEY), role: 'gridcell' });
-        button.append(make('span', null, {}, String(day.date())));
+        button.append(make('time', null, { datetime: day.format(KEY) }, String(day.date())));
         const dots = make('span', 'calendar-dots', { 'aria-hidden': 'true' });
         for (const ev of list.slice(0, 3)) {
           dots.append(make('i', cx('calendar-dot', ev.color ?? 'bg-secondary')));
