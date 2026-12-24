@@ -1,55 +1,56 @@
-# Task 236: Add grid-left, grid-right, grid-top, grid-bottom and grid-center; replace .content-start and .cols-end
+# Task 236: Add grid-left, grid-right, grid-top, grid-bottom and grid-center; replace .content-start, .cols-end, .content-center and .cols-center
 Status: open
 Repo: marccent-theme
 Issue: marccent-theme#1376
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none
-Needs Marcos: Two old classes overlap `grid-center` and are NOT replaced by this task: `.content-center` (align-content: center) and `.cols-center` (justify-content: center). Pick A (keep them, recommended) or B (replace them with grid-center, which also centers the other axis) on the decision card. This task does not depend on the answer.
-Decision: Marcos, 2026-12-24 (typed in the thread): "lets do A, however we might need to get rid of the other ones and do a search and replace". Process now, per the thread. Task 234 (.place-center) and 235 (.inline-row) are approved by Marcos 2026-12-24 (typed): "okay i approve .place-center and .inline-row for now".
+Needs Marcos: none
+Decision: Marcos, 2026-12-24: "lets do A, however we might need to get rid of the other ones and do a search and replace" (typed in the thread). Then Marcos tapped option B on the decision card "Replace .content-center and .cols-center with grid-center?" (card cmsg_01FEu4pTNugpkPiLbJBAPAbsVy46VJCGzHMmGix9TGkodb, 2026-12-24 04:24 UTC): replace both with grid-center, including the rendering change, which this task checks. Task 234 (.place-center) and 235 (.inline-row) are approved by Marcos 2026-12-24 (typed): "okay i approve .place-center and .inline-row for now".
 MDN page checked: https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content , https://developer.mozilla.org/en-US/docs/Web/CSS/align-content , https://developer.mozilla.org/en-US/docs/Web/CSS/place-content
 
 ## Goal
 
 1. Add five generic classes for grid containers: `grid-left`, `grid-right`, `grid-top`, `grid-bottom`, `grid-center`.
-2. Replace the two old classes that the new ones make redundant, and only those: `.content-start` becomes `grid-top`, and `.cols-end` becomes `grid-right`. Remove the two old rules.
-3. Leave every other old class as it is (see "Stays"). Nothing renders differently, except that the removed names no longer exist.
+2. Replace the four old classes that overlap them, and remove their rules: `.content-start` becomes `grid-top`, `.cols-end` becomes `grid-right`, `.content-center` becomes `grid-center`, `.cols-center` becomes `grid-center`.
+3. Leave every other old class as it is (see "Stays").
 
-## What each new class does (read this before editing)
+The two replacements of `.content-center` and `.cols-center` are NOT render-neutral. `grid-center` centers both axes; `.content-center` centers only vertically and `.cols-center` only horizontally. A grid taller or wider than its tracks will move its tracks on the other axis too. That is the change Marcos chose. The checks below find every place it shows, and a difference must be reported, not fixed around.
 
-Each class sets one property on a grid container. These are MDN facts:
+## What each new class does
+
+Each class sets one property on a grid container (MDN):
 
 | Class | Declaration | Axis | Meaning |
 |---|---|---|---|
-| `grid-left` | `justify-content: start;` | horizontal (inline) | the column tracks sit at the start (left in LTR) |
-| `grid-right` | `justify-content: end;` | horizontal (inline) | the column tracks sit at the end (right in LTR) |
-| `grid-top` | `align-content: start;` | vertical (block) | the row tracks sit at the top |
-| `grid-bottom` | `align-content: end;` | vertical (block) | the row tracks sit at the bottom |
-| `grid-center` | `place-content: center;` | both | the track block sits in the middle of the box, on both axes |
+| `grid-left` | `justify-content: start;` | horizontal | the column tracks sit at the start (left in LTR) |
+| `grid-right` | `justify-content: end;` | horizontal | the column tracks sit at the end (right in LTR) |
+| `grid-top` | `align-content: start;` | vertical | the row tracks sit at the top |
+| `grid-bottom` | `align-content: end;` | vertical | the row tracks sit at the bottom |
+| `grid-center` | `place-content: center;` | both | the track block sits in the middle of the box |
 
-`place-content: center` is the shorthand for `align-content: center` plus `justify-content: center` (MDN). So `grid-center` centers on BOTH axes. It is NOT the same as:
-- `.center` (styles/layout.css:130): sets `display: grid; place-items: center; grid-auto-flow: column;`. `place-items` centers each CHILD inside its own cell. `.center` is an element class, and `grid-center` is a container class. Different property.
-- `.place-center` (task 234): `place-items: center`. Child centering, like `.center`. Different property.
-- `.content-center` (layout.css:110): `align-content: center` only (vertical).
-- `.cols-center` (layout.css:20): `justify-content: center` only (horizontal).
+`place-content: center` is the shorthand for `align-content: center` plus `justify-content: center`.
 
-Important: `justify-content` and `align-content` only show when the tracks do NOT fill the grid box. A plain `.grid` uses `repeat(auto-fill, minmax(…, 1fr))`, so its columns fill the width and `grid-left` / `grid-right` show nothing there. They show on `.auto-cols` (max-content columns) and on a grid taller/wider than its tracks. The verification step below uses such a container.
+`grid-center` is NOT:
+- `.center` (styles/layout.css:130): `display: grid; place-items: center; grid-auto-flow: column;`. `place-items` centers each child inside its own cell. Element class, different property.
+- `.place-center` (task 234): `place-items: center`. Child centering. Different property. Not replaced.
+- `.col-center` (layout.css:131): stacks children and centers them. Element class. Stays.
 
-## Verified before writing (master eba71bb)
+`justify-content` and `align-content` only show when the tracks do not fill the grid box. A plain `.grid` uses `repeat(auto-fill, minmax(…, 1fr))`, so its columns fill the width. The new classes show on `.auto-cols` and `.row-wrap`-style grids (content-sized tracks) and on any grid taller or wider than its tracks.
 
-- `.content-start` is at styles/layout.css:109: `.content-start { align-content: start; }`.
-- `.cols-end` is at styles/layout.css:21: `.cols-end { justify-content: end; } /* the tracks packed at the end: a footer's buttons */`.
-- `.content-center` (layout.css:110), `.cols-center` (layout.css:20) and `.cols-between` (layout.css:22) are NOT changed in this task.
-- No existing selector in `styles/` is named `grid-left`, `grid-right`, `grid-top`, `grid-bottom` or `grid-center` (`grep -rn "grid-\(left\|right\|top\|bottom\|center\)" styles` prints nothing).
+## Verified before writing (master 9e6000d)
+
+- `.content-start` (styles/layout.css:109), `.content-center` (layout.css:110), `.cols-center` (layout.css:20), `.cols-end` (layout.css:21), `.cols-between` (layout.css:22). Comment at layout.css:28-29 says "centered with .cols-center" (update to grid-center).
+- No selector named `grid-left`, `grid-right`, `grid-top`, `grid-bottom` or `grid-center` exists in `styles/`.
 - `.scroll-x` (styles/utilities.css:114) sets `justify-content: safe center;`. It is a scroll rule, not a placement class. It stays.
 
-## Files and edits
+## Files and edits (marccent-theme only)
 
-1. `styles/layout.css`, inside `@layer layout`, directly after line 110 (`.content-center`), add:
+1. `styles/layout.css`, inside `@layer layout`, after `.content-center`'s line (110), add these lines (the position of the old `.content-start` line is replaced by `.grid-top`, see step 2):
 
 ```
 /* Grid placement: where the grid's tracks sit inside the grid's box. Set on a grid container. They show only when the
-   tracks do not fill the box (an .auto-cols grid, or a grid taller or wider than its tracks). */
+   tracks do not fill the box (an .auto-cols or .row-wrap grid, or a grid taller or wider than its tracks). */
 .grid-left { justify-content: start; }
 .grid-right { justify-content: end; }
 .grid-top { align-content: start; }
@@ -57,71 +58,70 @@ Important: `justify-content` and `align-content` only show when the tracks do NO
 .grid-center { place-content: center; }
 ```
 
-2. `styles/layout.css`: delete line 109 (`.content-start { align-content: start; }`) and line 21 (`.cols-end { justify-content: end; } ...`). Keep the comment on line 21 only if you move it into the `.grid-right` comment; otherwise delete it with the rule. Do not change lines 20 and 22.
+2. `styles/layout.css`: delete these rules: `.content-start` (line 109), `.content-center` (line 110), `.cols-center` (line 20), `.cols-end` (line 21, with its comment). Keep `.cols-between` (line 22). In the comment at lines 28-29 replace `centered with .cols-center` with `centered with grid-center`.
 
-3. Replace the class name `content-start` with `grid-top` in these files. Each use must be on a grid container (`display: grid` from `.grid`, `.cols-*`, `.auto-cols`, `.stack` etc.). Check each one with `grep -n "content-start" <file>` and read the line:
+3. Replace `content-start` with `grid-top` (each use must be on a grid; read each line first):
    - `scripts/markup-renderers/layout.mjs:112`: `cx('grid cols-1 content-start', gap)`
-   - `scripts/markup-renderers/motion.mjs:49`: `class="bg border round pad grid cols-1 content-start gap-sm text-center justify-center"` (keep `justify-center`, see "Stays")
-   - `scripts/cases.mjs:71` and `scripts/cases.mjs:75`: `class="grid cols-1 gap-sm content-start"` (two places)
-   - `scripts/markup-renderers/overlays.mjs:116`: `class="pad grid cols-1 content-start overflow-auto"`
-   - `scripts/markup-renderers/overlays.mjs:127`: `className: 'menu-vertical content-start'` (this goes into a grid via `layout: 'cols-1'`; confirm the element is `display: grid`, and if it is not, stop and report)
-   - `core/palette-cards.js:72`: `'<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'`
-   - `core/design-cards.js:49`: the same string
-   - `docs/site-template/content-rules.md:92`: `gap: 'gap-sm content-start'` in the example, and the comment on line 91 (`content-start: the buttons keep...`) changes to `grid-top:`
-   - `README.md`: no use of `content-start` (confirmed) — do not edit.
+   - `scripts/markup-renderers/motion.mjs:49`: `grid cols-1 content-start gap-sm text-center justify-center` (keep `justify-center`)
+   - `scripts/cases.mjs:71` and `:75`: `grid cols-1 gap-sm content-start` (two places)
+   - `scripts/markup-renderers/overlays.mjs:116`: `pad grid cols-1 content-start overflow-auto`
+   - `scripts/markup-renderers/overlays.mjs:127`: `className: 'menu-vertical content-start'` (confirm the element is `display: grid`; if not, stop and report)
+   - `core/palette-cards.js:72` and `core/design-cards.js:49`: `grid cols-1 gap-sm content-start h-100`
+   - `docs/site-template/content-rules.md:91-92`: `gap: 'gap-sm content-start'` becomes `gap: 'gap-sm grid-top'`; the comment's `content-start:` becomes `grid-top:`
 
-4. Replace `cols-end` with `grid-right` in these files:
-   - `scripts/markup-renderers/overlays.mjs:104`: `class="grid auto-cols cols-end items-center gap-sm pad"` becomes `class="grid auto-cols grid-right items-center gap-sm pad"`
-   - `README.md:243`: in the list of layout classes, `` `.cols-end` `` becomes `` `.grid-right` ``.
-   - `docs/PATTERNS.md`: no use of `cols-end` (confirmed) — do not edit.
+4. Replace `cols-end` with `grid-right`:
+   - `scripts/markup-renderers/overlays.mjs:104`: `grid auto-cols cols-end items-center gap-sm pad` becomes `grid auto-cols grid-right items-center gap-sm pad`
+   - `README.md:243`: `` `.cols-end` `` becomes `` `.grid-right` ``
 
-5. `README.md:243` also lists `.content-center`. Keep it (this task does not change `.content-center`).
+5. Replace `content-center` with `grid-center`:
+   - `scripts/markup-renderers/forms.mjs:111`: `grid cols-1 gap-sm justify-center text-center content-center ${extra}` becomes `... text-center grid-center ${extra}` (keep `justify-center`)
+   - `scripts/markup-renderers/forms.mjs:113`: `grid cols-1 gap-sm span-2 row-span-2 content-center` becomes `... row-span-2 grid-center`
+   - `README.md:243`: `` `.content-center` `` becomes `` `.grid-center` ``
 
-6. Add to the README layout list (the same bullet as `.cols-between`, README.md:242-243), one line: `` `.grid-left`, `.grid-right`, `.grid-top`, `.grid-bottom`, `.grid-center` (where the grid's tracks sit in its box: horizontally, vertically, or both) ``.
+6. Replace `cols-center` with `grid-center`:
+   - `scripts/markup-renderers/layout.mjs:102`: `cols-center justify-center text-center` becomes `grid-center justify-center text-center` (keep `justify-center`)
+   - `scripts/markup-renderers/overlays.mjs:100`: `grid auto-cols cols-center gap-sm` becomes `grid auto-cols grid-center gap-sm`
 
-7. Run `npm run markup`. It regenerates `markup/reference.json`. Expected: only the lines that now carry `grid-top` or `grid-right`.
+7. `README.md`: the layout bullet (around line 242-243) lists `.cols-between` and the new classes. Make one list: `.grid-left`, `.grid-right`, `.grid-top`, `.grid-bottom`, `.grid-center` (where the grid's tracks sit in its box), and keep `.cols-between`. Remove `.cols-end` and `.content-center` from it.
 
-## Stays (do not change, and say so in the PR body)
+8. Run `npm run markup`. It regenerates `markup/reference.json`, which has `cols-center` at lines 247, 355 and 372 (and `content-center` in none). Expected: only these lines change.
 
-- `.content-center` (layout.css:110): used by `scripts/markup-renderers/forms.mjs:111` and `:113` and `README.md:243`. Stays until Marcos answers the decision card (see "Needs Marcos").
-- `.cols-center` (layout.css:20): used by `scripts/markup-renderers/layout.mjs:102`, `scripts/markup-renderers/overlays.mjs:100`, `markup/reference.json:247`. Stays until Marcos answers.
-- `.cols-between` (layout.css:22): used by `docs/PATTERNS.md:64`. No new class replaces it. Stays.
-- `.center` (layout.css:130) and `.col-center` (layout.css:131): element classes. Stay.
-- `.justify-center` (layout.css:116), `.justify-start`, `.justify-end`, `.items-center` (layout.css:112), `.items-*`: item alignment (`justify-items`, `align-items`), not track placement. Stay. Used on grids in `layout.mjs:87,102,113`, `motion.mjs:49`, `forms.mjs:111`, `overlays.mjs:104`, `README.md`, `docs/PATTERNS.md:103`.
-- `.place-center` (task 234) and `.inline-row` (task 235): approved, separate tasks, untouched by this task. `grid-center` does NOT replace `.place-center`: different property (place-content vs place-items).
-- `.scroll-x` (utilities.css:114): scroll rule. Stays.
-- Component rules that set `justify-content` or `align-content` on their own elements (`styles/components/button.css:14,48`, `menu.css:8,24,25,34,35,187`, `marquee.css:19,30`, `clock.css:43`, `form.css:33`). They are component internals, not classes, and stay.
-- `docs/tasks/**` and `docs/tasks/marccent-theme/009-findings.txt`, `201-remove-duplicate-utility-rules.md`, `231-calendar-day-generics.md`: historical records. Do not edit.
-- `CHANGELOG.md`: history. Do not edit.
+## Stays (do not change; say so in the PR body)
+
+- `.cols-between` (layout.css:22): no new class replaces it. Used in `docs/PATTERNS.md:64`.
+- `.center` (layout.css:130), `.col-center` (layout.css:131): element classes.
+- `.justify-center` (layout.css:116), `.justify-start`, `.justify-end`, `.items-*` (layout.css:111-115): item alignment, not track placement. Used on grids in `layout.mjs:87,113`, `motion.mjs:49`, `forms.mjs:111`, and others.
+- `.place-center` (task 234) and `.inline-row` (task 235): approved, separate tasks. `grid-center` does not replace `.place-center`.
+- `.scroll-x` (utilities.css:114): scroll rule.
+- Component rules that set `justify-content` or `align-content` on their own elements (`styles/components/button.css:14,48`, `menu.css:8,24,25,34,35,187`, `marquee.css:19,30`, `clock.css:43`, `form.css:33`). Component internals, stay.
+- `docs/tasks/**` (history, including 009, 201, 231 and this task's own history), `CHANGELOG.md`: do not edit.
 
 ## Downstream (not in this PR; Hub files them after the theme release)
 
-The old classes are used in the other repos. Those repos keep pinning the old theme until each one is moved (rule 5, docs/AGENTS.md), so this PR does not touch them. Found by `gh api -X GET search/code` on 2026-12-24, default branches; each hit must be read before a task is written:
-- `content-start`: marccent-blocks (`src/blocks/stat-card/index.js`, `src/blocks/card/deprecated.js`, `src/blocks/card/index.js`, `inc/markup.php`, `tools/fixtures/0.3.1.json`); marccent-content (`blocks/loop/render.php`); marccent-patterns (`patterns/bento.html`, `patterns/footer.html`, `patterns/pricing.html`, `patterns/stat-card.html`); django-marccent (`marccent/templatetags/marccent.py`, `tests/markup-reference.json`); marccent-company (`docs/site-template/content-rules.md` etc.).
-- `cols-end`: marccent-blocks (`inc/markup.php`); django-marccent (`tests/markup-reference.json`).
-- Stays downstream for now: `cols-center` (blocks: `src/blocks/grid/*`, `src/blocks/menu/index.js`, `inc/markup.php`; patterns `hero.html`; django), and `content-center` (patterns `hero.html`).
+Other repos use the old names. They keep pinning the old theme until each is moved (rule 5, docs/AGENTS.md), so this PR does not touch them. Found by `gh api -X GET search/code` on 2026-12-24, default branches; read each hit before writing its task:
+- `content-start` / `cols-end` (task 236 as first written): marccent-blocks (`src/blocks/stat-card/index.js`, `src/blocks/card/deprecated.js`, `src/blocks/card/index.js`, `inc/markup.php`, `tools/fixtures/0.3.1.json`, and `inc/markup.php` for cols-end); marccent-content (`blocks/loop/render.php`); marccent-patterns (`patterns/bento.html`, `patterns/footer.html`, `patterns/pricing.html`, `patterns/stat-card.html`); django-marccent (`marccent/templatetags/marccent.py`, `tests/markup-reference.json`); marccent-company (`docs/site-template/content-rules.md`).
+- `cols-center`: marccent-blocks (`src/blocks/grid/deprecated.js`, `src/blocks/grid/index.js`, `src/blocks/menu/index.js`, `inc/markup.php`); marccent-patterns (`patterns/hero.html`); django-marccent (`marccent/templatetags/marccent.py`, `tests/markup-reference.json`).
+- `content-center`: marccent-patterns (`patterns/hero.html`).
 
 ## Checks (run in this order; paste each command and its last 20 lines of output in the PR body)
 
-1. `git grep -n "content-start\|cols-end" -- styles scripts core docs README.md markup` — expected: no output except `docs/tasks/**` and `CHANGELOG.md` (history, not edited). Paste the output.
-2. `git grep -n "grid-left\|grid-right\|grid-top\|grid-bottom\|grid-center" -- styles scripts core README.md` — expected: the five rules in `styles/layout.css`, the markup edits in steps 3-4, and the README line.
-3. `git grep -n "justify-content\|align-content\|place-content" -- styles/components` — paste it. For each rule printed, check whether the element can also carry `grid-left`, `grid-right`, `grid-top`, `grid-bottom` or `grid-center` (the element is a grid container and has one of those classes). If one can, the component rule wins (styles/layers.css: component rules beat layout rules for the same property), so stop and report it.
-4. `npm run markup` then `git diff --stat markup/reference.json`.
-5. `npm test`. Expected: exit 0. If a test fails, re-run only that test after each fix and say so.
-6. `npm run cases`, then in a browser (Playwright, Chromium from `/opt/pw-browsers/chromium` or the installed one, no login) load the cases page and run this script. It must print `true` for each row:
-   - Make a test container: `<div class="grid auto-cols grid-right" style="width:800px;height:200px">` with two `<span>` children, inside `document.body`. Its computed `justify-content` is `end`. Repeat with `grid-left` (`start`), `grid-center` (`center` on both `justify-content` and `align-content`), `grid-top` (`align-content: start`) and `grid-bottom` (`align-content: end`), each with a 200px-high container. Report each computed value.
-   - For `.content-start` and `.cols-end`, confirm they no longer exist: `[...document.styleSheets]` has no rule whose selectorText is `.content-start` or `.cols-end`.
-7. Screenshot check: on the cases page, at 375, 768 and 1280 px, light and dark, the cases that use `.content-start` (the card, menu-vertical, palette and design cards) must look the same as before (before and after screenshots at deviceScaleFactor 2 in the PR body). Pixel-equal is required.
+1. Before any edit: `git grep -n "content-start\|cols-end\|content-center\|cols-center" -- styles scripts core docs README.md markup > /tmp/before.txt; wc -l /tmp/before.txt`. Paste the count.
+2. `git grep -n "content-start\|cols-end\|content-center\|cols-center" -- styles scripts core README.md markup` after the edits. Expected: no output (docs/tasks and CHANGELOG are excluded and not edited). Paste it.
+3. `git grep -n "grid-left\|grid-right\|grid-top\|grid-bottom\|grid-center" -- styles scripts core README.md`. Expected: the rules in layout.css, the markup edits in steps 3-6, and the README line.
+4. `git grep -n "justify-content\|align-content\|place-content" -- styles/components`. For each rule, check whether its element can carry a grid-* class. If yes, a component rule wins (styles/layers.css), so stop and report it.
+5. `npm run markup`, then `git diff --stat markup/reference.json`. Expected: only lines that carried `cols-center`, `content-start`, `cols-end` or `content-center` change.
+6. `npm test`. Expected: exit 0. If a test fails, re-run only that test after each fix and say so.
+7. Layout check (required, this is the rendering change Marcos chose). Run `npm run cases`. Playwright, Chromium, no login. Before any edit, make screenshots of the cases page at 375, 768 and 1280 px, light and dark, at deviceScaleFactor 2, and keep them. Then after the edits, make the same screenshots. Compare pixel by pixel. Every case that uses `forms.mjs:111`, `forms.mjs:113`, `layout.mjs:102` or `overlays.mjs:100` (the theme editor cards, the row-wrap with `cols-center`, the auto-cols modal footer) must match. Any difference: STOP, do not fix it around, and report the case name, the size, and the diff image. The change to grid-center moves tracks on the other axis, and that is what Marcos has to see.
+8. Computed-style check on the cases page: for one `.grid-left`, `.grid-right`, `.grid-top`, `.grid-bottom` and `.grid-center` test container (an `.auto-cols` grid of 800x200px with two spans), print `getComputedStyle` `justify-content` and `align-content`. Expected: `start`, `end`, `start`/`start`, `end`, `center`/`center`. Paste the output.
 
 ## Done when
 
-- Steps 1-7 pass, and the PR body contains each command and its output, and the before/after screenshots.
-- The PR body lists, for each file, the old name and the new name.
-- The PR body lists the "Stays" items with the reason, and each downstream hit as a line in "Downstream".
+- Steps 1-8 pass (step 7 with no differences), and the PR body contains each command, its output, the before and after screenshot list, and one line per file changed.
+- The PR body lists the "Stays" items with a reason, and the downstream hits as a list under "Downstream".
 - The PR body says "Refs #1376" (not "Closes"). The issue closes after the downstream tasks are filed and the removal scan is clean.
 
 ## Notes
 
-- Why `grid-center` is both axes: Marcos's words "and center" were read as the centering counterpart to left, right, top and bottom. The one-axis centers already exist (`.cols-center`, `.content-center`), which is why they are on the decision card.
-- If Marcos answers option B on the card, a second task replaces `.content-center` and `.cols-center` with `grid-center`. That is NOT render-neutral: `grid-center` also centers the other axis. Code does not start that second task without a new task file.
-- Name risk: `.place-center` (place-items) and `grid-center` (place-content) differ only by prefix. The PR body must say so in one line.
+- Decision: Marcos tapped B on the card (replace both with grid-center). The render change is the reason for step 7; it is not a reason to skip the replacement.
+- Name risk: `.place-center` (place-items) and `grid-center` (place-content) differ only by prefix. Say so in one line in the PR body.
+- The earlier draft of this task (docs PR #1377, merged) said option A (keep both). This file replaces that answer.
