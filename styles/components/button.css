@@ -105,6 +105,8 @@
    The icon square is tinted with the text color, so it works in light and dark mode. */
 .btn:hover,
 .btn[aria-pressed="true"] { background-color: var(--muted-bg); } /* pressed: a toggle that is on (Minesweeper flag mode) */
+/* A button in the text color of where it sits, a link too (a card's outlined button): its border in that color. */
+.btn-inherit { color: inherit; border-color: currentColor; }
 .btn-icon { background-color: color-mix(in srgb, currentColor 15%, transparent); }
 
 /* Disabled: faded, with a not-allowed cursor. A <button disabled> ignores clicks itself, so it still takes the
