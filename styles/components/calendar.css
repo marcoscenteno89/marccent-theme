@@ -6,6 +6,7 @@
 @layer components {
 .calendar { align-content: start; }
 .calendar-title {
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -20,7 +21,9 @@
   cursor: pointer;
 }
 .calendar-title:disabled { cursor: default; }
-.calendar-month { display: grid; grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr)); }
+/* TOUCH TARGETS (rule 16): a day is at least 44 by 44 CSS px, so a column is at least 44 px wide; on a phone the month
+   grid is centred and can run a few px past the card's padding rather than shrink its days. */
+.calendar-month { display: grid; grid-template-columns: repeat(var(--cols, 7), minmax(44px, 1fr)); justify-content: center; }
 .calendar-row { display: contents; }
 .calendar-head { display: grid; place-items: center; padding-block: var(--space-sm); font-weight: 700; opacity: .75; }
 .calendar-day, .calendar-cell {
@@ -34,7 +37,7 @@
   font: inherit;
   cursor: pointer;
 }
-.calendar-day { aspect-ratio: 1; padding: 0; }
+.calendar-day { aspect-ratio: 1; min-width: 44px; min-height: 44px; padding: 0; }
 .calendar-day[aria-selected="true"] { background: color-mix(in srgb, var(--primary) 22%, transparent); }
 .calendar-day[aria-current="date"], .calendar-cell[aria-current="date"] { border-color: var(--primary); color: var(--primary-ink); font-weight: 700; }
 :is(.calendar-day, .calendar-cell).is-end { background: var(--gradient); color: var(--gradient-text); }
