@@ -97,6 +97,44 @@ test.describe('reduced motion switched on while the page is up', () => {
   });
 });
 
+// Whole page (issue #1305, rule 15 in docs/PRODUCT-LINE.md section 4): with the setting on, nothing on the cases page keeps
+// moving. One second after load, every running CSS animation or transition must be finished, paused, or have an effect of
+// 0.01 ms or less (a paused animation counts as stopped, Marcos, 2026-12-24), and no element may have an animation-name other
+// than none with an infinite iteration count. Runs at phone, tablet and desktop (the Playwright projects).
+test.describe('reduced motion: the whole cases page', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('the cases page stops every animation and transition', async ({ page }, testInfo) => {
+    const noErrors = await guardErrors(page);
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1000);
+    const violations = await page.evaluate(() => {
+      const found = [];
+      for (const animation of document.getAnimations()) {
+        if (!(animation instanceof CSSAnimation || animation instanceof CSSTransition)) continue;
+        if (animation.playState === 'finished' || animation.playState === 'paused') continue;
+        const timing = animation.effect ? animation.effect.getComputedTiming() : null;
+        const duration = timing && typeof timing.duration === 'number' ? timing.duration : Infinity;
+        if (duration <= 0.01) continue;
+        const target = animation.effect && animation.effect.target;
+        const name = animation instanceof CSSAnimation ? animation.animationName : animation.transitionProperty;
+        found.push(`${animation.constructor.name} "${name}" is ${animation.playState} on ${target ? target.tagName.toLowerCase() : 'no element'} (duration ${duration}ms)`);
+      }
+      for (const element of document.querySelectorAll('*')) {
+        const style = getComputedStyle(element);
+        if (style.animationName !== 'none' && style.animationIterationCount === 'infinite') {
+          found.push(`infinite animation "${style.animationName}" on ${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}`);
+        }
+      }
+      return found;
+    });
+    await page.screenshot({ path: join(SHOTS, `reduced-motion-cases-${testInfo.project.name}.png`), fullPage: true });
+    expect(violations, `motion still running with reduced motion:\n${violations.join('\n')}`).toEqual([]);
+    noErrors();
+  });
+});
+
 // The same checks without the setting: the motion is still there, so the change is only for visitors who ask for it.
 test.describe('without the setting: the motion is kept', () => {
   test.use({ reducedMotion: 'no-preference' });
