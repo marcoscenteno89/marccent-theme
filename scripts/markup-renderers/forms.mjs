@@ -166,7 +166,7 @@ const swatchPager = '<div data-component="slider-pager" class="center gap-0 bg b
   + '<button data-component="button" data-name="next" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em" aria-label="Next slide"><i data-component="icon" class="fa-solid fa-arrow-right" aria-hidden="true" style="width:1.75em"></i></button></div>';
 
 const swatchesControl = () => '<div class="swiper w-100 theme-swatch-pad"><div class="swiper-wrapper">'
-  + PALETTES.map((p) => `<div class="swiper-slide theme-swatch-slide" style="width:auto">${swatch(p, p.id === IN_USE_PALETTE.id)}</div>`).join('')
+  + PALETTES.map((p) => `<div class="swiper-slide" style="width:auto">${swatch(p, p.id === IN_USE_PALETTE.id)}</div>`).join('')
   + `</div></div>${swatchPager}`;
 
 // A carousel with its pager (core/palette-cards.js and core/design-cards.js carousel): slides of the given width, then the pager.
