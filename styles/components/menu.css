@@ -14,6 +14,7 @@
   white-space: nowrap;
   cursor: pointer;
   min-width: 0; /* may shrink inside its grid cell */
+  min-height: 44px; /* a touch target (rule 16): a link or a dropdown's summary, padding counted */
 }
 
 /* A <button> as a menu item (it opens a dialog rather than a page): the browser's button look goes. */

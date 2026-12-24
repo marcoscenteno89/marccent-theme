@@ -1,8 +1,10 @@
 // The menu component: each of its cases at three widths, in light and dark (docs/TESTING.md, section 3a).
 import { test, expect } from '@playwright/test';
 import { checkComponent } from "./support/check-component.mjs";
+import { checkTouchTargets } from "./support/touch-targets.mjs";
 
 checkComponent("menu");
+checkTouchTargets("menu", [ "links and a dropdown", "a mega dropdown: two columns of icon, name and a line" ]);
 
 // APG Disclosure Navigation pattern: Enter on a dropdown's button opens it, and its links take focus.
 test('apg disclosure navigation: Enter opens a dropdown, its links take focus', async ({ page }) => {
