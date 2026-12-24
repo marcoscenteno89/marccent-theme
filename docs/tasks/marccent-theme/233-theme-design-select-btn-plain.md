@@ -1,15 +1,17 @@
 # Task 233: Give the theme design select the existing .btn-plain reset
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: marccent-theme#1366
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none
-Needs Marcos: Approve or reject using `.btn-plain` on a `<select>`. `.btn-plain` (styles/base/base.css:117) sets `padding: 0` and `text-align: inherit`. The select's own rule (styles/components/theme-editor.css:28) sets neither, so the select would lose the browser's own padding and take the inherited text alignment. Answer A: yes, accept the look change after a screenshot check. Answer B: no, keep the rule as it is and close this task.
-Decision: none
+Needs Marcos: none
+Decision: Marcos, 2026-12-24, typed: "yes add .btn-plain" (answer A). The screenshot check is in /mnt/project-files/audit/btn-plain-2026-12-24/: on master the select has the same computed padding, background, border and font with and without .btn-plain, so the look does not change.
 MDN page checked: not needed for this question (CSS reset only); Code will check the select's padding in MDN before the change if Marcos says yes.
 
 ## Goal
+
+Approved by Marcos (answer A). The screenshots show no look change on the select, so the class is added for consistency with the other generic resets, not to fix anything.
 
 The design select's own rule repeats five declarations of `.btn-plain`: `background: none`, `border: 0`, `color: inherit`, `font: inherit`, `cursor: pointer`. Replace the rule with the existing generic on the element, if Marcos approves. Nothing renders differently.
 
