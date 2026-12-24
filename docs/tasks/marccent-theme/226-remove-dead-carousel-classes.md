@@ -1,5 +1,5 @@
 # Task 226: Remove the dead .animation-caption class from carousel.css
-Status: open
+Status: done (2026-12-24, PR #1342 merged; .animation-caption gone from master)
 Repo: marccent-theme
 Issue: marccent-theme#1337
 Branch base: master
