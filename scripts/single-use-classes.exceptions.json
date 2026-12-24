@@ -1,0 +1,27 @@
+{
+  "_about": "Single-use classes that predate rule 19 (task 225). This list may only shrink: remove a line when its class is replaced by a generic class. A new single-use component class is a WARN, not an entry.",
+  "exempt": {
+    "btn-inherit": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "clock-hour": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "clock-marks": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "clock-minute": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "clock-pin": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "clock-second": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "code-tabs-indicator": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "compare-after": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "compare-before": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "compare-handle": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "compare-knob": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "compare-range": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "divider-bottom": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "divider-lg": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "divider-top": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "gauge-ring": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "gauge-unit": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "menu-fold": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "menu-fold-toggle": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "menu-mega": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "orbit-center": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line",
+    "radar-area": "component part used once; predates rule 19 (task 225). Replace with a generic class and remove this line"
+  }
+}
