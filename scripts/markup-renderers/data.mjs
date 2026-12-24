@@ -167,7 +167,7 @@ const compare = (f) => {
     + `<div class="compare-after stack"><img src="${esc(f.after)}" alt="${esc(f.afterAlt)}"/></div>`
     + `<div class="compare-before stack"><img src="${esc(f.before)}" alt="${esc(f.beforeAlt)}"/></div>`
     + '<div class="grid fixed cols-2 pad-sm self-start pe-none z-1" aria-hidden="true">'
-    + `<span class="chip pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
+    + `<span class="chip inline-row pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip inline-row pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
     + `<div class="compare-handle" aria-hidden="true"><span class="compare-knob col-center circle shadow">${icon('arrows-left-right')}</span></div>`
     + `<input type="range" class="compare-range" min="0" max="100" aria-label="${esc(f.label)}" value="${start}"/></div>`;
 };
