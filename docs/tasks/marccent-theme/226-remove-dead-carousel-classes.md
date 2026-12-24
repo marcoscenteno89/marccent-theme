@@ -1,4 +1,4 @@
-# Task 220: Remove the dead .animation-caption class from carousel.css
+# Task 226: Remove the dead .animation-caption class from carousel.css
 Status: open
 Repo: marccent-theme
 Issue: marccent-theme#1337

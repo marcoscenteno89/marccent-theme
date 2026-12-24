@@ -1,4 +1,4 @@
-# Task 221: Remove the .theme-swatch-slide class
+# Task 227: Remove the .theme-swatch-slide class
 Status: open
 Repo: marccent-theme
 Issue: marccent-theme#1338

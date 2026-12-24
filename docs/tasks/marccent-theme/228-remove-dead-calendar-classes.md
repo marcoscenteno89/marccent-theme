@@ -1,4 +1,4 @@
-# Task 222: Remove the dead calendar-cell, calendar-cells and calendar-title selectors
+# Task 228: Remove the dead calendar-cell, calendar-cells and calendar-title selectors
 Status: open
 Repo: marccent-theme
 Issue: marccent-theme#1339
