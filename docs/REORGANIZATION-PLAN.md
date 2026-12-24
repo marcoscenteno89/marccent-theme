@@ -143,7 +143,7 @@ Status key: **move now** (no reader found), **after gate** (see the gate in the 
 
 | Old path | New path | Gate |
 |---|---|---|
-| docs/todo/overnight-chrome-queue.md | docs/archive/2026-12-overnight/overnight-chrome-queue.md | Marcos OK (stale by date) |
+| docs/todo/overnight-chrome-queue.md | docs/archive/2026-12-overnight/overnight-chrome-queue.md (removed 2026-12-24) | Marcos OK (stale by date) |
 | docs/todo/overnight-for-marcos.md | docs/archive/2026-12-overnight/overnight-for-marcos.md | Marcos OK. Check that its items are answered first. |
 | docs/todo/review-for-marcos.md | docs/archive/2026-12-overnight/review-for-marcos.md | Marcos OK. Check the open questions first. |
 | docs/GOALS.md | docs/one-1-0/GOALS.md | After the 1.0 gate |
