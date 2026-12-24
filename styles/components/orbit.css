@@ -40,13 +40,15 @@
   place-items: center;
 }
 
+/* The floor is a pixel over 44 (rule 16): an item turned to an angle like 120deg is counter-rotated, and its measured box
+   comes out a few millionths of a pixel short of 44, which would fail the 44px check. */
 .orbit-button {
   display: grid;
   place-items: center;
   width: 70%;
   aspect-ratio: 1;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 45px;
+  min-height: 45px;
   padding: 0;
   font-size: min(var(--text-lg), calc(var(--item) * .3));
   --icon-size: 100%;
