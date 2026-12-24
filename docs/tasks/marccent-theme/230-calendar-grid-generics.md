@@ -6,40 +6,44 @@ Issue: marccent-theme#1352
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none (task 228 is merged)
-Needs Marcos: none
-Decision: Marcos, 2026-12-24: "calendar needs to be rebuilt as grid system"; "we stay as generic as possible"; "replace what you can with the classes we already have". Marcos, 2026-12-24 (after the first draft): "you are completely bypassing the original rule to say generic and to not create one time off classes". So this task adds ONE generic header class, which is step 1, and nothing else new.
+Needs Marcos: whether the weekday labels lose their column-header role (see "Accessibility trade-off"). Code does the rest; if Marcos says keep the role, Code stops at step 2 and asks.
+Decision: Marcos, 2026-12-24: "calendar needs to be rebuilt as grid system"; "we stay as generic as possible"; "replace what you can with the classes we already have"; "just use an h5" (weekday labels). No new class is added by this task.
 
 ## Goal
 
-The calendar's month grid, its rows and its weekday labels are built from generic classes. The header cell is one generic class, `.head-cell`, that any grid of labels can use. The rules `.calendar-month`, `.calendar-row`, `.calendar-head` are deleted. Nothing renders differently.
+The calendar's month grid and its rows are built from existing generic classes. The weekday labels are `<h5>` elements. The rules `.calendar-month`, `.calendar-row` and `.calendar-head` are deleted. No new CSS class is added.
 
-## Element for the labels (rule 13, native first)
+## Why h5 (MDN checked)
 
-Today each weekday label is a `<small>`. In HTML, `small` means side print (fine print, a legal note), so it is the wrong element. A table header would be `<th scope="col">`, but `th` is valid only inside a `<table>`, and this calendar is a grid of divs with ARIA roles. So the label is a `<div>` with its ARIA role (`columnheader` or `rowheader`). The role carries the meaning. MDN checked: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/columnheader_role (a column header belongs in a row inside a grid or table); https://developer.mozilla.org/en-US/docs/Web/HTML/Element/heading_elements (headings are section headings and must not be used to size text, so an `h5` is not a column label).
+- Headings: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements. The h1 to h6 elements are section headings. The table of permitted ARIA roles for h1 to h6 reads `tab`, `presentation` or `none`.
+- So `role="columnheader"` is NOT valid on an `h5`. The ARIA role for a column header is listed at https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/columnheader_role, which recommends `<th scope="col">`, and `th` is valid only inside a table. This calendar is a grid of divs.
+- Result: the labels are `<h5>` with NO role. Their column-header meaning is lost in the accessibility tree. This is the trade-off Marcos must accept (see below).
 
-## Step 1: add the generic class `.head-cell`
+## Accessibility trade-off (for Marcos)
 
-Add ONE rule to `styles/layout.css`, directly after the `.grid` and `.cols-*` rules (about line 50). It is built from the five declarations of the old `.calendar-head`:
+- Today each label is `<small role="columnheader">` (or `rowheader` for week numbers). After this task each label is `<h5>` with no role.
+- A screen reader then announces the weekday names as headings, not as column headers of the grid. The grid's rows keep `role="row"`, and their children are headings, which are not grid cells.
+- Alternatives, for Marcos to choose: (a) h5 with no role (this task); (b) keep the `small` and its role (no change; not what Marcos asked); (c) a `div` with `role="columnheader"` (valid, but it is a div, not an h5, and needs no new class only if the five declarations are repeated on each label, which Marcos rejected).
 
-```css
-.head-cell { display: grid; place-items: center; padding-block: var(--space-sm); font-weight: var(--weight-bold); opacity: .75; }
-```
+## Element and styles for the labels
 
-Notes for Code:
-- `font-weight` uses `var(--weight-bold)` (700, styles/tokens/defaults.css:60). It is the same value as `.fw-bold`.
-- `.head-cell` is not in use on master (checked: `git grep -n "head-cell"` on master 83b9361 finds nothing), so there is no name clash.
-- Name it after what it is (a header cell), not after the calendar. Do not add a second class for rows or columns.
-- Run `npm test`. Expected: exit 0.
+`<h5>` brings its own styles from master, which the old `<small>` did not have:
+- `font-size: var(--h5)` (styles/base/base.css:53). The old label was `small`, with `font-size: var(--small-size)` (base.css:69). Use `fs-sm` (`font-size: var(--small-size)`, styles/utilities.css:19) on each label so the size stays the same.
+- `margin-bottom: var(--space-sm)`, `font-family: var(--font-heading)`, `font-weight: var(--weight-heading)`, `line-height: var(--heading-line-height)` (base.css:41 to 48). The old label had none of these.
+  - `fw-bold` gives weight 700 (the old value). Use it.
+  - `margin-bottom` and `font-family`: the old label had neither. The existing margin rule for direct children of `.grid` (styles/layout.css:193) does not apply, because the labels' parent is the row, not `.grid`. Code must check whether an existing class resets the margin of a cell. If none exists, STOP at this point and report: the margin and font are a gap, and that is a question for Marcos, not a new class.
 
-## Step 2: the calendar uses the generics
+## Step 1: the calendar uses the generics
 
 File `core/calendar.js`:
 - line 113: `make('div', 'calendar-month', { role: 'grid' })` becomes `make('div', 'grid', { role: 'grid' })`.
-- lines 114 and 160: `grid.style.setProperty('--cols', weekNumbers ? 8 : 7);` becomes a column class. Use `cols-8` when week numbers show, `cols-7` otherwise. First check whether `weekNumbers` can change after the calendar is built. If it cannot, set the class once at line 114 and drop line 160. Report which.
+- lines 114 and 160: `grid.style.setProperty('--cols', weekNumbers ? 8 : 7);` becomes a column class: `cols-8` when week numbers show, `cols-7` otherwise. First check whether `weekNumbers` can change after the calendar is built. If it cannot, set the class once at line 114 and drop line 160. Report which.
 - lines 162 and 170: `make('div', 'calendar-row', { role: 'row' })` becomes `make('div', 'd-contents', { role: 'row' })` (`.d-contents`, styles/utilities.css:229, is `display: contents`, the same as the old rule).
-- lines 163, 165 and 173: `make('small', 'calendar-head', ...)` becomes `make('div', 'head-cell', ...)`, with the same attributes and text as before.
+- lines 163, 165 and 173: `make('small', 'calendar-head', ...)` becomes `make('h5', 'fs-sm fw-bold', ...)`, with the same text and the attributes that are still valid on an h5 (drop `role`; keep `aria-hidden` and `aria-label`).
+  - The week-number label at line 173 keeps `aria-label` as it is.
+  - Only after the margin and font question above is answered, add any further existing class for them.
 
-## Step 3: delete the old rules
+## Step 2: delete the old rules
 
 File `styles/components/calendar.css`:
 - line 23: delete `.calendar-month { ... }`.
@@ -48,20 +52,21 @@ File `styles/components/calendar.css`:
 
 ## Other components with a header row
 
-Checked on master (ded7ba0 and origin/master): no other JS builds a header row. The data table's header is native `<th scope="col">` (scripts/markup-renderers/data.mjs:194, core/data-table.js:212), so it stays. Board has no header support (styles/components/board.css:7 is columns plus overflow scroll). Board and data table are NOT changed by this task. If either needs `.head-cell` later, that is its own task.
+Checked on master (origin/master): no other JS builds a header row. The data table's header is native `<th scope="col">` (scripts/markup-renderers/data.mjs:194, core/data-table.js:212), so it stays. Board has no header support (styles/components/board.css:7 is columns plus overflow scroll). Neither is changed by this task.
 
-Radar (checked on master ded7ba0; read both sides, not by name): `.radar-label` in styles/components/radar.css:18 is `{ fill: var(--body-color); font-size: 5px; font-weight: 700; }` on an SVG `<text>` (data.mjs:118), placed by core/radar.js. It is not a header cell and does NOT adopt `.head-cell`: `.head-cell` sets `display: grid`, which does nothing on SVG text, and the radar has no grid. Its only declaration that matches a generic is `font-weight: 700`, which `.fw-bold` already covers. Radar is not changed by this task. Gauge is the one other label with a repeated declaration: `.gauge-unit, .gauge-label { opacity: .75; }` (styles/components/gauge.css:21), which matches `.opacity-75`. It is a separate task, not part of 230.
+Radar (read both sides, not by name): `.radar-label` (styles/components/radar.css:18) is `{ fill: var(--body-color); font-size: 5px; font-weight: 700; }` on an SVG `<text>` (data.mjs:118). It is not a header cell and is not changed by this task. Its only generic match is `font-weight: 700`, which `.fw-bold` covers. Gauge: `.gauge-unit, .gauge-label { opacity: .75; }` (styles/components/gauge.css:21) matches `.opacity-75`. It is a separate follow-up, not part of 230.
 
 ## Evidence to print (before and after)
 
 - Before: `git grep -n -E "calendar-(month|row|head)\b" -- core lib scripts markup tests docs styles`. Expected: only core/calendar.js (113, 162, 163, 165, 170, 173) and styles/components/calendar.css (23 to 25). Stop if others appear.
 - After: the same command. Expected: no output.
-- `git grep -n "head-cell"`. Expected: the rule in styles/layout.css, and the three uses in core/calendar.js.
+- `git grep -n "head-cell"`. Expected: no output (the class is not added).
+- `git grep -n 'role' core/calendar.js` at lines 163, 165 and 173. Expected: `role` is gone from those three labels only.
 - `npm test`. Expected: exit 0.
-- `npm run e2e -- --trace off` on the calendar spec at 375, 768 and 1280, light and dark. Expected: pass. Keep before and after screenshots of the weekday labels; they must look the same.
+- `npm run e2e -- --trace off` on the calendar spec at 375, 768 and 1280, light and dark. Expected: pass. Before and after screenshots of the weekday labels: they must look the same. If they differ in size or spacing, Code stops and reports the difference.
 
 ## Done when
 
-- Steps 1 to 3 are made, the evidence commands print what is expected, and the PR body names each command and its output.
-- The PR body says whether `weekNumbers` can change, and gives the before and after screenshots.
-- The PR body says "Closes #1352".
+- Step 1 and step 2 are made, the evidence commands print what is expected, and the PR body names each command and its output.
+- The PR body says whether `weekNumbers` can change, names the margin and font answer, and gives the before and after screenshots.
+- The PR body states the lost column-header role, and says "Closes #1352" only after Marcos has accepted the trade-off.
