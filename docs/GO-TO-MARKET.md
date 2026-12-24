@@ -10,7 +10,7 @@ dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and th
 - **Day 1 is January 10, 2027 (Marcos, 2026-12-23: "for now lets try a date 1-10-27").** The date is provisional: only
   Marcos moves it. It replaces the release that Day 1 used to wait for. The 90 days end on April 9, 2027.
 - **Nothing is sold on a live Marccent site yet, and before Day 1 only audits and proposals are sold.** PRODUCT-LINE.md
-  stage 7 says "none live yet", and every site is inactive (PRODUCT-LINE.md section 3). Both plans assume a site is live
+  stage 7 says "none live yet", and every site is inactive until Day 1 (PRODUCT-LINE.md section 3, item 5). Both plans assume a site is live
   in weeks 1 to 2. Marcos decided on 2026-12-13 that there is no exception (D1), so that work starts at Day 1 (section 7).
 - **The date does not make the system ready.** The theme and wp checks (step C) are queue work with no end date. If they
   are not done on Day 1, marccent-web is built on the newest release tag, or Marcos moves the date.
