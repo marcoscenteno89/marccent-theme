@@ -114,10 +114,11 @@ const designTitle = (id) => (id === 'none' ? 'Plain' : DESIGNS.find((d) => d.id 
 // An Icon's classes as a Button's icon (core/*.js write it without data-component): buttonIcon, and its wrapped version icon().
 const buttonIcon = (name) => `<i class="fa-solid fa-${esc(name)} btn-icon" aria-hidden="true"></i>`;
 
-// The glass toggle's look (core/theme-toggles.js GLASS, the same string).
+// The glass toggle's look (core/theme-toggles.js GLASS, the same string). Its backdrop-filter is the theme-glass class's
+// (styles/components/theme-editor.css). Its box-shadow stays inline: a design style's .btn rule (styles/designs.css) is
+// unlayered and would win over a layered class.
 const GLASS = 'background:radial-gradient(120% 90% at 25% 0%, rgb(255 255 255 / .45), transparent 55%), '
   + 'linear-gradient(135deg, color-mix(in srgb, var(--light) 25%, transparent), color-mix(in srgb, var(--light) 5%, transparent));'
-  + '-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%);'
   + 'border-color:color-mix(in srgb, var(--light) 50%, transparent);'
   + 'box-shadow:inset 0 1px 0 rgb(255 255 255 / .7), inset 0 -1px 1px rgb(0 0 0 / .15), 0 6px 18px rgb(0 0 0 / .25);'
   + 'color:var(--body-color);'
@@ -140,7 +141,7 @@ const modeControl = (extra) => toggleButton({ name: 'mode', icon: 'moon', active
 
 // The glass toggle's inside: off, since the default theme has no glass and its design style is not glass.
 const glassControl = (extra) => toggleButton({ name: 'glass', icon: 'glass-water', activeIcon: 'glass-water-droplet', on: DEFAULT_THEME.glass,
-  label: 'Glass', className: buttonClass(extra), style: GLASS, title: 'Glass' });
+  label: 'Glass', className: buttonClass(extra, 'btn theme-glass'), style: GLASS, title: 'Glass' });
 
 // The reset button's inside (core/theme-toggles.js resetButton): its title names what it resets.
 const resetControl = (scope, extra) => `<button type="button" class="${buttonClass(extra)}" data-component="button" data-name="theme-reset"`
@@ -154,40 +155,43 @@ const designControl = (id) => `<div data-component="expand-button" id="${id}" ro
   + DESIGN_OPTIONS.map((d) => `<option value="${esc(d.id)}"${d.id === DEFAULT_DESIGN ? ' selected' : ''}>${esc(d.title)}</option>`).join('')
   + '</select></span></div>';
 
+// The palette's two colors, as the custom properties the classes read (the gradient, the dots): the data stays inline.
+const paletteColors = (p) => `--palette-primary:${esc(p.primary.hex)};--palette-secondary:${esc(p.secondary.hex)}`;
+
 // The palette squares of the mini editor (core/palette-swatches.js, the slider variant): one square per palette, in use ringed.
 const swatch = (p, inUse) => `<button type="button" data-component="button" data-name="${esc(p.id)}" data-palette="${esc(p.id)}"`
-  + ` class="border round shadow-sm hover-holographic theme-swatch" aria-pressed="${inUse}"`
+  + ` class="border round shadow-sm hover-holographic theme-swatch${inUse ? ' theme-swatch-in-use' : ''}" aria-pressed="${inUse}"`
   + ` aria-label="${esc(`Use palette ${p.id}: ${p.primary.hex} and ${p.secondary.hex}`)}" title="${esc(`${p.primary.hex} · ${p.secondary.hex}`)}"`
-  + ` style="background-image:${esc(`linear-gradient(to bottom, ${p.primary.hex}, ${p.secondary.hex})`)}${inUse ? ';outline:2px solid var(--body-color);outline-offset:2px' : ''}"></button>`;
+  + ` style="${paletteColors(p)}"></button>`;
 
-const swatchPager = '<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic theme-swatch-pager" style="justify-self:center;border-radius:99px;position:relative;z-index:2;font-size:var(--text-sm)">'
-  + '<button data-component="button" data-name="prev" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em" aria-label="Previous slide"><i data-component="icon" class="fa-solid fa-arrow-left" aria-hidden="true" style="width:1.75em"></i></button>'
-  + '<span class="fw-bold" style="white-space:nowrap"></span>'
-  + '<button data-component="button" data-name="next" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em" aria-label="Next slide"><i data-component="icon" class="fa-solid fa-arrow-right" aria-hidden="true" style="width:1.75em"></i></button></div>';
+const swatchPager = '<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic theme-slider-pager theme-swatch-pager justify-self-center position-relative">'
+  + '<button data-component="button" data-name="prev" type="button" class="col-center theme-slider-pager-button theme-swatch-pager-button" aria-label="Previous slide"><i data-component="icon" class="fa-solid fa-arrow-left theme-pager-icon" aria-hidden="true"></i></button>'
+  + '<span class="fw-bold text-nowrap"></span>'
+  + '<button data-component="button" data-name="next" type="button" class="col-center theme-slider-pager-button theme-swatch-pager-button" aria-label="Next slide"><i data-component="icon" class="fa-solid fa-arrow-right theme-pager-icon" aria-hidden="true"></i></button></div>';
 
 const swatchesControl = () => '<div class="swiper w-100 theme-swatch-pad"><div class="swiper-wrapper">'
-  + PALETTES.map((p) => `<div class="swiper-slide theme-swatch-slide" style="width:auto">${swatch(p, p.id === IN_USE_PALETTE.id)}</div>`).join('')
+  + PALETTES.map((p) => `<div class="swiper-slide theme-swatch-slide">${swatch(p, p.id === IN_USE_PALETTE.id)}</div>`).join('')
   + `</div></div>${swatchPager}`;
 
-// A carousel with its pager (core/palette-cards.js and core/design-cards.js carousel): slides of the given width, then the pager.
-const carousel = (label, width, slides) => `<div data-component="carousel" class="grid cols-1 gap-sm" aria-label="${esc(label)}">`
-  + '<div class="swiper w-100" style="padding-block:var(--space) 2.25rem"><div class="swiper-wrapper">'
-  + slides.map((html) => `<div class="swiper-slide" style="width:${width};height:auto">${html}</div>`).join('')
+// A carousel with its pager (core/palette-cards.js and core/design-cards.js carousel): slides of the given class (its width and
+// height are in styles/components/carousel.css), then the pager.
+const carousel = (label, slideClass, slides) => `<div data-component="carousel" class="grid cols-1 gap-sm" aria-label="${esc(label)}">`
+  + '<div class="swiper w-100 theme-carousel-track"><div class="swiper-wrapper">'
+  + slides.map((html) => `<div class="swiper-slide ${slideClass}">${html}</div>`).join('')
   + '</div></div>'
-  + '<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic" style="justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2">'
-  + '<button data-component="button" data-name="prev" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer" aria-label="Previous slide">'
+  + '<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic theme-slider-pager theme-carousel-pager justify-self-center position-relative">'
+  + '<button data-component="button" data-name="prev" type="button" class="col-center theme-slider-pager-button" aria-label="Previous slide">'
   + `${icon('arrow-left')}</button><span class="fs-sm fw-bold pad-x-sm"></span>`
-  + '<button data-component="button" data-name="next" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer" aria-label="Next slide">'
+  + '<button data-component="button" data-name="next" type="button" class="col-center theme-slider-pager-button" aria-label="Next slide">'
   + `${icon('arrow-right')}</button></div></div>`;
 
 // One saved palette as a card (core/palette-cards.js paletteCard): its gradient band, its two colors, use and delete.
 const paletteCard = (p, inUse) => {
-  const bg = `linear-gradient(to bottom, ${p.primary.hex}, ${p.secondary.hex})`;
   const colors = [ [ 'primary', p.primary.hex ], [ 'secondary', p.secondary.hex ] ];
   return '<div data-component="palette-card" class="bg border round shadow grid cols-1 gap-0 h-100 overflow-hidden hover-holographic theme-palette-card">'
-    + `<div class="w-100 theme-palette-gradient" style="background-image:${esc(bg)}" role="img" aria-label="${esc(`palette ${p.id} colors`)}"></div>`
+    + `<div class="w-100 theme-palette-gradient" style="${paletteColors(p)}" role="img" aria-label="${esc(`palette ${p.id} colors`)}"></div>`
     + '<div class="pad-sm grid cols-1 gap-sm"><ul class="grid cols-1 gap-xs fs-xs text-uppercase">'
-    + colors.map(([ name, hex ]) => `<li class="grid auto-cols items-center gap-sm" title="${name}"><span class="circle theme-palette-dot" style="background-color:${esc(hex)}"></span>${esc(hex)}</li>`).join('')
+    + colors.map(([ name, hex ]) => `<li class="grid auto-cols items-center gap-sm" title="${name}"><span class="circle theme-palette-dot" style="--palette-color:${esc(hex)}"></span>${esc(hex)}</li>`).join('')
     + '</ul><div class="grid auto-cols gap-xs">'
     + `<button type="button" data-component="toggle-button" data-icon="fill-drip" data-palette="${esc(p.id)}" class="btn success" aria-pressed="${inUse}"`
     + ` aria-label="${esc(`Use palette ${p.id}`)}" title="${inUse ? 'Current palette' : 'Use this palette'}">${buttonIcon('fill-drip')}</button>`
@@ -214,7 +218,7 @@ const paletteCardsControl = (ids) => {
     + ` data-opens="${dialogId}">${icon('circle-plus')}<span class="fs-sm">Add palette</span></button>`;
   const cards = PALETTES.map((p) => paletteCard(p, p.id === IN_USE_PALETTE.id));
   return `<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100"><h3 class="h6 text-uppercase">Palette: ${esc(IN_USE_PALETTE.id)}</h3>`
-    + carousel('Palettes', '11rem', [ add, ...cards ]) + '</div>' + paletteDialog(dialogId, IN_USE_PALETTE);
+    + carousel('Palettes', 'theme-palette-slide', [ add, ...cards ]) + '</div>' + paletteDialog(dialogId, IN_USE_PALETTE);
 };
 
 // One design style as a card, in that style (core/design-cards.js designCard): its name, what it is, and a Use toggle.
@@ -230,7 +234,7 @@ const designCard = (d, active, dark) => `<div data-component="design-card" data-
 // The design cards' inside (core/design-cards.js render): the heading names the style in use, its card first in the carousel.
 const designCardsControl = () => '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
   + `<h3 class="h6 text-uppercase">Design style: ${esc(designTitle(DEFAULT_DESIGN))}</h3>`
-  + carousel('Design styles', '12rem', DESIGN_OPTIONS.map((d) => designCard(d, d.id === DEFAULT_DESIGN, DARK)))
+  + carousel('Design styles', 'theme-design-slide', DESIGN_OPTIONS.map((d) => designCard(d, d.id === DEFAULT_DESIGN, DARK)))
   + '</div>';
 
 // MiniThemeEditor (theme/mini-theme-editor.js) with the default theme: its design style, mode, glass, palette squares and reset.
