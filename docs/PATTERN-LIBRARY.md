@@ -34,7 +34,7 @@ marccent-theme LICENSE (ISC). Marketplace facts from web search, listed under "M
    Marccent export.
 5. **Converter** (theme markup → WordPress block markup) is **not built yet (TICKETS.md T-037)**: "Patterns in a repository of
    their own, written once as HTML".
-6. **The site template** (docs/site-template/: BUILD.md, README.md, content-rules.md) already describes a starter site. Part of
+6. **The site template** (docs/site-template/: README.md, content-rules.md; BUILD.md was removed 2026-12-24 and moved to docs/processes/) already describes a starter site. Part of
    the template-for-sale idea exists there; read it before task 7 below.
 
 ## Where the current setup does not match what Marcos asked for

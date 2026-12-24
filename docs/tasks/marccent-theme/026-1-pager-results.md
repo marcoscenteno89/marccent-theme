@@ -49,4 +49,4 @@ Per-test lines are in the run output (carousel: 12 tests, including the Next/Ent
 
 - Visual check of the screenshots: not done. These runs check markup, console errors, horizontal scroll, axe and the walks, not the look.
 - `npm test` on the PR head was not run here; it is run on this branch, which contains only this file.
-- The Chrome task (`docs/tasks/chrome/019-carousel-pager-pr-584.md`) names head `e923f13`; this run is on `3f2e934`, the current PR head.
+- The Chrome task (`docs/tasks/chrome/019-carousel-pager-pr-584.md (removed 2026-12-24)`) names head `e923f13`; this run is on `3f2e934`, the current PR head.

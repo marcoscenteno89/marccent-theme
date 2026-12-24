@@ -13,7 +13,7 @@ The dropdown already exists. Do not add a second one.
 - `styles/components/loading.css`: one rule per `.loader-*` kind. `.spinner` is in the same file.
 - `styles/base/animations.css`, lines 47 to 78: the keyframes. Lines 187 to 190: the reduced-motion block. Reduced motion does NOT stop a loader. It slows it to 3 s (the page still says it is busy). Keep that rule for new kinds.
 - `markup/cases.json` and `markup/reference.json`: ONE case, "a spinner" (`kind: spinner`). The other 7 kinds have no case, so no test and no Chrome check covers them.
-- Behavior: no JavaScript. `docs/VANILLA-MIGRATION.md` line 191 lists `ui/loading.js` as "none".
+- Behavior: no JavaScript. the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24) line 191 lists `ui/loading.js` as "none".
 
 **The gap:** the dropdown exists, but 7 of its 8 choices have no case, so nobody checks them. That is the real work to finish.
 
