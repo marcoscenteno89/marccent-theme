@@ -229,6 +229,8 @@
 .d-contents { display: contents; } /* its children laid out as if it weren't there (a list of tags inside a row) */ /* a grid inside a line of text: a price, a row of stars */
 .w-max { width: max-content; max-width: 100%; } /* as wide as its content, never wider than its box */
 .h-screen { height: 100dvh; }
+/* A touch target (rule 16): a link or button at least 44 by 44 CSS px, padding counted, its text centered in it. */
+.touch-target { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .object-cover { object-fit: cover; } /* an image filling its box, cropped */
 .pe-none { pointer-events: none; } /* clicks pass through (an overlay, a corner of toasts) */
 .pe-auto { pointer-events: auto; } /* and back, for what's inside */

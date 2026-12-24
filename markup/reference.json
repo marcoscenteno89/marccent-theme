@@ -1313,7 +1313,7 @@
         "href": "https://marccent.com",
         "link": "marccent.com"
       },
-      "html": "<a href=\"https://marccent.com\" id=\"id-1-anchor\" aria-describedby=\"id-1\">marccent.com</a><div id=\"id-1\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg border round shadow\"><div class=\"grid cols-1 gap-0\"><div class=\"grid cols-1 gap-sm pad-sm\"><strong>Marccent</strong><span class=\"fs-sm opacity-75\">A theme for any site.</span></div></div></div>"
+      "html": "<a href=\"https://marccent.com\" class=\"touch-target\" id=\"id-1-anchor\" aria-describedby=\"id-1\">marccent.com</a><div id=\"id-1\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg border round shadow\"><div class=\"grid cols-1 gap-0\"><div class=\"grid cols-1 gap-sm pad-sm\"><strong>Marccent</strong><span class=\"fs-sm opacity-75\">A theme for any site.</span></div></div></div>"
     }
   ],
   "loading": [

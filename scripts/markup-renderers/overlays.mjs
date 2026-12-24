@@ -161,7 +161,7 @@ const linkPreview = (f) => {
   const side = f.side ?? 'top';
   const text = f.text ? `<span class="fs-sm opacity-75">${esc(f.text)}</span>` : '';
   const card = `<div class="grid cols-1 gap-0"><div class="grid cols-1 gap-sm pad-sm"><strong>${esc(f.title)}</strong>${text}</div></div>`;
-  return `<a${attr('href', f.href)} id="id-1-anchor" aria-describedby="id-1">${esc(f.link)}</a>`
+  return `<a${attr('href', f.href)} class="touch-target" id="id-1-anchor" aria-describedby="id-1">${esc(f.link)}</a>`
     + tooltipBox('id-1', side, 'float bg border round shadow', card);
 };
 
