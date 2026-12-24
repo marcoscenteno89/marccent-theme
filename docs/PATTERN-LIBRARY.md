@@ -5,6 +5,8 @@ import and that shows in the block inserter when the Marccent plugins are instal
 other platforms that are not WordPress. This doc says what exists, compares the ways to build it on that basis, recommends
 one, and lists the tasks and the decisions Marcos must make. It changes no code and no rule.
 
+**Summary, updated 2026-12-24 (added).** 1. This is the existing patterns plan; it was expanded, not replaced. 2. marccent-patterns has 18 pattern files on `main`; `Collage` is listed in PATTERNS.md but has no file. 3. The WordPress side is unchanged: marccent-blocks registers no pattern and marccent-wp still has its 10 PHP patterns. 4. marccent-patterns pins marccent-theme 50 commits behind master. 5. Orbit clock, Solar system and Atom wait on the canvas and Orbit content-slot work in marccent-theme. What was checked and when is in "Status on 2026-12-24" below.
+
 Written 2026-12-06 from: docs/PATTERNS.md, docs/TICKETS.md (T-032, T-033, T-037), docs/KITS.md, docs/PRODUCT-LINE.md
 (sections 3, 4, 8), docs/projects.json, markup/outputs.json, docs/site-template/, the marccent-wp repository (patterns/*.php,
 tools/patterns.js, functions.php), the marccent-blocks repository (inc/, package.json, tools/serialize.test.js) and the
@@ -245,7 +247,96 @@ Marcos approves this doc.
    GitHub scope; their real state is unverified. **Give to: Code in marccent-patterns** (report its patterns/ folder against
    PATTERNS.md) or Marcos (add the repos to Hub's scope).
 
+## Status on 2026-12-24 (added)
+
+Commands run for this section (2026-12-24, from a clone of each repo, `origin/main` unless named):
+- `git ls-tree --name-only origin/main patterns/` in marccent-patterns: 18 files, listed below.
+- `git ls-tree --name-only origin/main patterns/` in marccent-wp: 10 PHP files.
+- `git grep -n "register_block_pattern" origin/main` in marccent-blocks: no match.
+- `gh api "repos/marcoscenteno89/<repo>/pulls?state=open"`: marccent-patterns has one open PR (#21, "Patterns check: read the
+  theme's components/ only when it exists"); marccent-kits has none; marccent-theme's open PRs were listed, none is a patterns plan.
+- `git rev-list --count 069edb5..origin/master` in marccent-theme: 50.
+- `git ls-tree origin/main` in marccent-kits: `kits/local-business/` only.
+
+**Plan documents found (2026-12-24).** Only one plan for patterns exists: this file. The other pattern docs are references, not plans:
+`docs/PATTERNS.md` (the list of patterns, parts and admin data), `docs/patterns/orbit-clock.md`, `docs/specs/canvas.md` and
+`docs/specs/scene.md` (the canvas and scene component that the Orbit patterns depend on), `docs/REACT-CLASSIFICATION.md`
+(component or pattern, per React file), `docs/KITS.md`. Marcos asked on 2026-12-24 to use the existing plan and expand it.
+
+**Inventory of pattern files on marccent-patterns `main` (18):** announcement, app-frame, atom, back-to-top, bar-sparkline,
+bento, call-bar, call-to-action, footer, header-floating, header, hero, image-card, orbit-clock, pricing, section-heading,
+solar-system, stat-card.
+- **Listed in PATTERNS.md but with no file:** Collage. Its parts are in PATTERNS.md under "Collage".
+- **Has a file, not listed as a pattern in the earlier table above:** stat-card (moved from the theme's StatCard component by
+  task 134; PATTERNS.md "To check" table says so).
+- **Not checked here:** whether each file passes `npm run patterns` against the theme it pins. Run it in marccent-patterns
+  with `npm test`; the output is the proof, not this list.
+
+**What each pattern depends on (from PATTERNS.md; the parts lines were not re-read one by one in this update):** a pattern's
+parts are theme classes and components. Before a pattern is written or changed, check each part's state in
+`docs/PATTERNS.md` and in the component's own doc or cases entry. The ones whose state is verified in this update:
+- Orbit clock, Solar system, Atom: stacked Orbit components with `period`. Orbit's `period` setting was decided on 2026-12-01
+  (PRODUCT-LINE.md section 9). The Orbit content slot is canvas issue #820 (open per `docs/specs/canvas.md`). Their
+  `patterns/` files are on `main`; their tests are not checked here.
+- Scene patterns: `docs/tasks/marccent-patterns/105-scene-patterns.md`, which waits on the canvas (`docs/specs/canvas.md`,
+  issues #819 to #823).
+- Stat card: depends on the ring (`core/ring.js`, merged in PR #545) and on Card; the file is on `main`.
+- Collage: depends on Grid (`dense`, `minimumRowHeight`) and Card. No file yet.
+- The other pattern files: not verified in this update.
+
+**Classification before listing (added).** A unit is a pattern only if it has no behavior, no CSS and no markup that a
+component cannot write (PRODUCT-LINE.md 4.5.6; `docs/PATTERNS.md`). Check it first, with the evidence, as
+`docs/REACT-CLASSIFICATION.md` does for each React file. A file with state, events, timers or an observer is a component
+(4.5 rules 1, 2, 4), whatever its name.
+
+**Pins and shipping (added).**
+- marccent-patterns `package.json` pins `marccent-theme` by commit: `069edb569032423555374d91e0cf2d5dc4817736`. Master is
+  50 commits ahead of that commit. The newest theme tag is `v1.0.0-rc.29`.
+- Order (PRODUCT-LINE.md 4.4): the theme's part is released first (tag, by Marcos), then marccent-patterns bumps its pin to
+  that release commit, then its `npm test` runs. `docs/projects.json` lists marccent-patterns as active with `output: every`.
+- marccent-blocks pins the theme the same way (`projects.json`, `pin.file`: `package.json`). Its `patterns` registration (task 2
+  above) reads a `meta.json` that does not exist yet (checked: `patterns/` on `main` has only `.html` files).
+- `npm run status` in marccent-theme shows each project's pin and how far behind it is. Run it before any pin bump; its output
+  is the proof.
+
+**Testing (added).** Each step names the check that proves it.
+- `npm test` in marccent-patterns: `scripts/patterns.mjs`. Fails on a class not defined in the theme's `styles/`, and on a
+  `data-component` that no `core/` or `components/` file writes.
+- `npm run patterns` in marccent-theme: the same check against the theme being changed (in its `npm test`).
+- `npm run conformance` and `npm run cases` in marccent-theme: each component a pattern uses is on the cases page.
+- Browser: Playwright at 375, 768 and 1280 px, light and dark, plus axe, as set in `docs/TESTING.md` section 2 (widths and
+  themes) and section 3 (standard checks). Not re-read in full here: read TESTING.md before writing a pattern's check.
+- WordPress: a registered pattern inserted on the kitchen-sink page, in the editor and on the page (PRODUCT-LINE.md 3.6).
+- Chrome checks only login steps (wp-admin); no-login pages are checked by Playwright (WORKING.md, rule 10 and the 2026-12-11 rule).
+
+**Build order, from the state above (added).**
+1. **Core first (marccent-theme):** the canvas component and its tasks 101 to 104 (`docs/specs/canvas.md`, issues #819 to #823);
+   the Orbit content slot (#820); the Canvas name (open, see decision D1 below). Nothing in patterns that depends on these starts first.
+2. **Patterns (marccent-patterns):** write Collage (decision D1); bump the theme pin after the next theme release; keep the 17
+   existing files passing `npm test`; then the Orbit patterns and scene patterns after step 1.
+3. **Blocks:** register the pattern files with `register_block_pattern` (no such call on `main` today), reading a `meta.json`
+   written by marccent-patterns at a pinned commit. Then marccent-wp removes its 10 PHP patterns after the check passes on
+   wp.localhost (this is PATTERN-LIBRARY task 2).
+4. **Kits (marccent-kits):** `kits/local-business/` is the only kit on `main`; its `patterns` list is at `kit.cjs` line 13.
+   Not counted or checked here.
+5. **Sites:** inactive (`projects.json`); no work unless Marcos asks.
+
+**Blocked and why (added).**
+- Orbit and scene patterns: wait on the canvas (core step 1). Reason: a pattern cannot use a component that is not released.
+- Collage: no file; it needs decision D1 first.
+- Blocks registration: no `meta.json` in marccent-patterns yet; the pattern files need a pin bump first (step 2).
+- WordPress converter (T-037): not built; no date.
+- Template for sale: decisions 1 to 7 below are still open.
+
+**Decisions for Marcos, added 2026-12-24.** Each becomes a decision card in the thread.
+- **D1. Collage.** PATTERNS.md lists Collage, but there is no `patterns/collage.html`. Options: (a) write the file from Grid and Card classes
+  (recommended: the parts are listed in PATTERNS.md, and the file is the last one the list promised); (b) remove Collage from the list
+  (needs the removal process in AGENTS.md). **Give to: Marcos.**
+- **D2. Canvas name.** The canvas spec's name clashes with the existing Canvas visual (task 019). The name is an open card in the
+  project chat (2026-12-11 status). **Give to: Marcos.**
+- The seven decisions in "Decisions for Marcos" above remain open; this update changes none of them. **Give to: Marcos.**
+
 ## Out of scope of this doc
 
 No code, no CSS, no pattern or template files, no task files, no issues. Nothing here changes a rule. The rules are in
-PRODUCT-LINE.md and are not copied.
+PRODUCT-LINE.md and are not copied. The 2026-12-24 expansion changed no code, no file in another repo, and no rule.
