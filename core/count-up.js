@@ -1,4 +1,5 @@
 import { watchInView } from './in-view';
+import { reducedMotion } from './motion';
 
 /**
  * The number as CountUp writes it: prefix, the value with its decimals and the locale's grouping, suffix.
@@ -21,9 +22,8 @@ const countUp = (el) => {
   const options = { decimals: Number(d.decimals ?? 0), prefix: d.prefix ?? '', suffix: d.suffix ?? '', locale: d.locale ?? 'en-US' };
   if (!Number.isFinite(to)) return () => {};
   // Reduced motion (checked when it counts, so a change to it while counting ends the count at the final number).
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finish = () => { el.textContent = formatCount(to, options); };
-  if (motion.matches) {
+  if (reducedMotion()) {
     finish();
     return () => {};
   }
@@ -31,11 +31,11 @@ const countUp = (el) => {
   const stopWatching = watchInView(el, (inView) => {
     if (!inView) return;
     stopWatching();
-    if (motion.matches) return finish();
+    if (reducedMotion()) return finish();
     const start = performance.now();
     const step = (now) => {
       const t = Math.min((now - start) / ms, 1);
-      if (motion.matches) return finish();
+      if (reducedMotion()) return finish();
       el.textContent = formatCount(t < 1 ? to * (1 - (1 - t) ** 3) : to, options);
       if (t < 1) frame = requestAnimationFrame(step);
     };
