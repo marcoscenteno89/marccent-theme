@@ -123,7 +123,7 @@
         "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<section class=\"wrap wrap-fluid\"><div class=\"wrap pad-y-section grid cols-1\"><p>Inside</p></div></section>"
+      "html": "<section class=\"wrap wrap-fluid section\"><div class=\"wrap pad-y-section grid cols-1\"><p>Inside</p></div></section>"
     },
     {
       "case": "a dark band, narrow, centered",
@@ -142,7 +142,7 @@
         "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<section data-theme=\"dark\" class=\"wrap wrap-fluid bg-primary-darker\"><div class=\"wrap wrap-sm pad-y grid cols-1 gap-sm text-center justify-center\"><p>Inside</p></div></section>"
+      "html": "<section data-theme=\"dark\" class=\"wrap wrap-fluid section bg-primary-darker\"><div class=\"wrap wrap-sm pad-y grid cols-1 gap-sm text-center justify-center\"><p>Inside</p></div></section>"
     },
     {
       "case": "a least height",
@@ -161,7 +161,7 @@
         "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<div class=\"wrap wrap-fluid bg\" style=\"min-height:60vh;display:grid;grid-template-columns:minmax(0, 1fr)\"><div class=\"wrap pad-y-lg grid cols-1\" style=\"align-content:center\"><p>Inside</p></div></div>"
+      "html": "<div class=\"wrap wrap-fluid section bg section-least\" style=\"--section-min-height:60vh\"><div class=\"wrap pad-y-lg grid cols-1 section-centered\"><p>Inside</p></div></div>"
     },
     {
       "case": "over an image",
@@ -180,7 +180,7 @@
         "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<header class=\"wrap wrap-fluid stack\" style=\"min-height:80vh\"><img class=\"cover-img\" src=\"/media/hero.jpg\" alt=\"A field at dawn\" loading=\"lazy\" decoding=\"async\"/><div aria-hidden=\"true\" style=\"background:rgb(0 0 0 / 40%)\"></div><div class=\"wrap wrap-lg pad-y-lg grid cols-1 bg-gradient\" style=\"position:relative;align-content:center;color:#fff\"><p>Inside</p></div></header>"
+      "html": "<header class=\"wrap wrap-fluid section stack section-least\" style=\"--section-min-height:80vh\"><img class=\"cover-img\" src=\"/media/hero.jpg\" alt=\"A field at dawn\" loading=\"lazy\" decoding=\"async\"/><div aria-hidden=\"true\" class=\"section-shade\" style=\"--section-shade:rgb(0 0 0 / 40%)\"></div><div class=\"wrap wrap-lg pad-y-lg grid cols-1 bg-gradient section-centered position-relative section-on-image\"><p>Inside</p></div></header>"
     },
     {
       "case": "the ticket variant",
@@ -200,7 +200,7 @@
         "classes": "",
         "content": "<p>Admit one</p>"
       },
-      "html": "<section class=\"wrap wrap-fluid bg-primary-tint variant-ticket\"><div class=\"wrap pad-y grid cols-1 gap-sm text-center justify-center\"><p>Admit one</p></div></section>"
+      "html": "<section class=\"wrap wrap-fluid section bg-primary-tint variant-ticket\"><div class=\"wrap pad-y grid cols-1 gap-sm text-center justify-center\"><p>Admit one</p></div></section>"
     }
   ],
   "grid": [
