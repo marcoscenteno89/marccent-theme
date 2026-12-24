@@ -1,6 +1,6 @@
 # Vanilla JS migration: what to give Code and Chrome, task by task
 
-Use with `docs/VANILLA-MIGRATION.md` (the order). Each entry gives Marcos the text to paste. The task file is the source of
+Use with the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24) (the order). Each entry gives Marcos the text to paste. The task file is the source of
 truth; this page only says how to hand it out.
 
 Rules that apply to every entry:

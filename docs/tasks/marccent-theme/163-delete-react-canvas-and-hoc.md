@@ -28,7 +28,7 @@ Uses found on master 94e2095 (GitHub code search on the default branch, which ca
 - `core/canvas.js` line 80: a comment naming withThemeCanvas and `components/visuals/canvas.js`: reword only, step 4.
 - `tests/unit/theme-view.test.mjs` line 63: a test title that says "as withTheme": reword only, step 4.
 - `scripts/public-coverage.mjs`: the INTERNAL_HELPERS list includes `hoc`: remove that entry, step 5.
-- Docs only, not edited by this PR: task files 003, 018, 021, 035, 036, 037, 064, 123, 145, 161, 162; `docs/REACT-CLASSIFICATION.md`, `docs/VANILLA-MIGRATION.md`, `docs/VANILLA-HANDOUTS.md`, `docs/PRODUCT-LINE.md`, `docs/audits/cases-page-2026-12-08.md`, `docs/triage/2026-12-09.md`.
+- Docs only, not edited by this PR: task files 003, 018, 021, 035, 036, 037, 064, 123, 145, 161, 162; `docs/REACT-CLASSIFICATION.md`, the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24), `docs/VANILLA-HANDOUTS.md`, `docs/PRODUCT-LINE.md`, `docs/audits/cases-page-2026-12-08.md`, `docs/triage/2026-12-09.md`.
 - `lib/designs.gen.js` and `styles/themes/brutalism.css` match `hoc` in the search. They are probably other words. Check with a word-boundary grep (step 2). If they contain a real hoc.js import, stop and report.
 
 ## Steps
