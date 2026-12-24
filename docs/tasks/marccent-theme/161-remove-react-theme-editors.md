@@ -1,5 +1,5 @@
 # Task 161: delete the React theme editors and their helpers (after tasks 098, 099 and 140)
-Status: blocked
+Status: done (2026-12-24, checked on master eeeb2b8: the five theme-editor React files named in its Done when are gone and no file imports react; the four checks come from master CI, not re-run here)
 Repo: marccent-theme
 Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, when this task is written into docs)
 Branch base: master

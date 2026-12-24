@@ -4,7 +4,7 @@ Each question gives the situation, the options, Hub's recommendation, and whethe
 
 ## 1. What makes `markup/reference.json` once React is gone, and what do the 32 JSX-only files become?
 
-- **Situation.** `scripts/markup.mjs` renders each component with React's `renderToStaticMarkup`, and `npm test` runs it. 32 files under `components/` and `lib/` use JSX without importing React, so the grep in task 021 does not find them (the list is in `docs/VANILLA-MIGRATION.md`). Deleting the React files breaks `npm run markup` and `npm test`.
+- **Situation.** `scripts/markup.mjs` renders each component with React's `renderToStaticMarkup`, and `npm test` runs it. 32 files under `components/` and `lib/` use JSX without importing React, so the grep in task 021 does not find them (the list is in the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24)). Deleting the React files breaks `npm run markup` and `npm test`.
 - **Options.** (a) Keep React only as a build-time renderer in `scripts/`. The shipped theme has no React at runtime. (b) Write the markup source as HTML templates, with a small generator. (c) Keep JSX and the React JSX runtime as a dependency. (c) contradicts #221 ("no exceptions").
 - **Hub recommends (a).** It is the smallest change, `markup/reference.json` stays the same, and nothing shipped contains React. Revisit (b) later.
 - **Rule or one-off.** A rule. It decides what "no React" means in PRODUCT-LINE.md section 4, rule 11.

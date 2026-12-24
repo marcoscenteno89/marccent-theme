@@ -1,5 +1,5 @@
 # Task 004: Marccent Blocks: the React islands use the theme's plain-JS components
-Status: blocked
+Status: dropped (2026-12-24, superseded by tasks 008 and 009: Marcos's standing decision is vanilla only (2026-11-28), and on 2026-12-24 he asked to remove React from the islands; the theme already has no components/ folder on master, so "after 021" no longer applies). Issue #17 closed as superseded.
 Repo: marccent-blocks
 Issue: marccent-blocks#17
 Branch base: the repo's default branch

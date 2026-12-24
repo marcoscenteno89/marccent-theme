@@ -34,3 +34,7 @@ Not carried: pagination (`core/pagination.js` in #641), which #620 owns.
 
 ## Done when
 The three setups (gauge, radar, date-time) are on master through this PR, the checks in steps 4 and 5 pass, and the PR body says that #641's pagination part is not carried because #620 owns it.
+
+## Status (moved 2026-12-24)
+
+Status moved from the removed VANILLA-MIGRATION.md (2026-12-24): radar's React file is gone (PR #1184, data-maximum only). Gauge (core/gauge.js) and pagination (core/pagination.js) exist. Date-time's native <time> output is in #1074, still open. Stays open until #1074 merges.

@@ -8,16 +8,16 @@ The files are copied as written. The only changes are these:
    - `(WordPress only)`: a rule that all three WordPress adapters need (Marccent Content, Marccent Blocks, and marccent-wp).
    - `(marccent-wp only)`: a rule that only the marccent-wp theme needs (its settings in Appearance → Marccent theme, and its patterns).
    Lines without a mark apply to every adapter and every site.
-2. Links that pointed to a file outside this folder now point to the moved file, or say where the file is (see "Not moved"). The personal path in `BUILD.md`'s intro is now "the wp repo's root".
+2. Links that pointed to a file outside this folder now point to the moved file, or say where the file is (see "Not moved"). The personal path in the intro of `docs/processes/site-template-build.md` is now "the wp repo's root".
 
 | File | Topic | Applies to |
 |---|---|---|
-| [BUILD.md](../processes/site-template-build.md) (moved to docs/processes/ on 2026-12-09; a stub stays here) | The steps to build a site: new, or a clone of one already on the web. Section 3 (the content folder) is for every adapter, with each adapter's path listed in it; its WordPress details are marked. Sections 2, 4b.4 to 4b.6, 5, 6 and 8 are WordPress-only; the marked items in the intro's step list, 4a, 4b.3, 4b.5, 7, Monitoring and "When it goes live" are too. | Every adapter for the process; the marked parts for the WordPress adapters (and marccent-wp where marked) |
+| [BUILD.md](../processes/site-template-build.md) (moved to docs/processes/ on 2026-12-09; the stub was removed 2026-12-24) | The steps to build a site: new, or a clone of one already on the web. Section 3 (the content folder) is for every adapter, with each adapter's path listed in it; its WordPress details are marked. Sections 2, 4b.4 to 4b.6, 5, 6 and 8 are WordPress-only; the marked items in the intro's step list, 4a, 4b.3, 4b.5, 7, Monitoring and "When it goes live" are too. | Every adapter for the process; the marked parts for the WordPress adapters (and marccent-wp where marked) |
 | [content-rules.md](content-rules.md) | The rules for the content: the content folder, fields and the Loop, pages, the look and feel, search, tracking and consent, the business rules. Renamed from the template's `README.md`, which would clash with this index. | Every site; the marked parts for the WordPress adapters |
 
 ## Every adapter's content folder
 
-`BUILD.md` step 3 ("Content folder") lists, for each adapter, the path it reads, its files, and where the site's own styling is kept. The WordPress layout (`sites/<key>/content`, with `spec.js`, `business.json`, `types.json` and `import.php`) is marked `(WordPress only)`; the other adapters are listed there with their own path or "none" (issue #259).
+`docs/processes/site-template-build.md` step 3 ("Content folder") lists, for each adapter, the path it reads, its files, and where the site's own styling is kept. The WordPress layout (`sites/<key>/content`, with `spec.js`, `business.json`, `types.json` and `import.php`) is marked `(WordPress only)`; the other adapters are listed there with their own path or "none" (issue #259).
 
 ## Not moved
 

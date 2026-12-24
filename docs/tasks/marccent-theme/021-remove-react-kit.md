@@ -1,5 +1,5 @@
 # Task 021: remove React from the theme (react/, ./react, components/ React files)
-Status: blocked
+Status: done (2026-12-24, checked on master eeeb2b8: no file in the repo imports react or react-dom, no .jsx files, no react dependency in package.json)
 Repo: marccent-theme
 Issue: #221 (tracking: vanilla JS only, no React in the theme)
 Blocked by: tasks 125 to 131, 141, 146, 148, 149, 150, 161 to 164 (the React file deletions split out of this task on 2026-12-13), and the vanilla tasks listed in item 4 below. Scope after the split: only the last step (react/index.js, the ./react export, lib/ React helpers and any file left over). Run this task last.
