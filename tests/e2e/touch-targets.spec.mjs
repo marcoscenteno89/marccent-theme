@@ -54,8 +54,12 @@ for (const key of Object.keys(cases)) {
             return getComputedStyle(el).visibility !== 'hidden';
           })
           .map((el) => {
-            const box = el.getBoundingClientRect();
-            return { tag: el.tagName.toLowerCase(), text: text(el), width: box.width, height: box.height };
+            // A radio or checkbox is visually hidden behind its label (#1327): the label is the control a user taps,
+            // so the label is measured in its place.
+            const label = el.tagName === 'INPUT' ? [ ...(el.labels || []) ].find((item) => item.getClientRects().length > 0) : undefined;
+            const target = label ?? el;
+            const box = target.getBoundingClientRect();
+            return { tag: target.tagName.toLowerCase(), text: text(target), width: box.width, height: box.height };
           });
       }, CONTROLS);
 
