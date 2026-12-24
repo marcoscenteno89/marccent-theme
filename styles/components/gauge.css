@@ -22,7 +22,7 @@
 .gauge-unit { margin-inline-start: .2em; }
 
 /* Ring: the dial and the readout in one cell. */
-.gauge-ring { grid-template-areas: "gauge"; place-items: center; }
+.gauge-ring { grid-template-areas: "gauge"; }
 .gauge-ring > * { grid-area: gauge; }
 .gauge-ring .gauge-dial {
   width: 100%;

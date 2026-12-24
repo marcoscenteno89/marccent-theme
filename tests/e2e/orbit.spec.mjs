@@ -235,9 +235,9 @@ test('orbit group: a pick names its planet in its own hub and clears the others 
   await page.goto('/#orbit');
   await page.evaluate(() => {
     const planet = (name, fact, angle) => `<div data-component="orbit" data-period="30" class="cq orbit" style="place-self:center;width:60%">`
-      + `<div class="stack square circle orbit-stack"><div class="circle orbit-pointer" style="rotate:0deg"></div><div class="shape-ring orbit-ring"></div>`
+      + `<div class="stack square circle place-center"><div class="circle orbit-pointer" style="rotate:0deg"></div><div class="shape-ring orbit-ring"></div>`
       + `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg"></strong><p></p></div>`
-      + `<ul class="stack w-100 h-100 orbit-list"><li data-component="orbit-item" data-text="${fact}" class="stack orbit-item" `
+      + `<ul class="stack w-100 h-100 orbit-list place-center"><li data-component="orbit-item" data-text="${fact}" class="stack orbit-item center" `
       + `style="--item:10cqi;transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">`
       + `<button data-component="button" data-name="${name}" type="button" class="circle border bg orbit-button" aria-label="${name}" aria-pressed="false" style="color:inherit"></button>`
       + `</li></ul></div></div>`;
@@ -277,7 +277,7 @@ test('orbit: the centre image sits in the middle of the ring', async ({ page }) 
   const img = orbit.locator('img.orbit-center');
   await expect(img).toBeVisible();
   const a = await img.boundingBox();
-  const b = await orbit.locator('.orbit-stack').boundingBox();
+  const b = await orbit.locator(':scope > .stack').boundingBox();
   expect(Math.abs((a.x + a.width / 2) - (b.x + b.width / 2))).toBeLessThan(2);
   expect(Math.abs((a.y + a.height / 2) - (b.y + b.height / 2))).toBeLessThan(2);
 });
