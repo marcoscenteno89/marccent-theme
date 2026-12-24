@@ -1,3 +1,5 @@
+import { Cleanup } from './cleanup';
+
 /*
  * Counter and Stopwatch (components/ui/counter.js) in plain JS.
  *
@@ -26,6 +28,7 @@ const format = (t) => `${t.hour}:${t.minute}:${t.second}.${t.tos}`;
  * @returns {() => void}
  */
 const setupCounter = (el) => {
+  const cleanup = new Cleanup();
   const readout = el.querySelector('span') ?? el;
   const show = (ms) => { readout.textContent = format(splitTime(ms)); };
   let started = null;
@@ -46,11 +49,10 @@ const setupCounter = (el) => {
   };
   const watch = new MutationObserver(() => (el.hasAttribute('data-active') ? start() : stop()));
   watch.observe(el, { attributes: true, attributeFilter: [ 'data-active' ] });
+  cleanup.add(() => watch.disconnect());
+  cleanup.add(() => clearInterval(timer));
   if (el.hasAttribute('data-active')) start();
-  return () => {
-    watch.disconnect();
-    clearInterval(timer);
-  };
+  return () => cleanup.undo();
 };
 
 // A Button's look for the stopwatch's state: its text, icon, color and label (Stopwatch's Start / Stop).
@@ -75,6 +77,7 @@ const setupStopwatch = (root) => {
   const button = root.querySelector('[data-component~="button"]');
   const counter = root.querySelector('[data-component~="counter"]');
   if (!button || !counter) return;
+  const cleanup = new Cleanup();
   let last = null;
   const flip = () => counter.toggleAttribute('data-active', !counter.hasAttribute('data-active'));
   const sync = () => paint(button, counter.hasAttribute('data-active'));
@@ -83,16 +86,13 @@ const setupStopwatch = (root) => {
     last.textContent = `Last: ${format(e.detail)}`;
     root.append(last);
   };
-  button.addEventListener('click', flip);
-  root.addEventListener('marccent:stop', onStop);
+  cleanup.listen(button, 'click', flip);
+  cleanup.listen(root, 'marccent:stop', onStop);
   const watch = new MutationObserver(sync);
   watch.observe(counter, { attributes: true, attributeFilter: [ 'data-active' ] });
+  cleanup.add(() => watch.disconnect());
   sync();
-  return () => {
-    button.removeEventListener('click', flip);
-    root.removeEventListener('marccent:stop', onStop);
-    watch.disconnect();
-  };
+  return () => cleanup.undo();
 };
 
 export { setupCounter, setupStopwatch };
