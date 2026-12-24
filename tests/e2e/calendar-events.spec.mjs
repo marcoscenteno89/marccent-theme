@@ -48,6 +48,9 @@ test('two events on one day show two dots, and picking that day lists both in th
   const dayButton = root.locator(`button[data-date="${day}"]`);
   await expect(dayButton.locator('.calendar-dot')).toHaveCount(2);
   await expect(dayButton).toHaveAttribute('aria-label', /2 events/);
+  // The day number is a <time> element with the ISO date; its visible text is the day of the month.
+  await expect(dayButton.locator('time')).toHaveAttribute('datetime', day);
+  await expect(dayButton.locator('time')).toHaveText('15');
   await expect(root.locator('[aria-live="polite"]')).toContainText('Pick a day.');
   mkdirSync(SHOTS, { recursive: true });
   await root.screenshot({ path: `${SHOTS}/calendar-events-${width}-dots.png`, animations: 'disabled' });
