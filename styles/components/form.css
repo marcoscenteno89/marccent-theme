@@ -22,6 +22,8 @@
 .input:is(:focus, :focus-within) { border-color: var(--focus-border); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
 /* A tag input's text field is a plain input inside the box: the box shows the focus, so the field draws no ring of its own. */
 [data-component="tag-input"] > input:focus-visible { box-shadow: none; }
+/* TOUCH TARGETS (rule 16): the text field is at least 44 px tall at 375 px, so the box grows to hold it. */
+[data-component="tag-input"] > input[data-tag-entry] { min-height: 44px; }
 
 /* Field: label | input on one row, joined into one box (.joined on the markup: one shared border, only the outer
    corners rounded).
