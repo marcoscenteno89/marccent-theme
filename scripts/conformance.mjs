@@ -247,7 +247,7 @@ const ROOTS = {
   block: ['board', 'swiper', 'compare', 'divider', 'dock-items', 'field', 'inline-form', 'pairs', 'header',
     'map', 'marquee', 'menu', 'spinner', 'loader-bar', 'loader-bars', 'loader-dots', 'loader-flip', 'loader-orbit',
     'loader-pulse', 'loader-ring', 'calendar', 'card-fan', 'clock-analog', 'clock-flip', 'gauge', 'orbit', 'radar',
-    'scene', 'theme-editor', 'mini-theme-editor'],
+    'scene', 'theme-editor', 'mini-theme-editor', 'hex-grid', 'timeline'],
   replaced: ['input', 'table'], // a form control or a table: auto doesn't fill, so 100% is how they fill (it's the parent's width)
   inline: ['btn', 'chip', 'avatar', 'rating', 'fa', 'fa-solid', 'fa-regular', 'fa-brands'],
   overlay: ['consent', 'modal', 'float', 'toast', 'toggle-panel', 'menu-panel'], // outside the flow: sized against the screen
