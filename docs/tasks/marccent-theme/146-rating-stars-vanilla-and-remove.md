@@ -20,3 +20,7 @@ Rating.js exports Rating and Stars (Stars is part of Rating; settings has no Sta
 
 ## Removal process (added 2026-12-14, Hub)
 Removing a React file follows AGENTS.md (PR #869). Before the delete, list every use of `components/ui/rating.js`: `git grep -n -E "ui/rating\.js|from '\./rating'" -- components lib core scripts tests markup docs` (exclude CHANGELOG), and write each hit in the PR body. Allowed hits: `components/ui/rating.js` itself, its own test, and docs. Any other hit: stop and report it; do not delete. After the `git rm`, run the same grep again as the orphan scan; it is clean when no hit names `components/ui/rating.js`. Done only when the scan is clean and the PR is merged.
+
+## Status (moved 2026-12-24)
+
+Status moved from the removed VANILLA-MIGRATION.md (2026-12-24): components/ui/rating.js is gone. No core setup for rating exists (only the server renderer in scripts/markup-renderers/data.mjs). Code decides whether a define('rating') is needed (native radios may be enough, task 014). Stays open until decided.

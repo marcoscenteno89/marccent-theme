@@ -3,7 +3,7 @@
 > **WORK FLOWS DOWNSTREAM** (Marcos, 2026-11-20). Before any downstream work (adapters: marccent-blocks, marccent-content, marccent-wp, marccent-patterns, marccent-kits; then the sites), check for open core issues in marccent-theme that the work depends on, and do those first. If there are none, go straight to the downstream repo and do not touch core. Core means the shared pieces only: tokens, components, utilities and the markup reference. A change to a shared piece starts in marccent-theme, then moves downstream. A plugin-only fix (no shared piece involved, for example marccent-content #6 and #7) goes straight to its own repo. Hub orders `docs/tasks` so that open core tasks come first, and marks a downstream task `blocked` while a related core task is open.
 
 
-> **BEHAVIOR TAG (Marcos, 2026-12-06).** Each component in `docs/VANILLA-MIGRATION.md` (section "Behavior tag") has two marks: `Has JS` and `Needs migration`, each `yes` or `none`, with a reason. Any task or issue that says "work on behavior" or "move to vanilla JS" skips every component marked `Needs migration: none`. A "Done when" that says "every component" means every component marked `Needs migration: yes`. Do not write a vanilla twin for a `none` component.
+> **BEHAVIOR TAG (Marcos, 2026-12-06).** Each component in `docs/BEHAVIOR-TAG.md` has two marks: `Has JS` and `Needs migration`, each `yes` or `none`, with a reason. Any task or issue that says "work on behavior" or "move to vanilla JS" skips every component marked `Needs migration: none`. A "Done when" that says "every component" means every component marked `Needs migration: yes`. Do not write a vanilla twin for a `none` component.
 
 
 > **CODE: COMMIT, PUSH, PR, STOP.** Every change Code makes ends with: commit on a branch, `git push -u origin <branch>`, open a PR, report the PR link with a "Give to: Hub" line. Code NEVER merges any PR, even if asked; if asked, reply "Hub merges; I've stopped at the PR." Code never ends a session with uncommitted or unpushed work; if work can't be finished, commit it as WIP on its own branch and push it.
@@ -14,7 +14,7 @@ The channel between Hub and Code is the docs. Hub writes each task for Code as a
 
 Chrome has its own folder on the same channel, `docs/tasks/chrome/`, for browser checks only. Chrome reads it on github.com, not from a clone. Its format and its "check docs" steps are in `docs/tasks/chrome/README.md` and `docs/handoffs/chrome.md`. Everything in this README about the lifecycle applies to Chrome's tasks too, with two differences: the header says `Give to: Chrome`, and the header has an `Install:` line in place of `Branch base:`.
 
-> **ORDER (Marcos, 2026-12-01).** Vanilla JS migration first: task 012, then 010 and 014 to 021, then 022. Tasks 003, 007, 008 and 009 are queued behind it (`Status: blocked`). The full order and the React inventory are in `docs/VANILLA-MIGRATION.md`.
+> **ORDER (Marcos, 2026-12-01).** Vanilla JS migration first: task 012, then 010 and 014 to 021, then 022. Tasks 003, 007, 008 and 009 are queued behind it (`Status: blocked`). The full order and the React inventory are in the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24).
 
 ## Where tasks live
 
@@ -50,7 +50,7 @@ Then these sections, in this order: **Goal**, **Files**, **Exact steps**, **Chec
 5. **Hub verifies the PR** against the task and AGENTS.md, merges it under the merge gate, and then sets the task's `Status:` to `done` in a docs PR.
 6. **Blocked tasks are skipped.** Only Hub changes a `Status:` line. Code never edits a task file's status.
    **Exception (Marcos, 2026-12-06, decision on PR #491):** vanilla tasks 015 to 029 are `open`. A task whose earlier task in
-   `docs/VANILLA-MIGRATION.md` has not merged starts from that task's branch, and Code says so in its PR body. It rebases
+   the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24) has not merged starts from that task's branch, and Code says so in its PR body. It rebases
    after the earlier PR merges. Tasks 021 and 022 stay `blocked` until everything before them has merged.
 
 ## The "check docs" command

@@ -40,7 +40,7 @@ Totals: 121 files, about 1.0 MB of text. Git history: 97 commits touched `docs/`
 | PRODUCT-LINE.md | 48 KB | Rules. Cited by 79 files in the repo. |
 | AGENTS.md | 27 KB | Rules for every instance. Cited by the 7 `CLAUDE.md` files and `hub.md`. |
 | PATTERN-LIBRARY.md | 20 KB | Summary plus options and a recommendation. Overlaps PATTERNS.md (to verify). |
-| VANILLA-MIGRATION.md | 17 KB | The vanilla order and the behavior tag. Active until tasks 021 and 022 merge. |
+| VANILLA-MIGRATION.md (removed 2026-12-24) | 17 KB | The vanilla order and the behavior tag. Active until tasks 021 and 022 merge. |
 | PATTERNS.md | 17 KB | The patterns. Cited by test comments. |
 | TESTING.md | 15 KB | The test rules. Cited by 89 files in the repo. |
 | TICKETS.md | 12 KB | Old ticket IDs to GitHub issues. |
@@ -112,7 +112,7 @@ docs/
   site-template/            stays (3 files)
   archive/                  NEW: dated snapshots and superseded docs (see 2.3)
   one-1-0/                  NEW (optional, see 2.3): GOALS.md, PRIORITY.md, PARALLEL.md, proposals/1.0-exit-criteria.md
-  vanilla/                  NEW (later, after 021 and 022 merge): VANILLA-MIGRATION.md, VANILLA-HANDOUTS.md
+  vanilla/                  NEW (later, after 021 and 022 merge): VANILLA-MIGRATION.md (removed 2026-12-24), VANILLA-HANDOUTS.md
   reference/               NEW (optional): PATTERN-LIBRARY.md, KITS.md, SITE-BUILD.md, SITES.md
 ```
 
@@ -152,7 +152,7 @@ Status key: **move now** (no reader found), **after gate** (see the gate in the 
 | docs/proposals/1.0-exit-criteria.md | docs/one-1-0/1.0-exit-criteria.md | Marcos OK |
 | docs/patterns/orbit-clock.md | docs/archive/patterns/orbit-clock.md | Marcos OK after the check in 1.3 |
 | docs/VANILLA-HANDOUTS.md | docs/vanilla/VANILLA-HANDOUTS.md | After 021 and 022 merge |
-| docs/VANILLA-MIGRATION.md | docs/vanilla/VANILLA-MIGRATION.md | After 021 and 022 merge. Its path is linked from tasks 010 to 029. |
+| (VANILLA-MIGRATION.md, removed 2026-12-24) | (none) | Step dropped: the file is gone; the tag table is in docs/BEHAVIOR-TAG.md. |
 | docs/PATTERN-LIBRARY.md | docs/reference/PATTERN-LIBRARY.md | Marcos OK. Check overlap with PATTERNS.md first. |
 | docs/KITS.md | docs/reference/KITS.md | Marcos OK |
 | docs/SITE-BUILD.md | docs/reference/SITE-BUILD.md | Marcos OK. Check its links (7 inside docs). |
@@ -236,7 +236,7 @@ Each step is one PR in marccent-theme, one goal per PR (AGENTS.md rule 10). Each
 
 **Step 6. Reference group (only if Marcos wants it).** One PR: move `PATTERN-LIBRARY.md`, `KITS.md`, `SITE-BUILD.md`, `SITES.md` into `docs/reference/`. Update links: `SITE-BUILD.md` has 7 links into `docs/`, `SITES.md` has 5, `roles/*.md` cite `../SITE-BUILD.md` and `../SITES.md`. Update `docs/README.md`.
 
-**Step 7. Vanilla group (after tasks 021 and 022 merge).** One PR: move `VANILLA-MIGRATION.md` and `VANILLA-HANDOUTS.md` into `docs/vanilla/`. Update the links in tasks 010 to 029 (open tasks only), `docs/README.md`, and `docs/tasks/README.md`.
+**Step 7. Vanilla group (after tasks 021 and 022 merge).** One PR: move `VANILLA-HANDOUTS.md` into `docs/vanilla/` (VANILLA-MIGRATION.md was removed 2026-12-24). Update the links in tasks 010 to 029 (open tasks only), `docs/README.md`, and `docs/tasks/README.md`.
 
 **Step 8. Clean-up of the project files (outside the repo).** Marcos deletes the stale copies in the claude.ai project files after step 3, if he agrees. Hub does not delete them.
 

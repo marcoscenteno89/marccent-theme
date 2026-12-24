@@ -55,4 +55,4 @@ with the transform on the `li`, and a `<button>` (or a `<span>` when synced) ins
 
 ## Order (Hub, 2026-12-01)
 
-This is the first task Code takes. Tasks 014 to 021 follow in number order, then 010 and 022. See docs/VANILLA-MIGRATION.md.
+This is the first task Code takes. Tasks 014 to 021 follow in number order, then 010 and 022. See docs/tasks/marccent-theme/ (the migration order file was removed 2026-12-24).
