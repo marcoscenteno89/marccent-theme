@@ -48,10 +48,10 @@ const buttonIcon = (name) => (name.startsWith('fa-')
   : iconEl(name, 'fa-solid', 'btn-icon'));
 
 // The two button looks for a card (a pattern in marccent-patterns), in the mode's text color: filled (light in dark mode, dark in light mode) and
-// outlined. One-offs as inline styles: <Button style={CARD_BUTTON.filled} …>.
+// outlined. Filled is inline (its colors are the theme's custom properties); outlined is the btn-inherit class (button.css) and one custom property.
 const CARD_BUTTON = {
   filled: { backgroundColor: 'var(--body-color)', color: 'var(--body-bg)', borderColor: 'var(--body-color)' },
-  outline: { borderColor: 'currentColor', color: 'inherit', '--muted-bg': 'color-mix(in srgb, currentColor 15%, transparent)' },
+  outline: { '--muted-bg': 'color-mix(in srgb, currentColor 15%, transparent)' },
 };
 
 const TRACE = '<svg data-component="trace" class="trace" aria-hidden="true"><rect pathLength="100"></rect></svg>';
@@ -179,7 +179,7 @@ const divider = ({ shape, edge = 'top', size = 'md', motion, scroll, flip, page 
   const move = def.motions.includes(motion) ? motion : undefined;
   const follow = def.scrolls.includes(scroll) ? scroll : undefined;
   const layers = def.layers.map((layer) => el('i', [
-    ['style', style({ '--mask': layer.mask, ...(layer.opacity < 1 && { opacity: layer.opacity }) })],
+    ['style', style({ '--mask': layer.mask, ...(layer.opacity < 1 && { '--layer-opacity': layer.opacity }) })],
     ['data-x', follow === 'parallax' ? String(layer.x) : undefined],
     ['data-y', follow === 'parallax' ? String(layer.y) : undefined],
   ])).join('');
@@ -219,11 +219,12 @@ export const renderers = {
     className: f.classes || undefined,
     rest: [['data-component', 'button'], ...(f.newTab ? [['target', '_blank'], ['rel', 'noopener noreferrer']] : [])],
   }),
-  // The two looks of a StatCard's button: inline styles (CARD_BUTTON, above).
+  // The two looks of a StatCard's button (CARD_BUTTON, above): filled is inline, outlined is the btn-inherit class.
   cardButton: (f) => button({
     href: f.href,
     icon: f.icon || false,
     label: f.label,
+    className: f.look === 'outline' ? 'btn-inherit' : undefined,
     rest: [['data-component', 'button'], ['style', style(CARD_BUTTON[f.look])]],
   }),
   icon: (f) => iconEl(f.name, f.family, f.classes || undefined),
