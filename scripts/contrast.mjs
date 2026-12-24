@@ -144,8 +144,8 @@ const measure = (job) => {
         const y = Math.floor(i / 4 / canvas.width);
         if (inner && x >= inner.x && x < inner.x + inner.width && y >= inner.y && y < inner.y + inner.height) continue;
         const pixel = [ data[i], data[i + 1], data[i + 2], 1 ];
-        const shown = over(fg, pixel);
-        const r = ratio(shown, pixel);
+        // Gradient text: the pixel is the text's own colour (the gradient), read against the page behind it.
+        const r = job.behind ? ratio(pixel, job.behind) : ratio(over(fg, pixel), pixel);
         if (r < worst) worst = r;
         if (luminance(pixel) < luminance(darkest)) darkest = pixel.slice(0, 3);
         if (luminance(pixel) > luminance(lightest)) lightest = pixel.slice(0, 3);
@@ -184,9 +184,13 @@ const measure = (job) => {
     const bold = parseInt(style.fontWeight, 10) >= 700;
     const large = size >= 24 || (size >= 18.66 && bold);
     const required = large ? 3 : 4.5;
-    // Gradient text (background-clip: text) is painted by its background, not its colour: no single colour to measure.
+    // Gradient text (background-clip: text) is painted by its background, not its colour: each glyph pixel is the
+    // gradient at that spot. The gradient is sampled from a screenshot (the box with the gradient painted over it, the
+    // glyphs made transparent) and the page behind the element is the colour it is compared with.
     if (style.backgroundImage !== 'none' && (style.backgroundClip === 'text' || style.webkitBackgroundClip === 'text')) {
-      return results.push({ label, kind: 'text', measured: false, unsupported: 'gradient text (background-clip: text) has no single colour', required });
+      const behindText = behind(el.parentElement);
+      if (!behindText) return results.push({ label, kind: 'text', measured: false, unsupported: 'gradient text on an image behind it', required });
+      return results.push({ label, kind: 'text', measured: false, gradient: true, required, behind: behindText, probe: probeText(el) });
     }
     const bg = behind(el);
     const fg = rgba(style.color);
@@ -237,13 +241,19 @@ try {
           // Behind an image or gradient: hide the text (or the control) and sample the pixels where it sits.
           // Text: its colour is made transparent, so the screenshot is the background alone. Control: only the control
           // and the page around it are shown, so the ring around it is the page next to it.
-          const hide = r.kind === 'text'
-            ? `${r.probe.target} { color: transparent !important; text-shadow: none !important; }`
-            : `#sample * { visibility: hidden !important; } ${r.probe.target}, ${r.probe.target} * { visibility: visible !important; }`;
+          // Gradient text: the gradient is painted over the whole box (background-clip: border-box) and the glyphs are
+          // transparent, so the screenshot shows the gradient pixels the glyphs would be painted with.
+          const hide = r.gradient
+            ? `${r.probe.target} { color: transparent !important; text-shadow: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; }`
+            : r.kind === 'text'
+              ? `${r.probe.target} { color: transparent !important; text-shadow: none !important; }`
+              : `#sample * { visibility: hidden !important; } ${r.probe.target}, ${r.probe.target} * { visibility: visible !important; }`;
           const style = await tab.addStyleTag({ content: hide });
           const png = await tab.screenshot({ clip: r.probe.rect, fullPage: true, animations: 'disabled' });
           await style.evaluate((node) => node.remove());
-          const sampled = await tab.evaluate(measure, { png: png.toString('base64'), color: r.color, inner: r.probe.inner });
+          const sampled = await tab.evaluate(measure, r.gradient
+            ? { png: png.toString('base64'), behind: r.behind }
+            : { png: png.toString('base64'), color: r.color, inner: r.probe.inner });
           checked++;
           sampledPairs++;
           const ok = sampled.ratio >= r.required;
