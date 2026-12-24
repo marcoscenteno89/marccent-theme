@@ -2,8 +2,9 @@
  * Orbit in plain JS (the markup engine's Orbit; the React Orbit in components/visuals/effects.js was removed by task 138).
  *
  * The markup is the contract (task 012). An Orbit is [data-component="orbit"] holding, in its stack: the pointer (its
- * first .circle, turned by the inline rotate), the track, an optional wheel (an img with an inline rotate), the hub
- * (the [aria-live] div with a strong for the title and a p for the text), and a ul of li[data-component="orbit-item"].
+ * first .circle, turned by its --orbit-turn variable), the track, an optional wheel (an img.orbit-wheel, turned the same
+ * way), the hub (the [aria-live] div with a strong for the title and a p for the text), and a ul of
+ * li[data-component="orbit-item"].
  * Each item carries its angle on the ring in its inline transform, its title in its button's data-name, and its text
  * in data-text. Picking an item turns the pointer (and the wheel) the short way round to it.
  *
@@ -43,7 +44,7 @@ const orbits = new WeakMap();
 const setupOrbit = (root) => {
   const stack = root.querySelector(':scope > .stack');
   const pointer = stack && stack.querySelector(':scope > .circle');
-  const wheel = stack && [ ...stack.querySelectorAll(':scope > img') ].find((img) => img.style.rotate);
+  const wheel = stack && stack.querySelector(':scope > img.orbit-wheel');
   const hub = stack && stack.querySelector(':scope > [aria-live]');
   // The items are the stack's list's direct children, so a nested Orbit's items never count here; the closest() check
   // stays as a second guard.
@@ -59,7 +60,8 @@ const setupOrbit = (root) => {
   const sync = root.hasAttribute('data-sync');
   const interval = parseFloat(root.dataset.interval) || 4000;
   const clockIndex = () => Math.floor(localMs() / interval) % count;
-  let turn = parseFloat(pointer.style.rotate) || 0;
+  // The turn is --orbit-turn: set inline by the renderer at the start angle; the CSS turns the pointer and wheel by it.
+  let turn = parseFloat(pointer.style.getPropertyValue('--orbit-turn')) || 0;
   let active = 0;
   let picked = -1; // the item marked picked (-1: none)
   // Turning is off for visitors who ask for reduced motion (as the React Orbit does). The markup's own transitions are
@@ -101,8 +103,8 @@ const setupOrbit = (root) => {
     if (!period) {
       const delta = shortestTurn(turn, angles[i]);
       turn += delta;
-      pointer.style.rotate = `${turn}deg`;
-      if (wheel) wheel.style.rotate = `${turn + wheelOffset}deg`;
+      pointer.style.setProperty('--orbit-turn', `${turn}deg`);
+      if (wheel) wheel.style.setProperty('--orbit-turn', `${turn + wheelOffset}deg`);
     }
     active = i;
     show(i);
