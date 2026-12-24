@@ -244,7 +244,7 @@ changed deliberately, here first.
 
 15. **Reduced motion for every animation** (Marcos, 2026-12-24). Every CSS `animation` and `transition`, and every motion that JS starts, stops or is reduced to a non-moving end state when the user has `prefers-reduced-motion: reduce`. CSS does this in `styles/base/animations.css` (rule 12), with one `@media (prefers-reduced-motion: reduce)` block for the animation classes. JS motion checks `matchMedia` before it starts. Checked: none yet; task 221.
 
-16. **Touch targets at least 44 by 44 CSS px** (Marcos, 2026-12-24). At 375 px wide, every link, button and form control has a clickable area of at least 44 by 44 CSS px, counting its padding. The one exception is a link inside a sentence of running text; each exception is listed by name in the check, never decided per component. Checked: none yet; task 222.
+16. **Touch targets at least 44 by 44 CSS px** (Marcos, 2026-12-24). At 375 px wide, every link, button and form control has a clickable area of at least 44 by 44 CSS px, counting its padding. The one exception is a link inside a sentence of running text; each exception is listed by name in the check, never decided per component. A visually hidden native input (a radio, checkbox or file input at 1 by 1 px, such as a Rating's radio or a FileDrop's picker) does not count by itself: the check measures its visible label or star, which must be 44 by 44 px. It is not an exception and is not listed by name (Marcos, 2026-12-24, on the card "Approve these ten small technical answers together?"). Checked: none yet; task 222 (the check is `tests/e2e/touch-targets.spec.mjs`, run at 375 px).
 
 17. **Colour contrast at WCAG AA** (Marcos, 2026-12-24). Text has a contrast ratio of at least 4.5 to 1 against its background. Large text (24 px, or 18.66 px bold, and larger) and the parts of a control that a user needs to see (its border, its icon) have at least 3 to 1. This applies to every text and background token pair in every design style in `styles/themes/`, in light and dark. Checked: none yet; task 223.
 
@@ -390,6 +390,7 @@ everywhere becomes a rule above and its line goes.
   is in (no routing by `project:` label or title). Section 8 says so. The open issues filed in marccent-theme for
   other projects are moved to those repos.
 
+- 2026-12-24: hidden native inputs under rule 16 (Marcos, on the card "Approve these ten small technical answers together?", answered "Approve all ten"): a visually hidden input (1 by 1 px) is not the target. The touch-target check measures its visible label or star, which must be 44 by 44 px. Not an exception, so no entry in the exceptions list (the check's header in `tests/e2e/support/touch-targets.mjs`). Rating's stars, the tag input's entry and the file drop were fixed to pass (issue #1327, part of #1293).
 - 2026-12-23: the agent queue's rules (Marcos, in the project chat, 2026-12-23: "okay can we overwrite those"): every
   queue rule lives in agent-queue's `docs/SERVICE.md`. Only issue priority and "Blocked by" order queue work. The
   queue inbox (QUEUE-INBOX.md) and the In progress limit of 3 no longer apply.
