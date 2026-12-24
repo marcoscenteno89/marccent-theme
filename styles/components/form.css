@@ -20,6 +20,8 @@
 .input::placeholder { color: var(--muted-color); opacity: 1; }
 /* Focused, or holding what is (a tag input's text field). */
 .input:is(:focus, :focus-within) { border-color: var(--focus-border); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
+/* A tag input's text field is a plain input inside the box: the box shows the focus, so the field draws no ring of its own. */
+[data-component="tag-input"] > input:focus-visible { box-shadow: none; }
 
 /* Field: label | input on one row, joined into one box (.joined on the markup: one shared border, only the outer
    corners rounded).
