@@ -6,7 +6,8 @@
  * button's fill. Every style (styles/themes/*.css) is loaded from dist/ (run after npm run build) with each mode
  * (data-theme light and dark) on a fixed sample page built from the theme's own classes. Colours are read from the
  * browser's computed styles, so the theme's color-mix, oklch and palette values are what gets measured. Text
- * over a background image or gradient cannot be measured this way; it is reported as "not measured", not passed.
+ * over a background image or gradient cannot be read from the styles, so its pixels are sampled from a screenshot
+ * (the text or control hidden) and the worst pixel is the result.
  *
  *   npm run contrast            prints each failing pair and a count; exits 1 if any pair fails
  *   npm run contrast -- --all   prints every pair
@@ -72,7 +73,7 @@ await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 // Runs in the page: the contrast of every measured pair for the current sample.
-const measure = () => {
+const measure = (job) => {
   const ctx = document.createElement('canvas').getContext('2d');
   // Any CSS colour → [r, g, b, a] (0-255, 0-1), by letting the canvas normalise it.
   const rgba = (css) => {
@@ -115,24 +116,86 @@ const measure = () => {
     const [ hi, lo ] = [ luminance(a), luminance(b) ].sort((x, y) => y - x);
     return (hi + 0.05) / (lo + 0.05);
   };
+  // Second pass, for a pair behind an image or gradient: job.png is a screenshot of the area behind the text (or
+  // behind the control, with the control hidden), and every pixel in it is compared with the text (or control) colour.
+  // The worst pixel is the result: a fixed colour is closest to some pixel, which is not always the lightest or the
+  // darkest one, so checking only the two extremes could pass a pair that fails.
+  if (job) {
+    const img = new Image();
+    img.src = `data:image/png;base64,${job.png}`;
+    return img.decode().then(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const g = canvas.getContext('2d');
+      g.drawImage(img, 0, 0);
+      const { data } = g.getImageData(0, 0, canvas.width, canvas.height);
+      const fg = job.color;
+      let worst = Infinity;
+      let darkest = [ 255, 255, 255 ];
+      let lightest = [ 0, 0, 0 ];
+      let count = 0;
+      const inner = job.inner;
+      for (let i = 0; i < data.length; i += 4) {
+        const x = (i / 4) % canvas.width;
+        const y = Math.floor(i / 4 / canvas.width);
+        if (inner && x >= inner.x && x < inner.x + inner.width && y >= inner.y && y < inner.y + inner.height) continue;
+        const pixel = [ data[i], data[i + 1], data[i + 2], 1 ];
+        const shown = over(fg, pixel);
+        const r = ratio(shown, pixel);
+        if (r < worst) worst = r;
+        if (luminance(pixel) < luminance(darkest)) darkest = pixel.slice(0, 3);
+        if (luminance(pixel) > luminance(lightest)) lightest = pixel.slice(0, 3);
+        count++;
+      }
+      return { ratio: worst, count, darkest, lightest };
+    });
+  }
   const results = [];
+  // What the second pass needs about a pair that is behind an image: the element to hide, the box to sample, and the colour.
+  const probeText = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const box = range.getBoundingClientRect();
+    return { target: `#${el.id}`, kind: 'text', rect: { x: box.left + scrollX, y: box.top + scrollY, width: box.width, height: box.height } };
+  };
+  // A control is compared with the page next to it: the ring of pixels around its box, 6 px wide, with the rest of the
+  // sample page hidden. The control's own box (its border, fill and text) is the inner area, which is not sampled.
+  const probeControl = (el) => {
+    const box = el.getBoundingClientRect();
+    const left = Math.floor(box.left + scrollX);
+    const top = Math.floor(box.top + scrollY);
+    const width = Math.ceil(box.right + scrollX) - left;
+    const height = Math.ceil(box.bottom + scrollY) - top;
+    // The ring is clipped to the page (a screenshot clip can't start left of or above it), so the inner box moves with it.
+    const m = 6;
+    const x0 = Math.max(0, left - m);
+    const y0 = Math.max(0, top - m);
+    const x1 = Math.min(document.documentElement.scrollWidth, left + width + m);
+    const y1 = Math.min(document.documentElement.scrollHeight, top + height + m);
+    return { target: `#${el.id}`, kind: 'control', rect: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, inner: { x: left - x0, y: top - y0, width, height } };
+  };
   const textPair = (el, label) => {
     const style = getComputedStyle(el);
-    const bg = behind(el);
-    const fg = rgba(style.color);
     const size = parseFloat(style.fontSize);
     const bold = parseInt(style.fontWeight, 10) >= 700;
     const large = size >= 24 || (size >= 18.66 && bold);
     const required = large ? 3 : 4.5;
-    if (!bg) return results.push({ label, kind: 'text', measured: false, required });
+    // Gradient text (background-clip: text) is painted by its background, not its colour: no single colour to measure.
+    if (style.backgroundImage !== 'none' && (style.backgroundClip === 'text' || style.webkitBackgroundClip === 'text')) {
+      return results.push({ label, kind: 'text', measured: false, unsupported: 'gradient text (background-clip: text) has no single colour', required });
+    }
+    const bg = behind(el);
+    const fg = rgba(style.color);
+    if (!bg) return results.push({ label, kind: 'text', measured: false, required, color: fg, probe: probeText(el) });
     const shown = over(fg, bg);
     results.push({ label, kind: 'text', measured: true, required, ratio: ratio(shown, bg) });
   };
   const controlPair = (el, label, part) => {
     const bg = behind(el.parentElement);
-    if (!bg) return results.push({ label, kind: 'control', measured: false, required: 3 });
     const color = part === 'border' ? getComputedStyle(el).borderTopColor : getComputedStyle(el).backgroundColor;
     const fill = rgba(color);
+    if (!bg) return results.push({ label, kind: 'control', measured: false, required: 3, color: fill, probe: probeControl(el) });
     results.push({ label, kind: 'control', measured: true, required: 3, ratio: ratio(over(fill, bg), bg) });
   };
   for (const el of document.querySelectorAll('#sample [id^="s-"]')) {
@@ -153,7 +216,8 @@ const measure = () => {
 const browser = await chromium.launch();
 const failures = [];
 let checked = 0;
-let unmeasured = 0;
+let sampledPairs = 0;
+let notMeasured = 0;
 const lines = [];
 try {
   for (const design of styles) {
@@ -163,16 +227,35 @@ try {
       await tab.goto(`${base}/check?design=${design}&mode=${mode}`);
       await tab.evaluate(() => document.fonts.ready);
       const results = await tab.evaluate(measure);
-      await context.close();
       for (const r of results) {
         const name = `${design} ${mode} ${r.label}`;
-        if (!r.measured) { unmeasured++; lines.push(`NOT MEASURED ${name}: behind an image or gradient`); continue; }
+        if (!r.measured && r.unsupported) { notMeasured++; lines.push(`NOT MEASURED ${name}: ${r.unsupported}`); continue; }
+        if (!r.measured) {
+          // Behind an image or gradient: hide the text (or the control) and sample the pixels where it sits.
+          // Text: its colour is made transparent, so the screenshot is the background alone. Control: only the control
+          // and the page around it are shown, so the ring around it is the page next to it.
+          const hide = r.kind === 'text'
+            ? `${r.probe.target} { color: transparent !important; text-shadow: none !important; }`
+            : `#sample * { visibility: hidden !important; } ${r.probe.target}, ${r.probe.target} * { visibility: visible !important; }`;
+          const style = await tab.addStyleTag({ content: hide });
+          const png = await tab.screenshot({ clip: r.probe.rect, fullPage: true, animations: 'disabled' });
+          await style.evaluate((node) => node.remove());
+          const sampled = await tab.evaluate(measure, { png: png.toString('base64'), color: r.color, inner: r.probe.inner });
+          checked++;
+          sampledPairs++;
+          const ok = sampled.ratio >= r.required;
+          const line = `${ok ? 'PASS' : 'FAIL'} ${name} ${sampled.ratio.toFixed(2)}:1 (needs ${r.required}:1, worst of ${sampled.count} sampled pixels from rgb(${sampled.darkest.map(Math.round)}) to rgb(${sampled.lightest.map(Math.round)}))`;
+          if (!ok) failures.push(line);
+          if (!ok || showAll) lines.push(line);
+          continue;
+        }
         checked++;
         const ok = r.ratio >= r.required;
         const line = `${ok ? 'PASS' : 'FAIL'} ${name} ${r.ratio.toFixed(2)}:1 (needs ${r.required}:1)`;
         if (!ok) failures.push(line);
         if (!ok || showAll) lines.push(line);
       }
+      await context.close();
     }
   }
 } finally {
@@ -181,7 +264,7 @@ try {
 }
 
 for (const line of lines) console.log(line);
-console.log(`\n${styles.length} styles x ${MODES.length} modes: ${checked} pairs measured, ${failures.length} failing, ${unmeasured} not measured (background image or gradient).`);
+console.log(`\n${styles.length} styles x ${MODES.length} modes: ${checked} pairs checked (${sampledPairs} from sampled pixels behind an image or gradient), ${failures.length} failing, ${notMeasured} not measured (gradient text: see its line).`);
 if (failures.length) {
   console.error(`contrast: ${failures.length} pair(s) below the WCAG AA minimum (rule 17).`);
   process.exit(1);
