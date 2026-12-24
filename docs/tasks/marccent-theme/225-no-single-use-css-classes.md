@@ -34,4 +34,4 @@ Check that no CSS class is used in only one place without an exemption (rule 19)
 The check is on master in `npm test`, the output is clean, and the PR is open with the output pasted.
 
 ## Notes
-Rule 19 is Marcos's, typed in the project chat on 2026-12-24. Rule 9 (width) and rule 10 (no reach into another component) still apply to any generic class that is added.
+Rule 19 is Marcos's, typed in the project chat on 2026-12-24: "try to not use single class css instances, instead use generic classes to cover the gaps". He wrote "try to", so the check's hard fail is his call: Needs Marcos to confirm fail or warn-only before this task's check goes into `npm test`. Rule 9 (width) and rule 10 (no reach into another component) still apply to any generic class that is added.

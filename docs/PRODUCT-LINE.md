@@ -248,7 +248,7 @@ changed deliberately, here first.
 
 18. **No console output in `lib/` and `core/`** (Marcos, 2026-12-24). The code in `lib/` and `core/` never calls `console.*`. A failure a visitor must see is shown on the page; a failure for a developer is thrown or returned to the caller. Checked: none yet; task 224 (two parts: `lib/` now, `core/` after Marcos names the replacement).
 
-19. **No single-use CSS classes** (Marcos, 2026-12-24, in the project chat). A new CSS class used by only one rule or one component's markup is not added. The need is covered by a generic class (a utility in `utilities.css`, a variant, or a setting) that any item can take. A component's own root class and its state classes are exempt. Rules 9 and 10 still apply: a generic class never sets a size on a component's root that rule 9 gives to its container, and never reaches another component's root. Checked: none yet; task 225.
+19. **Avoid single-use CSS classes** (Marcos, 2026-12-24, in the project chat: "try to not use single class css instances, instead use generic classes to cover the gaps"). Avoid adding a CSS class that only one rule or one component's markup uses. Cover the gap with a generic class (a utility in `utilities.css`, a variant, or a setting) that any item can take. A component's own root class and its state classes are exempt. Rules 9 and 10 still apply: a generic class never sets a size on a component's root that rule 9 gives to its container, and never reaches another component's root. Checked: none yet; task 225.
 
 ## 5. Settings: one standard everywhere
 
