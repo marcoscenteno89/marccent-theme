@@ -80,3 +80,7 @@ body {
 @supports not (backdrop-filter: blur(1px)) {
   [data-theme] :is(.bg, .menu-panel, .modal, .toast), .nav.bg { background-color: var(--surface); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
