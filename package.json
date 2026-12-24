@@ -59,6 +59,7 @@
     "affected": "node scripts/affected.mjs",
     "status": "node scripts/status.mjs",
     "url-map": "node scripts/url-map.mjs",
+    "layout-check": "node scripts/layout-check.mjs",
     "e2e": "playwright test --trace off",
     "test:headed": "playwright test --headed --trace off",
     "test:ui": "playwright test --ui"
