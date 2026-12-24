@@ -129,6 +129,7 @@
    .col-center: children stacked and packed in the middle (like flex-col-center). */
 .center { display: grid; place-items: center; grid-auto-flow: column; }
 .col-center { display: grid; place-items: center; align-content: center; }
+.inline-row { display: inline-grid; grid-auto-flow: column; align-items: center; }
 
 /* Icon row: an icon's square, then the text taking the rest, then anything after it (a time, a button) as wide as
    its content. A file in a list, a step in a timeline, a notification. */
