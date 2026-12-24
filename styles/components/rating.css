@@ -7,10 +7,11 @@
 /* d-inline-grid auto-cols gap-xs fs-lg on the markup; the icons a square a little over the glyph (not the default's
    padding round it), so the stars sit close. */
 .rating { --icon-size: 1.4em; }
-.rating-star { cursor: pointer; transition: color var(--duration), scale var(--duration); }
+.rating-star { cursor: pointer; text-decoration: none; transition: color var(--duration), scale var(--duration); }
 .rating:disabled .rating-star { cursor: not-allowed; opacity: .5; }
 .rating-star:hover { scale: 1.15; }
-.rating-star:has(:focus-visible) { border-radius: var(--radius-control); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
+.rating-star:has(:focus-visible),
+.rating-star:focus-visible { border-radius: var(--radius-control); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
 
 /* Stars: stack d-inline-grid w-max on the markup (its stars' width, not the cell's: the clip is a share of them). */
 .stars-fill { clip-path: inset(0 calc(100% - var(--value)) 0 0); }
