@@ -1,5 +1,5 @@
 # Task 128: delete section.js (containers) and divider.js
-Status: open
+Status: done (2026-12-24, checked on master eeeb2b8: components/widgets/section.js and divider.js are gone)
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13); #463 (variant setting on Section and Alert)
 Blocked by: task 073 (#759) merged; PR #463 merged (it changes section.js).

@@ -1,5 +1,5 @@
 # Task 130: delete expand-button.js and toggle-button.js (after the theme editor tasks)
-Status: open
+Status: done (2026-12-24, checked on master eeeb2b8: expand-button.js and toggle-button.js are gone)
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13)
 Blocked by: task 074, 075, 076 merged; task 099 merged (designs.js imports both files); task 125 merged (menu.js imports toggle-button.js); PR #807 merged (animations.js imports toggle-button.js); PR #758 merged (nav.js imports toggle-button.js); task 073 (#759) merged.

@@ -1,5 +1,5 @@
 # Task 131: delete nav.js and popover.js (Popover, Tooltip, LinkPreview, RadialMenu, StepBar, Tab, TabBar, Dock)
-Status: open
+Status: done (2026-12-24, checked on master eeeb2b8: nav.js and popover.js React files are gone)
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13); PR #758 (task 016, nav setup; fix PR #877, task 112)
 Blocked by: PR #758 merged (nav setup in core/); task 126 merged (code-tabs.js imports nav.js); task 073 (#759) merged.
