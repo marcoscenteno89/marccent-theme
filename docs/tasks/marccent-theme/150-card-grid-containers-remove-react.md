@@ -1,5 +1,5 @@
 # Task 150: Card and Grid containers — remove their React files
-Status: open
+Status: done (2026-12-24, checked on master eeeb2b8: components/widgets/layout.js and section.js are gone)
 Repo: marccent-theme
 Issue: #221; open one labeled `project: marccent-theme`, kind `feature`
 Blocked by: task 149 (layout.js still exports HexGrid, HexFlip, Timeline, TimelineItem). Task 134 is merged.

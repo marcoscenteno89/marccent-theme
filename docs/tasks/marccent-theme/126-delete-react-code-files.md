@@ -1,5 +1,5 @@
 # Task 126: delete the React files of Code and CodeTabs
-Status: open
+Status: done (2026-12-24, checked on master eeeb2b8: components/ui/code.js and code-tabs.js are gone; core/code-tabs.js is the plain-JS twin)
 Repo: marccent-theme
 Issue: #221 (split from task 021 on 2026-12-13)
 Blocked by: task 073 (#759) merged; task 030 PR #618 (code-tabs onChange, task 118) merged. code-tabs.js imports ui/code.js, and task 118 writes its vanilla twin.
