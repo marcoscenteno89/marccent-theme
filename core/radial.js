@@ -37,7 +37,11 @@ const radialMenu = (ring) => {
   };
   const set = (on) => { open = on; paint(); };
 
-  const onButton = () => set(!open);
+  // Opening the menu moves focus to its first item (APG Menu Button).
+  const onButton = () => {
+    set(!open);
+    if (open) items[0]?.focus();
+  };
   const onEscape = (e) => {
     if (e.key !== 'Escape' || !open) return;
     set(false);
@@ -45,13 +49,31 @@ const radialMenu = (ring) => {
   };
   const onPick = () => set(false);
 
+  // With the menu open, ArrowDown and ArrowUp move focus between the items (wrapping at the ends), Home and End go to
+  // the first and last.
+  const onArrows = (e) => {
+    if (!open || !items.length) return;
+    const last = items.length - 1;
+    const current = items.indexOf(document.activeElement);
+    let next;
+    if (e.key === 'ArrowDown') next = current < 0 || current === last ? 0 : current + 1;
+    else if (e.key === 'ArrowUp') next = current <= 0 ? last : current - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = last;
+    else return;
+    e.preventDefault();
+    items[next].focus();
+  };
+
   button.addEventListener('click', onButton);
   document.addEventListener('keydown', onEscape);
+  ring.addEventListener('keydown', onArrows);
   items.forEach((item) => item.addEventListener('click', onPick));
   paint();
   return () => {
     button.removeEventListener('click', onButton);
     document.removeEventListener('keydown', onEscape);
+    ring.removeEventListener('keydown', onArrows);
     items.forEach((item) => item.removeEventListener('click', onPick));
   };
 };
