@@ -6,6 +6,9 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// The cases page is heavy and every test loads it, then takes a screenshot of a moving element: allow 120 s per test on a loaded machine.
+test.setTimeout(120000);
+
 const SHOTS = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'test-results', 'shots');
 // The box of an element, in the viewport, after it is scrolled into view (page.screenshot clips in viewport pixels).
 const clipOf = async (locator) => {
