@@ -6,6 +6,7 @@
 .input {
   width: 100%;
   min-width: 0;
+  min-height: 44px; /* touch target at 375 px (rule 16): inputs, selects and the search box of a DataTable */
   padding: var(--control-pad);
   border: var(--border-width) solid;
   border-radius: var(--radius-control);
@@ -43,6 +44,8 @@
 .input:user-invalid:focus { box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--secondary) 25%, transparent); }
 .input:disabled { color: var(--muted-color); background-color: var(--muted-bg); cursor: not-allowed; }
 .field:has(> :required) > .field-label::after { content: ' *'; color: var(--secondary-ink); } /* required marker */
+/* StepForm's step tabs ("1. Contact"): buttons in the form's control row, a touch target at 375 px (rule 16). */
+[data-component="step-form"] > div > button { min-height: 44px; }
 
 /* INLINE FORM: the fields and the submit button on one row once the container is 40rem wide (stacked with a
    small gap below that, like the layout-* classes). In the row they are joined into one bar: no gap, every
