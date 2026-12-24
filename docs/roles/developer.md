@@ -8,7 +8,7 @@ Related: [SITE-BUILD.md](../SITE-BUILD.md) is the site checklist (the "what"). T
 
 ## 0. Code and design rules (short list)
 
-The rules are defined in the sources in brackets, not here. If a rule changes, change its source; do not edit this list to match. Sources: [PRODUCT-LINE.md](../PRODUCT-LINE.md) (PL), [AGENTS.md](../AGENTS.md) (AG), [TESTING.md](../TESTING.md) (TE), [WORKING.md](../WORKING.md) (WK). Where two sources disagree, see "Open conflicts" below.
+The rules are defined in the sources in brackets, not here. If a rule changes, change its source; do not edit this list to match. Sources: [PRODUCT-LINE.md](../PRODUCT-LINE.md) (PL), [AGENTS.md](../AGENTS.md) (AG), [TESTING.md](../TESTING.md) (TE), [WORKING.md](../WORKING.md) (WK).
 
 Summary:
 - Native HTML first, then MDN, then JavaScript. The theme is vanilla JS only; no React in the theme.
@@ -62,23 +62,6 @@ Summary:
 - Chrome checks are judgment checks, not a CI gate. The Chrome step format is `Chrome:` (full SHA), `Steps:`, `Expect:`, `Report:`. (TE 1, TE 5)
 - The private-field test runs before any merge that touches `inc/`. (TE 3b)
 
-**Open conflicts: open, see the rules review. Do not pick a side.**
-- Merge gate: Chrome PASS before merge (TE 1; AG merge gate) against the 2026-12-23 decision that removes the old release gate (PL 9).
-- Issue routing: `project:` labels (AG 2; WK 2) against routing by repo with no label (PL 9, 2026-12-23).
-- Chrome against Playwright for logins: a 2026-12-11 decision says Playwright covers no-login pages and Chrome is for logins. TE 1 does not say this.
-- Hovers: the rule says all hovers live in `hovers.css` (PL 4.12). Six component files have hover rules (`button.css`, `menu.css`, `table.css`, `dock.css`, `card-fan.css`, `form.css`).
-- `!important`: no written rule. Six real uses on master (`base.css`, `dock.css`, `menu.css`, `colors.css`, `animations.css`).
-- Keyframes: the rule says new ones go in `animations.css` (AG 15). Twelve older files on master have their own keyframes.
-
-**Proposed rules: needs Marcos's OK. These are not rules yet.**
-- Visible focus (`:focus-visible`) on every interactive element.
-- Every motion respects `prefers-reduced-motion`.
-- A minimum touch target size (the number is open, e.g. 44 px).
-- A minimum color contrast for each token pair.
-- No `console` output in `lib/` or `core/`.
-- `!important` only for `[hidden]` and motion pause.
-
-Source for the list above: `rules/programming-and-design-rules-2026-12-24.md` in the project files (review of master, 2026-12-24).
 
 ## 1. Inputs (what the Developer must have before starting)
 
