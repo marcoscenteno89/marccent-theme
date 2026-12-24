@@ -150,7 +150,7 @@ const resetControl = (scope, extra) => `<button type="button" class="${buttonCla
 // The design style as an expand button with a select in it (core/design-cards.js designSelect), with the default style selected.
 const designControl = (id) => `<div data-component="expand-button" id="${id}" role="group" aria-label="Design Style" title="Design Style"`
   + ' data-name="design-style" class="btn hover-expand">'
-  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="theme-design-select">`
+  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain theme-design-select">`
   + DESIGN_OPTIONS.map((d) => `<option value="${esc(d.id)}"${d.id === DEFAULT_DESIGN ? ' selected' : ''}>${esc(d.title)}</option>`).join('')
   + '</select></span></div>';
 
