@@ -81,16 +81,16 @@ const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-sec
   image, imageAlt = '', shade = 50, variant, className, content }) => {
   const media = image
     ? `<img${attrs([['class', 'cover-img'], ['src', image], ['alt', imageAlt], ['loading', 'lazy'], ['decoding', 'async']])}/>`
-      + el('div', [['aria-hidden', 'true'], ['style', style({ background: `rgb(0 0 0 / ${shade}%)` })]])
+      + el('div', [['aria-hidden', 'true'], ['class', 'section-shade'], ['style', style({ '--section-shade': `rgb(0 0 0 / ${shade}%)` })]])
     : '';
   const inner = el('div', [
-    ['class', cx(width, verticalPadding, 'grid cols-1', gap, center && 'text-center justify-center', image && surface)],
-    ['style', style(image ? { position: 'relative', alignContent: 'center', color: '#fff' } : minimumHeight ? { alignContent: 'center' } : undefined)],
+    ['class', cx(width, verticalPadding, 'grid cols-1', gap, center && 'text-center justify-center', image && surface,
+      (image || minimumHeight) && 'section-centered', image && 'position-relative section-on-image')],
   ], content);
   return el(tag, [
     ['data-theme', mode || undefined],
-    ['class', cx('wrap wrap-fluid', image ? 'stack' : surface, variant && `variant-${variant}`, className)],
-    ['style', style(minimumHeight ? { minHeight: minimumHeight, ...(!image && { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }) } : undefined)],
+    ['class', cx('wrap wrap-fluid section', image ? 'stack' : surface, minimumHeight && 'section-least', variant && `variant-${variant}`, className)],
+    ['style', style(minimumHeight ? { '--section-min-height': minimumHeight } : undefined)],
   ], media + inner);
 };
 
