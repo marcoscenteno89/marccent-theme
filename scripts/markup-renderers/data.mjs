@@ -322,7 +322,7 @@ const consent = (f) => {
   const policy = f.policy ? ` <a href="${esc(f.policy)}">Privacy policy</a>` : '';
   return `<div data-component="consent" role="dialog" aria-label="Cookies" hidden="" class="consent bg border round shadow pad grid cols-1 gap-sm">`
     + `<p>${esc(f.text)}${policy}</p>`
-    + `<div class="row-wrap cols-end gap-sm"><button type="button" class="btn" data-consent="no">${esc(f.reject)}</button>`
+    + `<div class="row-wrap grid-right gap-sm"><button type="button" class="btn" data-consent="no">${esc(f.reject)}</button>`
     + `<button type="button" class="btn primary" data-consent="yes">${esc(f.accept)}</button></div></div>`;
 };
 

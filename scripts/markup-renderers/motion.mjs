@@ -46,7 +46,7 @@ export const renderers = {
   cardFan: (f) => {
     const cards = f.cards;
     const items = cards.map((title, i) =>
-      `<div class="card-fan-item" style="--i:${i}"><article class="bg border round pad grid cols-1 content-start gap-sm text-center justify-center"><strong>${esc(title)}</strong></article></div>`).join('');
+      `<div class="card-fan-item" style="--i:${i}"><article class="bg border round pad grid cols-1 grid-top gap-sm text-center justify-center"><strong>${esc(title)}</strong></article></div>`).join('');
     return `<div data-component="card-fan" class="card-fan" role="group" aria-label="${esc(f.label ?? 'Cards')}" tabindex="0" style="--cards:${cards.length};--card-fan-spread:${f.spread ?? 14}deg">${items}</div>`;
   },
   // Board (removed from components/ui/board.js by task 143): one square button per cell of a rows x cols grid, in a single .grid fixed.
