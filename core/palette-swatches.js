@@ -79,7 +79,7 @@ const setupPaletteSwatches = (root) => {
       return;
     }
     root.className = 'grid items-center gap-xs';
-    root.innerHTML = `<div class="swiper w-100 theme-swatch-pad"><div class="swiper-wrapper">${squares.map((s) => `<div class="swiper-slide theme-swatch-slide" style="width:auto">${s}</div>`).join('')}</div></div>${pager()}`;
+    root.innerHTML = `<div class="swiper w-100 theme-swatch-pad"><div class="swiper-wrapper">${squares.map((s) => `<div class="swiper-slide" style="width:auto">${s}</div>`).join('')}</div></div>${pager()}`;
     startSlider(current);
   };
 

@@ -14,7 +14,6 @@
 
 .theme-swatch { width: var(--icon-size); aspect-ratio: 1; padding: 0; }
 .theme-swatch-pad { padding: 4px; }
-.theme-swatch-slide { width: auto; }
 .theme-swatch-pager { margin-top: 0; }
 
 .theme-design-card { grid-template-rows: auto 1fr auto; color: var(--body-color); }
