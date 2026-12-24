@@ -6,8 +6,8 @@ Issue: marccent-theme#1352
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none (task 228 is merged)
-Needs Marcos: whether the weekday labels lose their column-header role (see "Accessibility trade-off"). Code does the rest; if Marcos says keep the role, Code stops at step 2 and asks.
-Decision: Marcos, 2026-12-24: "calendar needs to be rebuilt as grid system"; "we stay as generic as possible"; "replace what you can with the classes we already have"; "just use an h5" (weekday labels). No new class is added by this task.
+Needs Marcos: none
+Decision: Marcos, 2026-12-24: "Yes, use h5" (tap on the card, relayed by the coordinator; he accepts losing the column-header role on the weekday labels); "calendar needs to be rebuilt as grid system"; "we stay as generic as possible"; "replace what you can with the classes we already have"; "just use an h5" (weekday labels). No new class is added by this task.
 
 ## Goal
 
