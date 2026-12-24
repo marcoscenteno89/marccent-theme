@@ -311,14 +311,13 @@ function readAllowlist(path) {
 
 // ---------- the run ----------
 
-function analyze(opts) {
-  const findings = [];
-  const add = (check, key) => findings.push({ check, key, level: LEVEL[check], scan: SCAN[check] });
+// Every stylesheet rule under --styles (the generated ones left out).
+function readRules(opts) {
+  return cssFiles(opts.styles).flatMap((file) => parseCss(file, opts.styles));
+}
 
-  // CSS: every stylesheet under --styles, except the generated ones.
-  const rules = cssFiles(opts.styles).flatMap((file) => parseCss(file, opts.styles));
-
-  // A1: the same rule (ancestors, selector and declarations) written more than once.
+// A1: the same rule (ancestors, selector and declarations) written more than once.
+function checkDuplicateRules(rules, add) {
   const sameRule = new Map();
   for (const r of rules) {
     if (!r.decls.length) continue;
@@ -330,39 +329,41 @@ function analyze(opts) {
     const [first, ...others] = group;
     for (const other of others) add('dup-rule', `${first.selector} | ${first.rel}:${first.line} = ${other.rel}:${other.line}`);
   }
+}
 
-  // A2: one class defined in two or more files.
+// A2: one class defined in two or more files. Returns every class named in any selector.
+function checkDuplicateClasses(rules, add) {
   const definers = new Map();
   for (const r of rules) if (r.cls) addToSet(definers, r.cls, r.rel);
   for (const [cls, files] of definers) {
     if (files.size > 1) add('dup-class', `.${cls} in ${[...files].sort().join(', ')}`);
   }
-  const anyDefined = new Set(rules.flatMap((r) => selectorClasses(r.selector)));
+  return new Set(rules.flatMap((r) => selectorClasses(r.selector)));
+}
 
-  // Utilities: a class with a rule in utilities.css, variants.css or layout.css. Their declarations are the ones in those files.
+// Utilities: a class with a rule in utilities.css, variants.css or layout.css, and its declarations from those files.
+function indexUtilities(rules) {
   const utilityDecls = new Map();
   for (const r of rules) {
     if (!r.cls || !r.inUtilityFile) continue;
     if (!utilityDecls.has(r.cls)) utilityDecls.set(r.cls, []);
     utilityDecls.get(r.cls).push(...r.decls);
   }
-  const utilityNames = [...utilityDecls.keys()].sort();
   const bySignature = new Map();
   const byDeclaration = new Map();
-  for (const name of utilityNames) {
+  for (const name of [...utilityDecls.keys()].sort()) {
     const decls = utilityDecls.get(name);
     if (!bySignature.has(decls.join(';'))) bySignature.set(decls.join(';'), name);
     for (const decl of decls) if (!byDeclaration.has(decl)) byDeclaration.set(decl, name);
   }
+  return { utilityDecls, bySignature, byDeclaration };
+}
 
-  // Rendered markup: the cases in the reference file.
-  const reference = JSON.parse(readFileSync(opts.reference, 'utf8'));
+// Rendered markup: the classes used, each static inline declaration per case, and how often each declaration appears.
+function scanMarkup(reference, allowed) {
   const usedClasses = new Set();
   const inlineCount = new Map();
   const inlineStatic = [];
-  const { allowed, problems } = readAllowlist(opts.allowlist);
-  for (const problem of problems) add('allowlist', problem);
-
   for (const [component, cases] of Object.entries(reference)) {
     for (const item of cases) {
       const caseKey = `${component} / ${item.case}`;
@@ -383,32 +384,45 @@ function analyze(opts) {
       }
     }
   }
+  return { usedClasses, inlineCount, inlineStatic };
+}
 
-  // C1: a class that duplicates a utility, and an inline declaration that a utility already has.
+// C1: a class in the markup whose declarations are exactly those of a utility.
+function checkClassDuplicatesUtility(usedClasses, rules, utilities, add) {
   for (const cls of [...usedClasses].sort()) {
-    if (utilityDecls.has(cls)) continue;
+    if (utilities.utilityDecls.has(cls)) continue;
     const decls = rules.filter((r) => r.cls === cls).flatMap((r) => r.decls);
     if (!decls.length) continue;
-    const util = bySignature.get(decls.join(';'));
+    const util = utilities.bySignature.get(decls.join(';'));
     if (util) add('class-duplicates-utility', `.${cls} = .${util}`);
   }
+}
+
+// C1: an inline declaration that a utility already has.
+function checkInlineDuplicatesUtility(inlineCount, utilities, add) {
   for (const [key] of inlineCount) {
-    const util = byDeclaration.get(key);
+    const util = utilities.byDeclaration.get(key);
     if (util) add('inline-duplicates-utility', `${key} = .${util}`);
   }
+}
 
-  // C2: a class in the markup that no stylesheet defines (Font Awesome and script hooks are not styles).
+// C2: a class in the markup that no stylesheet defines (Font Awesome and script hooks are not styles).
+function checkClassUndefined(usedClasses, anyDefined, add) {
   for (const cls of [...usedClasses].sort()) {
     if (cls.startsWith('fa-') || cls.startsWith('js-')) continue;
     if (!anyDefined.has(cls)) add('class-undefined', `.${cls}`);
   }
+}
 
-  // B: static inline styles, each occurrence, and the ones that repeat.
+// B: static inline styles, each occurrence, and the declarations that repeat.
+function checkInlineStatic({ inlineStatic, inlineCount }, add) {
   for (const { caseKey, key } of inlineStatic) add('inline-static', `${caseKey} | ${key}`);
   for (const [key, count] of inlineCount) if (count >= 2) add('inline-repeated', key);
+}
 
-  // S: the component source.
-  const sourceFiles = existsSync(opts.components) ? walk(opts.components, (path) => path.endsWith('.js')) : [];
+// S: the static and unknown inline styles in the component source.
+function checkSourceStyles(componentsDir, allowed, add) {
+  const sourceFiles = existsSync(componentsDir) ? walk(componentsDir, (path) => path.endsWith('.js')) : [];
   for (const file of sourceFiles) {
     for (const hit of scanSource(readFileSync(file, 'utf8'))) {
       const where = `${rel(file)}:${hit.line}`;
@@ -416,7 +430,29 @@ function analyze(opts) {
       else if (!allowed.has(declKey(hit.prop, hit.value))) add('src-static', `${where} | ${hit.prop}:${hit.value}`);
     }
   }
+}
 
+function analyze(opts) {
+  const findings = [];
+  const add = (check, key) => findings.push({ check, key, level: LEVEL[check], scan: SCAN[check] });
+
+  // CSS (A, C1 for classes, C2 input).
+  const rules = readRules(opts);
+  checkDuplicateRules(rules, add);
+  const anyDefined = checkDuplicateClasses(rules, add);
+  const utilities = indexUtilities(rules);
+
+  // Rendered markup: the cases in the reference file, and the allowlist (its problems are findings).
+  const reference = JSON.parse(readFileSync(opts.reference, 'utf8'));
+  const { allowed, problems } = readAllowlist(opts.allowlist);
+  for (const problem of problems) add('allowlist', problem);
+  const markup = scanMarkup(reference, allowed);
+
+  checkClassDuplicatesUtility(markup.usedClasses, rules, utilities, add);
+  checkInlineDuplicatesUtility(markup.inlineCount, utilities, add);
+  checkClassUndefined(markup.usedClasses, anyDefined, add);
+  checkInlineStatic(markup, add);
+  checkSourceStyles(opts.components, allowed, add);
   return findings;
 }
 
