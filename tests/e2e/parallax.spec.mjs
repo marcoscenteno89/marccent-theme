@@ -4,6 +4,9 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkComponent } from "./support/check-component.mjs";
 
+// This machine's cases page is slow (axe alone takes 6-17s per case), so each test here gets 2 minutes, not 30 seconds.
+test.setTimeout(120_000);
+
 checkComponent("parallax");
 
 // The .parallax class (styles/base/animations.css): a scene of two layers at two speeds. Each layer moves by its own
@@ -27,6 +30,15 @@ const buildScene = () => {
 // not moved, so this is the layer's translate. The computed `translate` is not used: Chrome reports it as a calc()
 // with percentages (e.g. "0px calc(-10% - 80px)"), which has no single number to read.
 const translateY = (node) => node.getBoundingClientRect().top - node.parentElement.getBoundingClientRect().top;
+
+// A screenshot of the box as it is drawn now. An element screenshot waits for the element to stop moving, which the
+// scroll-driven layers never do while Playwright scrolls to them, so this takes the page's pixels at its rect instead.
+// The clip is in page coordinates (fullPage), so a scene scrolled out of view is still captured.
+const shot = async (page, locator, path) => {
+  const box = await locator.boundingBox();
+  const scrollY = await page.evaluate(() => window.scrollY);
+  await page.screenshot({ path, fullPage: true, clip: { x: box.x, y: box.y + scrollY, width: box.width, height: box.height } });
+};
 
 const nextFrames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
@@ -58,7 +70,7 @@ test.describe('parallax scene (.parallax class)', () => {
         fast: await fast.evaluate(translateY),
         animation: await slow.evaluate((el) => getComputedStyle(el).animationName),
       });
-      await scene.screenshot({ path: join(SHOTS, `parallax-scene-${width}-${offset}.png`) });
+      await shot(page, scene, join(SHOTS, `parallax-scene-${width}-${offset}.png`));
     }
     testInfo.annotations.push({ type: 'samples', description: JSON.stringify(samples) });
 
@@ -94,7 +106,7 @@ test.describe('parallax scene (.parallax class)', () => {
         expect(await layer.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
         expect(await layer.evaluate((el) => getComputedStyle(el).translate)).toBe('none');
       }
-      await scene.screenshot({ path: join(SHOTS, `parallax-scene-${width}-reduced-motion.png`) });
+      await shot(page, scene, join(SHOTS, `parallax-scene-${width}-reduced-motion.png`));
       expect(errors, errors.join('\n')).toEqual([]);
     });
   });
