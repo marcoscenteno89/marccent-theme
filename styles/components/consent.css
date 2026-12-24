@@ -13,6 +13,8 @@
 .consent[hidden] { display: none; }
 .consent > p { margin: 0; }
 .consent [data-consent] { min-height: 44px; } /* this banner's answer buttons: touch target at 375 px (rule 16) */
+/* The policy link in the question: its box is 44 px tall (rule 16) while the negative margin keeps the sentence's line height. */
+.consent > p > a { display: inline-flex; align-items: center; min-height: 44px; margin-block: calc((44px - 1lh) / -2); }
 }
 
 @media (width < 40rem) {
