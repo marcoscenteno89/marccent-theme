@@ -1,6 +1,7 @@
 import {
   Ellipse, Rect, createColor, linearGradient, randomPosition, metaballPath, glowSprite, randomWanderPath, wander
 } from "../lib/util/canvas.js";
+import { reducedMotion } from "./motion";
 
 /*
  * Canvas animations on the Scene in lib/util/canvas.js, each a class (extends Animation): setup() builds its objects once,
@@ -177,7 +178,13 @@ class Fire extends Animation {
     const x = avg * 0.0015;
     const y = avg * 0.001;
     this.wind = { x: 0, y: -0.2 };
-    this.timer = setInterval(() => Object.assign(this.wind, { x: p.random(-x, x), y: p.random(0, -y) }), 3000);
+    // The drift is motion too: none for reduced motion (the draw loop is stopped as well, canvas-background.js), and a
+    // change to the setting while it runs ends it.
+    const drift = () => {
+      if (reducedMotion()) { clearInterval(this.timer); return; }
+      Object.assign(this.wind, { x: p.random(-x, x), y: p.random(0, -y) });
+    };
+    if (!reducedMotion()) this.timer = setInterval(drift, 3000);
   }
 
   // Every theme shade (or each fixed color) as a glow sprite, fading into the page color.

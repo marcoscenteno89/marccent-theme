@@ -62,11 +62,16 @@ const setupOrbit = (root) => {
   let turn = parseFloat(pointer.style.rotate) || 0;
   let active = 0;
   let picked = -1; // the item marked picked (-1: none)
-  // Turning is off for visitors who ask for reduced motion (as the React Orbit does).
-  if (reducedMotion()) {
-    pointer.style.transition = 'none';
-    if (wheel) wheel.style.transition = 'none';
-  }
+  // Turning is off for visitors who ask for reduced motion (as the React Orbit does). The markup's own transitions are
+  // kept, so turning the setting off again puts them back.
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const transitions = [ pointer, wheel ].filter(Boolean).map((el) => [ el, el.style.transition ]);
+  // Still: a turn already under way jumps to where it ends (changing the transition does not stop one that runs).
+  const setTransitions = (still) => transitions.forEach(([ el, original ]) => {
+    el.style.transition = still ? 'none' : original;
+    if (still) el.getAnimations().forEach((anim) => anim.finish());
+  });
+  setTransitions(motion.matches);
 
   // Marks item i as picked, and shows its name and text in the hub (i -1: none marked, the hub empty). A synced item is a
   // span (not clickable), marked the same.
@@ -120,24 +125,43 @@ const setupOrbit = (root) => {
   // screen; for visitors who ask for reduced motion it doesn't turn at all.
   const period = sync ? 0 : parseFloat(root.dataset.period) || 0;
   const direction = Number(root.dataset.direction) === -1 ? -1 : 1;
-  const turns = period > 0 && !reducedMotion()
-    ? lis.map((li, i) => {
+  // The ring's animations exist only while motion is allowed: none are made for reduced motion, and a change to it
+  // cancels them (or makes them again).
+  let turns = [];
+  const startTurns = () => {
+    if (!period || turns.length || motion.matches) return;
+    turns = lis.map((li, i) => {
       const at = (deg) => ringTransform(deg, 'var(--orbit-radius)');
       const anim = li.animate([ { transform: at(angles[i]) }, { transform: at(angles[i] + 360 * direction) } ],
         { duration: period * 1000, iterations: Infinity, easing: 'linear' });
       anim.pause(); // starts once on screen and not hovered
       return anim;
-    })
-    : [];
+    });
+  };
+  const stopTurns = () => {
+    turns.forEach((anim) => anim.cancel());
+    turns = [];
+  };
   let onScreen = false;
   const scheduleOrTurn = () => {
-    if (turns.length) turns.forEach((anim) => (onScreen && !hovered ? anim.play() : anim.pause()));
+    turns.forEach((anim) => (onScreen && !hovered && !motion.matches ? anim.play() : anim.pause()));
     schedule();
   };
-  if (turns.length) {
-    cleanup.push(() => turns.forEach((anim) => anim.cancel()));
+  if (period > 0) {
+    startTurns();
+    cleanup.push(stopTurns);
     cleanup.push(watchInView(root, (on) => { onScreen = on; scheduleOrTurn(); }));
   }
+
+  // A change to the setting while the Orbit is up: reduced motion stops the ring and the timer; off again, they start.
+  const onMotionChange = () => {
+    setTransitions(motion.matches);
+    if (motion.matches) stopTurns();
+    else startTurns();
+    scheduleOrTurn();
+  };
+  motion.addEventListener('change', onMotionChange);
+  cleanup.push(() => motion.removeEventListener('change', onMotionChange));
 
   // autoPlay: one timer per pick, and only while the Orbit is on screen, not hovered or focused, and motion is allowed.
   // Not with period or sync: a turning Orbit doesn't also step, and a synced one follows the clock.
