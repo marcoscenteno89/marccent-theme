@@ -50,3 +50,27 @@ test('code tabs: each tab shows its own code panel, one at a time (click and arr
 
   expect(errors, errors.join('\n')).toEqual([]);
 });
+
+// The bar under the tabs is one tab wide (1 over the tab count) and slides under the picked tab. Passing: its width is a
+// tab's width, and after a click its left edge is that tab's left edge.
+test('code tabs: the indicator is one tab wide and moves under the picked tab', async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+
+  await page.goto('/#codeTabs');
+  const box = page.locator('section[id="codeTabs"] [data-component="tab-bar"]').first();
+  const tabs = box.getByRole('tab');
+  const indicator = box.locator('.code-tabs-indicator');
+  const left = (locator) => locator.evaluate((el) => el.getBoundingClientRect().left);
+  const width = (locator) => locator.evaluate((el) => el.getBoundingClientRect().width);
+
+  expect(Math.abs((await width(indicator)) - (await width(tabs.nth(0))))).toBeLessThan(1);
+  await tabs.nth(1).click();
+  await expect.poll(async () => Math.abs((await left(indicator)) - (await left(tabs.nth(1)))), { timeout: 5000 }).toBeLessThan(1);
+  await box.screenshot({ path: `test-results/shots/code-tabs-indicator-${testInfo.project.name}.png` });
+
+  expect(errors, errors.join('\n')).toEqual([]);
+});

@@ -1,0 +1,14 @@
+@import "../layers.css";
+/* CODE TABS (codeTabs in scripts/markup-renderers/data.mjs): a tab per language over one code panel each, and the bar under
+   the tabs that slides to the picked tab (translate stays inline: the runtime writes it on every pick). The bar is 1 over the
+   tab count wide (--cols, set inline). */
+@layer components {
+.code-tabs { min-width: 0; } /* the root may be a grid item: a long line scrolls in its pre, not past the page */
+.code-tabs-source { min-height: 12em; }
+.code-tabs-indicator {
+  height: 3px;
+  width: calc(100% / var(--cols));
+  border-radius: 3px;
+  transition: translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);
+}
+}
