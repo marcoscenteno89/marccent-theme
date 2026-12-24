@@ -17,7 +17,7 @@ Blocked by: core work (marccent-theme). Do not queue these items before then.
 3. **Remove the Scenery block** (task 005, `docs/tasks/marccent-blocks/005-remove-scenery-block.md`, marccent-blocks issue #20). Runs only after the Scenery removal (theme PR #920) is on the pinned theme, which item 1 covers.
 4. **Rebuild the Stat card block on the StatCard pattern** (task 006, `docs/tasks/marccent-blocks/006-rebuild-stat-card-block-on-pattern.md`, marccent-blocks issue #21). Runs after the pattern merged and the theme StatCard removal (PR #939) is pinned.
 
-5. **Vanilla islands: the front end and the editor previews stop using React components** (task 008, `docs/tasks/marccent-blocks/008-vanilla-islands.md`, issue #39). Blocked by theme tasks 131, 146, 148, 150, 161, 164, 021 and 098 / 018b-d (see the task). Replaces item 4 of the old task 004 (`004-react-islands-after-021.md`, dropped 2026-12-24).
+5. **Vanilla islands: the front end and the editor previews stop using React components** (task 008, `docs/tasks/marccent-blocks/008-vanilla-islands.md`, issue #39). Blocked by theme tasks 131, 146, 148, 150, 161, 164, 021 and 098 / 018b-d (see the task). Replaces item 4 of the old task 004 (`004-react-islands-after-021.md (removed 2026-12-24)`, dropped 2026-12-24).
 6. **Remove the last React leftovers from Blocks** (task 009, `docs/tasks/marccent-blocks/009-remove-react-islands.md`, issue #40). Runs after 008, 003, 005 and 006.
 
 ## Notes
