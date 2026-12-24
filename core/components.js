@@ -224,6 +224,9 @@ defineLazy('parallax', () => (CSS.supports('animation-timeline', 'view()')
   ? Promise.resolve(() => undefined)
   : import('./parallax').then(({ watchParallax }) => (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)))));
 
+// Compare: the range input moves the divide (--pos on the root), without React (core/compare.js).
+defineLazy('compare', () => import('./compare').then(({ compare }) => compare));
+
 // Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
 defineLazy('gauge', () => import('./gauge').then(({ setupGauge }) => setupGauge));
 defineLazy('radar', () => import('./radar').then(({ setupRadar }) => setupRadar));
