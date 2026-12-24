@@ -80,16 +80,19 @@ const measure = (job) => {
     // Chrome reports the theme's colour-mix() values as color(srgb r g b / a) with 0-1 channels; the canvas can't read those.
     const srgb = css.match(/^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)$/);
     if (srgb) return [ ...srgb.slice(1, 4).map((c) => Number(c) * 255), srgb[4] === undefined ? 1 : Number(srgb[4]) ];
+    // Any other colour (hex, rgb(), oklch(), ...) is read by painting one pixel: the canvas reports oklch() as text,
+    // which can't be parsed as numbers, so the pixel is the only reliable reading. Unset colours are ignored by the
+    // canvas and keep the sentinel, which is then checked against the input.
+    ctx.clearRect(0, 0, 1, 1);
     ctx.fillStyle = '#000000';
     ctx.fillStyle = css;
-    const v = ctx.fillStyle;
-    if (v === '#000000' && !/^(black|#000|#000000|rgba?\(0, 0, 0)/.test(css)) throw new Error(`cannot read colour: ${css}`);
-    if (v.startsWith('#')) {
-      const n = parseInt(v.slice(1), 16);
-      return [ (n >> 16) & 255, (n >> 8) & 255, n & 255, 1 ];
-    }
-    const m = v.match(/[\d.]+/g).map(Number);
-    return [ m[0], m[1], m[2], m.length > 3 ? m[3] : 1 ];
+    if (ctx.fillStyle === '#000000' && !/^(black|#000|#000000|rgba?\(0, 0, 0)/.test(css)) throw new Error(`cannot read colour: ${css}`);
+    ctx.fillRect(0, 0, 1, 1);
+    const [ r, g, b, a ] = ctx.getImageData(0, 0, 1, 1).data;
+    // The pixel is premultiplied by its alpha: divide it back out (exact for opaque colours).
+    if (a === 0) return [ 0, 0, 0, 0 ];
+    const alpha = a / 255;
+    return [ r / alpha, g / alpha, b / alpha, alpha ];
   };
   const over = (top, under) => {
     const a = top[3];
@@ -207,9 +210,9 @@ const measure = (job) => {
   const input = document.getElementById('s-input');
   controlPair(input, 's-input border', 'border');
   const primary = document.getElementById('s-btn-primary');
-  controlPair(primary, 's-btn-primary fill', 'fill');
+  controlPair(primary, 's-btn-primary border', 'border');
   const secondary = document.getElementById('s-btn-secondary');
-  controlPair(secondary, 's-btn-secondary fill', 'fill');
+  controlPair(secondary, 's-btn-secondary border', 'border');
   return results;
 };
 
