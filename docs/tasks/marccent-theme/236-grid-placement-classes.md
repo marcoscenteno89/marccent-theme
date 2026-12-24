@@ -96,7 +96,7 @@ Important: `justify-content` and `align-content` only show when the tracks do NO
 
 ## Downstream (not in this PR; Hub files them after the theme release)
 
-The old classes are used in the other repos. Those repos keep pinning the old theme until each one is moved (rule 5, docs/AGENTS.md), so this PR does not touch them. Found by `gh api -X GET search/code` on 2024-12-24, default branches; each hit must be read before a task is written:
+The old classes are used in the other repos. Those repos keep pinning the old theme until each one is moved (rule 5, docs/AGENTS.md), so this PR does not touch them. Found by `gh api -X GET search/code` on 2026-12-24, default branches; each hit must be read before a task is written:
 - `content-start`: marccent-blocks (`src/blocks/stat-card/index.js`, `src/blocks/card/deprecated.js`, `src/blocks/card/index.js`, `inc/markup.php`, `tools/fixtures/0.3.1.json`); marccent-content (`blocks/loop/render.php`); marccent-patterns (`patterns/bento.html`, `patterns/footer.html`, `patterns/pricing.html`, `patterns/stat-card.html`); django-marccent (`marccent/templatetags/marccent.py`, `tests/markup-reference.json`); marccent-company (`docs/site-template/content-rules.md` etc.).
 - `cols-end`: marccent-blocks (`inc/markup.php`); django-marccent (`tests/markup-reference.json`).
 - Stays downstream for now: `cols-center` (blocks: `src/blocks/grid/*`, `src/blocks/menu/index.js`, `inc/markup.php`; patterns `hero.html`; django), and `content-center` (patterns `hero.html`).
