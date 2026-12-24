@@ -36,7 +36,7 @@ A PR changes something a person sees, and its issue or task names a Chrome check
 The first line names the task path and the `Install:` value. Then one line per step:
 
 ```
-docs/tasks/chrome/016-theme-cases-pr-645.md | Install: head 993298c5
+docs/tasks/chrome/016-theme-cases-pr-645.md (removed 2026-12-24) | Install: head 993298c5
 1. PASS | https://localhost:4321/#dark ... saw: palette cards visible, text legible
 2. FAIL | ... saw: spinner in place of the toggles
 3. UNCLEAR | ... reason: the page did not show the toggle
