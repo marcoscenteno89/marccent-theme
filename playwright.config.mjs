@@ -1,25 +1,28 @@
 // Playwright for the cases page (docs/TESTING.md, sections 2 and 8). The cases page is served by `npm run cases`, and
 // each test runs at three widths: phone 375, tablet 768, desktop 1280.
-// The port is the first free one from 4173 up. Several worktrees run their own cases page on this machine, so a fixed
-// port can already be taken by another worktree's server; that server is never reused, because its code may be
-// different from this checkout's.
+// The port is one the OS hands out at random (or CASES_PORT when it is set). Several worktrees run their own cases page
+// on this machine and start them at the same moment, so a scan up from a fixed port (4173) sends them all to the same
+// port: the probe passes, another worktree's server takes it, and Playwright reports "already used". A random port
+// makes that collision unlikely. A server already on the port is never reused, because its code may be different from
+// this checkout's.
 import { createServer } from 'node:net';
 import { defineConfig } from '@playwright/test';
 
-const firstPort = Number(process.env.CASES_PORT || 4173);
-
-const freePort = (start) => new Promise((resolve, reject) => {
-  const probe = (port) => {
-    if (port > start + 200) return reject(new Error(`no free port from ${start}`));
-    const server = createServer();
-    server.once('error', () => probe(port + 1));
-    server.listen(port, '127.0.0.1', () => server.close(() => resolve(port)));
-  };
-  probe(start);
+const randomFreePort = () => new Promise((resolve, reject) => {
+  const server = createServer();
+  server.once('error', reject);
+  server.listen(0, '127.0.0.1', () => {
+    const { port } = server.address();
+    server.close(() => resolve(port));
+  });
 });
 
 // Workers reload this file, so the port picked by the main process is handed on through the environment.
-const PORT = process.env.CASES_PORT_IN_USE ? Number(process.env.CASES_PORT_IN_USE) : await freePort(firstPort);
+const PORT = process.env.CASES_PORT_IN_USE
+  ? Number(process.env.CASES_PORT_IN_USE)
+  : process.env.CASES_PORT
+    ? Number(process.env.CASES_PORT)
+    : await randomFreePort();
 process.env.CASES_PORT_IN_USE = String(PORT);
 
 export default defineConfig({
