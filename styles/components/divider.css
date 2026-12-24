@@ -14,7 +14,7 @@
 .divider-top { bottom: calc(100% - 1px); } /* 1px over the section, so no hairline shows between them */
 .divider-bottom { top: calc(100% - 1px); scale: 1 -1; }
 .divider-page { background-color: var(--body-bg); }
-.divider > i { position: absolute; inset: 0; background: inherit; background-clip: border-box; mask: var(--mask) 0 0 / 100% 100% no-repeat; }
+.divider > i { position: absolute; inset: 0; background: inherit; background-clip: border-box; mask: var(--mask) 0 0 / 100% 100% no-repeat; opacity: var(--layer-opacity, 1); }
 .divider[data-flip] > i { scale: -1 1; }
 /* Rolling: two copies side by side (the shapes that roll tile), slid by one. */
 .divider:is([data-motion="roll"], [data-motion="tide"], [data-motion="swell"]) > i { inset-inline: 0 auto; width: 200%; mask-size: 50% 100%; mask-repeat: repeat-x; }

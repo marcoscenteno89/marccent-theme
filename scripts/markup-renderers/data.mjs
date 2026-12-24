@@ -247,9 +247,17 @@ const price = (f) => {
   return `<span data-component="price" class="d-inline-grid auto-cols gap-x-sm items-end nums-tabular"><span class="visually-hidden">${esc(hidden)}</span>${was}${current}</span>`;
 };
 
-// Rating (components/ui/rating.js, removed by task 146): a row of radio stars, each labeled for a screen reader.
+// Rating (components/ui/rating.js, removed by task 146): a row of radio stars, each labeled for a screen reader. With
+// links (T-039), one star per link instead: each star is a link to its URL, and the row is a group, not a form field.
 const rating = (f) => {
   const name = f.name ?? 'rating';
+  if (f.links?.length) {
+    const linked = f.links.map((href, i) => {
+      const n = i + 1;
+      return `<a href="${esc(href)}" class="rating-star">${icon(f.icon ?? 'star')}<span class="visually-hidden">${n} ${n === 1 ? (f.icon ?? 'star') : `${f.icon ?? 'star'}s`}</span></a>`;
+    }).join('');
+    return `<div data-component="rating" class="rating d-inline-grid auto-cols gap-xs fs-lg" role="group" aria-label="${esc(f.label)}">${linked}</div>`;
+  }
   const stars = Array.from({ length: f.maximum }, (_, i) => {
     const n = i + 1;
     return `<label for="id-1-${n}" class="rating-star"><input id="id-1-${n}" type="radio" class="visually-hidden" name="${esc(name)}" value="${n}"/>`
