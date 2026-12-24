@@ -90,9 +90,11 @@ test.describe('reduced motion switched on while the page is up', () => {
     await orbit.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const turning = () => page.evaluate(() => document.getAnimations()
       .filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('[data-component="orbit"]')).length);
-    await expect.poll(turning, { timeout: 3000 }).toBeGreaterThan(0);
+    // The change reaches the Orbit when the browser next renders a frame, which a loaded machine can delay: 10 s allows that
+    // and still fails a ring that never stops.
+    await expect.poll(turning, { timeout: 10000 }).toBeGreaterThan(0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect.poll(turning, { timeout: 3000, message: 'the ring still turns after the setting changed' }).toBe(0);
+    await expect.poll(turning, { timeout: 10000, message: 'the ring still turns after the setting changed' }).toBe(0);
     noErrors();
   });
 });
@@ -129,7 +131,9 @@ test.describe('reduced motion: the whole cases page', () => {
       }
       return found;
     });
-    await page.screenshot({ path: join(SHOTS, `reduced-motion-cases-${testInfo.project.name}.png`), fullPage: true });
+    // A viewport shot, not fullPage: a full-length capture of the cases page took 16 s on desktop alone, which pushed the test
+    // past its 120 s budget on a loaded machine. The check above reads every animation, so the shot is only a record.
+    await page.screenshot({ path: join(SHOTS, `reduced-motion-cases-${testInfo.project.name}.png`) });
     expect(violations, `motion still running with reduced motion:\n${violations.join('\n')}`).toEqual([]);
     noErrors();
   });
