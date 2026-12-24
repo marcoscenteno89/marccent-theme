@@ -3,8 +3,10 @@
  * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, HexGrid, HexFlip and Timeline
  * (React, removed by task 149), and the Map (React, removed by task 162)) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
- * No imports: no React, no components.
+ * No React, no components. The Icon is shared with data.mjs (icon.mjs). No other imports.
  */
+
+import { icon } from './icon.mjs';
 
 // React's escaping for text and attribute values.
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
@@ -12,12 +14,6 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
-
-// An Icon (the React Icon, removed by #1213), with an optional inline style.
-const icon = (name, { style, className } = {}) => {
-  const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
-  return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
-};
 
 // The Button a page gets (the React Button, removed by #1213) for a plain text button, with the attributes given in order.
 const button = (attrs, label) => `<button data-component="button"${attrs}>${label}</button>`;

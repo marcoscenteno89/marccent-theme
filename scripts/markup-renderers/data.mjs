@@ -3,8 +3,11 @@
  * (clock, count-up, gauge, radar, calendar, code and code tabs, compare, counter and stopwatch, data table, pagination,
  * price, rating, stars, date-time, contact, consent) render on the server, as plain strings, with the same post-processing
  * markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React,
- * no components. Dates and numbers use the platform's Intl, as the component's server render does.
+ * no components. Dates and numbers use the platform's Intl, as the component's server render does. The Icon is shared
+ * with visuals.mjs (icon.mjs). No other imports.
  */
+
+import { icon } from './icon.mjs';
 
 // React's escaping for text and attribute values.
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
@@ -12,12 +15,6 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
-
-// An Icon (the React Icon, removed by #1213).
-const icon = (name, { style, className } = {}) => {
-  const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
-  return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
-};
 
 // Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N). The filter's url is per digit,
 // so it is the custom property --clock-digit-filter (styles/components/clock.css reads it as the filter).
