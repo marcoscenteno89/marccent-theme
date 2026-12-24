@@ -12,19 +12,25 @@ const WIDTHS = [
 for (const { name, width, height } of WIDTHS) {
   test(`state classes (${name}): mode and top classes show and hide with the page's state`, async ({ page }) => {
     await page.setViewportSize({ width, height });
+    // The cases page runs every component's animations; with reduced motion they stop, so the page answers the checks
+    // in time on a busy machine. The state classes are checked on display and opacity, not on motion, and reduced motion
+    // also drops the fade (utilities.css: .scrolled-only's transition), so each state reads at once.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const problems = [];
     page.on('console', (msg) => { if (msg.type() === 'error') problems.push(`console: ${msg.text()}`); });
     page.on('pageerror', (err) => problems.push(`pageerror: ${err.message}`));
     await page.goto('/');
 
-    // One visible probe per class, appended to the body, so only the stylesheet decides whether each one shows.
+    // One visible probe per class, at the top of the body, so only the stylesheet decides whether each one shows. They
+    // sit at the top so that a screenshot never scrolls the page: a scroll past the offset makes the engine
+    // (core/scrolled.js) set <html data-scrolled> itself, over the state this test sets.
     await page.evaluate(() => {
-      for (const cls of [ 'dark-only', 'light-only', 'top-only', 'scrolled-only' ]) {
+      for (const cls of [ 'scrolled-only', 'top-only', 'light-only', 'dark-only' ]) {
         const probe = document.createElement('div');
         probe.className = cls;
         probe.dataset.probe = cls;
         probe.textContent = cls;
-        document.body.appendChild(probe);
+        document.body.prepend(probe);
       }
     });
     const shown = (cls) => page.locator(`[data-probe="${cls}"]`).evaluate((el) => {
