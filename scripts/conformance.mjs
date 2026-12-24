@@ -244,7 +244,7 @@ if (option('--render')) {
 // Sizing: each component root's kind. A file in styles/components with none of these fails, so a new component has
 // to say what it is. Other classes (parts, modifiers, states) aren't roots: a rule on a part is sized inside its root.
 const ROOTS = {
-  block: ['board', 'swiper', 'compare', 'divider', 'dock-items', 'field', 'inline-form', 'pairs', 'header',
+  block: ['board', 'swiper', 'pagination', 'compare', 'divider', 'dock-items', 'field', 'inline-form', 'pairs', 'header',
     'map', 'marquee', 'menu', 'spinner', 'loader-bar', 'loader-bars', 'loader-dots', 'loader-flip', 'loader-orbit',
     'loader-pulse', 'loader-ring', 'calendar', 'card-fan', 'clock-analog', 'clock-flip', 'gauge', 'orbit', 'radar',
     'scene', 'theme-editor', 'mini-theme-editor'],

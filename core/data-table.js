@@ -156,7 +156,7 @@ const dataTable = (root) => {
   let sort = null;
   let page = 1;
 
-  const pager = make('nav', 'grid fixed gap-0 divide border round', { 'data-component': 'pagination', 'aria-label': 'Pages' });
+  const pager = make('nav', 'pagination grid fixed gap-0 divide border round', { 'data-component': 'pagination', 'aria-label': 'Pages' });
   if (pageSize) {
     root.insertBefore(pager, status);
   }

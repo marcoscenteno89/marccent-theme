@@ -219,7 +219,7 @@ const pagination = (f) => {
     item('Next page', Math.min(pages, current + 1), '›', 'Next page'),
     item('Last page', pages, '»', 'Last page'),
   ];
-  const nums = `<nav data-component="pagination" class="grid fixed gap-0" style="--cols:${pages + 4}" aria-label="${esc(f.label)}">`;
+  const nums = `<nav data-component="pagination" class="pagination grid fixed gap-0" style="--cols:${pages + 4}" aria-label="${esc(f.label)}">`;
   return nums + cells[0] + cells[1] + numbers + cells[3] + cells[4] + '</nav>';
 };
 
