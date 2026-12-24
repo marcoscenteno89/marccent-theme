@@ -185,7 +185,7 @@ const divider = ({ shape, edge = 'top', size = 'md', motion, scroll, flip, page 
   ])).join('');
   return el('div', [
     ['aria-hidden', 'true'],
-    ['class', cx('divider', `divider-${edge}`, size !== 'md' && `divider-${size}`, page && 'divider-page')],
+    ['class', cx('divider', `divider-${edge}`, size !== 'md' && `divider-${size}`, page && 'bg-page')],
     ['data-component', 'divider'],
     ['data-shape', shape],
     ['data-motion', move],
