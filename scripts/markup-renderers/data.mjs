@@ -4,10 +4,11 @@
  * price, rating, stars, date-time, contact, consent) render on the server, as plain strings, with the same post-processing
  * markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React,
  * no components. Dates and numbers use the platform's Intl, as the component's server render does. The Icon is shared
- * with visuals.mjs (icon.mjs). No other imports.
+ * with visuals.mjs (icon.mjs), and so is the blur digit (blur-digit.mjs). No other imports.
  */
 
 import { icon } from './icon.mjs';
+import { blurDigit } from './blur-digit.mjs';
 
 // React's escaping for text and attribute values.
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
@@ -15,17 +16,6 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
-
-// Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N). The filter's url is per digit,
-// so it is the custom property --clock-digit-filter (styles/components/clock.css reads it as the filter).
-let blurIds = 0;
-const blurDigit = (style) => {
-  const id = `blurid-${++blurIds}`;
-  return `<div data-component="blur-digit" class="countdown clock-flip-digit" style="${style}--clock-digit-filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
-    + `<svg class="countdown-filter" aria-hidden="true"><filter id="${id}"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>`
-    + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
-    + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>';
-};
 
 // A number as the page writes it (en-US grouping, fixed decimals).
 const number = (value, decimals = 0) => new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
@@ -49,7 +39,7 @@ const clock = (f) => {
   if (face === 'flip') {
     const groups = format.split(':').map((g) => {
       const digits = [ g.slice(0, 1), g.slice(1, 2) ];
-      return `<div class="clock-flip-pair">${digits.map(() => blurDigit('--countdown-size:inherit;')).join('')}</div>`;
+      return `<div class="clock-flip-pair">${digits.map(() => blurDigit({ className: 'countdown clock-flip-digit', style: '--countdown-size:inherit;', attributes: ' aria-hidden="true"' })).join('')}</div>`;
     });
     const colon = '<span class="clock-flip-colon" aria-hidden="true"><i></i><i></i></span>';
     return `<div data-component="clock" data-face="flip"${attr('data-format', format)} class="clock-flip" role="timer" aria-label="Clock">`

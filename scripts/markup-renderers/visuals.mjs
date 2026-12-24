@@ -3,10 +3,12 @@
  * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, HexGrid, HexFlip and Timeline
  * (React, removed by task 149), and the Map (React, removed by task 162)) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
- * No React, no components. The Icon is shared with data.mjs (icon.mjs). No other imports.
+ * No React, no components. The Icon is shared with data.mjs (icon.mjs), and so is the blur digit (blur-digit.mjs).
+ * No other imports.
  */
 
 import { icon } from './icon.mjs';
+import { blurDigit } from './blur-digit.mjs';
 
 // React's escaping for text and attribute values.
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
@@ -162,10 +164,11 @@ export const renderers = {
   // The solar system: one Orbit of the planets, each an item (the hub shows the first planet's name and fact).
   solarSystem: (f) => orbit({ items: f.planets.map((p) => ({ title: p.title, text: p.text })) }),
   // Countdown: five blur bars in a .countdown, its filter after it.
-  countdown: (f) => `<div data-component="blur-digit" class="countdown" style="filter:url(#blurid-1)" data-name="countdown" data-from="${f.from}" role="timer"><i></i><i></i><i></i><i></i><i></i></div>`
-    + '<svg class="countdown-filter" aria-hidden="true"><filter id="blurid-1"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>'
-    + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
-    + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',
+  countdown: (f) => blurDigit({
+    id: 'blurid-1',
+    filterProperty: 'filter',
+    attributes: ` data-name="countdown" data-from="${f.from}" role="timer"`,
+  }),
   hexFlip: (f) => hexFlip(f),
   hexGrid: (f) => hexGrid(f.cells.map((t) => `<div class="shape-hexagon bg-gradient col-center">${esc(t)}</div>`), { perRow: f.perRow }),
   // A team wall: each person a HexFlip in the honeycomb grid, in rows (perRow) or at set positions (at).
