@@ -378,6 +378,13 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-24: contrast fixes for rule 17 (issue #1330, Marcos, card "Darken field borders", 2026-12-23): a text field's
+  border gets its own 3:1 token, `--input-border-color` (55% of the body colour over the body background, in both modes),
+  used by `.input` and `.field-label`; `--border-color` stays, so dividers and cards do not change. `--primary`, `--link` and
+  the heading colour stay as they are. A button is measured by its border, not its fill (rule 17 names the border and the
+  icon). The check reads every colour by painting one pixel, so oklch() colours are read right (dark `--link` is 7.37:1,
+  not 2.08:1). Gradient text is measured from a screenshot, the lowest pixel against the text colour stops.
+
 - 2026-12-23: when selling starts (Marcos, in the project chat: "for now lets try a date 1-10-27"): Day 1 is January 10,
   2027, provisional. It replaces the release Day 1 used to wait for ([GO-TO-MARKET.md](GO-TO-MARKET.md) section 0).
   Nothing is sent before it, free speed reports included (Marcos, 2026-12-24, card: "Wait until January 10").
