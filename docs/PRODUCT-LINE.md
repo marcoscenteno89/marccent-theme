@@ -80,7 +80,9 @@ changed deliberately, here first.
    marccent-wp), the patterns and kits, and the wp test site (wp.localhost, a test bed, not a product). Every site
    (marccent.com, marccent-html, rc-imp, rimrock, cr-landscape, marccent-web, Fernway, parallax-html), the django output
    and django-marccent are inactive: no work on them unless Marcos asks (`"inactive"` in `markup/outputs.json`, which
-   the conformance check skips).
+   the conformance check skips). **On Day 1, January 10, 2027, the sites become active** (Marcos, 2026-12-24, card
+   "Yes, sites go active on Day 1"; the date is set by his 2026-12-23 ruling in "Rulings" below and is provisional, only
+   Marcos moves it). From that day, site work follows the same rules as core work.
 6. **Every component is tested where people use it:** on the wp site's kitchen-sink page (wp.localhost, the WordPress
    test: `wp/sites/wp/content/kitchen-sink.php`), both in the admin (the block in the editor, its settings, the admin
    data it needs) and on the page; and on the cases page (`npm run cases`: the html test, each case live with the
