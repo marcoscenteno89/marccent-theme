@@ -240,7 +240,7 @@ changed deliberately, here first.
        memory. Each audit names the MDN page it used.
     A component's kind does not change (rule 5): Modal is still a component, its markup is `<dialog>`.
 
-14. **Visible keyboard focus on every interactive element** (Marcos, 2026-12-24). Every link, button, form control, `summary`, and any element that takes a click or a key press shows a visible focus indicator when it has keyboard focus (`:focus-visible`). The indicator is an outline or box-shadow at least 2 CSS px wide, with at least 3 to 1 contrast against the colours next to it. No component sets `outline: none` without this replacement. Checked: none yet; task 220.
+14. **Visible keyboard focus on every interactive element** (Marcos, 2026-12-24). Every link, button, form control, `summary`, and any element that takes a click or a key press shows a visible focus indicator when it has keyboard focus (`:focus-visible`). The one indicator is the solid ring: `box-shadow: 0 0 0 2px var(--body-bg), 0 0 0 4px var(--primary)`, written as the theme's tokens `var(--focus-shadow)` (outside an edge) and `var(--focus-shadow-inset)` (inside an edge, where a clipping box would cut the ring). The gap takes the page colour (`--focus-gap`, `--body-bg`), so the ring passes 3 to 1 on the page and on tinted surfaces (summary, field boxes, Cell buttons, person cards). A component uses those tokens and never sets its own focus colour or width. No component sets `outline: none` without this replacement. Checked: none yet; task 220.
 
 15. **Reduced motion for every animation** (Marcos, 2026-12-24). Every CSS `animation` and `transition`, and every motion that JS starts, stops or is reduced to a non-moving end state when the user has `prefers-reduced-motion: reduce`. CSS does this in `styles/base/animations.css` (rule 12), with one `@media (prefers-reduced-motion: reduce)` block for the animation classes. JS motion checks `matchMedia` before it starts. Checked: none yet; task 221.
 
@@ -377,6 +377,8 @@ rule settles.
 
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
+
+- 2026-12-24: which focus ring the theme uses (#1344, card "Pick the ring that shows keyboard focus"): the solid ring with a gap (Marcos: "Solid ring with a gap"), `box-shadow: 0 0 0 2px var(--body-bg), 0 0 0 4px var(--primary)`, as the shared tokens in rule 14. The gap is `--body-bg`, not `--light`, because the dark-mode picture shows a dark gap. It is a rule, written in rule 14.
 
 - 2026-12-23: when selling starts (Marcos, in the project chat: "for now lets try a date 1-10-27"): Day 1 is January 10,
   2027, provisional. It replaces the release Day 1 used to wait for ([GO-TO-MARKET.md](GO-TO-MARKET.md) section 0).

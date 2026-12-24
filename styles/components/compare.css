@@ -29,5 +29,5 @@
 /* Colors: the line and knob in the page background so they show on any picture. */
 .compare-handle { background-color: var(--body-bg); }
 .compare-knob { color: var(--body-color); background-color: var(--body-bg); }
-.compare:has(.compare-range:focus-visible) .compare-knob { box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
+.compare:has(.compare-range:focus-visible) .compare-knob { box-shadow: var(--focus-shadow); }
 }

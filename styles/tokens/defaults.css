@@ -226,7 +226,13 @@
   --surface: color-mix(in srgb, var(--dark) 3%, var(--light));     /* .bg panels */
   --link: var(--primary-ink);
   --link-hover: var(--link-ink-hover);
-  --focus-ring: color-mix(in srgb, var(--primary) 25%, transparent); /* glow around focused controls */
+  /* The focus ring (Marcos, 2026-12-24, #1344): solid, --focus-width wide, half of it a ring of --focus-ring and the
+     inner half a gap of the page colour (--focus-gap), so it passes 3:1 on the page and on tinted surfaces. The
+     composed shadows are the one ring: rules use var(--focus-shadow) outside an edge, var(--focus-shadow-inset) inside. */
+  --focus-ring: var(--primary);
+  --focus-gap: var(--body-bg);
+  --focus-shadow: 0 0 0 calc(var(--focus-width) / 2) var(--focus-gap), 0 0 0 var(--focus-width) var(--focus-ring);
+  --focus-shadow-inset: inset 0 0 0 calc(var(--focus-width) / 2) var(--focus-ring), inset 0 0 0 var(--focus-width) var(--focus-gap);
   --focus-border: color-mix(in srgb, var(--primary) 50%, #fff);
   /* Mode shades: the fill behind text (bg-danger / bg-success / bg-info, current page or step, Alert; bg-primary,
      bg-secondary and bg-gradient use the colors themselves). Fills use the lighter shade in light mode and the darker
@@ -255,6 +261,9 @@
   --surface: color-mix(in srgb, var(--light) 4%, var(--dark)); /* .bg panels: a step lighter than the page */
   --link: var(--primary-ink);
   --link-hover: var(--link-ink-hover);
+  --focus-gap: var(--body-bg);
+  --focus-shadow: 0 0 0 calc(var(--focus-width) / 2) var(--focus-gap), 0 0 0 var(--focus-width) var(--focus-ring);
+  --focus-shadow-inset: inset 0 0 0 calc(var(--focus-width) / 2) var(--focus-ring), inset 0 0 0 var(--focus-width) var(--focus-gap);
   --focus-border: color-mix(in srgb, var(--primary) 50%, #000);
   --primary-mode: var(--primary-darker);
   --primary-mode-text: var(--primary-lighter);
