@@ -99,7 +99,7 @@ const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItem
   const equal = layout === 'cols' || layout === 'fixed';
   const shape = equal ? cx('grid', layout === 'fixed' && 'fixed', `cols-${columns}`) : layout === 'row-wrap' ? 'row-wrap' : cx('grid', layout);
   return el('div', [
-    ['class', cx(shape, gap, alignItems, center && 'cols-center justify-center text-center', dense && 'dense', minimumRowHeight && 'rows-min', className)],
+    ['class', cx(shape, gap, alignItems, center && 'grid-center justify-center text-center', dense && 'dense', minimumRowHeight && 'rows-min', className)],
     ['style', style({
       ...(equal && minimumColumnWidth && { '--min': minimumColumnWidth }),
       ...(minimumRowHeight && { '--row': minimumRowHeight }),
@@ -109,7 +109,7 @@ const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItem
 
 // section.js (React, removed by task 128), Card: an article with a surface, its padding and a column of content.
 const card = ({ surface = 'bg border', round = true, padding = 'pad', gap = 'gap-sm', hover, center, variant, className, content }) => el('article', [
-  ['class', cx(surface, round && 'round', padding, cx('grid cols-1 content-start', gap), hover,
+  ['class', cx(surface, round && 'round', padding, cx('grid cols-1 grid-top', gap), hover,
     center && 'text-center justify-center', variant && `variant-${variant}`, className)],
 ], content);
 

@@ -46,7 +46,7 @@ const setupDesignCards = (root) => {
   const render = () => {
     if (!view || gone) return;
     const dark = !!view.theme.value('isDark');
-    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
+    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
       + `<h3 class="h6 text-uppercase">Design style: ${esc(designTitle(current()))}</h3>`
       + carousel(OPTIONS.map((d) => designCard(d, d.id === current(), dark)))
       + '</div>';
