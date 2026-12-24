@@ -33,6 +33,7 @@ for (const field of FIELDS) {
     expect(shadow, `${field.name}: box-shadow`).not.toBe('none');
     expect(shadow, `${field.name}: ring is an outer 0 0 0 spread`).toMatch(/0px 0px 0px/);
     expect(shadow, `${field.name}: ring is outer, not inset`).not.toMatch(/inset/);
+    expect(shadow, `${field.name}: 2 px gap, then a 4 px ring (focus-shadow)`).toMatch(/0px 0px 0px 2px[^,]*, .*0px 0px 0px 4px/);
     mkdirSync(SHOTS, { recursive: true });
     await input.screenshot({ path: join(SHOTS, `input-focus-${field.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.png`) });
     expect(errors, errors.join('\n')).toEqual([]);

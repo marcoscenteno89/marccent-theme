@@ -11,7 +11,7 @@
   place-items: center;
   padding-block: var(--space-lg);
 }
-.card-fan:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-width); border-radius: var(--radius-card); }
+.card-fan:focus-visible { outline: 0; box-shadow: var(--focus-shadow); border-radius: var(--radius-card); }
 .card-fan-item {
   --from-middle: calc(var(--i) - (var(--cards) - 1) / 2);
   grid-area: 1 / 1;
