@@ -5,9 +5,9 @@ template (`wp/new-site-template` in the workspace) copies this file into its own
 
 Two rules come first:
 
-1. **The 1.0 freeze (PRODUCT-LINE.md section 3).** Sites are frozen until 1.0 is live (SITES.md). A site uses the components and
-   settings that exist. If a site needs a component, block, setting or option that does not exist, do not build it. Say it is
-   frozen, and open an issue labeled `after 1.0` in marccent-theme.
+1. **Only what exists (PRODUCT-LINE.md section 3).** Sites are inactive until Marcos asks for work on one (SITES.md). A site uses the components and
+   settings that exist. If a site needs a component, block, setting or option that does not exist, do not build it in the site.
+   Open a `feature` issue in marccent-theme.
 2. **No custom assets (PRODUCT-LINE.md section 4).** No CSS, JS or copied component in a site for something the theme can do. If the
    theme cannot do it, open a `ticket` issue in marccent-theme. Never work around it.
 
@@ -57,7 +57,7 @@ Two rules come first:
 - One title and one meta description per page. The title says the page's subject first.
 - Structured data (JSON-LD) only for what the page shows. marccent-content builds it from the fields. Check with Google's Rich Results Test (issue #84).
 - A sitemap and a robots file. Do not block the pages the site wants found.
-- Social image per page from its fields (issue #75, after 1.0).
+- Social image per page from its fields (issue #75).
 
 Lengths, the Yoast settings map and the search role: `docs/roles/seo.md`.
 

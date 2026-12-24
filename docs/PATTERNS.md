@@ -9,7 +9,7 @@ made of, the admin data it needs, and its markup as the reference, and each outp
 One entry per pattern: what it's for, its parts, the admin data it needs (`markup/outputs.json`'s kinds), its markup
 (a file in the marccent-patterns repository, whose `npm test` fails on a class the theme doesn't define; the theme's
 `npm test` runs the same check against the theme as it's being changed) and where it's built (wp, html). The converter
-to each output's blocks and tags: after 1.0 (TICKETS.md T-037).
+to each output's blocks and tags: not built yet (TICKETS.md T-037).
 
 ## Footer
 
@@ -64,7 +64,7 @@ under 64rem (Menu `fold`), a call to action and the theme controls. Sticky at th
   (`auto-cols cols-between`: the brand at the start, the rest at the end), Menu (`fold`, `auto-cols`, `.menu-quiet`),
   Button, the theme controls (MiniThemeEditor, or a Popover holding it).
 - **Admin data:** menu (the main menu), site (the brand), theme (what visitors may change).
-- **Built in:** wp (marccent-wp's Header block pattern, the header template part); html: marccent.com (frozen; it
+- **Built in:** wp (marccent-wp's Header block pattern, the header template part); html: marccent.com (inactive; it
   still uses NavBar, T-032).
 
 Markup: [header.html](https://github.com/marcoscenteno89/marccent-patterns/blob/main/patterns/header.html) (marccent-patterns).
@@ -268,7 +268,7 @@ The audit of 2026-11-09 (every component in `markup/settings.json`): these only 
 | Collage | Grid (dense packing, a minimum row height), Cards with an image, size classes on them (`span-2`, a row span), border variants (a frame, an accent ring) | done 2026-11-10: removed; the Collage pattern (above) |
 | HexWall | HexGrid (a component: it places each child by its place), its HexFlip children | removed (1.0.0-rc.21): not a pattern; a HexGrid with HexFlip children (marked with their parent) is the wall; in WordPress a Loop of HexFlip inside HexGrid |
 | ImageCard | Card, an image, overlay classes | done 2026-11-10: removed; the Image card pattern (above) |
-| StatCard | a ring (progress), Icon, the number, a label | done 2026-11-10: a component without a box of its own: it goes inside a Card (the Card is the box) |
+| StatCard | a ring (progress), Icon, the number, a label | moved (task 134): now the pattern `stat-card` in marccent-patterns (`patterns/stat-card.html`); removed from the theme's components and markup. It goes inside a Card (the Card is the box) |
 | TicketCard | Card, `.shape-ticket`, a list | done: Card + the ticket variant (1.0.0-rc.18) |
 | Timeline | a list, Icon, Button, classes | decided: a component (its line depends on each row's place: 4.5.2), and its events become children: a Timeline item component, marked with Timeline as its parent; in WordPress a Loop of them (to build) |
 

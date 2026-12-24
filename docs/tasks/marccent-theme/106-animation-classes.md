@@ -1,10 +1,10 @@
 # Task 106: add generic motion classes to styles/base/animations.css
-Status: blocked
+Status: open
 Repo: marccent-theme
 Issue: marccent-theme#837
 Branch base: master
 Give to: Code in marccent-theme
-Blocked by: the 1.0 unfreeze (after-1.0 item; do not start before 1.0 is released)
+Blocked by: none
 Needs Marcos: none (the file is decided: the existing `styles/base/animations.css`, per Marcos's note on #837)
 
 ## Goal
@@ -92,7 +92,7 @@ The component rules keep their own names, timing and rest of their rule. Nothing
 ## Stays out (do not add)
 
 - JS-driven motion: the Orbit turn in `core/orbit.js` (lines 111 to 125, Web Animations API, `period`). It is the
-  freeze-exception work (PRODUCT-LINE.md section 3, exception b), not this task.
+  separate work, not this task.
 - Component keyframes: `modal-in`, `drawer-in`, `drawer-in-start`, `spinner-grow`, `loader-dots`, `loader-bars`,
   `loader-pulse`, `loader-bar`, `loader-flip`, `divider-roll`, `divider-breathe`. Each names one component's look.
 - Keyframes in other files (listed above).
@@ -111,7 +111,7 @@ The component rules keep their own names, timing and rest of their rule. Nothing
 - `styles/base/animations.css` has the GENERIC MOTION section with the four classes, and the reduced-motion selector includes them.
 - No keyframe was renamed or removed. The component rules are unchanged.
 - The conformance check and the e2e checks are in place and pass.
-- The PR says `Refs #837` (not Closes: #837 closes at the 1.0 release).
+- The PR says `Refs #837` (not Closes).
 - Anything else you notice goes in your PR reply, not in this change.
 
 ## Notes
@@ -123,13 +123,13 @@ The component rules keep their own names, timing and rest of their rule. Nothing
 - Why keyframes are not renamed: renaming would touch every component rule that uses them, which is a bigger change than
   this task. The later "better solution" (Marcos, 2026-12-11: "maybe later we can come up with a better solution") can
   rename them.
-- After-1.0 scroll animations (docs/todo/after-1-0-utilities.md, section B) would add their own `motion-` classes in the
+- Scroll animations (docs/todo/utilities.md, section B) would add their own `motion-` classes in the
   same section.
 - Later idea (Marcos): a setting per group, as the fonts have one. Not part of this task.
 
 ## Cleanup (Marcos, 2026-12-11: every animation lives in styles/base/animations.css)
 
-Not part of the four classes above, and not to be done in this change. Record them as a follow-up issue after 1.0:
+Not part of the four classes above, and not to be done in this change. Record them as a follow-up issue:
 move these existing animation keyframes into `styles/base/animations.css`, in their own section, so that all
 motion is in one file:
 - `gauge-fill` (styles/components/gauge.css:7)

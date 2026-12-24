@@ -20,7 +20,7 @@
  *
  *   node scripts/conformance.mjs [--strict] [--theme] [--adapter <name>] [--reference <file>] [--save <dir>] [--render <command…>]
  *
- * --theme: the theme's own checks only, no adapter's markup (npm test: the theme's gate, phase 1 of the unfreeze plan;
+ * --theme: the theme's own checks only, no adapter's markup (npm test: the theme's gate, the product line;
  * an adapter on an older pin is phase 2's gate, npm run conformance).
  *
  * Itself only (section 4, rule 10): no stylesheet in styles/components reaches another component's root from outside
@@ -110,8 +110,8 @@ if (option('--render')) {
 } else {
   const { admin, outputs } = JSON.parse(readFileSync(join(ROOT, 'markup/outputs.json'), 'utf8'));
   for (const [output, o] of Object.entries(outputs)) {
-    if (o.frozen) {
-      console.log(`skip ${output}: frozen (${o.frozen})`);
+    if (o.inactive) {
+      console.log(`skip ${output}: inactive (${o.inactive})`);
       continue;
     }
     for (const [name, a] of Object.entries(o.adapters)) {
@@ -145,7 +145,7 @@ if (option('--render')) {
         console.log(`ok   admin ${output}: no admin (data comes with the page)`);
         continue;
       }
-      if (o.frozen) continue;
+      if (o.inactive) continue;
       const lacking = Object.keys(needs).filter((kind) => !admin[kind]?.[output]);
       missing += lacking.length;
       console.log(`${lacking.length ? 'todo' : 'ok  '} admin ${output}: ${Object.keys(needs).length - lacking.length} of ${Object.keys(needs).length} kinds have a tool`);
@@ -210,11 +210,14 @@ if (option('--render')) {
     }
     // Each setting is a prop of its component by the same full-word name (5.4; content is its children), read from the
     // component's source: the settings can't drift from the code, and a short prop can't come back.
-    const sources = readdirSync(join(ROOT, 'components'), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(ROOT, 'components', f), 'utf8'));
+    // components/ is gone (#1213): no source is left to read, so the props check is reported, not run, for those components.
+    const sourceDir = join(ROOT, 'components');
+    const sources = existsSync(sourceDir) ? readdirSync(sourceDir, { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(sourceDir, f), 'utf8')) : [];
+    const unread = [];
     for (const [component, s] of Object.entries(settings)) {
       if (!s.settings || !Object.keys(s.settings).length) continue;
       const source = sources.find((t) => new RegExp(`^(?:export )?(?:const|function) ${component} = \\(\\{`, 'm').test(t));
-      if (!source) continue; // no props to read (an element, a filter): written by hand
+      if (!source) { unread.push(component); continue; } // no props to read (an element, a filter), or no source left: written by hand
       const head = source.match(new RegExp(`^(?:export )?(?:const|function) ${component} = \\(\\{([\\s\\S]*?)\\}\\) =>`, 'm'))?.[1] ?? '';
       const names = (h) => h.split(/,(?![^{[]*[}\]])/).map((p) => p.split('=')[0].split(':')[0].trim().replace(/'/g, ''));
       const props = new Set(names(head));
@@ -231,6 +234,7 @@ if (option('--render')) {
         if (!props.has(prop)) { console.log(`FAIL settings: ${component}.${key} isn't one of its props (${prop})`); failed++; }
       }
     }
+    if (unread.length) console.log(`todo props: ${unread.length} components' settings aren't checked against their props: components/ (the only source) is gone since #1213`);
     const unwritten = Object.entries(settings).filter(([, s]) => s.settings === null && [ 'component', 'container' ].includes(s.kind) && !s.planned).map(([c]) => c);
     missing += unwritten.length;
     console.log(unwritten.length ? `todo settings: ${unwritten.join(', ')} not written yet (T-029)` : `ok   settings: every component that stays (${Object.values(settings).filter((s) => s.settings).length}), ${Object.values(settings).reduce((n, s) => n + Object.keys(s.settings ?? {}).length, 0)} settings`);
@@ -243,7 +247,7 @@ const ROOTS = {
   block: ['board', 'swiper', 'compare', 'divider', 'dock-items', 'field', 'inline-form', 'pairs', 'header',
     'map', 'marquee', 'menu', 'spinner', 'loader-bar', 'loader-bars', 'loader-dots', 'loader-flip', 'loader-orbit',
     'loader-pulse', 'loader-ring', 'calendar', 'card-fan', 'clock-analog', 'clock-flip', 'gauge', 'orbit', 'radar',
-    'theme-editor', 'mini-theme-editor', 'scenery-layer'],
+    'scene', 'theme-editor', 'mini-theme-editor'],
   replaced: ['input', 'table'], // a form control or a table: auto doesn't fill, so 100% is how they fill (it's the parent's width)
   inline: ['btn', 'chip', 'avatar', 'rating', 'fa', 'fa-solid', 'fa-regular', 'fa-brands'],
   overlay: ['consent', 'modal', 'float', 'toast', 'toggle-panel', 'menu-panel'], // outside the flow: sized against the screen

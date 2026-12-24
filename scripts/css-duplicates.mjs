@@ -3,7 +3,7 @@
  * npm run css-duplicates: finds styling waste in the theme's CSS, its component source and its rendered markup
  * (docs/tasks/marccent-theme/009-css-duplication-tests.md). Not part of npm test yet: task 011 wires it in.
  *
- * Source scan (S), every .js file under components/: static inline styles written by the code, in style={{ }} objects,
+ * Source scan (S), every .js file under components/ (the folder was removed by #1213, so the scan is empty until it returns): static inline styles written by the code, in style={{ }} objects,
  * style: { } objects, style="" strings, .style.x = and .style.setProperty(). A value built from a variable is UNKNOWN.
  *
  * Rendered scan (R), markup/reference.json: A1 duplicate rules; A2 a class defined in two files; C1 a class, or an
