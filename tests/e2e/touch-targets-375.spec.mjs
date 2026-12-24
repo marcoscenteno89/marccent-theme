@@ -18,6 +18,9 @@ const CASES = [
 ];
 
 test.describe('touch targets at 375 px (#1326)', () => {
+  // Each case loads the whole cases page (about 100 modules), so under parallel load a case can pass 30 s. The same
+  // limit as the other cases-page specs (clock, counter); assertions are unchanged.
+  test.setTimeout(120000);
   test.skip(({ viewport }) => viewport.width !== 375, 'checked at 375 px only');
   mkdirSync(SHOTS, { recursive: true });
 
