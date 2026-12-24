@@ -152,7 +152,7 @@ const tooltipLook = 'float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow
 // Tooltip: a button (the trigger) and its hint.
 const tooltip = (f) => {
   const side = f.side ?? 'top';
-  return `<button type="button" class="btn-link" id="id-1-anchor" aria-describedby="id-1">${esc(f.trigger)}</button>`
+  return `<button type="button" class="btn-link touch-target" id="id-1-anchor" aria-describedby="id-1">${esc(f.trigger)}</button>`
     + tooltipBox('id-1', side, tooltipLook, esc(f.content));
 };
 
@@ -168,7 +168,7 @@ const linkPreview = (f) => {
 // Popover: a button that opens a panel beside it (popovertarget names the panel).
 const popover = (f) => {
   const side = f.side ?? 'bottom';
-  return `<button type="button" class="btn" id="id-1-anchor" popovertarget="id-1">${esc(f.trigger)}</button>`
+  return `<button type="button" class="btn touch-target" id="id-1-anchor" popovertarget="id-1">${esc(f.trigger)}</button>`
     + `<div id="id-1" popover="auto" role="group" aria-label="${esc(f.label)}" data-component="popover" data-placement="${esc(side)}" `
     + `class="float bg border round shadow pad-sm">${f.content}</div>`;
 };
@@ -273,7 +273,7 @@ const stepBar = (f) => {
 
 // The toast (components/ui/toast.js, removed by task 164, core/toasts.js): the element that mounts the stack, and a button that adds a toast.
 const toast = (f) => `<div data-component="toast" data-title="${esc(f.title)}" data-maximum="${esc(f.maximum)}" class="grid gap-sm">`
-  + '<button type="button" class="btn primary" data-component="button" data-name="show-toast" data-message="Saved" data-tone="success">'
+  + '<button type="button" class="btn primary touch-target" data-component="button" data-name="show-toast" data-message="Saved" data-tone="success">'
   + '<span class="btn-text">Show toast</span></button></div>';
 
 const renderers = {
