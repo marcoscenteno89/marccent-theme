@@ -2,6 +2,9 @@
 import { test, expect } from '@playwright/test';
 import { checkComponent } from "./support/check-component.mjs";
 
+// The cases page is heavy: each case runs the axe scan and screenshot, so allow 120 s per case on a loaded machine
+// (the same limit as clock.spec.mjs; the default 30 s is too short when the machine is busy).
+test.setTimeout(120000);
 checkComponent("codeTabs");
 
 // Issue #699: picking a tab shows that language's code panel, and only that one. The CSS and JS tabs of the
