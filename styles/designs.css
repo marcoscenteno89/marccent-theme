@@ -52,6 +52,10 @@
     .btn { transition: transform var(--duration), background-color var(--duration), box-shadow var(--duration); }
     .btn:active { transform: scale(.97); }
   }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
 }
 
 /* Art Deco (styles/themes/art-deco.css) */
@@ -98,6 +102,10 @@
     body::before { animation: aurora-drift 18s ease-in-out infinite alternate; }
   }
   :where(:scope)[data-theme] .bg, [data-theme] .bg { background-color: color-mix(in srgb, var(--surface) 70%, transparent); }
+  
+  @media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+  }
 }
 @keyframes aurora-drift { to { transform: translate(6%, -4%) rotate(8deg) scale(1.1); } }
 
@@ -311,6 +319,12 @@
     .btn .btn-icon { transition: transform .25s; }
     .btn:hover .btn-icon { transform: translateX(3px); }
   }
+  
+  @media (prefers-reduced-motion: reduce) {
+    :where(:scope)[data-theme] .bg, [data-theme] .bg { animation: none; }
+    main a:not(.btn) { transition: none; }
+    .btn .btn-icon { transition: none; }
+  }
 }
 @keyframes kinetic-rise { from { opacity: 0; transform: translateY(2rem) scale(.98); } }
 
@@ -387,6 +401,10 @@
   @supports not (backdrop-filter: blur(1px)) {
     :where(:scope)[data-theme] :is(.bg, .menu-panel, .modal, .toast), [data-theme] :is(.bg, .menu-panel, .modal, .toast), .nav.bg { background-color: var(--surface); }
   }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
 }
 
 /* Memphis (styles/themes/memphis.css) */
@@ -399,16 +417,20 @@
     --radius: .5rem;
     --border-width: 2px;
   }
+  :where(:scope) { --confetti: 40%; }
+  :where(:scope[data-theme=dark], [data-theme=dark]) { --confetti: 15%; }
   body {
     background-image:
-      radial-gradient(circle at 12% 18%, var(--primary) 0 .35rem, transparent .4rem),
-      radial-gradient(circle at 72% 64%, transparent 0 .45rem, var(--secondary) .5rem .65rem, transparent .7rem),
-      linear-gradient(45deg, transparent 46%, color-mix(in srgb, var(--secondary) 70%, transparent) 46% 54%, transparent 54%),
-      radial-gradient(circle at 38% 82%, color-mix(in srgb, var(--body-color) 40%, transparent) 0 .2rem, transparent .25rem);
+      radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--primary) var(--confetti), var(--body-bg)) 0 .35rem, transparent .4rem),
+      radial-gradient(circle at 72% 64%, transparent 0 .45rem, color-mix(in srgb, var(--secondary) var(--confetti), var(--body-bg)) .5rem .65rem, transparent .7rem),
+      linear-gradient(45deg, transparent 46%, color-mix(in srgb, var(--secondary) var(--confetti), var(--body-bg)) 46% 54%, transparent 54%),
+      radial-gradient(circle at 38% 82%, color-mix(in srgb, var(--body-color) 20%, transparent) 0 .2rem, transparent .25rem);
     background-size: 9rem 9rem, 11rem 11rem, 3rem 3rem, 6rem 6rem;
     background-position: 0 0, 2rem 3rem, 0 0, 1rem 2rem;
   }
   :where(:scope)[data-theme] .bg, [data-theme] .bg, .btn { border: var(--border-width) solid var(--body-color); box-shadow: 6px 6px 0 var(--secondary); }
+  :where(:scope)[data-theme] .input:not(:is(:focus, :focus-within, :user-invalid)), [data-theme] .input:not(:is(:focus, :focus-within, :user-invalid)) { border-color: var(--body-color); }
+  :where(:scope)[data-theme] .btn.primary, [data-theme] .btn.primary { border-color: var(--body-color); }
 }
 
 /* Minimal (styles/themes/minimal.css) */
@@ -442,6 +464,10 @@
   @media (prefers-reduced-motion: no-preference) {
     .btn { transition: transform var(--duration), box-shadow var(--duration), background-color var(--duration); }
     .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
   }
 }
 
@@ -525,6 +551,10 @@
   @media (prefers-reduced-motion: no-preference) {
     .btn { transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), background-color var(--duration); }
     .btn:hover { transform: translateY(-3px) rotate(-1.5deg); }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
   }
 }
 
@@ -630,5 +660,9 @@
     h1::after { animation: terminal-blink 1s steps(1) infinite; }
   }
   .btn-text::before { content: "> "; }
+  
+  @media (prefers-reduced-motion: reduce) {
+    h1::after { animation: none; }
+  }
 }
 @keyframes terminal-blink { 50% { opacity: 0; } }
