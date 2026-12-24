@@ -16,7 +16,7 @@
 }
 .input:is(:focus, :focus-within) { outline: 0; }
 /* Neutral colors: inputs on the page background, labels on a light shade. */
-.input { color: var(--body-color); background-color: var(--body-bg); border-color: var(--border-color); }
+.input { color: var(--body-color); background-color: var(--body-bg); border-color: var(--input-border-color); }
 .input::placeholder { color: var(--muted-color); opacity: 1; }
 /* Focused, or holding what is (a tag input's text field). */
 .input:is(:focus, :focus-within) { border-color: var(--focus-border); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
@@ -38,7 +38,7 @@
   white-space: nowrap;
 }
 .field-label::first-letter { text-transform: uppercase; } /* "first name" (from the name) → "First name" */
-.field-label { color: var(--body-color); background-color: var(--muted-bg); border-color: var(--border-color); }
+.field-label { color: var(--body-color); background-color: var(--muted-bg); border-color: var(--input-border-color); }
 
 /* States. Invalid: after the user has edited the field or tried to submit (:user-invalid), so an untouched
    form isn't red on load. Colors from the palette (no status colors): secondary marks what needs attention. */
