@@ -719,4 +719,93 @@ class Bubbles extends Animation {
   }
 }
 
-export { Animation, Blob, Fire, Wave, NetworkLoop, ParticleFlowfield, OrbitAnim, Snow, Fireflies, Leaves, Rain, Bubbles };
+// Day sky: a sun with a soft halo at the top right, three clouds drifting across, and a few birds flying across
+// with a wing flap. The sun keeps its own warm yellow whatever the theme; the clouds and birds take the overlay color
+// (white on dark, the primary on light), so they read on both. Birds live in a ParticlePool.
+const SUN_COLOR = '#ffd54a';
+const SUN = { x: 0.8, y: 0.22, size: 0.06 }; // center and radius, as fractions of the canvas (radius: of its average side)
+const BIRDS_PER_SIDE = 0.01; // birds per pixel of the canvas' average side
+const BIRD_FLAP_RATE = 0.12; // radians per frame
+
+class DaySky extends Animation {
+  setup() {
+    const p = this.p;
+    this.clouds = Array.from({ length: 3 }, (_, i) => ({
+      x: p.random(), y: 0.12 + i * 0.2 + p.random(-0.03, 0.03),
+      scale: p.random(0.8, 1.3), // x the cloud's base size
+      speed: p.random(0.00004, 0.00009), // fraction of the width per ms
+    }));
+    this.birds = new ParticlePool(Math.max(3, Math.ceil(avgSide(p) * BIRDS_PER_SIDE)), [ 'x', 'y', 'speed', 'size', 'phase' ]);
+    for (let i = 0; i < this.birds.max; i++) this.birds.add(this.newBird(p.random()));
+    this.time = 0;
+  }
+
+  // A bird entering from the left edge at a height, pace and size of its own; x0 places it across the sky at start.
+  newBird(x0) {
+    const p = this.p;
+    return { x: x0 ?? -0.05, y: p.random(0.08, 0.5), speed: p.random(0.00006, 0.00012), size: p.random(0.6, 1.2), phase: p.random(p.TWO_PI) };
+  }
+
+  theme(t) {
+    const { r, g, b } = overlayRgb(this, t);
+    this.overlay = `${r}, ${g}, ${b}`;
+  }
+
+  draw() {
+    const { c, p, clouds, birds } = this;
+    const dt = c.dt;
+    const avg = avgSide(p);
+    const w = p.width, h = p.height;
+    const ctx = c.ctx;
+    p.clear();
+
+    // Sun and its halo: a radial gradient from the sun's color to nothing, a bit wider than the disc.
+    const sx = SUN.x * w, sy = SUN.y * h, sr = SUN.size * avg;
+    const halo = ctx.createRadialGradient(sx, sy, sr * 0.8, sx, sy, sr * 3.5);
+    halo.addColorStop(0, 'rgba(255, 213, 74, .55)');
+    halo.addColorStop(1, 'rgba(255, 213, 74, 0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(sx - sr * 3.5, sy - sr * 3.5, sr * 7, sr * 7);
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fillStyle = SUN_COLOR;
+    ctx.fill();
+
+    // Clouds: each three overlapping circles, drifting right and wrapping around.
+    ctx.fillStyle = `rgba(${this.overlay}, .3)`;
+    ctx.beginPath();
+    for (const cloud of clouds) {
+      cloud.x += cloud.speed * dt;
+      if (cloud.x > 1.15) cloud.x = -0.15;
+      const px = cloud.x * w, py = cloud.y * h, s = cloud.scale * avg * 0.05;
+      ctx.moveTo(px + s * 1.2, py);
+      ctx.arc(px, py, s * 1.2, 0, Math.PI * 2);
+      ctx.moveTo(px + s * 2.3, py + s * 0.3);
+      ctx.arc(px + s * 1.4, py + s * 0.3, s * 0.9, 0, Math.PI * 2);
+      ctx.moveTo(px - s * 1.3 + s * 0.8, py + s * 0.4);
+      ctx.arc(px - s * 1.3, py + s * 0.4, s * 0.8, 0, Math.PI * 2);
+    }
+    ctx.fill();
+
+    // Birds: a V of two strokes whose wings go up and down, flying left to right.
+    const { x, y, speed, size, phase } = birds;
+    ctx.strokeStyle = `rgba(${this.overlay}, .8)`;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(1, avg * 0.0025);
+    ctx.beginPath();
+    for (let i = 0; i < birds.count; i++) {
+      phase[i] += BIRD_FLAP_RATE * dt;
+      x[i] += speed[i] * dt;
+      if (x[i] > 1.05) { const next = this.newBird(); x[i] = next.x; y[i] = next.y; speed[i] = next.speed; size[i] = next.size; phase[i] = next.phase; }
+      const s = size[i] * avg * 0.018;
+      const bx = x[i] * w, by = y[i] * h;
+      const wing = Math.sin(phase[i]) * s * 0.9; // wing tip up (negative) and down
+      ctx.moveTo(bx - s, by + wing);
+      ctx.lineTo(bx, by);
+      ctx.lineTo(bx + s, by + wing);
+    }
+    ctx.stroke();
+  }
+}
+
+export { Animation, Blob, Fire, Wave, NetworkLoop, ParticleFlowfield, OrbitAnim, Snow, Fireflies, Leaves, Rain, Bubbles, DaySky };

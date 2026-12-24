@@ -6,7 +6,7 @@ import { Scene } from '../lib/util/canvas.js';
  *   <section data-component="animation" data-name="blob">…</section>
  *   <div data-component="animation" data-name="fire" data-frame-rate="20">…</div>
  *   <div data-component="animation" data-name="snow" data-colors="#fff">…</div>   (colors that replace the theme's, comma-separated)
- * Names: blob, fire, wave, network-loop, particle-flowfield, orbit, snow, fireflies, leaves, rain, bubbles (the
+ * Names: blob, fire, wave, network-loop, particle-flowfield, orbit, snow, fireflies, leaves, rain, bubbles, day-sky (the
  * core/canvas.js Animation classes). The canvas sits behind the element's content and fills it; the element becomes a
  * positioning box (position: relative, unless it already is one) and its own stacking context (isolation), so the
  * canvas stays inside it. Decorative: capped fps, pixel density 1, paused off screen and for reduced motion, and
@@ -16,7 +16,7 @@ import { Scene } from '../lib/util/canvas.js';
 const NAMES = {
   blob: 'Blob', fire: 'Fire', wave: 'Wave', 'network-loop': 'NetworkLoop',
   'particle-flowfield': 'ParticleFlowfield', orbit: 'OrbitAnim', snow: 'Snow',
-  fireflies: 'Fireflies', leaves: 'Leaves', rain: 'Rain', bubbles: 'Bubbles',
+  fireflies: 'Fireflies', leaves: 'Leaves', rain: 'Rain', bubbles: 'Bubbles', 'day-sky': 'DaySky',
 };
 
 // Decorative animations (backgrounds, previews) run at this rate and one pixel per CSS pixel: soft shapes look
