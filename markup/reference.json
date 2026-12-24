@@ -723,6 +723,16 @@
         "classes": ""
       },
       "html": "<div data-component=\"animation\" data-name=\"fire\" data-frame-rate=\"24\" data-colors=\"#ff3d00, #ffb300\"></div>"
+    },
+    {
+      "case": "day sky",
+      "fields": {
+        "name": "day-sky",
+        "frameRate": 30,
+        "colors": "",
+        "classes": "h-100"
+      },
+      "html": "<div data-component=\"animation\" data-name=\"day-sky\" data-frame-rate=\"30\" class=\"h-100\"></div>"
     }
   ],
   "board": [
