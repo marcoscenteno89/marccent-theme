@@ -31,4 +31,6 @@
 @import "./components/sidebar.css";
 @import "./components/table.css";
 @import "./components/theme-editor.css";
+@import "./components/hex-grid.css";
+@import "./components/timeline.css";
 @import "./components/toast.css";

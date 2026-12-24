@@ -1,0 +1,7 @@
+@import "../layers.css";
+/* HEX GRID (the markup from scripts/markup-renderers/visuals.mjs): its cells interlock on the grid, each two columns wide
+   and four rows tall, placed at their own row and column (--row, --col set inline per cell), scaled to .94. */
+@layer components {
+.hex-grid { grid-auto-rows: 1fr; }
+.hex-cell { grid-row: var(--row) / span 4; grid-column: var(--col) / span 2; scale: .94; }
+}

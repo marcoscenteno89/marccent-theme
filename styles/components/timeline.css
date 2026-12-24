@@ -1,0 +1,13 @@
+@import "../layers.css";
+/* TIMELINE (the markup from scripts/markup-renderers/visuals.mjs): events down a gradient line, each told in a card that
+   points at its hexagon marker. The line is 2px wide; the first one starts a little below the top, the last one stops
+   short of the bottom. */
+@layer components {
+.timeline > .timeline-item { grid-template-columns: 2.5rem auto minmax(0, 1fr); }
+.timeline-line { width: 2px; justify-self: center; height: 100%; }
+.timeline-line.timeline-first { margin-top: 1.25rem; }
+.timeline-line.timeline-last { height: 1.25rem; }
+.timeline-marker { width: 2.5rem; }
+.timeline-icon { font-size: .8em; }
+.timeline-pointer { width: .75rem; margin-top: .85rem; margin-left: .5rem; }
+}

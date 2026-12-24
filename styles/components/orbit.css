@@ -51,6 +51,10 @@
   cursor: pointer;
 }
 
+/* A tilted Orbit (like an atom's ring): turned by --tilt, and squashed to .38 of its height. Each item stands back up. */
+.orbit-tilted { rotate: var(--tilt); scale: 1 .38; }
+.orbit-unsquash { scale: 1 calc(1 / .38); }
+
 /* An item's content (a card, or a nested Orbit): centred on the item's position, so it is upright with the item (the li
    already counter-rotates; this rule adds no turn). Its width is the ring's inner space: the radius less the item, twice. */
 .orbit-content {

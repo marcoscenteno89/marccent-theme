@@ -34,13 +34,12 @@ const hexGrid = (cells, { perRow, at }) => {
   const cols = at ? Math.max(...at.map(([ , c ]) => c)) + 2 : perRow * 2 + 1;
   const items = cells.map((child, i) => {
     const [ row, col ] = place(i);
-    return `<div class="grid" style="grid-row:${row * 3 + 1} / span 4;grid-column:${col + 1} / span 2;scale:0.94">${child}</div>`;
+    return `<div class="grid hex-cell" style="--row:${row * 3 + 1};--col:${col + 1}">${child}</div>`;
   }).join('');
-  return `<div data-component="hex-grid" class="grid fixed gap-0" style="--cols:${cols};grid-auto-rows:1fr">${items}</div>`;
+  return `<div data-component="hex-grid" class="grid fixed gap-0 hex-grid" style="--cols:${cols}">${items}</div>`;
 };
 
 // Orbit (its plain-JS player is core/orbit.js): a ring of items turned round a hub; the pointer wedge aims at the picked one.
-const ORBIT_SQUASH = 0.38;
 const orbit = (f) => {
   const items = f.items ?? [];
   const start = f.start ?? 0;
@@ -65,15 +64,18 @@ const orbit = (f) => {
     attr('data-start-angle', !items.length && startAngle ? startAngle : undefined),
     attr('data-wheel-offset', f.wheel && f.offset ? f.offset : undefined),
   ].join('');
-  // Style on the root: the tilt, then the radius (--orbit-radius) and the pointer's width (--wedge) when set.
+  // Style on the root: the tilt (--tilt, squashed by .orbit-tilted), then the radius (--orbit-radius) and the pointer's width
+  // (--wedge) when set. The tilt's squash is a class; the tilt angle is the one value per Orbit, so it is a custom property.
   const declarations = [
-    tilt ? `rotate:${tilt}deg` : undefined,
-    tilt ? `scale:1 ${ORBIT_SQUASH}` : undefined,
+    tilt ? `--tilt:${tilt}deg` : undefined,
     f.radius ? `--orbit-radius:${esc(f.radius)}` : undefined,
     f.wedge ? `--wedge:${esc(f.wedge)}` : undefined,
   ].filter(Boolean).join(';');
   const style = declarations ? ` style="${declarations}"` : '';
-  const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);rotate:${startAngle}deg;transition:${turning}"></div>`;
+  const tiltClass = tilt ? ' orbit-tilted' : '';
+  // The pointer's inline rotate is the engine's (core/orbit.js reads and writes it); it is only written for a start angle, since none reads as 0.
+  const pointerRotate = startAngle ? `rotate:${startAngle}deg;` : '';
+  const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);${pointerRotate}transition:${turning}"></div>`;
   // Wheel: the image that turns to face the picked item (drawn pointing right at 0deg); a direct child of the stack.
   const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel" style="rotate:0deg">` : '';
   // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
@@ -83,22 +85,23 @@ const orbit = (f) => {
     : '';
   const list = items.length
     ? `<ul class="stack w-100 h-100 orbit-list">${items.map((item, i) => orbitItem(item, {
-      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
+      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: !!tilt,
     })).join('')}</ul>`
     : '';
-  return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
+  return `<div data-component="orbit"${root} class="cq orbit${tiltClass}"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
 };
 
 // OrbitItem (core/orbit.js): a circle on the ring, the picked one filled; sync: a plain span (no button) for the clock.
 const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   const glyph = typeof item.icon === 'string' ? icon(item.icon.startsWith('fa-') ? item.icon.replace(/^fa-/, '') : item.icon, {}) : '';
-  const classes = ['circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
-  const style = ['color:inherit', picked ? 'border-color:var(--primary)' : undefined, unsquash ? `scale:1 ${unsquash}` : undefined]
-    .filter(Boolean).join(';');
+  const classes = ['circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced', unsquash && 'orbit-unsquash'].filter(Boolean).join(' ');
+  // Inline: color:inherit (the theme's unlayered .bg sets the button's color, and a layered class can't beat it), and the
+  // picked one's border, which the engine toggles (core/orbit.js). The squash is a class on the button.
+  const style = ` style="color:inherit${picked ? ';border-color:var(--primary)' : ''}"`;
   const text = typeof item.text === 'string' ? attr('data-text', item.text) : '';
   const inner = sync
-    ? `<span class="${classes}" style="${style}" aria-hidden="true">${glyph}</span>`
-    : `<button data-component="button" data-name="${esc(item.title)}" type="button" class="${classes}" style="${style}" aria-label="${esc(item.title)}" aria-pressed="${picked}">${glyph}</button>`;
+    ? `<span class="${classes}"${style} aria-hidden="true">${glyph}</span>`
+    : `<button data-component="button" data-name="${esc(item.title)}" type="button" class="${classes}"${style} aria-label="${esc(item.title)}" aria-pressed="${picked}">${glyph}</button>`;
   return `<li data-component="orbit-item"${text} class="stack orbit-item" style="--item:${size};transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">${inner}</li>`;
 };
 
@@ -107,20 +110,19 @@ const timeline = (events) => {
   const rows = events.map((event, i) => {
     const first = i === 0;
     const last = i === events.length - 1;
-    const lineStyle = ['width:2px', 'justify-self:center', first ? 'margin-top:1.25rem' : undefined, last ? 'height:1.25rem' : undefined]
-      .filter(Boolean).join(';');
-    return `<li data-component="timeline-item" class="grid gap-0" style="grid-template-columns:2.5rem auto minmax(0, 1fr)">`
+    const lineClasses = ['bg-gradient timeline-line', first && 'timeline-first', last && 'timeline-last'].filter(Boolean).join(' ');
+    return `<li data-component="timeline-item" class="grid gap-0 timeline-item">`
       + '<div class="stack">'
-      + `<div class="bg-gradient h-100" style="${lineStyle}"></div>`
-      + `<div class="shape-hexagon bg-gradient col-center self-start" style="width:2.5rem">${icon(event.icon ?? 'circle', { style: 'font-size:.8em' })}</div>`
+      + `<div class="${lineClasses}"></div>`
+      + `<div class="shape-hexagon bg-gradient col-center self-start timeline-marker">${icon(event.icon ?? 'circle', { className: 'timeline-icon' })}</div>`
       + '</div>'
-      + '<div class="shape-triangle-left self-start bg-primary-tint" style="width:.75rem;margin-top:.85rem;margin-left:.5rem"></div>'
+      + '<div class="shape-triangle-left self-start bg-primary-tint timeline-pointer"></div>'
       + '<div class="round pad grid cols-1 gap-0 bg-primary-tint" style="margin-bottom:var(--space)">'
       + `<small class="text-primary fw-bold">${esc(event.date)}</small><strong>${esc(event.title)}</strong>`
       + (event.text ? `<p class="opacity-75">${esc(event.text)}</p>` : '')
       + '</div></li>';
   }).join('');
-  return `<ol data-component="timeline" class="list-plain grid cols-1 gap-0">${rows}</ol>`;
+  return `<ol data-component="timeline" class="list-plain grid cols-1 gap-0 timeline">${rows}</ol>`;
 };
 
 // Map as its data-* markup: the engine draws the map from it (core/maps.js). The places are
