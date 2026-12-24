@@ -40,13 +40,14 @@
   place-items: center;
 }
 
+/* TOUCH TARGETS (rule 16): a planet's button is at least 3rem (48 px) square: at 44 px a button can measure a fraction under. */
 .orbit-button {
   display: grid;
   place-items: center;
   width: 70%;
   aspect-ratio: 1;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 3rem;
+  min-height: 3rem;
   padding: 0;
   font-size: min(var(--text-lg), calc(var(--item) * .3));
   --icon-size: 100%;
