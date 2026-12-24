@@ -485,6 +485,9 @@ What the core still needs: the theme and the wp adapters on its release, the wp 
 component. Ticked here as it's done.
 
 - 2026-11-29: fixing the bugs that task 006 (PR #183) finds, inside 006, is a one-time exception to the one-goal rule (WORKING.md rule 3). It is not a new rule. The PR body records it.
+- 2026-12-24: `tagInput`'s suggestions are the browser's native `<datalist>` (the Combobox pattern, option A): no listbox or
+  `aria-activedescendant` is added in core/tag-input.js. The APG test checks the datalist's options and that Enter adds a
+  suggestion typed into the entry (tests/e2e/tag-input.spec.mjs). Native HTML first, rule 13 (issue #1318).
 - 2026-11-29: the APG pattern for `radialMenu` is the Menu Button, and for `tagInput` the Combobox (task 022). Their keyboard tests move out of task 006 into 022.
 - 2026-11-29: the plain-JS carousel (Swiper in `core/components.js`) stays in PR #183 (Marcos's call), and Swiper must load only on pages that have a carousel. It does not change task 017 or #221.
 - 2026-12-01 (Marcos; confirmed by him on 2026-12-02): (a) no new `layers` utility: `.stack` already puts every child in one cell (styles/layout.css:277-281), so #344 is superseded; (b) Orbit's smooth `period` setting (#270: a continuous turn, ported from Spins); (c) OrbitClock, SolarSystem and Atom become patterns of stacked Orbits on `period`, with their components and Spins removed.
