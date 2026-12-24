@@ -27,4 +27,6 @@
    for a hovered card (its glow reaches 2.5rem out, hovers.css, and it grows 5%). Each card's animation is 160px tall. */
 .animation-picker { padding: 3.5rem; }
 .animation-picker-art { height: 160px; }
+/* The cards' Play buttons (core/anim-player.js): not .btn, so no touch-target rule of the button's. Rule 16: 44 px high. */
+[data-component="anim-player"] [data-name="play"] { min-height: 44px; }
 .animation-caption { color: var(--light); }
