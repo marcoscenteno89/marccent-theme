@@ -9,13 +9,22 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SHOTS = join(ROOT, 'test-results/shots');
 
 const FIELDS = [
-  // The wide row opens on hover (class hover-expand), so its group is hovered first: the input is shown only then.
-  { name: 'expand-button Search input', url: '/#expandButton', reveal: async (page) => page.locator('section[id="expandButton"] [data-component="expand-button"][role="group"][aria-label="Search"]').hover(), locate: (page) => page.locator('section[id="expandButton"] [data-component="expand-button"][role="group"][aria-label="Search"] input.input') },
+  // The wide row opens on hover (class hover-expand), so its group is hovered first: the input is shown only then. The
+  // row is swapped for its toggle at narrow widths (core/expand.js), so this case runs at desktop width only. The page
+  // must settle before the hover: the lazy setup can replace the row a hover landed on early.
+  { name: 'expand-button Search input', desktopOnly: true, url: '/#expandButton', reveal: async (page) => {
+    const group = page.locator('section[id="expandButton"] [data-component="expand-button"][role="group"][aria-label="Search"]');
+    const input = group.locator('input.input').first();
+    await page.waitForLoadState('networkidle'); // the lazy setup has swapped the row by now (core/components.js)
+    await group.hover();
+    await expect(input).toBeVisible();
+  }, locate: (page) => page.locator('section[id="expandButton"] [data-component="expand-button"][role="group"][aria-label="Search"] input.input') },
   { name: 'data-table Filter accounts input', url: '/#dataTable', locate: (page) => page.getByRole('searchbox', { name: 'Filter accounts' }) },
 ];
 
 for (const field of FIELDS) {
-  test(`${field.name}: focused by keyboard, it shows the outer focus ring`, async ({ page }) => {
+  test(`${field.name}: focused by keyboard, it shows the outer focus ring`, async ({ page }, testInfo) => {
+    test.skip(field.desktopOnly && testInfo.project.name !== 'desktop', 'this row is a toggle below desktop width');
     const errors = [];
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(`console: ${message.text()}`);
