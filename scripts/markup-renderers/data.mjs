@@ -88,7 +88,7 @@ const gauge = (f) => {
       + `<div class="gauge-readout"><span><strong class="display-sm">${number(f.value)}</strong></span>${label}</div></div>`;
   }
   const unit = f.unit ? `<span class="gauge-unit">${esc(f.unit)}</span>` : '';
-  return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"></div>`
+  return `<div ${attrs}><div class="gauge-dial shape-ring" aria-hidden="true"></div>`
     + `<div class="gauge-readout"><span><strong class="fs-lg">${number(f.value)}</strong>${unit}</span>${label}</div></div>`;
 };
 
