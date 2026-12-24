@@ -154,7 +154,8 @@ const codeTabs = (f) => {
       + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
   };
   const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
-  return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
+  // Both setups run on this box: tab-bar (the tabs) and code-tabs (marccent:change on each edit, core/code-tabs.js).
+  return '<div data-component="tab-bar code-tabs" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
     + `<div class="bg-gradient" aria-hidden="true" style="height:3px;width:${100 / languages.length}%;translate:${active * 100}% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>`
     + `</div>${panels}</div>`;
