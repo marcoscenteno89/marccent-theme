@@ -3,6 +3,7 @@
  * engine's setup (dataTable, below) does the same to a server-rendered <table>, moving its <tr>s instead of data.
  * Its pager is a Pagination (core/pagination.js): that draws the buttons and says the page; this keeps the rows.
  */
+import { listen } from './listen';
 import { drawPagination, wirePagination } from './pagination';
 
 // A cell value as a number when it reads as one ("12", "-3.5"), else null.
@@ -115,6 +116,99 @@ const make = (tag, className, attrs = {}) => {
   return node;
 };
 
+// A cell's value for the filter and the sort: its data-value, else its text.
+const cellValue = (row, key) => {
+  const cell = row.cells[Number(key)];
+  return cell?.dataset.value ?? cell?.textContent.trim();
+};
+
+/**
+ * readTable: the parts of a server-rendered DataTable the engine works on: its table, body, headers and rows, the
+ * filter input, the status line, the page size and the columns' keys. Null when the table has no body.
+ * @param {HTMLElement} root
+ */
+const readTable = (root) => {
+  const table = root.querySelector('table');
+  const body = table?.tBodies[0];
+  if (!body) {
+    return null;
+  }
+  const headers = [ ...table.tHead.rows[0].cells ];
+  return {
+    table,
+    body,
+    headers,
+    rows: [ ...body.rows ],
+    keys: headers.map((_, i) => String(i)),
+    value: cellValue,
+    search: root.querySelector('input[type="search"]'),
+    status: root.querySelector('[aria-live]'),
+    pageSize: Number(root.dataset.pageSize) || 0,
+  };
+};
+
+/**
+ * mountPager: the pager (a Pagination nav) placed above the status line, when the table pages its rows. Returns the
+ * nav and the function that stops its wiring. Without a page size the nav is never placed.
+ * @param {HTMLElement} root
+ * @param {HTMLElement | null} status
+ * @param {number} pageSize
+ */
+const mountPager = (root, status, pageSize) => {
+  const pager = make('nav', 'pagination grid fixed gap-0 divide border round', { 'data-component': 'pagination', 'aria-label': 'Pages' });
+  if (!pageSize) {
+    return { pager, stop: () => {} };
+  }
+  root.insertBefore(pager, status);
+  return { pager, stop: wirePagination(pager) };
+};
+
+/**
+ * drawHeaders: each sortable header's aria-sort and icon for the current sort.
+ * @param {HTMLTableCellElement[]} headers
+ * @param {{ key: string, dir: 'asc'|'desc' } | null} sort
+ */
+const drawHeaders = (headers, sort) => {
+  headers.forEach((th, i) => {
+    const icon = th.querySelector('[data-sort] .fa-solid');
+    if (!icon) {
+      return;
+    }
+    const sorted = ariaSort(sort, String(i));
+    if (sorted) {
+      th.setAttribute('aria-sort', sorted);
+    } else {
+      th.removeAttribute('aria-sort');
+    }
+    icon.className = `fa-solid fa-${sortIcon(sort, String(i))}${sorted ? '' : ' opacity-50'}`;
+    icon.parentElement.classList.toggle('text-primary', !!sorted);
+  });
+};
+
+/**
+ * drawRows: the body shows one page of the filtered, sorted rows; the pager shows the pages; the status line says the
+ * range. Returns the page shown: the last page when the one asked for no longer exists.
+ * @param {ReturnType<typeof readTable>} view
+ * @param {HTMLElement} pager
+ * @param {{ sort: object | null, page: number }} state
+ */
+const drawRows = (view, pager, { sort, page }) => {
+  const { body, rows, keys, value, search, status, pageSize } = view;
+  const shown = tableRows(rows, { query: search?.value ?? '', value, keys, sort });
+  const size = pageSize || shown.length || 1;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  const current = Math.min(page, pages);
+  body.replaceChildren(...shown.slice((current - 1) * size, current * size));
+  if (pageSize) {
+    pager.hidden = pages < 2;
+    drawPagination(pager, pages, current);
+  }
+  if (status) {
+    status.textContent = rangeText(current, size, shown.length);
+  }
+  return current;
+};
+
 /**
  * dataTable: DataTable's behavior on its server-rendered markup, for the plain-JS engine: a
  * [data-component="data-table"] holding a <table class="table"> whose sortable headers hold a [data-sort] button (the
@@ -125,67 +219,25 @@ const make = (tag, className, attrs = {}) => {
  * @returns {() => void}
  */
 const dataTable = (root) => {
-  const table = root.querySelector('table');
-  const body = table?.tBodies[0];
-  if (!body) {
+  const view = readTable(root);
+  if (!view) {
     return () => {};
   }
-  const rows = [ ...body.rows ];
-  const headers = [ ...table.tHead.rows[0].cells ];
-  const search = root.querySelector('input[type="search"]');
-  const status = root.querySelector('[aria-live]');
-  const pageSize = Number(root.dataset.pageSize) || 0;
-  const keys = headers.map((_, i) => String(i));
-  const value = (row, key) => {
-    const cell = row.cells[Number(key)];
-    return cell?.dataset.value ?? cell?.textContent.trim();
-  };
+  const { table, body, headers, rows, search } = view;
+  const { pager, stop: stopPager } = mountPager(root, view.status, view.pageSize);
   let sort = null;
   let page = 1;
-
-  const pager = make('nav', 'pagination grid fixed gap-0 divide border round', { 'data-component': 'pagination', 'aria-label': 'Pages' });
-  let stopPager = () => {};
-  if (pageSize) {
-    root.insertBefore(pager, status);
-    stopPager = wirePagination(pager);
-  }
-
   const draw = () => {
-    const shown = tableRows(rows, { query: search?.value ?? '', value, keys, sort });
-    const size = pageSize || shown.length || 1;
-    const pages = Math.max(1, Math.ceil(shown.length / size));
-    page = Math.min(page, pages);
-    body.replaceChildren(...shown.slice((page - 1) * size, page * size));
-    headers.forEach((th, i) => {
-      const icon = th.querySelector('[data-sort] .fa-solid');
-      if (!icon) {
-        return;
-      }
-      const sorted = ariaSort(sort, String(i));
-      if (sorted) {
-        th.setAttribute('aria-sort', sorted);
-      } else {
-        th.removeAttribute('aria-sort');
-      }
-      icon.className = `fa-solid fa-${sortIcon(sort, String(i))}${sorted ? '' : ' opacity-50'}`;
-      icon.parentElement.classList.toggle('text-primary', !!sorted);
-    });
-    if (pageSize) {
-      pager.hidden = pages < 2;
-      drawPagination(pager, pages, page);
-    }
-    if (status) {
-      status.textContent = rangeText(page, size, shown.length);
-    }
+    page = drawRows(view, pager, { sort, page });
+    drawHeaders(headers, sort);
   };
-
+  // A click on a header's sort button: the column's position is the key.
   const click = (e) => {
     const button = e.target.closest('[data-sort]');
-    if (!button) {
-      return;
+    if (button) {
+      sort = nextSort(sort, String(headers.indexOf(button.closest('th'))));
+      draw();
     }
-    sort = nextSort(sort, String(headers.indexOf(button.closest('th'))));
-    draw();
   };
   // The pager says the page it went to (marccent:page, from wirePagination).
   const turn = (e) => {
@@ -196,19 +248,17 @@ const dataTable = (root) => {
     page = 1;
     draw();
   };
-
-  table.tHead.addEventListener('click', click);
-  pager.addEventListener('marccent:page', turn);
-  search?.addEventListener('input', filter);
+  const stops = [ listen(table.tHead, 'click', click), listen(pager, 'marccent:page', turn) ];
+  if (search) {
+    stops.push(listen(search, 'input', filter));
+  }
   draw();
   return () => {
-    table.tHead.removeEventListener('click', click);
-    pager.removeEventListener('marccent:page', turn);
-    search?.removeEventListener('input', filter);
+    stops.forEach((stop) => stop());
     stopPager();
     pager.remove();
     body.replaceChildren(...rows);
   };
 };
 
-export { dataTable, tableRows, compareValues, nextSort, ariaSort, sortIcon, rangeText };
+export { dataTable, tableRows, compareValues, nextSort, ariaSort, sortIcon, rangeText, cellValue, readTable, mountPager, drawHeaders, drawRows };
