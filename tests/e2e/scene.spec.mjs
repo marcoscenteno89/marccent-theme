@@ -1,6 +1,6 @@
-// The canvas component, markup only: each of its cases on the cases page at the three widths (docs/TESTING.md, section 3a).
-// What this checks is what the cases render: the root's ratio (--canvas-ratio), its label (role group and aria-label),
-// and each layer's position (--x and --y). Layout and axe checks come with task 101 (docs/tasks/marccent-theme/101-canvas-core.md).
+// The scene component, markup only: each of its cases on the cases page at the three widths (docs/TESTING.md, section 3a).
+// What this checks is what the cases render: the root's ratio (--scene-ratio), its label (role group and aria-label),
+// and each layer's set edges (--scene-top and so on). Layout and axe checks come with task 101 (docs/tasks/marccent-theme/101-scene-core.md).
 import { test, expect } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,7 +10,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const cases = JSON.parse(readFileSync(join(ROOT, 'markup/cases.json'), 'utf8'));
 const SHOTS = join(ROOT, 'test-results/shots');
 const PLACEHOLDER_MAPS_KEY = 'AIza-example';
-// settings.json: Canvas.ratio, as the --canvas-ratio value (scripts/markup-renderers/layout.mjs).
+// settings.json: Scene.ratio, as the --scene-ratio value (scripts/markup-renderers/layout.mjs).
 const RATIO = { square: '1 / 1', wide: '16 / 9', tall: '4 / 5' };
 
 // "two layers in opposite corners" → "two-layers-in-opposite-corners"
@@ -18,8 +18,8 @@ const slug = (text) => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 
 mkdirSync(SHOTS, { recursive: true });
 
-test.describe('canvas markup', () => {
-  cases.canvas.forEach((item, index) => {
+test.describe('scene markup', () => {
+  cases.scene.forEach((item, index) => {
     test(item.case, async ({ page }, testInfo) => {
       const width = testInfo.project.name;
       const errors = [];
@@ -36,15 +36,15 @@ test.describe('canvas markup', () => {
       await page.goto('/#canvas');
       await page.evaluate(() => document.fonts.ready);
 
-      const article = page.locator('section[id="canvas"] > article').nth(index);
+      const article = page.locator('section[id="scene"] > article').nth(index);
       await expect(article).toBeVisible();
-      const root = article.locator('.canvas');
+      const root = article.locator('.scene');
       await expect(root).toHaveCount(1);
 
       // The ratio: the default is wide.
       const ratio = item.fields.ratio ?? 'wide';
-      await expect(root).toHaveAttribute('data-component', 'canvas');
-      await expect(root).toHaveAttribute('style', `--canvas-ratio:${RATIO[ratio]}`);
+      await expect(root).toHaveAttribute('data-component', 'scene');
+      await expect(root).toHaveAttribute('style', `--scene-ratio:${RATIO[ratio]}`);
 
       // The label: a named group when set, no role when not.
       if (item.fields.label) {
@@ -55,19 +55,23 @@ test.describe('canvas markup', () => {
         await expect(root).not.toHaveAttribute('aria-label');
       }
 
-      // Each layer is a canvas-item, in order, placed at its x and y (default 50).
+      // Each layer is a scene-item, in order, with the edges it sets (none set: the CSS centres it).
       const layers = item.fields.layers;
-      const itemLocator = root.locator(':scope > .canvas-item');
+      const itemLocator = root.locator(':scope > .scene-item');
       await expect(itemLocator).toHaveCount(layers.length);
       for (const [ i, layer ] of layers.entries()) {
-        const x = layer.x ?? 50;
-        const y = layer.y ?? 50;
-        await expect(itemLocator.nth(i)).toHaveAttribute('style', `--x:${x};--y:${y}`);
+        const edges = ['top', 'bottom', 'left', 'right'].filter((edge) => layer[edge] !== undefined);
+        const expected = edges.map((edge) => `--scene-${edge}:${layer[edge]}`).join(';');
+        if (expected) {
+          await expect(itemLocator.nth(i)).toHaveAttribute('style', expected);
+        } else {
+          await expect(itemLocator.nth(i)).not.toHaveAttribute('style');
+        }
       }
 
       expect(errors, errors.join('\n')).toEqual([]);
 
-      await article.screenshot({ path: join(SHOTS, `canvas-${slug(item.case)}-${width}.png`) });
+      await article.screenshot({ path: join(SHOTS, `scene-${slug(item.case)}-${width}.png`) });
     });
   });
 });

@@ -1,0 +1,42 @@
+/*
+ * Scene (docs/specs/scene.md, sections 2 and 6): a box whose children are placed by their edges, in percent of the box.
+ * The root takes its container's width (rule 9): no width, no outer margin. Each child is absolute, with no z-index:
+ * stacking is DOM order, and isolation keeps a child's own z-index inside it. A child with no edge set sits in the
+ * centre, per axis; a child with an edge set uses that edge. The markup writes only the values that are set (as
+ * --scene-top, --scene-left and so on, plain numbers), so the rules below check which ones are there.
+ */
+.scene {
+  position: relative;
+  width: auto;
+  height: auto;
+  aspect-ratio: var(--scene-ratio, 16 / 9);
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.scene-item {
+  position: absolute;
+  max-width: 100%;
+  isolation: isolate;
+  translate: var(--scene-shift-x, 0) var(--scene-shift-y, 0);
+}
+
+/* No vertical edge set: centred vertically. */
+.scene-item:not([style*="--scene-top"]):not([style*="--scene-bottom"]) {
+  top: 50%;
+  --scene-shift-y: -50%;
+}
+
+/* No horizontal edge set: centred horizontally. */
+.scene-item:not([style*="--scene-left"]):not([style*="--scene-right"]) {
+  left: 50%;
+  --scene-shift-x: -50%;
+}
+
+.scene-item[style*="--scene-top"] { top: calc(var(--scene-top) * 1%); }
+.scene-item[style*="--scene-bottom"] { bottom: calc(var(--scene-bottom) * 1%); }
+.scene-item[style*="--scene-left"] { left: calc(var(--scene-left) * 1%); }
+.scene-item[style*="--scene-right"] { right: calc(var(--scene-right) * 1%); }
+.scene-item[style*="--scene-width"] { width: calc(var(--scene-width) * 1%); }
+.scene-item[style*="--scene-height"] { height: calc(var(--scene-height) * 1%); }

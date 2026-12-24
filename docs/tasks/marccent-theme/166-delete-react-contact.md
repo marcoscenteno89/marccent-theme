@@ -1,5 +1,5 @@
 # Task 166: delete components/ui/contact.js (the plain-JS twin is already on master)
-Status: open
+Status: done (2026-12-24, checked on master eeeb2b8: components/ui/contact.js and core/contact.js are gone; task 197 removed watchContact)
 Repo: marccent-theme
 Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, when this file merges)
 Blocked by: none for the contact row. Task 144 (Icon) waits for this task, not the other way round.
