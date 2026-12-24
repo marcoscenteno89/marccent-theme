@@ -138,4 +138,7 @@ canvas { display: block; } /* inline, a canvas leaves a line-height gap under it
 .caret::-webkit-details-marker { display: none; } /* Safari */
 .caret::after { content: '\25BE'; transition: rotate var(--duration); }
 [open] > .caret::after { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) {
+  .caret::after { transition: none; }
+}
 }
