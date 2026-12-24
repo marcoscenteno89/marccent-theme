@@ -225,88 +225,127 @@ function addToSet(map, key, value) {
 
 // ---------- source (S) ----------
 
-function scanSource(text) {
-  const found = [];
-  const lineAt = (index) => {
-    let line = 1;
-    for (let k = 0; k < index; k++) if (text.charCodeAt(k) === 10) line++;
-    return line;
-  };
-  // A declaration whose value may be dynamic: static, unknown, or dynamic (skipped).
-  const report = (index, prop, value, fromAttribute = false) => {
-    if (isDynamic(prop, value)) return;
-    const line = lineAt(index);
-    if (fromAttribute ? value.includes('${') : literalValue(value) === null) {
-      found.push({ kind: 'unknown', line, expr: `${prop}: ${value}` });
-    } else {
-      const literal = fromAttribute ? value : literalValue(value);
-      found.push({ kind: 'static', line, prop, value: literal.replace(/\s+/g, ' ').trim() });
-    }
-  };
-  const parseEntries = (inner, index) => {
-    for (const entry of splitTop(inner, ',')) {
-      const t = entry.trim();
-      if (!t || t.startsWith('...')) continue; // a spread: its own object is scanned where it is written
-      let depth = 0;
-      let quote = null;
-      let colon = -1;
-      for (let k = 0; k < t.length && colon < 0; k++) {
-        const c = t[k];
-        if (quote) {
-          if (c === quote) quote = null;
-          continue;
-        }
-        if (c === '"' || c === "'" || c === '`') quote = c;
-        else if ('([{'.includes(c)) depth++;
-        else if (')]}'.includes(c)) depth--;
-        else if (c === ':' && depth === 0) colon = k;
-      }
-      if (colon < 0) {
-        found.push({ kind: 'unknown', line: lineAt(index), expr: t });
-        continue;
-      }
-      const key = t.slice(0, colon).trim().replace(/^['"`]|['"`]$/g, '');
-      const value = t.slice(colon + 1).trim();
-      if (!value || value === 'undefined' || value === 'null') continue;
-      report(index, kebab(key), value);
-    }
-  };
-  const scanObjects = (slice, base) => {
-    for (let i = 0; i < slice.length; i++) {
-      if (slice[i] !== '{') continue;
-      const j = matchBrace(slice, i);
-      if (j < 0) break;
-      parseEntries(slice.slice(i + 1, j), base + i);
-    }
-  };
+// The 1-based line of a character index in the text.
+function lineAt(text, index) {
+  let line = 1;
+  for (let k = 0; k < index; k++) if (text.charCodeAt(k) === 10) line++;
+  return line;
+}
 
-  // style="..." inside a string or template
+// One declaration as a hit: static (a literal value), or unknown (built at run time). Null when dynamic (skipped).
+function declarationHit(text, index, prop, value, fromAttribute = false) {
+  if (isDynamic(prop, value)) return null;
+  const line = lineAt(text, index);
+  if (fromAttribute ? value.includes('${') : literalValue(value) === null) {
+    return { kind: 'unknown', line, expr: `${prop}: ${value}` };
+  }
+  const literal = fromAttribute ? value : literalValue(value);
+  return { kind: 'static', line, prop, value: literal.replace(/\s+/g, ' ').trim() };
+}
+
+// Index of the first colon outside (), {}, [] and quotes, or -1.
+function topLevelColon(text) {
+  let depth = 0;
+  let quote = null;
+  for (let k = 0; k < text.length; k++) {
+    const c = text[k];
+    if (quote) {
+      if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') quote = c;
+    else if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) depth--;
+    else if (c === ':' && depth === 0) return k;
+  }
+  return -1;
+}
+
+// The hits of one object's entries (the text between its braces). `index` is the object's position in `text`.
+function entryHits(text, inner, index) {
+  const found = [];
+  for (const entry of splitTop(inner, ',')) {
+    const t = entry.trim();
+    if (!t || t.startsWith('...')) continue; // a spread: its own object is scanned where it is written
+    const colon = topLevelColon(t);
+    if (colon < 0) {
+      found.push({ kind: 'unknown', line: lineAt(text, index), expr: t });
+      continue;
+    }
+    const key = t.slice(0, colon).trim().replace(/^['"`]|['"`]$/g, '');
+    const value = t.slice(colon + 1).trim();
+    if (!value || value === 'undefined' || value === 'null') continue;
+    const hit = declarationHit(text, index, kebab(key), value);
+    if (hit) found.push(hit);
+  }
+  return found;
+}
+
+// Every object inside a slice of the text (a plain object, or one picked by a condition). `base` is the slice's offset in `text`.
+function objectHits(text, slice, base) {
+  const found = [];
+  for (let i = 0; i < slice.length; i++) {
+    if (slice[i] !== '{') continue;
+    const j = matchBrace(slice, i);
+    if (j < 0) break;
+    found.push(...entryHits(text, slice.slice(i + 1, j), base + i));
+  }
+  return found;
+}
+
+// style="..." inside a string or template.
+function styleAttributeHits(text) {
+  const found = [];
   for (const m of text.matchAll(/style=\\?(["'])(.*?)\\?\1/g)) {
     for (const part of splitDeclarations(m[2].replace(/\\$/, ''))) {
       const decl = parseDeclaration(part);
-      if (decl) report(m.index, decl.prop, decl.value, true);
+      if (!decl) continue;
+      const hit = declarationHit(text, m.index, decl.prop, decl.value, true);
+      if (hit) found.push(hit);
     }
   }
-  // style={ ... } in JSX: every object inside the braces (a plain object, or one picked by a condition)
+  return found;
+}
+
+// style={ ... } in JSX.
+function jsxStyleHits(text) {
+  const found = [];
   for (const m of text.matchAll(/style=\{/g)) {
     const open = m.index + m[0].length - 1;
     const close = matchBrace(text, open);
-    if (close > 0) scanObjects(text.slice(open + 1, close), open + 1);
+    if (close > 0) found.push(...objectHits(text, text.slice(open + 1, close), open + 1));
   }
-  // style: { ... } object literals
+  return found;
+}
+
+// style: { ... } object literals.
+function styleObjectHits(text) {
+  const found = [];
   for (const m of text.matchAll(/\bstyle:\s*\{/g)) {
     const open = m.index + m[0].length - 1;
     const close = matchBrace(text, open);
-    if (close > 0) scanObjects(text.slice(open, close + 1), open);
-  }
-  // el.style.prop = value and el.style.setProperty(name, value)
-  for (const m of text.matchAll(/\.style\.([A-Za-z]\w*)\s*=(?!=)\s*([^;\n]+)/g)) {
-    report(m.index, kebab(m[1]), m[2].trim());
-  }
-  for (const m of text.matchAll(/\.style\.setProperty\(\s*(['"`])([^'"`]+)\1\s*,\s*([^;\n]+?)\s*\)/g)) {
-    report(m.index, m[2], m[3].trim());
+    if (close > 0) found.push(...objectHits(text, text.slice(open, close + 1), open));
   }
   return found;
+}
+
+// el.style.prop = value, then el.style.setProperty(name, value).
+function styleAssignmentHits(text) {
+  const found = [];
+  for (const m of text.matchAll(/\.style\.([A-Za-z]\w*)\s*=(?!=)\s*([^;\n]+)/g)) {
+    const hit = declarationHit(text, m.index, kebab(m[1]), m[2].trim());
+    if (hit) found.push(hit);
+  }
+  for (const m of text.matchAll(/\.style\.setProperty\(\s*(['"`])([^'"`]+)\1\s*,\s*([^;\n]+?)\s*\)/g)) {
+    const hit = declarationHit(text, m.index, m[2], m[3].trim());
+    if (hit) found.push(hit);
+  }
+  return found;
+}
+
+// Every static and unknown style declaration the source writes, in the order: style attributes, JSX style={}, style: {}, assignments.
+function scanSource(text) {
+  return [...styleAttributeHits(text), ...jsxStyleHits(text), ...styleObjectHits(text), ...styleAssignmentHits(text)];
 }
 
 // ---------- rendered markup (R, B and C) ----------
