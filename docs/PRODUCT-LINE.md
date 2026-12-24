@@ -376,6 +376,9 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-23: when selling starts (Marcos, in the project chat: "for now lets try a date 1-10-27"): Day 1 is January 10,
+  2027, provisional. It replaces the release Day 1 used to wait for ([GO-TO-MARKET.md](GO-TO-MARKET.md) section 0).
+
 - 2026-12-23: how work is ordered (Marcos, in the project chat): by priority only. What was needed first is
   `priority: high`, everything else is normal, and the old release gate and its rules are removed (section 3).
 
@@ -493,7 +496,7 @@ component. Ticked here as it's done.
   `toastSI.mount`), Scenery's `minimumHeight`; the cases' fields with them, settings.json's `prop` gone (conformance
   fails on one).
 - [x] **Countdown and Stars** stay (Marcos, 2026-11-10): each has its settings entry and markup case. Parallax was removed by Marcos on 2026-12-16 (task 173; see the 2026-12-16 line in section 9). Stars
-  is a score to read; stars that lead somewhere are Rating's (T-039, not built yet).
+  is a score to read; stars that lead somewhere are Rating's (T-039: its `links` setting, one link per star, built 2026-12-23, issue #34).
 - [x] **Sites:** one list of every site and its stage ([SITES.md](SITES.md), 2026-11-09).
 - [x] **Kits:** decided 2026-11-10: the list is [KITS.md](KITS.md), each kit a folder in marccent-kits, a Marccent
   export file with a `kit` header; checked by `npm run kits`. The check and the Local business kit are
