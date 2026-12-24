@@ -69,9 +69,9 @@ const orbit = (f) => {
     f.wedge ? `--wedge:${esc(f.wedge)}` : undefined,
   ].filter(Boolean).join(';');
   const style = declarations ? ` style="${declarations}"` : '';
-  const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);rotate:${startAngle}deg;transition:${turning}"></div>`;
+  const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);--orbit-turn:${startAngle}deg;transition:${turning}"></div>`;
   // Wheel: the image that turns to face the picked item (drawn pointing right at 0deg); a direct child of the stack.
-  const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel" style="rotate:0deg">` : '';
+  const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel">` : '';
   // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
   const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
   const hub = items.length && f.hub !== false
