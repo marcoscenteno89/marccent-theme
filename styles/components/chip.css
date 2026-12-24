@@ -4,9 +4,6 @@
    .glass…). */
 @layer components {
 .chip {
-  display: inline-grid;
-  grid-auto-flow: column;
-  align-items: center;
   gap: var(--space-xs);
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-control);

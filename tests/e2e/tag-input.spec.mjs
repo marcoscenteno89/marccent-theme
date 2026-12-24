@@ -52,3 +52,19 @@ test('focus: the entry has no ring of its own, the box around it shows the focus
   expect(state.boxShadow).not.toBe('none');
   expect(problems).toEqual([]);
 });
+
+// .inline-row (layout.css) on each tag: a tag is an inline row, its text and its remove button side by side.
+test('inline-row: every tag is an inline row', async ({ page }) => {
+  await page.goto('/#tagInput');
+  const root = page.locator('section[id="tagInput"] [data-component="tag-input"]').first();
+  const tags = root.locator('[data-tags] > [data-component="tag"]');
+  await page.getByRole('combobox', { name: 'Services' }).focus();
+  await page.keyboard.type('Roofing');
+  await page.keyboard.press('Enter');
+  await expect(tags).toHaveCount(1);
+  await expect(tags.first()).toHaveClass(/\binline-row\b/);
+  // A tag is an item of its tag list, so its display computes as grid (inline-grid is blockified for an item): the class
+  expect(['grid', 'inline-grid']).toContain(await tags.first().evaluate((el) => getComputedStyle(el).display));
+  await expect(tags.first()).toHaveCSS('grid-auto-flow', 'column');
+  await expect(tags.first()).toHaveCSS('align-items', 'center');
+});
