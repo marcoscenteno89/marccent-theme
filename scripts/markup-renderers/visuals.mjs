@@ -3,12 +3,10 @@
  * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, HexGrid, HexFlip and Timeline
  * (React, removed by task 149), and the Map (React, removed by task 162)) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
- * No imports: no React, no components.
+ * Imports only lib/util/escape.js (esc): no React, no components.
  */
 
-// React's escaping for text and attribute values.
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+import { esc } from '../../lib/util/escape.js';
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
