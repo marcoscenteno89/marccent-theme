@@ -21,3 +21,7 @@ Task 018 was split on 2026-12-11 into 074 (palette cards, #445), 075 (palette sw
 
 - `core/` has the layout and design-card setups; no file they use imports `react`.
 - PR body says "Refs #455, #456, #457, #336, #221" and lists the commands run with their output (`npm test`).
+
+## Status (moved 2026-12-24)
+
+Status moved from the removed VANILLA-MIGRATION.md (2026-12-24): core/theme-editor.js exists; the layout and design-card setups were not checked against the Done-when (no file they use imports react). Stays open until that is checked.

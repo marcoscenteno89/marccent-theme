@@ -50,7 +50,7 @@ A file that mixes both is **split**: the public part stays, the internal part mo
 | adapters/html.md | **keep, public** after review | How to use the theme on a plain HTML site. It has open decisions (C2 and others) that must move out. |
 | adapters/wordpress.md | **keep, public** after review | How to use the theme with WordPress. Same review as html.md. |
 | PATTERN-LIBRARY.md | **UNCLEAR (D6)** | An options memo for selling templates outside WordPress. A business decision. Internal. |
-| VANILLA-MIGRATION.md, VANILLA-HANDOUTS.md | **move** | The migration order and the handouts for tasks. Internal. |
+| VANILLA-MIGRATION.md (removed 2026-12-24), VANILLA-HANDOUTS.md | **move** | The migration order and the handouts for tasks. Internal. |
 | TICKETS.md | **move** | Old ticket IDs mapped to issues. Internal. |
 | PARALLEL.md | **move** | Agent worktrees and ports. Internal. |
 | ISSUE-TEMPLATE.md | **move** | The template for the company's issues. Internal. (A public contributor template can be added later.) |

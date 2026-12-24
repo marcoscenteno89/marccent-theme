@@ -18,7 +18,7 @@ Status: proposal by Hub, for Marcos. It is a rule once merged, so it takes effec
 | Server for tests | `npm run cases` on port 4173 | `playwright.config.mjs` `webServer` | CI `e2e` job | Yes |
 | WordPress | 6.9 | `docs/TESTING.md` section 3b: the private-field test runs on WordPress 6.9 | CI of marccent-content (the `private-where` job), not this repo | No: this repo has no WordPress test |
 | PHP | 8.0 and 8.3 (lint job) | `docs/tasks/marccent-content/002-ci-private-field-tests.md` says the existing lint job runs these | CI of marccent-content | No: the workflow file is not in this repo, so this is taken from a task text |
-| React (optional peer) | React 18 or 19 | `package.json` `peerDependencies` (optional) | none in CI | Yes. This goes away with the vanilla JS migration (`docs/VANILLA-MIGRATION.md`) |
+| React (optional peer) | React 18 or 19 | `package.json` `peerDependencies` (optional) | none in CI | Yes. This goes away with the vanilla JS migration (the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24)) |
 | Marccent Blocks (WP plugin) | Pinned at a theme tag | `docs/RELEASES.md` "What a dependent does" | `npm run status` | Partly: the WordPress plugin header is in marccent-blocks, not here |
 
 **Declared but not checked by any test in this repo:** WordPress version range, PHP version range, the browsers Firefox and Safari, and every host's PHP and WordPress versions (`docs/SITE-BUILD.md` section 11 says a site's host must match its plugin headers).
