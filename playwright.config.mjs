@@ -6,6 +6,7 @@
 // makes that collision unlikely. A server already on the port is never reused, because its code may be different from
 // this checkout's.
 import { createServer } from 'node:net';
+import { availableParallelism } from 'node:os';
 import { defineConfig } from '@playwright/test';
 
 const randomFreePort = () => new Promise((resolve, reject) => {
@@ -29,6 +30,10 @@ export default defineConfig({
   testDir: 'tests/e2e',
   outputDir: 'test-results',
   fullyParallel: true,
+  // Each test loads the whole cases page and its scripts. With Playwright's default (half the cores: 12 on a 24-core
+  // machine) the pages starve each other, and tests time out at 30s (measured: 8 of 15 rating tests timed out in one
+  // run, none at 6 workers in three runs). Six workers at most keeps every page fast.
+  workers: Math.min(6, Math.max(1, Math.floor(availableParallelism() / 2))),
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: process.env.CI ? [ [ 'list' ], [ 'github' ] ] : [ [ 'list' ] ],
