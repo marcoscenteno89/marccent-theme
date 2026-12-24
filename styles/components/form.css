@@ -78,3 +78,8 @@
 [data-component="file-drop"]:has(> input:focus-visible) > [data-drop-zone] { border-color: var(--focus-border); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
 [data-component="file-drop"]:has(> input:disabled) > [data-drop-zone] { opacity: .5; cursor: not-allowed; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .input { transition: none; }
+  [data-drop-zone] { transition: none; }
+}

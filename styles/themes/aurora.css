@@ -31,3 +31,7 @@ body::before {
 }
 @keyframes aurora-drift { to { transform: translate(6%, -4%) rotate(8deg) scale(1.1); } }
 [data-theme] .bg { background-color: color-mix(in srgb, var(--surface) 70%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}

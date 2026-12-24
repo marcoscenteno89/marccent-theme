@@ -190,3 +190,8 @@ button.menu-link { border: 0; background: none; font: inherit; text-align: start
 
 /* Unlayered, to take back the panel's own utility classes (border, shadow, pad) in a vertical menu. */
 .menu-vertical .menu-dropdown > .menu-panel { box-shadow: none; padding-block: 0; border-width: 0 0 0 var(--border-width); border-radius: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-quiet > :is(.menu-link, .menu-dropdown > summary) { transition: none; }
+  .menu-quiet .menu-dropdown > summary::after { transition: none; }
+}
