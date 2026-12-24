@@ -593,7 +593,7 @@
         "title": "Marccent",
         "maximum": 5
       },
-      "html": "<div data-component=\"toast\" data-title=\"Marccent\" data-maximum=\"5\" class=\"grid gap-sm\"><button type=\"button\" class=\"btn primary\" data-component=\"button\" data-name=\"show-toast\" data-message=\"Saved\" data-tone=\"success\"><span class=\"btn-text\">Show toast</span></button></div>"
+      "html": "<div data-component=\"toast\" data-title=\"Marccent\" data-maximum=\"5\" class=\"grid gap-sm\"><button type=\"button\" class=\"btn primary touch-target\" data-component=\"button\" data-name=\"show-toast\" data-message=\"Saved\" data-tone=\"success\"><span class=\"btn-text\">Show toast</span></button></div>"
     }
   ],
   "tooltip": [
@@ -604,7 +604,7 @@
         "content": "Copy the link",
         "side": "top"
       },
-      "html": "<button type=\"button\" class=\"btn-link\" id=\"id-1-anchor\" aria-describedby=\"id-1\">Hover me</button><div id=\"id-1\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow-sm\">Copy the link</div>"
+      "html": "<button type=\"button\" class=\"btn-link touch-target\" id=\"id-1-anchor\" aria-describedby=\"id-1\">Hover me</button><div id=\"id-1\" role=\"tooltip\" popover=\"manual\" data-component=\"tooltip\" data-placement=\"top\" class=\"float bg-inverse round fs-sm pad-xs pad-x-sm pe-none shadow-sm\">Copy the link</div>"
     }
   ],
   "popover": [
@@ -616,7 +616,7 @@
         "side": "bottom",
         "content": "<p>Inside</p>"
       },
-      "html": "<button type=\"button\" class=\"btn\" id=\"id-1-anchor\" popovertarget=\"id-1\">Filters</button><div id=\"id-1\" popover=\"auto\" role=\"group\" aria-label=\"Filters\" data-component=\"popover\" data-placement=\"bottom\" class=\"float bg border round shadow pad-sm\"><p>Inside</p></div>"
+      "html": "<button type=\"button\" class=\"btn touch-target\" id=\"id-1-anchor\" popovertarget=\"id-1\">Filters</button><div id=\"id-1\" popover=\"auto\" role=\"group\" aria-label=\"Filters\" data-component=\"popover\" data-placement=\"bottom\" class=\"float bg border round shadow pad-sm\"><p>Inside</p></div>"
     }
   ],
   "alert": [
