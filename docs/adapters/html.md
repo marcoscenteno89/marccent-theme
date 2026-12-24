@@ -66,7 +66,7 @@ The Marccent gate is in TESTING.md: `axe-core` must report no `serious` or `crit
 
 **2.2.4 Keyboard reaches everything.** Every interaction works with the keyboard: Tab, Enter, Space, Esc. Opening a menu, modal, drawer or popover must move focus into it; closing must return focus to the control that opened it (`data-opens`, `data-close` in the theme). Why: WCAG 2.1.1 (Keyboard). Check: the keyboard pass in TESTING.md, for each component on the page.
 
-**2.2.5 Motion can be turned off.** Animations and canvas backgrounds respect `prefers-reduced-motion`. The theme already does this in its animation, canvas and parallax code (its `styles/base/animations.css`, `core/canvas-background.js`, `core/parallax.js`, `core/motion.js`). A site must not add motion of its own that ignores it. Why: WCAG 2.3.3 (Animation from Interactions, Level AAA; the theme meets it as a default). Check: set the OS reduce-motion setting and reload.
+**2.2.5 Motion can be turned off.** Animations and canvas backgrounds respect `prefers-reduced-motion`. The theme already does this in its animation, canvas and parallax code (its `styles/base/animations.css`, `components/canvas/canvas-background.js`, `core/parallax.js`, `core/motion.js`). A site must not add motion of its own that ignores it. Why: WCAG 2.3.3 (Animation from Interactions, Level AAA; the theme meets it as a default). Check: set the OS reduce-motion setting and reload.
 
 **2.2.6 Colour is not the only signal, and contrast is enough.** Text contrast at least 4.5:1 (3:1 for large text), UI parts 3:1. Why: WCAG 1.4.3 and 1.4.11. Check: axe checks contrast; the site's palette passes `bin/contrast` where the WordPress side has it, and the theme's tokens are tested in both schemes (TESTING.md).
 
