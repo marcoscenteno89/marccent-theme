@@ -328,6 +328,56 @@ component cannot write (PRODUCT-LINE.md 4.5.6; `docs/PATTERNS.md`). Check it fir
 - WordPress converter (T-037): not built; no date.
 - Template for sale: decisions 1 to 7 below are still open.
 
+**Per-pattern table, added 2026-12-24.** One row per pattern file on marccent-patterns `main`, plus Collage. "Components" are the
+`data-component` values in the file. "Check" is `scripts/patterns.mjs` run from a copy of marccent-patterns `main` (`git archive`)
+against the theme; it checks each class against `styles/` and each component against `core/` and `components/`.
+Important: against the current theme master the check does not run. The theme has no `components/` folder any more, so
+`scripts/patterns.mjs` stops with `ENOENT: scandir …/components`. The table's "ok" rows were run against a temporary copy of the
+theme's `styles/` and `core/` with an empty `components/` folder. Fixing the check is open PR #21 in marccent-patterns.
+
+| Pattern | File on `main` | Components in the file | Check (temp copy) | Core it runs on (theme file) | Blocked by / state |
+|---|---|---|---|---|---|
+| Announcement row | `announcement.html` | none (classes only) | ok (5 classes) | styles/ | none found |
+| App frame | `app-frame.html` | menu, sidebar | ok (16 classes, 2 components) | core/components.js | none found |
+| Atom | `atom.html` | orbit x3, orbit-item x3 | ok (19 classes, 6 components) | core/orbit.js | none found in docs; its canvas link is not verified |
+| Back to top | `back-to-top.html` | button, icon | ok (15 classes, 2 components) | core/components.js | none found |
+| Bar sparkline | `bar-sparkline.html` | none | ok (6 classes) | styles/ | none found |
+| Bento grid | `bento.html` | none | ok (12 classes) | styles/ | none found |
+| Call bar | `call-bar.html` | button x2, icon x2 | ok (16 classes, 4 components) | core/components.js | none found |
+| Call to action | `call-to-action.html` | button | ok (13 classes, 1 component) | core/components.js | none found |
+| Collage | **no file** | (PATTERNS.md: Grid dense, Cards, size classes) | not run | styles/ (Grid, Card classes) | decision D1 |
+| Footer | `footer.html` | menu x3 | ok (22 classes, 3 components) | core/components.js | none found |
+| Floating header | `header-floating.html` | none | ok (17 classes) | styles/ | none found |
+| Header | `header.html` | menu, mini-theme-editor, toggle-button | ok (23 classes, 3 components) | core/theme-editor.js, core/expand.js | none found |
+| Hero | `hero.html` | animation, button | ok (23 classes, 2 components) | core/anim-player.js | none found |
+| Image card | `image-card.html` | none | ok (14 classes) | styles/ | none found |
+| Orbit clock | `orbit-clock.html` | clock, orbit x3, orbit-item x12 | ok (25 classes, 16 components) | core/clock.js, core/orbit.js | none found; not verified whether the canvas work (issue #820, open) changes it |
+| Pricing table | `pricing.html` | button x2, price x2 | ok (24 classes, 4 components) | core/price.js | none found |
+| Section heading | `section-heading.html` | none | ok (10 classes) | styles/ | none found |
+| Solar system | `solar-system.html` | button x8, orbit x8, orbit-item x8 | ok (23 classes, 24 components) | core/orbit.js | same as Orbit clock |
+| Stat card | `stat-card.html` | icon | ok (16 classes, 1 component) | styles/ (the ring class, as PATTERNS.md names it) | none found; StatCard moved by task 134 |
+
+Notes on the table:
+- "none found" means no blocker is written in `docs/PATTERN-LIBRARY.md`, the task files named above, or the canvas spec. It does not
+  prove the pattern is finished or tested.
+- Atom, Orbit clock and Solar system are on `main` and on branch `claude/orbit-patterns` (that branch has the same files except
+  stat-card). The branch is not a duplicate of `main`: it is older. Its newer work is on `main`.
+- Other branches in marccent-patterns, not read here: `claude/1.0-patterns` (6 files: app-frame, call-bar, footer, header-floating,
+  header, image-card), `claude/stat-card-pattern`, `claude/patterns-check-no-components` (PR #21). Read both sides before calling any of them a
+  duplicate (AGENTS.md, "Duplicates in code").
+- marccent-wp has 10 PHP patterns with names that overlap the theme's (header, header-floating, hero, cta). Not compared in this update;
+  do not call them duplicates until both sides are read.
+
+**Test list per pattern (added).** For each pattern, the checks it must pass before it counts as done. "Run" means the command has
+been run in this update; the rest are listed, not run.
+1. `npm test` in marccent-patterns (`scripts/patterns.mjs`): fails today on the theme master (ENOENT), so it needs PR #21. Not run
+   against master in this update.
+2. Theme `npm run conformance` and `npm run cases`: each component the pattern uses is on the cases page. Not run in this update.
+3. Playwright at 375, 768 and 1280 px, light and dark, plus axe (`docs/TESTING.md` sections 2 and 3). Not run in this update.
+4. WordPress only: the registered pattern inserted in the editor and on the kitchen-sink page (PRODUCT-LINE.md 3.6). Not applicable
+   yet: no pattern is registered by marccent-blocks.
+5. Login steps only (WordPress admin) go to Claude in Chrome; no-login pages go to Playwright (`docs/WORKING.md`, 2026-12-11 rule).
+
 **Decisions for Marcos, added 2026-12-24.** Each becomes a decision card in the thread.
 - **D1. Collage.** PATTERNS.md lists Collage, but there is no `patterns/collage.html`. Options: (a) write the file from Grid and Card classes
   (recommended: the parts are listed in PATTERNS.md, and the file is the last one the list promised); (b) remove Collage from the list
