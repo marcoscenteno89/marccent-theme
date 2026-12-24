@@ -25,3 +25,30 @@ test('apg combobox: the entry is a combobox with suggestions, Enter adds a tag a
   await expect(tags).toHaveCount(0);
   await expect(hidden).toHaveValue('');
 });
+
+// Focus ring (base.css's shared ring): the entry is a plain input inside the box, so the box shows the focus and the
+// entry draws no ring of its own (form.css). Passing: the entry is focus-visible, its own box-shadow is none, the box
+// around it has the ring, and the page logs no console error or uncaught page error.
+test('focus: the entry has no ring of its own, the box around it shows the focus', async ({ page }) => {
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
+  await page.goto('/#tagInput');
+  const entry = page.getByRole('combobox', { name: 'Services' });
+  await entry.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(entry).toBeFocused();
+  const state = await entry.evaluate((el) => ({
+    focusVisible: el.matches(':focus-visible'),
+    ownShadow: getComputedStyle(el).boxShadow,
+    boxShadow: getComputedStyle(el.parentElement).boxShadow,
+    boxFocusWithin: el.parentElement.matches(':focus-within'),
+  }));
+  await page.locator('section[id="tagInput"] [data-component="tag-input"]').first().screenshot({ path: 'test-results/shots/tag-input-focus.png' });
+  expect(state.focusVisible).toBe(true);
+  expect(state.ownShadow).toBe('none');
+  expect(state.boxFocusWithin).toBe(true);
+  expect(state.boxShadow).not.toBe('none');
+  expect(problems).toEqual([]);
+});
