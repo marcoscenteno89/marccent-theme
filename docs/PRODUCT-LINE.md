@@ -238,6 +238,18 @@ changed deliberately, here first.
        memory. Each audit names the MDN page it used.
     A component's kind does not change (rule 5): Modal is still a component, its markup is `<dialog>`.
 
+14. **Visible keyboard focus on every interactive element** (Marcos, 2026-12-24). Every link, button, form control, `summary`, and any element that takes a click or a key press shows a visible focus indicator when it has keyboard focus (`:focus-visible`). The indicator is an outline or box-shadow at least 2 CSS px wide, with at least 3 to 1 contrast against the colours next to it. No component sets `outline: none` without this replacement. Checked: none yet; task 220.
+
+15. **Reduced motion for every animation** (Marcos, 2026-12-24). Every CSS `animation` and `transition`, and every motion that JS starts, stops or is reduced to a non-moving end state when the user has `prefers-reduced-motion: reduce`. CSS does this in `styles/base/animations.css` (rule 12), with one `@media (prefers-reduced-motion: reduce)` block for the animation classes. JS motion checks `matchMedia` before it starts. Checked: none yet; task 221.
+
+16. **Touch targets at least 44 by 44 CSS px** (Marcos, 2026-12-24). At 375 px wide, every link, button and form control has a clickable area of at least 44 by 44 CSS px, counting its padding. The one exception is a link inside a sentence of running text; each exception is listed by name in the check, never decided per component. Checked: none yet; task 222.
+
+17. **Colour contrast at WCAG AA** (Marcos, 2026-12-24). Text has a contrast ratio of at least 4.5 to 1 against its background. Large text (24 px, or 18.66 px bold, and larger) and the parts of a control that a user needs to see (its border, its icon) have at least 3 to 1. This applies to every text and background token pair in every design style in `styles/themes/`, in light and dark. Checked: none yet; task 223.
+
+18. **No console output in `lib/` and `core/`** (Marcos, 2026-12-24). The code in `lib/` and `core/` never calls `console.*`. A failure a visitor must see is shown on the page; a failure for a developer is thrown or returned to the caller. Checked: none yet; task 224 (two parts: `lib/` now, `core/` after Marcos names the replacement).
+
+19. **Avoid single-use CSS classes** (Marcos, 2026-12-24, in the project chat: "try to not use single class css instances, instead use generic classes to cover the gaps"). Avoid adding a CSS class that only one rule or one component's markup uses. Cover the gap with a generic class (a utility in `utilities.css`, a variant, or a setting) that any item can take. A component's own root class and its state classes are exempt. Rules 9 and 10 still apply: a generic class never sets a size on a component's root that rule 9 gives to its container, and never reaches another component's root. Checked: none yet; task 225.
+
 ## 5. Settings: one standard everywhere
 
 1. **The same settings wherever a component goes** (WordPress, Next, later Django): the same names, choices and
@@ -481,7 +493,7 @@ component. Ticked here as it's done.
   `toastSI.mount`), Scenery's `minimumHeight`; the cases' fields with them, settings.json's `prop` gone (conformance
   fails on one).
 - [x] **Countdown and Stars** stay (Marcos, 2026-11-10): each has its settings entry and markup case. Parallax was removed by Marcos on 2026-12-16 (task 173; see the 2026-12-16 line in section 9). Stars
-  is a score to read; stars that lead somewhere are Rating's (T-039, not built yet).
+  is a score to read; stars that lead somewhere are Rating's (T-039: its `links` setting, one link per star, built 2026-12-23, issue #34).
 - [x] **Sites:** one list of every site and its stage ([SITES.md](SITES.md), 2026-11-09).
 - [x] **Kits:** decided 2026-11-10: the list is [KITS.md](KITS.md), each kit a folder in marccent-kits, a Marccent
   export file with a `kit` header; checked by `npm run kits`. The check and the Local business kit are

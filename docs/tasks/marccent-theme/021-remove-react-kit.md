@@ -21,7 +21,7 @@ The theme ships no React. `react/index.js` and the `./react` export are removed,
    written after the ruling.
 3. Marccent Blocks' React islands (`src/runtime/islands/theme-button.js`, `src/runtime/index.js`) and the Next sites
    import `react/`. Their move is a downstream task, after this one lands, per AGENTS.md (core first). The Blocks task is
-   `docs/tasks/marccent-blocks/004-react-islands-after-021.md`.
+   `docs/tasks/marccent-blocks/004-react-islands-after-021.md (removed 2026-12-24)`.
 4. The tasks that write the vanilla twins this task needs must be merged first: 027 (data-table, #263), 028 (tag-input, #264),
    029 (layout, #201), 044 (compare, #262), 045 (calendar, #261) and 046 (`lib/` helpers, #266). Each lists its issue in its header.
 5. OrbitClock is not a theme component. It is a pattern in marccent-patterns (branch `claude/orbit-patterns`, d74f02a: orbit-clock, solar-system, atom), and the React OrbitClock was removed from `components/visuals/effects.js` by PR #349 (Marcos, 2026-12-11). Nothing in the theme blocks this task on it.
