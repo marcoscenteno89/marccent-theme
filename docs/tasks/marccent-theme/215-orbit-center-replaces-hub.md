@@ -5,7 +5,7 @@ Issue: #1146 (labels `code`, `project: marccent-theme`). The PR says `Closes #11
 Blocked by: none
 Needs Marcos: none
 Branch base: master
-Freeze: freeze-safe. Parity with the deleted React Orbit (`{!center && hub && items.length > 0 && (...)}`). It adds no new option.
+Scope: Parity with the deleted React Orbit (`{!center && hub && items.length > 0 && (...)}`). It adds no new option.
 MDN page checked: not needed (markup renderer and CSS hiding only).
 Give to: Code in marccent-theme
 

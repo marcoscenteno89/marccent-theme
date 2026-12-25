@@ -2,11 +2,11 @@
 
 **Purpose.** The commands and the order of work after a change to marccent-theme, so every project that uses it gets the update.
 
-**Rules.** The downstream rule, the sort of dependents (active, frozen, not affected), the order (core, adapters, sites) and the "one issue, not a fix" handoff are in [AGENTS.md](../AGENTS.md), section "Downstream". This file gives only the commands.
+**Rules.** The downstream rule, the sort of dependents (active, inactive, not affected), the order (core, adapters, sites) and the "one issue, not a fix" handoff are in [AGENTS.md](../AGENTS.md), section "Downstream". This file gives only the commands.
 
 ## Who does each step
 
-Hub runs the commands and writes the issues and the report. Code in each active dependent does the bump or fix from its issue. Marcos decides when a frozen project moves.
+Hub runs the commands and writes the issues and the report. Code in each active dependent does the bump or fix from its issue. Marcos decides when an inactive project moves.
 
 ## Trigger
 
@@ -31,7 +31,7 @@ A merge to marccent-theme master changes a component, token, utility class, sett
 
 ## Where it waits, and why
 
-- **Marcos's go** for frozen projects and for any bump that is not a plain pin move.
+- **Marcos's go** for inactive projects and for any bump that is not a plain pin move.
 - **Each active dependent's own gate** (its CI and checks).
 - **Pin move to a tag.** Dependents pin by tag, so the tag cut is the start. Until the tag exists, downstream waits.
 
@@ -39,7 +39,7 @@ A merge to marccent-theme master changes a component, token, utility class, sett
 
 ```
 Give to: Code in marccent-blocks. Bump the theme pin to v<version> and run the repo checks. Issue #<N>.
-Frozen, checked, no issue: marccent-site-x (stage frozen, pin unchanged).
+Inactive, checked, no issue: marccent-site-x (stage inactive, pin unchanged).
 ```
 
 ## Measured or known cost

@@ -3,8 +3,8 @@
  *
  * Takes the files changed since a base (default: origin/master, or the last commit when on master, plus anything not
  * committed yet) and matches them against each project's "uses" (a path, or a folder ending in /). A project whose
- * "via" names an affected project is listed too: it gets the change through that one. Active projects first; frozen
- * ones are only named (PRODUCT-LINE.md 3.5: brought up to date once, at 1.0); retired ones are left out.
+ * "via" names an affected project is listed too: it gets the change through that one. Active projects first; inactive
+ * ones are only named (PRODUCT-LINE.md 3.5); retired ones are left out.
  *
  *   node scripts/affected.mjs [--since <git ref>] [files…]
  */
@@ -42,8 +42,8 @@ for (const p of projects) {
 
 const show = (status) => projects.filter((p) => p.status === status && hits.has(p.repo));
 const active = show('active');
-const frozen = show('frozen');
-if (!active.length && !frozen.length) {
+const inactive = show('inactive');
+if (!active.length && !inactive.length) {
   console.log('No project reads what changed.');
   process.exit(0);
 }
@@ -54,4 +54,4 @@ for (const p of active) {
   else for (const f of m.slice(0, 8)) console.log(`      ${f}`);
   if (!m.via && m.length > 8) console.log(`      … ${m.length - 8} more`);
 }
-if (frozen.length) console.log(`\nfrozen, brought up to date at 1.0: ${frozen.map((p) => p.repo).join(', ')}`);
+if (inactive.length) console.log(`\ninactive: ${inactive.map((p) => p.repo).join(', ')}`);

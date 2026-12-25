@@ -11,7 +11,7 @@ Write a plain-JS Calendar in `core/` that does what `components/ui/calendar.js` 
 
 ## Why blocked
 
-Blocked until task 027 (vanilla-data-table, PR #551) merges (order in `docs/VANILLA-MIGRATION.md`). Hub sets this to `open` when that merge lands.
+Blocked until task 027 (vanilla-data-table, PR #551) merges (order in the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24)). Hub sets this to `open` when that merge lands.
 
 ## What the React file does (components/ui/calendar.js, 237 lines)
 

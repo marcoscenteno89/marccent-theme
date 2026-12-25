@@ -28,3 +28,7 @@ Each of the three files gets a plain-JS setup in `core/`, registered with `defin
 - No file in `core/` imports `react`, and the three roots render the same markup as `markup/reference.json`.
 - PR body says: "Refs #336, #221" and lists the child components covered.
 - Chrome/Playwright check: the cases page renders the editor and mini editor with a theme (not spinners).
+
+## Status (moved 2026-12-24)
+
+Status moved from the removed VANILLA-MIGRATION.md (2026-12-24): React is gone from the repo (no file imports react). core/theme-editor.js exists. NOT checked: that its three roots render the same markup as markup/reference.json. Stays blocked until that check is done.

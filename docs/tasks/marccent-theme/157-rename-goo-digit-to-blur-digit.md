@@ -1,7 +1,7 @@
 # Task 157: rename goo-digit to blur-digit (after task 156 is merged)
 Status: open
 Repo: marccent-theme
-Issue: none yet (create one, label `code`, `project: marccent-theme`, 1.0 milestone)
+Issue: none yet (create one, label `code`, `project: marccent-theme`)
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: task 156 merged.

@@ -2,13 +2,13 @@
 
 **Summary:** This is the index of every role that builds, launches and sells a Marccent site. Each role has one file; the file says what the role owns, what it needs, and what it hands to the next role. The launch steps for one new site are in [../processes/new-site-launch.md](../processes/new-site-launch.md).
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). These files tell Claude, and the people working with it, how each job is done, so a new site or a remake follows the same steps.
+Status: guideline (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). These files tell Claude, and the people working with it, how each job is done, so a new site or a remake follows the same steps.
 
 ## The roles
 
 | Role | File | Status | Owns |
 |---|---|---|---|
-| Developer | [developer.md](developer.md) | Full | Building a site from the theme and adapters; the freeze check; migration; tests; hand-off |
+| Developer | [developer.md](developer.md) | Full | Building a site from the theme and adapters; the feature check; migration; tests; hand-off |
 | SEO | [seo.md](seo.md) | Full | Topics per page, URLs, titles, descriptions, indexing controls, structured data, measurement |
 | QA | [qa.md](qa.md) | Full | Testing: widths, keyboard, axe, console, links, private content, speed, pre-launch checks, reports |
 | Devops | [devops.md](devops.md) | Full | Theme releases and tags (docs/RELEASES.md); domain, DNS, mail, TLS, hosting, backups, uptime, launch day |
@@ -38,7 +38,7 @@ Business admin / go-to-market (offer, client intake)
    -> Marketing / go-to-market (leads, listings, referrals)
 ```
 
-Each role's file names what it hands to the next role. A hand-off is a written list in the site's notes, not a chat message. The list has: the URL map, the page list, the open `ticket` and `after 1.0` issues, and the test output.
+Each role's file names what it hands to the next role. A hand-off is a written list in the site's notes, not a chat message. The list has: the URL map, the page list, the open `ticket` and `feature` issues, and the test output.
 
 The order follows the core-first rule (AGENTS.md, "work flows downstream"). If a step needs a theme feature that is not built, the step waits, or a ticket is opened in marccent-theme first.
 
@@ -46,8 +46,8 @@ The order follows the core-first rule (AGENTS.md, "work flows downstream"). If a
 
 1. Read the role's file, then the site's row in [SITES.md](../SITES.md).
 2. Follow the procedure in order. Record each step's result in the site's notes.
-3. Check the freeze before building anything (developer.md, step 1).
-4. Missing theme or adapter feature: a `ticket` issue in marccent-theme, labeled with the project that needs it. Missing feature for after 1.0: an `after 1.0` issue. Never a workaround (PRODUCT-LINE.md section 4).
+3. Check the features before building anything (developer.md, step 1).
+4. Missing theme or adapter feature: a `ticket` issue in marccent-theme, labeled with the project that needs it. Missing feature: a `feature` issue. Never a workaround (PRODUCT-LINE.md section 4).
 
 ## Plan for a new site
 
@@ -55,7 +55,7 @@ The full plan is [../processes/new-site-launch.md](../processes/new-site-launch.
 
 1. Business admin fills the intake for the site (Marcos gives the facts).
 2. Designer, content writer and SEO work in parallel from the intake.
-3. Developer builds after the freeze ends (1.0 released).
+3. Developer builds once Marcos asks for the site.
 4. QA tests, then Devops launches.
 5. SEO and Marketing run the first 90 days.
 
@@ -71,7 +71,7 @@ The full plan is [../processes/new-site-launch.md](../processes/new-site-launch.
 
 - **[SITE-BUILD.md](../SITE-BUILD.md)** is the site checklist (layout, accessibility, performance, consent, forms, search, content, errors, security, analytics, hosting, launch). The Developer, SEO, QA and Devops files link to its sections and do not repeat them.
 - **PR #231** was closed. Its content is in SITE-BUILD.md sections 11 to 14 (decided by Marcos, 2026-11-30).
-- **The site template** (`wp/new-site-template`) is the starting point for every WordPress site. Its move into `docs/` is issue #241, in the 1.0 milestone.
+- **The site template** (`wp/new-site-template`) is the starting point for every WordPress site. Its move into `docs/` is issue #241.
 
 ## Rules that apply to every role
 

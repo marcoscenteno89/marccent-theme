@@ -13,6 +13,8 @@
 }
 .sidebar.collapsed { width: calc(var(--icon-size) + 2 * var(--space-sm)); }
 .sidebar > .header { min-height: var(--icon-size); }
+/* The brand link (a plain link beside the collapse button): a touch target, its name centered (rule 16). */
+.sidebar > .header > a { display: inline-flex; align-items: center; min-height: 44px; }
 .sidebar.collapsed > .header { grid-template-columns: 0 auto; gap: 0; } /* the button alone, centered */
 }
 

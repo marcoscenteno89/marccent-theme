@@ -102,15 +102,15 @@ canvas { display: block; } /* inline, a canvas leaves a line-height gap under it
 
 /* FOCUS: one ring for everything a keyboard reaches, in the theme's focus color (no browser outline). A component
    draws its own only where this one would be hidden (inset, inside a box that clips). */
-:where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+:where(a[href], button, input, select, textarea, summary, iframe, [tabindex]):focus-visible {
   outline: 0;
   box-shadow: 0 0 0 var(--focus-width) var(--focus-ring);
 }
 
 /* PLAIN BUTTON, PLAIN INPUT: a <button> or an <input> without the browser's look (border, fill, font, padding): it
    reads as its content (a board's cell, a tab, a page number, a column header to sort by), or as part of the box
-   around it (a tag input's text field, whose box shows the focus). In this lowest layer, so any class on it (pad-*,
-   bg-*, a component's) adds to it. */
+   around it (a tag input's text field, whose box shows the focus: form.css turns the field's own ring off). In this lowest
+   layer, so any class on it (pad-*, bg-*, a component's) adds to it. */
 /* Inset: the ring inside the edge, where a box that clips (rounded, overflow hidden) would cut one outside it. */
 .focus-inset:focus-visible { box-shadow: inset 0 0 0 var(--focus-width) var(--focus-ring); }
 
@@ -126,7 +126,6 @@ canvas { display: block; } /* inline, a canvas leaves a line-height gap under it
 }
 .input-plain { cursor: text; line-height: var(--line-height); }
 .btn-plain:disabled { opacity: .5; cursor: not-allowed; }
-.input-plain:focus-visible { box-shadow: none; }
 .input-plain::placeholder { color: var(--muted-color); opacity: 1; }
 
 /* PLAIN LIST: a <ul> or <ol> without bullets, indent or margins: a row of items laid out by the classes beside it. */
@@ -138,4 +137,7 @@ canvas { display: block; } /* inline, a canvas leaves a line-height gap under it
 .caret::-webkit-details-marker { display: none; } /* Safari */
 .caret::after { content: '\25BE'; transition: rotate var(--duration); }
 [open] > .caret::after { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) {
+  .caret::after { transition: none; }
+}
 }

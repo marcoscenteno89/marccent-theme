@@ -25,4 +25,12 @@
   
   :where(:scope)[data-theme=light] .bg, [data-theme=light] .bg { border-color: rgb(255 255 255 / .6); }
   :where(:scope)[data-theme=dark] .bg, [data-theme=dark] .bg { border-color: rgb(255 255 255 / .12); }
+  :where(:scope)[data-theme=light] body, [data-theme=light] body {
+    background-image:
+      radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 40%),
+      radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--secondary) 40%, transparent), transparent 45%),
+      radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--primary-lighter) 35%, transparent), transparent 50%);
+  }
+  :where(:scope)[data-theme=dark] .input:not(:is(:focus, :focus-within, :user-invalid)), [data-theme=dark] .input:not(:is(:focus, :focus-within, :user-invalid)) { border-color: rgb(255 255 255 / .5); }
+  :where(:scope)[data-theme=dark] .btn.primary, [data-theme=dark] .btn.primary { border-color: rgb(255 255 255 / .5); }
 }

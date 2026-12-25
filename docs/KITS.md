@@ -34,7 +34,7 @@ A kit is a Marccent export file (Tools → Marccent export, Marccent Blocks' `in
 ```
 
 - **`kit`**: `name` (its folder, full words, hyphens), `title`, `output` (`markup/outputs.json`: wp today),
-  `about` (one line), `version` (up by one when it changes; after 1.0 a kit's parts change only by adding, as
+  `about` (one line), `version` (up by one when it changes; a kit's parts change only by adding, as
   settings do: section 5.2), `components` (every theme component its patterns and pages use, `markup/settings.json`'s
   names), `needs` (other kits it builds on: Contractor projects needs Local business).
 - **`parts`**, in the order they import:
@@ -65,11 +65,11 @@ kit into a fresh WordPress and fails when a group, type, pattern or page doesn't
 | Kit | Output | For | Needs | Stage | Notes |
 |---|---|---|---|---|---|
 | Local business | wp | a business serving an area: details, services, service areas and cities, locations, hours and closed days, reviews, questions, the call bar | | building | finishes Marccent Local (wp's TODO.md); its groups are rc-imp's; the kit file passes `npm run kits` (2026-12-04) but is not committed yet (marccent-kits #409); groups and pages checks (#410, #411) open |
-| Portfolio | wp | an agency or freelancer: projects (client, year, role, tools, images), case study pages, testimonials | | Wanted (after 1.0) | with Local business's services it's a web design site |
-| CRM | wp | contacts, companies, deals and activities, each a Data table; form entries become contacts | | Wanted (after 1.0) | the wp site's CRM (`wp/sites/wp/content/crm.php`) as a kit |
-| Contractor projects | wp | projects per service and area, before and after photos (Compare), an estimate form with photos | Local business | Wanted (after 1.0) | |
-| Restaurant | wp | a menu (categories, then items: price, dietary tags), hours, reservations | | Wanted (after 1.0) | needs Price (T-025) |
-| Events | wp | events (date, venue, tickets), the next one's countdown | | Wanted (after 1.0) | needs Date (T-026) |
-| Team | wp | people, values and the company's history | | Wanted (after 1.0) | the history needs Timeline item (T-034) |
-| Product landing | wp | a product or service sold by plan: features, plans and their specs compared, logos, questions | | Wanted (after 1.0) | web hosting's plans; needs T-013 (logos) and T-016 (monthly / yearly) |
-| Help center | wp | articles in categories, search, questions | | Wanted (after 1.0) | web hosting's and a product's support pages |
+| Portfolio | wp | an agency or freelancer: projects (client, year, role, tools, images), case study pages, testimonials | | Wanted | with Local business's services it's a web design site |
+| CRM | wp | contacts, companies, deals and activities, each a Data table; form entries become contacts | | Wanted | the wp site's CRM (`wp/sites/wp/content/crm.php`) as a kit |
+| Contractor projects | wp | projects per service and area, before and after photos (Compare), an estimate form with photos | Local business | Wanted | |
+| Restaurant | wp | a menu (categories, then items: price, dietary tags), hours, reservations | | Wanted | needs Price (T-025) |
+| Events | wp | events (date, venue, tickets), the next one's countdown | | Wanted | needs Date (T-026) |
+| Team | wp | people, values and the company's history | | Wanted | the history needs Timeline item (T-034) |
+| Product landing | wp | a product or service sold by plan: features, plans and their specs compared, logos, questions | | Wanted | web hosting's plans; needs T-013 (logos) and T-016 (monthly / yearly) |
+| Help center | wp | articles in categories, search, questions | | Wanted | web hosting's and a product's support pages |

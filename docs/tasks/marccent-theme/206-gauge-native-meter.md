@@ -2,7 +2,7 @@
 
 Status: blocked
 Repo: marccent-theme
-Issue: none (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this file merges)
+Issue: none (Hub opens one with label `code`, `project: marccent-theme`, when this file merges)
 Branch base: master (after task 135 is merged; see Blocked by)
 Give to: Code in marccent-theme
 Blocked by: task 135 (Gauge speedometer settings, PR #1090, issue #1089). Do not edit task 135.

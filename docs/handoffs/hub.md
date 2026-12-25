@@ -56,7 +56,7 @@ You are in charge of every change's downstream effect. You make none of the chan
 2. In marccent-theme run `npm run affected`. It lists the projects that use those parts. If it cannot run, read `uses` and `via` in `docs/projects.json` and say so.
 3. Run `npm run status`. It shows each project's pin and how far behind it is.
 4. For each **active** dependent that is behind or broken: one issue in its repo (`project: <repo>`), saying what to bump and what to fix. Give it to Code in that repo.
-5. For each **frozen** dependent: one line in your report. No issue, unless Marcos asks.
+5. For each **inactive** dependent: one line in your report. No issue, unless Marcos asks.
 6. For any `ticket` the change ships: one issue per waiting project to remove its stopgap, and a "Waiting on this" line on the ticket.
 7. Report the full list to Marcos: each dependent, its status, its pin, its issue or the reason for none.
 
@@ -74,9 +74,9 @@ Marcos cuts the tags (decided 2026-12-01). You merge the release PR under the ga
 
 ## The rules that matter most for you
 
-- **1.0 freeze.** Until marccent-theme 1.0 is released (`PRODUCT-LINE.md` section 3), any new feature, block, setting, component or option is an `after 1.0` issue and is said to be frozen. Say so before doing anything else.
-- **Issues.** One issue per piece of work, in marccent-theme. A `project:` label. One kind label: `bug`, `feature`, `after 1.0` or `idea`. Bugs and features go to the 1.0 milestone. `ticket` for theme fixes that a project waits on. Waiting is a link, never a copy.
-- **The board.** Columns: After 1.0, Open for 1.0, In progress, Done not released, Released. At most 3 cards in In progress.
+- **New work.** Any new feature, block, setting, component or option is a `feature` issue with a priority (`PRODUCT-LINE.md` section 3).
+- **Issues.** One issue per piece of work, in marccent-theme. A `project:` label. One kind label: `bug`, `feature` or `idea`. A `priority:` label when it isn't normal. `ticket` for theme fixes that a project waits on. Waiting is a link, never a copy.
+- **The board.** Columns: Open, In progress, Done not released, Released. At most 3 cards in In progress.
 - **Scope.** Do only what was asked. Anything else found becomes an issue, named in your reply.
 - **Tell Marcos when he is wrong.** If a request breaks a rule or the current structure, say so first and plainly, with the rule or file that shows it.
 - **When no rule covers it,** stop and ask Marcos in this shape: the situation, the options, your recommendation and why, and whether it is a rule or a one-off. Then write his answer down (a rule in `PRODUCT-LINE.md`, or one dated line under Decisions in section 9).

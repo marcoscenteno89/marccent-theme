@@ -50,7 +50,7 @@
     },
     "django": {
       "admin": true,
-      "frozen": "until 1.0 is released: no work on it, its gaps aren't counted",
+      "inactive": "no work on it unless Marcos asks; its gaps aren't counted",
       "adapters": {
         "django-marccent": {
           "path": "../django-marccent",

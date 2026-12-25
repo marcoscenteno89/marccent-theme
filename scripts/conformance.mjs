@@ -20,7 +20,7 @@
  *
  *   node scripts/conformance.mjs [--strict] [--theme] [--adapter <name>] [--reference <file>] [--save <dir>] [--render <command…>]
  *
- * --theme: the theme's own checks only, no adapter's markup (npm test: the theme's gate, phase 1 of the unfreeze plan;
+ * --theme: the theme's own checks only, no adapter's markup (npm test: the theme's gate, the product line;
  * an adapter on an older pin is phase 2's gate, npm run conformance).
  *
  * Itself only (section 4, rule 10): no stylesheet in styles/components reaches another component's root from outside
@@ -110,8 +110,8 @@ if (option('--render')) {
 } else {
   const { admin, outputs } = JSON.parse(readFileSync(join(ROOT, 'markup/outputs.json'), 'utf8'));
   for (const [output, o] of Object.entries(outputs)) {
-    if (o.frozen) {
-      console.log(`skip ${output}: frozen (${o.frozen})`);
+    if (o.inactive) {
+      console.log(`skip ${output}: inactive (${o.inactive})`);
       continue;
     }
     for (const [name, a] of Object.entries(o.adapters)) {
@@ -145,7 +145,7 @@ if (option('--render')) {
         console.log(`ok   admin ${output}: no admin (data comes with the page)`);
         continue;
       }
-      if (o.frozen) continue;
+      if (o.inactive) continue;
       const lacking = Object.keys(needs).filter((kind) => !admin[kind]?.[output]);
       missing += lacking.length;
       console.log(`${lacking.length ? 'todo' : 'ok  '} admin ${output}: ${Object.keys(needs).length - lacking.length} of ${Object.keys(needs).length} kinds have a tool`);
@@ -244,10 +244,10 @@ if (option('--render')) {
 // Sizing: each component root's kind. A file in styles/components with none of these fails, so a new component has
 // to say what it is. Other classes (parts, modifiers, states) aren't roots: a rule on a part is sized inside its root.
 const ROOTS = {
-  block: ['board', 'swiper', 'compare', 'divider', 'dock-items', 'field', 'inline-form', 'pairs', 'header',
+  block: ['board', 'swiper', 'pagination', 'compare', 'divider', 'dock-items', 'field', 'inline-form', 'pairs', 'header',
     'map', 'marquee', 'menu', 'spinner', 'loader-bar', 'loader-bars', 'loader-dots', 'loader-flip', 'loader-orbit',
     'loader-pulse', 'loader-ring', 'calendar', 'card-fan', 'clock-analog', 'clock-flip', 'gauge', 'orbit', 'radar',
-    'theme-editor', 'mini-theme-editor'],
+    'scene', 'section', 'theme-editor', 'mini-theme-editor', 'code-tabs'],
   replaced: ['input', 'table'], // a form control or a table: auto doesn't fill, so 100% is how they fill (it's the parent's width)
   inline: ['btn', 'chip', 'avatar', 'rating', 'fa', 'fa-solid', 'fa-regular', 'fa-brands'],
   overlay: ['consent', 'modal', 'float', 'toast', 'toggle-panel', 'menu-panel'], // outside the flow: sized against the screen
@@ -483,6 +483,26 @@ if (!option('--adapter') && !option('--render')) {
     }
   }
   if (failed === before) console.log(`ok   formats: ${ Object.keys(formats).join(', ') } use the theme's classes`);
+}
+
+// Site settings (markup/site-settings.json, PRODUCT-LINE.md 5.7): the same type and sanitize rules as a component's
+// settings. choicesFrom names a source the theme builds: 'fonts' is the registry's keys (markup/fonts.json), '' first (None).
+if (!option('--adapter') && !option('--render')) {
+  const TYPES = [ 'text', 'number', 'boolean', 'list', 'object', 'content' ];
+  const SANITIZE = [ 'text', 'html', 'url', 'class', 'number', 'boolean', 'each item', 'each field' ];
+  const SOURCES = { fonts: [ '', ...Object.keys(JSON.parse(readFileSync(join(ROOT, 'markup/fonts.json'), 'utf8')).fonts) ] };
+  const siteSettings = JSON.parse(readFileSync(join(ROOT, 'markup/site-settings.json'), 'utf8')).settings ?? {};
+  const before = failed;
+  for (const [ key, v ] of Object.entries(siteSettings)) {
+    const choices = v.choicesFrom ? SOURCES[v.choicesFrom] : v.choices;
+    const wrong = !TYPES.includes(v.type) ? `type "${ v.type }"` : !SANITIZE.includes(v.sanitize) ? `sanitize "${ v.sanitize }"`
+      : v.choicesFrom && !choices ? `choicesFrom "${ v.choicesFrom }" is not a source the theme builds`
+        : v.choices && !Array.isArray(v.choices) ? 'choices' : '';
+    if (wrong) { console.log(`FAIL site settings: ${ key }: ${ wrong }`); failed++; continue; }
+    const shown = v.choicesFrom ? `${ v.choicesFrom } (${ choices.length } choices, first ${ JSON.stringify(choices[0]) })` : 'none';
+    console.log(`ok   site setting ${ key }: type ${ v.type }, sanitize ${ v.sanitize }, choices ${ shown }`);
+  }
+  if (failed === before && !Object.keys(siteSettings).length) console.log('todo site settings: markup/site-settings.json has no settings');
 }
 
 process.exit(failed || (strict && missing) ? 1 : 0);
