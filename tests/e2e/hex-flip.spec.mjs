@@ -6,7 +6,8 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("hexFlip");
 
 // The turn's computed matrix: m11 is cos(angle), so 1 faces the reader (rest) and -1 is half a turn (the back shows).
-const turnOf = (locator) => locator.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m11);
+// The root never rotates (styles/hovers.css): its faces do. So the turn is read from the front face (the first child).
+const turnOf = (locator) => locator.locator('> :first-child').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m11);
 
 // Tab from the start of the page until the flip has focus (bounded, so a missing flip fails instead of hanging).
 const tabTo = async (page, flip, limit = 400) => {
@@ -111,6 +112,24 @@ test.describe('hexFlip turns', () => {
     await page.mouse.move(0, 0);
     await expect.poll(() => turnOf(generic)).toBeCloseTo(1, 2);
   });
+
+  // Issue #1106: the root must keep the pointer while the faces turn edge-on. A rotating root goes width 0 at 90 degrees,
+  // drops :hover, turns back and stalls. The front face's m11 is cos(angle): 0 means edge-on.
+  test('the pointer stays on the flip while it turns edge-on', async ({ page }) => {
+    await page.goto('/#hexFlip');
+    const flip = page.locator('section[id="hexFlip"] .hover-flip-x').first();
+    await expect(flip).toBeVisible();
+    await expect.poll(() => turnOf(flip)).toBeCloseTo(1, 2);
+    const frontTurnOf = (locator) => locator.locator('> :first-child').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m11);
+
+    const box = await flip.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await expect.poll(() => frontTurnOf(flip), { message: 'wait for the faces to turn edge-on' }).toBeLessThan(0.1);
+    expect(await flip.evaluate((el) => el.matches(':hover')), 'hovered while edge-on').toBe(true);
+
+    await expect.poll(() => frontTurnOf(flip)).toBeCloseTo(-1, 1);
+    expect(await flip.evaluate((el) => el.matches(':hover')), 'still hovered after the turn').toBe(true);
+  });
 });
 
 // Reduced motion: the flip has no transition, so the back face shows at once on hover, and the front shows again as soon
@@ -122,7 +141,7 @@ test.describe('hexFlip under reduced motion', () => {
     await page.goto('/#hexFlip');
     const flip = page.locator('section[id="hexFlip"] .hover-flip-x').first();
     await expect(flip).toBeVisible();
-    await expect(flip).toHaveCSS('transition-duration', '0s');
+    await expect(flip.locator('> :first-child')).toHaveCSS('transition-duration', '0s');
 
     await flip.hover();
     expect(await turnOf(flip), 'hovered: the back faces the reader right away').toBeCloseTo(-1, 2);
