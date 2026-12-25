@@ -10,6 +10,7 @@
  */
 import { define } from './enhance';
 import { listen } from './listen';
+import { setButton } from './set-button';
 
 // A Button's state (the React Button's STATES, removed by #1213): its icon, color class and what its live region says.
 const STATES = {
@@ -78,16 +79,6 @@ define('form', (form) => {
   return listen(form, 'submit', onSubmit);
 });
 
-// A button's label and icon (the Next button turns into Submit on the last step).
-const setLabel = (button, text, icon) => {
-  button.setAttribute('aria-label', text);
-  button.title = text;
-  const i = button.querySelector('.btn-icon');
-  if (i) i.className = `fa-solid fa-${icon} btn-icon`;
-  const span = button.querySelector('.btn-text');
-  if (span) span.textContent = text;
-};
-
 /*
  * StepForm (StepForm): the steps (fieldsets with data-component="step") are shown one at a time; the step buttons
  * above them (data-name) and Back and Next below jump between them. Moving forward checks every step in between with
@@ -110,8 +101,9 @@ define('step-form', (form) => {
     back.disabled = to === 0;
     back.classList.toggle('disabled', to === 0);
     next.type = to === last ? 'submit' : 'button';
-    if (to === last) setLabel(next, 'Submit', 'paper-plane');
-    else setLabel(next, 'Next', 'arrow-right');
+    // The Next button turns into Submit on the last step.
+    if (to === last) setButton(next, { icon: 'paper-plane', label: 'Submit' });
+    else setButton(next, { icon: 'arrow-right', label: 'Next' });
   };
   const go = (to) => {
     for (let i = current; i < to; i++) if (!valid(i)) return show(i); // stop at the first invalid step

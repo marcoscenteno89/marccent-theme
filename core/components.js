@@ -7,6 +7,7 @@ import { watchScrolled } from './scrolled';
 import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
+import { setButton } from './set-button';
 import { toastSI, setupToast } from './toasts';
 import { connectPager, setupSliderPager } from './slider-pager';
 import './forms'; // Form and StepForm: define() in core/forms.js
@@ -18,8 +19,6 @@ import './forms'; // Form and StepForm: define() in core/forms.js
  * none. Canvas backgrounds, pointer hovers and paused off-screen animations are page-wide (core/browser.js).
  */
 
-// A Button icon by name ("bars") or full classes ("fa-brands fa-github"), as ButtonIcon renders it.
-const iconClass = (icon) => `${icon.startsWith('fa-') ? icon : `fa-solid fa-${icon}`} btn-icon`;
 const listen = (target, type, fn, opts) => {
   target.addEventListener(type, fn, opts);
   return () => target.removeEventListener(type, fn, opts);
@@ -32,8 +31,7 @@ const all = (stops) => () => stops.forEach((stop) => { if (typeof stop === 'func
 const setToggle = (btn, attr, on) => {
   btn.setAttribute(attr, on);
   const icon = on ? btn.dataset.activeIcon : btn.dataset.icon;
-  const i = btn.querySelector('.btn-icon');
-  if (icon && i) i.className = iconClass(icon);
+  if (icon) setButton(btn, { icon });
   btn.dispatchEvent(new CustomEvent('marccent:toggle', { detail: on, bubbles: true }));
 };
 
@@ -245,8 +243,7 @@ define('sidebar', (sidebar) => {
     sidebar.classList.toggle('collapsed', on);
     button.setAttribute('aria-expanded', !on);
     button.setAttribute('aria-label', on ? 'Expand sidebar' : 'Collapse sidebar');
-    const i = button.querySelector('.btn-icon');
-    if (i) i.className = iconClass(on ? 'angles-right' : 'angles-left');
+    setButton(button, { icon: on ? 'angles-right' : 'angles-left' });
     sidebar.querySelectorAll('.menu-dropdown').forEach((d) => { d.hidden = on; });
     sidebar.querySelectorAll('.menu-link > .text-truncate').forEach((t) => {
       const link = t.parentElement;
