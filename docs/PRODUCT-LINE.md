@@ -378,6 +378,8 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-25: the contrast checker's control probe and a control's own box-shadow (issue #1490, Marcos, card "Keep the hard shadow on comic and memphis buttons?", answered "Keep the shadow"): the probe hides a control's own box-shadow when it samples the ring around the control, because the rule is the page next to the control. The styles keep their shadow (comic `.btn` 5px ink, memphis `.btn` 6px `--secondary`).
+
 - 2026-12-24: contrast fixes for rule 17 (issue #1330, Marcos, card "Darken field borders", 2026-12-23): a text field's
   border gets its own 3:1 token, `--input-border-color` (55% of the body colour over the body background, in both modes),
   used by `.input` and `.field-label`; `--border-color` stays, so dividers and cards do not change. `--primary`, `--link` and

@@ -163,7 +163,8 @@ const measure = (job) => {
     return { target: `#${el.id}`, kind: 'text', rect: { x: box.left + scrollX, y: box.top + scrollY, width: box.width, height: box.height } };
   };
   // A control is compared with the page next to it: the ring of pixels around its box, 6 px wide, with the rest of the
-  // sample page hidden. The control's own box (its border, fill and text) is the inner area, which is not sampled.
+  // sample page hidden, and the control's own box-shadow hidden too (a hard shadow is part of the control, not the page
+  // next to it). The control's own box (its border, fill and text) is the inner area, which is not sampled.
   const probeControl = (el) => {
     const box = el.getBoundingClientRect();
     const left = Math.floor(box.left + scrollX);
@@ -247,7 +248,7 @@ try {
             ? `${r.probe.target} { color: transparent !important; text-shadow: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; }`
             : r.kind === 'text'
               ? `${r.probe.target} { color: transparent !important; text-shadow: none !important; }`
-              : `#sample * { visibility: hidden !important; } ${r.probe.target}, ${r.probe.target} * { visibility: visible !important; }`;
+              : `#sample * { visibility: hidden !important; } ${r.probe.target}, ${r.probe.target} * { visibility: visible !important; } ${r.probe.target} { box-shadow: none !important; }`;
           const style = await tab.addStyleTag({ content: hide });
           const png = await tab.screenshot({ clip: r.probe.rect, fullPage: true, animations: 'disabled' });
           await style.evaluate((node) => node.remove());
