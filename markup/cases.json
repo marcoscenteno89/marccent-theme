@@ -687,6 +687,15 @@
         "colors": "",
         "classes": "h-100"
       }
+    },
+    {
+      "case": "night sky",
+      "fields": {
+        "name": "night-sky",
+        "frameRate": 30,
+        "colors": "",
+        "classes": "h-100"
+      }
     }
   ],
   "board": [
