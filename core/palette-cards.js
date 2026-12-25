@@ -3,12 +3,10 @@
 // element's data-scope: "site" (the default) or an element's id. Its markup is the React component's.
 import { SITE } from '../lib/singleton';
 import { themeView } from './theme-view';
+import { esc } from '../lib/util/escape.js';
 
 // The palette in use can't be deleted: the rule the delete button follows (the React component's).
 export const canDelete = (id, inUse) => id !== inUse;
-
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 // An Icon (the React Icon, removed by #1213) and a Button's icon (the same classes, btn-icon, as the button sets them).
 const icon = (name, className = '') => `<i data-component="icon" class="fa-solid fa-${esc(name)}${className ? ` ${className}` : ''}" aria-hidden="true"></i>`;
