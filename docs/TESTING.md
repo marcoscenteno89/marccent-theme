@@ -111,6 +111,15 @@ Status: plan. Task 009 builds `scripts/css-duplicates.mjs` (not yet run in `npm 
 
 The check reads rendered markup, not the JavaScript that builds it. A component that has no case in `markup/cases.json` is not covered by it; section 0's coverage check is where that gap is closed. Fixes for the failing findings are tasks in `docs/tasks/marccent-theme/`, in order.
 
+## 3e. Heading order (npm test, issue #244)
+
+`npm run heading-order` runs in `npm test`. It reads each case in `markup/reference.json` (the rendered HTML of `markup/cases.json`) and fails when a heading level is skipped. Rule (Marcos, 2026-12-25, "heading order only"):
+
+- In each case, read the headings from its first heading on. A heading may go up any number of levels (h4 to h2) but may go down by at most one (h2 to h3). An h1 followed by an h4 fails. A case that starts at h2 passes.
+- `npm run heading-order -- --selftest` (the `npm test` step before the real run) checks the rule on built-in examples.
+- Not checked here: one `h1` per page. No case is a whole page, so that rule stays a hand check (SITE-BUILD.md section 2) until the theme has full-page samples.
+- Only `markup/cases.json` in marccent-theme is checked. Each adapter adds its own check for the pages it renders, in its own issue.
+
 ## 3d. Manual check: the theme editor (task 099, #457)
 
 A person runs this on the cases page after tasks 074 to 076, 098 and 099 merge. Code does not run it in its own task.

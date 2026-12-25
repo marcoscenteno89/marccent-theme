@@ -22,6 +22,8 @@ Two rules come first:
 - Test at 375, 768 and 1280 px, in light and dark mode. No horizontal scroll at 375 px.
 - Components set no width and no outer margin (PRODUCT-LINE.md section 4, rule 9). Layout comes from the grid and the utility classes.
 - One `h1` per page. Headings in order (no skipped levels).
+  - Checked by `npm test` (the heading-order check, TESTING.md section 3e): in each case of `markup/cases.json`, from its first heading on, no level is skipped (an h1 followed by an h4 fails; an h2 start passes).
+  - Not checked by any test: one `h1` per page. No case is a whole page, so the one-`h1` rule is a hand check until the theme has full-page samples (Marcos, 2026-12-25). Check it by hand on each page.
 - Each section has a background and padding from the theme; do not add spacing with inline styles.
 
 ## 3. Accessibility
