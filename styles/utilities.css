@@ -272,6 +272,31 @@
    the page's first section starts under it (a header floating over the hero). */
 .fixed-top { position: fixed; top: 0; right: 0; left: 0; z-index: 1030; }
 .fixed-bottom { position: fixed; right: 0; bottom: 0; left: 0; z-index: 1030; } /* Bootstrap's: the Call bar */
+/* PLACED: an element held at an edge or a corner. fixed-*: of the window, over the sticky layer, like .fixed-top (a chat
+   button). absolute-*: of its nearest positioned parent, so give the parent .position-relative (a badge on a card). An edge
+   runs its whole side; a corner is as big as its content. start and end follow the text direction. The parent or the page
+   puts the class on, never the component itself (PRODUCT-LINE.md section 4, rule 9). A fixed element covers what is under
+   it: leave room for it.
+   Its distance from the edge: 0, or an inset-* class on the same element, from the spacing scale. Not inherited, so a
+   placed element inside another starts at 0 again. At the bottom of the window it also clears a phone's home bar. */
+@property --inset { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.inset-xs { --inset: var(--space-xs); }
+.inset-sm { --inset: var(--space-sm); }
+.inset-md { --inset: var(--space-md); }
+.inset-lg { --inset: var(--space-lg); }
+.inset-xl { --inset: var(--space-xl); }
+.fixed-start, .fixed-end, .fixed-top-start, .fixed-top-end, .fixed-bottom-start, .fixed-bottom-end { position: fixed; z-index: 1030; }
+.absolute-top, .absolute-bottom, .absolute-start, .absolute-end,
+.absolute-top-start, .absolute-top-end, .absolute-bottom-start, .absolute-bottom-end { position: absolute; }
+.absolute-top { inset: var(--inset) var(--inset) auto; }
+.absolute-bottom { inset: auto var(--inset) var(--inset); }
+.absolute-start, .fixed-start { inset-block: var(--inset); inset-inline-start: var(--inset); }
+.absolute-end, .fixed-end { inset-block: var(--inset); inset-inline-end: var(--inset); }
+.absolute-top-start, .fixed-top-start { top: var(--inset); inset-inline-start: var(--inset); }
+.absolute-top-end, .fixed-top-end { top: var(--inset); inset-inline-end: var(--inset); }
+.absolute-bottom-start, .fixed-bottom-start { bottom: var(--inset); inset-inline-start: var(--inset); }
+.absolute-bottom-end, .fixed-bottom-end { bottom: var(--inset); inset-inline-end: var(--inset); }
+.fixed-bottom-start, .fixed-bottom-end { bottom: max(var(--inset), env(safe-area-inset-bottom, 0px)); }
 /* SOLID ON SCROLL: see-through (no background, border, shadow or blur) while the page is at its top; its own bg,
    border and shadow classes once it scrolls (<html data-scrolled>, set by the engine: core/components.js). The
    Floating header pattern's pill. */
