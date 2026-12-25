@@ -100,3 +100,29 @@ test('expand button: a row shrunk to 120 px shows the toggle, and restored it br
   await expect(toggleOf(section, label)).toHaveCount(0);
   await expect(toggleOf(section, LONG_CASE), 'long case stays the toggle').toHaveCount(1);
 });
+
+// Focus ring (base.css's shared ring): the Search input is a class "input" field, not input-plain, so a keyboard finds
+// it with the shared ring. Desktop only: the wide row (where the input sits) shows at 1280 px. Passing: the input is
+// focused by the keyboard, it is focus-visible, its box-shadow is not none, and the page logs no console error or
+// uncaught page error. Saves test-results/shots/expand-button-search-focus.png.
+test('focus: the Search input shows the shared focus ring', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'the wide row of the Search case shows at desktop width only');
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
+  await page.goto('/#expandButton');
+  const section = page.locator('section[id="expandButton"]').first();
+  const row = wideOf(section, 'Search');
+  const input = row.locator('input');
+  await expect(input).toHaveClass(/(^|\s)input(\s|$)/);
+  await expect(input).not.toHaveClass(/input-plain/);
+  await input.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(input).toBeFocused();
+  const ring = await input.evaluate((el) => ({ focusVisible: el.matches(':focus-visible'), shadow: getComputedStyle(el).boxShadow }));
+  expect(ring.focusVisible, 'Search input is focus-visible').toBe(true);
+  expect(ring.shadow, 'Search input box-shadow (the shared ring)').not.toBe('none');
+  await row.screenshot({ path: 'test-results/shots/expand-button-search-focus.png' });
+  expect(problems, problems.join('\n')).toEqual([]);
+});

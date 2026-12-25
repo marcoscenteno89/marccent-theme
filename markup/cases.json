@@ -328,7 +328,7 @@
       "case": "icon-only social links, external",
       "fields": {
         "label": "Social",
-        "layout": "auto-cols cols-center",
+        "layout": "auto-cols grid-center",
         "iconOnly": true,
         "items": [
           {
@@ -677,6 +677,15 @@
         "frameRate": 24,
         "colors": "#ff3d00, #ffb300",
         "classes": ""
+      }
+    },
+    {
+      "case": "day sky",
+      "fields": {
+        "name": "day-sky",
+        "frameRate": 30,
+        "colors": "",
+        "classes": "h-100"
       }
     }
   ],
@@ -1670,6 +1679,21 @@
         "label": "How are we doing?",
         "maximum": 5,
         "icon": "star"
+      }
+    },
+    {
+      "case": "a link per star",
+      "fields": {
+        "name": "rating",
+        "label": "How did we do?",
+        "icon": "star",
+        "links": [
+          "https://example.com/review/1",
+          "https://example.com/review/2",
+          "https://example.com/review/3",
+          "https://example.com/review/4",
+          "https://example.com/review/5"
+        ]
       }
     }
   ],

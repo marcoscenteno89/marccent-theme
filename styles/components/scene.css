@@ -12,7 +12,9 @@
   aspect-ratio: var(--scene-ratio, 16 / 9);
   max-width: 100%;
   margin: 0;
-  overflow: hidden;
+  /* clip, not hidden: hidden makes the scene a scroll container, so a .parallax layer's view() timeline follows
+   * the scene instead of the page and never moves (issue #1421). clip hides the overflow and is not a scroll container. */
+  overflow: clip;
 }
 
 .scene-item {

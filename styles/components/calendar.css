@@ -20,9 +20,6 @@
   cursor: pointer;
 }
 .calendar-title:disabled { cursor: default; }
-.calendar-month { display: grid; grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr)); }
-.calendar-row { display: contents; }
-.calendar-head { display: grid; place-items: center; padding-block: var(--space-sm); font-weight: 700; opacity: .75; }
 .calendar-day, .calendar-cell {
   display: grid;
   place-items: center;

@@ -48,10 +48,10 @@ const buttonIcon = (name) => (name.startsWith('fa-')
   : iconEl(name, 'fa-solid', 'btn-icon'));
 
 // The two button looks for a card (a pattern in marccent-patterns), in the mode's text color: filled (light in dark mode, dark in light mode) and
-// outlined. One-offs as inline styles: <Button style={CARD_BUTTON.filled} …>.
+// outlined. Filled is inline (its colors are the theme's custom properties); outlined is the btn-inherit class (button.css) and one custom property.
 const CARD_BUTTON = {
   filled: { backgroundColor: 'var(--body-color)', color: 'var(--body-bg)', borderColor: 'var(--body-color)' },
-  outline: { borderColor: 'currentColor', color: 'inherit', '--muted-bg': 'color-mix(in srgb, currentColor 15%, transparent)' },
+  outline: { '--muted-bg': 'color-mix(in srgb, currentColor 15%, transparent)' },
 };
 
 const TRACE = '<svg data-component="trace" class="trace" aria-hidden="true"><rect pathLength="100"></rect></svg>';
@@ -81,16 +81,16 @@ const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-sec
   image, imageAlt = '', shade = 50, variant, className, content }) => {
   const media = image
     ? `<img${attrs([['class', 'cover-img'], ['src', image], ['alt', imageAlt], ['loading', 'lazy'], ['decoding', 'async']])}/>`
-      + el('div', [['aria-hidden', 'true'], ['style', style({ background: `rgb(0 0 0 / ${shade}%)` })]])
+      + el('div', [['aria-hidden', 'true'], ['class', 'section-shade'], ['style', style({ '--section-shade': `rgb(0 0 0 / ${shade}%)` })]])
     : '';
   const inner = el('div', [
-    ['class', cx(width, verticalPadding, 'grid cols-1', gap, center && 'text-center justify-center', image && surface)],
-    ['style', style(image ? { position: 'relative', alignContent: 'center', color: '#fff' } : minimumHeight ? { alignContent: 'center' } : undefined)],
+    ['class', cx(width, verticalPadding, 'grid cols-1', gap, center && 'text-center justify-center', image && surface,
+      (image || minimumHeight) && 'section-centered', image && 'position-relative section-on-image')],
   ], content);
   return el(tag, [
     ['data-theme', mode || undefined],
-    ['class', cx('wrap wrap-fluid', image ? 'stack' : surface, variant && `variant-${variant}`, className)],
-    ['style', style(minimumHeight ? { minHeight: minimumHeight, ...(!image && { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }) } : undefined)],
+    ['class', cx('wrap wrap-fluid section', image ? 'stack' : surface, minimumHeight && 'section-least', variant && `variant-${variant}`, className)],
+    ['style', style(minimumHeight ? { '--section-min-height': minimumHeight } : undefined)],
   ], media + inner);
 };
 
@@ -99,7 +99,7 @@ const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItem
   const equal = layout === 'cols' || layout === 'fixed';
   const shape = equal ? cx('grid', layout === 'fixed' && 'fixed', `cols-${columns}`) : layout === 'row-wrap' ? 'row-wrap' : cx('grid', layout);
   return el('div', [
-    ['class', cx(shape, gap, alignItems, center && 'cols-center justify-center text-center', dense && 'dense', minimumRowHeight && 'rows-min', className)],
+    ['class', cx(shape, gap, alignItems, center && 'grid-center justify-center text-center', dense && 'dense', minimumRowHeight && 'rows-min', className)],
     ['style', style({
       ...(equal && minimumColumnWidth && { '--min': minimumColumnWidth }),
       ...(minimumRowHeight && { '--row': minimumRowHeight }),
@@ -109,7 +109,7 @@ const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItem
 
 // section.js (React, removed by task 128), Card: an article with a surface, its padding and a column of content.
 const card = ({ surface = 'bg border', round = true, padding = 'pad', gap = 'gap-sm', hover, center, variant, className, content }) => el('article', [
-  ['class', cx(surface, round && 'round', padding, cx('grid cols-1 content-start', gap), hover,
+  ['class', cx(surface, round && 'round', padding, cx('grid cols-1 grid-top', gap), hover,
     center && 'text-center justify-center', variant && `variant-${variant}`, className)],
 ], content);
 
@@ -179,13 +179,13 @@ const divider = ({ shape, edge = 'top', size = 'md', motion, scroll, flip, page 
   const move = def.motions.includes(motion) ? motion : undefined;
   const follow = def.scrolls.includes(scroll) ? scroll : undefined;
   const layers = def.layers.map((layer) => el('i', [
-    ['style', style({ '--mask': layer.mask, ...(layer.opacity < 1 && { opacity: layer.opacity }) })],
+    ['style', style({ '--mask': layer.mask, ...(layer.opacity < 1 && { '--layer-opacity': layer.opacity }) })],
     ['data-x', follow === 'parallax' ? String(layer.x) : undefined],
     ['data-y', follow === 'parallax' ? String(layer.y) : undefined],
   ])).join('');
   return el('div', [
     ['aria-hidden', 'true'],
-    ['class', cx('divider', `divider-${edge}`, size !== 'md' && `divider-${size}`, page && 'divider-page')],
+    ['class', cx('divider', `divider-${edge}`, size !== 'md' && `divider-${size}`, page && 'bg-page')],
     ['data-component', 'divider'],
     ['data-shape', shape],
     ['data-motion', move],
@@ -227,11 +227,12 @@ export const renderers = {
     className: f.classes || undefined,
     rest: [['data-component', 'button'], ...(f.newTab ? [['target', '_blank'], ['rel', 'noopener noreferrer']] : [])],
   }),
-  // The two looks of a StatCard's button: inline styles (CARD_BUTTON, above).
+  // The two looks of a StatCard's button (CARD_BUTTON, above): filled is inline, outlined is the btn-inherit class.
   cardButton: (f) => button({
     href: f.href,
     icon: f.icon || false,
     label: f.label,
+    className: f.look === 'outline' ? 'btn-inherit' : undefined,
     rest: [['data-component', 'button'], ['style', style(CARD_BUTTON[f.look])]],
   }),
   icon: (f) => iconEl(f.name, f.family, f.classes || undefined),

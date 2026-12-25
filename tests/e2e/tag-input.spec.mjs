@@ -25,3 +25,72 @@ test('apg combobox: the entry is a combobox with suggestions, Enter adds a tag a
   await expect(tags).toHaveCount(0);
   await expect(hidden).toHaveValue('');
 });
+
+// APG Combobox, decided 2026-12-24 (PRODUCT-LINE.md section 9): the browser's own datalist is the suggestions list. Passing:
+// the datalist's options are the case's suggestions in order, a suggestion typed into the entry and confirmed with Enter
+// becomes a tag, and the page logs no console error or uncaught page error.
+test('apg combobox: the datalist offers the suggestions, and Enter adds a suggestion typed into the entry', async ({ page }) => {
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
+  await page.goto('/#tagInput');
+  const root = page.locator('section[id="tagInput"] [data-component="tag-input"]').first();
+  const entry = page.getByRole('combobox', { name: 'Services' });
+  const listId = await entry.getAttribute('list');
+  const options = page.locator(`datalist#${listId} > option`);
+  await expect(options).toHaveCount(3);
+  expect(await options.evaluateAll((els) => els.map((el) => el.value))).toEqual([ 'Roofing', 'Concrete', 'Plumbing' ]);
+  const tags = root.locator('[data-tags] > [data-component="tag"]');
+  const hidden = root.locator('input[type="hidden"]');
+  await entry.focus();
+  await page.keyboard.type('Plumbing');
+  await page.keyboard.press('Enter');
+  await expect(tags).toHaveCount(1);
+  await expect(tags.first()).toHaveAttribute('data-name', 'Plumbing');
+  await expect(hidden).toHaveValue('Plumbing');
+  await root.screenshot({ path: 'test-results/shots/tag-input-datalist-suggestion.png' });
+  expect(problems).toEqual([]);
+});
+
+// Focus ring (base.css's shared ring): the entry is a plain input inside the box, so the box shows the focus and the
+// entry draws no ring of its own (form.css). Passing: the entry is focus-visible, its own box-shadow is none, the box
+// around it has the ring, and the page logs no console error or uncaught page error.
+test('focus: the entry has no ring of its own, the box around it shows the focus', async ({ page }) => {
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
+  await page.goto('/#tagInput');
+  const entry = page.getByRole('combobox', { name: 'Services' });
+  await entry.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(entry).toBeFocused();
+  const state = await entry.evaluate((el) => ({
+    focusVisible: el.matches(':focus-visible'),
+    ownShadow: getComputedStyle(el).boxShadow,
+    boxShadow: getComputedStyle(el.parentElement).boxShadow,
+    boxFocusWithin: el.parentElement.matches(':focus-within'),
+  }));
+  await page.locator('section[id="tagInput"] [data-component="tag-input"]').first().screenshot({ path: 'test-results/shots/tag-input-focus.png' });
+  expect(state.focusVisible).toBe(true);
+  expect(state.ownShadow).toBe('none');
+  expect(state.boxFocusWithin).toBe(true);
+  expect(state.boxShadow).not.toBe('none');
+  expect(problems).toEqual([]);
+});
+
+// .inline-row (layout.css) on each tag: a tag is an inline row, its text and its remove button side by side.
+test('inline-row: every tag is an inline row', async ({ page }) => {
+  await page.goto('/#tagInput');
+  const root = page.locator('section[id="tagInput"] [data-component="tag-input"]').first();
+  const tags = root.locator('[data-tags] > [data-component="tag"]');
+  await page.getByRole('combobox', { name: 'Services' }).focus();
+  await page.keyboard.type('Roofing');
+  await page.keyboard.press('Enter');
+  await expect(tags).toHaveCount(1);
+  await expect(tags.first()).toHaveClass(/\binline-row\b/);
+  // A tag is an item of its tag list, so its display computes as grid (inline-grid is blockified for an item): the class
+  expect(['grid', 'inline-grid']).toContain(await tags.first().evaluate((el) => getComputedStyle(el).display));
+  await expect(tags.first()).toHaveCSS('grid-auto-flow', 'column');
+  await expect(tags.first()).toHaveCSS('align-items', 'center');
+});
