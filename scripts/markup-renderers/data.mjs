@@ -156,7 +156,7 @@ const codeTabs = (f) => {
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
     // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its offset is the picked tab's index
     // (--code-tab-index), which the runtime sets on every pick (core/components.js); styles/components/code-tabs.css turns it into translate.
-    + `<div class="bg-gradient code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};--code-tab-index:${active}"></div>`
+    + `<div class="bg-gradient indicator-bar code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};--code-tab-index:${active}"></div>`
     + `</div>${panels}</div>`;
 };
 

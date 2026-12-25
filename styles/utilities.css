@@ -92,6 +92,8 @@
 .w-100 { width: 100%; }
 .h-100 { height: 100%; }
 .vh-100 { height: 100vh; }
+/* The thin rounded bar under tabs (the tab bar's and the code tabs' indicator): its width and offset stay inline, they depend on the tab count and the picked tab. */
+.indicator-bar { height: 3px; border-radius: 3px; }
 /* Aspect ratios without the width: an image, a video, an icon box keeps its shape at whatever width it has. */
 .ratio-square { aspect-ratio: 1 / 1; }
 .ratio-4x3 { aspect-ratio: 4 / 3; }
