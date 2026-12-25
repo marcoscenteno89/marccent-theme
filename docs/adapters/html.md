@@ -195,6 +195,8 @@ Chrome checks (WORKING.md) cover the cases page on a local server; they do not r
 
 **3.7 The site's markup is checked by the cases.** Each component's HTML is in `markup/reference.json`; the HTML site's markup is the same HTML (PATTERN-LIBRARY.md: "html / static: the HTML source is the output"). The conformance check covers components; it does not check a page's own structure. The checks in 2.1 and 2.10 do.
 
+**3.7a Orbit `start` does not apply with `sync`.** An Orbit with `sync` (the clock's rings) picks the item from the time of day, `floor(local time / interval) mod count`, at each tick. Its `start` setting is ignored: the engine picks the clock's item on load, in place of the item `start` marked. Check: the e2e test "orbit sync" in marccent-theme's `tests/e2e/orbit.spec.mjs`.
+
 **3.8 marccent-html (the plain HTML site).** Inactive (PRODUCT-LINE.md 3.5; SITES.md). Its pin is "to confirm" (projects.json). Its checkout (`marccent-html`) is not in this container, and it has no origin remote here, so this document could not read its code or its own docs. Its rules must be checked against its checkout before work on it starts (section 4, C8).
 
 ---
