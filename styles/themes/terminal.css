@@ -23,3 +23,7 @@ h1::after { content: "_"; color: var(--primary); }
 }
 @keyframes terminal-blink { 50% { opacity: 0; } }
 .btn-text::before { content: "> "; }
+
+@media (prefers-reduced-motion: reduce) {
+  h1::after { animation: none; }
+}

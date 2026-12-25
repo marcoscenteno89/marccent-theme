@@ -31,3 +31,7 @@ Task 021 deletes `components/theme/palette-swatches.js` only after this task is 
 ## Done when
 
 - Both behaviours work in plain JS, with the Playwright check at 375, 768 and 1280 px, and the output is in the PR body.
+
+## Status (moved 2026-12-24)
+
+Status moved from the removed VANILLA-MIGRATION.md (2026-12-24): core/palette-swatches.js exists; the two React behaviours were not verified. The Playwright PASS at 375, 768 and 1280 is not in the repo. Stays open until that PASS is in the PR body.

@@ -240,8 +240,8 @@ gives its own element, so `.justify-self-end` moves a button and `.pad-xs` pads 
   `.w-max`, `.h-screen`, `.grow` (the rest of a row), `.object-cover`, `.text-nowrap`, `.text-break`, `.font-mono`,
   `.fs-xs`, `.fs-50` / `.fs-75` (half or three quarters of the text around it), `.pad-control` / `.pad-y-control`.
 - **Layout**: `.layout-icon` (icon | text | anything after), `.rows-body` (a header, a body that fills, a footer),
-  `.cols-end`, `.cols-between`, `.content-center`, `.joined` (children in one box: a label and its input, a button
-  group), `.notch-top` / `.notch-bottom` (a ticket's tear), `.z-1`, `.z-dropdown`, `.z-sticky`, `.z-popup`, `.z-toast`,
+  `.grid-left`, `.grid-right`, `.grid-top`, `.grid-bottom`, `.grid-center` (where a grid's tracks sit in its box),
+  `.cols-between`, `.joined` (children in one box: a label and its input, a button group), `.notch-top` / `.notch-bottom` (a ticket's tear), `.z-1`, `.z-dropdown`, `.z-sticky`, `.z-popup`, `.z-toast`,
   `.pe-none` / `.pe-auto`.
 - **Look**: `.chip` (a small label: a tag, a badge), `.avatar` (a picture or initials in a circle the size of an
   icon; scale it with font-size), `.bg-muted`, `.bg-primary-tint`, `.bg-inverse` (the page's

@@ -8,7 +8,7 @@ Give to: Code in marccent-theme
 ## Goal
 
 Five React components still have JavaScript and no vanilla twin in `core/`, and no other task writes one. Write the twins. Each
-one is listed as `Needs migration: yes` in `docs/VANILLA-MIGRATION.md` ("Behavior tag"), with the reason.
+one is listed as `Needs migration: yes` in the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24) ("Behavior tag"), with the reason.
 
 ## Why blocked
 
@@ -50,5 +50,5 @@ Not in this task: `components/ui/calendar.js` (PR #469, issue #434), `components
 ## Notes
 
 - Ring math: for the radar and the gauge, use `core/ring.js` (task 033): `polar` for the radar's points, `fraction` for the value clamps, `angle` for the radar's axes (`angle(i / n, -90)`). Prefer doing this after task 033 has merged; if you start before, rebase onto it once it merges, and say so in the PR body. Do not write your own polar or clamp math.
-- Do not write a twin for a component marked `Needs migration: none` in `docs/VANILLA-MIGRATION.md`.
+- Do not write a twin for a component marked `Needs migration: none` in the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24).
 - Check the open PRs before you start (PR #469 touches calendar). If one of your files has an open PR, say so in your PR and stop there.

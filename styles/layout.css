@@ -16,9 +16,6 @@
 /* One row, each column as wide as its content; when space runs out the columns shrink (down to 0). Must come after .grid. */
 .auto-cols { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, max-content); }
 
-/* Center the column tracks when they don't fill the grid (e.g. .auto-cols in a wider box). Centers a .row-wrap too. */
-.cols-center { justify-content: center; }
-.cols-end { justify-content: end; } /* the tracks packed at the end: a footer's buttons */
 .cols-between { justify-content: space-between; } /* the first at the start, the last at the end: a label and its value */
 /* Rows: a header row as tall as its content, a body that takes the rest of the height (and scrolls, with
    overflow-auto), then any footer rows as tall as theirs. A drawer, an app's page. */
@@ -26,7 +23,7 @@
 
 /* Row that wraps: each item as wide as its content, packed from the start, wrapping onto more lines when space runs
    out (button groups, tag lists, toolbars). The one flex layout: grid columns all share one width, so content-sized
-   items that wrap need flex. Spaced by the gap-* classes, centered with .cols-center; the defaults are in :where(),
+   items that wrap need flex. Spaced by the gap-* classes, centered with grid-center; the defaults are in :where(),
    weightless, so those classes (and items-*) win wherever they sit in this file. */
 /* A plain grid: no columns of its own (one, or what auto-cols / a style gives it), its gap from gap-*. For a box as
    wide as its content (a dock, a stack of toasts), where .grid's auto-fill columns would widen it. */
@@ -105,9 +102,13 @@
 .gap-y-lg { row-gap: var(--space-lg); }
 .gap-y-xl { row-gap: var(--space-xl); }
 
-/* Pack rows at the top when the grid is taller than its content (e.g. a stretched column). */
-.content-start { align-content: start; }
-.content-center { align-content: center; }
+/* Grid placement: where the grid's tracks sit inside the grid's box. Set on a grid container. They show only when the
+   tracks do not fill the box (an .auto-cols or .row-wrap grid, or a grid taller or wider than its tracks). */
+.grid-left { justify-content: start; }
+.grid-right { justify-content: end; }
+.grid-top { align-content: start; }
+.grid-bottom { align-content: end; }
+.grid-center { place-content: center; }
 .items-start { align-items: start; }
 .items-center { align-items: center; }
 .items-end { align-items: end; }
@@ -128,7 +129,9 @@
    .center: children side by side (like flex-center). With several children the columns share the width.
    .col-center: children stacked and packed in the middle (like flex-col-center). */
 .center { display: grid; place-items: center; grid-auto-flow: column; }
+.place-center { place-items: center; }
 .col-center { display: grid; place-items: center; align-content: center; }
+.inline-row { display: inline-grid; grid-auto-flow: column; align-items: center; }
 
 /* Icon row: an icon's square, then the text taking the rest, then anything after it (a time, a button) as wide as
    its content. A file in a list, a step in a timeline, a notification. */

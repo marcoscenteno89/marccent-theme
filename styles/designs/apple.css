@@ -48,4 +48,8 @@
     .btn { transition: transform var(--duration), background-color var(--duration), box-shadow var(--duration); }
     .btn:active { transform: scale(.97); }
   }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
 }
