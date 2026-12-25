@@ -1,0 +1,6 @@
+/* PAGINATION (core/pagination.js): first, previous, one button per page, next, last, in one row where they fit. Unlayered
+   like carousel.css, so these rules win over the buttons' and the .fixed grid's own sizes. TOUCH TARGETS (rule 16): every
+   button is at least 44 by 44 CSS px, counting its padding. At 375 px nine of them (page 2 of 5) need 396 px, so they wrap
+   onto a second row instead of shrinking under 44 px; from the width where they fit, the row is as before. */
+.pagination { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+.pagination > button[data-page] { min-width: 44px; min-height: 44px; }

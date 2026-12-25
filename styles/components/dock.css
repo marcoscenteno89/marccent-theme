@@ -23,4 +23,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dock-items > li { --s: 1 !important; }
+  .dock-item, .dock-item > i { transition: none; }
 }

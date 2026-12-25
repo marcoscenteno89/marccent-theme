@@ -12,7 +12,7 @@ README (Versions → What a version promises).
 
 ### Changed
 - The markup engine loads a component's setup JavaScript only when the page has its kind: `defineLazy(kind, load)` in core/enhance.js, used by core/components.js for the component modules (refs #1097, #1189). The main `dist/marccent.js` drops from 119,899 to 36,670 bytes; each setup loads in its own chunk.
-- The ticket variant (`variant="ticket"`, `.variant-ticket`, markup/variants.json) is on Card, Section and Alert: Section and Alert take the `variant` setting now, rendered by the markup renderers (T-030a, #396). Modal's ticket look is still open (T-030b, #397), so Modal is not listed here yet.
+- The ticket variant (`variant="ticket"`, `.variant-ticket`, markup/variants.json) is on Card, Section, Alert and Modal: Section and Alert take the `variant` setting now, rendered by the markup renderers (T-030a, #396). Modal's ticket look is the variant now (T-030b, #397, task 066): the dialog takes `.variant-ticket` and the `.modal.ticket` look is gone, so its notches and stub are the variant's (notch radius 1rem, was 2rem), and the old look's drop-shadow is gone (the mask clips it). Its width stays `--modal-ticket-width`. Modal's settings version is 2 (the `variant` setting lists its choices).
 
 ### Merged since 1.0.0-rc.28
 - #321: Vanilla slider-pager: its own setup, a markup case and a test file (task 026)
