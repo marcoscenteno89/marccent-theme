@@ -121,13 +121,21 @@ const steps = {
     const use = root.locator('[data-component="toggle-button"][data-palette][aria-pressed="false"]').first();
     await expect(use).toBeAttached({ timeout: 15000 });
     const palette = await use.getAttribute('data-palette');
-    // The cards are a carousel: the next slide is pressed until this card is the one under the pointer.
+    // The cards are a carousel: the next slide is pressed until this card is the one under the pointer. Each press is
+    // checked once the slides are at rest. A check while they still move misses the card, and the presses run past it to the
+    // last slide, where Next is disabled and the click waits until the test times out (#1628).
+    const swiper = root.locator('.swiper').first();
+    await expect.poll(() => swiper.evaluate((el) => Boolean(el.swiper))).toBe(true);
+    const atRest = () => expect.poll(() => swiper.evaluate((el) => el.swiper.wrapperEl.getAnimations().length)).toBe(0);
     const under = () => use.evaluate((el) => {
       const r = el.getBoundingClientRect();
       return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
     });
     const next = root.locator('[data-name="next"]').first();
-    for (let slide = 0; slide < 15 && !(await under()); slide++) await next.click();
+    for (let slide = 0; slide < 15 && !(await under()); slide++) {
+      await next.click();
+      await atRest();
+    }
     await use.click();
     await expect(root.locator(`[data-component="toggle-button"][data-palette="${palette}"]`)).toHaveAttribute('aria-pressed', 'true');
   },
