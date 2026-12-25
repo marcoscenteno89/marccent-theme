@@ -25,11 +25,5 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.theme-design-select {
-  background: none;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
+.theme-design-select { text-align: start; }
 }

@@ -1,7 +1,7 @@
 # Task 164: delete the React files that no task owns yet (price, carousel, slider-pager, toast, theme/core)
 Status: partly done: components/ui/toast.js deleted by PR #989 (2026-12-15). Rows still open: price, carousel, slider-pager, theme/core.
 Repo: marccent-theme
-Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, milestone 1.0, when this file merges)
+Issue: none yet (Hub opens one with label `code`, `project: marccent-theme`, when this file merges)
 Branch base: master
 Blocked by: the row's blocker in the table below
 Needs Marcos: none
@@ -9,7 +9,7 @@ Give to: Code in marccent-theme
 Refs #221
 
 ## Why
-Task 021 lists these React files, but no task deletes them. Each one has a plain-JS twin or a decided replacement. Removing React goes before 1.0 (AGENTS.md, 2026-12-14).
+Task 021 lists these React files, but no task deletes them. Each one has a plain-JS twin or a decided replacement. No release carries React (AGENTS.md, 2026-12-14).
 
 | React file | Twin | Blocker |
 |---|---|---|

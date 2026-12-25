@@ -2,8 +2,9 @@
  * Orbit in plain JS (the markup engine's Orbit; the React Orbit in components/visuals/effects.js was removed by task 138).
  *
  * The markup is the contract (task 012). An Orbit is [data-component="orbit"] holding, in its stack: the pointer (its
- * first .circle, turned by the inline rotate), the track, an optional wheel (an img with an inline rotate), the hub
- * (the [aria-live] div with a strong for the title and a p for the text), and a ul of li[data-component="orbit-item"].
+ * first .circle, turned by its --orbit-turn variable), the track, an optional wheel (an img.orbit-wheel, turned the same
+ * way), the hub (the [aria-live] div with a strong for the title and a p for the text), and a ul of
+ * li[data-component="orbit-item"].
  * Each item carries its angle on the ring in its inline transform, its title in its button's data-name, and its text
  * in data-text. Picking an item turns the pointer (and the wheel) the short way round to it.
  *
@@ -23,7 +24,7 @@
  */
 
 import { watchInView } from './in-view';
-import { reducedMotion } from './motion';
+import { reducedMotion, watchMotion } from './motion';
 import { angle, turn as shortestTurn, ringTransform } from './ring';
 
 // Local time in ms since 1970: its boundaries are the clock's (every whole second, minute, hour… of local time).
@@ -43,7 +44,7 @@ const orbits = new WeakMap();
 const setupOrbit = (root) => {
   const stack = root.querySelector(':scope > .stack');
   const pointer = stack && stack.querySelector(':scope > .circle');
-  const wheel = stack && [ ...stack.querySelectorAll(':scope > img') ].find((img) => img.style.rotate);
+  const wheel = stack && stack.querySelector(':scope > img.orbit-wheel');
   const hub = stack && stack.querySelector(':scope > [aria-live]');
   // The items are the stack's list's direct children, so a nested Orbit's items never count here; the closest() check
   // stays as a second guard.
@@ -59,14 +60,21 @@ const setupOrbit = (root) => {
   const sync = root.hasAttribute('data-sync');
   const interval = parseFloat(root.dataset.interval) || 4000;
   const clockIndex = () => Math.floor(localMs() / interval) % count;
-  let turn = parseFloat(pointer.style.rotate) || 0;
+  // The turn is --orbit-turn: set inline by the renderer at the start angle; the CSS turns the pointer and wheel by it.
+  let turn = parseFloat(pointer.style.getPropertyValue('--orbit-turn')) || 0;
   let active = 0;
   let picked = -1; // the item marked picked (-1: none)
-  // Turning is off for visitors who ask for reduced motion (as the React Orbit does).
-  if (reducedMotion()) {
-    pointer.style.transition = 'none';
-    if (wheel) wheel.style.transition = 'none';
-  }
+  // Turning is off for visitors who ask for reduced motion (as the React Orbit does). The markup's own transitions are
+  // kept, so turning the setting off again puts them back.
+  // (The listener below runs onMotionChange, defined further down; a change can only come after this runs.)
+  const motion = watchMotion(() => onMotionChange());
+  const transitions = [ pointer, wheel ].filter(Boolean).map((el) => [ el, el.style.transition ]);
+  // Still: a turn already under way jumps to where it ends (changing the transition does not stop one that runs).
+  const setTransitions = (still) => transitions.forEach(([ el, original ]) => {
+    el.style.transition = still ? 'none' : original;
+    if (still) el.getAnimations().forEach((anim) => anim.finish());
+  });
+  setTransitions(motion.reduced);
 
   // Marks item i as picked, and shows its name and text in the hub (i -1: none marked, the hub empty). A synced item is a
   // span (not clickable), marked the same.
@@ -96,8 +104,8 @@ const setupOrbit = (root) => {
     if (!period) {
       const delta = shortestTurn(turn, angles[i]);
       turn += delta;
-      pointer.style.rotate = `${turn}deg`;
-      if (wheel) wheel.style.rotate = `${turn + wheelOffset}deg`;
+      pointer.style.setProperty('--orbit-turn', `${turn}deg`);
+      if (wheel) wheel.style.setProperty('--orbit-turn', `${turn + wheelOffset}deg`);
     }
     active = i;
     show(i);
@@ -120,24 +128,42 @@ const setupOrbit = (root) => {
   // screen; for visitors who ask for reduced motion it doesn't turn at all.
   const period = sync ? 0 : parseFloat(root.dataset.period) || 0;
   const direction = Number(root.dataset.direction) === -1 ? -1 : 1;
-  const turns = period > 0 && !reducedMotion()
-    ? lis.map((li, i) => {
+  // The ring's animations exist only while motion is allowed: none are made for reduced motion, and a change to it
+  // cancels them (or makes them again).
+  let turns = [];
+  const startTurns = () => {
+    if (!period || turns.length || motion.reduced) return;
+    turns = lis.map((li, i) => {
       const at = (deg) => ringTransform(deg, 'var(--orbit-radius)');
       const anim = li.animate([ { transform: at(angles[i]) }, { transform: at(angles[i] + 360 * direction) } ],
         { duration: period * 1000, iterations: Infinity, easing: 'linear' });
       anim.pause(); // starts once on screen and not hovered
       return anim;
-    })
-    : [];
+    });
+  };
+  const stopTurns = () => {
+    turns.forEach((anim) => anim.cancel());
+    turns = [];
+  };
   let onScreen = false;
   const scheduleOrTurn = () => {
-    if (turns.length) turns.forEach((anim) => (onScreen && !hovered ? anim.play() : anim.pause()));
+    turns.forEach((anim) => (onScreen && !hovered && !motion.reduced ? anim.play() : anim.pause()));
     schedule();
   };
-  if (turns.length) {
-    cleanup.push(() => turns.forEach((anim) => anim.cancel()));
+  if (period > 0) {
+    startTurns();
+    cleanup.push(stopTurns);
     cleanup.push(watchInView(root, (on) => { onScreen = on; scheduleOrTurn(); }));
   }
+
+  // A change to the setting while the Orbit is up: reduced motion stops the ring and the timer; off again, they start.
+  const onMotionChange = () => {
+    setTransitions(motion.reduced);
+    if (motion.reduced) stopTurns();
+    else startTurns();
+    scheduleOrTurn();
+  };
+  cleanup.push(motion.stop);
 
   // autoPlay: one timer per pick, and only while the Orbit is on screen, not hovered or focused, and motion is allowed.
   // Not with period or sync: a turning Orbit doesn't also step, and a synced one follows the clock.

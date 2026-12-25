@@ -10,7 +10,7 @@ export const canDelete = (id, inUse) => id !== inUse;
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
-// An Icon (components/ui/icon.js) and a Button's icon (the same classes, btn-icon, as the button sets them).
+// An Icon (the React Icon, removed by #1213) and a Button's icon (the same classes, btn-icon, as the button sets them).
 const icon = (name, className = '') => `<i data-component="icon" class="fa-solid fa-${esc(name)}${className ? ` ${className}` : ''}" aria-hidden="true"></i>`;
 const buttonIcon = (name) => `<i class="fa-solid fa-${esc(name)} btn-icon" aria-hidden="true"></i>`;
 
@@ -69,7 +69,7 @@ const setupPaletteCards = (root) => {
       + '<p class="fs-sm opacity-75">Pick the same color twice for a single-color theme.</p>'
       + `<button type="submit" class="btn" data-component="button">${icon('circle-plus', 'btn-icon')}<span class="btn-text">Create Theme</span></button>`
       + '</form></dialog>';
-    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
+    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
       + `<h3 class="h6 text-uppercase">Palette: ${esc(current?.id ?? '')}</h3>`
       + carousel([ add, ...cards ])
       + '</div>' + dialog;

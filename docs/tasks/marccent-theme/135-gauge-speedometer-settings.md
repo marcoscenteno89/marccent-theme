@@ -4,7 +4,7 @@ Repo: marccent-theme
 Issue: a new issue is opened from this task (label code, project marccent-theme)
 Blocked by: PR #617 (task 117, gauge and radar setup) merged first. Marcos's order: #617 merges first, then this.
 Priority: top of the queue (Marcos, 2026-12-17: "start now, I want this merged in an hour").
-Needs Marcos: one open card, the Gauge markup choice: keep master's markup (Hub recommendation) or carry PR #641's removal of the --gauge-* variables and motion-needle-sweep class. Until Marcos decides, do the parts that do not depend on it: the four props, styles/base/animations.css, the needle behaviour, and the cases. Do NOT remove or change any --gauge-* variable in the markup. Freeze exception decided by Marcos (card "Before 1.0, now", 2026-12-13); recorded in docs/PRODUCT-LINE.md section 9, Decisions.
+Needs Marcos: one open card, the Gauge markup choice: keep master's markup (Hub recommendation) or carry PR #641's removal of the --gauge-* variables and motion-needle-sweep class. Until Marcos decides, do the parts that do not depend on it: the four props, styles/base/animations.css, the needle behaviour, and the cases. Do NOT remove or change any --gauge-* variable in the markup. Decided by Marcos (card, 2026-12-13); recorded in docs/PRODUCT-LINE.md section 9, Decisions.
 Branch base: master (after #617 has merged)
 Give to: Code in marccent-theme
 
@@ -25,7 +25,7 @@ Gauge with face="speedometer" gets four settings, so a speedometer can be tuned 
 - No hover movement. Do not add any hover motion to the needle.
 - Without JS, or with `prefers-reduced-motion: reduce`, the needle shows the real value at once, with no motion.
 - Motion keyframes and classes live only in styles/base/animations.css.
-- Scope: the two-marker comparison ("your plan" against "the next plan") is after 1.0. Do not build it in this task.
+- Scope: the two-marker comparison ("your plan" against "the next plan") is separate work. Do not build it in this task.
 
 Browser APIs to use (check on MDN before writing the code, and name the MDN page checked in the PR body): IntersectionObserver (for the sweep on scroll) and the `prefers-reduced-motion` media query. Cloud threads cannot reach developer.mozilla.org (proxy 403, 2026-12-17). If the thread cannot reach MDN, say so in the PR body and stop at this point for the MDN step; do not write from memory and call it checked. Gauge markup choice (keep master's markup vs carry #641's removal of --gauge-* variables) is NOT decided here; this task keeps master's markup, as the Hub's recommendation until Marcos decides.
 

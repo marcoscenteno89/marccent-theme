@@ -2,7 +2,7 @@
 
 **Summary:** This is the plan for a HubSpot CMS theme that uses marccent-theme as its core. It says what a HubSpot theme is made of, how Marccent's tokens, settings and components map onto it, what can be reused, what cannot, what Marcos must decide, and the work as tasks for Code. It is docs only. No code is written by this file.
 
-Status: plan (docs only). Written 2026-12-15. **After 1.0.** The HubSpot adapter is new output, so it is frozen until marccent-theme 1.0 is released (PRODUCT-LINE.md section 3). It is also downstream-blocked: while any related marccent-theme task is open, no HubSpot task starts (AGENTS.md, "WORK FLOWS DOWNSTREAM"). Give to: Marcos (decisions in section 5).
+Status: plan (docs only). Written 2026-12-15. The HubSpot adapter is a new output (PRODUCT-LINE.md section 3). It is downstream-blocked: while any related marccent-theme task is open, no HubSpot task starts (AGENTS.md, "WORK FLOWS DOWNSTREAM"). Give to: Marcos (decisions in section 5).
 
 Scope: one HubSpot CMS theme, built from marccent-theme's `dist/`, `markup/` and `styles/`. Not in scope: HubSpot marketplace submission (see decision H2), HubSpot email templates, HubSpot serverless functions, CRM objects, and any change to marccent-theme itself. Core changes go to Code in marccent-theme through its own tasks.
 
@@ -117,12 +117,12 @@ Each row is one part of the theme. The adapter translates; it does not write its
 
 ### 4.3 Conflicts (each one is a decision for Marcos, section 5)
 
-- **C1. A HubSpot "theme" and "site" are the same output.** The theme is uploaded to one HubSpot account and used by one site. Sites are frozen until 1.0 (PRODUCT-LINE.md 3.5). A HubSpot site would therefore be frozen too. Recommendation: treat the HubSpot theme as a downstream adapter (a repo like marccent-blocks), stage `frozen` in `docs/projects.json`, and start it after 1.0. Marcos decides (H1).
+- **C1. A HubSpot "theme" and "site" are the same output.** The theme is uploaded to one HubSpot account and used by one site. Sites are inactive (PRODUCT-LINE.md 3.5). A HubSpot site would therefore be inactive too. Recommendation: treat the HubSpot theme as a downstream adapter (a repo like marccent-blocks), stage `inactive` in `docs/projects.json`, and start it when Marcos asks. Marcos decides (H1).
 - **C2. HubSpot's `!important` rule and Marccent's CSS rules.** The marketplace page says no `!important` in theme CSS. Marccent's CSS rules (PRODUCT-LINE.md section 4) do not forbid `!important` by name **[verify: grep `!important` in `styles/`]**. If the theme uses it, the marketplace rule fails. This matters only if the theme is listed (H2). Not a blocker for a private site.
 - **C3. Marketplace "distinct and original" vs marccent-theme as shared core.** HubSpot requires that "all submitted themes must be distinct and original" (theme-requirements page). Every Marccent HubSpot theme would be built from the same core, so it could not be distinct by Marccent's own rule. Recommendation: do not submit to the marketplace; use the theme on Marccent's own HubSpot accounts. Marcos decides (H2).
 - **C4. HubL is generated, and "no copied component" (AGENTS.md rule 4).** Converting markup to HubL is a translation, so it is allowed only when a script generates it from `reference.json`. A hand-written HubL module is a copied component and is not allowed. Task 002 says so.
 - **C5. Lighthouse numbers vs a full design set.** Loading one design file per page (html.md 2.4.2) keeps the page small. If the theme loads all 28 designs, the mobile performance minimum (40) is at risk. Rule: load one design per page.
-- **C6. Freeze.** Nothing in this plan may start before 1.0 (PRODUCT-LINE.md section 3). The tasks are written now and marked `blocked` until then.
+- **C6. Start.** The tasks are written now and marked `blocked` until H1 and H3 are answered.
 
 ---
 
@@ -130,16 +130,16 @@ Each row is one part of the theme. The adapter translates; it does not write its
 
 Each one is asked as a decision card before any task starts. Answers go into this file's section 5 and into `docs/PRODUCT-LINE.md` section 9 when they are rules.
 
-- **H1. What kind of output is HubSpot?** Options: (a) a downstream adapter repo, stage `frozen`, starts after 1.0 (recommended; matches how marccent-wp and marccent-blocks are set up); (b) a site, frozen with the other sites (same start date, fewer rules); (c) a one-off theme outside the product line (not recommended: breaks rule 4, "no custom assets").
-- **H2. Will the theme be submitted to the HubSpot marketplace?** Options: (a) no, private use only (recommended: C3 and C2 do not apply); (b) yes, later (needs the marketplace numbers in 2.4 and a distinct design, which conflicts with a shared core); (c) decide after 1.0.
+- **H1. What kind of output is HubSpot?** Options: (a) a downstream adapter repo, stage `inactive`, starts when Marcos asks (recommended; matches how marccent-wp and marccent-blocks are set up); (b) a site, inactive with the other sites (same start date, fewer rules); (c) a one-off theme outside the product line (not recommended: breaks rule 4, "no custom assets").
+- **H2. Will the theme be submitted to the HubSpot marketplace?** Options: (a) no, private use only (recommended: C3 and C2 do not apply); (b) yes, later (needs the marketplace numbers in 2.4 and a distinct design, which conflicts with a shared core); (c) decide later.
 - **H3. Which repo name?** Proposed: `marccent-hubspot`. Options: (a) `marccent-hubspot` (recommended, matches the other adapters); (b) put it under `marccent-company` (not recommended: that repo is business docs). Creating the repo is Marcos's step (GitHub, then `docs/projects.json`).
-- **H4. Hosting of the HubSpot account and the demo.** HubSpot Marketplace needs a live demo on your own domain (theme-requirements page). Options: (a) no demo; (b) a demo on a Marccent subdomain, after 1.0. Recommendation: (a) until H2 is answered.
+- **H4. Hosting of the HubSpot account and the demo.** HubSpot Marketplace needs a live demo on your own domain (theme-requirements page). Options: (a) no demo; (b) a demo on a Marccent subdomain, later. Recommendation: (a) until H2 is answered.
 
 ---
 
-## 6. The work, as tasks for Code (after 1.0)
+## 6. The work, as tasks for Code
 
-Every task is in `docs/tasks/marccent-hubspot/`. All are `Status: blocked` until (a) H1 and H3 are answered and the `marccent-hubspot` repo exists, and (b) the marccent-theme 1.0 release is out. Tasks run in this order (core first, then adapter, then site, AGENTS.md "WORK FLOWS DOWNSTREAM").
+Every task is in `docs/tasks/marccent-hubspot/`. All are `Status: blocked` until H1 and H3 are answered and the `marccent-hubspot` repo exists. Tasks run in this order (core first, then adapter, then site, AGENTS.md "WORK FLOWS DOWNSTREAM").
 
 1. **001: Verify the HubSpot CLI facts** (read-only): check every **[verify]** item in section 1 against the HubSpot CLI boilerplate and the CLI docs. Output: a short fact file. No code change beyond that file.
 2. **002: Generate modules from reference.json**: a script in `marccent-hubspot` that reads `markup/reference.json` and writes one HubL module fragment per component.
@@ -152,6 +152,6 @@ Each task file follows `docs/tasks/README.md` (the header lines, then Goal, File
 
 ## 7. Downstream effect (AGENTS.md "Downstream")
 
-- No project uses HubSpot today. `docs/projects.json` has no entry; a new entry (stage `frozen`) is added only after H1 is answered.
+- No project uses HubSpot today. `docs/projects.json` has no entry; a new entry (stage `inactive`) is added only after H1 is answered.
 - Every marccent-theme change that touches tokens, settings or components reaches this adapter once it exists. The downstream list must be checked again at that time with `npm run affected`.
 - `npm run affected` and `npm run status` were not run for this PR (docs only; the plan does not change the theme). Result: not run.

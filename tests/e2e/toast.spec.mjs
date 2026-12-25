@@ -2,6 +2,8 @@
 import { test, expect } from "@playwright/test";
 import { checkComponent } from "./support/check-component.mjs";
 
+// The cases page is heavy: each case runs the axe scan and screenshot, so allow 120 s per case on a loaded machine.
+test.setTimeout(120000);
 checkComponent("toast");
 
 test("the Show toast button adds a toast to the stack", async ({ page }) => {

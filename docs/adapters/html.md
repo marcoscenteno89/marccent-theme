@@ -2,9 +2,9 @@
 
 **Summary:** This is the rulebook for the HTML output: plain HTML pages (no build step, no CMS) that load marccent-theme's `dist/`. It sets out what the web platform requires and recommends, cites the sources, and says how each rule applies to Marccent. It is docs only. Code changes go to Code through a task in `docs/tasks/`.
 
-Status: guideline (docs only). Researched 2026-12-08 from W3C, MDN, web.dev and OWASP pages (section 1). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Read this before building or changing an HTML site. PRODUCT-LINE.md wins over this file where they differ; section 4 lists the places they differ and what Marcos must decide.
+Status: guideline (docs only). Researched 2026-12-08 from W3C, MDN, web.dev and OWASP pages (section 1). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Read this before building or changing an HTML site. PRODUCT-LINE.md wins over this file where they differ; section 4 lists the places they differ and what Marcos must decide.
 
-Scope: plain HTML sites that consume marccent-theme's `dist/` (today: marccent-html, see section 3.8). Not in scope: the Next app (marccent/next, also output `html`, but it uses the theme's React-free source through its own build; its rules are in its own docs when it unfreezes). The WordPress rules are in `docs/adapters/wordpress.md` (PR #647, not yet merged to master at the time of writing).
+Scope: plain HTML sites that consume marccent-theme's `dist/` (today: marccent-html, see section 3.8). Not in scope: the Next app (marccent/next, also output `html`, but it uses the theme's React-free source through its own build; its rules are in its own docs when it is active again). The WordPress rules are in `docs/adapters/wordpress.md` (PR #647, not yet merged to master at the time of writing).
 
 ---
 
@@ -197,7 +197,7 @@ Chrome checks (WORKING.md) cover the cases page on a local server; they do not r
 
 **3.7a Orbit `start` does not apply with `sync`.** An Orbit with `sync` (the clock's rings) picks the item from the time of day, `floor(local time / interval) mod count`, at each tick. Its `start` setting is ignored: the engine picks the clock's item on load, in place of the item `start` marked. Check: the e2e test "orbit sync" in marccent-theme's `tests/e2e/orbit.spec.mjs`.
 
-**3.8 marccent-html (the plain HTML site).** Frozen (PRODUCT-LINE.md 3.5; SITES.md). Its pin is "to confirm" (projects.json). Its checkout (`marccent-html`) is not in this container, and it has no origin remote here, so this document could not read its code or its own docs. Its rules must be checked against its checkout before it unfreezes (section 4, C8).
+**3.8 marccent-html (the plain HTML site).** Inactive (PRODUCT-LINE.md 3.5; SITES.md). Its pin is "to confirm" (projects.json). Its checkout (`marccent-html`) is not in this container, and it has no origin remote here, so this document could not read its code or its own docs. Its rules must be checked against its checkout before work on it starts (section 4, C8).
 
 ---
 

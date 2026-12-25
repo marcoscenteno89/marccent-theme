@@ -44,12 +44,11 @@
 @keyframes drawer-in { from { translate: 100% 0; } }
 @keyframes drawer-in-start { from { translate: -100% 0; } }
 
-/* SPINNER PULSE (Loading in components/ui/loading.js). Kept under reduced
-   motion (it says the page is busy), just slower. */
+/* SPINNER PULSE (the loading component's spinner). Still under reduced motion (see the block below). */
 .spinner { animation: spinner-grow var(--spinner-duration) linear infinite; }
 @keyframes spinner-grow { 0% { transform: scale(0); } 50% { opacity: 1; transform: none; } }
 
-/* LOADERS (the .loader-* classes in components/loading.css). Kept under reduced motion (they say the page is busy), slower. */
+/* LOADERS (the .loader-* classes in components/loading.css). Still under reduced motion (see the block below). */
 .loader-ring, .loader-orbit, .loader-spin { animation: loader-spin 1s linear infinite; }
 .loader-spin { animation-duration: 1.4s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 @keyframes loader-spin { to { rotate: 1turn; } }
@@ -163,8 +162,20 @@
 .countdown[data-digit="0"] > :nth-child(4) { width: 50%; height: 16.66%; left: 25%; top: 8.33%; }
 .countdown[data-digit="0"] > :nth-child(5) { width: 16.66%; height: 66.66%; left: 66.66%; top: 16.66%; transform: rotate(180deg); }
 
-/* PARALLAX (Parallax / useParallax in components/visuals/effects.js): the script sets translate every frame. */
-.parallax { will-change: translate; }
+/* PARALLAX: scroll-driven (MDN: animation-timeline, view()). --speed comes from the markup (scripts/markup-renderers/motion.mjs).
+   Y runs from -(100vh + 100%) * speed / 2 to +(100vh + 100%) * speed / 2 across the element's view. Still for reduced motion. */
+@keyframes parallax-lag {
+  from { translate: 0 calc((100vh + 100%) * var(--speed, .2) * -.5); }
+  to   { translate: 0 calc((100vh + 100%) * var(--speed, .2) *  .5); }
+}
+@supports (animation-timeline: view()) {
+  .parallax {
+    will-change: translate;
+    animation: parallax-lag linear both;
+    animation-timeline: view();
+  }
+}
+@media (prefers-reduced-motion: reduce) { .parallax { animation: none; } }
 
 /* DIVIDER MOTIONS (Divider in divider.js (React, removed by task 128), data-motion). roll: the wave slides sideways; tide: three
    layers at three speeds, the middle one the other way; swell: a slow roll that bobs; breathe: the dome rises and
@@ -185,15 +196,15 @@
 [data-offscreen], [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .spinner { animation-duration: calc(var(--spinner-duration) * 2); }
+  .spinner,
   :is(.loader-ring, .loader-orbit, .loader-spin, .loader-breathe, .loader-dots, .loader-bars, .loader-bar, .loader-flip),
-  .loader-pulse::before, .loader-pulse::after { animation-duration: 3s; }
+  .loader-pulse::before, .loader-pulse::after,
   .toast,
   .modal[open],
   .modal.drawer[open],
   .modal[open]::backdrop { animation: none; }
   .countdown > i { transition: none; }
-  .divider > i { animation: none; }
+  .divider[data-motion] > i { animation: none; } /* beats the data-motion rules above (their specificity is higher than .divider > i) */
   .collapse,
   .accordion > details::details-content,
   .accordion > details > summary::after { transition: none; } /* beats the caret's transition (.caret, base.css) */
