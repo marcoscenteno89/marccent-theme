@@ -1,7 +1,7 @@
 @import "../layers.css";
 /* DIVIDER (Divider in divider.js (React, removed by task 128), on a Section's top or bottom edge).
    A strip outside its section, reaching into the neighbor, in the section's own background (inherit: any surface,
-   palette or design style; .divider-page for a section without one). Its layers are that background cut to the
+   palette or design style; .bg-page for a section without one). Its layers are that background cut to the
    shape by a mask (--mask, markup/dividers.json), the back ones fainter. The strip only passes the background on
    (clipped to its text, of which it has none); the layers paint it. The section goes over its neighbors
    (z-index), and the neighbor gets the strip's height as padding on that side, so its content isn't covered.
@@ -13,7 +13,6 @@
 .divider-lg { --divider-h: 6rem; }
 .divider-top { bottom: calc(100% - 1px); } /* 1px over the section, so no hairline shows between them */
 .divider-bottom { top: calc(100% - 1px); scale: 1 -1; }
-.divider-page { background-color: var(--body-bg); }
 .divider > i { position: absolute; inset: 0; background: inherit; background-clip: border-box; mask: var(--mask) 0 0 / 100% 100% no-repeat; opacity: var(--layer-opacity, 1); }
 .divider[data-flip] > i { scale: -1 1; }
 /* Rolling: two copies side by side (the shapes that roll tile), slid by one. */

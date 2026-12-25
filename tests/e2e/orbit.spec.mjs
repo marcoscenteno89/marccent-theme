@@ -121,10 +121,10 @@ test('orbit: reduced motion turns the pointer at once, with no transition', asyn
   await orbit.locator('[data-component="orbit-item"] button[aria-label="Build"]').click();
   const pointer = await orbit.locator('.stack > .circle').first().evaluate((el) => ({
     duration: getComputedStyle(el).transitionDuration,
-    inlineRotate: el.style.rotate,
+    rotate: getComputedStyle(el).rotate,
   }));
   expect(pointer.duration).toBe('0s');
-  expect(pointer.inlineRotate).toBe('120deg');
+  expect(pointer.rotate).toBe('120deg');
   await context.close();
 });
 
@@ -235,7 +235,7 @@ test('orbit group: a pick names its planet in its own hub and clears the others 
   await page.goto('/#orbit');
   await page.evaluate(() => {
     const planet = (name, fact, angle) => `<div data-component="orbit" data-period="30" class="cq orbit" style="place-self:center;width:60%">`
-      + `<div class="stack square circle place-center"><div class="circle orbit-pointer" style="rotate:0deg"></div><div class="shape-ring orbit-ring"></div>`
+      + `<div class="stack square circle place-center"><div class="circle orbit-pointer"></div><div class="shape-ring orbit-ring"></div>`
       + `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg"></strong><p></p></div>`
       + `<ul class="stack w-100 h-100 orbit-list place-center"><li data-component="orbit-item" data-text="${fact}" class="stack orbit-item center" `
       + `style="--item:10cqi;transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">`
@@ -288,7 +288,7 @@ test('orbit: the wheel turns with the pick, and offset adds 90 degrees', async (
   const offset = page.locator('section[id="orbit"] [data-component="orbit"][data-wheel-offset="90"]').first();
   await plain.locator('[data-component="orbit-item"] button').nth(1).click();
   await offset.locator('[data-component="orbit-item"] button').nth(1).click();
-  const turn = (orbit) => orbit.locator('img.orbit-wheel').evaluate((img) => parseFloat(img.style.rotate));
+  const turn = (orbit) => orbit.locator('img.orbit-wheel').evaluate((img) => parseFloat(getComputedStyle(img).rotate));
   await expect.poll(() => turn(plain)).not.toBe(0);
   const a = await turn(plain);
   const b = await turn(offset);

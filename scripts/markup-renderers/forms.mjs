@@ -150,7 +150,7 @@ const resetControl = (scope, extra) => `<button type="button" class="${buttonCla
 // The design style as an expand button with a select in it (core/design-cards.js designSelect), with the default style selected.
 const designControl = (id) => `<div data-component="expand-button" id="${id}" role="group" aria-label="Design Style" title="Design Style"`
   + ' data-name="design-style" class="btn hover-expand">'
-  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="theme-design-select">`
+  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain theme-design-select">`
   + DESIGN_OPTIONS.map((d) => `<option value="${esc(d.id)}"${d.id === DEFAULT_DESIGN ? ' selected' : ''}>${esc(d.title)}</option>`).join('')
   + '</select></span></div>';
 
@@ -213,7 +213,7 @@ const paletteCardsControl = (ids) => {
   const add = `<button type="button" data-component="button" data-name="add" class="bg border round shadow col-center gap-sm h-100 w-100 hover-holographic"`
     + ` data-opens="${dialogId}">${icon('circle-plus')}<span class="fs-sm">Add palette</span></button>`;
   const cards = PALETTES.map((p) => paletteCard(p, p.id === IN_USE_PALETTE.id));
-  return `<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100"><h3 class="h6 text-uppercase">Palette: ${esc(IN_USE_PALETTE.id)}</h3>`
+  return `<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100"><h3 class="h6 text-uppercase">Palette: ${esc(IN_USE_PALETTE.id)}</h3>`
     + carousel('Palettes', '11rem', [ add, ...cards ]) + '</div>' + paletteDialog(dialogId, IN_USE_PALETTE);
 };
 
@@ -228,7 +228,7 @@ const designCard = (d, active, dark) => `<div data-component="design-card" data-
   + `<span class="btn-text">${active ? 'In use' : 'Use'}</span></button></article></div>`;
 
 // The design cards' inside (core/design-cards.js render): the heading names the style in use, its card first in the carousel.
-const designCardsControl = () => '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
+const designCardsControl = () => '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
   + `<h3 class="h6 text-uppercase">Design style: ${esc(designTitle(DEFAULT_DESIGN))}</h3>`
   + carousel('Design styles', '12rem', DESIGN_OPTIONS.map((d) => designCard(d, d.id === DEFAULT_DESIGN, DARK)))
   + '</div>';
@@ -252,9 +252,9 @@ const themeEditor = (f) => {
   const ids = idCounter();
   // Each child is its own component (its setup builds its inside): the palette cards, design cards and toggles.
   const child = (kind, cls, inside) => `<div data-component="${kind}" data-scope="${esc(f.scope)}"${cls ? ` data-class="${cls}"` : ''}>${inside}</div>`;
-  const card = (extra, heading, body) => `<div class="bg border round shadow pad grid cols-1 gap-sm justify-center text-center content-center ${extra}"><h3 class="h6 text-uppercase">${heading}</h3>${body}</div>`;
+  const card = (extra, heading, body) => `<div class="bg border round shadow pad grid cols-1 gap-sm justify-center text-center grid-center ${extra}"><h3 class="h6 text-uppercase">${heading}</h3>${body}</div>`;
   return `<div data-component="theme-editor" data-scope="${esc(f.scope)}" role="group" aria-label="${esc(label)}" class="grid theme-editor dense" style="--cols:6;--min:max(9rem, (60rem - 100%) * 999)">`
-    + '<div class="bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 content-center"><h2 class="h4">Theme editor</h2>'
+    + '<div class="bg-gradient round shadow pad grid cols-1 gap-sm span-2 row-span-2 grid-center"><h2 class="h4">Theme editor</h2>'
     + '<p class="fs-sm">Pick a palette and a design style; every page changes with you. Saved in this browser.</p></div>'
     + `<div class="span-4 row-span-2">${child('palette-cards', '', paletteCardsControl(ids))}</div>`
     + `<div class="span-4 row-span-2">${child('design-cards', '', designCardsControl())}</div>`

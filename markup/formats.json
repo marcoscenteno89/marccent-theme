@@ -14,7 +14,7 @@
   "badge": {
     "title": "Badge",
     "tag": "span",
-    "className": "chip bg-primary-tint",
+    "className": "chip inline-row bg-primary-tint",
     "about": "A word in a line as a small label: New, Sale, Beta. Its shape is the chip's, its color a tint of primary."
   }
 }

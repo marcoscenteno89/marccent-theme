@@ -43,7 +43,7 @@ test('two events on one day show two dots, and picking that day lists both in th
   }, events);
 
   const root = page.locator('#events-check');
-  await expect(root.locator('.calendar-month')).toBeVisible({ timeout: 10000 });
+  await expect(root.locator('[role="grid"]')).toBeVisible({ timeout: 10000 });
 
   const dayButton = root.locator(`button[data-date="${day}"]`);
   await expect(dayButton.locator('.calendar-dot')).toHaveCount(2);
