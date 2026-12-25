@@ -33,7 +33,7 @@ test('the title zooms month → year → decade, a year cell clamps the day, and
     const el = document.createElement('div');
     el.id = 'views-check';
     el.setAttribute('data-component', 'calendar');
-    el.className = 'calendar bg border round shadow pad grid cols-1 gap-sm';
+    el.className = 'bg border round shadow pad grid cols-1 grid-top gap-sm';
     box.append(el);
   });
 
@@ -128,7 +128,7 @@ test('the month is a board: days are 44 px, a phone month scrolls inside the cal
       el.id = id;
       el.setAttribute('data-component', 'calendar');
       if (weeks) el.setAttribute('data-week-numbers', '');
-      el.className = 'calendar bg border round shadow pad grid cols-1 gap-sm';
+      el.className = 'bg border round shadow pad grid cols-1 grid-top gap-sm';
       box.append(el);
     }
   });

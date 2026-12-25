@@ -378,6 +378,12 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-25: what `npm run css-duplicates` counts as waste (issue #1093, Marcos, card "Loosen the duplicate-CSS check?":
+  "Loosen the check"): a class may have its motion in `styles/base/animations.css` and its look in one component file, as long as
+  no property is set in both; the same property in both, or a `@keyframes` name written twice, still fails. A class with no
+  style passes when a script or a test looks it up, and the classes of an npm stylesheet the theme imports count as
+  defined. A component class that only repeats a utility is still waste: the markup carries the utility. The marquee's
+  pause on hover stays in `marquee.css`.
 - 2026-12-24: contrast fixes for rule 17 (issue #1330, Marcos, card "Darken field borders", 2026-12-23): a text field's
   border gets its own 3:1 token, `--input-border-color` (55% of the body colour over the body background, in both modes),
   used by `.input` and `.field-label`; `--border-color` stays, so dividers and cards do not change. `--primary`, `--link` and

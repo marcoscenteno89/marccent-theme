@@ -6,18 +6,24 @@
  * Source scan (S), every .js file under components/ (the folder was removed by #1213, so the scan is empty until it returns): static inline styles written by the code, in style={{ }} objects,
  * style: { } objects, style="" strings, .style.x = and .style.setProperty(). A value built from a variable is UNKNOWN.
  *
- * Rendered scan (R), markup/reference.json: A1 duplicate rules; A2 a class defined in two files; C1 a class, or an
- * inline declaration, that duplicates a utility; C2 a class no stylesheet defines; B static inline styles.
+ * Rendered scan (R), markup/reference.json: A1 duplicate rules; A2 a class defined in two files, or a @keyframes name
+ * written twice; C1 a class, or an inline declaration, that duplicates a utility; C2 a class no stylesheet defines;
+ * B static inline styles.
+ *
+ * Two things that are not waste (docs/PRODUCT-LINE.md section 9, 2026-12-25): a class whose motion is in
+ * base/animations.css and whose look is in its component file, when no property is set in both; and a class with no
+ * style that a script or a test looks up (a hook). The classes of an npm stylesheet a file imports count as defined.
  *
  * A dynamic declaration (a custom property, or a value with var(--...)) is never reported, in either scan.
  *
  * Usage: node scripts/css-duplicates.mjs [--styles dir] [--components dir] [--reference file] [--allowlist file]
- *                                       [--findings file]
+ *                                       [--hooks dir] [--findings file]
  *        node scripts/css-duplicates.mjs --selftest
  * Prints FAIL and WARN lines, then a summary. Exits 1 when a check fails. Warnings and unknowns never change the exit code.
  * Each inline-* WARN line names the renderer file (scripts/markup-renderers/*.mjs) that defines its case's render key, or '(no renderer file)'.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
@@ -29,9 +35,11 @@ const DEFAULTS = {
   components: join(ROOT, 'components'),
   reference: join(ROOT, 'markup/reference.json'),
   allowlist: join(ROOT, 'markup/inline-allowlist.json'),
+  hooks: [join(ROOT, 'core'), join(ROOT, 'lib'), join(ROOT, 'tests')], // where scripts and tests look classes up
 };
 // Paths relative to --styles.
 const UTILITY_FILES = new Set(['utilities.css', 'variants.css', 'layout.css']);
+const ANIMATIONS_FILE = 'base/animations.css'; // every animation's one home (docs/AGENTS.md rule 15)
 
 // Every check, its scan and its level, in the order the output and the findings file use.
 const CHECKS = [
@@ -56,6 +64,11 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--selftest') opts.selftest = true;
+    else if (arg === '--hooks') {
+      const value = argv[++i];
+      if (value === undefined) throw new Error(`${arg} needs a path`);
+      opts.hooks = [resolve(ROOT, value)];
+    }
     else if (arg.startsWith('--') && ['styles', 'components', 'reference', 'allowlist', 'findings'].includes(arg.slice(2))) {
       const value = argv[++i];
       if (value === undefined) throw new Error(`${arg} needs a path`);
@@ -213,9 +226,52 @@ function parseCss(file, stylesDir) {
       decls,
       cls: exact ? unescapeClass(exact[1]) : null,
       inUtilityFile: UTILITY_FILES.has(relative(stylesDir, file)),
+      inAnimationsFile: relative(stylesDir, file) === ANIMATIONS_FILE,
     });
   });
   return rules;
+}
+
+// Every @keyframes in the stylesheets: its name, and where it is.
+function readKeyframes(opts) {
+  const found = [];
+  for (const file of cssFiles(opts.styles)) {
+    postcss.parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules(/keyframes$/i, (rule) => {
+      found.push({ name: rule.params.trim(), vendor: rule.name.toLowerCase(), where: `${rel(file)}:${rule.source?.start?.line ?? 0}` });
+    });
+  }
+  return found;
+}
+
+// The classes of the npm stylesheets that the theme's files import (@import "swiper/css"). A relative path or a URL is
+// not a package.
+function importedClasses(opts) {
+  const classes = new Set();
+  for (const file of cssFiles(opts.styles)) {
+    postcss.parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules('import', (rule) => {
+      const target = /^(?:url\(\s*)?["']?([^"')\s]+)/.exec(rule.params)?.[1];
+      if (!target || /^(?:[./]|[a-z]+:)/i.test(target)) return;
+      const css = postcss.parse(readFileSync(createRequire(file).resolve(target), 'utf8'));
+      css.walkRules((r) => { for (const cls of selectorClasses(r.selector)) classes.add(cls); });
+    });
+  }
+  return classes;
+}
+
+// The classes that scripts and tests look up: named in a selector passed to a lookup ('.orbit-hub'), or in a classList call.
+const LOOKUP = /\b(?:querySelector|querySelectorAll|closest|matches|locator|waitForSelector|getElementsByClassName|classList\.(?:add|remove|toggle|contains))\(\s*(['"`])((?:\\.|(?!\1).)*)\1/g;
+function hookClasses(dirs) {
+  const classes = new Set();
+  for (const dir of dirs.filter((d) => existsSync(d))) {
+    for (const file of walk(dir, (path) => /\.m?js$/.test(path))) {
+      const text = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+      for (const [call, , argument] of text.matchAll(LOOKUP)) {
+        const names = /^(?:classList|getElementsByClassName)/.test(call) ? argument.split(/\s+/).filter(Boolean) : selectorClasses(argument);
+        for (const name of names) classes.add(name);
+      }
+    }
+  }
+  return classes;
 }
 
 function addToSet(map, key, value) {
@@ -398,14 +454,37 @@ function checkDuplicateRules(rules, add) {
   }
 }
 
-// A2: one class defined in two or more files. Returns every class named in any selector.
+// The properties a class's rules set. animation-name and the like count as animation: the shorthand sets them too.
+const propertiesOf = (rules) => new Set(rules.flatMap((r) => r.decls.map((d) => d.slice(0, d.indexOf(':')).replace(/^animation-.*/, 'animation'))));
+
+// A2: one class defined in two or more files. A class's motion in the animations file and its look in one other file is
+// one definition in two halves, as long as no property is in both. Returns every class named in any selector.
 function checkDuplicateClasses(rules, add) {
-  const definers = new Map();
-  for (const r of rules) if (r.cls) addToSet(definers, r.cls, r.rel);
-  for (const [cls, files] of definers) {
-    if (files.size > 1) add('dup-class', `.${cls} in ${[...files].sort().join(', ')}`);
+  const byClass = new Map();
+  for (const r of rules) {
+    if (!r.cls) continue;
+    if (!byClass.has(r.cls)) byClass.set(r.cls, []);
+    byClass.get(r.cls).push(r);
+  }
+  for (const [cls, own] of byClass) {
+    const files = [...new Set(own.map((r) => r.rel))].sort();
+    if (files.length < 2) continue;
+    const look = own.filter((r) => !r.inAnimationsFile);
+    const oneLookFile = new Set(look.map((r) => r.rel)).size === 1;
+    if (oneLookFile) {
+      const motion = propertiesOf(own.filter((r) => r.inAnimationsFile));
+      const both = [...propertiesOf(look)].filter((prop) => motion.has(prop));
+      if (both.length) add('dup-class', `.${cls} in ${files.join(', ')} (both set ${both.join(', ')})`);
+    } else add('dup-class', `.${cls} in ${files.join(', ')}`);
   }
   return new Set(rules.flatMap((r) => selectorClasses(r.selector)));
+}
+
+// A2: one @keyframes name written more than once (the last one wins, so the others never run).
+function checkDuplicateKeyframes(keyframes, add) {
+  const byName = new Map();
+  for (const k of keyframes) addToSet(byName, `${k.vendor} ${k.name}`, k.where);
+  for (const [name, places] of byName) if (places.size > 1) add('dup-class', `@${name} in ${[...places].sort().join(', ')}`);
 }
 
 // Utilities: a class with a rule in utilities.css, variants.css or layout.css, and its declarations from those files.
@@ -484,11 +563,11 @@ function checkInlineDuplicatesUtility(inlineCount, utilities, files, add) {
   }
 }
 
-// C2: a class in the markup that no stylesheet defines (Font Awesome and script hooks are not styles).
-function checkClassUndefined(usedClasses, anyDefined, add) {
+// C2: a class in the markup that no stylesheet defines and nothing looks up (Font Awesome and script hooks are not styles).
+function checkClassUndefined(usedClasses, known, add) {
   for (const cls of [...usedClasses].sort()) {
     if (cls.startsWith('fa-') || cls.startsWith('js-')) continue;
-    if (!anyDefined.has(cls)) add('class-undefined', `.${cls}`);
+    if (!known.some((classes) => classes.has(cls))) add('class-undefined', `.${cls}`);
   }
 }
 
@@ -518,6 +597,7 @@ function analyze(opts) {
   const rules = readRules(opts);
   checkDuplicateRules(rules, add);
   const anyDefined = checkDuplicateClasses(rules, add);
+  checkDuplicateKeyframes(readKeyframes(opts), add);
   const utilities = indexUtilities(rules);
 
   // Rendered markup: the cases in the reference file, and the allowlist (its problems are findings).
@@ -529,7 +609,7 @@ function analyze(opts) {
 
   checkClassDuplicatesUtility(markup.usedClasses, rules, utilities, add);
   checkInlineDuplicatesUtility(markup.inlineCount, utilities, files, add);
-  checkClassUndefined(markup.usedClasses, anyDefined, add);
+  checkClassUndefined(markup.usedClasses, [anyDefined, importedClasses(opts), hookClasses(opts.hooks)], add);
   checkInlineStatic(markup, files, add);
   checkSourceStyles(opts.components, allowed, add);
   return findings;
@@ -578,6 +658,7 @@ function selftest() {
     components: join(base, name, 'components'),
     reference: join(base, name, 'reference.json'),
     allowlist: join(base, name, 'no-allowlist.json'), // missing on purpose: an empty allowlist
+    hooks: [join(base, name, 'hooks')],
     findings: null,
     selftest: false,
   });

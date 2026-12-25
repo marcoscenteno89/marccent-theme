@@ -8,6 +8,9 @@ README (Versions → What a version promises).
 ### Added
 - Generic motion classes for any element, in styles/base/animations.css (GENERIC MOTION): `.motion-fade`, `.motion-spin`, `.motion-breathe`, `.motion-bob`. Reduced motion stops them (task 106, #837).
 
+### Changed
+- The calendar's root, the Orbit's hub and the design style select use a utility class on their markup (`grid-top`, `w-50`, `text-start`) instead of a rule of their own. The calendar's root has no `calendar` class now: find it by `data-component="calendar"`. They look the same (#1093).
+
 ## 1.0.0-rc.29
 
 ### Changed

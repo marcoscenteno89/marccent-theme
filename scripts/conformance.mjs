@@ -326,7 +326,8 @@ if (!option('--adapter') && !option('--render')) {
   };
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.css')).sort()) {
     const css = readFileSync(join(dir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-    if (![...css.matchAll(/\.([a-z][a-z0-9-]*)/g)].some((m) => kindOf[m[1]])) {
+    // A root whose own styles are all utilities on its markup has no rule here (the calendar): its file's name says what it is.
+    if (!kindOf[file.slice(0, -4)] && ![...css.matchAll(/\.([a-z][a-z0-9-]*)/g)].some((m) => kindOf[m[1]])) {
       console.log(`FAIL sizing ${file}: none of its classes is in ROOTS (scripts/conformance.mjs): say what kind it is`);
       failed++;
     }
