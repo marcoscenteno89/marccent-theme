@@ -26,6 +26,8 @@
   text-transform: uppercase;
   letter-spacing: .06em;
 }
+/* Dark mode: the headings take the lighter gradient, so they read on the page (rule 17: 3:1). */
+[data-theme=dark] :is(h1, h2, h3) { background-image: var(--gradient-lighter); }
 /* On a gradient fill they'd be the fill's own colors: there they take its text color, with a hard pixel shadow. A .bg panel inside brings the gradient back. */
 :is(.bg-gradient, .bg-gradient-lighter, .bg-gradient-darker) :is(h1, h2, h3) { background-image: none; color: inherit; text-shadow: .12em .12em 0 rgb(0 0 0 / .3); }
 :is(.bg-gradient, .bg-gradient-lighter, .bg-gradient-darker) .bg :is(h1, h2, h3) { background-image: var(--gradient); color: transparent; text-shadow: none; }
