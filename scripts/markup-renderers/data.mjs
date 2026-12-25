@@ -119,7 +119,7 @@ const radar = (f) => {
 };
 
 // Calendar (components/widgets/calendar.js): an empty box on the server; the page draws the month.
-const calendar = () => '<div data-component="calendar" class="calendar bg border round shadow pad grid cols-1 gap-sm"></div>';
+const calendar = () => '<div data-component="calendar" class="bg border round shadow pad grid cols-1 grid-top gap-sm"></div>';
 
 // Code (components/widgets/code.js): the source in a pre, a copy button.
 const code = (f) => `<div data-component="code" data-language="${esc(f.language)}" class="stack bg border round">`

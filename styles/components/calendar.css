@@ -4,7 +4,6 @@
    primary color (aria-current), a picked end in the theme gradient (.is-end), the days between tinted (aria-selected),
    the next and last month's days faded (.is-outside), a day that can't be picked struck through (disabled). */
 @layer components {
-.calendar { align-content: start; }
 .calendar-title {
   padding: 0;
   border: 0;

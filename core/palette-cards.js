@@ -59,7 +59,7 @@ const setupPaletteCards = (root) => {
       + ` data-opens="${dialogId}">${icon('circle-plus')}<span class="fs-sm">Add palette</span></button>`;
     const cards = theme.palettes.map((p) => paletteCard(p, p.id === current?.id));
     const dialog = `<dialog data-component="modal" id="${dialogId}" class="bg border round shadow pad">`
-      + '<div class="row gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
+      + '<div class="gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
       + '<button type="button" data-close class="btn-plain" aria-label="Close">' + buttonIcon('xmark') + '</button></div>'
       + '<form data-palette-form class="grid cols-1 gap-sm">'
       + '<label class="grid cols-1 gap-xs">Primary color<input type="color" name="primary" required value="' + esc(current?.primary.hex ?? '#000000') + '"></label>'

@@ -106,7 +106,7 @@ Status: plan. Task 009 builds `scripts/css-duplicates.mjs` (not yet run in `npm 
 
 `npm run css-duplicates` reads `styles/` and the rendered cases in `markup/reference.json`, and reports four kinds of styling waste:
 
-- **Fails the build:** duplicate CSS rules (the same selector and declarations twice); one class defined in two stylesheet files; a component class whose declarations are identical to a utility or variant class; a class used in markup that no stylesheet defines.
+- **Fails the build:** duplicate CSS rules (the same selector and declarations twice); one class defined in two stylesheet files (its motion in `styles/base/animations.css` and its look in one component file is fine, when no property is in both); a `@keyframes` name written twice; a component class whose declarations are identical to a utility or variant class; a class used in markup that no stylesheet defines (an imported npm stylesheet counts) and no script or test looks up.
 - **Warns only:** a plain inline `style` declaration (for example `aspect-ratio:1`). Custom properties (`--name: value`) and values that use `var(--...)` are dynamic and are never reported. Some inline styles stay, especially where math is needed (Marcos, 2026-11-28).
 
 The check reads rendered markup, not the JavaScript that builds it. A component that has no case in `markup/cases.json` is not covered by it; section 0's coverage check is where that gap is closed. Fixes for the failing findings are tasks in `docs/tasks/marccent-theme/`, in order.

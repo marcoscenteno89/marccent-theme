@@ -73,7 +73,7 @@ const orbit = (f) => {
   const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
   // A center image replaces the hub (the React Orbit showed the hub only without a center).
   const hub = items.length && f.hub !== false && !f.center
-    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
+    ? `<div class="grid cols-1 gap-sm text-center w-50 orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
     : '';
   const list = items.length
     ? `<ul class="stack w-100 h-100 orbit-list place-center">${items.map((item, i) => orbitItem(item, {

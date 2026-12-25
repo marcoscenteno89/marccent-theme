@@ -80,7 +80,7 @@ const setupDesignCards = (root) => {
 let selects = 0;
 const designSelect = (id, current) => `<div data-component="expand-button" id="${id}" role="group" aria-label="Design Style"`
   + ' title="Design Style" data-name="design-style" class="btn hover-expand">'
-  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain theme-design-select">`
+  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain text-start theme-design-select">`
   + OPTIONS.map((d) => `<option value="${esc(d.id)}"${d.id === current ? ' selected' : ''}>${esc(d.title)}</option>`).join('')
   + '</select></span></div>';
 

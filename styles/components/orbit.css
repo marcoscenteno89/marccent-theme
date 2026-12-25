@@ -27,7 +27,6 @@
   rotate: var(--orbit-turn, 0deg);
 }
 .orbit-center { width: 35%; }
-.orbit-hub { width: 50%; }
 
 .orbit-list {
   margin: 0;

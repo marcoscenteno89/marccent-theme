@@ -38,7 +38,7 @@ test('two events on one day show two dots, and picking that day lists both in th
     el.id = 'events-check';
     el.setAttribute('data-component', 'calendar');
     el.setAttribute('data-events', JSON.stringify(data));
-    el.className = 'calendar bg border round shadow pad grid cols-1 gap-sm';
+    el.className = 'bg border round shadow pad grid cols-1 grid-top gap-sm';
     box.append(el);
   }, events);
 

@@ -148,7 +148,7 @@ const resetControl = (scope, extra) => `<button type="button" class="${buttonCla
 // The design style as an expand button with a select in it (core/design-cards.js designSelect), with the default style selected.
 const designControl = (id) => `<div data-component="expand-button" id="${id}" role="group" aria-label="Design Style" title="Design Style"`
   + ' data-name="design-style" class="btn hover-expand">'
-  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain theme-design-select">`
+  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain text-start theme-design-select">`
   + DESIGN_OPTIONS.map((d) => `<option value="${esc(d.id)}"${d.id === DEFAULT_DESIGN ? ' selected' : ''}>${esc(d.title)}</option>`).join('')
   + '</select></span></div>';
 
@@ -199,7 +199,7 @@ const paletteCard = (p, inUse) => {
 
 // The add-palette dialog, with the in-use palette's colors in its pickers (core/palette-cards.js).
 const paletteDialog = (id, current) => `<dialog data-component="modal" id="${id}" class="bg border round shadow pad">`
-  + '<div class="row gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
+  + '<div class="gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
   + `<button type="button" data-close class="btn-plain" aria-label="Close">${buttonIcon('xmark')}</button></div>`
   + '<form data-palette-form class="grid cols-1 gap-sm">'
   + `<label class="grid cols-1 gap-xs">Primary color<input type="color" name="primary" required value="${esc(current.primary.hex)}"></label>`
