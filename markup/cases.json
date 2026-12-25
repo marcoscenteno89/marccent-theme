@@ -1055,6 +1055,90 @@
         "required": false,
         "as": "textarea"
       }
+    },
+    {
+      "case": "[test] pattern: five digits",
+      "fields": {
+        "name": "test_postcode",
+        "label": "[test] Postcode",
+        "pattern": "[0-9]{5}",
+        "required": false,
+        "as": ""
+      }
+    },
+    {
+      "case": "[test] min: a number from 1",
+      "fields": {
+        "name": "test_quantity",
+        "label": "[test] Quantity",
+        "type": "number",
+        "min": "1",
+        "required": false,
+        "as": ""
+      }
+    },
+    {
+      "case": "[test] max: a number up to 10",
+      "fields": {
+        "name": "test_rating",
+        "label": "[test] Rating",
+        "type": "number",
+        "max": "10",
+        "required": false,
+        "as": ""
+      }
+    },
+    {
+      "case": "[test] minlength: three characters",
+      "fields": {
+        "name": "test_code",
+        "label": "[test] Code",
+        "minlength": 3,
+        "required": false,
+        "as": ""
+      }
+    },
+    {
+      "case": "[test] maxlength: twenty characters",
+      "fields": {
+        "name": "test_title",
+        "label": "[test] Title",
+        "maxlength": 20,
+        "required": false,
+        "as": ""
+      }
+    },
+    {
+      "case": "[test] autocomplete: an email",
+      "fields": {
+        "name": "test_email",
+        "label": "[test] Email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": false,
+        "as": ""
+      }
+    },
+    {
+      "case": "[test] inputmode: a decimal keyboard",
+      "fields": {
+        "name": "test_amount",
+        "label": "[test] Amount",
+        "inputmode": "decimal",
+        "required": false,
+        "as": ""
+      }
+    },
+    {
+      "case": "[test] required with a pattern and a maxlength",
+      "fields": {
+        "name": "test_serial",
+        "label": "[test] Serial number",
+        "required": true,
+        "pattern": "[A-Z]{2}[0-9]{4}",
+        "maxlength": 6,
+        "as": ""
+      }
     }
   ],
   "fileDrop": [

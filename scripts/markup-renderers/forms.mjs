@@ -30,14 +30,21 @@ const icon = (name, { className, extra } = {}) => {
 // The loading spinner a theme component shows until the theme loads on the page (the loading component's spinner kind).
 const spinner = () => '<div data-component="loading" class="square circle spinner" role="status" aria-label="Loading"></div>';
 
+// The native constraints of a Field (markup/settings.json): the browser checks them on submit, with no script.
+// A textarea takes only the ones HTML gives a textarea (no pattern, min, max or type).
+const constraints = (f) => flag('required', f.required)
+  + attr('pattern', f.pattern) + attr('min', f.min) + attr('max', f.max)
+  + attr('minlength', f.minlength) + attr('maxlength', f.maxlength)
+  + attr('autocomplete', f.autocomplete) + attr('inputmode', f.inputmode);
+
 // Field (components/ui/field.js, removed by task 129): a label and its input, or a textarea. Ids are id-1, id-2… in order on the page.
 const field = (f, ids) => {
   const id = `id-${ids.next()}`;
   const label = `<label class="field-label" for="${id}">${esc(f.label)}</label>`;
   if (f.as === 'textarea') {
-    return `<div data-component="field" class="field joined sub-x">${label}<textarea id="${id}"${attr('name', f.name)} class="input"${attr('type', f.type)}${flag('required', f.required)}></textarea></div>`;
+    return `<div data-component="field" class="field joined sub-x">${label}<textarea id="${id}"${attr('name', f.name)} class="input"${attr('type', f.type)}${flag('required', f.required)}${attr('minlength', f.minlength)}${attr('maxlength', f.maxlength)}${attr('autocomplete', f.autocomplete)}${attr('inputmode', f.inputmode)}></textarea></div>`;
   }
-  return `<div data-component="field" class="field joined sub-x">${label}<input id="${id}" class="input"${attr('type', f.type)}${flag('required', f.required)}${attr('name', f.name)}/></div>`;
+  return `<div data-component="field" class="field joined sub-x">${label}<input id="${id}" class="input"${attr('type', f.type)}${constraints(f)}${attr('name', f.name)}/></div>`;
 };
 
 // A counter for the ids a page gives its fields, from 1.

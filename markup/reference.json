@@ -1133,6 +1133,98 @@
         "as": "textarea"
       },
       "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">Message</label><textarea id=\"id-1\" name=\"message\" class=\"input\" type=\"\"></textarea></div>"
+    },
+    {
+      "case": "[test] pattern: five digits",
+      "fields": {
+        "name": "test_postcode",
+        "label": "[test] Postcode",
+        "pattern": "[0-9]{5}",
+        "required": false,
+        "as": ""
+      },
+      "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">[test] Postcode</label><input id=\"id-1\" class=\"input\" pattern=\"[0-9]{5}\" name=\"test_postcode\"/></div>"
+    },
+    {
+      "case": "[test] min: a number from 1",
+      "fields": {
+        "name": "test_quantity",
+        "label": "[test] Quantity",
+        "type": "number",
+        "min": "1",
+        "required": false,
+        "as": ""
+      },
+      "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">[test] Quantity</label><input id=\"id-1\" class=\"input\" type=\"number\" min=\"1\" name=\"test_quantity\"/></div>"
+    },
+    {
+      "case": "[test] max: a number up to 10",
+      "fields": {
+        "name": "test_rating",
+        "label": "[test] Rating",
+        "type": "number",
+        "max": "10",
+        "required": false,
+        "as": ""
+      },
+      "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">[test] Rating</label><input id=\"id-1\" class=\"input\" type=\"number\" max=\"10\" name=\"test_rating\"/></div>"
+    },
+    {
+      "case": "[test] minlength: three characters",
+      "fields": {
+        "name": "test_code",
+        "label": "[test] Code",
+        "minlength": 3,
+        "required": false,
+        "as": ""
+      },
+      "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">[test] Code</label><input id=\"id-1\" class=\"input\" minlength=\"3\" name=\"test_code\"/></div>"
+    },
+    {
+      "case": "[test] maxlength: twenty characters",
+      "fields": {
+        "name": "test_title",
+        "label": "[test] Title",
+        "maxlength": 20,
+        "required": false,
+        "as": ""
+      },
+      "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">[test] Title</label><input id=\"id-1\" class=\"input\" maxlength=\"20\" name=\"test_title\"/></div>"
+    },
+    {
+      "case": "[test] autocomplete: an email",
+      "fields": {
+        "name": "test_email",
+        "label": "[test] Email",
+        "type": "email",
+        "autocomplete": "email",
+        "required": false,
+        "as": ""
+      },
+      "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">[test] Email</label><input id=\"id-1\" class=\"input\" type=\"email\" autocomplete=\"email\" name=\"test_email\"/></div>"
+    },
+    {
+      "case": "[test] inputmode: a decimal keyboard",
+      "fields": {
+        "name": "test_amount",
+        "label": "[test] Amount",
+        "inputmode": "decimal",
+        "required": false,
+        "as": ""
+      },
+      "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">[test] Amount</label><input id=\"id-1\" class=\"input\" inputmode=\"decimal\" name=\"test_amount\"/></div>"
+    },
+    {
+      "case": "[test] required with a pattern and a maxlength",
+      "fields": {
+        "name": "test_serial",
+        "label": "[test] Serial number",
+        "required": true,
+        "pattern": "[A-Z]{2}[0-9]{4}",
+        "maxlength": 6,
+        "as": ""
+      },
+      "html": "<div data-component=\"field\" class=\"field joined sub-x\"><label class=\"field-label\" for=\"id-1\">[test] Serial number</label><input id=\"id-1\" class=\"input\" required=\"\" pattern=\"[A-Z]{2}[0-9]{4}\" maxlength=\"6\" name=\"test_serial\"/></div>"
     }
   ],
   "fileDrop": [
