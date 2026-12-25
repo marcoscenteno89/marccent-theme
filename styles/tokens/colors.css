@@ -149,6 +149,9 @@
 .btn:is(.primary, .secondary, .danger, .success, .info):is(:hover, [aria-pressed="true"]) {
   background-color: color-mix(in srgb, var(--tone) 45%, var(--body-bg));
 }
+/* The filled secondary's border is its own token (--button-secondary-border, defaults.css): the ink in light mode, so
+   the border reaches 3:1 on the page (#1489). Declared after the rule above, so it wins at the same specificity. */
+.btn.secondary { border-color: var(--button-secondary-border); }
 /* Neutral fills: a light button (the --light page color, dark text) and a dark one (the reverse), whatever the mode,
    e.g. the light / dark toggle shows the mode it switches to. Hover mixes in a little of the opposite color. */
 .btn.light { background-color: var(--light); color: var(--dark); border-color: color-mix(in srgb, var(--dark) 20%, var(--light)); }
