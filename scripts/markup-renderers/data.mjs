@@ -80,7 +80,7 @@ const gauge = (f) => {
   const style = [
     [ '--gauge-value', Number(fraction.toFixed(4)) ], [ '--gauge-min', min ], [ '--gauge-sweep', sweep ], [ '--gauge-start', start ],
   ].map(([name, value]) => `${name}:${value}`).join(';');
-  const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}" role="meter" aria-valuenow="${f.value}" aria-valuemin="${min}" aria-valuemax="${max}"${attr('aria-label', f.label || undefined)} style="${style}"`;
+  const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}${face === 'ring' ? ' place-center' : ''}" role="meter" aria-valuenow="${f.value}" aria-valuemin="${min}" aria-valuemax="${max}"${attr('aria-label', f.label || undefined)} style="${style}"`;
   const label = f.label ? `<small class="opacity-75">${esc(f.label)}</small>` : '';
   if (face === 'speedometer') {
     const needle = animate ? 'gauge-needle motion-needle-sweep' : 'gauge-needle';
@@ -152,7 +152,8 @@ const codeTabs = (f) => {
       + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
   };
   const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
-  return '<div data-component="tab-bar" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
+  // Both setups run on this box: tab-bar (the tabs) and code-tabs (marccent:change on each edit, core/code-tabs.js).
+  return '<div data-component="tab-bar code-tabs" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
     // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its offset is the picked tab's index
     // (--code-tab-index), which the runtime sets on every pick (core/components.js); styles/components/code-tabs.css turns it into translate.
@@ -168,7 +169,7 @@ const compare = (f) => {
     + `<div class="compare-before stack"><img src="${esc(f.before)}" alt="${esc(f.beforeAlt)}"/></div>`
     + '<div class="grid fixed cols-2 pad-sm self-start pe-none z-1" aria-hidden="true">'
     + `<span class="chip inline-row pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip inline-row pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
-    + `<div class="compare-handle" aria-hidden="true"><span class="compare-knob col-center circle shadow">${icon('arrows-left-right')}</span></div>`
+    + `<div class="compare-handle center" aria-hidden="true"><span class="compare-knob col-center circle shadow">${icon('arrows-left-right')}</span></div>`
     + `<input type="range" class="compare-range" min="0" max="100" aria-label="${esc(f.label)}" value="${start}"/></div>`;
 };
 

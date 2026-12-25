@@ -19,7 +19,8 @@ globalThis.MutationObserver = class {
 const page = { documentElement: {}, elements: [], querySelectorAll: () => page.elements, matches: () => false };
 globalThis.document = page;
 
-const element = (component) => ({ nodeType: 1, dataset: { component }, isConnected: true, closest: () => null, matches: (sel) => sel === '[data-component]', querySelectorAll: () => [] });
+const dispatched = [];
+const element = (component) => ({ nodeType: 1, dataset: { component }, isConnected: true, closest: () => null, matches: (sel) => sel === '[data-component]', querySelectorAll: () => [], dispatchEvent: (event) => dispatched.push(event) });
 // Removes el from the page the way the browser does: it leaves the list and the observer reports it.
 const remove = (el) => {
   el.isConnected = false;
@@ -66,28 +67,25 @@ test('an element removed before its import resolves is never set up', async () =
   assert.equal(setups, 1, 'only the element still on the page is set up');
 });
 
-test('a failed import logs an error, sets nothing up for its kind, and leaves other kinds working', async () => {
-  const errors = [];
-  const original = console.error;
-  console.error = (...args) => errors.push(args);
-  try {
-    let loads = 0;
-    const cause = new Error('network');
-    defineLazy('lazy-c', () => { loads += 1; return Promise.reject(cause); });
-    let eagerRan = false;
-    define('eager-d', () => { eagerRan = true; });
-    const broken = element('lazy-c');
-    const working = element('eager-d');
-    fresh(broken, working);
-    await flush();
-    add(element('lazy-c'));
-    await flush();
-    assert.deepEqual(errors, [ [ 'marccent: lazy-c failed to load', cause ] ]);
-    assert.equal(loads, 1, 'the failed import is not retried');
-    assert.equal(eagerRan, true, 'another kind on the page still runs');
-  } finally {
-    console.error = original;
-  }
+test('a failed import reports a marccent:error on each waiting element, sets nothing up for its kind, and leaves other kinds working', async () => {
+  dispatched.length = 0;
+  let loads = 0;
+  const cause = new Error('network');
+  defineLazy('lazy-c', () => { loads += 1; return Promise.reject(cause); });
+  let eagerRan = false;
+  define('eager-d', () => { eagerRan = true; });
+  const broken = element('lazy-c');
+  const working = element('eager-d');
+  fresh(broken, working);
+  await flush();
+  const late = element('lazy-c');
+  add(late);
+  await flush();
+  const errors = dispatched.filter((e) => e.type === 'marccent:error');
+  assert.equal(errors.length, 1, 'one event for the element that waited; the one added after the failure gets none (the kind was dropped)');
+  assert.deepEqual(errors[0].detail, { kind: 'lazy-c', element: broken, error: cause });
+  assert.equal(loads, 1, 'the failed import is not retried');
+  assert.equal(eagerRan, true, 'another kind on the page still runs');
 });
 
 test('define() of a kind still runs at once, and wins over a lazy registration', async () => {

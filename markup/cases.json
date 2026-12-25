@@ -56,6 +56,15 @@
         "classes": "primary",
         "align": "justify-self-start"
       }
+    },
+    {
+      "case": "lifts onto a ledge, the icon steps forward",
+      "fields": {
+        "label": "Message me",
+        "href": "/contact",
+        "icon": "message",
+        "classes": "primary hover-lift hover-nudge"
+      }
     }
   ],
   "cardButton": [
@@ -296,6 +305,19 @@
         "variant": "ticket",
         "classes": "",
         "content": "<p>Admit one</p>"
+      }
+    },
+    {
+      "case": "a top bar on hover, a photo that zooms",
+      "fields": {
+        "surface": "bg border",
+        "round": true,
+        "padding": "pad",
+        "gap": "gap-sm",
+        "hover": "hover-bar",
+        "center": false,
+        "classes": "hover-zoom",
+        "content": "<img src=\"/media/hero.jpg\" alt=\"A field at dawn\" width=\"1600\" height=\"900\" loading=\"lazy\"><p>Inside</p>"
       }
     }
   ],
@@ -1595,6 +1617,29 @@
       "case": "a custom radius: the ring at 30% of the box",
       "fields": {
         "radius": "30cqi",
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "a center image, no hub: the image replaces the title and text",
+      "fields": {
+        "center": "/media/hero.jpg",
         "items": [
           {
             "title": "Plan",

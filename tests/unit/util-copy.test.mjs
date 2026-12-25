@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Color, Storage } from '../../lib/util/class.js';
 import { MS } from '../../lib/util/time.js';
-import * as canvas from '../../lib/util/canvas.js';
+import * as canvas from '../../components/canvas/util.js';
 
 test('util copy: the canvas helpers the theme imports are exported', () => {
   for (const name of ['Scene', 'Ellipse', 'Rect', 'createColor', 'linearGradient', 'randomPosition',

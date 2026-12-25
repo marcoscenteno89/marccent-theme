@@ -14,7 +14,6 @@
   translate: -50% 0;
   display: grid;
   grid-template-columns: 100%; /* the line's width, so the knob centers on it and overflows both sides */
-  place-items: center;
   pointer-events: none;
 }
 .compare-knob { width: calc(var(--icon-size) * 1.75); aspect-ratio: 1; }

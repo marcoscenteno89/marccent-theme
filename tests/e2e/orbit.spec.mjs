@@ -235,9 +235,9 @@ test('orbit group: a pick names its planet in its own hub and clears the others 
   await page.goto('/#orbit');
   await page.evaluate(() => {
     const planet = (name, fact, angle) => `<div data-component="orbit" data-period="30" class="cq orbit" style="place-self:center;width:60%">`
-      + `<div class="stack square circle orbit-stack"><div class="circle orbit-pointer"></div><div class="shape-ring orbit-ring"></div>`
+      + `<div class="stack square circle place-center"><div class="circle orbit-pointer"></div><div class="shape-ring orbit-ring"></div>`
       + `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg"></strong><p></p></div>`
-      + `<ul class="stack w-100 h-100 orbit-list"><li data-component="orbit-item" data-text="${fact}" class="stack orbit-item" `
+      + `<ul class="stack w-100 h-100 orbit-list place-center"><li data-component="orbit-item" data-text="${fact}" class="stack orbit-item center" `
       + `style="--item:10cqi;transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">`
       + `<button data-component="button" data-name="${name}" type="button" class="circle border bg orbit-button" aria-label="${name}" aria-pressed="false" style="color:inherit"></button>`
       + `</li></ul></div></div>`;
@@ -277,7 +277,7 @@ test('orbit: the centre image sits in the middle of the ring', async ({ page }) 
   const img = orbit.locator('img.orbit-center');
   await expect(img).toBeVisible();
   const a = await img.boundingBox();
-  const b = await orbit.locator('.orbit-stack').boundingBox();
+  const b = await orbit.locator(':scope > .stack').boundingBox();
   expect(Math.abs((a.x + a.width / 2) - (b.x + b.width / 2))).toBeLessThan(2);
   expect(Math.abs((a.y + a.height / 2) - (b.y + b.height / 2))).toBeLessThan(2);
 });
@@ -297,7 +297,7 @@ test('orbit: the wheel turns with the pick, and offset adds 90 degrees', async (
 
 test('orbit: hub false leaves out the title and text', async ({ page }) => {
   await page.goto('/#orbit');
-  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub))');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub)):not(:has(img.orbit-center))');
   await expect(orbit).toHaveCount(1);
   await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
 });
@@ -315,4 +315,53 @@ test('orbit start: the item at start is picked and its title and text show in th
   await expect(items.nth(2)).toHaveAttribute('aria-pressed', 'false');
   await expect(orbit.locator('[aria-live] strong')).toHaveText('Build');
   await expect(orbit.locator('[aria-live] p')).toHaveText('Then we make it.');
+});
+
+// Sync (core/orbit.js, issue #1147): the picked item is the clock's, floor(local time / interval) mod the count, at every
+// tick, and `start` does not apply. The case is the "synced to the clock, a tick every second" Orbit (three items, 1000 ms).
+// A copy is added after load with item 2 marked as the server would mark start 2; the engine must move the mark to the
+// clock's item, so over three seconds the marked item equals the clock's item at each check (never the start mark).
+test('orbit sync: the picked item is the clock\'s, and start does not apply', async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+  await page.goto('/#orbit');
+  await page.locator('section[id="orbit"] article:has(h3:text-is("synced to the clock, a tick every second"))').waitFor();
+  await page.evaluate(() => {
+    const article = [ ...document.querySelectorAll('section[id="orbit"] article') ]
+      .find((el) => el.querySelector('h3')?.textContent.trim() === 'synced to the clock, a tick every second');
+    const source = article.querySelector('[data-component="orbit"]');
+    const copy = source.cloneNode(true);
+    copy.id = 'sync-orbit';
+    // The start mark: item 2 marked as a server-rendered start 2 would mark it.
+    copy.querySelectorAll('[data-component="orbit-item"] .orbit-button')[2].classList.add('bg-gradient');
+    const wrap = document.createElement('section');
+    wrap.id = 'sync-wrap';
+    wrap.style.pointerEvents = 'none';
+    wrap.append(copy);
+    document.body.append(wrap);
+    document.querySelector('#sync-orbit').scrollIntoView();
+  });
+  const orbit = page.locator('#sync-orbit');
+  const items = orbit.locator('[data-component="orbit-item"] .orbit-button');
+  await expect(items).toHaveCount(3);
+  // The clock's item now, read in the same instant as the marked one (a tick can pass between two reads, so poll).
+  const marked = () => items.evaluateAll((els) => els.findIndex((el) => el.classList.contains('bg-gradient')));
+  const clock = () => page.evaluate(() => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 1000) % 3);
+  for (let tick = 0; tick < 3; tick++) {
+    await expect.poll(async () => (await marked()) === (await clock()), { timeout: 8000 }).toBe(true);
+    // A clip, not an element screenshot: the ticking ring never holds still long enough for Playwright's stability wait.
+    await page.screenshot({ path: `test-results/shots/orbit-sync-clock-pick-${tick}.png`, clip: await orbit.boundingBox() });
+    await page.waitForTimeout(1100);
+  }
+  expect(errors).toEqual([]);
+});
+
+// A center image replaces the hub: with center set, the Orbit has the image in the middle and no title and text (.orbit-hub).
+test('orbit: a center image replaces the hub', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-center):has(.orbit-list)').first();
+  await expect(orbit.locator('img.orbit-center')).toBeVisible();
+  await expect(orbit.locator('.orbit-hub')).toHaveCount(0);
+  await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
 });

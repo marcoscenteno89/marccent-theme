@@ -195,7 +195,15 @@
    shorthand anywhere (.loader-*, an inline one) resets play-state to running, whatever its weight. */
 [data-offscreen], [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
 
+/* GENERIC MOTION: plain classes for any element, not tied to a component. Each one uses an existing keyframe from this file.
+   <p class="motion-fade">…</p>. No data-component, no markup. Reduced motion stops them (the reduced-motion block below). */
+.motion-fade { animation: toast-in var(--duration) linear; }
+.motion-spin { animation: loader-spin 1s linear infinite; }
+.motion-breathe { animation: loader-breathe 1.4s ease-in-out infinite; }
+.motion-bob { animation: divider-bob 5s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
+  .motion-fade, .motion-spin, .motion-breathe, .motion-bob { animation: none; }
   .spinner,
   :is(.loader-ring, .loader-orbit, .loader-spin, .loader-breathe, .loader-dots, .loader-bars, .loader-bar, .loader-flip),
   .loader-pulse::before, .loader-pulse::after,

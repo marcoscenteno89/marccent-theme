@@ -6,8 +6,6 @@
 /* The ring's radius: 40% of the box by default; a style prop on the Orbit can set its own. */
 .orbit { --orbit-radius: 40cqi; }
 
-.orbit-stack { place-items: center; }
-
 .orbit-pointer {
   rotate: var(--orbit-turn, 0deg);
   width: calc(var(--orbit-radius) * 2);
@@ -32,7 +30,6 @@
 .orbit-hub { width: 50%; }
 
 .orbit-list {
-  place-items: center;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -41,12 +38,10 @@
 .orbit-item {
   width: var(--item);
   aspect-ratio: 1;
-  place-items: center;
 }
 
 .orbit-button {
   display: grid;
-  place-items: center;
   width: 70%;
   aspect-ratio: 1;
   min-width: 44px;
