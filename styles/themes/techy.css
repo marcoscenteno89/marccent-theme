@@ -35,3 +35,6 @@ body {
   background-size: 2rem 2rem;
 }
 .btn-text { text-transform: uppercase; letter-spacing: .06em; }
+
+/* Dark mode: the primary button's edge is lightened so it reads against the page (rule 17: 3:1). Only the edge changes; the fill and --primary stay. */
+[data-theme=dark] .btn.primary { border-color: color-mix(in srgb, var(--primary), var(--light) 20%); }

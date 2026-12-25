@@ -21,4 +21,5 @@
     background-size: 2rem 2rem;
   }
   .btn-text { text-transform: uppercase; letter-spacing: .06em; }
+  :where(:scope)[data-theme=dark] .btn.primary, [data-theme=dark] .btn.primary { border-color: color-mix(in srgb, var(--primary), var(--light) 20%); }
 }
