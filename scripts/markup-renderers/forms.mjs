@@ -10,10 +10,7 @@
 
 import { readFileSync } from 'node:fs';
 import { DESIGNS } from '../../lib/designs.gen.js';
-
-// React's escaping for text and attribute values.
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+import { esc } from '../../lib/util/escape.js';
 
 // An attribute, as React writes it: left out when there's no value (an empty string is written).
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
