@@ -8,7 +8,6 @@
   --card-fan-width: 8rem;
   --card-fan-spread: 14deg;
   display: grid;
-  place-items: center;
   padding-block: var(--space-lg);
 }
 .card-fan:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-width); border-radius: var(--radius-card); }
