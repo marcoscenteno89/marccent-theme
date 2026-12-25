@@ -7,6 +7,7 @@ README (Versions → What a version promises).
 
 ### Added
 - Generic motion classes for any element, in styles/base/animations.css (GENERIC MOTION): `.motion-fade`, `.motion-spin`, `.motion-breathe`, `.motion-bob`. Reduced motion stops them (task 106, #837).
+- Orbit's `center` takes any component (a card, a clock), as wide as the ring's inner space, as well as an image's URL (#192).
 
 ## 1.0.0-rc.29
 

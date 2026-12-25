@@ -69,22 +69,29 @@ const orbit = (f) => {
   const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);--orbit-turn:${startAngle}deg;transition:${turning}"></div>`;
   // Wheel: the image that turns to face the picked item (drawn pointing right at 0deg); a direct child of the stack.
   const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel">` : '';
-  // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
-  const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
-  // A center image replaces the hub (the React Orbit showed the hub only without a center).
+  // Center: what stays in the middle of the ring, whatever item is picked: any component (its markup, so it starts with a
+  // tag), as wide as the ring's inner space, or an image (its URL). On a tilted ring a component is turned back and
+  // un-squashed, so it stays upright.
+  const component = /^\s*</.test(f.center ?? '');
+  const upright = tilt ? `;transform:scale(1, ${1 / ORBIT_SQUASH}) rotate(${-tilt}deg)` : '';
+  const image = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
+  const center = component ? `<div class="orbit-center" style="--item:${itemSize}${upright}">${f.center}</div>` : image;
+  // The list lies over the center: with a component there it lets clicks through, except on its items.
+  const through = component ? ' pe-none' : '';
+  // A center replaces the hub (the React Orbit showed the hub only without a center).
   const hub = items.length && f.hub !== false && !f.center
     ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
     : '';
   const list = items.length
-    ? `<ul class="stack w-100 h-100 orbit-list place-center">${items.map((item, i) => orbitItem(item, {
-      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
+    ? `<ul class="stack w-100 h-100 orbit-list place-center${through}">${items.map((item, i) => orbitItem(item, {
+      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined, clickable: component,
     })).join('')}</ul>`
     : '';
   return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle place-center">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
 };
 
 // OrbitItem (core/orbit.js): a circle on the ring, the picked one filled; sync: a plain span (no button) for the clock.
-const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
+const orbitItem = (item, { angle, size, picked, sync, unsquash, clickable }) => {
   const glyph = typeof item.icon === 'string' ? icon(item.icon.startsWith('fa-') ? item.icon.replace(/^fa-/, '') : item.icon, {}) : '';
   const classes = ['circle border bg orbit-button center', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
   // color:inherit stays inline on purpose (one-off, #1332): the unlayered [data-theme] .bg rule sets the button's color and beats a layered class.
@@ -94,7 +101,7 @@ const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   const inner = sync
     ? `<span class="${classes}" style="${style}" aria-hidden="true">${glyph}</span>`
     : `<button data-component="button" data-name="${esc(item.title)}" type="button" class="${classes}" style="${style}" aria-label="${esc(item.title)}" aria-pressed="${picked}">${glyph}</button>`;
-  return `<li data-component="orbit-item"${text} class="stack orbit-item center" style="--item:${size};transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">${inner}</li>`;
+  return `<li data-component="orbit-item"${text} class="stack orbit-item center${clickable ? ' pe-auto' : ''}" style="--item:${size};transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">${inner}</li>`;
 };
 
 // Timeline and TimelineItem (React, removed by task 149): events down a gradient line, each told in a card that points at its hexagon marker.

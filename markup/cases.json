@@ -1658,6 +1658,76 @@
           }
         ]
       }
+    },
+    {
+      "case": "a card in the center: fixed, whatever item is picked",
+      "fields": {
+        "center": "<article class=\"bg border round pad-sm grid cols-1 grid-top gap-xs text-center\"><strong>Our process</strong><a href=\"#orbit\">Read more</a></article>",
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "a clock in the center",
+      "fields": {
+        "center": "<div data-component=\"clock\" data-face=\"analog\" class=\"clock-analog\" role=\"img\" aria-label=\"Clock\"><svg class=\"clock-marks\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(0 50 50)\" class=\"clock-mark clock-mark-quarter\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(6 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(12 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(18 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(24 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(30 50 50)\" class=\"clock-mark clock-mark-hour\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(36 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(42 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(48 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(54 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(60 50 50)\" class=\"clock-mark clock-mark-hour\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(66 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(72 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(78 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(84 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(90 50 50)\" class=\"clock-mark clock-mark-quarter\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(96 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(102 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(108 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(114 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(120 50 50)\" class=\"clock-mark clock-mark-hour\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(126 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(132 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(138 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(144 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(150 50 50)\" class=\"clock-mark clock-mark-hour\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(156 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(162 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(168 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(174 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(180 50 50)\" class=\"clock-mark clock-mark-quarter\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(186 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(192 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(198 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(204 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(210 50 50)\" class=\"clock-mark clock-mark-hour\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(216 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(222 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(228 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(234 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(240 50 50)\" class=\"clock-mark clock-mark-hour\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(246 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(252 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(258 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(264 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(270 50 50)\" class=\"clock-mark clock-mark-quarter\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(276 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(282 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(288 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(294 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(300 50 50)\" class=\"clock-mark clock-mark-hour\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(306 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(312 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(318 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(324 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"12\" transform=\"rotate(330 50 50)\" class=\"clock-mark clock-mark-hour\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(336 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(342 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(348 50 50)\" class=\"clock-mark\"></line><line x1=\"50\" x2=\"50\" y1=\"5\" y2=\"8\" transform=\"rotate(354 50 50)\" class=\"clock-mark\"></line></svg><i class=\"clock-hand clock-hour\"></i><i class=\"clock-hand clock-minute\"></i><i class=\"clock-hand clock-second\"></i><i class=\"clock-pin\"></i></div>",
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
+      "case": "a card in the center of a tilted ring",
+      "fields": {
+        "center": "<article class=\"bg border round pad-sm grid cols-1 grid-top gap-xs text-center\"><strong>Our process</strong><a href=\"#orbit\">Read more</a></article>",
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "tilt": 30
+      }
     }
   ],
   "parallax": [

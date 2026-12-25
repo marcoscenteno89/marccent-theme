@@ -17,6 +17,8 @@
  * sync: the root carries data-sync and data-interval (ms) when the Orbit is a display of the clock (the React Orbit's sync).
  * Its pick is the clock's: item floor(local time / interval) mod the count, so a clock's hours (12 items), minutes and
  * seconds (60 positions) each land on their own boundary, never drift, and never pause. Its items can't be clicked.
+ * center: the stack may hold an .orbit-center: an image, or a div with any component, which its own setup runs. It takes
+ * the hub's place and no pick changes it.
  * content: an item may carry an .orbit-content (a card, or a nested Orbit): its own items and buttons are read by its own
  * Orbit, never by this one.
  * positions: with no items, the root carries data-positions (the count) and data-start-angle (where position 0 sits):

@@ -297,7 +297,7 @@ test('orbit: the wheel turns with the pick, and offset adds 90 degrees', async (
 
 test('orbit: hub false leaves out the title and text', async ({ page }) => {
   await page.goto('/#orbit');
-  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub)):not(:has(img.orbit-center))');
+  const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub)):not(:has(.orbit-center))');
   await expect(orbit).toHaveCount(1);
   await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
 });
@@ -364,4 +364,62 @@ test('orbit: a center image replaces the hub', async ({ page }) => {
   await expect(orbit.locator('img.orbit-center')).toBeVisible();
   await expect(orbit.locator('.orbit-hub')).toHaveCount(0);
   await expect(orbit.locator('[data-component="orbit-item"]')).toHaveCount(3);
+});
+
+// A component in the center (issue #192): a card or a clock, in the hub's place, as wide as the ring's inner space. It stays
+// when another item is picked, it works (its link takes the click), and the items around it still do.
+const centerCase = (page, name) => page.locator(`section[id="orbit"] article:has(h3:text-is("${name}"))`).locator('[data-component="orbit"]').first();
+
+test('orbit center: a card sits in the middle, stays on a pick, and it and the items take clicks', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = centerCase(page, 'a card in the center: fixed, whatever item is picked');
+  await orbit.scrollIntoViewIfNeeded();
+  const card = orbit.locator('.orbit-center > article');
+  await expect(card).toBeVisible();
+  await expect(orbit.locator('.orbit-hub')).toHaveCount(0);
+
+  // In the middle of the ring, and inside it: narrower than the ring, clear of every item's button.
+  const a = await card.boundingBox();
+  const ring = await orbit.locator('.orbit-ring').boundingBox();
+  expect(Math.abs((a.x + a.width / 2) - (ring.x + ring.width / 2))).toBeLessThan(2);
+  expect(Math.abs((a.y + a.height / 2) - (ring.y + ring.height / 2))).toBeLessThan(2);
+  expect(a.width).toBeLessThan(ring.width);
+  for (const button of await orbit.locator('[data-component="orbit-item"] button').all()) {
+    const b = await button.boundingBox();
+    const apart = b.x >= a.x + a.width || b.x + b.width <= a.x || b.y >= a.y + a.height || b.y + b.height <= a.y;
+    expect(apart, 'an item over the card').toBe(true);
+  }
+
+  const before = await card.innerHTML();
+  const second = orbit.locator('[data-component="orbit-item"] button').nth(1);
+  await second.click();
+  await expect(second).toHaveAttribute('aria-pressed', 'true');
+  expect(await card.innerHTML()).toBe(before);
+  // trial: the click would land on the link, not on the list that lies over the center.
+  await card.getByRole('link', { name: 'Read more' }).click({ trial: true });
+  await orbit.screenshot({ path: `test-results/shots/orbit-center-card-${page.viewportSize().width}.png` });
+});
+
+test('orbit center: a clock runs in the middle', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = centerCase(page, 'a clock in the center');
+  await orbit.scrollIntoViewIfNeeded();
+  const clock = orbit.locator('.orbit-center > [data-component="clock"]');
+  await expect(clock).toBeVisible();
+  await expect(clock).toHaveAttribute('data-ticking', /.*/);
+  await orbit.screenshot({ path: `test-results/shots/orbit-center-clock-${page.viewportSize().width}.png` });
+});
+
+test('orbit center: a card on a tilted ring stays upright', async ({ page }) => {
+  await page.goto('/#orbit');
+  const orbit = centerCase(page, 'a card in the center of a tilted ring');
+  await orbit.scrollIntoViewIfNeeded();
+  // Upright and not squashed: its box on the page is its own size.
+  const [ shown, own ] = await orbit.locator('.orbit-center').evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    return [ [ box.width, box.height ], [ el.offsetWidth, el.offsetHeight ] ];
+  });
+  expect(Math.abs(shown[0] - own[0])).toBeLessThan(1.5);
+  expect(Math.abs(shown[1] - own[1])).toBeLessThan(1.5);
+  await orbit.screenshot({ path: `test-results/shots/orbit-center-tilt-${page.viewportSize().width}.png` });
 });
