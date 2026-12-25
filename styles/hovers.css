@@ -7,6 +7,16 @@
  * Moving parts stay still for visitors who ask for reduced motion.
  * Each hover state repeats its class (.hover-x.hover-x:is(:hover, …)): one more class of specificity, so an effect
  * you put on an element beats the hover of its color class (.btn.primary:hover) and of a design theme.
+ *
+ * GROUPS: each class works alone; the groups only organize the Card hover choices (markup/settings.json, choiceGroups).
+ *   Lift:    .hover-float .hover-grow .hover-magnet .hover-offset .hover-pop .hover-press .hover-rise .hover-tilt
+ *   Outline: .hover-corners .hover-dash .hover-double .hover-expand .hover-frame .hover-inset-ring .hover-rings
+ *            .hover-trace .hover-underline .hover-x (no rule yet: a choice that does nothing)
+ *   Fill:    .hover-fill .hover-slide .hover-split .hover-spread .hover-stripes .hover-tabs .hover-wipe
+ *   Light:   .hover-bloom .hover-blur .hover-glow .hover-halo .hover-holographic .hover-muted .hover-opaque
+ *            .hover-shine .hover-spotlight
+ *   Shape:   .hover-flip-x .hover-goo .hover-morph .hover-pill .hover-spin
+ *   Not in a group: .hover-none (no hover), and the defaults below (.hover-holographic is the default for cards and buttons).
  */
 
 /* DEFAULT COLORS: every effect draws from --hover-from to --hover-to, the theme's primary and secondary unless the
