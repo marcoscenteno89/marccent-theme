@@ -54,22 +54,24 @@ const menuLink = (item, iconOnly, className) => {
 };
 
 // A dropdown (a <details>); sub: it sits in another dropdown's panel. Its children render the same way.
-const menuDropdown = (item, { sub = false, className, panelClassName, linkClassName }) => {
+// name: the group of a menu's top-level dropdowns (the browser opens one at a time and closes the others); a submenu has none.
+const menuDropdown = (item, { sub = false, name, className, panelClassName, linkClassName }) => {
   const classes = cx('menu-dropdown position-relative', sub && 'menu-sub', item.columns > 1 && 'menu-mega', className, item.className);
   const iconHtml = item.icon ? `<i class="${esc(item.icon)}" aria-hidden="true"></i>` : '';
   const style = item.columns > 1 ? ` style="--cols:${item.columns}"` : '';
   const children = item.children.map((child) => child.children
     ? menuDropdown(child, { sub: true, className, panelClassName, linkClassName })
     : menuLink(child, false, linkClassName)).join('');
-  return `<details data-component="menu-dropdown" class="${esc(classes)}">`
+  return `<details data-component="menu-dropdown" class="${esc(classes)}"${attr('name', name)}>`
     + `<summary class="${esc(cx('menu-link inline-row caret', linkClassName))}">${iconHtml}<span class="text-truncate">${esc(item.name)}</span></summary>`
     + `<div class="${esc(cx('menu-panel bg border round shadow pad grid cols-1 gap-sm', panelClassName))}"${style}>${children}</div></details>`;
 };
 
-// The <nav> of a menu. fixed (the default) gets one column per item (--cols); any other layout sets its own.
+// The <nav> of a menu. fixed (the default) gets one column per item (--cols); any other layout sets its own. Its
+// top-level dropdowns share one name (menu-«menu»: React's useId, written id-1, so each menu on a page gets its own).
 const menuNav = ({ items, label, iconOnly = false, className, layout = 'fixed', gap = 'gap-sm' }) => {
   const style = /\bfixed\b/.test(layout) ? ` style="--cols:${items.length}"` : '';
-  const links = items.map((item) => item.children ? menuDropdown(item, { className: undefined })
+  const links = items.map((item) => item.children ? menuDropdown(item, { name: 'menu-«menu»', className: undefined })
     : menuLink(item, iconOnly, undefined)).join('');
   return `<nav data-component="menu" class="${esc(cx('menu grid', gap, layout, className))}"${style} aria-label="${esc(label)}">${links}</nav>`;
 };

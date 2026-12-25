@@ -16,8 +16,8 @@ const hoverDropdown = (target, root) => {
 
 /**
  * closeMenus: the Menu's dropdowns are <details>, which the browser opens and closes on their own; this closes the
- * ones inside el the way a site menu should. A click outside an open one: that one (so opening another dropdown, or
- * a sibling submenu, closes the first; its own submenus count as inside). Escape: all of them, then onEscape (e.g.
+ * ones inside el the way a site menu should. A click outside an open one: that one (its own submenus count as inside;
+ * opening another top-level dropdown closes the first by the shared name, not here). Escape: all of them, then onEscape (e.g.
  * to close a panel the site opened as well). Returns a function that stops.
  *
  * click, not pointerdown: on a phone an open dropdown pushes the menu down, and closing it on press would move the
@@ -33,11 +33,16 @@ const hoverDropdown = (target, root) => {
  */
 const closeMenus = (el, { onEscape } = {}) => {
   const root = typeof el === 'function' ? el : () => el;
+  // A click outside an open dropdown closes it. A click on another top-level dropdown of this menu doesn't: the
+  // dropdowns share a name (menu-«menu» in the markup), so the browser closes the open one when that one opens.
   const closeOutside = (event) => {
+    const clicked = event.target instanceof Element ? event.target.closest('details[name]') : null;
+    const onOtherTopLevel = !!clicked && !!root()?.contains(clicked);
     root()?.querySelectorAll('details[open]').forEach(d => {
-      if (!d.contains(event.target)) {
-        d.removeAttribute('open');
+      if (d.contains(event.target) || (onOtherTopLevel && d.hasAttribute('name'))) {
+        return;
       }
+      d.removeAttribute('open');
     });
   };
   const closeOnEscape = (event) => {
