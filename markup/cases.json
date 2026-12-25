@@ -297,6 +297,71 @@
         "classes": "",
         "content": "<p>Admit one</p>"
       }
+    },
+    {
+      "case": "hover group Lift: hover-grow",
+      "fields": {
+        "surface": "bg border",
+        "round": true,
+        "padding": "pad",
+        "gap": "gap-sm",
+        "hover": "hover-grow",
+        "center": false,
+        "classes": "",
+        "content": "<p>Lift</p>"
+      }
+    },
+    {
+      "case": "hover group Outline: hover-rings",
+      "fields": {
+        "surface": "bg border",
+        "round": true,
+        "padding": "pad",
+        "gap": "gap-sm",
+        "hover": "hover-rings",
+        "center": false,
+        "classes": "",
+        "content": "<p>Outline</p>"
+      }
+    },
+    {
+      "case": "hover group Fill: hover-fill",
+      "fields": {
+        "surface": "bg border",
+        "round": true,
+        "padding": "pad",
+        "gap": "gap-sm",
+        "hover": "hover-fill",
+        "center": false,
+        "classes": "",
+        "content": "<p>Fill</p>"
+      }
+    },
+    {
+      "case": "hover group Light: hover-glow",
+      "fields": {
+        "surface": "bg border",
+        "round": true,
+        "padding": "pad",
+        "gap": "gap-sm",
+        "hover": "hover-glow",
+        "center": false,
+        "classes": "",
+        "content": "<p>Light</p>"
+      }
+    },
+    {
+      "case": "hover group Shape: hover-spin",
+      "fields": {
+        "surface": "bg border",
+        "round": true,
+        "padding": "pad",
+        "gap": "gap-sm",
+        "hover": "hover-spin",
+        "center": false,
+        "classes": "",
+        "content": "<p>Shape</p>"
+      }
     }
   ],
   "menu": [
