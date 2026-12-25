@@ -81,6 +81,17 @@ HTML the components render for each, which a host's own tests compare its markup
 
 `npm run build` writes `dist/` from the source (`scripts/build.mjs`).
 
+### Icons
+
+The theme ships only the Font Awesome icons it uses (`styles/fontawesome.icons.json`: 65 of 2,492 in 6.7.2, checked 2026-12-24): `dist/marccent.css` and `styles/fontawesome.css` hold their rules, and the icon settings' help text names them too. `npm run icons` regenerates the list, the stylesheet and that text; `npm test` fails if they're out of date.
+
+An icon outside the list (a site author typing `fire` into Stars) renders blank unless the page also loads the full set, all 2,492 icons with the same fonts:
+
+- a page: `dist/fontawesome-full.css`, linked after `dist/marccent.css`;
+- a bundler: `import '@fortawesome/fontawesome-free/css/all.css'` or `styles/fontawesome-full.css`, after the theme's CSS.
+
+A host that replaces `styles/fontawesome.css` with its own file keeps working; its file must hold every icon the site uses.
+
 ## Next.js
 
 Needs `react` and `react-dom` 18 or 19; nothing in the package imports Next, so the components also run in other React hosts (the WordPress blocks). On Next (14+) the package ships source (JSX and CSS imports), so let Next compile it:

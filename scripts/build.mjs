@@ -1,6 +1,7 @@
 /*
  * npm run build: dist/, the theme prebuilt for any page (no bundler needed), from the same source a bundler uses:
- *   dist/marccent.css        core.css + every component's stylesheet (styles/bundle.css), Font Awesome included
+ *   dist/marccent.css        core.css + every component's stylesheet (styles/bundle.css), Font Awesome's icons the theme uses
+ *   dist/fontawesome-full.css  every Font Awesome icon, for a page that uses one the theme does not (README: Icons)
  *   dist/designs/<id>.css    one design style each, its font with it; dist/designs.css: every one
  *   dist/marccent.js         the plain-JS engine (core/browser.js), an ES module that starts by itself; what only
  *                            some pages need (p5 and the canvas animations, CodeMirror) is split into dist/chunks/
@@ -25,6 +26,7 @@ await build({
   absWorkingDir: ROOT,
   entryPoints: {
     marccent: 'styles/bundle.css',
+    'fontawesome-full': 'styles/fontawesome-full.css',
     designs: 'styles/designs.css',
     ...Object.fromEntries(designs.map((id) => [ `designs/${id}`, `styles/designs/${id}.css` ])),
   },
@@ -97,6 +99,7 @@ if (missing.length) throw new Error(`fonts with no dist/fonts/<id>.css (or not i
 writeFileSync(join(DIST, 'manifest.json'), `${JSON.stringify({
   version,
   css: 'marccent.css',
+  fullIcons: 'fontawesome-full.css',
   js: 'marccent.js',
   designs: Object.fromEntries(designs.map((id) => [ id, `designs/${id}.css` ])),
   allDesigns: 'designs.css',
