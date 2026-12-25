@@ -212,18 +212,18 @@ const radialItem = (item, i) => {
   const href = attr('href', item.href);
   const type = item.href ? '' : ' type="button"';
   const delay = i * 40;
-  const style = `width:3rem;aspect-ratio:1;padding:0;color:inherit;cursor:pointer;transform:none;opacity:0;pointer-events:none;`
+  const style = `width:3rem;color:inherit;cursor:pointer;transform:none;opacity:0;`
     + `transition:transform var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1) ${delay}ms, opacity var(--duration) ${delay}ms, scale var(--hover-duration)`;
   return `<${tag} data-component="radial-menu-item"${href}${type}${attr('aria-label', item.label)}${attr('title', item.label)} tabindex="-1" aria-hidden="true"`
-    + ` class="circle border bg col-center" style="${style}">${icon(item.icon)}</${tag}>`;
+    + ` class="circle border bg col-center ratio-square pad-0 pe-none" style="${style}">${icon(item.icon)}</${tag}>`;
 };
 
 const radialMenu = (f) => {
   const label = f.label ?? 'Quick menu';
   const items = f.items.map(radialItem).join('');
-  return '<div id="id-1" data-component="radial-menu" class="stack" style="width:calc(5rem * 2 + 3rem);aspect-ratio:1;place-items:center">'
-    + `${items}<button data-component="button" data-name="toggle" type="button" class="circle bg-gradient col-center shadow" aria-expanded="false" aria-controls="id-1"`
-    + ` aria-label="${esc(label)}" style="width:calc(3rem * 1.25);aspect-ratio:1;padding:0;border:0;color:var(--light);cursor:pointer;rotate:0deg;`
+  return '<div id="id-1" data-component="radial-menu" class="stack center ratio-square" style="width:calc(5rem * 2 + 3rem)">'
+    + `${items}<button data-component="button" data-name="toggle" type="button" class="circle bg-gradient col-center shadow ratio-square pad-0" aria-expanded="false" aria-controls="id-1"`
+    + ` aria-label="${esc(label)}" style="width:calc(3rem * 1.25);border:0;color:var(--light);cursor:pointer;rotate:0deg;`
     + `transition:rotate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1)">${icon('plus', { className: 'fs-lg' })}</button></div>`;
 };
 
