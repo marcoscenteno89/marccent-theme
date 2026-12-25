@@ -223,3 +223,90 @@ for (const scheme of SCHEMES) {
     });
   });
 }
+// Parallax layers inside a real scene (issue #1421). The .scene box must not be a scroll container, or the view()
+// timeline of a .parallax layer follows the scene instead of the page and the layer never moves. Two layers at two
+// speeds (0.2 and 0.6) sit in two .scene-item children; while the page scrolls, each moves by its own --speed (the
+// faster one three times as far), and with reduced motion neither moves.
+test.describe('parallax layers inside a scene', () => {
+  const buildScene = () => {
+    const scene = document.createElement('div');
+    scene.id = 'scene-parallax';
+    scene.className = 'scene';
+    scene.innerHTML = '<div class="scene-item" style="--scene-left:0;--scene-top:0;--scene-width:100;--scene-height:100">'
+      + '<div class="parallax" style="--speed:.2;width:100%;height:100%;background:rgb(255 0 0 / .4)"></div></div>'
+      + '<div class="scene-item" style="--scene-left:0;--scene-top:0;--scene-width:100;--scene-height:100">'
+      + '<div class="parallax" style="--speed:.6;width:100%;height:100%;background:rgb(0 0 255 / .4)"></div></div>';
+    const spacer = document.createElement('div');
+    spacer.style.height = '100vh';
+    document.body.append(scene, spacer);
+  };
+  // The layer's top edge, measured from its scene. The scene moves with the page, so a viewport position would
+  // change with every scroll; the offset from the scene changes only when the layer's own translate changes.
+  const layerTop = (layer) => layer.evaluate((el) => el.getBoundingClientRect().top - el.closest('.scene').getBoundingClientRect().top);
+  const nextFrames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const scrollSceneTo = (page, where) => page.evaluate((where) => {
+    const scene = document.getElementById('scene-parallax');
+    const top = scene.getBoundingClientRect().top + window.scrollY;
+    const height = window.innerHeight;
+    window.scrollTo(0, where === 'below' ? top - height : where === 'middle' ? top - height / 2 : top);
+  }, where);
+
+  test('two layers move by their own --speed while the page scrolls', async ({ page }, testInfo) => {
+    const width = testInfo.project.name;
+    const errors = [];
+    page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
+    page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+    await page.goto('/#canvas');
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(buildScene);
+
+    const scene = page.locator('#scene-parallax');
+    const slow = scene.locator('.parallax').nth(0);
+    const fast = scene.locator('.parallax').nth(1);
+    const samples = [];
+    for (const where of [ 'below', 'middle', 'top' ]) {
+      await scrollSceneTo(page, where);
+      await page.evaluate(nextFrames);
+      samples.push({ where, slow: await layerTop(slow), fast: await layerTop(fast) });
+      await scene.screenshot({ path: join(SHOTS, `scene-parallax-${width}-${where}.png`) });
+    }
+    const slowMove = samples[0].slow - samples[2].slow;
+    const fastMove = samples[0].fast - samples[2].fast;
+    testInfo.annotations.push({ type: 'samples', description: JSON.stringify(samples) });
+    expect(Math.abs(slowMove), `slow layer did not move: ${slowMove}px`).toBeGreaterThan(1);
+    expect(Math.abs(fastMove), `fast layer did not move: ${fastMove}px`).toBeGreaterThan(1);
+    expect(fastMove / slowMove, `speed ratio ${fastMove / slowMove}, expected 3`).toBeGreaterThan(2.9);
+    expect(fastMove / slowMove).toBeLessThan(3.1);
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('neither layer moves', async ({ page }, testInfo) => {
+      const width = testInfo.project.name;
+      const errors = [];
+      page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
+      page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+      await page.goto('/#canvas');
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(buildScene);
+
+      const scene = page.locator('#scene-parallax');
+      const layers = scene.locator('.parallax');
+      const samples = [];
+      for (const where of [ 'below', 'top' ]) {
+        await scrollSceneTo(page, where);
+        await page.evaluate(nextFrames);
+        samples.push([ await layerTop(layers.nth(0)), await layerTop(layers.nth(1)) ]);
+      }
+      expect(samples[0][0] - samples[1][0], 'slow layer moved with reduced motion').toBeCloseTo(0, 0);
+      expect(samples[0][1] - samples[1][1], 'fast layer moved with reduced motion').toBeCloseTo(0, 0);
+      for (let i = 0; i < 2; i += 1) {
+        expect(await layers.nth(i).evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+      }
+      await scene.screenshot({ path: join(SHOTS, `scene-parallax-${width}-reduced-motion.png`) });
+      expect(errors, errors.join('\n')).toEqual([]);
+    });
+  });
+});

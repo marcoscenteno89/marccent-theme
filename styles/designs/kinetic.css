@@ -19,5 +19,11 @@
     .btn .btn-icon { transition: transform .25s; }
     .btn:hover .btn-icon { transform: translateX(3px); }
   }
+  
+  @media (prefers-reduced-motion: reduce) {
+    :where(:scope)[data-theme] .bg, [data-theme] .bg { animation: none; }
+    main a:not(.btn) { transition: none; }
+    .btn .btn-icon { transition: none; }
+  }
 }
 @keyframes kinetic-rise { from { opacity: 0; transform: translateY(2rem) scale(.98); } }
