@@ -32,6 +32,41 @@ const dedent = (text) => {
   return lines.map(l => l.slice(indent)).join('\n');
 };
 
+// The highlighting: the theme's colors for the code, its comments muted and italic; readable in light and dark mode.
+const highlightStyle = (HighlightStyle, t) => HighlightStyle.define([
+  { tag: [ t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.tagName, t.typeName, t.className ], color: tone('primary') },
+  { tag: [ t.string, t.special(t.string), t.regexp ], color: tone('secondary') },
+  { tag: [ t.number, t.bool, t.null, t.atom, t.unit, t.color ], color: tone('info') },
+  { tag: [ t.attributeName, t.propertyName ], color: tone('success') },
+  { tag: t.comment, color: 'var(--muted-color)', fontStyle: 'italic' },
+]);
+
+// The look: no background of its own, the text's size and color, the monospace font. An editable one keeps
+// minimumLines high while it's nearly empty; its current line, selection and matching bracket follow the text's color.
+const lookTheme = (EditorView, onChange, minimumLines) => EditorView.theme({
+  '&': { backgroundColor: 'transparent', color: 'inherit', fontSize: 'var(--small-size, 13px)' },
+  '&.cm-focused': { outline: 'none' },
+  '.cm-scroller': { fontFamily: MONO, lineHeight: 'var(--line-height, 1.5)' },
+  '.cm-content': { padding: 'var(--space-sm, .5rem) 0', ...(onChange && { minHeight: `calc(${minimumLines}lh + var(--space-sm, .5rem) * 2)`, caretColor: 'currentColor' }) },
+  '.cm-line': { padding: '0 var(--space-sm, .5rem)' },
+  '.cm-gutters': { backgroundColor: 'transparent', color: 'var(--muted-color, #757575)', border: 'none' },
+  // Editing: the current line, the selection and a matching bracket in the text's own color, light or dark.
+  '.cm-activeLine': { backgroundColor: 'color-mix(in srgb, currentColor 5%, transparent)' },
+  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: `color-mix(in srgb, ${tone('primary')} 25%, transparent) !important` },
+  '&.cm-focused .cm-matchingBracket': { backgroundColor: 'color-mix(in srgb, currentColor 15%, transparent)', outline: 'none' },
+});
+
+// The editing keys and features (an editable one only), from the modules loaded with it: [ commands, autocomplete ].
+// An editor the way a code field usually is (Elementor's Custom HTML): Enter keeps the line's indentation and
+// indents inside a tag or a brace, a closing one dedents, Tab / Shift+Tab indent the lines (Esc, then Tab,
+// leaves the editor), brackets and quotes close as they open (HTML's tags too: lang-html's autoCloseTags).
+// Shift+Alt+F lays the code out with format().
+const editingExtensions = ([ c, a ], { EditorState, indentUnit, drawSelection, highlightActiveLine, indentOnInput, bracketMatching, keymap }, format) => [
+  indentUnit.of('  '), EditorState.tabSize.of(2),
+  c.history(), drawSelection(), highlightActiveLine(), indentOnInput(), bracketMatching(), a.closeBrackets(),
+  keymap.of([ { key: 'Shift-Alt-f', run: format }, ...a.closeBracketsKeymap, ...c.defaultKeymap, ...c.historyKeymap, c.indentWithTab ]),
+];
+
 /**
  * CodeView: a CodeMirror editor in parent. mount() loads CodeMirror and the language, then draws; destroy() removes
  * it (also when called before mount() finishes). Read-only, unless options.onChange: then it's editable, calls
@@ -62,26 +97,7 @@ class CodeView {
     ]);
     this.beautify = beautify;
     if (this.destroyed) return;
-    const highlight = HighlightStyle.define([
-      { tag: [ t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.tagName, t.typeName, t.className ], color: tone('primary') },
-      { tag: [ t.string, t.special(t.string), t.regexp ], color: tone('secondary') },
-      { tag: [ t.number, t.bool, t.null, t.atom, t.unit, t.color ], color: tone('info') },
-      { tag: [ t.attributeName, t.propertyName ], color: tone('success') },
-      { tag: t.comment, color: 'var(--muted-color)', fontStyle: 'italic' },
-    ]);
     const { onChange, label, minimumLines = 4 } = this.options;
-    const look = EditorView.theme({
-      '&': { backgroundColor: 'transparent', color: 'inherit', fontSize: 'var(--small-size, 13px)' },
-      '&.cm-focused': { outline: 'none' },
-      '.cm-scroller': { fontFamily: MONO, lineHeight: 'var(--line-height, 1.5)' },
-      '.cm-content': { padding: 'var(--space-sm, .5rem) 0', ...(onChange && { minHeight: `calc(${minimumLines}lh + var(--space-sm, .5rem) * 2)`, caretColor: 'currentColor' }) },
-      '.cm-line': { padding: '0 var(--space-sm, .5rem)' },
-      '.cm-gutters': { backgroundColor: 'transparent', color: 'var(--muted-color, #757575)', border: 'none' },
-      // Editing: the current line, the selection and a matching bracket in the text's own color, light or dark.
-      '.cm-activeLine': { backgroundColor: 'color-mix(in srgb, currentColor 5%, transparent)' },
-      '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: `color-mix(in srgb, ${tone('primary')} 25%, transparent) !important` },
-      '&.cm-focused .cm-matchingBracket': { backgroundColor: 'color-mix(in srgb, currentColor 15%, transparent)', outline: 'none' },
-    });
     this.view = new EditorView({
       parent: this.parent,
       state: EditorState.create({
@@ -92,17 +108,10 @@ class CodeView {
           EditorView.editable.of(!!onChange),
           EditorView.contentAttributes.of({ 'aria-label': label || `Code (${this.language})` }),
           onChange && EditorView.lineWrapping,
-          // An editor the way a code field usually is (Elementor's Custom HTML): Enter keeps the line's indentation and
-          // indents inside a tag or a brace, a closing one dedents, Tab / Shift+Tab indent the lines (Esc, then Tab,
-          // leaves the editor), brackets and quotes close as they open (HTML's tags too: lang-html's autoCloseTags).
-          ...(editing ? (([ c, a ]) => [
-            indentUnit.of('  '), EditorState.tabSize.of(2),
-            c.history(), drawSelection(), highlightActiveLine(), indentOnInput(), bracketMatching(), a.closeBrackets(),
-            keymap.of([ { key: 'Shift-Alt-f', run: () => this.format() }, ...a.closeBracketsKeymap, ...c.defaultKeymap, ...c.historyKeymap, c.indentWithTab ]),
-          ])(editing) : []),
+          ...(editing ? editingExtensions(editing, { EditorState, indentUnit, drawSelection, highlightActiveLine, indentOnInput, bracketMatching, keymap }, () => this.format()) : []),
           onChange && EditorView.updateListener.of((u) => u.docChanged && onChange(u.state.doc.toString())),
-          syntaxHighlighting(highlight),
-          look,
+          syntaxHighlighting(highlightStyle(HighlightStyle, t)),
+          lookTheme(EditorView, onChange, minimumLines),
           language,
         ].filter(Boolean),
       }),

@@ -40,11 +40,11 @@ Totals: 121 files, about 1.0 MB of text. Git history: 97 commits touched `docs/`
 | PRODUCT-LINE.md | 48 KB | Rules. Cited by 79 files in the repo. |
 | AGENTS.md | 27 KB | Rules for every instance. Cited by the 7 `CLAUDE.md` files and `hub.md`. |
 | PATTERN-LIBRARY.md | 20 KB | Summary plus options and a recommendation. Overlaps PATTERNS.md (to verify). |
-| VANILLA-MIGRATION.md | 17 KB | The vanilla order and the behavior tag. Active until tasks 021 and 022 merge. |
+| VANILLA-MIGRATION.md (removed 2026-12-24) | 17 KB | The vanilla order and the behavior tag. Active until tasks 021 and 022 merge. |
 | PATTERNS.md | 17 KB | The patterns. Cited by test comments. |
 | TESTING.md | 15 KB | The test rules. Cited by 89 files in the repo. |
 | TICKETS.md | 12 KB | Old ticket IDs to GitHub issues. |
-| PRIORITY.md | 12 KB | Order of work. Has a YAML block the **queue app reads** (see 4.5). |
+| PRIORITY.md | 12 KB | Was the order of work. The queue app no longer reads it (see 4.5). |
 | SITE-BUILD.md | 10 KB | Site build. |
 | SITES.md | 2 KB | Every site and its stage. |
 
@@ -112,13 +112,13 @@ docs/
   site-template/            stays (3 files)
   archive/                  NEW: dated snapshots and superseded docs (see 2.3)
   one-1-0/                  NEW (optional, see 2.3): GOALS.md, PRIORITY.md, PARALLEL.md, proposals/1.0-exit-criteria.md
-  vanilla/                  NEW (later, after 021 and 022 merge): VANILLA-MIGRATION.md, VANILLA-HANDOUTS.md
+  vanilla/                  NEW (later, after 021 and 022 merge): VANILLA-MIGRATION.md (removed 2026-12-24), VANILLA-HANDOUTS.md
   reference/               NEW (optional): PATTERN-LIBRARY.md, KITS.md, SITE-BUILD.md, SITES.md
 ```
 
 Notes on the new folders:
 - `archive/` is the only folder that receives files without a rule. It holds dated snapshots and superseded docs, with their git history.
-- `one-1-0/` gathers the 1.0 planning files. **Blocked** until section 4.5 (PRIORITY.md) is checked.
+- `one-1-0/` gathers the 1.0 planning files. No longer blocked by the queue: see 4.5.
 - `vanilla/` is for after the migration. Its files are still live until 021 and 022 merge.
 - `reference/` gathers the long reference docs. Make it only if Marcos wants it. It is the least important move.
 - `patterns/` (one file, `orbit-clock.md`) and `proposals/` (one file) are merged into `archive/` or `one-1-0/`, or left alone. Marcos chooses in section 5.
@@ -143,16 +143,16 @@ Status key: **move now** (no reader found), **after gate** (see the gate in the 
 
 | Old path | New path | Gate |
 |---|---|---|
-| docs/todo/overnight-chrome-queue.md | docs/archive/2026-12-overnight/overnight-chrome-queue.md | Marcos OK (stale by date) |
+| docs/todo/overnight-chrome-queue.md | docs/archive/2026-12-overnight/overnight-chrome-queue.md (removed 2026-12-24) | Marcos OK (stale by date) |
 | docs/todo/overnight-for-marcos.md | docs/archive/2026-12-overnight/overnight-for-marcos.md | Marcos OK. Check that its items are answered first. |
 | docs/todo/review-for-marcos.md | docs/archive/2026-12-overnight/review-for-marcos.md | Marcos OK. Check the open questions first. |
-| docs/GOALS.md | docs/one-1-0/GOALS.md | After 4.5 check (PRIORITY) and the 1.0 gate |
-| docs/PRIORITY.md | docs/one-1-0/PRIORITY.md | **Blocked** until the queue app's path is confirmed (4.5) |
+| docs/GOALS.md | docs/one-1-0/GOALS.md | After the 1.0 gate |
+| docs/PRIORITY.md | docs/one-1-0/PRIORITY.md | Free to move: no queue reads it (4.5) |
 | docs/PARALLEL.md | docs/one-1-0/PARALLEL.md | After the queue app check. Other sessions may read it. |
 | docs/proposals/1.0-exit-criteria.md | docs/one-1-0/1.0-exit-criteria.md | Marcos OK |
 | docs/patterns/orbit-clock.md | docs/archive/patterns/orbit-clock.md | Marcos OK after the check in 1.3 |
 | docs/VANILLA-HANDOUTS.md | docs/vanilla/VANILLA-HANDOUTS.md | After 021 and 022 merge |
-| docs/VANILLA-MIGRATION.md | docs/vanilla/VANILLA-MIGRATION.md | After 021 and 022 merge. Its path is linked from tasks 010 to 029. |
+| (VANILLA-MIGRATION.md, removed 2026-12-24) | (none) | Step dropped: the file is gone; the tag table is in docs/BEHAVIOR-TAG.md. |
 | docs/PATTERN-LIBRARY.md | docs/reference/PATTERN-LIBRARY.md | Marcos OK. Check overlap with PATTERNS.md first. |
 | docs/KITS.md | docs/reference/KITS.md | Marcos OK |
 | docs/SITE-BUILD.md | docs/reference/SITE-BUILD.md | Marcos OK. Check its links (7 inside docs). |
@@ -189,8 +189,8 @@ Stubs: none planned. Files moved under this plan are not linked from the six rep
 - Break if the target moves. Each moved file needs its links to other files updated in the same PR.
 - Avoid: after each move PR, run a link check. No link checker exists in `package.json`. Add one as a Code task (`npm run docs-links`), or check by hand with `grep -rhoE '\]\([^)]*\.md[^)]*\)' docs` before merging.
 
-### 4.5 Readers outside this repo (**unconfirmed**)
-- `docs/PRIORITY.md`: says "The queue app reads the YAML block in section 2". The queue app is on Marcos's PC (per memory: `~/app/tools/loop/run-queue.sh`). Its reader path is **unconfirmed**. Before moving PRIORITY.md, check the queue app for its path and update it.
+### 4.5 Readers outside this repo
+- `docs/PRIORITY.md`: the agent queue no longer reads it (agent-queue PRs #44 and #47, 2026-12-23: only issue priority and "Blocked by" order queue work). Nothing outside this repo reads it.
 - `tasks/<repo>/` `Status:` lines: the queue runner picks open tasks from this folder (per memory, the runner reads task file Status). Moving task files out of `tasks/<repo>/` breaks it. Unconfirmed in code, because the runner is not in this repo.
 - Chrome's pasted command points to `docs/handoffs/chrome.md` (memory, 2026-12-02 and 2026-11-27: the raw URL `raw.githubusercontent.com/marcoscenteno89/marccent-theme/master/docs/handoffs/chrome.md`). Keep that path. Chrome reads `master`, so a moved file is gone for Chrome until the PR merges.
 - Agent worktrees on Marcos's PC (`~/app/wt/...`) hold old branches. A moved file in master causes a conflict when they rebase. Those are one per PR, so a move merged in a quiet window causes the fewest conflicts.
@@ -230,13 +230,13 @@ Each step is one PR in marccent-theme, one goal per PR (AGENTS.md rule 10). Each
 
 **Step 3. Archive move (no reader found).** One PR: `git mv` the three dated overnight files to `docs/archive/2026-12-overnight/`, and the void Chrome task to `docs/archive/tasks/chrome/`. Check that no file links to them (`grep -rn 'overnight-' docs`). Expected result: 0 links from other files. Add a line in `docs/README.md` that archive/ holds dated files.
 
-**Step 4. Check the queue app (before any PRIORITY move).** Marcos or Code checks the queue app's path for PRIORITY.md and `tasks/<repo>/`. Write the answer into this plan (section 4.5). No file moves in this step.
+**Step 4. Check the queue app.** Done for PRIORITY.md (section 4.5: the queue no longer reads it). `tasks/<repo>/` is still unconfirmed.
 
-**Step 5. one-1-0/ group (after step 4).** One PR: move `GOALS.md`, `PRIORITY.md`, `PARALLEL.md`, `proposals/1.0-exit-criteria.md` into `docs/one-1-0/`. Update the links to them inside `docs/` (grep `GOALS.md`, `PRIORITY.md`, `PARALLEL.md`, `1.0-exit-criteria.md`). The known links: `docs/README.md` (PRIORITY), `docs/AGENTS.md`, `docs/PARALLEL.md`, `docs/tasks/marccent-theme/020`, `016`, `026`, `024`, `025`, `048`, `docs/todo/overnight-for-marcos.md`. Each of these is a task or doc that Hub updates in the same PR. Stop if the queue app reads PRIORITY from a fixed path.
+**Step 5. one-1-0/ group (after step 4).** One PR: move `GOALS.md`, `PRIORITY.md`, `PARALLEL.md`, `proposals/1.0-exit-criteria.md` into `docs/one-1-0/`. Update the links to them inside `docs/` (grep `GOALS.md`, `PRIORITY.md`, `PARALLEL.md`, `1.0-exit-criteria.md`). The known links: `docs/README.md` (PRIORITY), `docs/AGENTS.md`, `docs/PARALLEL.md`, `docs/tasks/marccent-theme/020`, `016`, `026`, `024`, `025`, `048`, `docs/todo/overnight-for-marcos.md`. Each of these is a task or doc that Hub updates in the same PR.
 
 **Step 6. Reference group (only if Marcos wants it).** One PR: move `PATTERN-LIBRARY.md`, `KITS.md`, `SITE-BUILD.md`, `SITES.md` into `docs/reference/`. Update links: `SITE-BUILD.md` has 7 links into `docs/`, `SITES.md` has 5, `roles/*.md` cite `../SITE-BUILD.md` and `../SITES.md`. Update `docs/README.md`.
 
-**Step 7. Vanilla group (after tasks 021 and 022 merge).** One PR: move `VANILLA-MIGRATION.md` and `VANILLA-HANDOUTS.md` into `docs/vanilla/`. Update the links in tasks 010 to 029 (open tasks only), `docs/README.md`, and `docs/tasks/README.md`.
+**Step 7. Vanilla group (after tasks 021 and 022 merge).** One PR: move `VANILLA-HANDOUTS.md` into `docs/vanilla/` (VANILLA-MIGRATION.md was removed 2026-12-24). Update the links in tasks 010 to 029 (open tasks only), `docs/README.md`, and `docs/tasks/README.md`.
 
 **Step 8. Clean-up of the project files (outside the repo).** Marcos deletes the stale copies in the claude.ai project files after step 3, if he agrees. Hub does not delete them.
 
@@ -250,7 +250,7 @@ Each step is one PR in marccent-theme, one goal per PR (AGENTS.md rule 10). Each
 2. **Archive or delete:** Archive the dated overnight files and the void Chrome task (recommended), or delete them? Recommendation: archive, because git keeps them and nothing is lost. Give to: Marcos.
 3. **Project-file copies:** Delete the stale copies in the claude.ai project files (`handoff/docs-draft/...` and `handoff/*.md`), after step 3? Recommendation: yes, because the repo is the source. Give to: Marcos.
 4. **Stable names:** Keep `WORKING.md`, `PRODUCT-LINE.md`, `TESTING.md`, `PATTERNS.md`, `AGENTS.md`, `projects.json` at the root, even though this makes the root longer? Recommendation: yes. Moving them costs 7 repo PRs and 70 to 90 code comments. Give to: Marcos.
-5. **Queue app path:** Where does the queue app read `PRIORITY.md` and `tasks/<repo>/`? Recommendation: Marcos or Code checks on his PC and writes the path here before step 5. Give to: Marcos (check on PC), then Code.
+5. **Queue app path:** answered for `PRIORITY.md`: the queue no longer reads it (section 4.5). `tasks/<repo>/` is still open.
 6. **The `npm run todos` text:** Replace it with the real command, or add a `todos` script? Recommendation: fix the text, because the rule names a check that does not exist. Give to: Marcos (rule change, needs his OK). The text is in WORKING.md's readers (projects' CLAUDE.md).
 7. **Overlap:** Is `PATTERN-LIBRARY.md` a decision record to keep, or a copy of `PATTERNS.md` to archive? Recommendation: Hub checks in a follow-up, then Marcos decides. Give to: Marcos.
 
@@ -258,7 +258,7 @@ Each step is one PR in marccent-theme, one goal per PR (AGENTS.md rule 10). Each
 
 ## 8. What was not confirmed
 
-- The queue app's reading of `PRIORITY.md` and `tasks/` (4.5). Not in this repo.
+- The queue app's reading of `tasks/` (4.5). Not in this repo.
 - The exact list of done task files (1.3). Counted from `Status:` lines, not checked one by one.
 - That `PATTERN-LIBRARY.md` duplicates `PATTERNS.md` (1.3). Not read in full.
 - The content of the project-file copies (`handoff/…`). Not in this repo. The size difference (9.2 KB vs 27 KB) is from the project file list.

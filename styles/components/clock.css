@@ -48,6 +48,7 @@
    filter needs them about 1.5rem or more to read. */
 .clock-flip > * { --countdown-size: min(var(--clock-flip-size, 3rem), 10.5cqi); }
 .clock-flip-pair { display: flex; gap: calc(var(--countdown-size) / 6); }
+.clock-flip-digit { filter: var(--clock-digit-filter); } /* the goo filter of this digit's own svg (data.mjs, blurDigit) */
 .clock-flip-colon { display: grid; gap: calc(var(--countdown-size) / 5); }
 .clock-flip-colon > i {
   width: calc(var(--countdown-size) / 7);

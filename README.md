@@ -40,7 +40,7 @@ From 1.0 the versions are [semantic](https://semver.org/). The public part, what
   `markup/reference.json` is it written down, so a change there shows in the diff of a release.
 - **The CSS**: the class names (layout, utility classes, hovers, components) and the custom properties (tokens) documented
   here and in `styles/tokens/`, and the design style ids.
-- **The React props** of the components, and the JS of `core` (`marccent-theme`) and `react` (`marccent-theme/react`).
+- **The React props** of the components, and the JS of `core` (`marccent-theme`).
 - **The paths** in `package.json`'s `exports`: `components/*`, `styles/*`, `dist/*`, `markup/*`, `core/enhance`,
   `core/components` and the `lib/` modules listed there. Anything else (`scripts/`, the rest of `lib/`) is internal and
   can change in any release.
@@ -92,42 +92,14 @@ module.exports = { transpilePackages: ['marccent-theme'] };
 
 ## Set up
 
-Import the styles once and wrap the app in `ThemeProvider` with the page path. Its starter colors come from `lib/theme.defaults.json` (with `window.marccentDefaults` on top when a page sets it: `lib/defaults.js`).
+Import the styles once, then start the plain-JS engine with `startTheme()` from `core/index.js`. Its starter colors come from `lib/theme.defaults.json` (with `window.marccentDefaults` on top when a page sets it: `lib/defaults.js`).
 
-```jsx
-// app/theme-provider.js
-'use client';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { ThemeProvider } from 'marccent-theme/lib/context';
-
-export const SiteThemeProvider = ({ children }) => <ThemeProvider path={usePathname()} link={Link}>{children}</ThemeProvider>;
-```
-
-```jsx
-// app/layout.js
+```js
 import 'marccent-theme/styles/index.css';
-import { Body, SiteTheme, ScopeThemes } from 'marccent-theme/components/theme/core';
-import { Toast } from 'marccent-theme/components/ui/toast';
-import { SiteThemeProvider } from './theme-provider';
+import { startTheme } from 'marccent-theme/core';
 
-export default function RootLayout({ children }) {
-  return (
-    <html id="site" lang="en" data-design="modern" suppressHydrationWarning>
-      <SiteThemeProvider>
-        <Body className="grid cols-1">
-          {children}
-          <Toast />
-          <SiteTheme />
-          <ScopeThemes />
-        </Body>
-      </SiteThemeProvider>
-    </html>
-  );
-}
+const theme = await startTheme();
 ```
-
-`ThemeProvider` takes an optional `notify(msg, tone)` for the theme's messages; by default they go to its toasts. `link` is the router's link component: the links Button, Menu and the Dock render use it (`lib/link.js`); without it they are plain `<a>`s, and every link is a page load.
 
 To put your own styles between the theme's (overrides after the defaults, custom styles after the layout), import the files listed in `styles/core.css` one by one instead, in the same order, then `styles/designs.css`.
 
@@ -268,8 +240,8 @@ gives its own element, so `.justify-self-end` moves a button and `.pad-xs` pads 
   `.w-max`, `.h-screen`, `.grow` (the rest of a row), `.object-cover`, `.text-nowrap`, `.text-break`, `.font-mono`,
   `.fs-xs`, `.fs-50` / `.fs-75` (half or three quarters of the text around it), `.pad-control` / `.pad-y-control`.
 - **Layout**: `.layout-icon` (icon | text | anything after), `.rows-body` (a header, a body that fills, a footer),
-  `.cols-end`, `.cols-between`, `.content-center`, `.joined` (children in one box: a label and its input, a button
-  group), `.notch-top` / `.notch-bottom` (a ticket's tear), `.z-1`, `.z-dropdown`, `.z-sticky`, `.z-popup`, `.z-toast`,
+  `.grid-left`, `.grid-right`, `.grid-top`, `.grid-bottom`, `.grid-center` (where a grid's tracks sit in its box),
+  `.cols-between`, `.joined` (children in one box: a label and its input, a button group), `.notch-top` / `.notch-bottom` (a ticket's tear), `.z-1`, `.z-dropdown`, `.z-sticky`, `.z-popup`, `.z-toast`,
   `.pe-none` / `.pe-auto`.
 - **Look**: `.chip` (a small label: a tag, a badge), `.avatar` (a picture or initials in a circle the size of an
   icon; scale it with font-size), `.bg-muted`, `.bg-primary-tint`, `.bg-inverse` (the page's

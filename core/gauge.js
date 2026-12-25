@@ -1,8 +1,9 @@
 import { fraction } from './ring';
 import { watchInView } from './in-view';
+import { reducedMotion } from './motion';
 
 /*
- * Gauge (the markup engine's twin of components/ui/gauge.js): the root's --gauge-value is its value as a fraction of
+ * Gauge (the markup engine's twin of the React Gauge, removed by #1213): the root's --gauge-value is its value as a fraction of
  * its minimum to maximum range, clamped to 0..1 and rounded to 4 decimals, as the React Gauge sets it. The value,
  * minimum and maximum come from the markup's own aria-valuenow, aria-valuemin and aria-valuemax, so the markup stays as
  * the server wrote it. When JS changes aria-valuenow, --gauge-value follows it (the needle eases there, animations.css).
@@ -27,7 +28,7 @@ export const setupGauge = (el) => {
 
   const needle = el.querySelector('.motion-needle-sweep');
   let stopWatchingView = null;
-  if (needle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (needle && !reducedMotion()) {
     needle.dataset.needle = 'waiting';
     stopWatchingView = watchInView(el, (inView) => {
       if (!inView) return;

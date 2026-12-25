@@ -5,7 +5,7 @@ Issue: #1150 (labels `code`, `project: marccent-theme`). The PR says `Closes #11
 Blocked by: none
 Needs Marcos: confirm the tag list before coding. Marcos said on 2026-12-18 that Parallax stays and its functionality is kept. The list he needs to confirm: `div` (default), `section`, `figure`. Until he confirms the list, the queue skips this task.
 Branch base: master
-Freeze: freeze-safe. It restores the old React Parallax `as` prop (parity with `git show 61b5ef0:components/visuals/effects.js`). Adding a new tag value beyond the old React prop would be a new option: do not add one.
+Scope: It restores the old React Parallax `as` prop (parity with `git show 61b5ef0:components/visuals/effects.js`). Adding a new tag value beyond the old React prop would be a new option: do not add one.
 MDN page checked: not needed (the tag is written by the markup renderer).
 Give to: Code in marccent-theme, after Marcos confirms the tag list
 

@@ -3,8 +3,10 @@
  * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, HexGrid, HexFlip and Timeline
  * (React, removed by task 149), and the Map (React, removed by task 162)) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
- * No imports: no React, no components.
+ * No React, no components. The Icon is shared with data.mjs (icon.mjs). No other imports.
  */
+
+import { icon } from './icon.mjs';
 
 // React's escaping for text and attribute values.
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
@@ -13,13 +15,7 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
 
-// An Icon (components/ui/icon.js), with an optional inline style.
-const icon = (name, { style, className } = {}) => {
-  const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
-  return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
-};
-
-// The Button a page gets (components/ui/button.js) for a plain text button, with the attributes given in order.
+// The Button a page gets (the React Button, removed by #1213) for a plain text button, with the attributes given in order.
 const button = (attrs, label) => `<button data-component="button"${attrs}>${label}</button>`;
 
 // HexFlip (React, removed by task 149): a hexagon that turns over on hover or focus, front to back.
@@ -65,10 +61,17 @@ const orbit = (f) => {
     attr('data-start-angle', !items.length && startAngle ? startAngle : undefined),
     attr('data-wheel-offset', f.wheel && f.offset ? f.offset : undefined),
   ].join('');
-  const style = tilt ? ` style="rotate:${tilt}deg;scale:1 ${ORBIT_SQUASH}"` : '';
-  const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);rotate:${startAngle}deg;transition:${turning}"></div>`;
+  // Style on the root: the tilt, then the radius (--orbit-radius) and the pointer's width (--wedge) when set.
+  const declarations = [
+    tilt ? `rotate:${tilt}deg` : undefined,
+    tilt ? `scale:1 ${ORBIT_SQUASH}` : undefined,
+    f.radius ? `--orbit-radius:${esc(f.radius)}` : undefined,
+    f.wedge ? `--wedge:${esc(f.wedge)}` : undefined,
+  ].filter(Boolean).join(';');
+  const style = declarations ? ` style="${declarations}"` : '';
+  const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);--orbit-turn:${startAngle}deg;transition:${turning}"></div>`;
   // Wheel: the image that turns to face the picked item (drawn pointing right at 0deg); a direct child of the stack.
-  const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel" style="rotate:0deg">` : '';
+  const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel">` : '';
   // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
   const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
   const hub = items.length && f.hub !== false
@@ -86,6 +89,7 @@ const orbit = (f) => {
 const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   const glyph = typeof item.icon === 'string' ? icon(item.icon.startsWith('fa-') ? item.icon.replace(/^fa-/, '') : item.icon, {}) : '';
   const classes = ['circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
+  // color:inherit stays inline on purpose (one-off, #1332): the unlayered [data-theme] .bg rule sets the button's color and beats a layered class.
   const style = ['color:inherit', picked ? 'border-color:var(--primary)' : undefined, unsquash ? `scale:1 ${unsquash}` : undefined]
     .filter(Boolean).join(';');
   const text = typeof item.text === 'string' ? attr('data-text', item.text) : '';
@@ -139,18 +143,18 @@ export const renderers = {
     const cards = f.items.map((anim, i) => {
       const picked = i === f.active;
       return `<div class="bg border round grid cols-1 gap-0 overflow-hidden hover-holographic ${picked ? 'shadow-lg' : 'shadow'}"${picked ? ' style="border-color:var(--primary)"' : ''}>`
-        + `<div data-component="animation" data-name="${esc(anim.key)}" data-frame-rate="20" class="border-bottom" style="height:160px"></div>`
+        + `<div data-component="animation" data-name="${esc(anim.key)}" data-frame-rate="20" class="border-bottom animation-picker-art"></div>`
         + '<div class="header pad"><div class="grid cols-1 gap-0">'
         + `<span class="fw-bold">${esc(anim.name)}</span><span class="fs-sm opacity-75 text-truncate">${esc(anim.about)}</span>`
         + `</div><button data-component="button" data-name="play" type="button" aria-pressed="${picked}" class="${picked ? 'gradient' : 'outline-primary'}">Play</button></div></div>`;
     }).join('');
     return `<div data-component="anim-player" data-active="${f.active}" class="grid cols-1 gap-sm">`
-      + '<article class="bg border round shadow overflow-hidden stack" style="aspect-ratio:16 / 9">'
+      + '<article class="bg border round shadow overflow-hidden stack ratio-16x9">'
       + `<div data-component="animation" data-name="${esc(cur.key)}" role="img" aria-label="${esc(cur.name)} animation" class="w-100 h-100"></div>`
       + '<div class="overlay overlay-sm"></div>'
       + '<div class="grid cols-1 gap-sm pad self-end" style="color:var(--light)">'
       + `<small class="text-uppercase fw-bold tracking-wide opacity-75">Now playing · ${f.active + 1} / ${f.items.length}</small>`
-      + `<h3 class="display-sm" style="margin:0">${esc(cur.name)}</h3><p style="margin:0">${esc(cur.about)}</p>`
+      + `<h3 class="display-sm">${esc(cur.name)}</h3><p>${esc(cur.about)}</p>`
       + '</div></article>'
       + `<div class="grid cols-1 gap-sm">${cards}</div></div>`;
   },
@@ -158,7 +162,7 @@ export const renderers = {
   orbit: (f) => orbit(f),
   // The solar system: one Orbit of the planets, each an item (the hub shows the first planet's name and fact).
   solarSystem: (f) => orbit({ items: f.planets.map((p) => ({ title: p.title, text: p.text })) }),
-  // Countdown: five blur bars in a .countdown, its filter after it.
+  // Countdown: five blur bars in a .countdown, its filter after it. filter:url(#blurid-1) stays inline on purpose (one-off, #1332): it names the filter emitted in the same markup, and a class would hard-code the id.
   countdown: (f) => `<div data-component="blur-digit" class="countdown" style="filter:url(#blurid-1)" data-name="countdown" data-from="${f.from}" role="timer"><i></i><i></i><i></i><i></i><i></i></div>`
     + '<svg class="countdown-filter" aria-hidden="true"><filter id="blurid-1"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>'
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'

@@ -4,7 +4,7 @@ Repo: marccent-hubspot
 Issue: none
 Branch base: master
 Give to: Code in marccent-hubspot
-Blocked by: none (blocked by the marccent-theme 1.0 release and task 002 of this repo)
+Blocked by: none (blocked by task 002 of this repo)
 Needs Marcos: H1 and H3 in docs/adapters/hubspot.md section 5
 
 ## Goal

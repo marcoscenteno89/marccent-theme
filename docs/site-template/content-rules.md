@@ -88,8 +88,8 @@ loop( { source: 'photos', from: 'gallery', where: 'service=flatwork', perPage: 4
 // The photos a page features.
 loop( { source: 'photos', from: 'gallery', where: 'featured~home', perPage: 4, cols: 4 }, [ field( 'image' ) ] );
 
-// A button per city of a region (City details' Region). content-start: the buttons keep their height in a tall card.
-loop( { postType: 'city', where: 'region=eastern-idaho', perPage: 50, cols: 2, gap: 'gap-sm content-start', excludeCurrent: false }, [
+// A button per city of a region (City details' Region). grid-top: the buttons keep their height in a tall card.
+loop( { postType: 'city', where: 'region=eastern-idaho', perPage: 50, cols: 2, gap: 'gap-sm grid-top', excludeCurrent: false }, [
 	button( '{{title}}, {{state_code}}', '{{link}}', 'location-dot', 'light' ),
 ] );
 

@@ -12,6 +12,7 @@
 }
 .consent[hidden] { display: none; }
 .consent > p { margin: 0; }
+.consent [data-consent] { min-height: 44px; } /* this banner's answer buttons: touch target at 375 px (rule 16) */
 }
 
 @media (width < 40rem) {

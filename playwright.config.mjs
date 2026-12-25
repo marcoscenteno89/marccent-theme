@@ -1,42 +1,45 @@
-// Playwright for the cases page (docs/TESTING.md, sections 2 and 8). The cases page is served by `npm run cases` on
-// a free port from 4173 (or CASES_PORT), and each test runs at three widths: phone 375, tablet 768, desktop 1280.
-import { defineConfig } from '@playwright/test';
+// Playwright for the cases page (docs/TESTING.md, sections 2 and 8). The cases page is served by `npm run cases`, and
+// each test runs at three widths: phone 375, tablet 768, desktop 1280.
+// The port is one the OS hands out at random (or CASES_PORT when it is set). Several worktrees run their own cases page
+// on this machine and start them at the same moment, so a scan up from a fixed port (4173) sends them all to the same
+// port: the probe passes, another worktree's server takes it, and Playwright reports "already used". A random port
+// makes that collision unlikely. A server already on the port is never reused, because its code may be different from
+// this checkout's.
 import { createServer } from 'node:net';
+import { availableParallelism } from 'node:os';
+import { defineConfig } from '@playwright/test';
 
-// True when nothing is listening on the port (any interface), checked by trying to bind it.
-function isFree(port) {
-  return new Promise((resolve) => {
-    const probe = createServer();
-    probe.once('error', () => resolve(false));
-    probe.once('listening', () => probe.close(() => resolve(true)));
-    probe.listen(port);
+const randomFreePort = () => new Promise((resolve, reject) => {
+  const server = createServer();
+  server.once('error', reject);
+  server.listen(0, '127.0.0.1', () => {
+    const { port } = server.address();
+    server.close(() => resolve(port));
   });
-}
+});
 
-// CASES_PORT wins when set. Otherwise the first free port from 4173 up. A port another checkout's server holds is
-// skipped, so this run never tests a server built from other code (docs/PARALLEL.md section 2). The config is loaded
-// again in every worker, so the chosen port is stored in CASES_PORT for the workers to inherit.
-async function casesPort() {
-  if (process.env.CASES_PORT) return Number(process.env.CASES_PORT);
-  for (let port = 4173; port < 4273; port += 1) {
-    if (await isFree(port)) {
-      process.env.CASES_PORT = String(port);
-      return port;
-    }
-  }
-  throw new Error('No free port between 4173 and 4272 for the cases server; set CASES_PORT.');
-}
-
-const PORT = await casesPort();
+// Workers reload this file, so the port picked by the main process is handed on through the environment.
+const PORT = process.env.CASES_PORT_IN_USE
+  ? Number(process.env.CASES_PORT_IN_USE)
+  : process.env.CASES_PORT
+    ? Number(process.env.CASES_PORT)
+    : await randomFreePort();
+process.env.CASES_PORT_IN_USE = String(PORT);
 
 export default defineConfig({
   testDir: 'tests/e2e',
   outputDir: 'test-results',
   fullyParallel: true,
-  // Full-page axe scans and screenshots at deviceScaleFactor 2 are slow; six at once timed out on a shared, loaded machine.
-  workers: 2,
+  // Each test loads the whole cases page and its scripts. With Playwright's default (half the cores: 12 on a 24-core
+  // machine) the pages starve each other, and tests time out at 30s (measured: 8 of 15 rating tests timed out in one
+  // run, none at 6 workers in three runs). Six workers at most keeps every page fast.
+  workers: Math.min(6, Math.max(1, Math.floor(availableParallelism() / 2))),
   forbidOnly: !!process.env.CI,
   retries: 0,
+  // The cases page renders every component at once: measured 2026-12-23 on the shared WSL machine, under load from other
+  // runs, it took about 12 s to load and about 9 s for document.fonts.ready, so the default 30 s per test was spent before
+  // the first assertion. Assertions keep their own 5 s; only the whole-test budget is raised.
+  timeout: 120_000,
   reporter: process.env.CI ? [ [ 'list' ], [ 'github' ] ] : [ [ 'list' ] ],
   use: {
     baseURL: `http://localhost:${PORT}`,

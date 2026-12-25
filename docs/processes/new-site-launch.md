@@ -1,12 +1,12 @@
 # New site launch plan
 
-**Summary:** This is the plan for starting a Marccent site, from intake to launch and the first 90 days. Marcos fills one intake per site (section 2). Nothing starts before the freeze ends (1.0 released), except intake and planning.
+**Summary:** This is the plan for starting a Marccent site, from intake to launch and the first 90 days. Marcos fills one intake per site (section 2). Nothing starts before Marcos asks for the site, except intake and planning.
 
-Status: plan (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Roles are in [../roles/README.md](../roles/README.md).
+Status: plan (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Roles are in [../roles/README.md](../roles/README.md).
 
 ## 1. Rules for this plan
 
-- Intake and planning can run now. Building, launching and changing a live site wait for 1.0, unless Marcos asks.
+- Intake and planning can run now. Building, launching and changing a live site wait until Marcos asks.
 - Each site gets one intake file, one SITES.md row, and one set of notes. Nothing is shared between sites except the theme.
 - No value is invented. A blank field stays blank and the step that needs it stops and asks Marcos (give to: Marcos).
 - Hosting is not decided. Devops does not pick a host (devops.md, section 0).
@@ -56,7 +56,7 @@ Each phase has a gate. A phase is not done until its gate is checked and written
 |---|---|---|---|
 | 0. Intake | Marcos fills the intake. Business-admin checks the offer and the price. | Marcos, business-admin | Intake has no blank required field |
 | 1. Plan | SEO writes the URL list, titles, descriptions and schema type. Designer picks a style from tokens. Content writer drafts the copy. | SEO, designer, content writer | URL list and copy approved by Marcos |
-| 2. Freeze check | Developer lists every feature the site needs and checks it with `npm run cases`. Missing items become issues. | Developer | Every feature is in the theme, or has an issue (`after 1.0` or `ticket`) |
+| 2. Feature check | Developer lists every feature the site needs and checks it with `npm run cases`. Missing items become issues. | Developer | Every feature is in the theme, or has an issue (`feature` or `ticket`) |
 | 3. Build | Developer builds the site from the theme and the adapter. Migration map if it is a remake. | Developer | Site runs on the local address; SITES.md row says `building` |
 | 4. Test | QA runs the checks at every width and the pre-launch list. | QA | Every check PASS, output recorded |
 | 5. Launch | Devops sets domain, DNS, mail records, TLS, backups and uptime. Marcos or the client makes the registrar change. | Devops | Site answers on its domain; backup restore tested; uptime check on |
@@ -88,7 +88,7 @@ Each role checks its own items. A role does not start until the previous phase's
 - [ ] No claim about a client's results without written permission (Marcos decides)
 
 **Developer (phases 2 and 3)**
-- [ ] Freeze check done; each missing feature has an issue
+- [ ] Feature check done; each missing feature has an issue
 - [ ] Site row in SITES.md updated to `building`
 - [ ] Site built; no custom CSS, JS or copied component
 
@@ -112,14 +112,14 @@ Every phase ends with a written hand-off in the site's notes. It has:
 
 1. The phase name and the date.
 2. The gate, checked: yes or no, with the output.
-3. The open items: each with an issue link (`ticket`, `after 1.0`) or a "Marcos does this" line.
+3. The open items: each with an issue link (`ticket`, `feature`) or a "Marcos does this" line.
 
 ## 6. Who does what, in order
 
 1. Marcos fills the intake.
 2. Business-admin checks it and writes the offer.
 3. SEO, designer and content writer work in parallel.
-4. Developer checks the freeze, then builds (after 1.0).
+4. Developer checks the features, then builds.
 5. QA tests.
 6. Devops launches (Marcos does the registrar step).
 7. SEO, business-admin and marketing run the first 90 days.

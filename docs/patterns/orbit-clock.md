@@ -90,7 +90,7 @@ const OrbitClock = ({ className }) => {
 
 - `npx playwright test tests/e2e/orbit.spec.mjs tests/e2e/clock.spec.mjs --trace off`: **90 passed** (phone, tablet and desktop; light and dark). That covers the synced Orbit cases and the Clock faces (default, analog, flip) on the cases page. The pattern itself is not tested here, because its markup is not in the theme.
 - The run needed a local Chromium path because the installed Playwright (1.65.1) expects a different headless shell than the one installed. That is an environment issue, not a repo issue; the repo config was not changed.
-- Contradiction found: `docs/PATTERNS.md` (Orbit clock section) says the time is blank "until the Clock has a vanilla port, #348". But master has `core/clock.js` (PR #283), and the test above passes. `docs/VANILLA-MIGRATION.md` still lists #348 as open, with the tick fix #373 in #460 and #461. So the doc is stale on the engine but right that the tick fix is open. Not changed here (one goal per PR).
+- Contradiction found: `docs/PATTERNS.md` (Orbit clock section) says the time is blank "until the Clock has a vanilla port, #348". But master has `core/clock.js` (PR #283), and the test above passes. the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24) still lists #348 as open, with the tick fix #373 in #460 and #461. So the doc is stale on the engine but right that the tick fix is open. Not changed here (one goal per PR).
 
 ## What Marcos checks (not reachable from the thread)
 

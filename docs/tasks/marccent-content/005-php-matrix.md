@@ -4,7 +4,7 @@ Repo: marccent-content
 Issue: marccent-content#10
 Branch base: master
 Give to: Code in marccent-content
-Blocked by: core 1.0 work in marccent-theme (adapters wait for core, `docs/AGENTS.md`, "Work flows downstream")
+Blocked by: core work in marccent-theme (adapters wait for core, `docs/AGENTS.md`, "Work flows downstream")
 Needs Marcos: none
 
 ## Goal
@@ -17,7 +17,7 @@ The promised PHP range is 8.1 to 8.3 (decided by Marcos on 2026-12-11, `docs/SUP
 
 ## Exact steps
 
-1. Do not start this task until its `Status:` in marccent-theme's `docs/tasks/marccent-content/005-php-matrix.md` on master is `open`. It is `blocked` now, because adapters wait for core 1.0 work.
+1. Do not start this task until its `Status:` in marccent-theme's `docs/tasks/marccent-content/005-php-matrix.md` on master is `open`. It is `blocked` now, because adapters wait for core work.
 2. From master: `git checkout -b issue-10-php-matrix origin/master`.
 3. In `.github/workflows/ci.yml`, in the `lint` job, change the matrix line `php: ['8.0', '8.3']` to `php: ['8.1', '8.2', '8.3']`.
 4. Change nothing else. The job's `php -l` step stays as it is. Do not change the `private-where` job, which runs 8.3 on its own.

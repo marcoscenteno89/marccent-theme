@@ -9,7 +9,7 @@ The reference site is **rc-imp** (`sites/rc-imp/content`): when in doubt, do wha
 ```
 1. Name it          → the site key, the domain, the client's facts
 (WordPress only) 2. Infrastructure   → database, .env, docker-compose.yml, Caddyfile, bin/seed, email (Brevo)
-(WordPress only) 3. Content folder   → sites/<key>/content, the same files every site has
+3. Content folder   → each adapter's content folder: its path, files and styling (the step lists them)
 4a. New site        → the discovery questions, then write
 4b. Clone           → inventory, capture, extract, media, rebuild, redirects
 (WordPress only) 5. Build and import → npm run serialize, bin/seed
@@ -183,10 +183,21 @@ authenticated domains or verified senders. Replies still go to the visitor (the 
 
 ## 3. Content folder
 
-(WordPress only) This section is for the WordPress adapter.
+Every adapter says here where a site's content goes. For each one: the folder or file it reads, which files are required and which are optional, and where the site's own styling is kept. An adapter with no content folder is listed with "none".
+
+**Styling, for every adapter.** A site's look comes from the theme: its colors, type and spacing are the theme's tokens and settings, and its layout is the theme's classes and components. The site's own styling is not in the adapter's code, not in a stylesheet the site adds, and not in a copied component. A look the theme can't make is a marccent-theme issue labeled `ticket` and with the project's label, and the site waits for it. (WordPress only) The WordPress adapters keep a site's own CSS in `sites/<key>/content/site.css`, see below.
+
+Adapters:
+
+- **marccent-blocks, Marccent Content and marccent-wp** (WordPress): (WordPress only) the content folder is `sites/<key>/content/` in the wp repo, with the files in the table below. The four files the template says every site has: `spec.js` (Marccent Blocks' serializer reads it, step 5), `business.json`, `types.json` and `import.php`. The others in the table are optional for a site that doesn't use their data: `services.js`, `cities.js`, `gallery.js`, `media.json`, `alts.json`, `embeds.json`. `site.css` is the site's own look, if it has one, saved as its Additional CSS by `import.php`.
+- **marccent-patterns**: none. Its `patterns/` folder is the look-only patterns every output builds from; a site has no content folder.
+- **marccent-kits**: none for a site. A kit is one folder in the marccent-kits repo, `kits/<name>/`, with `kit.cjs` and `content.json` (`template/` is the starting point). It is built to `dist/<name>.json`, the file imported with Tools → Marccent export (WordPress only). Which parts of a kit are required is not stated in marccent-theme's `docs/KITS.md`.
+- **marccent-html** (plain HTML, the marccent-html repo): one file, `lib/content.js`, holds all of a site's copy; its pages import their part. Required: `lib/content.js`. Optional: none. There is no `sites/<key>/` folder.
+
+(WordPress only) The rest of this section is for the WordPress adapters.
 
 (WordPress only) Every site's content is code in `sites/<key>/content/` (in git); its uploads in `sites/<key>/uploads/` (not in git).
-Start by copying rc-imp's folder and emptying it of rc-imp:
+(WordPress only) Start by copying rc-imp's folder and emptying it of rc-imp:
 
 (WordPress only) The commands and code in this block are the WordPress adapter's.
 ```sh

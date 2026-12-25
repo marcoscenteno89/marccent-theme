@@ -1,6 +1,6 @@
 # Role: Devops (theme releases and tags; sites: hosting, domain, backups, going live, keeping them running)
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Use this file to plan. Do not change a live site until the freeze ends, unless Marcos asks.
+Status: guideline (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Use this file to plan. Do not change a live site unless Marcos asks.
 
 Name: **devops** is one role (Marcos, 2026-12-06: Site DevOps folded into devops). Its theme part is cutting releases and tags, in [RELEASES.md](../RELEASES.md). Its site part is this file. AGENTS.md calls the role "devops".
 
@@ -16,7 +16,7 @@ Standards this follows: [SITE-BUILD.md](../SITE-BUILD.md) sections 11 (security)
 
 **Limits:**
 - Devops does not choose the host, the registrar, the mail provider or the backup storage. Marcos decides each one. Write the choice in the site's row in [SITES.md](../SITES.md) before the build starts.
-- Devops does not change a live site during the freeze, unless Marcos asks.
+- Devops does not change a live site unless Marcos asks.
 - Devops does not change code. Code changes go through Code (AGENTS.md). Devops gives Code a task when a site needs a code change.
 
 ---
@@ -48,7 +48,7 @@ A site runs **tags**, never branches (RELEASES.md, "The three rules").
 
 | Piece | Pinned to | Where the pin is | Who changes it |
 |---|---|---|---|
-| Theme (`marccent-theme`) | A release tag, `v1.0.0` or later (`v1.0.0-rc.N` while 1.0 is not out) | The adapter's `package.json` (`marccent-theme#v<version>`) | Code, in a task from Hub |
+| Theme (`marccent-theme`) | A release tag, `v1.0.0` or later (or a `v1.0.0-rc.N` release candidate) | The adapter's `package.json` (`marccent-theme#v<version>`) | Code, in a task from Hub |
 | Marccent Blocks | A tag | The site's plugin folder, at the tag | Devops installs the tag on staging, then production |
 | Marccent Content | A tag | Through Blocks (`Requires Plugins`) | Same |
 | Marccent WP (theme) | A tag | The site's theme folder, at the tag | Same |

@@ -1,6 +1,6 @@
 # Role: QA (testing)
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Use this to plan and check work now; do not test a site for launch until the freeze ends, unless Marcos asks.
+Status: guideline (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Use this to plan and check work now; do not test a site for launch unless Marcos asks.
 
 Purpose: prove that a site works at every width, for every visitor, before it goes live, and that every problem found becomes a written issue with an owner.
 
@@ -67,7 +67,7 @@ If an input is missing, QA asks the Developer. QA does not test a page that is n
 
 - A problem in the theme or an adapter: a `ticket` issue in marccent-theme, labeled with the project that needs it. Add a "Waiting on this" line in the site's notes.
 - A problem in the site's own build: an issue for the Developer, in the site's repo.
-- A check that cannot run yet (no harness case for a component): an issue labeled `after 1.0`, named in the reply.
+- A check that cannot run yet (no harness case for a component): an issue labeled `feature`, named in the reply.
 
 ## 5. Checklist
 
