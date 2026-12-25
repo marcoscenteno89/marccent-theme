@@ -5,9 +5,7 @@
  * allowed line is matched by its file and its text (trimmed), so a changed or moved line fails until it is listed
  * again or removed.
  *
- * ALLOWED is for task 224, part 2 only (docs/tasks/marccent-theme/224-no-console-in-lib-and-core.md): the three
- * core/ calls stay until Marcos names how core/ reports a failure. Remove each entry when its call is replaced; the
- * list may only shrink.
+ * core/ reports a failure as a marccent:error event (see core/enhance.js). ALLOWED is empty; the list may only shrink.
  *
  *   node scripts/console-check.mjs
  */
@@ -19,12 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDERS = ['lib', 'core'];
 const EXTENSIONS = ['.js', '.mjs'];
 
-const ALLOWED = [
-  // Task 224, part 2: waiting on Marcos's answer on how core/ reports a failure.
-  { file: 'core/calendar.js', text: "console.warn('calendar: data-events is not valid JSON, so no events are shown.');" },
-  { file: 'core/enhance.js', text: 'console.error(`marccent: ${kind} failed to start`, err);' },
-  { file: 'core/enhance.js', text: 'console.error(`marccent: ${kind} failed to load`, err);' },
-];
+const ALLOWED = [];
 
 const files = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -50,4 +43,4 @@ for (const hit of unlisted) console.log(`FAIL ${hit.file}:${hit.line}: console o
 for (const a of stale) console.log(`FAIL ${a.file}: an allowed console line is gone, so remove it from ALLOWED in scripts/console-check.mjs\n     ${a.text}`);
 
 if (unlisted.length || stale.length) process.exit(1);
-console.log(`ok   console: ${found.length} console call${found.length === 1 ? '' : 's'} in lib/ and core/, all in the task 224 allowlist`);
+console.log(`ok   console: ${found.length} console call${found.length === 1 ? '' : 's'} in lib/ and core/, none allowed (rule 18)`);

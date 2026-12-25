@@ -248,7 +248,7 @@ changed deliberately, here first.
 
 17. **Colour contrast at WCAG AA** (Marcos, 2026-12-24). Text has a contrast ratio of at least 4.5 to 1 against its background. Large text (24 px, or 18.66 px bold, and larger) and the parts of a control that a user needs to see (its border, its icon) have at least 3 to 1. This applies to every text and background token pair in every design style in `styles/themes/`, in light and dark. Checked: none yet; task 223.
 
-18. **No console output in `lib/` and `core/`** (Marcos, 2026-12-24). The code in `lib/` and `core/` never calls `console.*`. A failure a visitor must see is shown on the page; a failure for a developer is thrown or returned to the caller. Checked: none yet; task 224 (two parts: `lib/` now, `core/` after Marcos names the replacement).
+18. **No console output in `lib/` and `core/`** (Marcos, 2026-12-24). The code in `lib/` and `core/` never calls `console.*`. A failure a visitor must see is shown on the page; a failure for a developer is thrown or returned to the caller, or in `core/` dispatched as a `marccent:error` event on the element (detail: `{ kind, element, error }`, bubbles). Checked: none yet; task 224 (two parts: `lib/` now, `core/` after Marcos names the replacement).
 
 19. **Avoid single-use CSS classes** (Marcos, 2026-12-24, in the project chat: "try to not use single class css instances, instead use generic classes to cover the gaps"). Avoid adding a CSS class that only one rule or one component's markup uses. Cover the gap with a generic class (a utility in `utilities.css`, a variant, or a setting) that any item can take. A component's own root class and its state classes are exempt. Rules 9 and 10 still apply: a generic class never sets a size on a component's root that rule 9 gives to its container, and never reaches another component's root. Checked: `npm run single-use-classes` in `npm test`, warn only (task 225); 22 existing component-part classes are listed in `scripts/single-use-classes.exceptions.json` until replaced.
 
@@ -384,6 +384,9 @@ everywhere becomes a rule above and its line goes.
   the heading colour stay as they are. A button is measured by its border, not its fill (rule 17 names the border and the
   icon). The check reads every colour by painting one pixel, so oklch() colours are read right (dark `--link` is 7.37:1,
   not 2.08:1). Gradient text is measured from a screenshot, the lowest pixel against the text colour stops.
+- 2026-12-24: how core/ reports a failure for a developer (Marcos, card "Approve all ten": "send an event, not a console
+  message"): core/ dispatches a `marccent:error` event (detail: `{ kind, element, error }`, bubbles) on the element. A
+  bad calendar `data-events` list uses the same event, with no message for the visitor. Rule 18.
 
 - 2026-12-23: when selling starts (Marcos, in the project chat: "for now lets try a date 1-10-27"): Day 1 is January 10,
   2027, provisional. It replaces the release Day 1 used to wait for ([GO-TO-MARKET.md](GO-TO-MARKET.md) section 0).
