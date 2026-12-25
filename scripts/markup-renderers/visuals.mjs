@@ -79,17 +79,17 @@ const orbit = (f) => {
     ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
     : '';
   const list = items.length
-    ? `<ul class="stack w-100 h-100 orbit-list">${items.map((item, i) => orbitItem(item, {
+    ? `<ul class="stack w-100 h-100 orbit-list place-center">${items.map((item, i) => orbitItem(item, {
       angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
     })).join('')}</ul>`
     : '';
-  return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
+  return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle place-center">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
 };
 
 // OrbitItem (core/orbit.js): a circle on the ring, the picked one filled; sync: a plain span (no button) for the clock.
 const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   const glyph = typeof item.icon === 'string' ? icon(item.icon.startsWith('fa-') ? item.icon.replace(/^fa-/, '') : item.icon, {}) : '';
-  const classes = ['circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
+  const classes = ['circle border bg orbit-button center', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
   // color:inherit stays inline on purpose (one-off, #1332): the unlayered [data-theme] .bg rule sets the button's color and beats a layered class.
   const style = ['color:inherit', picked ? 'border-color:var(--primary)' : undefined, unsquash ? `scale:1 ${unsquash}` : undefined]
     .filter(Boolean).join(';');
@@ -97,7 +97,7 @@ const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   const inner = sync
     ? `<span class="${classes}" style="${style}" aria-hidden="true">${glyph}</span>`
     : `<button data-component="button" data-name="${esc(item.title)}" type="button" class="${classes}" style="${style}" aria-label="${esc(item.title)}" aria-pressed="${picked}">${glyph}</button>`;
-  return `<li data-component="orbit-item"${text} class="stack orbit-item" style="--item:${size};transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">${inner}</li>`;
+  return `<li data-component="orbit-item"${text} class="stack orbit-item center" style="--item:${size};transform:rotate(${angle}deg) translate(var(--orbit-radius)) rotate(${-angle}deg)">${inner}</li>`;
 };
 
 // Timeline and TimelineItem (React, removed by task 149): events down a gradient line, each told in a card that points at its hexagon marker.
