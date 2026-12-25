@@ -1,4 +1,6 @@
 import { Scene } from '../lib/util/canvas.js';
+import { watchMotion } from './motion';
+import { oncePerFrame } from './once-per-frame';
 
 /*
  * Canvas backgrounds from markup, no component needed: data-component "animation" (a word of it: "button animation"
@@ -6,7 +8,7 @@ import { Scene } from '../lib/util/canvas.js';
  *   <section data-component="animation" data-name="blob">…</section>
  *   <div data-component="animation" data-name="fire" data-frame-rate="20">…</div>
  *   <div data-component="animation" data-name="snow" data-colors="#fff">…</div>   (colors that replace the theme's, comma-separated)
- * Names: blob, fire, wave, network-loop, particle-flowfield, orbit, snow, fireflies, leaves, rain, bubbles (the
+ * Names: blob, fire, wave, network-loop, particle-flowfield, orbit, snow, fireflies, leaves, rain, bubbles, day-sky (the
  * core/canvas.js Animation classes). The canvas sits behind the element's content and fills it; the element becomes a
  * positioning box (position: relative, unless it already is one) and its own stacking context (isolation), so the
  * canvas stays inside it. Decorative: capped fps, pixel density 1, paused off screen and for reduced motion, and
@@ -16,7 +18,7 @@ import { Scene } from '../lib/util/canvas.js';
 const NAMES = {
   blob: 'Blob', fire: 'Fire', wave: 'Wave', 'network-loop': 'NetworkLoop',
   'particle-flowfield': 'ParticleFlowfield', orbit: 'OrbitAnim', snow: 'Snow',
-  fireflies: 'Fireflies', leaves: 'Leaves', rain: 'Rain', bubbles: 'Bubbles',
+  fireflies: 'Fireflies', leaves: 'Leaves', rain: 'Rain', bubbles: 'Bubbles', 'day-sky': 'DaySky',
 };
 
 // Decorative animations (backgrounds, previews) run at this rate and one pixel per CSS pixel: soft shapes look
@@ -27,14 +29,13 @@ const DECORATIVE_FPS = 30;
 // reduced motion (OS setting): it keeps the frame already drawn and only animates when on screen and allowed.
 // Returns a function that stops watching.
 const decorativeObserver = (p, node) => {
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
-  const update = () => (visible && !motion.matches ? p.loop() : p.noLoop());
+  const motion = watchMotion(() => update());
+  const update = () => (visible && !motion.reduced ? p.loop() : p.noLoop());
   const observer = new IntersectionObserver(([ entry ]) => { visible = entry.isIntersecting; update(); });
   observer.observe(node);
-  motion.addEventListener('change', update);
   update();
-  return () => { observer.disconnect(); motion.removeEventListener('change', update); };
+  return () => { observer.disconnect(); motion.stop(); };
 };
 
 // What a host's background is built from: a change to either rebuilds it.
@@ -111,15 +112,15 @@ const watchCanvases = (getTheme) => {
     }
   };
   scan();
-  let queued = null;
-  const mo = new MutationObserver(() => { if (!queued) queued = requestAnimationFrame(() => { queued = null; scan(); }); });
+  const scanSoon = oncePerFrame(scan);
+  const mo = new MutationObserver(() => scanSoon.request());
   mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: [ 'data-component', 'data-name', 'data-colors' ] });
   return {
     recolor: (theme) => live.forEach((bg) => bg.theme(theme)),
     stop: () => {
       stopped = true;
       mo.disconnect();
-      if (queued) cancelAnimationFrame(queued);
+      scanSoon.cancel();
       live.forEach((bg) => bg.destroy());
       live.clear();
     },

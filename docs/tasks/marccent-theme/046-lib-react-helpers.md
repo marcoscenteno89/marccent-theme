@@ -1,5 +1,5 @@
 # Task 046: delete the React wrappers in lib/
-Status: blocked
+Status: done (2026-12-24, checked on master eeeb2b8: the lib/ React wrappers are gone and no file imports react)
 Repo: marccent-theme
 Issue: marccent-theme#266
 Branch base: master

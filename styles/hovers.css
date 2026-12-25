@@ -673,3 +673,33 @@
   .hover-nudge.hover-nudge:is(:hover, :focus-visible, [aria-pressed="true"]) :is(.btn-icon, i, svg, img) { transform: none; }
   .hover-zoom.hover-zoom:is(:hover, :focus-visible, [aria-pressed="true"]) img { scale: 1; }
 }
+
+/* REDUCED MOTION, EVERY TRANSITION: the blocks above miss some transitions, or a more specific rule would win over them.
+   Each selector below repeats the one that sets its transition, so it wins that rule's specificity and comes later.
+   The effect's end state is kept; only the movement is removed. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.hover-holographic, :where(.btn):not([class*="hover-"])) { transition: none; }
+  :is(.hover-holographic, :where(.btn):not([class*="hover-"]))::after { transition: none; }
+  .hover-rise { transition: none; }
+  .hover-trace { transition: none; }
+  .hover-dash { transition: none; }
+  .hover-dash.hover-dash:is(:hover, :focus-visible, [aria-pressed="true"]) .trace { transition: none; }
+  .btn.hover-expand > .btn-icon,
+  .btn.hover-expand > .btn-text { transition: none; }
+  .btn.hover-expand.hover-expand:is(:hover, :focus-visible, :focus-within) > .btn-icon,
+  .btn.hover-expand.hover-expand:is(:hover, :focus-visible, :focus-within) > .btn-text { transition: none; }
+  .hover-split { transition: none; }
+  .hover-glow::before { transition: none; }
+  .hover-fill { transition: none; }
+  .hover-bloom { transition: none; }
+  :is(.hover-rings, .hover-inset-ring, .hover-offset, .hover-frame, .hover-tabs, .hover-double, .hover-corners, .hover-pill) { transition: none; }
+  .hover-grow { transition: none; }
+  .hover-tilt { transition: none; }
+  .hover-tilt.hover-tilt:hover { transition: none; }
+  .hover-magnet { transition: none; }
+  .hover-magnet.hover-magnet:hover { transition: none; }
+  .hover-spotlight::after { transition: none; }
+  .hover-float { transition: none; }
+  .hover-muted { transition: none; }
+  .hover-opaque { transition: none; }
+}

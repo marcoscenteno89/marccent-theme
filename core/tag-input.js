@@ -49,7 +49,7 @@ const tagItem = (tag, remove) => {
   button.addEventListener('click', remove);
   const text = make('span', '');
   text.textContent = tag;
-  const item = make('li', 'chip pill bg-primary-tint', { 'data-component': 'tag', 'data-name': tag });
+  const item = make('li', 'chip inline-row pill bg-primary-tint', { 'data-component': 'tag', 'data-name': tag });
   item.append(text, button);
   return item;
 };

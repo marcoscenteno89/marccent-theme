@@ -25,3 +25,7 @@ Removing a React file follows AGENTS.md (PR #869). Before the delete, list every
 1. The removal MAY edit the two comment lines in scripts/markup-renderers/motion.mjs (line 3 and line 45) to drop the card-fan.js reference. Comment only, no code. Those lines are the only allowed edit outside the file, its test and docs.
 2. There is NO plain-JS twin: no core/card-fan.js. CardFan stays markup and CSS only (styles/components/card-fan.css), covered by the markup case and tests/e2e/card-fan.spec.mjs.
 3. Before the delete, confirm components/widgets/card-fan.js has no behaviour (no hooks, effects or handlers). If it has any, stop and report. Checked by Hub on PR #1033: the file has no hooks, effects or handlers; it only renders markup with CSS variables.
+
+## Status (moved 2026-12-24)
+
+Status moved from the removed VANILLA-MIGRATION.md (2026-12-24): components/widgets/card-fan.js and core/card-fan.js are both gone; styles/components/card-fan.css stays. No core setup exists. The file says CardFan is markup and CSS only, so a markup-only result may be correct; Code confirms and writes the result in the PR body. Stays open until confirmed.

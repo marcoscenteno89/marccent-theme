@@ -350,7 +350,7 @@
       "case": "icon-only social links, external",
       "fields": {
         "label": "Social",
-        "layout": "auto-cols cols-center",
+        "layout": "auto-cols grid-center",
         "iconOnly": true,
         "items": [
           {
@@ -699,6 +699,15 @@
         "frameRate": 24,
         "colors": "#ff3d00, #ffb300",
         "classes": ""
+      }
+    },
+    {
+      "case": "day sky",
+      "fields": {
+        "name": "day-sky",
+        "frameRate": 30,
+        "colors": "",
+        "classes": "h-100"
       }
     }
   ],
@@ -1693,6 +1702,21 @@
         "maximum": 5,
         "icon": "star"
       }
+    },
+    {
+      "case": "a link per star",
+      "fields": {
+        "name": "rating",
+        "label": "How did we do?",
+        "icon": "star",
+        "links": [
+          "https://example.com/review/1",
+          "https://example.com/review/2",
+          "https://example.com/review/3",
+          "https://example.com/review/4",
+          "https://example.com/review/5"
+        ]
+      }
     }
   ],
   "stars": [
@@ -2167,9 +2191,9 @@
       }
     }
   ],
-  "canvas": [
+  "scene": [
     { "case": "three layers at default positions", "fields": { "layers": [ { "content": "<span class=\"h4\">Back</span>" }, { "content": "<span class=\"h4\">Middle</span>" }, { "content": "<span class=\"h4\">Front</span>" } ] } },
-    { "case": "two layers in opposite corners", "fields": { "label": "Corners", "layers": [ { "x": 0, "y": 0, "content": "<span class=\"h4\">Top left</span>" }, { "x": 100, "y": 100, "content": "<span class=\"h4\">Bottom right</span>" } ] } },
+    { "case": "two layers in opposite corners", "fields": { "label": "Corners", "layers": [ { "left": 0, "top": 0, "content": "<span class=\"h4\">Top left</span>" }, { "right": 0, "bottom": 0, "content": "<span class=\"h4\">Bottom right</span>" } ] } },
     { "case": "square", "fields": { "ratio": "square", "layers": [ { "content": "<span class=\"h4\">Square</span>" } ] } },
     { "case": "wide", "fields": { "ratio": "wide", "layers": [ { "content": "<span class=\"h4\">Wide</span>" } ] } },
     { "case": "tall", "fields": { "ratio": "tall", "layers": [ { "content": "<span class=\"h4\">Tall</span>" } ] } }
