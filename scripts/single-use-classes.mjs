@@ -7,7 +7,7 @@
  * markup/reference.json (every case's HTML) plus the string arguments of classList.add/remove/toggle/contains in
  * core/ and lib/. A class with exactly one use fails, unless it is exempt:
  *   - a component's root: the first class of an element that has data-component, or a class named like a component
- *     (its kebab-case settings key in markup/settings.json, or its file name in styles/components/);
+ *     (its kebab-case settings key in markup/settings.json, or its file name in styles/components/ or components/<name>/);
  *   - a state class: is-*, has-*, open, active;
  *   - a generic class: one a stylesheet outside styles/components/ defines (utilities, layout, tokens, hovers, base);
  *     such a class is the generic class the rule asks for, so one use of it is fine;
@@ -46,8 +46,8 @@ const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(
 // 1. Classes the stylesheets define (rule selectors), and whether one of them is outside styles/components/ (generic).
 function definedClasses() {
   const defined = new Map();
-  for (const file of walk(join(ROOT, 'styles'), (p) => p.endsWith('.css'))) {
-    const generic = !rel(file).startsWith('styles/components/');
+  for (const file of [ 'styles', 'components' ].flatMap((d) => walk(join(ROOT, d), (p) => p.endsWith('.css')))) {
+    const generic = !/^(styles\/)?components\//.test(rel(file));
     postcss.parse(readFileSync(file, 'utf8')).walkRules((rule) => {
       for (const match of rule.selector.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)) {
         defined.set(match[1], (defined.get(match[1]) ?? false) || generic);
@@ -83,7 +83,7 @@ function markupUses(uses) {
 
 // 3. Uses in the code: the string arguments of classList calls.
 function codeUses(uses) {
-  for (const file of walk(join(ROOT, 'core'), (p) => /\.m?js$/.test(p)).concat(walk(join(ROOT, 'lib'), (p) => /\.m?js$/.test(p)))) {
+  for (const file of [ 'core', 'lib', 'components' ].flatMap((d) => walk(join(ROOT, d), (p) => /\.m?js$/.test(p)))) {
     const source = readFileSync(file, 'utf8');
     for (const call of source.matchAll(CLASSLIST_CALL)) {
       const line = source.slice(0, call.index).split('\n').length;
@@ -106,7 +106,7 @@ function componentNames() {
   const names = new Set();
   const settings = JSON.parse(readFileSync(join(ROOT, 'markup/settings.json'), 'utf8'));
   for (const key of Object.keys(settings)) names.add(kebab(key));
-  for (const file of walk(join(ROOT, 'styles/components'), (p) => p.endsWith('.css'))) {
+  for (const file of [ 'styles/components', 'components' ].flatMap((d) => walk(join(ROOT, d), (p) => p.endsWith('.css')))) {
     names.add(file.split('/').pop().replace(/\.css$/, ''));
   }
   return names;

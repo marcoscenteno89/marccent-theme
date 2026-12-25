@@ -1,5 +1,5 @@
-@import "../layers.css";
-@import "./button.css"; /* .inline-form > .btn comes after .btn */
+@import "../../styles/layers.css";
+@import "../../styles/components/button.css"; /* .inline-form > .btn comes after .btn */
 /* FORMS (Form / StepForm in components/ui/form.js, Field in ui/field.js).
    .input is any input, select or textarea. */
 @layer components {

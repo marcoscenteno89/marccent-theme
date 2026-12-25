@@ -2,8 +2,8 @@
  * npm run layout-check: where each component's code is, against the layout in #1498. Report only: it never fails.
  *
  * For every component key in markup/settings.json it prints:
- *   js          its JS file (core/ or lib/), matched by the key's kebab-case name (or that name plus "s")
- *   css         its CSS file (styles/components/), matched the same way
+ *   js          its JS file (components/<name>/, core/ or lib/), matched by the key's kebab-case name (or that name plus "s")
+ *   css         its CSS file (components/<name>/ or styles/components/), matched the same way
  *   importers   the files that import each of those (a quoted import, @import, require or import() path)
  * Then it lists:
  *   outside     every file outside the layout: lib/ (removed by task 10), component JS in core/ (moves into
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP = new Set(['node_modules', 'dist', '.git', 'test-results', 'playwright-report', 'coverage']);
-const SCANNED = ['core', 'lib', 'styles', 'scripts', 'tests', 'server'];
+const SCANNED = ['components', 'core', 'lib', 'styles', 'scripts', 'tests', 'server'];
 const CODE = /\.(js|mjs|cjs|css)$/;
 
 const toRel = (abs) => relative(ROOT, abs).split(sep).join('/');
@@ -42,9 +42,11 @@ const listFiles = (dirs, keep = () => true) => {
   return out.sort();
 };
 
-// The first existing file for a key: kebab name, then kebab name plus "s" (icons.css for Icon).
+// The first existing file for a key: its own folder (components/<name>/<name>), then kebab name, then kebab name plus "s" (icons.css for Icon).
 const findFile = (folders, key, ext) => {
   const name = kebab(key);
+  const own = `components/${name}/${name}${ext}`;
+  if (existsSync(join(ROOT, own))) return own;
   for (const folder of folders) {
     for (const candidate of [name, `${name}s`]) {
       const file = `${folder}/${candidate}${ext}`;
@@ -88,7 +90,8 @@ for (const [file, targets] of importsByFile) {
     importersOf.get(target).push(file);
   }
 }
-const importersFor = (file) => (file ? (importersOf.get(stripExt(file)) || []).sort() : []);
+// A component's JS and CSS share one name in its folder, so a stylesheet's importers are the stylesheets, and a script's the scripts.
+const importersFor = (file) => (file ? (importersOf.get(stripExt(file)) || []).filter((f) => f.endsWith('.css') === file.endsWith('.css')).sort() : []);
 
 const label = (file) => file ?? '(none)';
 const list = (files) => (files.length ? files.join(', ') : '-');
@@ -109,8 +112,8 @@ const line = (cells) => cells.map((c, i) => c.padEnd(widths[i])).join('  ').trim
 
 console.log('layout-check: markup/settings.json component keys vs the layout in #1498 (report only)\n');
 console.log(`Component keys: ${keys.length}`);
-console.log(`With a JS file: ${keys.filter((k) => jsFile[k]).length} (core/: ${keys.filter((k) => jsFile[k]?.startsWith('core/')).length}, lib/: ${keys.filter((k) => jsFile[k]?.startsWith('lib/')).length})`);
-console.log(`With a CSS file (styles/components/): ${keys.filter((k) => cssFile[k]).length}`);
+console.log(`With a JS file: ${keys.filter((k) => jsFile[k]).length} (components/: ${keys.filter((k) => jsFile[k]?.startsWith('components/')).length}, core/: ${keys.filter((k) => jsFile[k]?.startsWith('core/')).length}, lib/: ${keys.filter((k) => jsFile[k]?.startsWith('lib/')).length})`);
+console.log(`With a CSS file: ${keys.filter((k) => cssFile[k]).length} (components/: ${keys.filter((k) => cssFile[k]?.startsWith('components/')).length}, styles/components/: ${keys.filter((k) => cssFile[k]?.startsWith('styles/')).length})`);
 console.log(`With both: ${keys.filter((k) => jsFile[k] && cssFile[k]).length}; with neither: ${keys.filter((k) => !jsFile[k] && !cssFile[k]).length}\n`);
 
 console.log('Table (js#/css# = number of importers; lists are the importing files, "-" = none)');
@@ -149,7 +152,7 @@ console.log(`\nImports from one component's file into another's: ${crossImports.
 for (const line of crossImports) console.log(line);
 
 // Measured counts from #1498: hovers and keyframes outside their shared files.
-const stylesheets = listFiles(['styles'], (abs) => abs.endsWith('.css'));
+const stylesheets = listFiles(['components', 'styles'], (abs) => abs.endsWith('.css'));
 const hoverFiles = stylesheets.filter((f) => f !== 'styles/hovers.css' && /:hover\b/.test(readFileSync(join(ROOT, f), 'utf8')));
 const keyframeFiles = stylesheets.filter((f) => f !== 'styles/base/animations.css' && /@keyframes\s/.test(readFileSync(join(ROOT, f), 'utf8')));
 console.log(`\nHover rules (":hover") in stylesheets outside styles/hovers.css: ${hoverFiles.length} files`);

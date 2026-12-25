@@ -15,7 +15,7 @@ Look up on MDN first: input, label elements and the Constraint validation guide,
 
 Write one file: `docs/audits/native-first/field.md` (from the template in `docs/tasks/templates/native-audit.md`, "Audit file template").
 
-Read (do not change): components/ui/field.js (native input markup, task 014) and its setup in core/forms.js; the Field entry in `markup/settings.json`; the Field styles under `styles/components/`; `docs/SUPPORT-MATRIX.md`. If a file named here does not exist on master, write that under "Searched" and continue. To find the rest, run `grep -rn "Field" core components styles markup | head -80` and paste the output under "Searched".
+Read (do not change): components/ui/field.js (native input markup, task 014) and its setup in components/form/form.js; the Field entry in `markup/settings.json`; the Field styles under `styles/components/`; `docs/SUPPORT-MATRIX.md`. If a file named here does not exist on master, write that under "Searched" and continue. To find the rest, run `grep -rn "Field" core components styles markup | head -80` and paste the output under "Searched".
 
 ## Exact steps
 1. `git pull` on master. Read PRODUCT-LINE.md section 4, rule 13, and `docs/audits/native-first/README.md`.

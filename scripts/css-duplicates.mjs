@@ -378,9 +378,9 @@ function readAllowlist(path) {
 
 // ---------- the run ----------
 
-// Every stylesheet rule under --styles (the generated ones left out).
+// Every stylesheet rule under --styles (the generated ones left out) and in the component folders under --components.
 function readRules(opts) {
-  return cssFiles(opts.styles).flatMap((file) => parseCss(file, opts.styles));
+  return [ ...cssFiles(opts.styles), ...(existsSync(opts.components) ? walk(opts.components, (path) => path.endsWith('.css')) : []) ].flatMap((file) => parseCss(file, opts.styles));
 }
 
 // A1: the same rule (ancestors, selector and declarations) written more than once.

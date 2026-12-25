@@ -8,8 +8,8 @@
  *                    (or error, if it rejects, rethrown as Form's onSubmit is). Without a wait call it's done at once.
  *   marccent:step    detail: { index, values }. A StepForm moved to another step (StepForm's onStep).
  */
-import { define } from './enhance';
-import { listen } from './listen';
+import { define } from '../../core/enhance';
+import { listen } from '../../core/listen';
 
 // A Button's state (the React Button's STATES, removed by #1213): its icon, color class and what its live region says.
 const STATES = {

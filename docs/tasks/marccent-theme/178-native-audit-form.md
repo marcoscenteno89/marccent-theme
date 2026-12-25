@@ -19,7 +19,7 @@ Read (do not change):
 - `components/ui/form.js` (Form, StepForm, Step, SubmitButton)
 - `components/ui/field.js` (Field, Input)
 - `components/ui/date-time.js` and `components/ui/button.js` (only where they touch a form)
-- `core/forms.js` (define `form` at line 80, define `step-form` at line 101)
+- `components/form/form.js` (define `form` at line 80, define `step-form` at line 101)
 - `core/file-drop.js`, `core/tag-input.js` (only the parts that validate or submit a form)
 - `markup/settings.json` (the Form entry)
 - `styles/components/` form files (only for `:invalid`, `:user-invalid`, `required` styles)
@@ -30,7 +30,7 @@ If a file listed here does not exist on master, write that in the audit under "S
 ## Exact steps
 1. `git pull` on master. Read `docs/PRODUCT-LINE.md` section 4, rule 13, and `docs/audits/native-first/README.md`. Look up Form on MDN first: https://developer.mozilla.org/en-US/docs/Web (the `form` and `input` elements, and the Constraint validation guide). Write the URL you used on the first line of the audit file as `MDN page checked:`.
 2. Run and paste the output under "Searched" in the audit file:
-   `grep -n "addEventListener\|setTimeout\|setInterval\|function \|=>\|validity\|checkValidity\|setCustomValidity\|preventDefault\|FormData\|fetch(" components/ui/form.js components/ui/field.js core/forms.js core/file-drop.js core/tag-input.js`
+   `grep -n "addEventListener\|setTimeout\|setInterval\|function \|=>\|validity\|checkValidity\|setCustomValidity\|preventDefault\|FormData\|fetch(" components/ui/form.js components/ui/field.js components/form/form.js core/file-drop.js core/tag-input.js`
 3. For every hit that is JS behavior (a handler, a validation rule, a submit, a step change), write one table row. For each row decide `Native?` as `yes`, `partly` or `no`. Name the native feature exactly.
 4. Cover these questions for the Form as a whole, one row each: (a) required fields; (b) email, phone, URL and number types; (c) pattern and length limits; (d) submit blocked while invalid; (e) error messages shown per field; (f) focus moved to the first invalid field; (g) multi-step (StepForm) moving between steps; (h) success content shown in the form's place; (i) the submit button.
 5. For each `yes` or `partly` feature, check `docs/SUPPORT-MATRIX.md`. If it is not listed there, write `support: unclear` in that row. Do not decide it.

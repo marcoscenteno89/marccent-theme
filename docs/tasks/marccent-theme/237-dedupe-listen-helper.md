@@ -21,7 +21,7 @@ Decision: none
     return () => target.removeEventListener(type, fn);
   };
   ```
-- `core/forms.js` lines 21-24: the same four lines, character for character.
+- `components/form/form.js` lines 21-24: the same four lines, character for character.
 - Both bodies are identical, so this is a true duplicate. Nothing else in either file changes.
 
 MDN page checked: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener and https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener (the helper adds a listener and returns a function that removes it).
@@ -37,9 +37,9 @@ MDN page checked: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/a
    };
    ```
 2. `core/code-tabs.js`: delete lines 9-12 (the `const listen` block). Add `import { listen } from '../lib/util/listen.js';` below the header comment, above the first code line.
-3. `core/forms.js`: delete lines 21-24 (the `const listen` block). Add the same import line, above the first code line.
+3. `components/form/form.js`: delete lines 21-24 (the `const listen` block). Add the same import line, above the first code line.
 
-Check the line numbers with `sed -n 9,12p core/code-tabs.js` and `sed -n 21,24p core/forms.js` before deleting. If the text is not what is written above, stop and report.
+Check the line numbers with `sed -n 9,12p core/code-tabs.js` and `sed -n 21,24p components/form/form.js` before deleting. If the text is not what is written above, stop and report.
 
 ## Exact steps
 
@@ -61,4 +61,4 @@ Check the line numbers with `sed -n 9,12p core/code-tabs.js` and `sed -n 21,24p 
 
 ## Notes
 
-- Task 178 (native audit of Form) also edits `core/forms.js`. If 178 merges first, rebase; the change here is one import line and a 4-line deletion.
+- Task 178 (native audit of Form) also edits `components/form/form.js`. If 178 merges first, rebase; the change here is one import line and a 4-line deletion.

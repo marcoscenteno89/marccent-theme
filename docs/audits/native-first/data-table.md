@@ -13,7 +13,7 @@ Not on master: `components/ui/data-table.js`. The task names it, and the header 
 ugrep: warning: components: No such file or directory
 core/data-table.js:2: * DataTable's rules (components/ui/data-table.js), shared with the plain-JS engine: filter, sort and page rows. The
 core/data-table.js:119: * dataTable: DataTable's behavior on its server-rendered markup, for the plain-JS engine: a
-styles/components/form.css:9:  min-height: 44px; /* touch target at 375 px (rule 16): inputs, selects and the search box of a DataTable */
+components/form/form.css:9:  min-height: 44px; /* touch target at 375 px (rule 16): inputs, selects and the search box of a DataTable */
 styles/components/table.css:2:/* TABLE (DataTable in components/ui/data-table.js, or any <table class="table">).
 markup/settings.json:24:  "DataTable": {"kind": "component", "admin": ["rows"], "settings": {"columns": {"type": "text", "sanitize": "text"}, "label": {"type": "text", "about": "*", "sanitize": "text", "validate": "required"}, "pageSize": {"type": "number", "about": "Rows per page; 0 shows them all", "default": 10, "sanitize": "number"}, "search": {"type": "boolean", "about": "The filter box", "default": true, "sanitize": "boolean"}}, "version": 1},
 ```

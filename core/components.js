@@ -9,7 +9,7 @@ import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { toastSI, setupToast } from './toasts';
 import { connectPager, setupSliderPager } from './slider-pager';
-import './forms'; // Form and StepForm: define() in core/forms.js
+import '../components/form/form'; // Form and StepForm: define() in components/form/form.js
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a

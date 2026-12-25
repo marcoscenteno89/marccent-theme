@@ -14,7 +14,7 @@ core/tag-input.js:44:// One tag as TagInput renders it: its text and a remove bu
 core/tag-input.js:58: * tagInput: TagInput's behavior on its server-rendered markup, for the plain-JS engine: a
 markup/settings.json:67:  "TagInput": {"kind": "component", ...}
 ```
-Also matched by `tag-input` (hyphen), in styles: `styles/components/form.css:24: [data-component="tag-input"] > input:focus-visible { box-shadow: none; }`. The markup renderer that prints the component is `scripts/markup-renderers/forms.mjs:87-96` (its comment names `components/widgets/tag-input.js`, which is not on master).
+Also matched by `tag-input` (hyphen), in styles: `components/form/form.css:24: [data-component="tag-input"] > input:focus-visible { box-shadow: none; }`. The markup renderer that prints the component is `scripts/markup-renderers/forms.mjs:87-96` (its comment names `components/widgets/tag-input.js`, which is not on master).
 
 Command: `grep -n "addEventListener\|setTimeout\|setInterval\|function \|=>" core/tag-input.js`:
 ```
