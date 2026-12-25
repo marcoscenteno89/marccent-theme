@@ -62,6 +62,16 @@
         "align": "justify-self-start"
       },
       "html": "<a href=\"/quote\" class=\"btn justify-self-start primary\" aria-label=\"Get a quote\" title=\"Get a quote\" data-component=\"button\"><i data-component=\"icon\" class=\"fa-solid fa-file-lines btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Get a quote</span></a>"
+    },
+    {
+      "case": "lifts onto a ledge, the icon steps forward",
+      "fields": {
+        "label": "Message me",
+        "href": "/contact",
+        "icon": "message",
+        "classes": "primary hover-lift hover-nudge"
+      },
+      "html": "<a href=\"/contact\" class=\"btn primary hover-lift hover-nudge\" aria-label=\"Message me\" title=\"Message me\" data-component=\"button\"><i data-component=\"icon\" class=\"fa-solid fa-message btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Message me</span></a>"
     }
   ],
   "cardButton": [
@@ -320,6 +330,20 @@
         "content": "<p>Admit one</p>"
       },
       "html": "<article class=\"bg-primary-tint round pad grid cols-1 grid-top gap-sm text-center justify-center variant-ticket\"><p>Admit one</p></article>"
+    },
+    {
+      "case": "a top bar on hover, a photo that zooms",
+      "fields": {
+        "surface": "bg border",
+        "round": true,
+        "padding": "pad",
+        "gap": "gap-sm",
+        "hover": "hover-bar",
+        "center": false,
+        "classes": "hover-zoom",
+        "content": "<img src=\"/media/hero.jpg\" alt=\"A field at dawn\" width=\"1600\" height=\"900\" loading=\"lazy\"><p>Inside</p>"
+      },
+      "html": "<article class=\"bg border round pad grid cols-1 grid-top gap-sm hover-bar hover-zoom\"><img src=\"/media/hero.jpg\" alt=\"A field at dawn\" width=\"1600\" height=\"900\" loading=\"lazy\"><p>Inside</p></article>"
     }
   ],
   "menu": [
