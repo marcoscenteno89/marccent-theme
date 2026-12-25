@@ -12,6 +12,7 @@
 @import "./components/carousel.css";
 @import "./components/chip.css";
 @import "./components/clock.css";
+@import "./components/code-tabs.css";
 @import "./components/orbit.css";
 @import "./components/compare.css";
 @import "./components/consent.css";
@@ -24,10 +25,12 @@
 @import "./components/marquee.css";
 @import "./components/menu.css";
 @import "./components/modal.css";
+@import "./components/pagination.css";
 @import "./components/popover.css";
 @import "./components/radar.css";
 @import "./components/rating.css";
 @import "./components/scene.css";
+@import "./components/section.css";
 @import "./components/sidebar.css";
 @import "./components/table.css";
 @import "./components/theme-editor.css";

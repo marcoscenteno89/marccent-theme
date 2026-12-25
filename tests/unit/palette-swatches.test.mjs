@@ -6,32 +6,11 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { build } from 'esbuild';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { loadModule } from './load-module.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-
-async function loadModule(source) {
-  const result = await build({
-    absWorkingDir: ROOT,
-    entryPoints: [ source ],
-    bundle: true,
-    write: false,
-    format: 'esm',
-    platform: 'node',
-    loader: { '.js': 'jsx', '.css': 'empty' },
-    define: { 'process.env.NODE_ENV': '"test"' },
-    logLevel: 'silent',
-  });
-  const dir = mkdtempSync(join(tmpdir(), 'palette-swatches-'));
-  const file = join(dir, 'bundle.mjs');
-  writeFileSync(file, result.outputFiles[0].text);
-  return import(pathToFileURL(file).href);
-}
-
 const { inUseId } = await loadModule(join(ROOT, 'core', 'palette-swatches.js'));
 const palettes = [ { id: 'ocean' }, { id: 'sunset' }, { id: 'custom-1' } ];
 

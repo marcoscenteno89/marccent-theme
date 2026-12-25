@@ -5,7 +5,8 @@
     "on": [
       "Card",
       "Section",
-      "Alert"
+      "Alert",
+      "Modal"
     ],
     "properties": {
       "--notch": "the notches' radius (1rem)",

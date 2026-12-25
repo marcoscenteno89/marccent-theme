@@ -2,9 +2,6 @@
 /* MENU (Menu in components/ui/menu.js). Layout comes from layout.css on the markup; this is the look. */
 @layer components {
 .menu-link {
-  display: inline-grid;
-  grid-auto-flow: column;
-  align-items: center;
   justify-content: start;
   gap: var(--space-sm);
   padding: var(--space-xs) var(--space-sm);
@@ -14,6 +11,7 @@
   white-space: nowrap;
   cursor: pointer;
   min-width: 0; /* may shrink inside its grid cell */
+  min-height: 44px; /* a touch target (rule 16): a link or a dropdown's summary, padding counted */
 }
 
 /* A <button> as a menu item (it opens a dialog rather than a page): the browser's button look goes. */
@@ -190,3 +188,8 @@ button.menu-link { border: 0; background: none; font: inherit; text-align: start
 
 /* Unlayered, to take back the panel's own utility classes (border, shadow, pad) in a vertical menu. */
 .menu-vertical .menu-dropdown > .menu-panel { box-shadow: none; padding-block: 0; border-width: 0 0 0 var(--border-width); border-radius: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-quiet > :is(.menu-link, .menu-dropdown > summary) { transition: none; }
+  .menu-quiet .menu-dropdown > summary::after { transition: none; }
+}

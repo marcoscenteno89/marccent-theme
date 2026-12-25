@@ -14,4 +14,8 @@
     .btn { transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), background-color var(--duration); }
     .btn:hover { transform: translateY(-3px) rotate(-1.5deg); }
   }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
 }

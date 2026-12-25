@@ -26,7 +26,8 @@ const applySiteTheme = (theme) => {
   html.classList.toggle('glass', !!theme.glass);
   html.dataset.design = theme.design ?? DEFAULT_DESIGN;
   // The fonts this style and the site's roles use, linked once each (lib/fonts.js); the roles' variables over the style's.
-  const roles = theme.fonts ?? defaults.fonts ?? {};
+  // The role fonts are the four font* site settings on the theme (lib/singleton.js), mapped to the role names.
+  const roles = { body: theme.fontBody, heading: theme.fontHeading, display: theme.fontDisplay, mono: theme.fontMono };
   for (const [ prop, v ] of Object.entries(fontVars(roles))) html.style.setProperty(prop, v);
   loadFonts(fontsFor(html.dataset.design, roles));
   if (theme.hover) {

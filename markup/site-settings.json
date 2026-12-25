@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "fontBody": {"type": "text", "about": "The body font: a registry font, or empty for the design style's", "choicesFrom": "fonts", "sanitize": "class"},
+    "fontHeading": {"type": "text", "about": "The heading font: a registry font, or empty for the design style's", "choicesFrom": "fonts", "sanitize": "class"},
+    "fontDisplay": {"type": "text", "about": "The display font: a registry font, or empty for the design style's", "choicesFrom": "fonts", "sanitize": "class"},
+    "fontMono": {"type": "text", "about": "The monospace font: a registry font, or empty for the design style's", "choicesFrom": "fonts", "sanitize": "class"}
+  },
+  "version": 1
+}
