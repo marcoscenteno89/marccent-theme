@@ -1,5 +1,7 @@
 import { MORPHS, mask } from '../lib/divider-shapes';
 import { watchInView } from './in-view';
+import { reducedMotion } from './motion';
+import { oncePerFrame } from './once-per-frame';
 
 /**
  * watchDivider: a section divider that follows the scroll (data-scroll): "parallax" slides and lowers its layers by
@@ -11,12 +13,10 @@ import { watchInView } from './in-view';
  */
 const watchDivider = (el) => {
   const kind = el.dataset.scroll;
-  if (!kind || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!kind || reducedMotion()) return;
   const morph = MORPHS[kind];
   const layers = [ ...el.children ];
-  let frame = 0;
   const update = () => {
-    frame = 0;
     const r = el.getBoundingClientRect(), vh = window.innerHeight;
     const f = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))); // 0 coming in at the bottom, 1 leaving at the top
     if (morph) {
@@ -26,7 +26,8 @@ const watchDivider = (el) => {
     // Sideways either way of center; down while low on the screen, settling as it rises (never up: no gap opens).
     for (const l of layers) l.style.translate = `${((f - .5) * (l.dataset.x || 0) / 2).toFixed(2)}% ${((1 - f) * (l.dataset.y || 0)).toFixed(1)}px`;
   };
-  const onScroll = () => { frame ||= requestAnimationFrame(update); };
+  const frame = oncePerFrame(update);
+  const onScroll = () => frame.request();
   let listening = false;
   const stopWatching = watchInView(el, (inView) => {
     if (inView === listening) return;
@@ -44,7 +45,7 @@ const watchDivider = (el) => {
     stopWatching();
     removeEventListener('scroll', onScroll);
     removeEventListener('resize', onScroll);
-    cancelAnimationFrame(frame);
+    frame.cancel();
   };
 };
 

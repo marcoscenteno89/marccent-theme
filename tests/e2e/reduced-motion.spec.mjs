@@ -90,9 +90,51 @@ test.describe('reduced motion switched on while the page is up', () => {
     await orbit.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const turning = () => page.evaluate(() => document.getAnimations()
       .filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('[data-component="orbit"]')).length);
-    await expect.poll(turning, { timeout: 3000 }).toBeGreaterThan(0);
+    // The change reaches the Orbit when the browser next renders a frame, which a loaded machine can delay: 10 s allows that
+    // and still fails a ring that never stops.
+    await expect.poll(turning, { timeout: 10000 }).toBeGreaterThan(0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect.poll(turning, { timeout: 3000, message: 'the ring still turns after the setting changed' }).toBe(0);
+    await expect.poll(turning, { timeout: 10000, message: 'the ring still turns after the setting changed' }).toBe(0);
+    noErrors();
+  });
+});
+
+// Whole page (issue #1305, rule 15 in docs/PRODUCT-LINE.md section 4): with the setting on, nothing on the cases page keeps
+// moving. One second after load, every running CSS animation or transition must be finished, paused, or have an effect of
+// 0.01 ms or less (a paused animation counts as stopped, Marcos, 2026-12-24), and no element may have an animation-name other
+// than none with an infinite iteration count. Runs at phone, tablet and desktop (the Playwright projects).
+test.describe('reduced motion: the whole cases page', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('the cases page stops every animation and transition', async ({ page }, testInfo) => {
+    const noErrors = await guardErrors(page);
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1000);
+    const violations = await page.evaluate(() => {
+      const found = [];
+      for (const animation of document.getAnimations()) {
+        if (!(animation instanceof CSSAnimation || animation instanceof CSSTransition)) continue;
+        if (animation.playState === 'finished' || animation.playState === 'paused') continue;
+        const timing = animation.effect ? animation.effect.getComputedTiming() : null;
+        const duration = timing && typeof timing.duration === 'number' ? timing.duration : Infinity;
+        if (duration <= 0.01) continue;
+        const target = animation.effect && animation.effect.target;
+        const name = animation instanceof CSSAnimation ? animation.animationName : animation.transitionProperty;
+        found.push(`${animation.constructor.name} "${name}" is ${animation.playState} on ${target ? target.tagName.toLowerCase() : 'no element'} (duration ${duration}ms)`);
+      }
+      for (const element of document.querySelectorAll('*')) {
+        const style = getComputedStyle(element);
+        if (style.animationName !== 'none' && style.animationIterationCount === 'infinite') {
+          found.push(`infinite animation "${style.animationName}" on ${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}`);
+        }
+      }
+      return found;
+    });
+    // A viewport shot, not fullPage: a full-length capture of the cases page took 16 s on desktop alone, which pushed the test
+    // past its 120 s budget on a loaded machine. The check above reads every animation, so the shot is only a record.
+    await page.screenshot({ path: join(SHOTS, `reduced-motion-cases-${testInfo.project.name}.png`) });
+    expect(violations, `motion still running with reduced motion:\n${violations.join('\n')}`).toEqual([]);
     noErrors();
   });
 });

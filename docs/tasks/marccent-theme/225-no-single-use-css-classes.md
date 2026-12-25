@@ -1,11 +1,11 @@
 # Task 225: add check for single-use CSS classes (rule 19)
-Status: open
+Status: done (warn only, per Marcos 2026-12-24); 22 existing component-part classes listed as exceptions to replace later
 Repo: marccent-theme
 Issue: marccent-theme#1296
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none
-Needs Marcos: none
+Needs Marcos: none (fail-or-warn answered: warn only)
 Decision: none (Marcos's card "Adopt all five", 2026-12-24, recorded as rules 14 to 19 in PRODUCT-LINE.md section 4; rule 19 typed in the project chat)
 
 ## Goal

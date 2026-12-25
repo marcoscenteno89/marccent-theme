@@ -24,14 +24,14 @@
 /* Ring: the dial and the readout in one cell. */
 .gauge-ring { grid-template-areas: "gauge"; place-items: center; }
 .gauge-ring > * { grid-area: gauge; }
-.gauge-ring .gauge-dial {
+.gauge-ring .gauge-dial { /* the ring is cut by .shape-ring (markup: class="gauge-dial shape-ring") */
+  --ring-hole: 76%;
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
   background:
     conic-gradient(var(--primary), var(--secondary) calc(var(--gauge-fill) * 100%), transparent 0),
     var(--border-color);
-  mask: radial-gradient(farthest-side, transparent 76%, #000 77%);
 }
 .gauge-ring .gauge-readout { line-height: 1.1; }
 

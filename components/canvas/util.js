@@ -10,9 +10,10 @@
  * Angles are always radians, regardless of p.angleMode().
  */
 
+import { rgbToHex } from '../../lib/util/class.js';
+
 // p5.Color.levels holds RGBA as 0-255; CSS rgba() wants alpha as 0-1.
 const toRgba = c => `rgba(${c.levels[0]}, ${c.levels[1]}, ${c.levels[2]}, ${c.levels[3] / 255})`;
-const toHex = (r, g, b) => `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
 
 // Accepts a number (square/uniform) or anything with x/y, and always returns a new p5.Vector,
 // so shapes never share a vector with the caller.
@@ -41,7 +42,7 @@ const canvasObserver = (p, node) => {
 const createColor = (p, fill=[], { stroke=null, weight=1 } = {}) => ({
   fill: [].concat(fill).map(c => {
     const color = p.color(c);
-    color.hex = toHex(...color.levels.slice(0, 3));
+    color.hex = rgbToHex(...color.levels.slice(0, 3));
     return color;
   }),
   stroke: stroke === null ? null : p.color(stroke),
