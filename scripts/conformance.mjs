@@ -9,6 +9,9 @@
  * Kinds: every component in markup/settings.json has one (component, container, pattern, variant: PRODUCT-LINE.md
  * 4.5); the patterns and variants still listed are reported, waiting to leave.
  *
+ * Outputs (PRODUCT-LINE.md 5, rule 7): each output a component declares in settings.json has a type, about and sanitize
+ * (the setting lists), and its component has a name setting, the form field the output is written into.
+ *
  * Admin: every kind of admin data a component needs (markup/settings.json) is one of outputs.json's kinds, and every
  * CMS Output says which of its tools provides each kind. Fails on a kind that isn't defined; reports (and
  * with --strict fails on) a kind a CMS Output has no tool for yet, and components whose settings aren't written.
@@ -208,6 +211,23 @@ if (option('--render')) {
         if (wrong) { console.log(`FAIL settings: ${component}.${key}: ${wrong}`); failed++; }
       }
     }
+    // Each output (PRODUCT-LINE.md 5, rule 7): the component writes it into the form field named by its `name` setting, so
+    // it is declared in the same shape as a setting (type, about, sanitize). Components without outputs are not checked.
+    const outputsBefore = failed;
+    let outputCount = 0;
+    let outputComponents = 0;
+    for (const [component, s] of Object.entries(settings)) {
+      if (!s.outputs) continue;
+      outputComponents++;
+      for (const [key, v] of Object.entries(s.outputs)) {
+        outputCount++;
+        const wrong = !v.type ? 'no type' : !TYPES.includes(v.type) ? `type "${v.type}"` : !v.about ? 'no about'
+          : !v.sanitize ? 'no sanitize' : !SANITIZE.includes(v.sanitize) ? `sanitize "${v.sanitize}"` : '';
+        if (wrong) { console.log(`FAIL outputs: ${component}.${key}: ${wrong}`); failed++; }
+        if (!s.settings?.name) { console.log(`FAIL outputs: ${component}.${key} is declared on a component with no name setting (the form field's name, PRODUCT-LINE.md 5, rule 7)`); failed++; }
+      }
+    }
+    if (failed === outputsBefore) console.log(outputCount ? `ok   outputs: ${outputCount} declared on ${outputComponents} components, each with a type, about, sanitize and a name setting` : 'ok   outputs: none declared');
     // Each setting is a prop of its component by the same full-word name (5.4; content is its children), read from the
     // component's source: the settings can't drift from the code, and a short prop can't come back.
     // components/ is gone (#1213): no source is left to read, so the props check is reported, not run, for those components.

@@ -278,8 +278,9 @@ changed deliberately, here first.
    `outputs`, in the same shape as a setting (`type`, `about`, `sanitize`). A map position is two outputs and two fields,
    `lat` and `long`, because a field holds one value. Only the same form is targeted (no `form` attribute). Values go
    from the component to the field only, never back. Adapters take this from settings.json and do not copy it.
-8. **Checked:** none yet. The check (`npm run conformance` reading `outputs`, and each output's `name` setting) is part of
-   issue #233, which is not built yet, so until then this rule has no check (2.8 says so).
+8. **Checked:** `npm run conformance` (in `npm test`, task #1612, part of #233) fails on an output with no `type`, `about` or
+   `sanitize`, a `type` or `sanitize` that is not in the setting lists, or an output on a component with no `name` setting,
+   and names the component and the output. Components without `outputs` are not checked.
 
 ## 6. Data: content comes from the admin, not from a block
 
