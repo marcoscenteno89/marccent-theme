@@ -6,6 +6,7 @@ README (Versions → What a version promises).
 ## Unreleased
 
 ### Added
+- Position classes: `.fixed-start`, `.fixed-end`, `.absolute-top`, `-bottom`, `-start`, `-end`, and the four corners of each (`.fixed-bottom-end`, `.absolute-top-end`…). `.inset-xs` to `.inset-xl` set the distance from the edge (#191).
 - Generic motion classes for any element, in styles/base/animations.css (GENERIC MOTION): `.motion-fade`, `.motion-spin`, `.motion-breathe`, `.motion-bob`. Reduced motion stops them (task 106, #837).
 
 ## 1.0.0-rc.29
