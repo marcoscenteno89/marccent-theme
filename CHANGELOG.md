@@ -8,6 +8,12 @@ README (Versions → What a version promises).
 ### Added
 - Generic motion classes for any element, in styles/base/animations.css (GENERIC MOTION): `.motion-fade`, `.motion-spin`, `.motion-breathe`, `.motion-bob`. Reduced motion stops them (task 106, #837).
 
+### Changed
+- Form's files are in one folder: `components/form/form.js` (was in `core/`) and `components/form/form.css` (was in `styles/components/`). `dist/` and `styles/components.css` give the same styles; a site that imported Form's stylesheet by its old path imports `styles/components.css` instead (#1501)
+
+### Fixed
+- The package includes `components/`. Without it, `core/browser.js` couldn't load the canvas moved there by #1500 (#1501)
+
 ## 1.0.0-rc.29
 
 ### Changed

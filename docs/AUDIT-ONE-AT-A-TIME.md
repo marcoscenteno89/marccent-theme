@@ -126,7 +126,7 @@ C. CSS files (98). One task per folder under styles/ (base, components, layout, 
 - styles/components/consent.css
 - styles/components/divider.css
 - styles/components/dock.css
-- styles/components/form.css
+- components/form/form.css
 - styles/components/gauge.css
 - styles/components/header.css
 - styles/components/icons.css

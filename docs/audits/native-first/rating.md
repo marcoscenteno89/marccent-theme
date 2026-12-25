@@ -14,9 +14,9 @@ styles/components/rating.css:3:   Rating: a fieldset of labels, each holding a h
 markup/settings.json:56:  "Rating": {"kind": "component", "admin": [], "settings": {"name": {"type": "text", "about": "*", ... (line cut at 120 characters)
 ```
 
-Command 2: a case-insensitive search for `rating` in every JS file on master (`git ls-files '*.js' '*.mjs'`, then `grep -n -i "radio\|fieldset\|stars\|--value\|rating\|checked"`), without tests and the markup script. Hits that are not Rating's: `core/count-up.js:23` (a comment about reduced motion), `core/forms.js:92, 98` (StepForm's fieldsets), `core/settings-panel.js:29, 95` (the settings panel's own checkboxes). No `.js` file names Rating. Zero handlers, timers or state changes belong to Rating.
+Command 2: a case-insensitive search for `rating` in every JS file on master (`git ls-files '*.js' '*.mjs'`, then `grep -n -i "radio\|fieldset\|stars\|--value\|rating\|checked"`), without tests and the markup script. Hits that are not Rating's: `core/count-up.js:23` (a comment about reduced motion), `components/form/form.js:92, 98` (StepForm's fieldsets), `core/settings-panel.js:29, 95` (the settings panel's own checkboxes). No `.js` file names Rating. Zero handlers, timers or state changes belong to Rating.
 
-Command 3, the audit template's step 2 on the generic JS that every form and component runs through (`grep -n "addEventListener\|setTimeout\|setInterval\|function \|=>" core/forms.js core/enhance.js core/components.js core/listen.js`). Hits that touch a Rating input: `core/forms.js:53` only (`Object.fromEntries(new FormData(form))`). Every other hit is generic and does not name Rating, so it is marked "not JS for Rating" below.
+Command 3, the audit template's step 2 on the generic JS that every form and component runs through (`grep -n "addEventListener\|setTimeout\|setInterval\|function \|=>" components/form/form.js core/enhance.js core/components.js core/listen.js`). Hits that touch a Rating input: `components/form/form.js:53` only (`Object.fromEntries(new FormData(form))`). Every other hit is generic and does not name Rating, so it is marked "not JS for Rating" below.
 
 Command 4, the renderer that writes Rating's markup: `scripts/markup-renderers/data.mjs:250-267` (the `rating` function). Its settings are read from `f.name`, `f.maximum`, `f.icon`, `f.label` and `f.links`. `f.required`, `f.defaultValue` and `f.disabled` are not read anywhere in the function (grep for `f.required`, `f.disabled`, `f.defaultValue` in `data.mjs` returns nothing).
 
@@ -36,7 +36,7 @@ Each row is a behavior of Rating. None is a JS piece on master, so the "Where no
 | not JS: `markup/settings.json:56` (`defaultValue`) and `scripts/markup-renderers/data.mjs:263` | Setting: "The star picked at first". The renderer does not write `checked`, so the setting has no effect. | yes | `checked` on the radio whose `value` is the default. MDN (radio page): `checked` marks "the default selected one in the group". | support: unclear | n/a |
 | not JS: `markup/settings.json:56` (`disabled`) and `styles/components/rating.css:11` (`.rating:disabled`) | Setting: "Can't be changed". The renderer does not write `disabled`, so the setting has no effect; the CSS already expects a disabled row. | yes | `disabled` on the radios, or on the fieldset (a disabled fieldset disables its controls). MDN for `disabled` was not checked in this audit. | support: unclear | n/a |
 | not JS: `scripts/markup-renderers/data.mjs:257-259` (links mode) | With `links`, each star is an `<a href>` in a `role="group"` div. No script. | yes | `<a href>`, `role="group"` (already in use) | support: unclear | n/a |
-| `core/forms.js:53` (generic form submit, not Rating's) | Reads the form's values with `new FormData(form)`, which includes the picked star. | yes | `FormData` over the form's controls (the radio group's value is sent natively) | support: unclear | n/a |
+| `components/form/form.js:53` (generic form submit, not Rating's) | Reads the form's values with `new FormData(form)`, which includes the picked star. | yes | `FormData` over the form's controls (the radio group's value is sent natively) | support: unclear | n/a |
 | not JS: `styles/components/rating.css:10, 12, 29-31` (`prefers-reduced-motion`) | Transitions and hover scale, turned off for reduced motion. | yes | `prefers-reduced-motion` media query (CSS) | support: unclear | n/a |
 
 ## Changes
@@ -46,7 +46,7 @@ Each row is a behavior of Rating. None is a JS piece on master, so the "Where no
 No change is made in this PR. Each item above becomes a `code` issue only after Marcos OKs it.
 
 ## JS still needed
-- none on master. Native cannot do this part, but none is needed: the stars, their hover preview, their focus ring and their reduced-motion handling are all CSS over native radios and links, and the form value is read by `FormData` in `core/forms.js:53`, which is native.
+- none on master. Native cannot do this part, but none is needed: the stars, their hover preview, their focus ring and their reduced-motion handling are all CSS over native radios and links, and the form value is read by `FormData` in `components/form/form.js:53`, which is native.
 
 ## Open for Marcos
 - Support, in one question: `docs/SUPPORT-MATRIX.md` covers Node, WordPress, PHP, browsers and screen widths, and has no row for HTML elements, attributes or CSS selectors (`input type="radio"`, `required`, `checked`, `disabled`, `:has()`, `:checked`, `:hover`, `:focus-visible`, `meter`, `FormData`). Every such row above is `support: unclear` and is not decided here. Should the matrix list the browser features Marccent relies on, and with which browsers' minimum versions? Owner: Marcos. Give to: Hub.

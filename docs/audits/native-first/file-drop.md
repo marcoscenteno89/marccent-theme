@@ -2,7 +2,7 @@ MDN page checked: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/inpu
 Task: 186. Head: 31130e33ca6e7c229c6c905792c5e023a7275b1a. Date: 2026-12-24.
 Also checked on MDN (read 2026-12-24): HTML Drag and Drop API (https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API), DataTransfer (https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer), HTMLInputElement/files (https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/files), URL.createObjectURL_static (https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static), and the global attribute `hidden` (https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/hidden).
 
-Files read (not changed): core/file-drop.js; the FileDrop entry in markup/settings.json; the FileDrop markup in scripts/markup-renderers/forms.mjs (lines 49-60); the FileDrop styles in styles/components/form.css (lines 76-83); docs/SUPPORT-MATRIX.md.
+Files read (not changed): core/file-drop.js; the FileDrop entry in markup/settings.json; the FileDrop markup in scripts/markup-renderers/forms.mjs (lines 49-60); the FileDrop styles in components/form/form.css (lines 76-83); docs/SUPPORT-MATRIX.md.
 
 ## Searched
 
@@ -44,7 +44,7 @@ ugrep: warning: components: No such file or directory
 core/components.js:199:// FileDrop: drop zone, checks and the list of chosen files (core/file-drop.js).
 core/file-drop.js:45: * fileDrop: FileDrop's behavior (components/ui/file-drop.js) on its server-rendered markup, for the plain-JS engine:
 markup/settings.json:31:  "FileDrop": {"kind": "component", "admin": [], "settings": {"name": {"type": "text", "about": "*", "sanitize": "text", "validate": "required"}, "label": {"type": "text", "about": "The zone's text", "default": "Drop files here or click to choose", "sanitize": "text"}, "hint": {"type": "text", "about": "A line under it: the limits, e.g. \"PNG or JPG, up to 5 MB\"", "sanitize": "text"}, "accept": {"type": "text", "about": "As the input's: \".pdf, image/*\"", "sanitize": "text"}, "multiple": {"type": "boolean", "about": "Several files; each drop or pick adds to the list", "default": false, "sanitize": "boolean"}, "maximumSize": {"type": "number", "about": "Largest file, in bytes", "sanitize": "number"}}, "version": 2},
-styles/components/form.css:76:/* FILE DROP (FileDrop in components/ui/file-drop.js): a dashed zone ([data-drop-zone]: border border-dashed bg-muted
+components/form/form.css:76:/* FILE DROP (FileDrop in components/ui/file-drop.js): a dashed zone ([data-drop-zone]: border border-dashed bg-muted
 ```
 
 Found by a further grep (not in the task's list): the markup is written by `scripts/markup-renderers/forms.mjs` (its header comment and `fileDrop` at line 49), and the e2e specs `tests/e2e/file-drop.spec.mjs` and `tests/e2e/lazy-setups-forms-theme.spec.mjs` mention it. `core/components.js:200` loads `fileDrop` lazily.

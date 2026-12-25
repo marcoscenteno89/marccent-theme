@@ -13,7 +13,7 @@
  * CMS Output says which of its tools provides each kind. Fails on a kind that isn't defined; reports (and
  * with --strict fails on) a kind a CMS Output has no tool for yet, and components whose settings aren't written.
  *
- * Sizing (PRODUCT-LINE.md section 4, rule 9): no component in styles/components sets its own width or outer margin.
+ * Sizing (PRODUCT-LINE.md section 4, rule 9): no component's stylesheet (styles/components/, components/<name>/) sets its own width or outer margin.
  * Fails on a width, max-width, min-width or margin on a component's root (the selector is the root itself, with no
  * part after it) that its kind doesn't allow: a block fills its parent, an inline control fits its content, an
  * overlay is exempt. ROOTS below names each root's kind; SIZING_EXCEPTIONS each open ticket that excuses one.
@@ -37,13 +37,18 @@
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFragment } from 'parse5';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+// Every .css file under a folder, as full paths; and every component's own stylesheet: styles/components/<name>.css, or
+// components/<name>/<name>.css once the component has its folder (the layout in #1498).
+const cssUnder = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? cssUnder(join(d, e.name)) : e.name.endsWith('.css') ? [ join(d, e.name) ] : []));
+const componentCss = () => [ 'styles/components', 'components' ].flatMap((d) => cssUnder(join(ROOT, d))).sort((a, b) => (basename(a) < basename(b) ? -1 : 1));
+const allCss = () => [ 'styles', 'components' ].flatMap((d) => cssUnder(join(ROOT, d)));
 const strict = args.includes('--strict');
 const themeOnly = args.includes('--theme');
 const reference = resolve(option('--reference') ?? join(ROOT, 'markup/reference.json'));
@@ -309,7 +314,6 @@ const HOVER_EXCEPTIONS = [
 
 if (!option('--adapter') && !option('--render')) {
   const kindOf = Object.fromEntries(Object.entries(ROOTS).flatMap(([kind, roots]) => roots.map((r) => [r, kind])));
-  const dir = join(ROOT, 'styles/components');
   const before = failed;
   let checked = 0;
   // Split on a character outside parentheses (a selector list's commas, a compound's combinators).
@@ -324,8 +328,9 @@ if (!option('--adapter') && !option('--render')) {
     }
     return out.map((p) => p.trim()).filter(Boolean);
   };
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.css')).sort()) {
-    const css = readFileSync(join(dir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const path of componentCss()) {
+    const file = basename(path);
+    const css = readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     if (![...css.matchAll(/\.([a-z][a-z0-9-]*)/g)].some((m) => kindOf[m[1]])) {
       console.log(`FAIL sizing ${file}: none of its classes is in ROOTS (scripts/conformance.mjs): say what kind it is`);
       failed++;
@@ -364,12 +369,11 @@ if (!option('--adapter') && !option('--render')) {
 // file that names it after a combinator fails. STYLES_EXCEPTIONS: open tickets that excuse one, "file root" → ticket.
 const STYLES_EXCEPTIONS = {};
 if (!option('--adapter') && !option('--render')) {
-  const dir = join(ROOT, 'styles/components');
   // Shared parts: classes in ROOTS that are a part of any box, not a component; each box styles its own.
   const SHARED_PARTS = { header: 'the title row of any box (header.css): a modal\'s, a toast\'s, a card\'s' };
   const all = Object.values(ROOTS).flat().filter((r) => !SHARED_PARTS[r]);
-  const files = readdirSync(dir).filter((f) => f.endsWith('.css')).sort()
-    .map((f) => [ f, readFileSync(join(dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '') ]);
+  const files = componentCss()
+    .map((f) => [ basename(f), readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '') ]);
   const commas = (text) => { const out = [ '' ]; let depth = 0; for (const ch of text) { if (ch === '(') depth++; if (ch === ')') depth--; if (!depth && ch === ',') out.push(''); else out[out.length - 1] += ch; } return out; };
   // :is() and :where() lists are expanded one level, so each of their selectors is checked on its own.
   const expand = (sel) => { const m = sel.match(/:(?:is|where)\(([^()]*)\)/); return m ? commas(m[1]).flatMap((alt) => expand(sel.replace(m[0], alt.trim()))) : [ sel ]; };
@@ -414,10 +418,9 @@ if (!option('--adapter') && !option('--render')) {
 // md 48rem, lg 64rem), except the .span-N steps, which follow the grid's columns (layout.css).
 if (!option('--adapter') && !option('--render')) {
   const SCALE = [ '40rem', '48rem', '64rem' ];
-  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.css') ? [ join(d, e.name) ] : []));
   const before = failed;
   let checked = 0;
-  for (const file of walk(join(ROOT, 'styles'))) {
+  for (const file of allCss()) {
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const m of css.matchAll(/@(?:media|container)\s*\(([^)]*)\)\s*\{([^{}]*)\{/g)) {
       const width = m[1].match(/(?:min-width:|max-width:|width\s*[<>]=?)\s*([\d.]+(?:rem|px|em))/)?.[1];
@@ -434,10 +437,11 @@ if (!option('--adapter') && !option('--render')) {
 // Every component's stylesheet is in components.css (#139), so a server-rendered page gets them all; icons.css and
 // header.css come with core.css instead.
 if (!option('--adapter') && !option('--render')) {
+  const importPath = (f) => { const path = relative(join(ROOT, 'styles'), f); return path.startsWith('.') ? path : `./${ path }`; };
   const IN_CORE = [ 'icons.css', 'header.css' ];
   const imported = readFileSync(join(ROOT, 'styles/components.css'), 'utf8');
-  const left = readdirSync(join(ROOT, 'styles/components')).filter((f) => f.endsWith('.css') && !IN_CORE.includes(f) && !imported.includes(`./components/${f}"`));
-  for (const f of left) console.log(`FAIL imports: styles/components/${f} isn't in styles/components.css, so dist/ and server-rendered pages lack it`);
+  const left = componentCss().filter((f) => !IN_CORE.includes(basename(f)) && !imported.includes(`"${ importPath(f) }"`)).map((f) => f.slice(ROOT.length + 1));
+  for (const f of left) console.log(`FAIL imports: ${f} isn't in styles/components.css, so dist/ and server-rendered pages lack it`);
   failed += left.length;
   if (!left.length) console.log('ok   imports: every component stylesheet is in components.css');
 }
@@ -448,13 +452,12 @@ if (!option('--adapter') && !option('--render')) {
 // a new one fails. Delete a line when its rule moves.
 if (!option('--adapter') && !option('--render')) {
   const COMPONENT_CLASSES = { button: [ 'btn' ] }; // a component whose class isn't its file's name
-  const components = readdirSync(join(ROOT, 'styles/components')).filter((f) => f.endsWith('.css')).map((f) => f.slice(0, -4))
+  const components = componentCss().map((f) => basename(f, '.css'))
     .flatMap((n) => [ n, ...(COMPONENT_CLASSES[n] ?? []) ]);
   const namesComponent = (selector) => /\[data-component[=\]]/.test(selector)
     || [ ...selector.matchAll(/\.([a-z][\w-]*)/g) ].some(([ , c ]) => components.some((n) => c === n || c.startsWith(`${ n }-`)));
-  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.css') ? [ join(d, e.name) ] : []));
   const before = failed;
-  for (const file of walk(join(ROOT, 'styles'))) {
+  for (const file of allCss()) {
     const rel = file.slice(ROOT.length + 1);
     if (rel === 'styles/hovers.css') continue;
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -488,8 +491,7 @@ if (!option('--adapter') && !option('--render')) {
     const body = section.replace(/\/\*[\s\S]*?\*\//g, '');
     const defined = new Set([ ...body.matchAll(/\.(motion-[\w-]+)/g) ].map(([ , c ]) => c));
     const used = new Set();
-    const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.css') ? [ join(d, e.name) ] : []));
-    for (const file of walk(join(ROOT, 'styles'))) {
+      for (const file of allCss()) {
       for (const [ , c ] of readFileSync(file, 'utf8').matchAll(/\.(motion-[\w-]+)/g)) used.add(c);
     }
     for (const c of used) {
@@ -498,7 +500,7 @@ if (!option('--adapter') && !option('--render')) {
       failed++;
     }
     const names = [ ...body.matchAll(/([^{}]+)\{/g) ].map(([ , s ]) => s.trim()).filter((s) => s && !s.startsWith('@'));
-    const components = readdirSync(join(ROOT, 'styles/components')).filter((f) => f.endsWith('.css')).map((f) => f.slice(0, -4));
+    const components = componentCss().map((f) => basename(f, '.css'));
     for (const selector of names) {
       const isComponent = /\[data-component[=\]]/.test(selector)
         || [ ...selector.matchAll(/\.([a-z][\w-]*)/g) ].some(([ , c ]) => components.some((n) => c === n || c.startsWith(`${ n }-`)));

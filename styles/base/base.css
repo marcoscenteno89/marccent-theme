@@ -79,7 +79,7 @@ img, svg { vertical-align: middle; }
    so any class wins; not inside Google Maps, whose tiles break when their width is capped. */
 :where(img:not(.gm-style img)) { max-width: 100%; height: auto; }
 
-/* FORM ELEMENTS: take the page font; fieldsets are plain groups (StepForm steps). Look: .input (components/form.css). */
+/* FORM ELEMENTS: take the page font; fieldsets are plain groups (StepForm steps). Look: .input (components/form/form.css). */
 input, button, select, optgroup, textarea {
   margin: 0;
   font-family: inherit;

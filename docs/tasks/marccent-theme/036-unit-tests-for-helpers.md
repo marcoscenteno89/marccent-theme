@@ -31,7 +31,7 @@ Batch 2 (state and events): `lib/store.js`, `core/store.js`, `lib/in-view.js`, `
 
 Batch 3 (theme and fonts): `lib/design.js`, `lib/fonts.js`, `lib/context.js`, `lib/link.js`, `lib/dialog-focus.js`, `core/apply.js`, `core/typeset.js`, `core/browser.js`.
 
-Batch 4 (components' logic): `core/canvas.js`, `core/canvas-background.js`, `core/count-up.js`, `core/countdown.js`, `core/counter.js`, `core/compare.js`, `core/code-view.js`, `core/consent.js`, `core/data-table.js`, `core/divider.js`, `core/expand.js`, `core/file-drop.js`, `core/forms.js`, `core/maps.js`, `core/parallax.js`, `core/place.js`, `core/radial.js`, `core/step-bar.js`, `core/tag-input.js`, `core/toasts.js`, `core/tooltip.js`, `core/components.js`, `core/enhance.js`.
+Batch 4 (components' logic): `core/canvas.js`, `core/canvas-background.js`, `core/count-up.js`, `core/countdown.js`, `core/counter.js`, `core/compare.js`, `core/code-view.js`, `core/consent.js`, `core/data-table.js`, `core/divider.js`, `core/expand.js`, `core/file-drop.js`, `components/form/form.js`, `core/maps.js`, `core/parallax.js`, `core/place.js`, `core/radial.js`, `core/step-bar.js`, `core/tag-input.js`, `core/toasts.js`, `core/tooltip.js`, `core/components.js`, `core/enhance.js`.
 
 Internal helpers (Marcos, 2026-12-07; not public): `core/components.js`, `core/enhance.js`, `core/apply.js`, `core/browser.js`. They are in the batches above; their tests are still required. `components/theme/core.js`, `components/theme/designs.js`, `components/theme/hoc.js`, `components/pause-offscreen.js` are internal too and get no case, but their logic moves with task 021.
 
