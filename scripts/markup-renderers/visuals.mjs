@@ -46,6 +46,14 @@ const orbit = (f) => {
   const wedge = Math.min(40, 320 / count);
   const itemSize = `min(20cqi, calc(var(--orbit-radius) * ${(6.9 / count).toFixed(4)}))`;
   const tilt = f.tilt ?? 0;
+  // oval (its height as a share of its width; 1: a circle, and no tilt): the ring is squashed to it, items follow it. Then
+  // each item, the hub and the centre image are squashed back, so they stay round and their text upright (the wheel and
+  // the pointer stay in the ring's shape). A tilt is its own squash, and an oval is not drawn with it.
+  const oval = f.oval > 0 && !tilt ? f.oval : 1;
+  const squashed = tilt || oval !== 1;
+  const flat = tilt ? [ 1, ORBIT_SQUASH ] : [ Math.min(1, 1 / oval), Math.min(1, oval) ];
+  const counter = `${1 / flat[0]} ${1 / flat[1]}`;
+  const keepRound = oval !== 1 ? ` style="scale:${counter}"` : '';
   const sync = !!f.sync;
   const autoPlay = !!f.autoPlay;
   const interval = f.interval ?? 4000;
@@ -64,7 +72,7 @@ const orbit = (f) => {
   // Style on the root: the tilt, then the radius (--orbit-radius) and the pointer's width (--wedge) when set.
   const declarations = [
     tilt ? `rotate:${tilt}deg` : undefined,
-    tilt ? `scale:1 ${ORBIT_SQUASH}` : undefined,
+    squashed ? `scale:${flat[0]} ${flat[1]}` : undefined,
     f.radius ? `--orbit-radius:${esc(f.radius)}` : undefined,
     f.wedge ? `--wedge:${esc(f.wedge)}` : undefined,
   ].filter(Boolean).join(';');
@@ -73,13 +81,13 @@ const orbit = (f) => {
   // Wheel: the image that turns to face the picked item (drawn pointing right at 0deg); a direct child of the stack.
   const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel">` : '';
   // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
-  const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
+  const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center"${keepRound}>` : '';
   const hub = items.length && f.hub !== false
-    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
+    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"${keepRound}><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
     : '';
   const list = items.length
     ? `<ul class="stack w-100 h-100 orbit-list">${items.map((item, i) => orbitItem(item, {
-      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined,
+      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: squashed ? counter : undefined,
     })).join('')}</ul>`
     : '';
   return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle orbit-stack">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
@@ -90,7 +98,7 @@ const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   const glyph = typeof item.icon === 'string' ? icon(item.icon.startsWith('fa-') ? item.icon.replace(/^fa-/, '') : item.icon, {}) : '';
   const classes = ['circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
   // color:inherit stays inline on purpose (one-off, #1332): the unlayered [data-theme] .bg rule sets the button's color and beats a layered class.
-  const style = ['color:inherit', picked ? 'border-color:var(--primary)' : undefined, unsquash ? `scale:1 ${unsquash}` : undefined]
+  const style = ['color:inherit', picked ? 'border-color:var(--primary)' : undefined, unsquash ? `scale:${unsquash}` : undefined]
     .filter(Boolean).join(';');
   const text = typeof item.text === 'string' ? attr('data-text', item.text) : '';
   const inner = sync

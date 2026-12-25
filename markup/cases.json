@@ -1466,6 +1466,29 @@
       }
     },
     {
+      "case": "an oval: the ring 60% as high as it is wide, the items on it and the hub kept round",
+      "fields": {
+        "oval": 0.6,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
       "case": "tilted, like an atom's ring: squashed, then turned 30 degrees",
       "fields": {
         "tilt": 30,
