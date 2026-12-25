@@ -20,6 +20,7 @@ Status: proposal by Hub, for Marcos. It is a rule once merged, so it takes effec
 | PHP | 8.0 and 8.3 (lint job) | `docs/tasks/marccent-content/002-ci-private-field-tests.md` says the existing lint job runs these | CI of marccent-content | No: the workflow file is not in this repo, so this is taken from a task text |
 | React (optional peer) | React 18 or 19 | `package.json` `peerDependencies` (optional) | none in CI | Yes. This goes away with the vanilla JS migration (the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24)) |
 | Marccent Blocks (WP plugin) | Pinned at a theme tag | `docs/RELEASES.md` "What a dependent does" | `npm run status` | Partly: the WordPress plugin header is in marccent-blocks, not here |
+| Native form attributes (Field) | `required`, `type`, `pattern`, `min`, `max`, `minlength`, `maxlength`, `autocomplete`, `inputmode`; the `:user-invalid` style | `markup/settings.json` (Field), `scripts/markup-renderers/forms.mjs`, `styles/components/form.css` | `tests/e2e/field.spec.mjs` (Playwright, Chromium only) and `npm test` (markup check) | Yes. Accepted 2026-12-25 (Marcos, Part 2 Q6). Firefox and WebKit are not run yet (Q1) |
 
 **Declared but not checked by any test in this repo:** WordPress version range, PHP version range, the browsers Firefox and Safari, and every host's PHP and WordPress versions (`docs/SITE-BUILD.md` section 11 says a site's host must match its plugin headers).
 
@@ -33,6 +34,8 @@ Marcos decided on 2026-12-11 ("accept all 8"). Each answer below is the recommen
   - Gap, stated plainly: marccent-content's lint job (`.github/workflows/ci.yml`, matrix `php: ['8.0', '8.3']`, read 2026-12-11) runs 8.0 and 8.3. It does not run 8.1 or 8.2. So the promised range has two versions with no test, and it has one tested version (8.0) outside the promise. A CI change in marccent-content would fix this. Not yet written as a task; it is in another repo, so Marcos decides when it goes out.
 - **Q4 (Node engines field): option A.** Code task: issue #745 (`docs/tasks/marccent-theme/071-package-engines-node-22.md`).
 - **Q5 (hosting): open.** Not part of the eight. Still Marcos's decision.
+
+- **Q6 (native form attributes): accepted.** Marcos, 2026-12-25 (card "Approve these five technical answers together?", answered "Approve all five"): `required`, `type`, `pattern`, `min`, `max`, `minlength`, `maxlength`, `autocomplete`, `inputmode` and the `:user-invalid` style are supported. A Field declares them in `markup/settings.json`; the browser checks them with no script. The browser check is in Chromium only, so the promise covers Chromium until Q1 is decided.
 
 Until the Code tasks above are merged, the matrix is not yet true. No page or doc may claim the support before then.
 
