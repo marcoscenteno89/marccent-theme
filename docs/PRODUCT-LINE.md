@@ -401,6 +401,7 @@ everywhere becomes a rule above and its line goes.
   other projects are moved to those repos.
 
 - 2026-12-24: hidden native inputs under rule 16 (Marcos, on the card "Approve these ten small technical answers together?", answered "Approve all ten"): a visually hidden input (1 by 1 px) is not the target. The touch-target check measures its visible label or star, which must be 44 by 44 px. Not an exception, so no entry in the exceptions list (the check's header in `tests/e2e/support/touch-targets.mjs`). Rating's stars, the tag input's entry and the file drop were fixed to pass (issue #1327, part of #1293).
+- 2026-12-25: native form attributes are supported (Marcos, on the card "Approve these five technical answers together?", answered "Approve all five"): `required`, `type`, `pattern`, `min`, `max`, `minlength`, `maxlength`, `autocomplete`, `inputmode`, and the `:user-invalid` style are accepted under rule 13.3, with their row in [SUPPORT-MATRIX.md](SUPPORT-MATRIX.md). A Field declares them in `markup/settings.json` (its version goes to 2, #1530), and the browser checks them with no script (rule 68).
 - 2026-12-23: the agent queue's rules (Marcos, in the project chat, 2026-12-23: "okay can we overwrite those"): every
   queue rule lives in agent-queue's `docs/SERVICE.md`. Only issue priority and "Blocked by" order queue work. The
   queue inbox (QUEUE-INBOX.md) and the In progress limit of 3 no longer apply.
