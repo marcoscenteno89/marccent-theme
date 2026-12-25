@@ -78,9 +78,11 @@ const button = ({ href, icon = false, label, align, className, trace = false, re
 // section.js (React, removed by task 128), Section: the band (wrap wrap-fluid, or stack with an image), its inner wrap (the
 // width, the padding, the grid and the gap), and an image (cover, with a shade) when there is one.
 const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-section', gap, surface, mode, center, minimumHeight,
-  image, imageAlt = '', shade = 50, variant, className, content }) => {
+  image, imageAlt = '', shade = 50, loading = 'lazy', imageWidth, imageHeight, variant, className, content }) => {
+  // The first image on a page is eager with high fetch priority (the setting's choice); the rest lazy (the default).
   const media = image
-    ? `<img${attrs([['class', 'cover-img'], ['src', image], ['alt', imageAlt], ['loading', 'lazy'], ['decoding', 'async']])}/>`
+    ? `<img${attrs([['class', 'cover-img'], ['src', image], ['alt', imageAlt], ['width', imageWidth], ['height', imageHeight],
+      ['loading', loading], ['fetchpriority', loading === 'eager' ? 'high' : undefined], ['decoding', 'async']])}/>`
       + el('div', [['aria-hidden', 'true'], ['class', 'section-shade'], ['style', style({ '--section-shade': `rgb(0 0 0 / ${shade}%)` })]])
     : '';
   const inner = el('div', [
@@ -238,7 +240,8 @@ export const renderers = {
   icon: (f) => iconEl(f.name, f.family, f.classes || undefined),
   section: (f) => section({
     tag: f.tag, width: f.width, verticalPadding: f.verticalPadding, gap: f.gap, surface: f.surface, mode: f.mode, center: f.center,
-    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, variant: f.variant || undefined, className: f.classes || undefined,
+    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, loading: f.loading, imageWidth: f.imageWidth,
+    imageHeight: f.imageHeight, variant: f.variant || undefined, className: f.classes || undefined,
     content: f.content,
   }),
   grid: (f) => grid({

@@ -164,6 +164,9 @@
         "image": "/media/hero.jpg",
         "imageAlt": "A field at dawn",
         "shade": 40,
+        "loading": "eager",
+        "imageWidth": 1600,
+        "imageHeight": 900,
         "classes": "",
         "content": "<p>Inside</p>"
       }
@@ -843,7 +846,11 @@
         "beforeLabel": "Before",
         "afterLabel": "After",
         "start": 50,
-        "label": "The patio before and after"
+        "label": "The patio before and after",
+        "beforeWidth": 1200,
+        "beforeHeight": 800,
+        "afterWidth": 1200,
+        "afterHeight": 800
       }
     }
   ],

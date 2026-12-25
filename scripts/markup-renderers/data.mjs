@@ -160,12 +160,12 @@ const codeTabs = (f) => {
     + `</div>${panels}</div>`;
 };
 
-// Compare (components/widgets/compare.js): two images, one over the other, a range input to slide the line.
+// Compare (components/widgets/compare.js): two images, one over the other, a range input to slide the line. Both load lazily.
 const compare = (f) => {
   const start = f.start ?? 50;
   return `<div data-component="compare" class="compare stack overflow-hidden" style="--pos:${start}%">`
-    + `<div class="compare-after stack"><img src="${esc(f.after)}" alt="${esc(f.afterAlt)}"/></div>`
-    + `<div class="compare-before stack"><img src="${esc(f.before)}" alt="${esc(f.beforeAlt)}"/></div>`
+    + `<div class="compare-after stack"><img src="${esc(f.after)}" alt="${esc(f.afterAlt)}"${attr('width', f.afterWidth)}${attr('height', f.afterHeight)} loading="lazy"/></div>`
+    + `<div class="compare-before stack"><img src="${esc(f.before)}" alt="${esc(f.beforeAlt)}"${attr('width', f.beforeWidth)}${attr('height', f.beforeHeight)} loading="lazy"/></div>`
     + '<div class="grid fixed cols-2 pad-sm self-start pe-none z-1" aria-hidden="true">'
     + `<span class="chip inline-row pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip inline-row pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
     + `<div class="compare-handle" aria-hidden="true"><span class="compare-knob col-center circle shadow">${icon('arrows-left-right')}</span></div>`

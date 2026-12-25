@@ -3,6 +3,12 @@
 Each release, newest first. From 1.0 the versions are semantic: what a patch, a minor and a major may change is in the
 README (Versions → What a version promises).
 
+## Unreleased
+
+### Changed
+- Section's image takes `loading` (lazy by default, or eager for the first image on a page: it loads right away with `fetchpriority="high"`), `imageWidth` and `imageHeight` (the image's stored size, so the page does not shift). Its settings version is 3 (refs #245).
+- Compare's two images take `beforeWidth`, `beforeHeight`, `afterWidth` and `afterHeight`, and load lazily. Its settings version is 2 (refs #245).
+
 ## 1.0.0-rc.29
 
 ### Changed

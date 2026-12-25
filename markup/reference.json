@@ -177,10 +177,13 @@
         "image": "/media/hero.jpg",
         "imageAlt": "A field at dawn",
         "shade": 40,
+        "loading": "eager",
+        "imageWidth": 1600,
+        "imageHeight": 900,
         "classes": "",
         "content": "<p>Inside</p>"
       },
-      "html": "<header class=\"wrap wrap-fluid section stack section-least\" style=\"--section-min-height:80vh\"><img class=\"cover-img\" src=\"/media/hero.jpg\" alt=\"A field at dawn\" loading=\"lazy\" decoding=\"async\"/><div aria-hidden=\"true\" class=\"section-shade\" style=\"--section-shade:rgb(0 0 0 / 40%)\"></div><div class=\"wrap wrap-lg pad-y-lg grid cols-1 bg-gradient section-centered position-relative section-on-image\"><p>Inside</p></div></header>"
+      "html": "<header class=\"wrap wrap-fluid section stack section-least\" style=\"--section-min-height:80vh\"><img class=\"cover-img\" src=\"/media/hero.jpg\" alt=\"A field at dawn\" width=\"1600\" height=\"900\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\"/><div aria-hidden=\"true\" class=\"section-shade\" style=\"--section-shade:rgb(0 0 0 / 40%)\"></div><div class=\"wrap wrap-lg pad-y-lg grid cols-1 bg-gradient section-centered position-relative section-on-image\"><p>Inside</p></div></header>"
     },
     {
       "case": "the ticket variant",
@@ -904,9 +907,13 @@
         "beforeLabel": "Before",
         "afterLabel": "After",
         "start": 50,
-        "label": "The patio before and after"
+        "label": "The patio before and after",
+        "beforeWidth": 1200,
+        "beforeHeight": 800,
+        "afterWidth": 1200,
+        "afterHeight": 800
       },
-      "html": "<div data-component=\"compare\" class=\"compare stack overflow-hidden\" style=\"--pos:50%\"><div class=\"compare-after stack\"><img src=\"/media/after.webp\" alt=\"The patio after\"/></div><div class=\"compare-before stack\"><img src=\"/media/before.webp\" alt=\"The patio before\"/></div><div class=\"grid fixed cols-2 pad-sm self-start pe-none z-1\" aria-hidden=\"true\"><span class=\"chip inline-row pill fs-sm bg-scrim justify-self-start\">Before</span><span class=\"chip inline-row pill fs-sm bg-scrim justify-self-end col-last\">After</span></div><div class=\"compare-handle\" aria-hidden=\"true\"><span class=\"compare-knob col-center circle shadow\"><i data-component=\"icon\" class=\"fa-solid fa-arrows-left-right\" aria-hidden=\"true\"></i></span></div><input type=\"range\" class=\"compare-range\" min=\"0\" max=\"100\" aria-label=\"The patio before and after\" value=\"50\"/></div>"
+      "html": "<div data-component=\"compare\" class=\"compare stack overflow-hidden\" style=\"--pos:50%\"><div class=\"compare-after stack\"><img src=\"/media/after.webp\" alt=\"The patio after\" width=\"1200\" height=\"800\" loading=\"lazy\"/></div><div class=\"compare-before stack\"><img src=\"/media/before.webp\" alt=\"The patio before\" width=\"1200\" height=\"800\" loading=\"lazy\"/></div><div class=\"grid fixed cols-2 pad-sm self-start pe-none z-1\" aria-hidden=\"true\"><span class=\"chip inline-row pill fs-sm bg-scrim justify-self-start\">Before</span><span class=\"chip inline-row pill fs-sm bg-scrim justify-self-end col-last\">After</span></div><div class=\"compare-handle\" aria-hidden=\"true\"><span class=\"compare-knob col-center circle shadow\"><i data-component=\"icon\" class=\"fa-solid fa-arrows-left-right\" aria-hidden=\"true\"></i></span></div><input type=\"range\" class=\"compare-range\" min=\"0\" max=\"100\" aria-label=\"The patio before and after\" value=\"50\"/></div>"
     }
   ],
   "counter": [
