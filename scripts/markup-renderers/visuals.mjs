@@ -69,9 +69,9 @@ const orbit = (f) => {
     f.wedge ? `--wedge:${esc(f.wedge)}` : undefined,
   ].filter(Boolean).join(';');
   const style = declarations ? ` style="${declarations}"` : '';
-  const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);rotate:${startAngle}deg;transition:${turning}"></div>`;
+  const pointer = `<div class="circle orbit-pointer" style="background:conic-gradient(from calc(90deg - var(--wedge, ${wedge}deg) / 2), var(--pointer, color-mix(in srgb, var(--primary) 35%, transparent)) 0 var(--wedge, ${wedge}deg), transparent 0);--orbit-turn:${startAngle}deg;transition:${turning}"></div>`;
   // Wheel: the image that turns to face the picked item (drawn pointing right at 0deg); a direct child of the stack.
-  const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel" style="rotate:0deg">` : '';
+  const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel">` : '';
   // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
   const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
   const hub = items.length && f.hub !== false
@@ -89,6 +89,7 @@ const orbit = (f) => {
 const orbitItem = (item, { angle, size, picked, sync, unsquash }) => {
   const glyph = typeof item.icon === 'string' ? icon(item.icon.startsWith('fa-') ? item.icon.replace(/^fa-/, '') : item.icon, {}) : '';
   const classes = ['circle border bg orbit-button', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
+  // color:inherit stays inline on purpose (one-off, #1332): the unlayered [data-theme] .bg rule sets the button's color and beats a layered class.
   const style = ['color:inherit', picked ? 'border-color:var(--primary)' : undefined, unsquash ? `scale:1 ${unsquash}` : undefined]
     .filter(Boolean).join(';');
   const text = typeof item.text === 'string' ? attr('data-text', item.text) : '';
@@ -161,7 +162,7 @@ export const renderers = {
   orbit: (f) => orbit(f),
   // The solar system: one Orbit of the planets, each an item (the hub shows the first planet's name and fact).
   solarSystem: (f) => orbit({ items: f.planets.map((p) => ({ title: p.title, text: p.text })) }),
-  // Countdown: five blur bars in a .countdown, its filter after it.
+  // Countdown: five blur bars in a .countdown, its filter after it. filter:url(#blurid-1) stays inline on purpose (one-off, #1332): it names the filter emitted in the same markup, and a class would hard-code the id.
   countdown: (f) => `<div data-component="blur-digit" class="countdown" style="filter:url(#blurid-1)" data-name="countdown" data-from="${f.from}" role="timer"><i></i><i></i><i></i><i></i><i></i></div>`
     + '<svg class="countdown-filter" aria-hidden="true"><filter id="blurid-1"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>'
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
