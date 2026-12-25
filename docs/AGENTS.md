@@ -16,7 +16,7 @@ Scope: this is Marcos's Marccent work only. It is not a personal lookup. If a re
 - **All shared docs live in `marccent-theme/docs/`** (the repo `marcoscenteno89/marccent-theme` on GitHub. The planned rename to an organisation is not done.)
 - Every other repo has a `docs/` folder that is a **symlink** to `../../../../marccent-theme/docs`. Read and edit the docs in marccent-theme only. Never create a second copy of a doc.
 - Each repo's `CLAUDE.md` imports `docs/WORKING.md`, which is the only copy of how Claude works. Changes to how Claude works happen in `docs/WORKING.md`, in marccent-theme, in one commit.
-- The rules of the product line are in `docs/PRODUCT-LINE.md`. `docs/projects.json` lists every project. `docs/TICKETS.md` maps old ticket IDs to GitHub issues. `docs/SITES.md` lists every site and its stage.
+- The rules of the product line are in `docs/PRODUCT-LINE.md`. `docs/projects.json` lists every project. `docs/TICKETS.md` maps old ticket IDs to GitHub issues. `docs/SITES.md` lists every site and its status.
 - Handoff docs for each instance are in `docs/handoffs/`: `hub.md`, `code.md`, `chrome.md`.
 - How Marccent is tested (the standard checks for admin and incognito, the widths, the Playwright, wp-env and Chrome steps): `docs/TESTING.md`.
 
@@ -243,10 +243,10 @@ Hub is in charge of every change's downstream effect, and Hub makes none of the 
 3. **Check each dependent's pin**: run `npm run status` in marccent-theme. It shows which projects are behind the theme and by how much.
 4. **Sort the dependents**:
    - An **active** dependent that is behind, or that the change breaks: one issue in that project's repo, labeled `project: <repo>`, that says what to bump and what to fix. Give it to Code in that repo.
-   - An **inactive** dependent (see `docs/projects.json` `stage`): no issue, one line in the report saying it was checked and is inactive. Marcos decides when it moves.
+   - An **inactive** dependent (see `docs/projects.json` `status`): no issue, one line in the report saying it was checked and is inactive. Marcos decides when it moves.
    - A dependent the change does not affect: one line in the report, saying why.
 5. **Stopgaps and tickets**: if the change ships a `ticket` issue, every project waiting on it gets its own issue to remove its stopgap, and a "Waiting on this" line on the ticket, per `PRODUCT-LINE.md` section 8.
-6. **Report the full list** to Marcos: every dependent, its stage, its pin, and the issue for it (or why there is none). Marcos gives each issue to the person or instance named in its `Give to:` line.
+6. **Report the full list** to Marcos: every dependent, its status, its pin, and the issue for it (or why there is none). Marcos gives each issue to the person or instance named in its `Give to:` line.
 
 Hub never fixes a dependent itself. The issue is the handoff.
 

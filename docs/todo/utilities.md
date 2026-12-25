@@ -42,7 +42,7 @@ the hovers are one file (`styles/hovers.css`, about 40 `.hover-*` classes). Marc
 - Each group (hovers, scroll animations, and the other utilities that group) gets one setting, the way fonts are switched
   in the editor today. Choosing a group sets its classes on the components that take it. A site can change it in the
   settings, and the markup stays the same.
-- The group setting uses the settings system (`markup/settings.json`, `markup/tunes.json`), with its `choices` from A and B.
+- The group setting uses the settings system (`markup/settings.json`, `markup/common-settings.json`), with its `choices` from A and B.
 - The adapters only offer the setting and write the class (PRODUCT-LINE.md rule 6). No adapter copies a group's CSS.
 
 ## D. Every site ships two of each: basic and cta (docs, site template)

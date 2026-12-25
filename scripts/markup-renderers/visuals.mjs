@@ -74,7 +74,8 @@ const orbit = (f) => {
   const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel">` : '';
   // Center: an image fixed in the middle of the ring (orbit-center, as the React Orbit had).
   const center = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
-  const hub = items.length && f.hub !== false
+  // A center image replaces the hub (the React Orbit showed the hub only without a center).
+  const hub = items.length && f.hub !== false && !f.center
     ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
     : '';
   const list = items.length
