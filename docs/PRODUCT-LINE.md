@@ -378,6 +378,11 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-25: skip embedded content in the 24 by 24 px target-size check (WCAG 2.5.8; card "Skip Google's map buttons in
+  the button-size check?", Marcos, answered "Skip embedded content"; a rule, not a one-off): content embedded from another
+  site (a cross-origin iframe, such as Google's embedded map) is left out of the target-size check, in every case. Our own
+  controls around an embed are still checked. The check is in `tests/e2e/support/wcag22.mjs` (`targetSizeViolations`).
+
 - 2026-12-24: contrast fixes for rule 17 (issue #1330, Marcos, card "Darken field borders", 2026-12-23): a text field's
   border gets its own 3:1 token, `--input-border-color` (55% of the body colour over the body background, in both modes),
   used by `.input` and `.field-label`; `--border-color` stays, so dividers and cards do not change. `--primary`, `--link` and

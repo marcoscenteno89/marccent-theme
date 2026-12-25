@@ -2,13 +2,15 @@
  * The generic checks for every case of one component on the cases page (docs/TESTING.md, section 3a, source 1 and 2).
  * Each case runs at the three widths (the Playwright projects: phone, tablet, desktop) and in light and dark colour
  * schemes. A case fails on a console error, an uncaught page error, horizontal scroll, or a serious or critical axe
- * violation, and saves a screenshot to test-results/shots/.
+ * violation, a WCAG 2.2 target-size (2.5.8) violation (cross-origin embeds left out, PRODUCT-LINE.md section 9) or a focused
+ * control hidden under a sticky or fixed element (2.4.11, support/wcag22.mjs), and saves a screenshot to test-results/shots/.
  */
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { focusObscuredProblems, targetSizeViolations } from './wcag22.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const cases = JSON.parse(readFileSync(join(ROOT, 'markup/cases.json'), 'utf8'));
@@ -65,12 +67,22 @@ export function checkComponent(key) {
             .toBeLessThanOrEqual(clipped.client);
 
           // Accessibility: serious and critical violations fail (source 2). Scoped to this case.
+          // Target Size (2.5.8) is its own scan, so content from another site (a cross-origin iframe) can be left out of
+          // it alone (docs/PRODUCT-LINE.md section 9, 2026-12-25). Our own controls around an embed are still checked.
+          const scope = `section[id="${key}"] > article:nth-of-type(${index + 1})`;
           const scan = await new AxeBuilder({ page })
-            .include(`section[id="${key}"] > article:nth-of-type(${index + 1})`)
+            .include(scope)
+            .disableRules([ 'target-size' ])
             .analyze();
-          const blocking = scan.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+          const sizeViolations = await targetSizeViolations(page, scope);
+          const blocking = [ ...scan.violations, ...sizeViolations ]
+            .filter((v) => v.impact === 'serious' || v.impact === 'critical');
           const rules = blocking.map((v) => `${v.id} (${v.impact})`);
           expect(rules, `axe: ${rules.join(', ')}`).toEqual([]);
+
+          // Focus Not Obscured (2.4.11): no focused control is entirely hidden by a sticky or fixed element.
+          const obscured = await focusObscuredProblems(page, scope);
+          expect(obscured, `focus not obscured (2.4.11):\n${obscured.join('\n')}`).toEqual([]);
 
           expect(errors, errors.join('\n')).toEqual([]);
 
