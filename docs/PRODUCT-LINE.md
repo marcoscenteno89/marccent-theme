@@ -378,6 +378,7 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-25: scroll animations (issue #370, Marcos, card "Start scroll animations with fade, slide and zoom?"): the family is `scroll-` with three groups: fade (`scroll-fade`), slide (`scroll-slide-up`, `scroll-slide-down`, `scroll-slide-left`, `scroll-slide-right`) and zoom (`scroll-zoom-in`, `scroll-zoom-out`). Section takes it as its `scroll` setting (markup/settings.json). An element animates in once when it scrolls into view (core/scroll.js, styles/scroll.css, keyframes in styles/base/animations.css). Reduced motion shows it at once, and so does a page whose script does not run. No freeze applies to it.
 - 2026-12-24: contrast fixes for rule 17 (issue #1330, Marcos, card "Darken field borders", 2026-12-23): a text field's
   border gets its own 3:1 token, `--input-border-color` (55% of the body colour over the body background, in both modes),
   used by `.input` and `.field-label`; `--border-color` stays, so dividers and cards do not change. `--primary`, `--link` and

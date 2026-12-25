@@ -30,6 +30,7 @@
 @import "./components/icons.css";     /* used on every page (any <i>): the icon square */
 @import "./components/header.css";    /* used on every page (any box's title row: cards, modal, toast) */
 @import "./hovers.css";               /* hover effects (.hover-*); unlayered, so they replace a component's own hover */
+@import "./scroll.css";              /* scroll-animation classes (.scroll-*): they animate in on screen (core/scroll.js) */
 
 /* Variants: an item's shape or frame (variants.css); before the utilities, so a utility still beats them */
 @import "./variants.css";

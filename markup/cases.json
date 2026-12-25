@@ -186,7 +186,14 @@
         "classes": "",
         "content": "<p>Admit one</p>"
       }
-    }
+    },
+    {"case": "scrolls in: scroll-fade", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-fade", "classes": "", "content": "<p>scroll-fade: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-slide-up", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-slide-up", "classes": "", "content": "<p>scroll-slide-up: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-slide-down", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-slide-down", "classes": "", "content": "<p>scroll-slide-down: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-slide-left", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-slide-left", "classes": "", "content": "<p>scroll-slide-left: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-slide-right", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-slide-right", "classes": "", "content": "<p>scroll-slide-right: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-zoom-in", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-zoom-in", "classes": "", "content": "<p>scroll-zoom-in: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-zoom-out", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-zoom-out", "classes": "", "content": "<p>scroll-zoom-out: it animates in when it scrolls into view.</p>"}}
   ],
   "grid": [
     {
