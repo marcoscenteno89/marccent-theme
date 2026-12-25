@@ -378,6 +378,8 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-25: the light-mode border of the filled secondary button (issue #1489, Marcos, on the card "Darken the border of the secondary button?": "Darken the border"; for every style): the border uses the ink, `--secondary-ink`, through its own token `--button-secondary-border` (defaults to the ink in light mode, `--secondary` in dark). The fill and `--secondary` do not change. Done when no style fails the light secondary border because of its colour; comic and memphis may still fail until #1490 stops the check counting their shadow.
+
 - 2026-12-24: contrast fixes for rule 17 (issue #1330, Marcos, card "Darken field borders", 2026-12-23): a text field's
   border gets its own 3:1 token, `--input-border-color` (55% of the body colour over the body background, in both modes),
   used by `.input` and `.field-label`; `--border-color` stays, so dividers and cards do not change. `--primary`, `--link` and
