@@ -2,7 +2,7 @@
 
 **Summary:** One table of every tool a role in [README.md](README.md) uses, with its job, its cost and its status. Each role file has its own "Tools" section with the same rows. Where cost or status is not confirmed, the cell says "To confirm". Nothing here is a purchase.
 
-Status: guideline (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3).
+Status: guideline (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3).
 
 Status words:
 - **In use**: the repo, the wp stack or the team's checks use it now.

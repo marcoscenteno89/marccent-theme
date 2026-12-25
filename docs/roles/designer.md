@@ -2,7 +2,7 @@
 
 **Summary:** The designer picks how a site looks from the theme's tokens, presets and components, and never adds a new colour, font or size. Every choice is written in the site's design sheet (section 5), checked at 375, 768 and 1280 px in light and dark mode, and handed to the Developer as a list of components and settings.
 
-Status: **guideline** (docs only). Sites are frozen until 1.0 is released (PRODUCT-LINE.md section 3). Use this to plan and check work. Do not start a site build until the freeze ends, unless Marcos asks.
+Status: **guideline** (docs only). Sites are inactive until Marcos asks for work on one (PRODUCT-LINE.md section 3). Use this to plan and check work. Do not start a site build unless Marcos asks.
 
 Purpose: a site's look comes from the theme. The designer chooses from what the theme already has, so every site stays on the same tokens, components and checks.
 
@@ -26,7 +26,7 @@ If an input is missing, the designer asks for it. The designer does not invent b
 |---|---|---|
 | Design sheet (section 5) | Developer | Every choice: preset, tokens, fonts, colours used, patterns, layouts, components and their settings |
 | Page layouts (one per page type) | Developer | Each page as a list of sections, in order, with each section's container, pattern or component |
-| Gap list | Marcos (and the theme issue queue) | What the design needs that the theme lacks. Each item is a `ticket` issue (the theme cannot do it, and a site needs it now) or an `after 1.0` issue (a new feature) in marccent-theme. Never a custom style |
+| Gap list | Marcos (and the theme issue queue) | What the design needs that the theme lacks. Each item is a `ticket` issue (the theme cannot do it, and a site needs it now) or an `feature` issue (a new feature) in marccent-theme. Never a custom style |
 | Review notes | Developer, QA | Each finding with the width, the mode, the element and the expected result |
 
 ## 3. What the designer may and may not do
@@ -221,7 +221,7 @@ F. Page layouts
 G. Responsive and interaction notes (section 4, step 8)
 
 H. Gap list
-- Item, why the theme lacks it, issue link (ticket or after 1.0):
+- Item, why the theme lacks it, issue link (ticket or feature):
 
 I. Review (section 4, step 9)
 - Date, width, mode, page, element, expected, result (PASS or FAIL), next step:
@@ -283,14 +283,14 @@ Give to: Marcos (confirm pricing and exports before any site uses Paper).
 - [ ] Every setting value comes from its `choices` or its type
 - [ ] Images listed with size, crop and alt text
 - [ ] Focus, target size and reduced motion checked (section 6, rules 2, 3, 6)
-- [ ] Gap list empty, or each item has an issue link (ticket or after 1.0)
+- [ ] Gap list empty, or each item has an issue link (ticket or feature)
 - [ ] Reviewed at 375, 768 and 1280 px in light and dark mode
 - [ ] No CSS, JS, inline style or copied component proposed anywhere in the design
 
 ## 9. Open decisions (Marcos)
 
 1. **Brand colours beyond the tokens.** A site may not use its own colours beyond the theme's tokens under the current rules (PRODUCT-LINE.md section 4). Marcos decides whether that changes. Until then, every brand colour is matched to the nearest token, and the gap is recorded.
-2. **Names of the two default modes.** Every site ships a basic mode and a cta mode for each utility kind (after-1-0-utilities.md, section D). The names are open: basic and cta, or primary and secondary. Until Marcos decides, use neither name in a design sheet; write the mode as "default" and record it as open.
+2. **Names of the two default modes.** Every site ships a basic mode and a cta mode for each utility kind (utilities.md, section D). The names are open: basic and cta, or primary and secondary. Until Marcos decides, use neither name in a design sheet; write the mode as "default" and record it as open.
 3. **Paper.** Pricing, limits and export tests (section 7).
 
 ## 10. Hands to the next role

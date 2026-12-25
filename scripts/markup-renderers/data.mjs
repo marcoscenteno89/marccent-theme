@@ -3,8 +3,11 @@
  * (clock, count-up, gauge, radar, calendar, code and code tabs, compare, counter and stopwatch, data table, pagination,
  * price, rating, stars, date-time, contact, consent) render on the server, as plain strings, with the same post-processing
  * markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React,
- * no components. Dates and numbers use the platform's Intl, as the component's server render does.
+ * no components. Dates and numbers use the platform's Intl, as the component's server render does. The Icon is shared
+ * with visuals.mjs (icon.mjs). No other imports.
  */
+
+import { icon } from './icon.mjs';
 
 // React's escaping for text and attribute values.
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
@@ -13,17 +16,12 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
 
-// An Icon (components/ui/icon.js).
-const icon = (name, { style, className } = {}) => {
-  const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
-  return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
-};
-
-// Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N).
+// Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N). The filter's url is per digit,
+// so it is the custom property --clock-digit-filter (styles/components/clock.css reads it as the filter).
 let blurIds = 0;
 const blurDigit = (style) => {
   const id = `blurid-${++blurIds}`;
-  return `<div data-component="blur-digit" class="countdown" style="${style}filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
+  return `<div data-component="blur-digit" class="countdown clock-flip-digit" style="${style}--clock-digit-filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
     + `<svg class="countdown-filter" aria-hidden="true"><filter id="${id}"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>`
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>';
@@ -83,14 +81,14 @@ const gauge = (f) => {
     [ '--gauge-value', Number(fraction.toFixed(4)) ], [ '--gauge-min', min ], [ '--gauge-sweep', sweep ], [ '--gauge-start', start ],
   ].map(([name, value]) => `${name}:${value}`).join(';');
   const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}" role="meter" aria-valuenow="${f.value}" aria-valuemin="${min}" aria-valuemax="${max}"${attr('aria-label', f.label || undefined)} style="${style}"`;
-  const label = f.label ? `<small class="gauge-label">${esc(f.label)}</small>` : '';
+  const label = f.label ? `<small class="opacity-75">${esc(f.label)}</small>` : '';
   if (face === 'speedometer') {
     const needle = animate ? 'gauge-needle motion-needle-sweep' : 'gauge-needle';
     return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"><i class="gauge-ticks"></i><i class="${needle}"></i><i class="gauge-hub"></i></div>`
       + `<div class="gauge-readout"><span><strong class="display-sm">${number(f.value)}</strong></span>${label}</div></div>`;
   }
   const unit = f.unit ? `<span class="gauge-unit">${esc(f.unit)}</span>` : '';
-  return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"></div>`
+  return `<div ${attrs}><div class="gauge-dial shape-ring" aria-hidden="true"></div>`
     + `<div class="gauge-readout"><span><strong class="fs-lg">${number(f.value)}</strong>${unit}</span>${label}</div></div>`;
 };
 
@@ -148,15 +146,17 @@ const codeTabs = (f) => {
   const codePanel = (current) => {
     const source = f.value[current] ?? '';
     return `<div data-component="code" data-language="${esc(current)}" class="grid cols-1 gap-0 bg border round">`
-      + `<pre tabindex="0" class="fs-sm font-mono pad-sm overflow-auto" style="min-height:12em"><code>${esc(source)}</code></pre>`
+      + `<pre tabindex="0" class="fs-sm font-mono pad-sm overflow-auto code-tabs-source"><code>${esc(source)}</code></pre>`
       + '<div data-code-host="true" class="overflow-hidden"></div>'
       + '<div class="grid cols-1 pad-xs border-top"><button type="button" class="btn justify-self-end" aria-label="Format" title="Lay the code out (Shift+Alt+F)" data-component="button" data-format="true">'
       + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
   };
   const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
-  return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
+  return '<div data-component="tab-bar" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
     + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
-    + `<div class="bg-gradient" aria-hidden="true" style="height:3px;width:${100 / languages.length}%;translate:${active * 100}% 0;transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>`
+    // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its offset is the picked tab's index
+    // (--code-tab-index), which the runtime sets on every pick (core/components.js); styles/components/code-tabs.css turns it into translate.
+    + `<div class="bg-gradient code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};--code-tab-index:${active}"></div>`
     + `</div>${panels}</div>`;
 };
 
@@ -167,7 +167,7 @@ const compare = (f) => {
     + `<div class="compare-after stack"><img src="${esc(f.after)}" alt="${esc(f.afterAlt)}"/></div>`
     + `<div class="compare-before stack"><img src="${esc(f.before)}" alt="${esc(f.beforeAlt)}"/></div>`
     + '<div class="grid fixed cols-2 pad-sm self-start pe-none z-1" aria-hidden="true">'
-    + `<span class="chip pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
+    + `<span class="chip inline-row pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip inline-row pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
     + `<div class="compare-handle" aria-hidden="true"><span class="compare-knob col-center circle shadow">${icon('arrows-left-right')}</span></div>`
     + `<input type="range" class="compare-range" min="0" max="100" aria-label="${esc(f.label)}" value="${start}"/></div>`;
 };
@@ -219,7 +219,7 @@ const pagination = (f) => {
     item('Next page', Math.min(pages, current + 1), '›', 'Next page'),
     item('Last page', pages, '»', 'Last page'),
   ];
-  const nums = `<nav data-component="pagination" class="grid fixed gap-0" style="--cols:${pages + 4}" aria-label="${esc(f.label)}">`;
+  const nums = `<nav data-component="pagination" class="pagination grid fixed gap-0" style="--cols:${pages + 4}" aria-label="${esc(f.label)}">`;
   return nums + cells[0] + cells[1] + numbers + cells[3] + cells[4] + '</nav>';
 };
 
@@ -247,9 +247,17 @@ const price = (f) => {
   return `<span data-component="price" class="d-inline-grid auto-cols gap-x-sm items-end nums-tabular"><span class="visually-hidden">${esc(hidden)}</span>${was}${current}</span>`;
 };
 
-// Rating (components/ui/rating.js, removed by task 146): a row of radio stars, each labeled for a screen reader.
+// Rating (components/ui/rating.js, removed by task 146): a row of radio stars, each labeled for a screen reader. With
+// links (T-039), one star per link instead: each star is a link to its URL, and the row is a group, not a form field.
 const rating = (f) => {
   const name = f.name ?? 'rating';
+  if (f.links?.length) {
+    const linked = f.links.map((href, i) => {
+      const n = i + 1;
+      return `<a href="${esc(href)}" class="rating-star">${icon(f.icon ?? 'star')}<span class="visually-hidden">${n} ${n === 1 ? (f.icon ?? 'star') : `${f.icon ?? 'star'}s`}</span></a>`;
+    }).join('');
+    return `<div data-component="rating" class="rating d-inline-grid auto-cols gap-xs fs-lg" role="group" aria-label="${esc(f.label)}">${linked}</div>`;
+  }
   const stars = Array.from({ length: f.maximum }, (_, i) => {
     const n = i + 1;
     return `<label for="id-1-${n}" class="rating-star"><input id="id-1-${n}" type="radio" class="visually-hidden" name="${esc(name)}" value="${n}"/>`
@@ -314,7 +322,7 @@ const consent = (f) => {
   const policy = f.policy ? ` <a href="${esc(f.policy)}">Privacy policy</a>` : '';
   return `<div data-component="consent" role="dialog" aria-label="Cookies" hidden="" class="consent bg border round shadow pad grid cols-1 gap-sm">`
     + `<p>${esc(f.text)}${policy}</p>`
-    + `<div class="row-wrap cols-end gap-sm"><button type="button" class="btn" data-consent="no">${esc(f.reject)}</button>`
+    + `<div class="row-wrap grid-right gap-sm"><button type="button" class="btn" data-consent="no">${esc(f.reject)}</button>`
     + `<button type="button" class="btn primary" data-consent="yes">${esc(f.accept)}</button></div></div>`;
 };
 

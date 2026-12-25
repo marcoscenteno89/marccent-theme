@@ -19,6 +19,57 @@ const create = (tag, className, text) => {
   return el;
 };
 
+// The stack: a grid in the bottom-right corner that lets clicks through, except on its toasts.
+const stackElement = () => {
+  const el = create('div', 'd-grid gap-xs w-max pe-none z-toast position-fixed bottom-0 end-0 pad');
+  el.dataset.component = 'toasts';
+  return el;
+};
+
+// Colors a toast with its tone (only the tones in TONES have a color; any other type keeps the default look).
+const paintTone = (node, type) => {
+  if (TONES.includes(type)) {
+    node.style.backgroundColor = `var(--${type}-mode)`;
+    node.style.color = `var(--${type}-mode-text)`;
+  }
+};
+
+// The close button of a toast's header: calls onClose when clicked.
+const closeButton = (onClose) => {
+  const close = create('button', 'btn-plain col-center round icon-sm opacity-50 hover-opaque');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+  close.addEventListener('click', onClose);
+  return close;
+};
+
+// One toast's element: a header (title | time | close) and the message. Its time is filled in by render().
+const toastElement = (t, title, onClose) => {
+  const node = create('div', 'toast round shadow fs-sm pe-auto');
+  node.dataset.component = 'toast';
+  node.setAttribute('role', 'alert');
+  node.setAttribute('aria-live', 'assertive');
+  node.setAttribute('aria-atomic', 'true');
+  paintTone(node, t.type);
+
+  const header = create('div', 'header pad fs-xs');
+  header.append(create('strong', null, title), create('small'), closeButton(onClose));
+
+  node.append(header, create('div', 'pad fs-xs text-break', t.msg));
+  return node;
+};
+
+// Removes the elements whose toast is no longer in ids, and forgets them.
+const removeStale = (nodes, ids) => {
+  for (const [ id, node ] of nodes) {
+    if (!ids.has(id)) {
+      node.remove();
+      nodes.delete(id);
+    }
+  }
+};
+
 /**
  * Toasts: the site's messages, a plain object that keeps them and shows them. Anyone adds one (toastSI.add) from
  * anywhere, in React or not; once mounted it draws them itself: a stack in the bottom-right corner, newest last
@@ -61,8 +112,7 @@ class Toasts extends Store {
   mount(parent = document.body, { title = this.title, maximum = this.maximum } = {}) {
     this.title = title;
     this.maximum = maximum;
-    this.#el ??= create('div', 'd-grid gap-xs w-max pe-none z-toast position-fixed bottom-0 end-0 pad');
-    this.#el.dataset.component = 'toasts';
+    this.#el ??= stackElement();
     parent.append(this.#el);
     this.#unsubscribe ??= this.subscribe(() => this.render());
     this.#timer ??= setInterval(() => this.render(), 60000);
@@ -84,41 +134,16 @@ class Toasts extends Store {
     if (!this.#el) {
       return;
     }
-    const ids = new Set(this.list.map(t => t.id));
-    for (const [ id, node ] of this.#nodes) {
-      if (!ids.has(id)) {
-        node.remove();
-        this.#nodes.delete(id);
-      }
-    }
+    removeStale(this.#nodes, new Set(this.list.map(t => t.id)));
     for (const t of this.list) {
       const node = this.#nodes.get(t.id) ?? this.#node(t);
       node.querySelector('small').textContent = dayjs(t.time).fromNow();
     }
   }
 
-  // One toast: a header (title | time | close) and the message.
+  // Draws one toast into the stack and remembers its element.
   #node(t) {
-    const node = create('div', 'toast round shadow fs-sm pe-auto');
-    node.dataset.component = 'toast';
-    node.setAttribute('role', 'alert');
-    node.setAttribute('aria-live', 'assertive');
-    node.setAttribute('aria-atomic', 'true');
-    if (TONES.includes(t.type)) {
-      node.style.backgroundColor = `var(--${t.type}-mode)`;
-      node.style.color = `var(--${t.type}-mode-text)`;
-    }
-
-    const close = create('button', 'btn-plain col-center round icon-sm opacity-50 hover-opaque');
-    close.type = 'button';
-    close.setAttribute('aria-label', 'Close');
-    close.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
-    close.addEventListener('click', () => this.remove(t.id));
-
-    const header = create('div', 'header pad fs-xs');
-    header.append(create('strong', null, this.title), create('small'), close);
-
-    node.append(header, create('div', 'pad fs-xs text-break', t.msg));
+    const node = toastElement(t, this.title, () => this.remove(t.id));
     this.#el.append(node);
     this.#nodes.set(t.id, node);
     return node;

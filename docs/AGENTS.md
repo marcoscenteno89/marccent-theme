@@ -5,7 +5,7 @@
 
 > **CODE: COMMIT, PUSH, PR, STOP.** Every change Code makes ends with: commit on a branch, `git push -u origin <branch>`, open a PR, report the PR link with a "Give to: Hub" line. Code NEVER merges any PR, even if asked; if asked, reply "Hub merges; I've stopped at the PR." Code never ends a session with uncommitted or unpushed work; if work can't be finished, commit it as WIP on its own branch and push it.
 >
-> **Why:** PR #155 (fonts per style) was merged to master at 2026-11-20 01:02 UTC with no review, one minute after it was opened. Hub's review after the merge found issue #156 (fonts never load unless `window.marccentFontsBase` is set). #155 also added a new site-level setting, `theme.fonts` (body, heading, display and mono roles), read in `core/apply.js`, during the feature freeze (PRODUCT-LINE.md 3.1 and 3.3). Under the merge gate, Hub reviews and merges, so Code should have stopped at the PR.
+> **Why:** PR #155 (fonts per style) was merged to master at 2026-11-20 01:02 UTC with no review, one minute after it was opened. Hub's review after the merge found issue #156 (fonts never load unless `window.marccentFontsBase` is set). #155 also added a new site-level setting, `theme.fonts` (body, heading, display and mono roles), read in `core/apply.js`. Under the merge gate, Hub reviews and merges, so Code should have stopped at the PR.
 
 **Read this first.** It is the rule set for every Claude instance that works on Marccent. It applies to Hub, Code and Chrome, and to any future instance. The rules here override habit. If a rule here conflicts with another doc, stop and ask Marcos (`docs/PRODUCT-LINE.md` section 9).
 
@@ -45,7 +45,7 @@ Scope: this is Marcos's Marccent work only. It is not a personal lookup. If a re
 
 Every change follows these steps, in this order. Do not skip a step.
 
-1. **Hub plans.** Hub reads the issue (`project: <repo>` label, kind label, the 1.0 milestone for bugs and features). Hub writes a short task: the issue number, the repo, the exact change, the files, and what "done" looks like. Hub gives the task to Marcos.
+1. **Hub plans.** Hub reads the issue (`project: <repo>` label, kind label, priority). Hub writes a short task: the issue number, the repo, the exact change, the files, and what "done" looks like. Hub gives the task to Marcos.
 2. **Marcos opens Code** in VS Code on the one repo named in the task, and pastes the task.
 3. **Code changes.** Code makes a branch, makes one change (one goal per change), runs the checks for that repo, commits, pushes the branch, and opens a PR that says `Closes #N`. Code reports the PR link to Marcos.
 4. **Hub verifies the code.** Hub reads the diff and the CI result. Hub checks it against the task, `PRODUCT-LINE.md`, `WORKING.md` and the issue. If something is wrong, Hub writes the fix as a new task for Code (step 2).
@@ -56,8 +56,8 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 
 ## Rules for every instance
 
-1. **Freeze.** Until marccent-theme 1.0 is released, only fix and finish what exists (`PRODUCT-LINE.md` section 3). A request for anything new is an issue labeled `after 1.0` and the project's label. Say it is frozen, then stop unless Marcos confirms it is finishing existing work.
-2. **Issues** follow `PRODUCT-LINE.md` section 8: one issue per piece of work, in marccent-theme; a `project:` label; one kind label (`bug`, `feature`, `after 1.0`, `idea`); `ticket` for theme fixes that projects wait on. Bugs and features go to the 1.0 milestone.
+1. **The agent queue follows only [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md)** (Marcos, 2026-12-23). Only issue priority and "Blocked by" order queue work. A request for anything new is a `feature` issue (`PRODUCT-LINE.md` section 3), not a refusal.
+2. **Issues** follow `PRODUCT-LINE.md` section 8: one issue per piece of work, in marccent-theme; a `project:` label; one kind label (`bug`, `feature`, `idea`); `ticket` for theme fixes that projects wait on; a `priority:` label when it isn't normal.
 3. **Do only what was asked.** Anything else found becomes an issue and is named in the reply. It is not fixed in the same change.
 4. **No custom assets.** When marccent-theme cannot do something, open a `ticket` issue in marccent-theme. Never work around it with CSS, JS or a copied component.
 5. **Every change to a SHARED piece (tokens, components, utility classes, the markup reference) starts in marccent-theme**, then moves downstream in the order `npm run affected` gives. A fix that lives only in one plugin or theme (e.g. marccent-content #6) is made in that repo.
@@ -67,7 +67,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 9. **No claim without output.** Say a check passed only after running it. Name the command and what it printed. Say what was not run.
 10. **One goal per change.** A branch or PR does one thing.
 11. **Nothing is removed** without an issue or Marcos's OK.
-12. **Frozen projects get no work** unless Marcos asks.
+12. **Inactive projects get no work** unless Marcos asks.
 13. **No model names** in commits, PR titles or bodies, code comments, or anything pushed to a repo. **One exception (Marcos, 2026-11-20):** the `Co-Authored-By: Claude …` trailer that Claude Code adds to a commit message is allowed. Do not remove it. It is the only model name a commit may carry. Everything else stays banned: the subject and body text, PR titles and bodies, code comments.
 14. **Read the docs first.** Before any action, read `docs/AGENTS.md` and your handoff in `docs/handoffs/`. Before taking a task, read `docs/tasks/README.md`.
 15. **All animations live in `styles/base/animations.css`** (Marcos, 2026-12-11, typed: "lets put animations there for now, any time we have an animation. so there will be no need to ask this question"). Every new keyframe and every animation class goes in that one file, in its own section. No new animation file and no per-component animation file, and no question to Marcos about it.
@@ -80,7 +80,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 - Run the repo's checks before every push. In marccent-theme: `npm test` (it builds `dist/` first). Do not commit `dist/`: it is not in git, and CI builds it (`docs/RELEASES.md`, "Build output").
 - Open the PR with the attribution lines the session gives. Do not add a PR template that is not in the repo. (marccent-theme has no PR template today.)
 - Never force-push. Never rewrite history on a branch someone else made.
-- **New tickets go on the board at Todo.** Every issue Hub or a thread creates for a task is added to "Marccent queue" (project 2) with status Todo, the `code` label, and no assignee, so the queue can pick it up.
+- **New tickets go on the board at Todo.** Every issue Hub or a thread creates for a task is added to "Marccent queue" (project 2) with status Todo, the `code` label, and no assignee. The queue doesn't read the board: it takes every open issue that its guide allows.
 - **Check the board before you start.** Before starting a task, look at its issue on the "Marccent queue" board (project 2, `gh project item-list 2 --owner marcoscenteno89`) and at the issue's assignee. If the issue is assigned, or its board status is In Progress, the task is taken: pick another one.
 - **Claim the task.** To start a task, assign its issue to yourself (`gh issue edit <N> -R marcoscenteno89/marccent-theme --add-assignee marcoscenteno89`) and set it In Progress on the board. Do this before the first commit.
 - **The PR says `Closes #N`.** The PR body names the task's issue as `Closes #N`, so merging the PR closes it.
@@ -177,22 +177,15 @@ Hub merges PRs. Code never merges. Chrome never merges. Marcos decides open ques
 Hub merges a PR only when every item below is true on the PR's **current head commit**:
 
 1. CI is green on the head commit: every check run has completed with success.
-2. Hub has read the diff, and it matches the issue and these rules (the freeze; one goal per PR).
+2. Hub has read the diff, and it matches the issue and these rules (one goal per PR).
 3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, the browser check is a queue task, not a Chrome task and not a hand-pasted command. A queue agent runs it in the PR's worktree: build, `npm run cases`, then Playwright at 375, 768 and 1280, light and dark, with axe, console errors and screenshots. The agent records PASS or FAIL, the head SHA and the screenshots in the PR body. A Playwright PASS on the exact head commit satisfies this gate. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin), and Marcos runs those himself. Marcos approved this on 2026-12-11.
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
 
-### Queue PRs merge by rule (Marcos, 2026-12-20)
+### Queue PRs merge by rule
 
-Marcos chose "merge on green" for the agent queue's PRs (decision card, 2026-12-20, once master CI was green at `069edb5`). The queue's engine merges its own PR, without Hub, when all of these hold on the PR's current head commit (agent-queue `customers/marccent/policy.toml`, `merge_rule = "auto-on-green"`; the rule is in agent-queue `agentq/merge.py`):
-
-1. It is not a draft, and GitHub says it can be merged. Post-freeze PRs are drafts, so they never merge this way.
-2. CI is green: at least one check ran, and every check passed. A repo with no CI never counts as green, so its PRs wait for Hub or Marcos.
-3. If the queue ran a Playwright check for its issue, that check passed on the same head.
-4. It touches no protected path: `.github/`, secrets, `AGENTS.md`, `CLAUDE.md` or `docs/PRIORITY.md`. Those PRs follow the gate above.
-
-Every other PR (Code's, Hub's docs PRs, and queue PRs the engine does not merge) still goes through the merge gate above.
+The queue's engine merges its own PRs by the merge rule in [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md). Every other PR (Code's, Hub's docs PRs, and queue PRs the engine does not merge) still goes through the merge gate above.
 
 ### Duplicates in code: read the code first (Marcos, 2026-12-09)
 
@@ -220,20 +213,9 @@ When two PRs do the same job:
 3. If the newer PR has anything the original lacks (code, tests, cases, docs), write a task file in `docs/tasks/<repo>/` for the original PR, with explicit steps: the files, what to carry over, and the branch to start from. Do not copy the newer PR into the original by hand.
 4. If the comparison finds nothing, say so in one line in the close comment.
 
-### The queue never stops on work it can do (Marcos, 2026-12-09: "this is a fucking rule")
+### The agent queue
 
-The only reasons a queue stops are these:
-
-1. It needs something from Marcos.
-2. A different ticket blocks the work.
-
-When a ticket is blocked by another ticket, the queue moves to the blocking ticket and starts it. A ticket says which ticket blocks it, in its header line `Blocked by: #N` (or `Blocked by: none`). Never idle while a blocker is workable.
-
-When a ticket needs Marcos, it says so in its header line `Needs Marcos: <the exact question or action>` (or `Needs Marcos: none`). Marcos must see these on the queue page, so the runner writes each one as a row in the NEEDS-MARCOS list (ticket, exact ask, how to answer).
-
-The queue stops only when every remaining ticket is either needs-Marcos or blocked by one that is. Then the NEEDS-MARCOS list is the whole report.
-
-Every task file and every ticket carries both header lines. `docs/tasks/FIELDS-AUDIT.md` lists the open task files that do not yet have them.
+Every rule of the agent queue (what it takes, its order, questions, stops and alarms) is in [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md). This file holds none of them.
 
 ### Speed-ups (Marcos, 2026-12-08)
 
@@ -261,7 +243,7 @@ Hub is in charge of every change's downstream effect, and Hub makes none of the 
 3. **Check each dependent's pin**: run `npm run status` in marccent-theme. It shows which projects are behind the theme and by how much.
 4. **Sort the dependents**:
    - An **active** dependent that is behind, or that the change breaks: one issue in that project's repo, labeled `project: <repo>`, that says what to bump and what to fix. Give it to Code in that repo.
-   - A **frozen** dependent (see `docs/projects.json` `stage`): no issue, one line in the report saying it was checked and is frozen. Marcos decides when it moves.
+   - An **inactive** dependent (see `docs/projects.json` `stage`): no issue, one line in the report saying it was checked and is inactive. Marcos decides when it moves.
    - A dependent the change does not affect: one line in the report, saying why.
 5. **Stopgaps and tickets**: if the change ships a `ticket` issue, every project waiting on it gets its own issue to remove its stopgap, and a "Waiting on this" line on the ticket, per `PRODUCT-LINE.md` section 8.
 6. **Report the full list** to Marcos: every dependent, its stage, its pin, and the issue for it (or why there is none). Marcos gives each issue to the person or instance named in its `Give to:` line.
@@ -306,25 +288,9 @@ Chrome is the browser verifier for the cases-page checks of a PR, as well as for
 - **A PASS counts only on its SHA.** If the head changes, the PASS is void until run again.
 - **Merge:** the gate still applies (AGENTS.md, "Merging"). Hub merges one PR per call, after CI is green and the PASS is on the head.
 
-## Idle agents: work on after-freeze issues (Marcos, 2026-12-03)
-
-When an agent slot is waiting or idle, it may take work from issues due after the freeze, under these rules:
-
-1. **In-freeze core work comes first.** Any eligible core task (a `bug`, `ticket` or freeze-scope issue in the 1.0 milestone, with no open PR on it) is always given to a slot before after-freeze work.
-2. **Only when no eligible core task remains.** After-freeze work is in marccent-theme (the core) only. Adapters, sites and kits wait for the release.
-3. **Any kind of work, lowest priority.** After-freeze work may be code, docs, a plan or a design. It is the lowest-priority lane: an agent takes it only when no in-freeze work is eligible (`docs/PRIORITY.md`, the `post-freeze` lane). Docs PRs follow the docs exception (this file, "The docs exception").
-4. **A PR for after-freeze work is a draft**, opened on a branch and labeled `after freeze`. It is never merged before the unfreeze (1.0 released). At the unfreeze, the branch is rebased on master, then the gate applies as usual.
-5. **Never downstream of open core.** An after-freeze item that depends on an open core task (PRODUCT-LINE.md section 4.4, core first) waits until that task is merged.
-6. **Roadblock: save and move.** If an agent hits a roadblock, it saves its work (a commit and push to its branch, or a note on the issue) and moves to another task. It does not stall. This is the same rule as "never stall" (#292, #317).
-7. **Unfreeze task opens: save and go back.** When an in-freeze task opens up, the agent saves its post-freeze work the same way (rule 6), and goes back to the in-freeze task.
-8. **Same guard rails as any agent.** One agent per worktree and per PR; never merge; never force-push; no model name in a commit or PR; a PR says what it closes, or that it does not close anything.
-9. **Hub's hourly report** names idle slots and the next after-freeze candidate, under the rules above.
-
-The `after freeze` label is created in marccent-theme before the first draft PR uses it. It is a label only: it does not change the 1.0 milestone or the `after 1.0` label, which still marks an issue as after the release.
-
 ## Open questions for Marcos (not settled by these rules)
 
-1. **Which projects are active?** Answer: **only the core is active** (`docs/WORKING.md` rule 9, `docs/PRODUCT-LINE.md` section 3.5, 2026-11-13). The active ones are marccent-theme (core), the WordPress adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django-marccent are frozen, and so is marccent.com. `docs/projects.json` `stage` agrees with this list. 1.0 is the template (theme plus adapters); site instances are out of 1.0.
+1. **Which projects are active?** Answer: **only the core is active** (`docs/WORKING.md` rule 9, `docs/PRODUCT-LINE.md` section 3.5, 2026-11-13). The active ones are marccent-theme (core), the WordPress adapters (marccent-blocks, marccent-content, marccent-wp), marccent-patterns and marccent-kits. Every site and django-marccent are inactive, and so is marccent.com. `docs/projects.json` `stage` agrees with this list.
 2. **Can Hub and threads create issues?** Working answer: yes, when Marcos asks. Issues are not code (see "The docs exception" above).
 3. **The WSL workspace.** Working answer: only the Ubuntu distro was removed on 2026-11-19. The repos live in Debian WSL under `~/app`, and `~/app/wp` holds the WordPress submodules. Marcos to confirm if this is wrong.
 
@@ -336,8 +302,8 @@ The `after freeze` label is created in marccent-theme before the first draft PR 
 - **Before queueing.** Unassign Marcos and remove `agent-review` from the issue. Only then is it queue-ready.
 - **Classify before listing (Marcos, 2026-12-11).** Before a file, component, pattern or React item is counted or listed as a component, classify it by PRODUCT-LINE.md 4.5 and `docs/PATTERNS.md` (component, container, pattern, helper or script), with its evidence. Do not go by name. The React classification is `docs/REACT-CLASSIFICATION.md`.
 
-## Removing React goes before 1.0 (Marcos, 2026-12-14)
-No release is made with React attached to the theme. Every React file (under `components/` and `lib/` that imports React) is ported to plain JS or deleted before 1.0 is released, so the 1.0 release has no React in it. A React file that is not yet ported is a ticket with the `code` label and a task in `docs/tasks/marccent-theme/`, and it is in the 1.0 milestone. Hub does not hold a React item back for a person's ownership (such as Orbit's hold) once the person has released it. Source: Marcos's card "Decision card on Orbit" (typed 2026-12-14, "removing react goes before 1.0"), recorded in PRODUCT-LINE.md section 3 and section 9.
+## Removing React (Marcos, 2026-12-14)
+No release is made with React attached to the theme. Every React file (under `components/` and `lib/` that imports React) is ported to plain JS or deleted before a release, so no release has React in it. A React file that is not yet ported is a ticket with the `code` label and a task in `docs/tasks/marccent-theme/`, and it is `priority: high`. Hub does not hold a React item back for a person's ownership (such as Orbit's hold) once the person has released it. Source: Marcos's card "Decision card on Orbit" (typed 2026-12-14), recorded in PRODUCT-LINE.md section 3 and section 9.
 
 ## Native HTML first (Marcos, 2026-12-16)
 Every component uses the browser's own element, attribute or API first, and adds JS only for what the browser cannot do. The rule and its examples are `PRODUCT-LINE.md` section 4, rule 13. When a task, PR or review adds JS that a native feature could replace, Hub says so and checks the component's audit in `docs/audits/native-first/` before the change merges. The audits are listed in `docs/audits/native-first/README.md`, one task each, Form first.

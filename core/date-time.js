@@ -1,11 +1,11 @@
 /*
- * DateTime (components/ui/date-time.js) in plain JS. Contract: docs/specs/value-formatting.md section 4.
+ * DateTime (the React DateTime, removed by #1213) in plain JS. Contract: docs/specs/value-formatting.md section 4.
  * The element is a native <time datetime="ISO">; its datetime is the value. Options: data-show (date, date-time, time,
  * relative), data-time-zone (default UTC), data-end (a range: the element is a span holding one <time> per end, and the
  * start's <time> carries the start value). data-locale (default en-US) and data-now (a relative's moment; default now)
  * are read too. A date alone is its own day wherever it's read. The text the markup carries is what shows without
  * JavaScript; this sets the text once, from those attributes. data-show also takes one part: year, month, weekday or day.
- * data-time-zone="auto" is the visitor's own zone (the server writes UTC until this runs). There is no refresh (frozen, spec section 6).
+ * data-time-zone="auto" is the visitor's own zone (the server writes UTC until this runs). There is no refresh (spec section 6).
  */
 const STYLES = {
   date: { dateStyle: 'medium' },

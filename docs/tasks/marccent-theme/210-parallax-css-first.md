@@ -70,7 +70,7 @@ define('parallax', (el) => (CSS.supports('animation-timeline', 'view()') ? undef
    - Write the numbers in the PR body. If they differ by more than 1px, stop and say so in the PR body: do not change the test to pass.
 7. Docs that say Parallax is removed (they are wrong after this task; fix them in this same PR):
    - docs/REACT-CLASSIFICATION.md:31 and :74
-   - docs/VANILLA-MIGRATION.md:126
+   - docs/tasks/marccent-theme/ (the migration order file was removed 2026-12-24):126
    - docs/VANILLA-HANDOUTS.md:32
    Change each to say Parallax stays and is CSS first (task 210).
 8. Run `npm run build && npm test && npm run cases` and paste the last 20 lines of each into the PR body. Run `npm run markup -- --check` and paste its output.

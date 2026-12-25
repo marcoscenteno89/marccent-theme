@@ -58,7 +58,7 @@ Do NOT change:
 
 ## Notes
 
-- This is wording only: it is inside the feature freeze (PRODUCT-LINE.md section 3), and it changes no behavior.
+- This is wording only: it changes no behavior.
 - If a step is unclear, stop and ask Marcos. Do not guess.
 - Report in the PR body with `Give to: Hub`.
 

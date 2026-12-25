@@ -8,7 +8,6 @@ import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { toastSI, setupToast } from './toasts';
-import { setupIcon } from './icon';
 import { connectPager, setupSliderPager } from './slider-pager';
 import './forms'; // Form and StepForm: define() in core/forms.js
 
@@ -87,9 +86,6 @@ define('toggle-panel', (panel) => {
   ]);
 });
 
-// Icon: a Font Awesome <i> is static markup; the setup has nothing to wire (core/icon.js).
-define('icon', setupIcon);
-
 // Menu: its dropdowns close on an outside click and Esc, and a hover menu opens on hover.
 define('menu', (menu) => closeMenus(menu));
 
@@ -160,7 +156,7 @@ defineLazy('mini-theme-editor', () => import('./theme-editor').then(({ setupMini
 define('drawer', dialog);
 
 /*
- * Carousel: its slides in a Swiper (the React Carousel, components/widgets/carousel.js, removed by task 164, uses the same Swiper), with the
+ * Carousel: its slides in a Swiper (the React Carousel, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
 // Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
@@ -222,8 +218,14 @@ defineLazy('stopwatch', () => import('./counter').then(({ setupStopwatch }) => s
 // AnimPlayer (visuals/animations.js, removed by task 163): the picked animation on the stage (core/anim-player.js).
 defineLazy('anim-player', () => import('./anim-player').then(({ setupAnimPlayer }) => setupAnimPlayer));
 
-// Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js).
-defineLazy('parallax', () => import('./parallax').then(({ watchParallax }) => (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2))));
+// Parallax: the box moves as the page scrolls, by data-speed (default 0.2; core/parallax.js). Where the CSS class moves it
+// (animation-timeline: view(), styles/base/animations.css), the script does nothing, so the box never moves twice.
+defineLazy('parallax', () => (CSS.supports('animation-timeline', 'view()')
+  ? Promise.resolve(() => undefined)
+  : import('./parallax').then(({ watchParallax }) => (el) => watchParallax(el, Number(el.dataset.speed ?? 0.2)))));
+
+// Compare: the range input moves the divide (--pos on the root), without React (core/compare.js).
+defineLazy('compare', () => import('./compare').then(({ compare }) => compare));
 
 // Countdown: a blur-digit named "countdown" counts down from data-from (core/countdown.js). Other blur-digits stay as they are.
 defineLazy('gauge', () => import('./gauge').then(({ setupGauge }) => setupGauge));
@@ -337,7 +339,7 @@ define('tab-bar', (box) => {
       t.classList.toggle('opacity-75', !on);
     });
     panels.forEach((p, n) => { p.hidden = n !== i; });
-    if (bar) bar.style.translate = `${i * 100}% 0`;
+    if (bar) bar.style.setProperty('--code-tab-index', i);
   };
   pick(active);
   return all([

@@ -9,19 +9,15 @@
  *   marccent:step    detail: { index, values }. A StepForm moved to another step (StepForm's onStep).
  */
 import { define } from './enhance';
+import { listen } from './listen';
 
-// A Button's state (components/ui/button.js STATES): its icon, color class and what its live region says.
+// A Button's state (the React Button's STATES, removed by #1213): its icon, color class and what its live region says.
 const STATES = {
   loading: { icon: 'fa-solid fa-circle-notch fa-spin', say: 'Working…' },
   done: { icon: 'fa-solid fa-check', color: 'success', say: 'Done' },
   error: { icon: 'fa-solid fa-triangle-exclamation', color: 'danger', say: 'Failed' },
 };
 const SETTLED_MS = 2500;
-
-const listen = (target, type, fn) => {
-  target.addEventListener(type, fn);
-  return () => target.removeEventListener(type, fn);
-};
 
 // The submit button in a state: its icon swapped (the idle one kept to put back), its color, disabled while loading,
 // data-state, and the live region's text. The form is aria-busy while it loads.

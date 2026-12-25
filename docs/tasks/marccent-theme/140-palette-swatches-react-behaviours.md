@@ -1,7 +1,7 @@
 # Task 140: the two React behaviours of PaletteSwatches that task 075 (PR #951) leaves unported
 Status: open (after PR #951 merges)
 Repo: marccent-theme
-Issue: none yet (create one with label `code`, `project: marccent-theme`, milestone 1.0, labelled from this task; it is a bug of the port, not a feature)
+Issue: none yet (create one with label `code`, `project: marccent-theme`, labelled from this task; it is a bug of the port, not a feature)
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: PR #951 (task 075, palette swatches) merged. The React file `components/theme/palette-swatches.js` is deleted only after this task (task 021 waits on it).
@@ -9,7 +9,7 @@ Needs Marcos: none
 
 ## Why
 
-Task 075 ported PaletteSwatches to plain JS. Two behaviours of the React file are not in #951. Removing React goes before 1.0 (AGENTS.md, 2026-12-14), so they must be ported before the React file is deleted, or the 1.0 page loses them.
+Task 075 ported PaletteSwatches to plain JS. Two behaviours of the React file are not in #951. No release carries React (AGENTS.md, 2026-12-14), so they must be ported before the React file is deleted, or the page loses them.
 
 ## The two behaviours (read them in the React file)
 
@@ -31,3 +31,7 @@ Task 021 deletes `components/theme/palette-swatches.js` only after this task is 
 ## Done when
 
 - Both behaviours work in plain JS, with the Playwright check at 375, 768 and 1280 px, and the output is in the PR body.
+
+## Status (moved 2026-12-24)
+
+Status moved from the removed VANILLA-MIGRATION.md (2026-12-24): core/palette-swatches.js exists; the two React behaviours were not verified. The Playwright PASS at 375, 768 and 1280 is not in the repo. Stays open until that PASS is in the PR body.

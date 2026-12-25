@@ -6,6 +6,7 @@
 .input {
   width: 100%;
   min-width: 0;
+  min-height: 44px; /* touch target at 375 px (rule 16): inputs, selects and the search box of a DataTable */
   padding: var(--control-pad);
   border: var(--border-width) solid;
   border-radius: var(--radius-control);
@@ -15,10 +16,14 @@
 }
 .input:is(:focus, :focus-within) { outline: 0; }
 /* Neutral colors: inputs on the page background, labels on a light shade. */
-.input { color: var(--body-color); background-color: var(--body-bg); border-color: var(--border-color); }
+.input { color: var(--body-color); background-color: var(--body-bg); border-color: var(--input-border-color); }
 .input::placeholder { color: var(--muted-color); opacity: 1; }
 /* Focused, or holding what is (a tag input's text field). */
 .input:is(:focus, :focus-within) { border-color: var(--focus-border); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
+/* A tag input's text field is a plain input inside the box: the box shows the focus, so the field draws no ring of its own. */
+[data-component="tag-input"] > input:focus-visible { box-shadow: none; }
+/* Touch target (rule 16): the entry is 44 px tall. Its negative block margin takes the box's own padding, so the box stays 44 px. */
+[data-component="tag-input"] > [data-tag-entry] { min-height: 44px; margin-block: calc(var(--space-xs) * -1); }
 
 /* Field: label | input on one row, joined into one box (.joined on the markup: one shared border, only the outer
    corners rounded).
@@ -35,7 +40,7 @@
   white-space: nowrap;
 }
 .field-label::first-letter { text-transform: uppercase; } /* "first name" (from the name) → "First name" */
-.field-label { color: var(--body-color); background-color: var(--muted-bg); border-color: var(--border-color); }
+.field-label { color: var(--body-color); background-color: var(--muted-bg); border-color: var(--input-border-color); }
 
 /* States. Invalid: after the user has edited the field or tried to submit (:user-invalid), so an untouched
    form isn't red on load. Colors from the palette (no status colors): secondary marks what needs attention. */
@@ -43,6 +48,8 @@
 .input:user-invalid:focus { box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--secondary) 25%, transparent); }
 .input:disabled { color: var(--muted-color); background-color: var(--muted-bg); cursor: not-allowed; }
 .field:has(> :required) > .field-label::after { content: ' *'; color: var(--secondary-ink); } /* required marker */
+/* StepForm's step tabs ("1. Contact"): buttons in the form's control row, a touch target at 375 px (rule 16). */
+[data-component="step-form"] > div > button { min-height: 44px; }
 
 /* INLINE FORM: the fields and the submit button on one row once the container is 40rem wide (stacked with a
    small gap below that, like the layout-* classes). In the row they are joined into one bar: no gap, every
@@ -77,4 +84,9 @@
 [data-drop-zone]:is(:hover, .over) { border-color: var(--focus-border); background-color: color-mix(in srgb, var(--primary) 8%, var(--muted-bg)); }
 [data-component="file-drop"]:has(> input:focus-visible) > [data-drop-zone] { border-color: var(--focus-border); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
 [data-component="file-drop"]:has(> input:disabled) > [data-drop-zone] { opacity: .5; cursor: not-allowed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input { transition: none; }
+  [data-drop-zone] { transition: none; }
 }

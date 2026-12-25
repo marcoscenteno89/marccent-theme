@@ -1,6 +1,6 @@
 /*
  * Unit test for the Icon <i> in server markup: it carries aria-hidden="true" (scripts/markup-renderers/layout.mjs, iconEl),
- * as components/ui/icon.js does. core/icon.js returns the class only, so the markup is the place that sets it.
+ * as the React Icon did (removed by #1213). The markup is the place that sets it.
  *
  *   node --test tests/unit/icon.test.mjs
  */
