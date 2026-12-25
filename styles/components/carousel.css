@@ -13,6 +13,12 @@
 /* Clip, not hidden (no scroll container): the slides past the edges are cut off instead of widening the page. */
 .swiper { overflow: clip; }
 
+/* The theme's carousels' slides (the palette cards, the design cards, the palette swatches): their own width and height.
+   Unlayered like Swiper's slide rules above, which set width and height on every slide and would win over a layered rule. */
+.theme-palette-slide { width: 11rem; height: auto; }
+.theme-design-slide { width: 12rem; height: auto; }
+.theme-swatch-slide { width: auto; }
+
 /* Before its script runs (a carousel the server wrote, its slides in a [data-slot]: a WordPress island), the slides
    sit in one clipped row, about as they will once Swiper takes over. */
 :is([data-component="carousel"], [data-island="carousel"]) [data-slot] {
