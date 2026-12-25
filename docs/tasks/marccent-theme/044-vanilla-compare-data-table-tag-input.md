@@ -11,7 +11,7 @@ Register the three plain-JS setups that already exist in `core/` for the React c
 
 ## Why blocked
 
-Blocked until task 020 is done (order in `docs/VANILLA-MIGRATION.md`). Hub sets this to `open` when 020 merges.
+Blocked until task 020 is done (order in the task files (`docs/tasks/marccent-theme/`, each task's `Blocked by` line; the migration order file was removed 2026-12-24)). Hub sets this to `open` when 020 merges.
 
 ## What already exists (checked 2026-12-01 on master)
 

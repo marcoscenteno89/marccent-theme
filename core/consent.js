@@ -1,3 +1,5 @@
+import { Cleanup } from './cleanup';
+
 /**
  * watchConsent: cookie consent (Consent: components/ui/consent.js, its markup). The box shows until the visitor
  * answers; the answer is kept six months in the marccent_consent cookie (yes / no). On yes, the tags a site held back
@@ -30,6 +32,7 @@ const tell = (yes) => {
 };
 
 const watchConsent = (box) => {
+  const cleanup = new Cleanup();
   const answer = (yes) => {
     const secure = location.protocol === 'https:' ? ';Secure' : '';
     document.cookie = `${COOKIE}=${yes ? 'yes' : 'no'};path=/;max-age=15552000;SameSite=Lax${secure}`;
@@ -47,15 +50,12 @@ const watchConsent = (box) => {
     box.hidden = false;
     box.querySelector('[data-consent="yes"]')?.focus();
   };
-  box.addEventListener('click', onBox);
-  document.addEventListener('click', onLink);
+  cleanup.listen(box, 'click', onBox);
+  cleanup.listen(document, 'click', onLink);
   const now = answered();
   if (now === 'yes') release();
   box.hidden = Boolean(now);
-  return () => {
-    box.removeEventListener('click', onBox);
-    document.removeEventListener('click', onLink);
-  };
+  return () => cleanup.undo();
 };
 
 export { watchConsent };

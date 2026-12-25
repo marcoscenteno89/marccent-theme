@@ -10,10 +10,10 @@ Name: `processes` (not `workflows`) because each file is one repeatable process 
 
 ## Process docs moved in here (2026-12-09)
 
-| Moved file | Old path (stub stays) | Why it is a process |
+| Moved file | Old path (stub removed 2026-12-24) | Why it is a process |
 |---|---|---|
-| [new-site-launch.md](new-site-launch.md) | `docs/plans/new-site-launch.md` | Steps from intake to launch and the first 90 days for a new site |
-| [site-template-build.md](site-template-build.md) | `docs/site-template/BUILD.md` | The eight steps to build a site, new or cloned. Its rules stay in `docs/site-template/`. |
+| [new-site-launch.md](new-site-launch.md) | `docs/plans/new-site-launch.md` (stub removed 2026-12-24) | Steps from intake to launch and the first 90 days for a new site |
+| [site-template-build.md](site-template-build.md) | `docs/site-template/BUILD.md` (stub removed 2026-12-24) | The eight steps to build a site, new or cloned. Its rules stay in `docs/site-template/`. |
 
 ## Process docs that stay where they are
 
