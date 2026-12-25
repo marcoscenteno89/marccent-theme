@@ -49,7 +49,7 @@ const menuLink = (item, iconOnly, className) => {
       ? `<span class="menu-link-text d-grid"><span>${esc(item.name)}</span><small class="opacity-75">${esc(item.description)}</small></span>`
       : `<span class="text-truncate">${esc(item.name)}</span>`;
   }
-  return `<a data-component="menu-link"${attr('href', item.href)} class="${esc(cx('menu-link', className, item.className))}"`
+  return `<a data-component="menu-link"${attr('href', item.href)} class="${esc(cx('menu-link inline-row', className, item.className))}"`
     + `${attr('aria-label', label)}${attr('title', title)}${external}>${iconHtml}${text}</a>`;
 };
 
@@ -62,7 +62,7 @@ const menuDropdown = (item, { sub = false, className, panelClassName, linkClassN
     ? menuDropdown(child, { sub: true, className, panelClassName, linkClassName })
     : menuLink(child, false, linkClassName)).join('');
   return `<details data-component="menu-dropdown" class="${esc(classes)}">`
-    + `<summary class="${esc(cx('menu-link caret', linkClassName))}">${iconHtml}<span class="text-truncate">${esc(item.name)}</span></summary>`
+    + `<summary class="${esc(cx('menu-link inline-row caret', linkClassName))}">${iconHtml}<span class="text-truncate">${esc(item.name)}</span></summary>`
     + `<div class="${esc(cx('menu-panel bg border round shadow pad grid cols-1 gap-sm', panelClassName))}"${style}>${children}</div></details>`;
 };
 
@@ -89,20 +89,20 @@ const menu = (f) => {
 
 // --- Modal and Drawer (components/ui/modal.js, removed by task 129) ------------------------------------------------------------------------
 
-// Modal: a native dialog, closed (show false), in its default look or the ticket's.
+// Modal: a native dialog, closed (show false), in its default look or the ticket variant (markup/variants.json): the
+// dialog takes .variant-ticket, whose mask gives the stub, and its own background fills the stub.
 const modal = (f) => {
   const ticket = f.variant === 'ticket';
   const body = ticket
     ? '<div data-component="modal-panel" class="grid cols-1 gap-0">'
       + `<div class="header pad bg-gradient text-center"><h2 id="id-1" class="h4">${esc(f.title)}</h2></div>`
-      + '<div class="notch-bottom bg-gradient"></div><div class="notch-top bg"></div>'
       + `<div class="bg pad-x grid cols-1">${f.content}</div>`
-      + `<div class="bg pad grid auto-cols cols-center gap-sm">${closeLabeled('gradient')}</div></div>`
+      + `<div class="bg pad grid auto-cols grid-center gap-sm">${closeLabeled('gradient')}</div></div>`
     : '<div data-component="modal-panel" class="grid cols-1 gap-0 divide">'
       + `<div class="header pad"><h2 id="id-1" class="h5">${esc(f.title)}</h2>${closeIcon()}</div>`
       + `<div class="pad grid cols-1">${f.content}</div>`
-      + `<div class="grid auto-cols cols-end items-center gap-sm pad">${closeLabeled()}</div></div>`;
-  const classes = cx('modal', ticket ? 'ticket' : 'bg-page border round shadow');
+      + `<div class="grid auto-cols grid-right items-center gap-sm pad">${closeLabeled()}</div></div>`;
+  const classes = cx('modal', ticket ? 'bg variant-ticket' : 'bg-page border round shadow');
   return `<dialog data-component="modal" class="${classes}" aria-labelledby="id-1">${body}</dialog>`;
 };
 
@@ -113,7 +113,7 @@ const drawer = (f) => {
   return `<dialog data-component="drawer" data-side="${esc(side)}" class="modal drawer bg-page shadow ${edge}" aria-labelledby="id-1">`
     + '<div class="grid cols-1 rows-body gap-0 divide h-100">'
     + `<div class="header pad"><h2 id="id-1" class="h5">${esc(f.title)}</h2>${closeIcon()}</div>`
-    + `<div class="pad grid cols-1 content-start overflow-auto">${f.content}</div></div></dialog>`;
+    + `<div class="pad grid cols-1 grid-top overflow-auto">${f.content}</div></div></dialog>`;
 };
 
 // --- Sidebar (components/widgets/sidebar.js) --------------------------------------------------------------------------
@@ -124,7 +124,7 @@ const sidebar = (f) => {
   const brand = f.brand ? `<a href="${esc(f.brand.href)}">${esc(f.brand.name)}</a>` : '';
   const collapse = '<button type="button" class="btn" data-component="button" aria-label="Collapse sidebar" aria-expanded="true" data-collapse="true">'
     + `${icon('angles-left', { className: 'btn-icon' })}</button>`;
-  const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical content-start' });
+  const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical grid-top' });
   return `<aside data-component="sidebar" aria-label="${esc(label)}" class="sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end">`
     + `<div class="header">${brand}${collapse}</div>${nav}</aside>`;
 };

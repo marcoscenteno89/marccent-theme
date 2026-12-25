@@ -9,7 +9,7 @@ dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and th
 
 - **Day 1 is January 10, 2027 (Marcos, 2026-12-23: "for now lets try a date 1-10-27").** The date is provisional: only
   Marcos moves it. It replaces the release that Day 1 used to wait for. The 90 days end on April 9, 2027.
-- **Nothing is sold on a live Marccent site yet, and before Day 1 only audits and proposals are sold.** PRODUCT-LINE.md
+- **Nothing is sold on a live Marccent site yet, and before Day 1 nothing is sent or sold.** PRODUCT-LINE.md
   stage 7 says "none live yet", and every site is inactive until Day 1 (PRODUCT-LINE.md section 3, item 5). Both plans assume a site is live
   in weeks 1 to 2. Marcos decided on 2026-12-13 that there is no exception (D1), so that work starts at Day 1 (section 7).
 - **The date does not make the system ready.** The theme and wp checks (step C) are queue work with no end date. If they
@@ -23,8 +23,8 @@ dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and th
 - **The case studies need public sites.** The family sites (rc-imp, rimrock, cr-landscape) have only `.localhost`
   addresses (SITES.md). A before-and-after PageSpeed score needs a public URL. Until one is public, there are no case studies.
 - **The marketing plan's old goal no longer applies** ("by early February 2027", counted from 2026-11-09).
-- **The outreach itself does not wait.** Finding prospects, sending speed reports and talking to owners does not change
-  a site or the core. Only the site build and the site's live address wait for Day 1.
+- **Outreach waits for Day 1 too (Marcos, 2026-12-24).** Until then the work is preparation: prospect lists, templates,
+  prices and contracts. Nobody is contacted, and no speed report or proposal is sent.
 - **No niche, only small business, and two tracks (Marcos, 2026-12-13, D2).** He does not limit the offer to one
   niche, not even for remote clients. The plan runs a local track and a remote track with separate strategies (section 2).
 
@@ -35,7 +35,7 @@ dated 2026-11-09), PRODUCT-LINE.md, SITES.md, the roles in `docs/roles/`, and th
 | 1 | **Care plan** (hosting included) | Hosting, SSL, backups, WordPress and plugin updates, uptime checks, a monthly edit allowance, form entries kept | Sellable only once marccent-web is live (step E) |
 | 2 | **Site migration / build** (setup fee) | A site from the template and an industry kit, their content, launch. Always with a 12-month care plan | Sellable after step E |
 | 3 | **Add-ons** (hourly or fixed) | Extra pages, local SEO set-up, Google Business Profile, a kit section | After step E |
-| - | **Audits and proposals** | A free speed and SEO report, a mock-up, and a written proposal for a plan | The only things sold before Day 1 (D1) |
+| - | **Audits and proposals** | A free speed and SEO report, a mock-up, and a written proposal for a plan | From Day 1, before marccent-web is live (D1) |
 | later | **The system for other builders** | Theme, plugins and kits for freelancers and agencies | Not before 10 to 20 client sites run for 6+ months (business plan gate) |
 
 Rules that go with the offer (business plan, kept here):
@@ -113,8 +113,8 @@ Each claim below is either checked in section 11 or marked "not verified".
 | PageSpeed Insights (free, API) | Free | Gives lab scores; the report is a claim, so only state what it measured | Ready |
 | Ad Library (Meta) and Google Ads Transparency Center | Free | Shows businesses already paying for ads and where the ad sends people | Ready |
 | Cold email | Low | US: CAN-SPAM rules apply (section 11). Use a real sender address, a postal address and a working opt-out. Non-US prospects: local rules (GDPR for EU contacts) | Needs Marcos's check (D8, open) |
-| Ad-marketer partners | 10% to 20% of care plan | The marketer needs fast pages and conversion tracking that holds. Tracking tags exist (Consent Mode v2 and GTM in marccent-wp). UTM and click-ID capture with each form entry does not, and is not built yet | Partners can be found now; white-label pages wait until it is built |
-| Google Business Profile, Bing Places, Clutch, UpCity, Bark | Free listings; some paid lead products | Bark and Clutch terms not verified here. Google Local Services Ads has category and verification rules, not verified here | Free listings now; paid ones only after the site converts |
+| Ad-marketer partners | 10% to 20% of care plan | The marketer needs fast pages and conversion tracking that holds. Tracking tags exist (Consent Mode v2 and GTM in marccent-wp). UTM and click-ID capture with each form entry does not, and is not built yet | Partners can be researched now and contacted from Day 1; white-label pages wait until it is built |
+| Google Business Profile, Bing Places, Clutch, UpCity, Bark | Free listings; some paid lead products | Bark and Clutch terms not verified here. Google Local Services Ads has category and verification rules, not verified here | Free listings from Day 1; paid ones only after the site converts |
 | LinkedIn and Facebook posts | Free | Marketing plan: one post a week, English and Spanish. Remote track: LinkedIn; local track: Facebook | After the first case study |
 
 ## 5. Launch sequence, from Day 1 (January 10, 2027)
@@ -126,7 +126,7 @@ not both passed. They no longer set Day 1: the date does (Marcos, 2026-12-23).
 | Step | What happens | Who can start it | Gate |
 |---|---|---|---|
 | A. Now | Decisions D3 and D5 to D9; pricing check; contract and invoice template; PayPal subscription check; prospect lists; speed-report template (PageSpeed Insights, no Marccent site) | Marcos, with Hub docs | Decisions written in section 10 |
-| B. Until Day 1 | Audits and proposals only: 10 speed reports a week; referrals; partner search; listings that point at a contact page or booking link that is not a Marccent site. No care plan is signed and nothing is built on Marccent | Marcos | None: this is not a site or a feature |
+| B. From Day 1 until step E | Audits and proposals only: 10 speed reports a week; referrals; partner search; listings that point at a contact page or booking link that is not a Marccent site. No care plan is signed | Marcos | Day 1 (January 10, 2027) |
 | C. Theme and wp gates pass | Theme release tagged; Blocks, Content and marccent-wp on it; kitchen sink checked | Agent queue (Code) and Chrome (checks) | PRODUCT-LINE.md "The order" steps 1 and 2 |
 | D. Day 1 | Site work starts, on the newest release tag | Marcos (asks for the site); Developer (site) | January 10, 2027 |
 | E. marccent-web live | The business site: offer, plan prices, portfolio, contact form, booking link. Hosting decided first (devops, section 0 of devops.md) | Developer, SEO, Devops; Chrome checks the live pages | Devops checklist in `docs/roles/devops.md` |
@@ -134,8 +134,8 @@ not both passed. They no longer set Day 1: the date does (Marcos, 2026-12-23).
 | G. Family sites public | rc-imp, rimrock and cr-landscape go live (or stay private), so their before-and-after scores can be published | Devops, with the owners' OK | Each site's devops checklist |
 
 **Where this differs from the plans.** The business plan says to "sign clients on what exists today". Marcos decided
-on 2026-12-13 (D1) that before Day 1 only audits and proposals are sold. A client signs for a care plan only after
-step E, when marccent-web is live.
+on 2026-12-13 (D1) that only audits and proposals come before a live site, and on 2026-12-24 that they wait for Day 1
+too. A client signs for a care plan only after step E, when marccent-web is live.
 
 ## 6. Content and SEO
 
@@ -154,21 +154,21 @@ step E, when marccent-web is live.
 ## 7. Metrics and the 30/60/90 plan
 
 Day 1 is January 10, 2027 (Marcos, 2026-12-23, provisional). The 30/60/90 windows count from Day 1. Work before Day 1
-is set-up and audits, and is in the first row.
+is preparation only, and is in the first row.
 
 **Weekly numbers** (one sheet, five rows, from the marketing plan): reports sent, replies, calls booked, proposals sent,
-clients signed, one sheet per track (section 2). Keep the sheet from now, so the audits before Day 1 are counted.
+clients signed, one sheet per track (section 2). The sheet starts on Day 1.
 
 **Targets (hypotheses to test, from the marketing plan):** 100 reports, 10 replies, 5 calls and 2 clients in the first
-90 days after Day 1, plus the reports already sent before Day 1. These are totals for now; set them per track once D7 is decided.
+90 days from Day 1. These are totals for now; set them per track once D7 is decided.
 
 **Business number:** support hours per client per month, against the edit allowance in the plan. If it goes over, raise
 the price or tighten the plan (business plan).
 
 | Window | Goal | Done when |
 |---|---|---|
-| Before Day 1 (until January 9) | Decisions D3 and D5 to D9 made; pricing and contract checked; prospect list of 30 per track; speed-report template; 10 audits a week; proposals; referral asks sent to family-site owners; hosting decided | Decisions written in section 10; weekly sheet has the audit numbers |
-| Days 1 to 30 (January 10 to February 8) | marccent-web built and live (step E); booking link live; 10 audits a week; listings live; 2 ad-marketer conversations | marccent-web live with a contact form; 20 or more replies logged |
+| Before Day 1 (until January 9) | Decisions D3 and D5 to D9 made; pricing and contract checked; prospect list of 30 per track; speed-report template; hosting decided. Nobody is contacted | Decisions written in section 10; prospect lists and templates ready |
+| Days 1 to 30 (January 10 to February 8) | marccent-web built and live (step E); booking link live; 10 audits a week; proposals; referral asks sent to family-site owners; listings live; 2 ad-marketer conversations | marccent-web live with a contact form; 20 or more replies logged |
 | Days 31 to 60 (February 9 to March 10) | First client signed and first build (step F); case studies once one family site is public (step G) | First client on a care plan; support hours logged |
 | Days 61 to 90 (March 11 to April 9) | 2 or 3 more clients or proposals; ad-marketer partners on referral; Spanish page in weeks 7 to 12 (February 21 to April 3) | Support hours per client against the edit allowance; the weekly sheet shows which niche gets replies |
 
@@ -176,7 +176,7 @@ If a track gets no replies after 30 days, change its lead list and channel befor
 
 ## 8. Risks
 
-1. **Building instead of selling.** The marketing plan names this risk. Audits and proposals do not need a site, so start them now.
+1. **Building instead of selling.** The marketing plan names this risk. Audits and proposals do not need a site, so they start on Day 1 and do not wait for marccent-web.
 2. **Selling on a stack that is not released.** A client signed on unfinished work means fixes land on a live client. No client signs before step E (D1, 2026-12-13), and a site uses only a release tag (`docs/roles/devops.md`). Since 2026-12-23 the date, not a final release, starts step E, so this risk is higher than before.
 3. **Support load eats the margin.** Track support hours from the first client, from day one.
 4. **Price competition from global builders** once the offer goes global. Sell an outcome for a small business, not a price.
@@ -216,8 +216,8 @@ the browser; Marcos does everything that needs his accounts, money, customers or
 | 3 | Contract and invoice templates, with an accountant's check on tax for foreign clients | Marcos | Now, within 30 days |
 | 4 | Build 30 prospects per track, local and remote (Maps scraper, scoring sheet) | Marcos | Now, within 14 days |
 | 5 | Speed-report and mock-up template for each track (local printed page, remote email), not using a Marccent site until D6 is decided | Marcos (tool choice) | Now, within 14 days |
-| 6 | Send 10 audits (speed reports) a week per track (D7 open); log one weekly sheet per track | Marcos | From now |
-| 7 | Ask family-site owners for testimonials and 2 referrals each | Marcos | Now, within 14 days |
+| 6 | Send 10 audits (speed reports) a week per track (D7 open); log one weekly sheet per track | Marcos | From Day 1 |
+| 7 | Ask family-site owners for testimonials and 2 referrals each | Marcos | From Day 1 |
 | 8 | Ask whether each family site may go public, and when (for case studies) | Marcos, then Devops | Now, within 30 days |
 | 9 | Write `docs/roles/marketing.md` in full (the stub has no procedure) | Hub (docs PR) | After D2, D3 and D5 to D9 |
 | 10 | Write the feature issues for ad-click capture on forms, conversion event on submit, per-page tracking codes and A/B tests. Each goes in the repo that owns it, with a priority | Hub (issues), only after Marcos says go | After Marcos says go |
@@ -238,7 +238,7 @@ Each decision has a recommendation and the reason. Each is either a rule (it cha
 WORKING.md, and needs a written OK and a Decisions line) or a one-off. D1 and D4 and the clock were decided by Marcos
 by cards on 2026-12-13, and D2 in his own words the same day; the rest are open.
 
-- **D1. Sell before Day 1?** DECIDED 2026-12-13: no exception. Before Day 1 only audits and proposals are sold;
+- **D1. Sell before Day 1?** DECIDED 2026-12-13: no exception. Audits and proposals wait for Day 1 too (Marcos, 2026-12-24);
   marccent-web is built after Day 1 (step E). No rule changes.
 - **D2. First niche.** DECIDED 2026-12-13 (Marcos, in his own words): no niche other than small business, even for remote
   clients. Two separate strategies, a local track and a remote track (section 2). Its one-niche assumptions are split in

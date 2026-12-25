@@ -328,7 +328,7 @@
       "case": "icon-only social links, external",
       "fields": {
         "label": "Social",
-        "layout": "auto-cols cols-center",
+        "layout": "auto-cols grid-center",
         "iconOnly": true,
         "items": [
           {
