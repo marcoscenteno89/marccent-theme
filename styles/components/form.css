@@ -16,12 +16,14 @@
 }
 .input:is(:focus, :focus-within) { outline: 0; }
 /* Neutral colors: inputs on the page background, labels on a light shade. */
-.input { color: var(--body-color); background-color: var(--body-bg); border-color: var(--border-color); }
+.input { color: var(--body-color); background-color: var(--body-bg); border-color: var(--input-border-color); }
 .input::placeholder { color: var(--muted-color); opacity: 1; }
 /* Focused, or holding what is (a tag input's text field). */
 .input:is(:focus, :focus-within) { border-color: var(--focus-border); box-shadow: 0 0 0 var(--focus-width) var(--focus-ring); }
 /* A tag input's text field is a plain input inside the box: the box shows the focus, so the field draws no ring of its own. */
 [data-component="tag-input"] > input:focus-visible { box-shadow: none; }
+/* Touch target (rule 16): the entry is 44 px tall. Its negative block margin takes the box's own padding, so the box stays 44 px. */
+[data-component="tag-input"] > [data-tag-entry] { min-height: 44px; margin-block: calc(var(--space-xs) * -1); }
 
 /* Field: label | input on one row, joined into one box (.joined on the markup: one shared border, only the outer
    corners rounded).
@@ -38,7 +40,7 @@
   white-space: nowrap;
 }
 .field-label::first-letter { text-transform: uppercase; } /* "first name" (from the name) → "First name" */
-.field-label { color: var(--body-color); background-color: var(--muted-bg); border-color: var(--border-color); }
+.field-label { color: var(--body-color); background-color: var(--muted-bg); border-color: var(--input-border-color); }
 
 /* States. Invalid: after the user has edited the field or tried to submit (:user-invalid), so an untouched
    form isn't red on load. Colors from the palette (no status colors): secondary marks what needs attention. */

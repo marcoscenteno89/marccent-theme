@@ -3,19 +3,15 @@
  * (clock, count-up, gauge, radar, calendar, code and code tabs, compare, counter and stopwatch, data table, pagination,
  * price, rating, stars, date-time, contact, consent) render on the server, as plain strings, with the same post-processing
  * markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React,
- * no components. Dates and numbers use the platform's Intl, as the component's server render does.
+ * no components. Dates and numbers use the platform's Intl, as the component's server render does. The Icon is shared
+ * with visuals.mjs (icon.mjs). No other imports.
  */
 
+import { icon } from './icon.mjs';
 import { esc } from '../../lib/util/escape.js';
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
-
-// An Icon (the React Icon, removed by #1213).
-const icon = (name, { style, className } = {}) => {
-  const classes = ['fa-solid', name && `fa-${name}`, className].filter(Boolean).join(' ');
-  return `<i data-component="icon" class="${esc(classes)}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
-};
 
 // Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N). The filter's url is per digit,
 // so it is the custom property --clock-digit-filter (styles/components/clock.css reads it as the filter).
@@ -82,14 +78,14 @@ const gauge = (f) => {
     [ '--gauge-value', Number(fraction.toFixed(4)) ], [ '--gauge-min', min ], [ '--gauge-sweep', sweep ], [ '--gauge-start', start ],
   ].map(([name, value]) => `${name}:${value}`).join(';');
   const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}" role="meter" aria-valuenow="${f.value}" aria-valuemin="${min}" aria-valuemax="${max}"${attr('aria-label', f.label || undefined)} style="${style}"`;
-  const label = f.label ? `<small class="gauge-label">${esc(f.label)}</small>` : '';
+  const label = f.label ? `<small class="opacity-75">${esc(f.label)}</small>` : '';
   if (face === 'speedometer') {
     const needle = animate ? 'gauge-needle motion-needle-sweep' : 'gauge-needle';
     return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"><i class="gauge-ticks"></i><i class="${needle}"></i><i class="gauge-hub"></i></div>`
       + `<div class="gauge-readout"><span><strong class="display-sm">${number(f.value)}</strong></span>${label}</div></div>`;
   }
   const unit = f.unit ? `<span class="gauge-unit">${esc(f.unit)}</span>` : '';
-  return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"></div>`
+  return `<div ${attrs}><div class="gauge-dial shape-ring" aria-hidden="true"></div>`
     + `<div class="gauge-readout"><span><strong class="fs-lg">${number(f.value)}</strong>${unit}</span>${label}</div></div>`;
 };
 
@@ -168,7 +164,7 @@ const compare = (f) => {
     + `<div class="compare-after stack"><img src="${esc(f.after)}" alt="${esc(f.afterAlt)}"/></div>`
     + `<div class="compare-before stack"><img src="${esc(f.before)}" alt="${esc(f.beforeAlt)}"/></div>`
     + '<div class="grid fixed cols-2 pad-sm self-start pe-none z-1" aria-hidden="true">'
-    + `<span class="chip pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
+    + `<span class="chip inline-row pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip inline-row pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
     + `<div class="compare-handle" aria-hidden="true"><span class="compare-knob col-center circle shadow">${icon('arrows-left-right')}</span></div>`
     + `<input type="range" class="compare-range" min="0" max="100" aria-label="${esc(f.label)}" value="${start}"/></div>`;
 };
@@ -323,7 +319,7 @@ const consent = (f) => {
   const policy = f.policy ? ` <a href="${esc(f.policy)}">Privacy policy</a>` : '';
   return `<div data-component="consent" role="dialog" aria-label="Cookies" hidden="" class="consent bg border round shadow pad grid cols-1 gap-sm">`
     + `<p>${esc(f.text)}${policy}</p>`
-    + `<div class="row-wrap cols-end gap-sm"><button type="button" class="btn" data-consent="no">${esc(f.reject)}</button>`
+    + `<div class="row-wrap grid-right gap-sm"><button type="button" class="btn" data-consent="no">${esc(f.reject)}</button>`
     + `<button type="button" class="btn primary" data-consent="yes">${esc(f.accept)}</button></div></div>`;
 };
 

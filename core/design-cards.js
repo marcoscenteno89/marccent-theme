@@ -45,7 +45,7 @@ const setupDesignCards = (root) => {
   const render = () => {
     if (!view || gone) return;
     const dark = !!view.theme.value('isDark');
-    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
+    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
       + `<h3 class="h6 text-uppercase">Design style: ${esc(designTitle(current()))}</h3>`
       + carousel(OPTIONS.map((d) => designCard(d, d.id === current(), dark)))
       + '</div>';
@@ -80,7 +80,7 @@ const setupDesignCards = (root) => {
 let selects = 0;
 const designSelect = (id, current) => `<div data-component="expand-button" id="${id}" role="group" aria-label="Design Style"`
   + ' title="Design Style" data-name="design-style" class="btn hover-expand">'
-  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="theme-design-select">`
+  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain theme-design-select">`
   + OPTIONS.map((d) => `<option value="${esc(d.id)}"${d.id === current ? ' selected' : ''}>${esc(d.title)}</option>`).join('')
   + '</select></span></div>';
 

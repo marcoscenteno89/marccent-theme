@@ -7,29 +7,26 @@
 
 import { esc } from '../../lib/util/escape.js';
 
-// An Icon (the React Icon, removed by #1213), with an optional inline style (React writes style="width:1.75em").
-const icon = (name, { style } = {}) =>
-  `<i data-component="icon" class="fa-solid fa-${name}" aria-hidden="true"${style ? ` style="${style}"` : ''}></i>`;
+// An Icon (the React Icon, removed by #1213), with an optional class (the compact pager's icon is sized by carousel.css).
+const icon = (name, { className } = {}) =>
+  `<i data-component="icon" class="fa-solid fa-${name}${className ? ` ${className}` : ''}" aria-hidden="true"></i>`;
 
 // SliderPager (removed by task 164; core/slider-pager.js is the plain-JS pager): previous, the position (empty on the server), next.
+// Its look is classes in carousel.css; the compact one adds .slider-pager-compact.
 const sliderPager = ({ compact } = {}) => {
-  const arrow = `border:0;background:none;color:inherit;cursor:pointer${compact ? ';padding:.3em .5em' : ''}`;
-  const iconStyle = compact ? { style: 'width:1.75em' } : undefined;
-  const root = 'justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2'
-    + (compact ? ';font-size:var(--text-sm)' : '');
   const count = compact
-    ? '<span class="fw-bold" style="white-space:nowrap"></span>'
+    ? '<span class="fw-bold text-nowrap"></span>'
     : '<span class="fs-sm fw-bold pad-x-sm"></span>';
   const button = (name, label, glyph) =>
-    `<button data-component="button" data-name="${name}" type="button" class="col-center" style="${arrow}" aria-label="${label}">${icon(glyph, iconStyle)}</button>`;
-  return `<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic" style="${root}">`
+    `<button data-component="button" data-name="${name}" type="button" class="col-center slider-pager-button" aria-label="${label}">${icon(glyph, compact ? { className: 'slider-pager-icon' } : undefined)}</button>`;
+  return `<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic justify-self-center position-relative slider-pager${compact ? ' slider-pager-compact' : ''}">`
     + button('prev', 'Previous slide', 'arrow-left') + count + button('next', 'Next slide', 'arrow-right') + '</div>';
 };
 
-// The Swiper (swiper/react) on the server: its wrapper and slides, each slide's width as the case gives it.
+// The Swiper (swiper/react) on the server: its wrapper and slides, each slide's width as the case gives it (--slide-width).
 const swiper = (slides, slideWidth) =>
-  '<div class="swiper w-100" style="padding-block:var(--space) 2.25rem"><div class="swiper-wrapper">'
-  + slides.map((t) => `<div class="swiper-slide" style="width:${slideWidth};height:auto"><div class="bg border round pad">${esc(t)}</div></div>`).join('')
+  '<div class="swiper w-100 slider-swiper"><div class="swiper-wrapper">'
+  + slides.map((t) => `<div class="swiper-slide slider-slide" style="--slide-width:${slideWidth}"><div class="bg border round pad">${esc(t)}</div></div>`).join('')
   + '</div></div>';
 
 export const renderers = {
@@ -44,7 +41,7 @@ export const renderers = {
   cardFan: (f) => {
     const cards = f.cards;
     const items = cards.map((title, i) =>
-      `<div class="card-fan-item" style="--i:${i}"><article class="bg border round pad grid cols-1 content-start gap-sm text-center justify-center"><strong>${esc(title)}</strong></article></div>`).join('');
+      `<div class="card-fan-item" style="--i:${i}"><article class="bg border round pad grid cols-1 grid-top gap-sm text-center justify-center"><strong>${esc(title)}</strong></article></div>`).join('');
     return `<div data-component="card-fan" class="card-fan" role="group" aria-label="${esc(f.label ?? 'Cards')}" tabindex="0" style="--cards:${cards.length};--card-fan-spread:${f.spread ?? 14}deg">${items}</div>`;
   },
   // Board (removed from components/ui/board.js by task 143): one square button per cell of a rows x cols grid, in a single .grid fixed.
@@ -56,12 +53,12 @@ export const renderers = {
     return `<div data-component="board" class="board grid fixed${gap}" style="--cols:${f.cols}">${cells}</div>`;
   },
   // Blur: the filter that melts touching shapes (hover-blur, and hover-goo as its alias), rendered once in the layout.
-  blur: () => '<svg data-component="blur" aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="blur">'
+  blur: () => '<svg data-component="blur" aria-hidden="true" width="0" height="0" class="position-absolute"><filter id="blur">'
     + '<feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"></feGaussianBlur>'
     + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo"></feColorMatrix>'
     + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',
   // Trace (the React Trace, removed by #1213): the outline drawn over its parent, for the stroke hover effects.
   trace: () => '<svg data-component="trace" class="trace" aria-hidden="true"><rect pathLength="100"></rect></svg>',
-  // Parallax (components/effects.js): its content, lagging the scroll by its speed (a data attribute).
-  parallax: (f) => `<div data-component="parallax" data-speed="${f.speed}" class="parallax">${f.content}</div>`,
+  // Parallax: its content, lagging the scroll by its speed (the --speed property the .parallax class reads, and the data attribute).
+  parallax: (f) => `<div data-component="parallax" data-speed="${f.speed}" style="--speed: ${f.speed}" class="parallax">${f.content}</div>`,
 };

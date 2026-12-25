@@ -1,13 +1,15 @@
 # Task 230: Build the calendar's month grid, rows and weekday labels from generics
 
-Status: open
+Status: done
 Repo: marccent-theme
 Issue: marccent-theme#1352
 Branch base: master
 Give to: Code in marccent-theme
 Blocked by: none (task 228 is merged)
-Needs Marcos: whether the weekday labels lose their column-header role (see "Accessibility trade-off"). Code does the rest; if Marcos says keep the role, Code stops at step 2 and asks.
-Decision: Marcos, 2026-12-24: "calendar needs to be rebuilt as grid system"; "we stay as generic as possible"; "replace what you can with the classes we already have"; "just use an h5" (weekday labels). No new class is added by this task.
+Needs Marcos: none
+Decision: Marcos, 2026-12-24: "Yes, use h5" (tap on the card, relayed by the coordinator; he accepts losing the column-header role on the weekday labels); "calendar needs to be rebuilt as grid system"; "we stay as generic as possible"; "replace what you can with the classes we already have"; "just use an h5" (weekday labels). No new class is added by this task.
+
+Decision (Marcos, 2026-12-24, card "Rebuild the calendar on Board, or on the plain grid?"): "Use Board". The month grid is `board grid fixed gap-0 pad-sm` (not the plain `grid cols-7` below), so it scrolls sideways on phones instead of dropping columns. `pad-sm` is added so a focus ring on an edge day is not cut off. The rows are `grid d-contents`, and the board sizes cells inside rows. Issue #1352 is the spec where it differs from this file.
 
 ## Goal
 

@@ -67,7 +67,7 @@ const setupPaletteCards = (root) => {
       + '<p class="fs-sm opacity-75">Pick the same color twice for a single-color theme.</p>'
       + `<button type="submit" class="btn" data-component="button">${icon('circle-plus', 'btn-icon')}<span class="btn-text">Create Theme</span></button>`
       + '</form></dialog>';
-    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
+    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
       + `<h3 class="h6 text-uppercase">Palette: ${esc(current?.id ?? '')}</h3>`
       + carousel([ add, ...cards ])
       + '</div>' + dialog;

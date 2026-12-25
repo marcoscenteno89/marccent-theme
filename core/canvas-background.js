@@ -1,4 +1,6 @@
 import { Scene } from '../lib/util/canvas.js';
+import { watchMotion } from './motion';
+import { oncePerFrame } from './once-per-frame';
 
 /*
  * Canvas backgrounds from markup, no component needed: data-component "animation" (a word of it: "button animation"
@@ -27,14 +29,13 @@ const DECORATIVE_FPS = 30;
 // reduced motion (OS setting): it keeps the frame already drawn and only animates when on screen and allowed.
 // Returns a function that stops watching.
 const decorativeObserver = (p, node) => {
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
-  const update = () => (visible && !motion.matches ? p.loop() : p.noLoop());
+  const motion = watchMotion(() => update());
+  const update = () => (visible && !motion.reduced ? p.loop() : p.noLoop());
   const observer = new IntersectionObserver(([ entry ]) => { visible = entry.isIntersecting; update(); });
   observer.observe(node);
-  motion.addEventListener('change', update);
   update();
-  return () => { observer.disconnect(); motion.removeEventListener('change', update); };
+  return () => { observer.disconnect(); motion.stop(); };
 };
 
 // What a host's background is built from: a change to either rebuilds it.
@@ -111,15 +112,15 @@ const watchCanvases = (getTheme) => {
     }
   };
   scan();
-  let queued = null;
-  const mo = new MutationObserver(() => { if (!queued) queued = requestAnimationFrame(() => { queued = null; scan(); }); });
+  const scanSoon = oncePerFrame(scan);
+  const mo = new MutationObserver(() => scanSoon.request());
   mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: [ 'data-component', 'data-name', 'data-colors' ] });
   return {
     recolor: (theme) => live.forEach((bg) => bg.theme(theme)),
     stop: () => {
       stopped = true;
       mo.disconnect();
-      if (queued) cancelAnimationFrame(queued);
+      scanSoon.cancel();
       live.forEach((bg) => bg.destroy());
       live.clear();
     },

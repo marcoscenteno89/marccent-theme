@@ -22,7 +22,7 @@ Classification (PRODUCT-LINE.md section 4.5): a **component**. Rule 2 applies: i
 </div>
 ```
 
-- `.scene` is `position: relative`, `width: auto` (it takes the width its container gives it), `height: auto`, `aspect-ratio: var(--scene-ratio, 16 / 9)`, `max-width: 100%`, `margin: 0`, and `overflow: hidden`. It sets no `width` and no outer margin (rule 9: its container decides both).
+- `.scene` is `position: relative`, `width: auto` (it takes the width its container gives it), `height: auto`, `aspect-ratio: var(--scene-ratio, 16 / 9)`, `max-width: 100%`, `margin: 0`, and `overflow: clip`. It sets no `width` and no outer margin (rule 9: its container decides both).
 - `.scene-item` is `position: absolute`, `max-width: 100%`. Each edge set (`top`, `bottom`, `left`, `right`) writes a custom property (`--scene-top`, and so on) that the CSS reads as that edge. With no edge set: `top: 50%; left: 50%; translate: -50% -50%` (the child's centre sits at the scene's centre). Its width and height come from its own settings (D6). The scene sets no width on a child.
 - `--scene-top`, `--scene-bottom`, `--scene-left`, `--scene-right`, `--scene-width` and `--scene-height` are plain numbers, set only when the setting is set (D6). The style attribute is the one place values are written; the theme's CSS reads them. Without JavaScript the layout is correct.
 - Every item that is `hidden` is removed from layout and from the tab order (`display: none`, the browser's own rule).
@@ -61,7 +61,7 @@ This is what Marcos's "each group canvas has its own size" means, once rule 9 is
 
 - Positions are percentages of the scene, so the layout scales with the scene at 375, 768 and 1280 px.
 - The scene's width comes from its container, so the same scene fits a sidebar, a card and a full-width section (rule 9).
-- A child that is wider than the scene is limited by `max-width: 100%`. A child can still overflow at the edges (for example a `left` near 100% with a large `width`); the scene hides the overflow (`overflow: hidden`). Setters must keep children inside the box.
+- A child that is wider than the scene is limited by `max-width: 100%`. A child can still overflow at the edges (for example a `left` near 100% with a large `width`); the scene hides the overflow (`overflow: clip`). It is `clip`, not `hidden`, because `hidden` makes the scene a scroll container: a `.parallax` layer's `view()` timeline would then follow the scene instead of the page and never move (issue #1421). Setters must keep children inside the box.
 - Nothing in the scene depends on a breakpoint. A layout that needs a different arrangement on phones is a different scene or a different pattern, not a media query in the component.
 
 ## 7. Orbit content slot (#341, the half that stays)
