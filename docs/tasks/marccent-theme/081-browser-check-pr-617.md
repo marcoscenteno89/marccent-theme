@@ -1,5 +1,5 @@
 # Task 081: Queue run: browser check for PR #617 cases page (replaces Chrome task 030)
-Status: open
+Status: superseded (2026-12-20)
 Repo: marccent-theme
 Issue: #787
 Branch base: master
@@ -30,3 +30,8 @@ Run the no-login browser check for PR #617 on its head commit and record the res
 
 ## Report to
 Marcos (in the PR body only). Do not change the PR's code to pass the check.
+
+## Outcome (2026-12-20, Marcos's decision on issue #787)
+- PR #617 is merged (merge commit 9070e38). Its head is 5e89b63055592ff607c3c810ee2fef3253ba9a8a, not the 35e4cf5 commit this task names. Option (a): this task is superseded; the head is recorded here.
+- Re-run on current master (ebcfbd4, which contains e943df0 for the calendar contrast fix): `tests/e2e/cases-page-axe.spec.mjs`, the six combinations (widths 375, 768, 1280; light and dark). Result: 6 of 6 passed, zero axe violations and zero console or page errors. Screenshots: test-results/shots/cases-page-{phone,tablet,desktop}-{light,dark}.png.
+- Not checked by the spec: the per-component "no spinner, no empty panel" pass rule. A heuristic run found one spinner-class element, inside the Loading component's own cases section (expected, it is the demo).
