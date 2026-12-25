@@ -8,6 +8,7 @@
  * Everything else the markup has as inline styles (the delays, the sizes) stays as it is.
  */
 import { angle, ringTransform } from './ring';
+import { Cleanup } from './cleanup';
 
 const DEFAULT_RADIUS = '5rem';
 
@@ -52,17 +53,13 @@ const radialMenu = (ring) => {
     items[0].focus();
   };
 
-  button.addEventListener('click', onButton);
-  button.addEventListener('keydown', onArrowDown);
-  document.addEventListener('keydown', onEscape);
-  items.forEach((item) => item.addEventListener('click', onPick));
+  const cleanup = new Cleanup();
+  cleanup.listen(button, 'click', onButton);
+  cleanup.listen(button, 'keydown', onArrowDown);
+  cleanup.listen(document, 'keydown', onEscape);
+  items.forEach((item) => cleanup.listen(item, 'click', onPick));
   paint();
-  return () => {
-    button.removeEventListener('click', onButton);
-    button.removeEventListener('keydown', onArrowDown);
-    document.removeEventListener('keydown', onEscape);
-    items.forEach((item) => item.removeEventListener('click', onPick));
-  };
+  return () => cleanup.undo();
 };
 
 export { radialMenu };

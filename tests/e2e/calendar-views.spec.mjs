@@ -1,9 +1,11 @@
 // The plain-JS calendar's header and views (core/calendar.js): the title zooms month → year → decade and is disabled in
 // the decade view; a year's month cell returns to the month view on the same day of the month, clamped to the month's
-// length; Today goes back to the current month. Runs on the cases page (npm run cases) at three widths; each state is
+// length; Today goes back to the current month; the month is a Board (a 44 px day, a phone month scrolls inside it).
+// Runs on the cases page (npm run cases) at three widths; each state is
 // saved to test-results/shots/. A console error or an uncaught page error fails the test.
 import { mkdirSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 // Reduced motion: the page's reveal animations would otherwise move each button while Playwright waits to click it.
 test.use({ reducedMotion: 'reduce' });
@@ -37,7 +39,7 @@ test('the title zooms month → year → decade, a year cell clamps the day, and
 
   const root = page.locator('#views-check');
   const title = root.locator('.calendar-title');
-  const month = root.locator('.calendar-month');
+  const month = root.locator('[role="grid"]');
   const cells = root.locator('.calendar-cells .calendar-cell');
   await expect(month).toBeVisible({ timeout: 10000 });
   mkdirSync(SHOTS, { recursive: true });
@@ -99,6 +101,106 @@ test('the title zooms month → year → decade, a year cell clamps the day, and
   await expect(month).toBeVisible();
   await expect(title).toHaveText(`${monthName} ${year}`);
   await expect(month.locator('button[tabindex="0"]')).toHaveAttribute('data-date', `${year}-${pad(now.month + 1)}-${pad(new Date().getDate())}`);
+
+  expect(errors, errors.join('\n')).toEqual([]);
+});
+
+// The month is a Board (core/calendar.js: board grid fixed gap-0 pad-sm): each day is at least 44 by 44 px, a narrow
+// month scrolls sideways inside the calendar and the page does not, and a day moved to with the keyboard is scrolled
+// into view with its focus ring inside the board's padding.
+test('the month is a board: days are 44 px, a phone month scrolls inside the calendar, the focus ring stays whole', async ({ page }, testInfo) => {
+  const width = testInfo.project.name;
+  const errors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+
+  await page.goto('/#calendar');
+  await page.evaluate(() => document.fonts.ready);
+  const article = page.locator('section[id="calendar"] > article').first();
+  await expect(article).toBeVisible();
+
+  // Two calendars: one without week numbers (7 columns), one with them (8 columns, the week label first).
+  await article.locator('div').first().evaluate((box) => {
+    for (const [ id, weeks ] of [ [ 'board-check', false ], [ 'board-check-weeks', true ] ]) {
+      const el = document.createElement('div');
+      el.id = id;
+      el.setAttribute('data-component', 'calendar');
+      if (weeks) el.setAttribute('data-week-numbers', '');
+      el.className = 'calendar bg border round shadow pad grid cols-1 gap-sm';
+      box.append(el);
+    }
+  });
+
+  const root = page.locator('#board-check');
+  const board = root.locator('[role="grid"]');
+  await expect(board).toBeVisible({ timeout: 10000 });
+  await expect(board).toHaveClass(/\bboard\b/);
+  const weeksRoot = page.locator('#board-check-weeks');
+  const weeksBoard = weeksRoot.locator('[role="grid"]');
+  await expect(weeksBoard).toBeVisible({ timeout: 10000 });
+  const columns = async (el) => (await el.evaluate((node) => getComputedStyle(node).gridTemplateColumns)).split(' ').length;
+  expect(await columns(board)).toBe(7);
+  expect(await columns(weeksBoard)).toBe(8);
+  await expect(weeksBoard.locator('[role="rowheader"]')).toHaveCount(6);
+  mkdirSync(SHOTS, { recursive: true });
+
+  // Accessibility with and without week numbers: serious and critical violations fail (as checkComponent does).
+  for (const target of [ '#board-check', '#board-check-weeks' ]) {
+    const scan = await new AxeBuilder({ page }).include(target).analyze();
+    const blocking = scan.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id} (${v.impact})`);
+    expect(blocking, `axe on ${target}`).toEqual([]);
+  }
+
+  // Every day button is a 44 px square or larger (the touch target size).
+  const days = board.locator('button[data-date]');
+  await expect(days).toHaveCount(42);
+  for (const box of await days.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))) {
+    expect(box.width, 'day width').toBeGreaterThanOrEqual(44);
+    expect(box.height, 'day height').toBeGreaterThanOrEqual(44);
+  }
+
+  // The page never scrolls sideways. A phone month is wider than the card: it scrolls inside the board instead.
+  const pageWidths = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+  }));
+  expect(pageWidths.scroll, 'page horizontal scroll').toBeLessThanOrEqual(pageWidths.client);
+  const scroll = await board.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth, overflowX: getComputedStyle(el).overflowX }));
+  expect(scroll.overflowX).toBe('auto');
+  if (width === 'phone') {
+    expect(scroll.scroll, 'phone month should scroll inside the board').toBeGreaterThan(scroll.client);
+  } else {
+    expect(scroll.scroll, 'month has room, so it does not scroll').toBeLessThanOrEqual(scroll.client);
+  }
+  await root.screenshot({ path: `${SHOTS}/calendar-board-${width}.png`, animations: 'disabled' });
+  await weeksRoot.screenshot({ path: `${SHOTS}/calendar-board-weeks-${width}.png`, animations: 'disabled' });
+
+  // Keyboard: End moves to the last day of the week (the right edge column). It is scrolled into the board, and its
+  // whole focus ring is inside the board's box.
+  const today = board.locator('button[tabindex="0"]');
+  await today.focus();
+  await page.keyboard.press('End');
+  const focused = board.locator('button[tabindex="0"]');
+  await expect(focused).toBeFocused();
+  const ring = await focused.evaluate((el) => {
+    const day = el.getBoundingClientRect();
+    const board = el.closest('[role="grid"]');
+    const port = board.getBoundingClientRect();
+    // The scroll port: the board's box inside its border and scrollbar. The ring reaches outline-width plus
+    // outline-offset (1px) past the day, and it must lie inside the port, in the board's padding.
+    const ringReach = parseFloat(getComputedStyle(el).outlineWidth) + 1;
+    return {
+      day: day.toJSON(),
+      portLeft: port.left + board.clientLeft,
+      portRight: port.left + board.clientLeft + board.clientWidth,
+      ringReach,
+    };
+  });
+  expect(ring.day.left - ring.ringReach, 'focus ring is not cut off on the left').toBeGreaterThanOrEqual(ring.portLeft - 0.5);
+  expect(ring.day.right + ring.ringReach, 'focus ring is not cut off on the right').toBeLessThanOrEqual(ring.portRight + 0.5);
+  await root.screenshot({ path: `${SHOTS}/calendar-board-${width}-focus.png`, animations: 'disabled' });
 
   expect(errors, errors.join('\n')).toEqual([]);
 });

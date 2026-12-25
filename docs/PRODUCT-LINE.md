@@ -242,15 +242,15 @@ changed deliberately, here first.
 
 14. **Visible keyboard focus on every interactive element** (Marcos, 2026-12-24). Every link, button, form control, `summary`, and any element that takes a click or a key press shows a visible focus indicator when it has keyboard focus (`:focus-visible`). The indicator is an outline or box-shadow at least 2 CSS px wide, with at least 3 to 1 contrast against the colours next to it. No component sets `outline: none` without this replacement. Checked: none yet; task 220.
 
-15. **Reduced motion for every animation** (Marcos, 2026-12-24). Every CSS `animation` and `transition`, and every motion that JS starts, stops or is reduced to a non-moving end state when the user has `prefers-reduced-motion: reduce`. CSS does this in `styles/base/animations.css` (rule 12), with one `@media (prefers-reduced-motion: reduce)` block for the animation classes. JS motion checks `matchMedia` before it starts. Checked: none yet; task 221.
+15. **Reduced motion for every animation** (Marcos, 2026-12-24). Every CSS `animation` and `transition`, and every motion that JS starts, stops or is reduced to a non-moving end state when the user has `prefers-reduced-motion: reduce`. CSS does this in `styles/base/animations.css` (rule 12), with one `@media (prefers-reduced-motion: reduce)` block for the animation classes. JS motion checks `matchMedia` before it starts. A paused animation counts as stopped (Marcos, 2026-12-24). Checked: `tests/e2e/reduced-motion.spec.mjs`, test "the cases page stops every animation and transition", at phone, tablet and desktop: every running CSS animation or transition is finished, paused, or 0.01 ms or less, and no element has an infinite animation.
 
-16. **Touch targets at least 44 by 44 CSS px** (Marcos, 2026-12-24). At 375 px wide, every link, button and form control has a clickable area of at least 44 by 44 CSS px, counting its padding. The one exception is a link inside a sentence of running text; each exception is listed by name in the check, never decided per component. Checked: none yet; task 222.
+16. **Touch targets at least 44 by 44 CSS px** (Marcos, 2026-12-24). At 375 px wide, every link, button and form control has a clickable area of at least 44 by 44 CSS px, counting its padding. The one exception is a link inside a sentence of running text; each exception is listed by name in the check, never decided per component. A visually hidden native input (a radio, checkbox or file input at 1 by 1 px, such as a Rating's radio or a FileDrop's picker) does not count by itself: the check measures its visible label or star, which must be 44 by 44 px. It is not an exception and is not listed by name (Marcos, 2026-12-24, on the card "Approve these ten small technical answers together?"). Checked: none yet; task 222 (the check is `tests/e2e/touch-targets.spec.mjs`, run at 375 px).
 
 17. **Colour contrast at WCAG AA** (Marcos, 2026-12-24). Text has a contrast ratio of at least 4.5 to 1 against its background. Large text (24 px, or 18.66 px bold, and larger) and the parts of a control that a user needs to see (its border, its icon) have at least 3 to 1. This applies to every text and background token pair in every design style in `styles/themes/`, in light and dark. Checked: none yet; task 223.
 
 18. **No console output in `lib/` and `core/`** (Marcos, 2026-12-24). The code in `lib/` and `core/` never calls `console.*`. A failure a visitor must see is shown on the page; a failure for a developer is thrown or returned to the caller, or in `core/` dispatched as a `marccent:error` event on the element (detail: `{ kind, element, error }`, bubbles). Checked: none yet; task 224 (two parts: `lib/` now, `core/` after Marcos names the replacement).
 
-19. **Avoid single-use CSS classes** (Marcos, 2026-12-24, in the project chat: "try to not use single class css instances, instead use generic classes to cover the gaps"). Avoid adding a CSS class that only one rule or one component's markup uses. Cover the gap with a generic class (a utility in `utilities.css`, a variant, or a setting) that any item can take. A component's own root class and its state classes are exempt. Rules 9 and 10 still apply: a generic class never sets a size on a component's root that rule 9 gives to its container, and never reaches another component's root. Checked: none yet; task 225.
+19. **Avoid single-use CSS classes** (Marcos, 2026-12-24, in the project chat: "try to not use single class css instances, instead use generic classes to cover the gaps"). Avoid adding a CSS class that only one rule or one component's markup uses. Cover the gap with a generic class (a utility in `utilities.css`, a variant, or a setting) that any item can take. A component's own root class and its state classes are exempt. Rules 9 and 10 still apply: a generic class never sets a size on a component's root that rule 9 gives to its container, and never reaches another component's root. Checked: `npm run single-use-classes` in `npm test`, warn only (task 225); 22 existing component-part classes are listed in `scripts/single-use-classes.exceptions.json` until replaced.
 
 ## 5. Settings: one standard everywhere
 
@@ -378,6 +378,12 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-24: contrast fixes for rule 17 (issue #1330, Marcos, card "Darken field borders", 2026-12-23): a text field's
+  border gets its own 3:1 token, `--input-border-color` (55% of the body colour over the body background, in both modes),
+  used by `.input` and `.field-label`; `--border-color` stays, so dividers and cards do not change. `--primary`, `--link` and
+  the heading colour stay as they are. A button is measured by its border, not its fill (rule 17 names the border and the
+  icon). The check reads every colour by painting one pixel, so oklch() colours are read right (dark `--link` is 7.37:1,
+  not 2.08:1). Gradient text is measured from a screenshot, the lowest pixel against the text colour stops.
 - 2026-12-24: how core/ reports a failure for a developer (Marcos, card "Approve all ten": "send an event, not a console
   message"): core/ dispatches a `marccent:error` event (detail: `{ kind, element, error }`, bubbles) on the element. A
   bad calendar `data-events` list uses the same event, with no message for the visitor. Rule 18.
@@ -394,6 +400,7 @@ everywhere becomes a rule above and its line goes.
   is in (no routing by `project:` label or title). Section 8 says so. The open issues filed in marccent-theme for
   other projects are moved to those repos.
 
+- 2026-12-24: hidden native inputs under rule 16 (Marcos, on the card "Approve these ten small technical answers together?", answered "Approve all ten"): a visually hidden input (1 by 1 px) is not the target. The touch-target check measures its visible label or star, which must be 44 by 44 px. Not an exception, so no entry in the exceptions list (the check's header in `tests/e2e/support/touch-targets.mjs`). Rating's stars, the tag input's entry and the file drop were fixed to pass (issue #1327, part of #1293).
 - 2026-12-23: the agent queue's rules (Marcos, in the project chat, 2026-12-23: "okay can we overwrite those"): every
   queue rule lives in agent-queue's `docs/SERVICE.md`. Only issue priority and "Blocked by" order queue work. The
   queue inbox (QUEUE-INBOX.md) and the In progress limit of 3 no longer apply.
@@ -481,6 +488,9 @@ What the core still needs: the theme and the wp adapters on its release, the wp 
 component. Ticked here as it's done.
 
 - 2026-11-29: fixing the bugs that task 006 (PR #183) finds, inside 006, is a one-time exception to the one-goal rule (WORKING.md rule 3). It is not a new rule. The PR body records it.
+- 2026-12-24: `tagInput`'s suggestions are the browser's native `<datalist>` (the Combobox pattern, option A): no listbox or
+  `aria-activedescendant` is added in core/tag-input.js. The APG test checks the datalist's options and that Enter adds a
+  suggestion typed into the entry (tests/e2e/tag-input.spec.mjs). Native HTML first, rule 13 (issue #1318).
 - 2026-11-29: the APG pattern for `radialMenu` is the Menu Button, and for `tagInput` the Combobox (task 022). Their keyboard tests move out of task 006 into 022.
 - 2026-11-29: the plain-JS carousel (Swiper in `core/components.js`) stays in PR #183 (Marcos's call), and Swiper must load only on pages that have a carousel. It does not change task 017 or #221.
 - 2026-12-01 (Marcos; confirmed by him on 2026-12-02): (a) no new `layers` utility: `.stack` already puts every child in one cell (styles/layout.css:277-281), so #344 is superseded; (b) Orbit's smooth `period` setting (#270: a continuous turn, ported from Spins); (c) OrbitClock, SolarSystem and Atom become patterns of stacked Orbits on `period`, with their components and Spins removed.

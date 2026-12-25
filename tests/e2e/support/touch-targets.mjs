@@ -3,7 +3,10 @@
  * cases page: every link, button, form control, summary and role="button" in the case's article has a box at least
  * 44 by 44 CSS px, padding counted. Elements with no box (inside a closed dropdown) are not clickable and are skipped.
  * The cases page's own "Fields and markup" disclosure (a details that is a direct child of the article, scripts/cases.mjs)
- * is not part of the component and is skipped. Exceptions: none, unless listed by name here with a reason.
+ * is not part of the component and is skipped. A visually hidden native input (1 px wide or tall: a radio of a Rating, a
+ * tag input's checkbox, a FileDrop's file picker) is not what the visitor clicks, so its labels are measured instead of its
+ * own box; a hidden input with no label is measured as it is and fails (rule 16, Marcos, 2026-12-24). Hidden inputs are
+ * not exceptions. Exceptions: none, unless listed by name here with a reason.
  * A case fails on a console error or an uncaught page error, as check-component.mjs does, and saves a screenshot to
  * test-results/shots/. Runs in the phone project only (375 px).
  */
@@ -49,9 +52,14 @@ export function checkTouchTargets(key, names) {
 
       const boxes = await article.evaluate((root, selector) => [ ...root.querySelectorAll(selector) ]
         .filter((el) => !(el.closest('details') && el.closest('details').parentElement === root))
-        .map((el) => {
-          const { width, height } = el.getBoundingClientRect();
-          return { tag: el.tagName.toLowerCase(), text: (el.textContent || '').trim().slice(0, 40), width, height };
+        .flatMap((el) => {
+          // A visually hidden input is clicked through its label (or star): measure the label(s) instead.
+          const own = el.getBoundingClientRect();
+          const hidden = el.tagName === 'INPUT' && (own.width <= 1 || own.height <= 1) && el.labels && el.labels.length > 0;
+          return (hidden ? [ ...el.labels ] : [ el ]).map((target) => {
+            const { width, height } = target.getBoundingClientRect();
+            return { tag: target.tagName.toLowerCase(), text: (target.textContent || '').trim().slice(0, 40), width, height };
+          });
         })
         .filter((box) => box.width > 0 && box.height > 0), TARGETS);
 
