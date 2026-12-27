@@ -5,6 +5,7 @@
 import { SITE } from '../lib/singleton';
 import { themeView } from './theme-view';
 import { connectPager } from './slider-pager';
+import { pagerHtml } from './markup-html';
 import { esc } from '../lib/util/escape.js';
 
 // The palette in use, by id: the saved one when it is still saved, else the first (Theme.getPalette's rule).
@@ -15,11 +16,9 @@ const square = (p, inUse) => `<button type="button" data-component="button" data
   + ` aria-label="${esc(`Use palette ${p.id}: ${p.primary.hex} and ${p.secondary.hex}`)}" title="${esc(`${p.primary.hex} · ${p.secondary.hex}`)}"`
   + ` style="background-image:${esc(`linear-gradient(to bottom, ${p.primary.hex}, ${p.secondary.hex})`)}${inUse ? ';outline:2px solid var(--body-color);outline-offset:2px' : ''}"></button>`;
 
-// The slider's pager (the SliderPager twin's markup, core/slider-pager.js connects it to the Swiper).
-const pager = () => '<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic theme-swatch-pager" style="justify-self:center;border-radius:99px;position:relative;z-index:2;font-size:var(--text-sm)">'
-  + '<button data-component="button" data-name="prev" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em" aria-label="Previous slide"><i data-component="icon" class="fa-solid fa-arrow-left" aria-hidden="true" style="width:1.75em"></i></button>'
-  + '<span class="fw-bold" style="white-space:nowrap"></span>'
-  + '<button data-component="button" data-name="next" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer;padding:.3em .5em" aria-label="Next slide"><i data-component="icon" class="fa-solid fa-arrow-right" aria-hidden="true" style="width:1.75em"></i></button></div>';
+// The slider's pager (core/markup-html.js, the compact one; core/slider-pager.js connects it to the Swiper). It sits
+// under the squares, so it has no top margin.
+const pager = () => pagerHtml({ compact: true, style: 'margin-top:0' });
 
 let swatchesUid = 0;
 

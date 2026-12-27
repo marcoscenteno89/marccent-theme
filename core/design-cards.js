@@ -5,12 +5,11 @@ import { SITE } from '../lib/singleton';
 import { DESIGNS, DEFAULT_DESIGN, designTitle } from '../lib/design';
 import { themeView } from './theme-view';
 import { esc } from '../lib/util/escape.js';
+import { iconHtml, buttonIconHtml, carouselHtml } from './markup-html';
 
 // Every style, then the plain look (the React OPTIONS list).
 const OPTIONS = [ ...DESIGNS, { id: 'none', title: 'Plain', description: 'No design style: the theme on its own.' } ];
 
-const icon = (name, className = '') => `<i data-component="icon" class="fa-solid fa-${esc(name)}${className ? ` ${className}` : ''}" aria-hidden="true"></i>`;
-const buttonIcon = (name) => `<i class="fa-solid fa-${esc(name)} btn-icon" aria-hidden="true"></i>`;
 
 // One style as a card, in that style: its name, what it is (the full text is its title), a Use toggle (pressed, and
 // marked In use, while it is the style in use). Light or dark follows the scope's mode.
@@ -20,19 +19,11 @@ const designCard = (d, active, dark) => `<div data-component="design-card" data-
   + `<p class="fs-sm opacity-75 self-start theme-design-text" title="${esc(d.description)}">${esc(d.description)}</p>`
   + `<button type="button" data-component="toggle-button" data-icon="swatchbook" data-active-icon="check" data-name="use" data-design="${esc(d.id)}"`
   + ` class="btn ${active ? 'success' : 'primary'} w-100" aria-pressed="${active}">`
-  + `<i data-component="icon" class="fa-solid fa-${active ? 'check' : 'swatchbook'} btn-icon" aria-hidden="true"></i>`
+  + iconHtml(active ? 'check' : 'swatchbook', 'btn-icon')
   + `<span class="btn-text">${active ? 'In use' : 'Use'}</span></button></article></div>`;
 
-// The Carousel (core/components.js upgrades it): the slides in a Swiper, the pager after it (as in core/palette-cards.js).
-const carousel = (slides) => '<div data-component="carousel" class="grid cols-1 gap-sm" aria-label="Design styles">'
-  + '<div class="swiper w-100" style="padding-block:var(--space) 2.25rem"><div class="swiper-wrapper">'
-  + slides.map((html) => `<div class="swiper-slide" style="width:12rem;height:auto">${html}</div>`).join('')
-  + '</div></div>'
-  + '<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic" style="justify-self:center;margin-top:-2rem;border-radius:99px;position:relative;z-index:2">'
-  + '<button data-component="button" data-name="prev" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer" aria-label="Previous slide">'
-  + `${icon('arrow-left')}</button><span class="fs-sm fw-bold pad-x-sm"></span>`
-  + '<button data-component="button" data-name="next" type="button" class="col-center" style="border:0;background:none;color:inherit;cursor:pointer" aria-label="Next slide">'
-  + `${icon('arrow-right')}</button></div></div>`;
+// The Carousel (core/markup-html.js; core/components.js upgrades it): the design cards as its slides.
+const carousel = (slides) => carouselHtml({ label: 'Design styles', slideWidth: '12rem', slides });
 
 const setupDesignCards = (root) => {
   const scope = root.dataset.scope || 'site';
@@ -80,7 +71,7 @@ const setupDesignCards = (root) => {
 let selects = 0;
 const designSelect = (id, current) => `<div data-component="expand-button" id="${id}" role="group" aria-label="Design Style"`
   + ' title="Design Style" data-name="design-style" class="btn hover-expand">'
-  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain theme-design-select">`
+  + `${buttonIconHtml('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain theme-design-select">`
   + OPTIONS.map((d) => `<option value="${esc(d.id)}"${d.id === current ? ' selected' : ''}>${esc(d.title)}</option>`).join('')
   + '</select></span></div>';
 

@@ -4,6 +4,7 @@
 import { SITE } from '../lib/singleton';
 import { themeView } from './theme-view';
 import { esc } from '../lib/util/escape.js';
+import { iconHtml } from './markup-html';
 
 // The mode toggle's label: the mode it switches to (dark while light is on, and the reverse). Exported for the test.
 export const modeLabel = (isDark) => (isDark ? 'Light' : 'Dark');
@@ -26,7 +27,7 @@ const toggleButton = ({ name, icon, activeIcon, on, label, className = 'btn', st
   return `<button type="button" class="${esc(className)}" data-component="toggle-button" data-name="${esc(name)}"`
     + ` data-icon="${esc(icon)}" data-active-icon="${esc(activeIcon)}" aria-pressed="${on}"`
     + ` aria-label="${esc(label)}" title="${esc(title ?? label)}"${style ? ` style="${esc(style)}"` : ''}${disabled ? ' disabled=""' : ''}>`
-    + `<i data-component="icon" class="fa-solid fa-${esc(shown)} btn-icon" aria-hidden="true"></i><span class="btn-text">${esc(label)}</span></button>`;
+    + `${iconHtml(shown, 'btn-icon')}<span class="btn-text">${esc(label)}</span></button>`;
 };
 
 // ThemeReset's button: back to where the scope started.
