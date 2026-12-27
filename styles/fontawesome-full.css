@@ -1,0 +1,6 @@
+/*
+ * Font Awesome, every icon (the full set: 2,492 icons in Font Awesome 6.7.2). For a site that uses an icon outside
+ * the theme's list (styles/fontawesome.icons.json): load this file instead of fontawesome.css, or after it.
+ * dist/fontawesome-full.css is the same, built for a page (npm run build). README: Icons.
+ */
+@import url("@fortawesome/fontawesome-free/css/all.css");

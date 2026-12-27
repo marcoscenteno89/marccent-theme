@@ -5,6 +5,9 @@ README (Versions → What a version promises).
 
 ## Unreleased
 
+### Changed
+- Font Awesome ships the icons the theme uses, not all 2,492: `styles/fontawesome.css` and `dist/marccent.css` keep their rules (65 icons in 6.7.2, `styles/fontawesome.icons.json`, `npm run icons`). The icon settings' help text names the same list. A site that uses another icon loads the full set: `dist/fontawesome-full.css` or `styles/fontawesome-full.css` (README: Icons). Task 203, issue #1096.
+
 ### Added
 - Generic motion classes for any element, in styles/base/animations.css (GENERIC MOTION): `.motion-fade`, `.motion-spin`, `.motion-breathe`, `.motion-bob`. Reduced motion stops them (task 106, #837).
 
