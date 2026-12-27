@@ -49,3 +49,30 @@ test('tab bar: a click shows that tab\'s panel, and only one panel is visible', 
 
   expect(errors, errors.join('\n')).toEqual([]);
 });
+
+// The gradient bar under the tabs is one tab wide and slides under the picked tab (the same bar as Code tabs'). Passing:
+// its width is a tab's width, and after picking tab 2 its left edge is tab 2's left edge.
+test('tab bar: the indicator is one tab wide and moves under the picked tab', async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+
+  await page.goto('/#tabBar');
+  const box = page.locator('section[id="tabBar"] [data-component="tab-bar"]').first();
+  const tabs = box.getByRole('tab');
+  const indicator = box.locator('.code-tabs-indicator');
+  const left = (locator) => locator.evaluate((el) => el.getBoundingClientRect().left);
+  const width = (locator) => locator.evaluate((el) => el.getBoundingClientRect().width);
+
+  expect(Math.abs((await width(indicator)) - (await width(tabs.nth(0))))).toBeLessThan(1);
+  await tabs.nth(1).click();
+  // The bar slides over its transition (--duration-slow, with an overshoot), so wait for it to settle: 15 s, as the machine can be busy.
+  await expect.poll(async () => Math.abs((await left(indicator)) - (await left(tabs.nth(1)))), { timeout: 15000 }).toBeLessThan(1);
+  await page.locator('section[id="tabBar"]').screenshot({
+    path: `test-results/shots/tab-bar-indicator-${testInfo.project.name}.png`,
+  });
+
+  expect(errors, errors.join('\n')).toEqual([]);
+});

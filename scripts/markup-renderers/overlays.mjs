@@ -7,6 +7,7 @@
  */
 
 import { esc } from '../../lib/util/escape.js';
+import { tabStrip } from './tabs.mjs';
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
@@ -227,16 +228,9 @@ const radialMenu = (f) => {
 
 // TabBar: the tabs (the first one picked), a gradient bar under the row, the picked tab's panel.
 const tabBar = (f) => {
-  const count = f.tabs.length;
   const active = 0;
-  const tabs = f.tabs.map((tab, i) => `<button data-component="button" data-name="${esc(tab.label)}" type="button" role="tab"`
-    + ` aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}"`
-    + ` class="${esc(cx('btn-plain center gap-sm pad-sm icon-only-sm', i === active ? 'text-primary fw-bold' : 'opacity-75'))}">`
-    + `${tab.icon ? icon(tab.icon) : ''}<span class="btn-text">${esc(tab.label)}</span></button>`).join('');
-  const bar = '<div class="bg-gradient" aria-hidden="true" style="height:3px;width:' + `${100 / count}%;translate:${active * 100}% 0;`
-    + 'transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>';
   return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
-    + `<div role="tablist" class="grid fixed gap-0" style="--cols:${count}">${tabs}</div>${bar}</div>`
+    + `${tabStrip(f.tabs, active)}</div>`
     + f.tabs.map((tab, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${tab.content}</div>`).join('')
     + '</div>';
 };
