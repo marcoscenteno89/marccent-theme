@@ -6,8 +6,10 @@
  *                            some pages need (p5 and the canvas animations, CodeMirror) is split into dist/chunks/
  *   dist/fonts/              the font files the stylesheets point to
  *   dist/manifest.json       the version and the file names, for the host adapters (WordPress, Django)
+ *   dist/LICENSE.md, dist/licenses/   the licence and notice texts of every package and font in the files (scripts/licences.mjs)
  */
 import { build } from 'esbuild';
+import { checkLicences, writeLicences } from './licences.mjs';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,8 +23,9 @@ const designs = readdirSync(join(ROOT, 'styles/designs')).filter((f) => f.endsWi
 
 rmSync(DIST, { recursive: true, force: true });
 
-await build({
+const cssBuild = await build({
   absWorkingDir: ROOT,
+  metafile: true,
   entryPoints: {
     marccent: 'styles/bundle.css',
     designs: 'styles/designs.css',
@@ -37,8 +40,9 @@ await build({
   logLevel: 'warning',
 });
 
-await build({
+const jsBuild = await build({
   absWorkingDir: ROOT,
+  metafile: true,
   entryPoints: { marccent: 'core/browser.js' },
   outdir: DIST,
   bundle: true,
@@ -103,4 +107,9 @@ writeFileSync(join(DIST, 'manifest.json'), `${JSON.stringify({
   fonts: Object.fromEntries(Object.keys(FONTS).map((id) => [ id, `fonts/${id}.css` ])),
 }, null, 2)}\n`);
 
-console.log(`dist/ built: marccent-theme ${version}, ${designs.length} design styles, ${Object.keys(FONTS).length} fonts (${fontFiles.size} files)`);
+/* The licence and notice files: every package in the bundles (esbuild's metafile) and every font, each with its text. */
+const metafile = { inputs: { ...cssBuild.metafile.inputs, ...jsBuild.metafile.inputs } };
+const licences = writeLicences({ root: ROOT, dist: DIST, metafile, fonts: FONTS, version });
+checkLicences(DIST, { fonts: FONTS, metafile });
+
+console.log(`dist/ built: marccent-theme ${version}, ${designs.length} design styles, ${Object.keys(FONTS).length} fonts (${fontFiles.size} files), ${licences.count} licence files`);

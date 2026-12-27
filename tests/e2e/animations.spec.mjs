@@ -47,4 +47,49 @@ test.describe('animations, pressing a card', () => {
     await player.screenshot({ path: `${SHOTS}/animations-wave-picked-${width}.png` });
     expect(errors, errors.join('\n')).toEqual([]);
   });
+  test('exactly one Play is pressed after each click, including a second click on the same card', async ({ page }, testInfo) => {
+    test.setTimeout(90000);
+    const width = testInfo.project.name;
+    const SHOTS = 'test-results/shots';
+    mkdirSync(SHOTS, { recursive: true });
+    const errors = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+    });
+    page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+
+    await page.goto('/#animations');
+    await page.evaluate(() => document.fonts.ready);
+    const section = page.locator('section[id="animations"]').first();
+    const player = section.locator('[data-component="anim-player"]').first();
+    await expect(player).toBeVisible();
+
+    const stageTitle = player.locator(':scope > article h3');
+    const plays = player.locator(':scope > .grid > div [data-name="play"]');
+    const pressedCount = async () => {
+      let count = 0;
+      for (let i = 0; i < 3; i++) {
+        if ((await plays.nth(i).getAttribute('aria-pressed')) === 'true') count++;
+      }
+      return count;
+    };
+
+    // The page's setup is loaded on demand, so a press may land before it is wired: retry until the stage follows it.
+    await expect(async () => {
+      await plays.nth(1).click();
+      await expect(stageTitle).toHaveText('Wave', { timeout: 1000 });
+    }).toPass({ timeout: 30000 });
+    expect(await pressedCount()).toBe(1);
+    await expect(plays.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await player.screenshot({ path: `${SHOTS}/animations-second-click-once-${width}.png` });
+
+    // A second click on the same card: its Play stays pressed, and the stage stays on it.
+    await plays.nth(1).click();
+    await expect(plays.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(stageTitle).toHaveText('Wave');
+    expect(await pressedCount()).toBe(1);
+    await player.screenshot({ path: `${SHOTS}/animations-second-click-twice-${width}.png` });
+
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
 });

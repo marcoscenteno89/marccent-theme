@@ -78,6 +78,8 @@ Rules:
 
 Every client signs the same contract. Use one template. Do not change a clause for one client without a written note in the client record and Marcos's OK.
 
+The draft template is [docs/contracts/client-contract.md](../contracts/client-contract.md). It is not approved: Marcos approves it, and a lawyer checks every CONFIRM item, before use.
+
 Required clauses. Each has a check: the clause is in the signed document.
 
 1. Parties: the seller's legal name, the client's legal name, dates.

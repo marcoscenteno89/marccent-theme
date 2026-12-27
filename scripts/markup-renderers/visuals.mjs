@@ -152,7 +152,7 @@ export const renderers = {
         + `<div data-component="animation" data-name="${esc(anim.key)}" data-frame-rate="20" class="border-bottom animation-picker-art"></div>`
         + '<div class="header pad"><div class="grid cols-1 gap-0">'
         + `<span class="fw-bold">${esc(anim.name)}</span><span class="fs-sm opacity-75 text-truncate">${esc(anim.about)}</span>`
-        + `</div><button data-component="button" data-name="play" type="button" aria-pressed="${picked}" class="${picked ? 'gradient' : 'outline-primary'}">Play</button></div></div>`;
+        + `</div><button data-component="toggle-button" data-name="play" type="button" aria-pressed="${picked}" class="${picked ? 'gradient' : 'outline-primary'}">Play</button></div></div>`;
     }).join('');
     return `<div data-component="anim-player" data-active="${f.active}" class="grid cols-1 gap-sm">`
       + '<article class="bg border round shadow overflow-hidden stack ratio-16x9">'

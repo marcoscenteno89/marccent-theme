@@ -28,7 +28,7 @@ Status: docs, 2026-12-11 (Marcos: "check which are patterns and which are compon
 1. **`components/widgets/layout.js` → `StatCard`**: a pattern in a component file, and in `markup/settings.json` as a component (kind `component`, cases `statCard`). It has no state; its markup is a Card-like box with a ring (`shape-ring`), an icon, a value, a label and actions. PATTERNS.md and PRODUCT-LINE 4.5.6 name "a stat card" as a pattern. Recommendation: move it to `marccent-patterns/patterns/stat-card.html` and remove it from the theme's components (decision needed; see the card in the thread). **Resolved by task 134:** moved to the pattern `stat-card`; removed from the theme.
 2. **`components/theme/core.js`, `components/theme/hoc.js`, `lib/*`, `react/index.js`**: helpers (React glue) sitting in `components/` or `lib/`. None of them is a component; all of them go with React (task 021, task 046). Their logic is already in `core/` or `lib/singleton.js`.
 3. **`components/widgets/section.js`**: three containers (Section, Grid, Card) in the component folder. Containers need no React and no `core/` twin; they are markup and CSS. Keep the markup, delete the React file (task 021).
-4. **`components/visuals/effects.js`**: holds Orbit, OrbitItem, GooDigit and Countdown, all components. Parallax is removed (task 173, 2026-12-16). OrbitClock is not in it (removed by PR #349); the file is still in the React list only because of these five.
+4. **`components/visuals/effects.js`**: holds Orbit, OrbitItem, GooDigit and Countdown, all components. Parallax stays and is CSS first (task 210): its CSS is in styles/base/animations.css and its JS fallback is core/parallax.js. OrbitClock is not in it (removed by PR #349); the file is still in the React list only because of these five.
 
 ## Table
 
@@ -71,7 +71,7 @@ Status: docs, 2026-12-11 (Marcos: "check which are patterns and which are compon
 | `components/visuals/animations.js` | component | AnimPlayer: animation state and frames | core/ (task 019) |
 | `components/visuals/canvas-scanner.js` | component | CanvasScanner: canvas and context state | core/ (task 019) |
 | `components/visuals/canvas.js` | component | Canvas animations (Blob, Fire, Wave, NetworkLoop, ParticleFlowfield): canvas, rule 4.5.2 | core/canvas-background.js (task 019) |
-| `components/visuals/effects.js` | component | Orbit, OrbitItem, GooDigit, Countdown, Parallax: state, timers, observers. No OrbitClock here (removed by PR #349) | core/ (012, 020 done): removal in 021 |
+| `components/visuals/effects.js` | component | Orbit, OrbitItem, GooDigit, Countdown: state, timers, observers. No OrbitClock here (removed by PR #349) | core/ (012, 020 done): removal in 021 |
 | `components/visuals/scenery.js` | component | Scenery: SVG built from data (paint, lerp, tone); rule 4.5.2 and 4.5.1 | none: no twin; Marcos decision (card) |
 | `components/widgets/card-fan.js` | component | CardFan: each card's angle depends on its place among the others (rule 4.5.2) | none; check the React import, the file uses no hooks |
 | `components/widgets/carousel.js` | component | Carousel: pager state | core/ (define exists) |
