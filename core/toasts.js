@@ -1,29 +1,19 @@
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { Store } from './store';
+import { make } from './make';
+import { iconButton } from './icon-button';
 
 dayjs.extend(relativeTime);
 
 // Tones with a color (defaults.css): toastSI.add(msg, 'success') fills it like the React Alert with tone="success" (components/ui/alert.js, removed by task 142).
 const TONES = [ 'primary', 'secondary', 'success', 'danger', 'info' ];
 
-// A new element with a class (and text).
-const create = (tag, className, text) => {
-  const el = document.createElement(tag);
-  if (className) {
-    el.className = className;
-  }
-  if (text != null) {
-    el.textContent = text;
-  }
-  return el;
-};
-
 // The stack: a grid in the bottom-right corner that lets clicks through, except on its toasts.
 const stackElement = () => {
-  const el = create('div', 'd-grid gap-xs w-max pe-none z-toast position-fixed bottom-0 end-0 pad');
-  el.dataset.component = 'toasts';
-  return el;
+  const stack = make('div', 'd-grid gap-xs w-max pe-none z-toast position-fixed bottom-0 end-0 pad');
+  stack.dataset.component = 'toasts';
+  return stack;
 };
 
 // Colors a toast with its tone (only the tones in TONES have a color; any other type keeps the default look).
@@ -35,28 +25,21 @@ const paintTone = (node, type) => {
 };
 
 // The close button of a toast's header: calls onClose when clicked.
-const closeButton = (onClose) => {
-  const close = create('button', 'btn-plain col-center round icon-sm opacity-50 hover-opaque');
-  close.type = 'button';
-  close.setAttribute('aria-label', 'Close');
-  close.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
-  close.addEventListener('click', onClose);
-  return close;
-};
+const closeButton = (onClose) => iconButton({ icon: 'xmark', label: 'Close', className: 'btn-plain col-center round icon-sm opacity-50 hover-opaque', onClick: onClose });
 
 // One toast's element: a header (title | time | close) and the message. Its time is filled in by render().
 const toastElement = (t, title, onClose) => {
-  const node = create('div', 'toast round shadow fs-sm pe-auto');
+  const node = make('div', 'toast round shadow fs-sm pe-auto');
   node.dataset.component = 'toast';
   node.setAttribute('role', 'alert');
   node.setAttribute('aria-live', 'assertive');
   node.setAttribute('aria-atomic', 'true');
   paintTone(node, t.type);
 
-  const header = create('div', 'header pad fs-xs');
-  header.append(create('strong', null, title), create('small'), closeButton(onClose));
+  const header = make('div', 'header pad fs-xs');
+  header.append(make('strong', null, {}, title), make('small'), closeButton(onClose));
 
-  node.append(header, create('div', 'pad fs-xs text-break', t.msg));
+  node.append(header, make('div', 'pad fs-xs text-break', {}, t.msg));
   return node;
 };
 

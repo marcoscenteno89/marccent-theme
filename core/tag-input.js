@@ -2,6 +2,7 @@
  * TagInput's rules, for the plain-JS engine: typed text becomes tags.
  */
 import { make } from './make';
+import { iconButton } from './icon-button';
 
 /**
  * addTags: tags with the text's added. Commas split it ("red, green" is two); each is trimmed, and empty ones,
@@ -34,10 +35,7 @@ const isCommit = (e) => e.key === 'Enter' || e.key === ',';
 
 // One tag as TagInput renders it: its text and a remove button.
 const tagItem = (tag, remove) => {
-  const icon = make('i', 'fa-solid fa-xmark', { 'aria-hidden': 'true', 'data-component': 'icon' });
-  const button = make('button', 'btn-plain col-center circle icon-sm fs-75 hover-muted', { type: 'button', 'data-component': 'button', 'aria-label': `Remove ${tag}` });
-  button.append(icon);
-  button.addEventListener('click', remove);
+  const button = iconButton({ icon: 'xmark', label: `Remove ${tag}`, className: 'btn-plain col-center circle icon-sm fs-75 hover-muted', onClick: remove });
   const text = make('span', '');
   text.textContent = tag;
   const item = make('li', 'chip inline-row pill bg-primary-tint', { 'data-component': 'tag', 'data-name': tag });

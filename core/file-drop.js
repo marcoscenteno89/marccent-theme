@@ -1,3 +1,6 @@
+import { make } from './make';
+import { iconButton } from './icon-button';
+
 // "2.4 MB": a size people read.
 const fileSize = (bytes) => {
   const units = [ 'B', 'KB', 'MB', 'GB' ];
@@ -34,13 +37,6 @@ const setFiles = (input, files) => {
   input.files = transfer.files;
 };
 
-// A new element with properties and children.
-const el = (tag, props = {}, ...children) => {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
-};
-
 /**
  * fileDrop: FileDrop's behavior (components/ui/file-drop.js) on its server-rendered markup, for the plain-JS engine:
  * a [data-component="file-drop"] holding a .file-drop-zone <label> and its file <input> (accept, multiple as usual;
@@ -56,14 +52,14 @@ const fileDrop = (root) => {
   const rules = { accept: input.accept, maximumSize: Number(root.dataset.maximumSize) || 0 };
   let files = [];
   let urls = [];
-  const alert = el('ul', { className: 'grid cols-1 gap-0 fs-sm text-danger', hidden: true });
+  const alert = make('ul', 'grid cols-1 gap-0 fs-sm text-danger', { hidden: true });
   alert.setAttribute('role', 'alert');
-  const list = el('ul', { className: 'grid min gap-sm', hidden: true });
+  const list = make('ul', 'grid min gap-sm', { hidden: true });
   list.setAttribute('aria-label', 'Chosen files');
   root.append(alert, list);
 
   const draw = (rejected) => {
-    alert.replaceChildren(...rejected.map(r => el('li', { textContent: r })));
+    alert.replaceChildren(...rejected.map(r => make('li', null, {}, r)));
     alert.hidden = !rejected.length;
     urls.forEach(URL.revokeObjectURL);
     urls = [];
@@ -72,20 +68,16 @@ const fileDrop = (root) => {
       if (f.type.startsWith('image/')) {
         const url = URL.createObjectURL(f);
         urls.push(url);
-        preview = el('img', { src: url, alt: '', className: 'square object-cover round' });
+        preview = make('img', 'square object-cover round', { src: url, alt: '' });
       } else {
-        preview = el('i', { className: 'fa-solid fa-file' });
-        preview.setAttribute('aria-hidden', 'true');
+        preview = make('i', 'fa-solid fa-file', { 'aria-hidden': 'true' });
       }
-      const icon = el('i', { className: 'fa-solid fa-xmark btn-icon' });
-      icon.setAttribute('aria-hidden', 'true');
-      const remove = el('button', { type: 'button', className: 'btn' }, icon);
-      remove.setAttribute('aria-label', `Remove ${f.name}`);
-      remove.dataset.component = 'button';
-      remove.addEventListener('click', () => use(files.filter((_, j) => j !== i), []));
-      const name = el('span', { className: 'grid cols-1 gap-0' },
-        el('span', { className: 'text-truncate', textContent: f.name }), el('span', { className: 'fs-sm opacity-75', textContent: fileSize(f.size) }));
-      return el('li', { className: 'layout-icon bg border round pad-sm' }, preview, name, remove);
+      const remove = iconButton({ icon: 'xmark', label: `Remove ${f.name}`, className: 'btn', onClick: () => use(files.filter((_, j) => j !== i), []) });
+      const name = make('span', 'grid cols-1 gap-0');
+      name.append(make('span', 'text-truncate', {}, f.name), make('span', 'fs-sm opacity-75', {}, fileSize(f.size)));
+      const item = make('li', 'layout-icon bg border round pad-sm');
+      item.append(preview, name, remove);
+      return item;
     }));
     list.hidden = !files.length;
   };

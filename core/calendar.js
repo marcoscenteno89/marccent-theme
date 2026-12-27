@@ -12,6 +12,7 @@ import dayOfYear from 'dayjs/plugin/dayOfYear';
 import isLeapYear from 'dayjs/plugin/isLeapYear';
 import { cx } from '../lib/cx';
 import { make } from './make';
+import { iconButton } from './icon-button';
 
 [ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax, relativeTime, dayOfYear, isLeapYear ]
   .forEach((plugin) => dayjs.extend(plugin));
@@ -108,18 +109,14 @@ export function calendar(el, options = {}) {
 
   // The header: the title (zooms out; disabled in the decade view), Previous and Next (a month, a year or ten years,
   // by the view) and Today (the cursor to today, the view to month). Icon buttons, as Button in components/ui/button.js.
-  const iconButton = (icon, attrs, className) => {
-    const button = make('button', cx('btn', className), { type: 'button', 'data-component': 'button', ...attrs });
-    button.append(make('i', `fa-solid fa-${icon} btn-icon`, { 'data-component': 'icon', 'aria-hidden': 'true' }));
-    return button;
-  };
   const header = make('div', 'header');
   const titleText = make('span', 'text-gradient');
   const titleButton = make('button', 'calendar-title', { type: 'button' });
   titleButton.append(titleText);
-  const previous = iconButton('chevron-left', {});
-  const next = iconButton('chevron-right', {});
-  const todayButton = iconButton('calendar-day', { title: 'Today', 'aria-label': 'Today' }, 'outline-primary');
+  const previous = iconButton({ icon: 'chevron-left', className: 'btn' });
+  const next = iconButton({ icon: 'chevron-right', className: 'btn' });
+  const todayButton = iconButton({ icon: 'calendar-day', label: 'Today', className: 'btn outline-primary' });
+  todayButton.title = 'Today';
   header.append(titleButton, previous, next, todayButton);
   el.append(header);
 
