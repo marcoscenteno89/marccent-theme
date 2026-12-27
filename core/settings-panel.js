@@ -42,9 +42,12 @@ const control = (field, id, current) => {
 };
 
 // A field's row: its label (.field-label, the theme's label box) and its control, or a placeholder for a gap.
+// The row is Field's markup (scripts/markup-renderers/forms.mjs): data-component="field", classes field joined sub-x,
+// so the label and the control sit in one box like every other form.
 const row = (field, id, current) => {
   const wrap = document.createElement('div');
-  wrap.className = 'field';
+  wrap.dataset.component = 'field';
+  wrap.className = 'field joined sub-x';
   wrap.dataset.field = field.key;
   wrap.dataset.type = field.type;
   const label = document.createElement('label');
