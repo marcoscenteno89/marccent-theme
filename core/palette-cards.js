@@ -1,8 +1,7 @@
 // Palette cards (the React PaletteCards, components/theme/palette-cards.js, removed by task 129) in plain JS: a heading, a carousel of the saved
 // palettes (each to use or delete) with an Add palette card first, and a dialog for a new palette. Its scope is the
 // element's data-scope: "site" (the default) or an element's id. Its markup is the React component's.
-import { SITE } from '../lib/singleton';
-import { themeView } from './theme-view';
+import { ThemeControl } from './theme-control';
 import { esc } from '../lib/util/escape.js';
 import { iconHtml, buttonIconHtml, carouselHtml } from './markup-html';
 
@@ -34,17 +33,19 @@ const carousel = (slides) => carouselHtml({ label: 'Palettes', slideWidth: '11re
 // Each element gets its own dialog id, so two palette cards on a page don't share one.
 let dialogs = 0;
 
-const setupPaletteCards = (root) => {
-  const scope = root.dataset.scope || 'site';
-  const dialogId = `palette-add-${++dialogs}`;
-  let view = null;
-  let gone = false;
-  let unsubscribe = () => {};
+// The whole component, from the theme as this scope sees it.
+class PaletteCards extends ThemeControl {
+  #dialogId = `palette-add-${++dialogs}`;
 
-  // The whole component, from the theme as this scope sees it.
-  const render = () => {
-    if (!view || gone) return;
-    const { theme } = view;
+  connect() {
+    this.listen('marccent:toggle', (event) => this.onToggle(event));
+    this.listen('click', (event) => this.onClick(event));
+    this.listen('submit', (event) => this.onSubmit(event));
+  }
+
+  render() {
+    const { theme } = this.view;
+    const dialogId = this.#dialogId;
     const current = theme.getPalette(theme.value('palette'));
     const add = '<button type="button" data-component="button" data-name="add" class="bg border round shadow col-center gap-sm h-100 w-100 hover-holographic"'
       + ` data-opens="${dialogId}">${iconHtml('circle-plus')}<span class="fs-sm">Add palette</span></button>`;
@@ -60,26 +61,27 @@ const setupPaletteCards = (root) => {
       + '<p class="fs-sm opacity-75">Pick the same color twice for a single-color theme.</p>'
       + `<button type="submit" class="btn" data-component="button">${iconHtml('circle-plus', 'btn-icon')}<span class="btn-text">Create Theme</span></button>`
       + '</form></div></dialog>';
-    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
+    this.root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
       + `<h3 class="h6 text-uppercase">Palette: ${esc(current?.id ?? '')}</h3>`
       + carousel([ add, ...cards ])
       + '</div>' + dialog;
-  };
+  }
 
   // A use toggle: its palette becomes the scope's. The toggle has already flipped itself, so an off press re-renders
   // to put the pressed state back.
-  const onToggle = (event) => {
+  onToggle(event) {
     const button = event.target.closest('[data-palette]');
-    if (!button) return;
-    if (event.detail) view.update({ palette: button.dataset.palette });
-    else render();
-  };
+    if (!button || !this.view) return;
+    if (event.detail) this.view.update({ palette: button.dataset.palette });
+    else this.refresh();
+  }
 
   // Delete: the palette in use is kept (with a message); any other is removed (with a message).
-  const onClick = (event) => {
+  onClick(event) {
     const button = event.target.closest('[data-name="delete"]');
     if (!button) return;
     event.stopPropagation();
+    const { view } = this;
     const id = button.dataset.palette;
     const current = view.theme.getPalette(view.theme.value('palette'));
     if (!canDelete(id, current?.id)) {
@@ -88,36 +90,19 @@ const setupPaletteCards = (root) => {
     }
     view.theme.remove(id);
     view.notify('Palette deleted', 'success');
-  };
+  }
 
   // Add palette: the form's colors make a new palette, which is put in use. The dialog closes first.
-  const onSubmit = (event) => {
+  onSubmit(event) {
     const form = event.target.closest('[data-palette-form]');
     if (!form) return;
     event.preventDefault();
-    root.querySelector(`#${dialogId}`)?.close();
-    view.theme.add({ primary: form.primary.value, secondary: form.secondary.value });
-    view.notify('Palette created', 'success');
-  };
+    this.root.querySelector(`#${this.#dialogId}`)?.close();
+    this.view.theme.add({ primary: form.primary.value, secondary: form.secondary.value });
+    this.view.notify('Palette created', 'success');
+  }
+}
 
-  root.addEventListener('marccent:toggle', onToggle);
-  root.addEventListener('click', onClick);
-  root.addEventListener('submit', onSubmit);
-
-  themeView(scope === 'site' ? SITE : scope).then((v) => {
-    if (gone) return;
-    view = v;
-    unsubscribe = view.theme.subscribe(render);
-    render();
-  });
-
-  return () => {
-    gone = true;
-    unsubscribe();
-    root.removeEventListener('marccent:toggle', onToggle);
-    root.removeEventListener('click', onClick);
-    root.removeEventListener('submit', onSubmit);
-  };
-};
+const setupPaletteCards = (root) => new PaletteCards(root).start();
 
 export { setupPaletteCards };
