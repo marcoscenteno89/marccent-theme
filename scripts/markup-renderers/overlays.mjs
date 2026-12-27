@@ -3,12 +3,11 @@
  * modal.js, accordion.js (removed by task 141), popover.js, alert.js (removed by task 142), toggle-button.js, widgets/nav.js, widgets/sidebar.js) render on the
  * server, as plain strings, with the post-processing markup.mjs applies: ids are id-1, id-2… in order, the popover
  * target is the popovertarget attribute. Each function takes a case's fields (markup/cases.json) and returns its HTML.
- * No imports: no React, no components.
+ * Imports only lib/util/escape.js (esc): no React, no components.
  */
 
-// React's escaping for text and attribute values.
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+import { esc } from '../../lib/util/escape.js';
+import { tabStrip } from './tabs.mjs';
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
@@ -97,11 +96,11 @@ const modal = (f) => {
     ? '<div data-component="modal-panel" class="grid cols-1 gap-0">'
       + `<div class="header pad bg-gradient text-center"><h2 id="id-1" class="h4">${esc(f.title)}</h2></div>`
       + `<div class="bg pad-x grid cols-1">${f.content}</div>`
-      + `<div class="bg pad grid auto-cols cols-center gap-sm">${closeLabeled('gradient')}</div></div>`
+      + `<div class="bg pad grid auto-cols grid-center gap-sm">${closeLabeled('gradient')}</div></div>`
     : '<div data-component="modal-panel" class="grid cols-1 gap-0 divide">'
       + `<div class="header pad"><h2 id="id-1" class="h5">${esc(f.title)}</h2>${closeIcon()}</div>`
       + `<div class="pad grid cols-1">${f.content}</div>`
-      + `<div class="grid auto-cols cols-end items-center gap-sm pad">${closeLabeled()}</div></div>`;
+      + `<div class="grid auto-cols grid-right items-center gap-sm pad">${closeLabeled()}</div></div>`;
   const classes = cx('modal', ticket ? 'bg variant-ticket' : 'bg-page border round shadow');
   return `<dialog data-component="modal" class="${classes}" aria-labelledby="id-1">${body}</dialog>`;
 };
@@ -113,7 +112,7 @@ const drawer = (f) => {
   return `<dialog data-component="drawer" data-side="${esc(side)}" class="modal drawer bg-page shadow ${edge}" aria-labelledby="id-1">`
     + '<div class="grid cols-1 rows-body gap-0 divide h-100">'
     + `<div class="header pad"><h2 id="id-1" class="h5">${esc(f.title)}</h2>${closeIcon()}</div>`
-    + `<div class="pad grid cols-1 content-start overflow-auto">${f.content}</div></div></dialog>`;
+    + `<div class="pad grid cols-1 grid-top overflow-auto">${f.content}</div></div></dialog>`;
 };
 
 // --- Sidebar (components/widgets/sidebar.js) --------------------------------------------------------------------------
@@ -124,7 +123,7 @@ const sidebar = (f) => {
   const brand = f.brand ? `<a href="${esc(f.brand.href)}">${esc(f.brand.name)}</a>` : '';
   const collapse = '<button type="button" class="btn" data-component="button" aria-label="Collapse sidebar" aria-expanded="true" data-collapse="true">'
     + `${icon('angles-left', { className: 'btn-icon' })}</button>`;
-  const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical content-start' });
+  const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical grid-top' });
   return `<aside data-component="sidebar" aria-label="${esc(label)}" class="sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end">`
     + `<div class="header">${brand}${collapse}</div>${nav}</aside>`;
 };
@@ -229,16 +228,9 @@ const radialMenu = (f) => {
 
 // TabBar: the tabs (the first one picked), a gradient bar under the row, the picked tab's panel.
 const tabBar = (f) => {
-  const count = f.tabs.length;
   const active = 0;
-  const tabs = f.tabs.map((tab, i) => `<button data-component="button" data-name="${esc(tab.label)}" type="button" role="tab"`
-    + ` aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}"`
-    + ` class="${esc(cx('btn-plain center gap-sm pad-sm icon-only-sm', i === active ? 'text-primary fw-bold' : 'opacity-75'))}">`
-    + `${tab.icon ? icon(tab.icon) : ''}<span class="btn-text">${esc(tab.label)}</span></button>`).join('');
-  const bar = '<div class="bg-gradient" aria-hidden="true" style="height:3px;width:' + `${100 / count}%;translate:${active * 100}% 0;`
-    + 'transition:translate var(--duration-slow) cubic-bezier(.34, 1.56, .64, 1);border-radius:3px"></div>';
   return '<div data-component="tab-bar" class="grid cols-1 gap-sm"><div class="grid cols-1 gap-0 border-bottom">'
-    + `<div role="tablist" class="grid fixed gap-0" style="--cols:${count}">${tabs}</div>${bar}</div>`
+    + `${tabStrip(f.tabs, active)}</div>`
     + f.tabs.map((tab, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${tab.content}</div>`).join('')
     + '</div>';
 };

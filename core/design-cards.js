@@ -4,12 +4,11 @@
 import { SITE } from '../lib/singleton';
 import { DESIGNS, DEFAULT_DESIGN, designTitle } from '../lib/design';
 import { themeView } from './theme-view';
+import { esc } from '../lib/util/escape.js';
 
 // Every style, then the plain look (the React OPTIONS list).
 const OPTIONS = [ ...DESIGNS, { id: 'none', title: 'Plain', description: 'No design style: the theme on its own.' } ];
 
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 const icon = (name, className = '') => `<i data-component="icon" class="fa-solid fa-${esc(name)}${className ? ` ${className}` : ''}" aria-hidden="true"></i>`;
 const buttonIcon = (name) => `<i class="fa-solid fa-${esc(name)} btn-icon" aria-hidden="true"></i>`;
 
@@ -46,7 +45,7 @@ const setupDesignCards = (root) => {
   const render = () => {
     if (!view || gone) return;
     const dark = !!view.theme.value('isDark');
-    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm content-start h-100">'
+    root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
       + `<h3 class="h6 text-uppercase">Design style: ${esc(designTitle(current()))}</h3>`
       + carousel(OPTIONS.map((d) => designCard(d, d.id === current(), dark)))
       + '</div>';
@@ -81,7 +80,7 @@ const setupDesignCards = (root) => {
 let selects = 0;
 const designSelect = (id, current) => `<div data-component="expand-button" id="${id}" role="group" aria-label="Design Style"`
   + ' title="Design Style" data-name="design-style" class="btn hover-expand">'
-  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="theme-design-select">`
+  + `${buttonIcon('swatchbook')}<span class="btn-text"><select aria-label="Design Style" data-design-select="true" class="btn-plain theme-design-select">`
   + OPTIONS.map((d) => `<option value="${esc(d.id)}"${d.id === current ? ' selected' : ''}>${esc(d.title)}</option>`).join('')
   + '</select></span></div>';
 

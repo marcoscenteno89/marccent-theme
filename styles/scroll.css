@@ -1,0 +1,9 @@
+/*
+ * SCROLL: the scroll-animation family. A class from the list below makes its element animate in once, when it scrolls
+ * into view (core/scroll.js). The keyframes and each group's animation class are in base/animations.css.
+ * The script marks each element scroll-ready (hidden until it is shown) and then scroll-in (it plays). Without the
+ * script the element just shows: nothing is hidden, so content stays visible. Reduced motion: the script marks nothing.
+ * Fade: scroll-fade. Slide: scroll-slide-up, scroll-slide-down, scroll-slide-left, scroll-slide-right (the way it
+ * travels). Zoom: scroll-zoom-in (grows into place), scroll-zoom-out (shrinks into place).
+ */
+.scroll-ready:not(.scroll-in) { opacity: 0; }

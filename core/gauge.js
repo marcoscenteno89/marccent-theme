@@ -1,5 +1,6 @@
 import { fraction } from './ring';
 import { watchInView } from './in-view';
+import { reducedMotion } from './motion';
 
 /*
  * Gauge (the markup engine's twin of the React Gauge, removed by #1213): the root's --gauge-value is its value as a fraction of
@@ -27,7 +28,7 @@ export const setupGauge = (el) => {
 
   const needle = el.querySelector('.motion-needle-sweep');
   let stopWatchingView = null;
-  if (needle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (needle && !reducedMotion()) {
     needle.dataset.needle = 'waiting';
     stopWatchingView = watchInView(el, (inView) => {
       if (!inView) return;

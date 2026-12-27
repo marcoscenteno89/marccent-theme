@@ -37,7 +37,8 @@ const make = (tag, className, attrs = {}, text) => {
 
 /*
  * The events, from the element's data-events attribute: a JSON list of { date, title, color? } (date: anything dayjs
- * reads; color: a bg-* class, bg-secondary by default). A list that isn't JSON is ignored, with a console warning.
+ * reads; color: a bg-* class, bg-secondary by default). A list that isn't JSON is ignored: no events show, and a
+ * marccent:error event (detail: { kind, element, error }) tells a developer why.
  */
 const readEvents = (el) => {
   if (!el.dataset.events) return [];
@@ -46,8 +47,8 @@ const readEvents = (el) => {
     return (Array.isArray(list) ? list : [])
       .map((ev) => ({ ...ev, at: dayjs(ev.date) }))
       .filter((ev) => ev.at.isValid());
-  } catch {
-    console.warn('calendar: data-events is not valid JSON, so no events are shown.');
+  } catch (error) {
+    el.dispatchEvent(new CustomEvent('marccent:error', { detail: { kind: 'calendar', element: el, error }, bubbles: true }));
     return [];
   }
 };
@@ -132,7 +133,7 @@ export function calendar(el, options = {}) {
   header.append(titleButton, previous, next, todayButton);
   el.append(header);
 
-  const grid = make('div', 'calendar-month', { role: 'grid' });
+  const grid = make('div', 'board grid fixed gap-0 pad-sm', { role: 'grid' });
   grid.style.setProperty('--cols', weekNumbers ? 8 : 7);
   el.append(grid);
   const cellsBox = make('div', 'calendar-cells');
@@ -182,18 +183,20 @@ export function calendar(el, options = {}) {
     grid.setAttribute('aria-label', first.format('MMMM YYYY'));
     grid.style.setProperty('--cols', weekNumbers ? 8 : 7);
 
-    const head = make('div', 'calendar-row', { role: 'row' });
-    if (weekNumbers) head.append(make('small', 'calendar-head', { 'aria-hidden': 'true' }, 'Wk'));
+    // The weekday labels are headings (h5, no role): an h5 can't be a column header, so the row is hidden from the
+    // accessibility tree (Marcos, 2026-12-24: "Yes, use h5").
+    const head = make('div', 'grid d-contents', { 'aria-hidden': 'true' });
+    if (weekNumbers) head.append(make('h5', 'fs-sm fw-bold opacity-75 pad-y-sm center', { 'aria-hidden': 'true' }, 'Wk'));
     for (let i = 0; i < 7; i++) {
-      head.append(make('small', 'calendar-head', { role: 'columnheader' }, names[(i + weekStart) % 7]));
+      head.append(make('h5', 'fs-sm fw-bold opacity-75 pad-y-sm center', {}, names[(i + weekStart) % 7]));
     }
     grid.append(head);
 
     for (let w = 0; w < 6; w++) {
-      const week = make('div', 'calendar-row', { role: 'row' });
+      const week = make('div', 'grid d-contents', { role: 'row' });
       const days = Array.from({ length: 7 }, (_, i) => start.add(w * 7 + i, 'day'));
       if (weekNumbers) {
-        week.append(make('small', 'calendar-head', { role: 'rowheader', 'aria-label': `Week ${weekNo(days[0])}` }, String(weekNo(days[0]))));
+        week.append(make('small', 'fw-bold opacity-75 pad-y-sm center', { role: 'rowheader', 'aria-label': `Week ${weekNo(days[0])}` }, String(weekNo(days[0]))));
       }
       for (const day of days) {
         const list = byDay[day.format(KEY)] ?? [];
@@ -294,7 +297,10 @@ export function calendar(el, options = {}) {
     if (view !== 'month') buildCells();
     if (focusNext) {
       focusNext = false;
-      cells.find(({ day }) => day.isSame(cursor, 'day'))?.button.focus();
+      // focus() alone does not scroll the month's sideways overflow (its Board), so the day is brought into view too.
+      const target = cells.find(({ day }) => day.isSame(cursor, 'day'))?.button;
+      target?.focus();
+      target?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
   };
 

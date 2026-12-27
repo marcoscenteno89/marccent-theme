@@ -1,3 +1,5 @@
+import { oncePerFrame } from './once-per-frame';
+
 // What gets watched: page sections, slider slides and the footer.
 const WATCH = 'main section, .swiper-slide, #footer';
 
@@ -15,10 +17,10 @@ const watchOffscreen = () => {
     { rootMargin: '100px' });
   const scan = () => document.querySelectorAll(WATCH).forEach(el => { if (!seen.has(el)) { seen.add(el); io.observe(el); } });
   scan();
-  let queued = null;
-  const mo = new MutationObserver(() => { if (!queued) queued = requestAnimationFrame(() => { queued = null; scan(); }); });
+  const scanSoon = oncePerFrame(scan);
+  const mo = new MutationObserver(() => scanSoon.request());
   mo.observe(document.body, { childList: true, subtree: true });
-  return () => { io.disconnect(); mo.disconnect(); if (queued) cancelAnimationFrame(queued); };
+  return () => { io.disconnect(); mo.disconnect(); scanSoon.cancel(); };
 };
 
 export { watchOffscreen };

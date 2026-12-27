@@ -1,8 +1,8 @@
 /*
  * AnimPlayer (components/visuals/animations.js, removed by task 163), plain JS: the picked animation plays large on the stage, and its
  * card's Play button is pressed. Pressing another card's Play: the stage takes that card's animation (its data-name,
- * the name, the line, the "Now playing" count), and the canvases rebuild on the new name (core/canvas-background.js).
- * The cards are a plain row: the slider is left out (docs/todo/019-anim-player-swiper.md).
+ * the name, the line, the "Now playing" count), and the canvases rebuild on the new name (components/canvas/canvas-background.js).
+ * The cards are a plain grid: no slider.
  */
 const setupAnimPlayer = (player) => {
   const stage = player.querySelector(':scope > article');
@@ -39,13 +39,15 @@ const setupAnimPlayer = (player) => {
     });
   };
 
-  const stops = picks.map((button, i) => {
-    const onPick = () => show(i);
-    button.addEventListener('click', onPick);
-    return () => button.removeEventListener('click', onPick);
-  });
+  // Each Play is a Toggle button (core/components.js flips it and says so with marccent:toggle). Whichever Play was
+  // pressed is the one shown, and it stays pressed when it was already the one: show() sets the whole row again.
+  const onToggle = (event) => {
+    const i = picks.indexOf(event.target);
+    if (i !== -1) show(i);
+  };
+  player.addEventListener('marccent:toggle', onToggle);
   show(Math.min(Math.max(0, Number(player.dataset.active) || 0), info.length - 1));
-  return () => stops.forEach((stop) => stop());
+  return () => player.removeEventListener('marccent:toggle', onToggle);
 };
 
 export { setupAnimPlayer };

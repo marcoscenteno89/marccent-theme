@@ -36,7 +36,8 @@ const define = (kind, setup) => {
 /**
  * defineLazy: the setup for a kind whose code loads on demand. The first element of the kind on a page starts the
  * load (once); each element gets the setup when it resolves, unless it has left the page by then. A define() of the
- * same kind wins. A failed load logs an error and leaves the kind's elements unset; other kinds are not affected.
+ * same kind wins. A failed load reports a marccent:error event on each waiting element and leaves the kind's elements
+ * unset; other kinds are not affected.
  * @param {string} kind
  * @param {() => Promise<(el: HTMLElement) => (void | (() => void))>} load - Imports the module, resolves to its setup.
  */
@@ -45,14 +46,20 @@ const defineLazy = (kind, load) => {
   if (watching) upgrade(document);
 };
 
-// Runs one kind's setup on one element, once. An error in it is logged and does not stop the other kinds.
+// A failure for a developer: a marccent:error event on the element (detail: { kind, element, error }), which bubbles,
+// so a listener on the document gets it. Nothing is logged, and the page keeps going.
+const report = (el, kind, error) => {
+  el.dispatchEvent(new CustomEvent('marccent:error', { detail: { kind, element: el, error }, bubbles: true }));
+};
+
+// Runs one kind's setup on one element, once. An error in it is reported and does not stop the other kinds.
 const setUp = (el, kind, setup) => {
   const ran = done.get(el) ?? new Map();
   if (ran.has(kind)) return;
   try {
     ran.set(kind, setup(el) || null);
   } catch (err) {
-    console.error(`marccent: ${kind} failed to start`, err);
+    report(el, kind, err);
     ran.set(kind, null);
   }
   done.set(el, ran);
@@ -76,9 +83,10 @@ const load = (kind) => {
       for (const el of els) setUp(el, kind, setups.get(kind));
     })
     .catch((err) => {
+      const els = waiting.get(kind) ?? new Set();
       waiting.delete(kind);
       lazies.delete(kind); // no more elements wait for it
-      console.error(`marccent: ${kind} failed to load`, err);
+      for (const el of els) report(el, kind, err);
     }));
 };
 

@@ -1,4 +1,5 @@
-import { reducedMotion } from './motion';
+import { reducedMotion, watchMotion } from './motion';
+import { oncePerFrame } from './once-per-frame';
 
 // The hover effects that follow the cursor (hovers.css: POINTER).
 const POINTER = '.hover-tilt, .hover-spotlight, .hover-magnet';
@@ -14,21 +15,20 @@ let stop = null;
  */
 const watchPointer = () => {
   if (stop) return stop;
-  let frame = 0;
   let last = null;
   const write = () => {
-    frame = 0;
     const { el, x, y } = last;
     const r = el.getBoundingClientRect();
     el.style.setProperty('--px', ((x - r.left) / r.width).toFixed(3));
     el.style.setProperty('--py', ((y - r.top) / r.height).toFixed(3));
   };
+  const frame = oncePerFrame(write);
   const move = (e) => {
     if (reducedMotion()) return;
     const el = e.pointerType === 'mouse' && e.target instanceof Element && e.target.closest(POINTER);
     if (!el) return;
     last = { el, x: e.clientX, y: e.clientY };
-    frame ||= requestAnimationFrame(write);
+    frame.request();
   };
   const leave = (e) => {
     const el = e.target instanceof Element && e.target.closest(POINTER);
@@ -38,9 +38,8 @@ const watchPointer = () => {
     }
   };
   // The setting turned on while the page is up: clear what the effects have written.
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const onMotionChange = () => {
-    if (!motion.matches) return;
+  const onMotionChange = (reduced) => {
+    if (!reduced) return;
     document.querySelectorAll(POINTER).forEach((el) => {
       el.style.removeProperty('--px');
       el.style.removeProperty('--py');
@@ -48,12 +47,12 @@ const watchPointer = () => {
   };
   document.addEventListener('pointermove', move, { passive: true });
   document.addEventListener('pointerout', leave);
-  motion.addEventListener('change', onMotionChange);
+  const motion = watchMotion(onMotionChange);
   stop = () => {
     document.removeEventListener('pointermove', move);
     document.removeEventListener('pointerout', leave);
-    motion.removeEventListener('change', onMotionChange);
-    cancelAnimationFrame(frame);
+    motion.stop();
+    frame.cancel();
     stop = null;
   };
   return stop;

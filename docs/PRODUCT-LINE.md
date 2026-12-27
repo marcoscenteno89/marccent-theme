@@ -44,7 +44,7 @@ changed deliberately, here first.
 |---|---|---|---|---|---|
 | 1 | **Wanted** | GitHub Issues in each project's own repo, on the Marccent board (section 8) | an issue: what, where, its kind label, its priority | its labels (section 8); then a decision to build it | moved to GitHub Issues (2026-11-11) |
 | 2 | **Component** | `markup/cases.json` → `markup/reference.json` | its markup cases (the HTML for each set of inputs) | `npm test` (reference up to date) | every component with a case in `markup/cases.json` (64 entries); the pending ones once built |
-| 3 | **Settings** | `markup/settings.json`, `markup/tunes.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 75 entries in `markup/settings.json` (72 components, 3 containers, 295 settings); Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
+| 3 | **Settings** | `markup/settings.json`, `markup/common-settings.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 75 entries in `markup/settings.json` (72 components, 3 containers, 295 settings); Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
 | 4 | **Adapters** | `markup/outputs.json` (each output's adapters) | its output, its folder, the command that renders the cases (or that it uses the components) | `npm run conformance` (`npm test` runs it with `--theme`, without the adapters): every adapter's markup against the reference, and what it doesn't cover (`--strict` fails on it); the kitchen-sink page's "Not shown yet" for the rest of Marccent Blocks | automatic: Marccent Blocks 29 of 33 cases (no menu, toggleButton), django-marccent 19 of 33; marccent/next and marccent-html use the components |
 | 5 | **Kits** | [KITS.md](KITS.md) (the list); each kit a folder in marccent-kits | a Marccent export file with a `kit` header (name, output, about, version, components, needs) and its parts: field groups and post types (added to a site's, never replacing them), patterns, starter pages, sample rows | `npm run kits` (marccent-kits): the shape, every component, class and block it uses exists, full-word names; then it imports cleanly into a fresh WordPress (once Marccent Content's import adds) | the format and check settled (2026-11-10); Local business being built; eight more in Wanted |
 | 6 | **Sites** | [SITES.md](SITES.md) | site, output, built with, address, status (building, test, live, inactive), notes | built from `wp/new-site-template` or the Next app; `bin/contrast`, images, schema pass | 8 sites listed: one building (marccent.com), one test (the wp site), six inactive |
@@ -109,7 +109,7 @@ changed deliberately, here first.
 
    When the markup (`markup/reference.json`) or a component's props change, update the adapters that translate them
    in the same pass; `npm run affected` lists which projects read what changed (every project, what it uses from
-   the theme and its stage: [projects.json](projects.json)), and `npm run status` which ones are still behind the theme
+   the theme and its status: [projects.json](projects.json)), and `npm run status` which ones are still behind the theme
    (their pin against what changed since in what they use; an active project behind fails it). When a change ships a theme issue, remove that issue's stopgap. A project that can't take the change
    yet gets a line in the theme issue's "Waiting on this" saying why.
 5. **Component, container, variant, class or pattern** (provisional, 2026-11-09: kept under watch, changed here
@@ -197,7 +197,7 @@ changed deliberately, here first.
     Utilities follow the components' rules: they live in the theme only; they draw from tokens; an adapter offers
     them as a setting's `choices` or the extra classes tune (5.3) and writes the class, nothing else (rule 6); and a
     site's own taste is a choice among them or its tokens, never a `site.css` rule (rule 1). One the theme lacks is a
-    ticket (rule 2), like rc-imp's hovers (#18). **All animations live in `styles/base/animations.css`** (Marcos, 2026-12-11): every new keyframe and animation class goes there, in its own section, with no new animation file. **All hovers live in `styles/hovers.css`** (Marcos, 2026-12-09): no
+    ticket (rule 2), like rc-imp's hovers (#18). **All animations live in `styles/base/animations.css`** (Marcos, 2026-12-11): every new keyframe and animation class goes there, in its own section, with no new animation file. **Scroll animations** (Marcos, 2026-12-25, issue #370): the `scroll-` family (`scroll-fade`, `scroll-slide-up`, `scroll-slide-down`, `scroll-slide-left`, `scroll-slide-right`, `scroll-zoom-in`, `scroll-zoom-out`) is a Section setting (`scroll` in `markup/settings.json`); its hidden state is `styles/scroll.css`, its keyframes and classes are in `styles/base/animations.css`, and `core/scroll.js` marks each element as it scrolls in. **All hovers live in `styles/hovers.css`** (Marcos, 2026-12-09): no
     per-component hover CSS file. A hover that is generic (a flip, a tilt, a glow) is a class or a generic rule there, never
     a rule named after one component; the shape a hover-ed element has (`shape-hexagon`) comes from `utilities.css`, not
     from the hover. **Shapes** (Marcos, 2026-12-09): every shape class is named `shape-[full name]`, with full names and no abbreviations (`shape-hexagon`, not `shape-hex`). The shapes live in `styles/utilities.css`, and a new shape is one more `shape-*` rule there. The 39 shapes today are: `shape-arrow-left`, `shape-arrow-right`, `shape-bevel`, `shape-blob`, `shape-bookmark`, `shape-bubble`, `shape-chevron-left`, `shape-chevron-right`, `shape-circle`, `shape-cross`, `shape-diamond`, `shape-egg`, `shape-ellipse`, `shape-frame`, `shape-heart`, `shape-hexagon`, `shape-hexagon-flat`, `shape-leaf`, `shape-moon`, `shape-octagon`, `shape-parallelogram`, `shape-pentagon`, `shape-pill`, `shape-quarter`, `shape-ribbon`, `shape-ring`, `shape-semicircle`, `shape-slant`, `shape-squircle`, `shape-star`, `shape-tag`, `shape-teardrop`, `shape-ticket`, `shape-trapezoid`, `shape-triangle`, `shape-triangle-down`, `shape-triangle-left`, `shape-triangle-right`, `shape-wave`. None breaks the rule (checked 2026-12-09 against master). A shape on a component's face is a utility class, never a rule in the component's own CSS.
@@ -242,15 +242,15 @@ changed deliberately, here first.
 
 14. **Visible keyboard focus on every interactive element** (Marcos, 2026-12-24). Every link, button, form control, `summary`, and any element that takes a click or a key press shows a visible focus indicator when it has keyboard focus (`:focus-visible`). The indicator is an outline or box-shadow at least 2 CSS px wide, with at least 3 to 1 contrast against the colours next to it. No component sets `outline: none` without this replacement. Checked: none yet; task 220.
 
-15. **Reduced motion for every animation** (Marcos, 2026-12-24). Every CSS `animation` and `transition`, and every motion that JS starts, stops or is reduced to a non-moving end state when the user has `prefers-reduced-motion: reduce`. CSS does this in `styles/base/animations.css` (rule 12), with one `@media (prefers-reduced-motion: reduce)` block for the animation classes. JS motion checks `matchMedia` before it starts. Checked: none yet; task 221.
+15. **Reduced motion for every animation** (Marcos, 2026-12-24). Every CSS `animation` and `transition`, and every motion that JS starts, stops or is reduced to a non-moving end state when the user has `prefers-reduced-motion: reduce`. CSS does this in `styles/base/animations.css` (rule 12), with one `@media (prefers-reduced-motion: reduce)` block for the animation classes. JS motion checks `matchMedia` before it starts. A paused animation counts as stopped (Marcos, 2026-12-24). Checked: `tests/e2e/reduced-motion.spec.mjs`, test "the cases page stops every animation and transition", at phone, tablet and desktop: every running CSS animation or transition is finished, paused, or 0.01 ms or less, and no element has an infinite animation.
 
-16. **Touch targets at least 44 by 44 CSS px** (Marcos, 2026-12-24). At 375 px wide, every link, button and form control has a clickable area of at least 44 by 44 CSS px, counting its padding. The one exception is a link inside a sentence of running text; each exception is listed by name in the check, never decided per component. Checked: none yet; task 222.
+16. **Touch targets at least 44 by 44 CSS px** (Marcos, 2026-12-24). At 375 px wide, every link, button and form control has a clickable area of at least 44 by 44 CSS px, counting its padding. The one exception is a link inside a sentence of running text; each exception is listed by name in the check, never decided per component. A visually hidden native input (a radio, checkbox or file input at 1 by 1 px, such as a Rating's radio or a FileDrop's picker) does not count by itself: the check measures its visible label or star, which must be 44 by 44 px. It is not an exception and is not listed by name (Marcos, 2026-12-24, on the card "Approve these ten small technical answers together?"). Checked: none yet; task 222 (the check is `tests/e2e/touch-targets.spec.mjs`, run at 375 px).
 
 17. **Colour contrast at WCAG AA** (Marcos, 2026-12-24). Text has a contrast ratio of at least 4.5 to 1 against its background. Large text (24 px, or 18.66 px bold, and larger) and the parts of a control that a user needs to see (its border, its icon) have at least 3 to 1. This applies to every text and background token pair in every design style in `styles/themes/`, in light and dark. Checked: none yet; task 223.
 
-18. **No console output in `lib/` and `core/`** (Marcos, 2026-12-24). The code in `lib/` and `core/` never calls `console.*`. A failure a visitor must see is shown on the page; a failure for a developer is thrown or returned to the caller. Checked: none yet; task 224 (two parts: `lib/` now, `core/` after Marcos names the replacement).
+18. **No console output in `lib/` and `core/`** (Marcos, 2026-12-24). The code in `lib/` and `core/` never calls `console.*`. A failure a visitor must see is shown on the page; a failure for a developer is thrown or returned to the caller, or in `core/` dispatched as a `marccent:error` event on the element (detail: `{ kind, element, error }`, bubbles). Checked: none yet; task 224 (two parts: `lib/` now, `core/` after Marcos names the replacement).
 
-19. **Avoid single-use CSS classes** (Marcos, 2026-12-24, in the project chat: "try to not use single class css instances, instead use generic classes to cover the gaps"). Avoid adding a CSS class that only one rule or one component's markup uses. Cover the gap with a generic class (a utility in `utilities.css`, a variant, or a setting) that any item can take. A component's own root class and its state classes are exempt. Rules 9 and 10 still apply: a generic class never sets a size on a component's root that rule 9 gives to its container, and never reaches another component's root. Checked: none yet; task 225.
+19. **Avoid single-use CSS classes** (Marcos, 2026-12-24, in the project chat: "try to not use single class css instances, instead use generic classes to cover the gaps"). Avoid adding a CSS class that only one rule or one component's markup uses. Cover the gap with a generic class (a utility in `utilities.css`, a variant, or a setting) that any item can take. A component's own root class and its state classes are exempt. Rules 9 and 10 still apply: a generic class never sets a size on a component's root that rule 9 gives to its container, and never reaches another component's root. Checked: `npm run single-use-classes` in `npm test`, warn only (task 225); 22 existing component-part classes are listed in `scripts/single-use-classes.exceptions.json` until replaced.
 
 ## 5. Settings: one standard everywhere
 
@@ -261,7 +261,7 @@ changed deliberately, here first.
    paddings, sides, variants), `sanitize` (what it may hold, the same in every output: text, html, url, class,
    number, boolean, each item, each field) and `validate` (`required`). Each component has a `version`; its
    settings change only by adding (2.5), and a version up says so, so saved content can be upgraded.
-3. **Common settings:** settings every component and container takes, listed once in `markup/tunes.json`, not per component:
+3. **Common settings:** settings every component and container takes, listed once in `markup/common-settings.json`, not per component:
    extra classes (a variant class, a utility class), an anchor, Show if (on a CMS Output).
 4. **Full words.** `{{ question }}`, not `{{ q }}`. The settings use full words (`padding`, `verticalPadding`, `columns`,
    `minimumColumnWidth`, `minimumHeight`, `maximum`, `language`), and so do the components' props: a setting's name is its
@@ -378,6 +378,17 @@ rule settles.
 Rulings on grey areas, newest first: `YYYY-MM-DD: <the situation>: <the ruling>`. A ruling that turns out to apply
 everywhere becomes a rule above and its line goes.
 
+- 2026-12-25: scroll animations (issue #370, Marcos, card "Start scroll animations with fade, slide and zoom?"): the family is `scroll-` with three groups: fade (`scroll-fade`), slide (`scroll-slide-up`, `scroll-slide-down`, `scroll-slide-left`, `scroll-slide-right`) and zoom (`scroll-zoom-in`, `scroll-zoom-out`). Section takes it as its `scroll` setting (markup/settings.json). An element animates in once when it scrolls into view (core/scroll.js, styles/scroll.css, keyframes in styles/base/animations.css). Reduced motion shows it at once, and so does a page whose script does not run. No freeze applies to it.
+- 2026-12-24: contrast fixes for rule 17 (issue #1330, Marcos, card "Darken field borders", 2026-12-23): a text field's
+  border gets its own 3:1 token, `--input-border-color` (55% of the body colour over the body background, in both modes),
+  used by `.input` and `.field-label`; `--border-color` stays, so dividers and cards do not change. `--primary`, `--link` and
+  the heading colour stay as they are. A button is measured by its border, not its fill (rule 17 names the border and the
+  icon). The check reads every colour by painting one pixel, so oklch() colours are read right (dark `--link` is 7.37:1,
+  not 2.08:1). Gradient text is measured from a screenshot, the lowest pixel against the text colour stops.
+- 2026-12-24: how core/ reports a failure for a developer (Marcos, card "Approve all ten": "send an event, not a console
+  message"): core/ dispatches a `marccent:error` event (detail: `{ kind, element, error }`, bubbles) on the element. A
+  bad calendar `data-events` list uses the same event, with no message for the visitor. Rule 18.
+
 - 2026-12-23: when selling starts (Marcos, in the project chat: "for now lets try a date 1-10-27"): Day 1 is January 10,
   2027, provisional. It replaces the release Day 1 used to wait for ([GO-TO-MARKET.md](GO-TO-MARKET.md) section 0).
   Nothing is sent before it, free speed reports included (Marcos, 2026-12-24, card: "Wait until January 10").
@@ -390,6 +401,7 @@ everywhere becomes a rule above and its line goes.
   is in (no routing by `project:` label or title). Section 8 says so. The open issues filed in marccent-theme for
   other projects are moved to those repos.
 
+- 2026-12-24: hidden native inputs under rule 16 (Marcos, on the card "Approve these ten small technical answers together?", answered "Approve all ten"): a visually hidden input (1 by 1 px) is not the target. The touch-target check measures its visible label or star, which must be 44 by 44 px. Not an exception, so no entry in the exceptions list (the check's header in `tests/e2e/support/touch-targets.mjs`). Rating's stars, the tag input's entry and the file drop were fixed to pass (issue #1327, part of #1293).
 - 2026-12-23: the agent queue's rules (Marcos, in the project chat, 2026-12-23: "okay can we overwrite those"): every
   queue rule lives in agent-queue's `docs/SERVICE.md`. Only issue priority and "Blocked by" order queue work. The
   queue inbox (QUEUE-INBOX.md) and the In progress limit of 3 no longer apply.
@@ -424,12 +436,12 @@ everywhere becomes a rule above and its line goes.
   - **Component**: any unit of the theme's markup. **Container**: a component that only holds content (Section, Grid, Card). **Pattern**: several parts arranged into a page frame (PATTERNS.md). **Widget**: retired (folder names such as `components/widgets` keep their path). **Block**: only a WordPress block; CSS "block" is the layout word.
   - **Core**: marccent-theme and its adapters, the thing a release ships (it was called "the template"). **Site template**: the rules for building a new site, such as renaming images and adding alt text (`wp/new-site-template`).
   - **Output**: the kind of site a product is built for: wp, html, django (`markup/outputs.json`). **CMS Output**: an output with an admin (wp, django); html has none (Marcos, 2026-11-28). **Adapter**: the code that turns the theme's markup into one output (Marccent Blocks for wp). **Host** is not used: the `host` field in outputs.json is removed (decided 2026-11-28, task 008).
-  - **Setting**: a component's prop (`markup/settings.json`). **Common setting**: a setting every component takes (`markup/tunes.json`; the filename is a Code task).
-  - **Stage**: one of the seven steps of the product line (section 1). **Status**: a site's or project's state (building, test, live, inactive; active or inactive). The `stage` key in projects.json is a Code task to rename it `status`. **Phase** is retired.
+  - **Setting**: a component's prop (`markup/settings.json`). **Common setting**: a setting every component takes (`markup/common-settings.json`).
+  - **Stage**: one of the seven steps of the product line (section 1). **Status**: a site's or project's state (building, test, live, inactive; active or inactive). **Phase** is retired.
   - **Released**: a tagged version, what production runs. **Live**: a site serving visitors.
   - **CSS utility class**: a class that sets one property (`.pad-lg`). **Variant class**: a class that gives a component one of its styles. **JS class**: a class in the JavaScript code. A bare "class" or "utility" is not used.
   - **Default branch**: `master` in marccent-theme. Not called "integration". marccent-content's default branch is `main`; renaming it is a separate decision.
-  - Decided here, not yet done: the projects.json `stage` key, the `tunes.json` filename, and the checklist count lines (dated 2026-11-09) need Code or GitHub work.
+  - Decided here, not yet done: the checklist count lines (dated 2026-11-09) need Code or GitHub work.
 - 2026-11-20: the work flows downstream (section 4.4; the rule is at the top of docs/AGENTS.md): before downstream work, the open
   core issues it depends on come first; if there are none, the work goes straight to its repo and core is not touched. Core is the
   shared pieces only (tokens, components, utility classes, the markup reference); a plugin-only fix goes straight to its own repo.
@@ -477,6 +489,9 @@ What the core still needs: the theme and the wp adapters on its release, the wp 
 component. Ticked here as it's done.
 
 - 2026-11-29: fixing the bugs that task 006 (PR #183) finds, inside 006, is a one-time exception to the one-goal rule (WORKING.md rule 3). It is not a new rule. The PR body records it.
+- 2026-12-24: `tagInput`'s suggestions are the browser's native `<datalist>` (the Combobox pattern, option A): no listbox or
+  `aria-activedescendant` is added in core/tag-input.js. The APG test checks the datalist's options and that Enter adds a
+  suggestion typed into the entry (tests/e2e/tag-input.spec.mjs). Native HTML first, rule 13 (issue #1318).
 - 2026-11-29: the APG pattern for `radialMenu` is the Menu Button, and for `tagInput` the Combobox (task 022). Their keyboard tests move out of task 006 into 022.
 - 2026-11-29: the plain-JS carousel (Swiper in `core/components.js`) stays in PR #183 (Marcos's call), and Swiper must load only on pages that have a carousel. It does not change task 017 or #221.
 - 2026-12-01 (Marcos; confirmed by him on 2026-12-02): (a) no new `layers` utility: `.stack` already puts every child in one cell (styles/layout.css:277-281), so #344 is superseded; (b) Orbit's smooth `period` setting (#270: a continuous turn, ported from Spins); (c) OrbitClock, SolarSystem and Atom become patterns of stacked Orbits on `period`, with their components and Spins removed.
@@ -488,7 +503,7 @@ component. Ticked here as it's done.
   The six children of T-034 (Timeline item, Dock item, Radial menu item, Step bar step, Orbit item, Tab) are covered
   by their parents' cases (2026-11-10). StatCard's case is without its box (2026-11-10). None for what's left (Collage, ImageCard, HexWall). AppShell is gone (2026-11-10): Sidebar and the App frame pattern.
 - [x] **Settings stage, written (T-029):** every component and container that stays (75: 72 components, 3 containers) has its settings in `markup/settings.json`,
-  295 in all, with sanitize, validate and a version (written 2026-11-09; recounted 2026-11-30 from the file); the common settings in `markup/tunes.json`.
+  295 in all, with sanitize, validate and a version (written 2026-11-09; recounted 2026-11-30 from the file); the common settings in `markup/common-settings.json`.
 - [x] **Settings stage, used by Marccent Blocks** (2026-11-10): its block.json attributes are written from
   settings.json (`npm run test:settings` fails on any difference without a reason in `tools/settings-map.json`), the
   short names are the settings' full words there (padding, columns, verticalPadding, language; content saved before is

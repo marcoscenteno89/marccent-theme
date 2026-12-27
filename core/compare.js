@@ -1,3 +1,5 @@
+import { Cleanup } from './cleanup';
+
 /**
  * compare: Compare's behavior, for the plain-JS engine: the range input
  * inside a [data-component="compare"] moves the divide (--pos on the root, a percentage). Returns a function that
@@ -10,14 +12,13 @@ const compare = (root) => {
   if (!range) {
     return () => {};
   }
+  const cleanup = new Cleanup();
   const move = () => {
     root.style.setProperty('--pos', `${range.value}%`);
   };
-  range.addEventListener('input', move);
+  cleanup.listen(range, 'input', move);
   move();
-  return () => {
-    range.removeEventListener('input', move);
-  };
+  return () => cleanup.undo();
 };
 
 export { compare };

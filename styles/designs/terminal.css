@@ -14,5 +14,9 @@
     h1::after { animation: terminal-blink 1s steps(1) infinite; }
   }
   .btn-text::before { content: "> "; }
+  
+  @media (prefers-reduced-motion: reduce) {
+    h1::after { animation: none; }
+  }
 }
 @keyframes terminal-blink { 50% { opacity: 0; } }

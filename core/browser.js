@@ -13,7 +13,7 @@
 import { startTheme, themeSI } from './index';
 import { define, enhance } from './enhance';
 import './components';
-import { watchCanvases } from './canvas-background';
+import { watchCanvases } from '../components/canvas/canvas-background';
 import { watchOffscreen } from './offscreen';
 import { toastSI } from './toasts';
 import { place, keepPlaced } from './place';
