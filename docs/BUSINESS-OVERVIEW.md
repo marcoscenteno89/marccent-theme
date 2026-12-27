@@ -23,7 +23,7 @@ Status: living tracker (docs only). Created 2026-12-27 at Marcos's request ("mak
 
 | Component | What it is | Why the business needs it | Status | Owner | Covered by | Next step |
 |---|---|---|---|---|---|---|
-| Marccent theme (`marccent-theme`) | The shared core: components, tokens, settings, checks | The product everything else is built from | partial. Latest tag v1.0.0-rc.29; **1.0.0 is not released**, so the feature freeze is still on | Code in marccent-theme; Marcos cuts tags | `docs/PRODUCT-LINE.md`, `docs/RELEASES.md`, decision D-015 (React out before 1.0) | Finish the React-removal tasks (138 to 154, `docs/tasks/marccent-theme/`), pass the theme gate in `PRODUCT-LINE.md` "The order", then Marcos tags 1.0.0. That tag is Day 1 of the 90-day clock (D-020) |
+| Marccent theme (`marccent-theme`) | The shared core: components, tokens, settings, checks | The product everything else is built from | partial. Latest tag v1.0.0-rc.29; **1.0.0 is not released**. The freeze text is gone from `PRODUCT-LINE.md`; the sites go active on Day 1 (January 10, 2027, provisional), and site work is built on the newest release tag | Code in marccent-theme; Marcos cuts tags | `docs/PRODUCT-LINE.md`, `docs/RELEASES.md`, decision D-015 (React out before 1.0) | Finish the React-removal tasks (138 to 154, `docs/tasks/marccent-theme/`), pass the theme gate in `PRODUCT-LINE.md` "The order", then Marcos tags the release that site work uses. Day 1 is a date, January 10, 2027, not this tag (`PRODUCT-LINE.md` Rulings, 2026-12-23) |
 | Marccent Blocks (`marccent-blocks`, WordPress plugin) | Blocks for the block editor, built on the theme | Used on every WordPress site | partial. Pin bump and fixes parked until theme 1.0 (`docs/todo/marccent-blocks.md`) | Code in marccent-blocks | `docs/todo/marccent-blocks.md`; decision 3 of 2026-12-14 | After 1.0.0: pin the 1.0.0 tag, then the parked fixes |
 | Marccent Content (`marccent-content`) | Content and admin data for WordPress | Used on every WordPress site | partial. PHP lint runs 8.0 and 8.3; the promise is 8.1 to 8.3 | Code in marccent-content | issue #10 in marccent-content (open, blocked by core 1.0) | Matrix change in issue #10 after 1.0 |
 | marccent-wp (WordPress theme and adapter) | The WordPress side of the theme, with Rank Math and Consent Mode v2 tags (per `docs/GO-TO-MARKET.md` section 4; not checked here) | The site a client sees | partial. The `wp.localhost` test site is the check | Code in marccent-wp | `docs/SITES.md`, `docs/adapters/wordpress.md` | After 1.0.0: step C of the go-to-market plan |
@@ -66,7 +66,7 @@ Status: living tracker (docs only). Created 2026-12-27 at Marcos's request ("mak
 | Referral and partner program | Referral fees for partners and clients | Second source of leads | documented text (`docs/roles/marketing.md` section 10); terms **decision pending** (10% to 20%) | Marcos | same | Marcos sets the terms in writing |
 | Case studies with permission | Before-and-after results shown publicly | Proof for the next client | **missing**. The three family sites run only on `.localhost` (`docs/SITES.md`), so no public score is possible. Permission form (D9) not written | Marcos (permission and public URL); devops (go public) | `docs/GO-TO-MARKET.md` sections 6 and 10 | Marcos asks the family-site owners (task 7 in `GO-TO-MARKET.md`) |
 | Listings (Google Business Profile, Bing Places, Clutch, UpCity, Bark) | Free or paid directory entries | Local and B2B leads | **missing**. Google Business Profile "not in use yet" (TOOLS.md) | Marcos | `docs/roles/marketing.md` section 12 | Marcos creates the profiles once marccent-web is live |
-| Offer site (marccent-web) | The business's own WordPress site with the offer, prices, portfolio and contact form | Where a prospect checks the business | **missing**. `SITES.md` lists it as `inactive` at `marccent-web.localhost` with no content folder | Code in marccent-wp (build); Chrome (checks) | `docs/GO-TO-MARKET.md` section 5, step E | Build after 1.0.0 (Day 1 to 30) |
+| Offer site (marccent-web) | The business's own WordPress site with the offer, prices, portfolio and contact form | Where a prospect checks the business | **missing**. `SITES.md` lists it as `inactive` at `marccent-web.localhost` with no content folder | Code in marccent-wp (build); Chrome (checks) | `docs/GO-TO-MARKET.md` section 5, step E | Build from Day 1 on the newest release tag (Day 1 to 30) |
 | Spanish page for the remote track | A Spanish version of the offer page | Reach for Spanish-speaking owners | **missing**. Decided: weeks 7 to 12 from Day 1 (D-020) | Marcos (text, reviewed); Code in marccent-wp (page) | `docs/GO-TO-MARKET.md` section 9, item 18 | After marccent-web is live |
 | Social posts (LinkedIn, Facebook) | One post a week | Awareness | documented (`docs/roles/marketing.md` section 6) | Marcos | same | Start after the first case study |
 | Paid ads | Paid reach | Only after the site turns a visitor into a call | later | Marcos | `docs/GO-TO-MARKET.md` section 4 | Not before the offer site converts |
@@ -193,24 +193,24 @@ Status: living tracker (docs only). Created 2026-12-27 at Marcos's request ("mak
 
 ## 2. Dependency order (what must exist before what)
 
-1. **Theme 1.0.0 released** (section 1.1). Nothing downstream is built or sold on a live site before this (`GO-TO-MARKET.md` D1: before 1.0.0 only audits and proposals are sold).
+1. **Day 1, January 10, 2027** (provisional; only Marcos moves it, `PRODUCT-LINE.md` Rulings, 2026-12-23). Nothing is sent or sold before it, free speed reports included (`GO-TO-MARKET.md` D1 and section 0). Sites go active on this day.
 2. **Host decided** (section 1.2, decision 1). Blocks the server build, backups, the offer site and every care plan.
 3. **Price sheet and contract values decided** (decisions 2 and 3). Blocks any quote, proposal with a price, and any signature.
 4. **Payment and invoice set-up checked** (section 1.6). Blocks the first payment.
 5. **Contract checked by a lawyer; entity, tax and insurance checked** (sections 1.5, 1.6, 1.14). Blocks the first signature (and any foreign client, before that client signs).
-6. **marccent-web live on 1.0.0** (section 1.3). Blocks the sign-on for a care plan (`GO-TO-MARKET.md` step F).
+6. **marccent-web live**, built on the newest release tag from Day 1 (section 1.3). Blocks the sign-on for a care plan (`GO-TO-MARKET.md` step F).
 7. **Family sites public and permission forms signed** (section 1.3). Blocks case studies, and so the second wave of sales.
 
-Outreach and free speed reports are not blocked by items 1 to 6, except that a price cannot be quoted. Audits and proposals with no price can start once the prospect lists exist (section 3, item 4) and decision 4 is made.
+Preparation before Day 1 is not blocked by items 1 to 6: prospect lists, templates and the decisions can be made now. Nothing is sent before Day 1 (`GO-TO-MARKET.md` section 0 and section 5, step A). From Day 1, audits and proposals still cannot quote a price until decision 2 is made, and no care plan is signed before marccent-web is live.
 
 ## 3. What you are still missing, ordered by what blocks first revenue
 
 Each line: what is missing, why it blocks, who gives it, and the link. Items with no GitHub issue get one from this PR's follow-up (section 6).
 
-1. **Theme 1.0.0 release.** Blocks: every paid site. Give to: Code in marccent-theme (tasks 138 to 154 and the rest of step C, then the gate); Marcos cuts the tag. Link: `docs/RELEASES.md`, `docs/tasks/marccent-theme/`, issue #221 (tracking, from project memory; verify before use).
+1. **Theme gates and a release tag for site work (step C).** Blocks: the marccent-web build and every paid site. The date does not wait for it: if step C is not done on Day 1, marccent-web is built on the newest release tag, or Marcos moves the date. Give to: Code in marccent-theme (tasks 138 to 154 and the rest of step C, then the gate); Marcos cuts the tag. Link: `docs/RELEASES.md`, `docs/tasks/marccent-theme/`, issue #221 (tracking, from project memory; verify before use).
 2. **Host decision.** Blocks: marccent-web, the server, backups, every care plan. Give to: Marcos. Link: issue #1647 (section 6, A); `docs/plans/hosting-options.md` section 7.
 3. **Price sheet and care-plan values.** Blocks: any quote, proposal with a price, and any contract. Give to: Marcos. Link: issue #1648 (section 6, B); `docs/roles/business-admin.md` section 4.
-4. **Prospect lists (30 per track) and the speed-report template (D6).** Blocks: all outreach, which can start now for audits without prices. Give to: Marcos (lists and tool choice). Link: `docs/GO-TO-MARKET.md` section 9, items 4 and 5; `docs/roles/marketing.md` section 8.
+4. **Prospect lists (30 per track) and the speed-report template (D6).** Blocks: all outreach, which may not start before Day 1; the lists themselves can be built now. Give to: Marcos (lists and tool choice). Link: `docs/GO-TO-MARKET.md` section 9, items 4 and 5; `docs/roles/marketing.md` section 8.
 5. **Contract text, lawyer, entity, tax, insurance and bank account.** Blocks: the first signature and the first payment. Give to: Marcos, with an accountant, a lawyer and an insurance broker. Link: issue #1650 (section 6, D); `docs/roles/business-admin.md` sections 5, 10 and 11.
 6. **PayPal recurring subscription check and invoice template.** Blocks: the first care-plan charge. Give to: Marcos (PayPal check); thread (invoice template draft). Link: `docs/roles/business-admin.md` section 9.
 7. **Off-host backups and a restore test.** Blocks: the first live site (the devops rule requires a restore test before launch). Give to: Marcos (storage), then devops. Link: `docs/roles/devops.md` section 7; issue #1647 (section 6, A).
@@ -238,7 +238,7 @@ Each decision below has a recommendation from the docs. Hub raises each one as a
 8. **Where client records live.** Options: a private folder on Marcos's machine with monthly backup, or a private cloud folder. Recommendation: private folder with a monthly backup, never in a repo (`business-admin.md` section 12).
 9. **Yoast wording and Rank Math Pro.** Options: change the SEO role's wording to Rank Math (docs PR); buy Rank Math Pro for CSV redirects (issue #276). Recommendation: change the wording; decide Pro when the first site needs redirects.
 10. **Second person or cover plan.** Options: none; a named backup for billing and support; a contractor for devops. Recommendation: none until the first 3 clients, then a named backup.
-11. **Mock-up tool (D6).** Options: (a) mock-ups built with Marccent (needs a rule exception, and the freeze is on); (b) a general design tool with screenshots of the prospect's site. Recommendation: (b) until 1.0.0.
+11. **Mock-up tool (D6).** Options: (a) mock-ups built with Marccent (site work, so it waits for Day 1; a rule exception would be needed before Day 1); (b) a general design tool with screenshots of the prospect's site. Recommendation: (b) until Day 1.
 12. **Speed reports per week (D7).** Options: 10 a week per track, or 20 a week. Recommendation: 10 a week per track.
 13. **Cold-email check (D8) and permission form (D9).** Recommendation: a one-hour professional check before the first cold email; a one-page permission form per client before anything is published.
 14. **Claim language in the PHP promise.** Already accepted (8.1 to 8.3). Only action: the CI change in issue #10. No decision needed.
@@ -252,7 +252,7 @@ Each decision below has a recommendation from the docs. Hub raises each one as a
 - **C5. Monthly cash cap.** The marketing plan says $20, the business plan $100 to $200, D4 decided $200. The superseded figures stay in the plans; this file uses $200.
 - **C6. Yoast.** Rank Math is decided (2026-12-01). `docs/roles/seo.md` section 5 still names Yoast as the model. Listed in `TOOLS.md` open point 1.
 - **C7. Where this file lives.** The coordinator asked for the file in the company docs location and noted the move is paused. `marccent-company/docs/` already holds a copy of the other docs (its commit 9b901a8 "plan step 1"). Decision register D-026 says the decision log lives in marccent-company. **Fact:** the same docs now exist in two repos. Until the move resumes, edits go to marccent-theme only, and the company copy is not updated.
-- **Resolved, for the record:** the business plan said "sign clients on what exists today" and the go-to-market plan said audits only before 1.0.0. Marcos decided on 2026-12-13 (D1): audits and proposals only before 1.0.0.
+- **Resolved, for the record:** the business plan said "sign clients on what exists today". Marcos decided on 2026-12-13 (D1) that there is no exception before Day 1, and on 2026-12-24 that audits and proposals wait for Day 1 too. The 90-day clock starts on Day 1 (2026-12-23), not at a release tag.
 
 ## 6. Issues filed for gaps that had none
 
@@ -279,4 +279,4 @@ Not filed (already tracked): the PHP matrix (issue #10 in marccent-content, open
 
 - When a decision is made, update its row here in the same PR, and add a line to `DECISIONS-OPEN.md` (the register). A decision is `executed` only when its PR is merged and the row here shows the new status.
 - When a source doc changes, update the row that cites it.
-- Review this file at each change of phase: before 1.0.0 is released, after the first sign-on, and at the first live site.
+- Review this file at each change of phase: before Day 1, after the first sign-on, and at the first live site.
