@@ -233,7 +233,7 @@ export function calendar(el, options = {}) {
       if (day.isToday()) button.setAttribute('aria-current', 'date');
       else button.removeAttribute('aria-current');
       button.disabled = !allowed(day);
-      button.className = cx('calendar-day', end && 'is-end', day.month() !== cursor.month() && 'is-outside');
+      button.className = cx('calendar-day col-center ratio-square pad-0', end && 'is-end', day.month() !== cursor.month() && 'is-outside');
     }
   };
 
