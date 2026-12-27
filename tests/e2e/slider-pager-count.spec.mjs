@@ -1,5 +1,5 @@
 // The slider pager's count on every #sliderPager case (issue #714): the count span between Previous and Next must be
-// written as "n / m" by the plain-JS pager (core/slider-pager.js, setupSliderPager), not left empty as in the Chrome FAIL
+// written as "n / m" by the plain-JS pager (core/slider-pager.js, setupSliderPager, on core/slider.js), not left empty as in the Chrome FAIL
 // on task 020. Runs in the phone (375), tablet (768) and desktop (1280) projects of playwright.config.mjs.
 // A page error or console error fails the test.
 import { test, expect } from '@playwright/test';

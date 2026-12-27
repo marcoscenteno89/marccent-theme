@@ -8,7 +8,8 @@ import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { toastSI, setupToast } from './toasts';
-import { connectPager, setupSliderPager } from './slider-pager';
+import { setupSliderPager } from './slider-pager';
+import { Slider } from './slider';
 import './forms'; // Form and StepForm: define() in core/forms.js
 
 /*
@@ -159,41 +160,16 @@ define('drawer', dialog);
  * Carousel: its slides in a Swiper (the React Carousel, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
-// Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
-const startCarousel = (root, Swiper, { A11y }) => {
-  const container = root.querySelector(':scope > .swiper');
-  if (!container) return () => {};
-  // Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
-  root.dataset.pager = 'positions';
-  const pager = root.querySelector(':scope > [data-component="slider-pager"]');
-  const swiper = new Swiper(container, {
-    modules: [ A11y ],
-    slidesPerView: 'auto',
-    spaceBetween: 24,
-    watchSlidesProgress: true,
-    a11y: { containerMessage: 'Carousel' },
-  });
-  // The pager's count, prev and next (core/slider-pager.js, shared with the pager on its own).
-  const undo = connectPager(swiper, { container, pager });
-  return () => {
-    undo();
-    swiper.destroy(true, true);
-  };
-};
-
 // SliderPager on its own: the Swiper before it is the slider it pages (core/slider-pager.js). Inside a carousel, the carousel's.
 define('slider-pager', setupSliderPager);
 
+// Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
 define('carousel', (root) => {
-  let stop = () => {};
-  let gone = false;
-  Promise.all([ import('swiper'), import('swiper/modules') ]).then(([ { default: Swiper }, modules ]) => {
-    if (!gone) stop = startCarousel(root, Swiper, modules);
-  });
-  return () => {
-    gone = true;
-    stop();
-  };
+  const container = root.querySelector(':scope > .swiper');
+  if (!container) return () => {};
+  root.dataset.pager = 'positions';
+  const pager = root.querySelector(':scope > [data-component="slider-pager"]');
+  return new Slider(container, { label: 'Carousel', pager }).start();
 });
 
 // FileDrop: drop zone, checks and the list of chosen files (core/file-drop.js).
