@@ -58,15 +58,17 @@ const setupPaletteCards = (root) => {
     const add = '<button type="button" data-component="button" data-name="add" class="bg border round shadow col-center gap-sm h-100 w-100 hover-holographic"'
       + ` data-opens="${dialogId}">${icon('circle-plus')}<span class="fs-sm">Add palette</span></button>`;
     const cards = theme.palettes.map((p) => paletteCard(p, p.id === current?.id));
-    const dialog = `<dialog data-component="modal" id="${dialogId}" class="bg border round shadow pad">`
-      + '<div class="row gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
-      + '<button type="button" data-close class="btn-plain" aria-label="Close">' + buttonIcon('xmark') + '</button></div>'
-      + '<form data-palette-form class="grid cols-1 gap-sm">'
+    // Modal's markup (scripts/markup-renderers/overlays.mjs modal): the title and Close in one header row, the form as the body.
+    const dialog = `<dialog data-component="modal" id="${dialogId}" class="modal bg-page border round shadow" aria-labelledby="${dialogId}-title">`
+      + '<div data-component="modal-panel" class="grid cols-1 gap-0 divide">'
+      + `<div class="header pad"><h2 id="${dialogId}-title" class="h5">Add New Theme</h2>`
+      + `<button type="button" class="btn" data-component="button" aria-label="Close" data-close="true">${icon('xmark', 'btn-icon')}</button></div>`
+      + '<form data-palette-form class="pad grid cols-1 gap-sm">'
       + '<label class="grid cols-1 gap-xs">Primary color<input type="color" name="primary" required value="' + esc(current?.primary.hex ?? '#000000') + '"></label>'
       + '<label class="grid cols-1 gap-xs">Secondary color<input type="color" name="secondary" required value="' + esc(current?.secondary.hex ?? '#000000') + '"></label>'
       + '<p class="fs-sm opacity-75">Pick the same color twice for a single-color theme.</p>'
       + `<button type="submit" class="btn" data-component="button">${icon('circle-plus', 'btn-icon')}<span class="btn-text">Create Theme</span></button>`
-      + '</form></dialog>';
+      + '</form></div></dialog>';
     root.innerHTML = '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
       + `<h3 class="h6 text-uppercase">Palette: ${esc(current?.id ?? '')}</h3>`
       + carousel([ add, ...cards ])

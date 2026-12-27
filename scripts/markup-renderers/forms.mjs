@@ -198,15 +198,17 @@ const paletteCard = (p, inUse) => {
 };
 
 // The add-palette dialog, with the in-use palette's colors in its pickers (core/palette-cards.js).
-const paletteDialog = (id, current) => `<dialog data-component="modal" id="${id}" class="bg border round shadow pad">`
-  + '<div class="row gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
-  + `<button type="button" data-close class="btn-plain" aria-label="Close">${buttonIcon('xmark')}</button></div>`
-  + '<form data-palette-form class="grid cols-1 gap-sm">'
+// The dialog is Modal's markup (overlays.mjs modal): the title and Close in one header row, the form as the body.
+const paletteDialog = (id, current) => `<dialog data-component="modal" id="${id}" class="modal bg-page border round shadow" aria-labelledby="${id}-title">`
+  + '<div data-component="modal-panel" class="grid cols-1 gap-0 divide">'
+  + `<div class="header pad"><h2 id="${id}-title" class="h5">Add New Theme</h2>`
+  + `<button type="button" class="btn" data-component="button" aria-label="Close" data-close="true">${icon('xmark', { className: 'btn-icon' })}</button></div>`
+  + '<form data-palette-form class="pad grid cols-1 gap-sm">'
   + `<label class="grid cols-1 gap-xs">Primary color<input type="color" name="primary" required value="${esc(current.primary.hex)}"></label>`
   + `<label class="grid cols-1 gap-xs">Secondary color<input type="color" name="secondary" required value="${esc(current.secondary.hex)}"></label>`
   + '<p class="fs-sm opacity-75">Pick the same color twice for a single-color theme.</p>'
   + `<button type="submit" class="btn" data-component="button">${icon('circle-plus', { className: 'btn-icon' })}<span class="btn-text">Create Theme</span></button>`
-  + '</form></dialog>';
+  + '</form></div></dialog>';
 
 // The palette cards' inside (core/palette-cards.js render): the heading, the carousel with Add palette first, the dialog.
 const paletteCardsControl = (ids) => {
