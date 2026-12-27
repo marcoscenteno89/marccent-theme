@@ -242,6 +242,7 @@ Each decision below has a recommendation from the docs. Hub raises each one as a
 12. **Speed reports per week (D7).** Options: 10 a week per track, or 20 a week. Recommendation: 10 a week per track.
 13. **Cold-email check (D8) and permission form (D9).** Recommendation: a one-hour professional check before the first cold email; a one-page permission form per client before anything is published.
 14. **Claim language in the PHP promise.** Already accepted (8.1 to 8.3). Only action: the CI change in issue #10. No decision needed.
+15. **Confirm the 2026-12-24 ruling: audits and proposals wait for Day 1.** Source quoted: `PRODUCT-LINE.md` Rulings, card "Wait until January 10" (2026-12-24). Not in `DECISIONS-OPEN.md`, and not found by the merge thread. Options: (a) confirm it, and write its row in the register with the card's wording; (b) withdraw it, so free audits and proposals may start before Day 1. Recommendation: (a), because `PRODUCT-LINE.md` already states it as a rule. Give to: Marcos (card). Executes: register row and the GO-TO-MARKET section 0 line.
 
 ## 5. Where the docs disagree (conflicts to settle, stated plainly)
 
@@ -252,7 +253,7 @@ Each decision below has a recommendation from the docs. Hub raises each one as a
 - **C5. Monthly cash cap.** The marketing plan says $20, the business plan $100 to $200, D4 decided $200. The superseded figures stay in the plans; this file uses $200.
 - **C6. Yoast.** Rank Math is decided (2026-12-01). `docs/roles/seo.md` section 5 still names Yoast as the model. Listed in `TOOLS.md` open point 1.
 - **C7. Where this file lives.** The coordinator asked for the file in the company docs location and noted the move is paused. `marccent-company/docs/` already holds a copy of the other docs (its commit 9b901a8 "plan step 1"). Decision register D-026 says the decision log lives in marccent-company. **Fact:** the same docs now exist in two repos. Until the move resumes, edits go to marccent-theme only, and the company copy is not updated.
-- **Resolved, for the record:** the business plan said "sign clients on what exists today". Marcos decided on 2026-12-13 (D1) that there is no exception before Day 1, and on 2026-12-24 that audits and proposals wait for Day 1 too. The 90-day clock starts on Day 1 (2026-12-23), not at a release tag.
+- **Resolved, for the record:** the business plan said "sign clients on what exists today". Marcos decided on 2026-12-13 (D1) that there is no exception before Day 1. The 2026-12-24 ruling that audits and proposals also wait for Day 1 is quoted in `PRODUCT-LINE.md` Rulings (card "Wait until January 10") and in `GO-TO-MARKET.md` section 0. It is **not** in the decision register, and the merge thread could not find the card, so it is **unconfirmed**. See section 4, decision 15. The 90-day clock starts on Day 1 (2026-12-23), not at a release tag.
 
 ## 6. Issues filed for gaps that had none
 
