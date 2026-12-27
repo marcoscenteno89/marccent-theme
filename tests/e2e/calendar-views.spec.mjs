@@ -161,6 +161,23 @@ test('the month is a board: days are 44 px, a phone month scrolls inside the cal
     expect(box.height, 'day height').toBeGreaterThanOrEqual(44);
   }
 
+  // A day is a grid of its number and its event dots (the grid classes on the button), with the number centred across it.
+  const layout = await days.evaluateAll((els) => els.map((el) => {
+    const box = el.getBoundingClientRect();
+    const time = el.querySelector('time').getBoundingClientRect();
+    return {
+      display: getComputedStyle(el).display,
+      aspect: getComputedStyle(el).aspectRatio,
+      centreOffset: Math.abs(time.left + time.width / 2 - (box.left + box.width / 2)),
+    };
+  }));
+  for (const day of layout) {
+    expect(day.display, 'day display').toBe('grid');
+    expect(day.aspect, 'day aspect ratio').toBe('1 / 1');
+    expect(day.centreOffset, 'day number centred across the day').toBeLessThanOrEqual(1);
+  }
+  await board.screenshot({ path: `${SHOTS}/calendar-day-layout-${width}.png`, animations: 'disabled' });
+
   // The page never scrolls sideways. A phone month is wider than the card: it scrolls inside the board instead.
   const pageWidths = await page.evaluate(() => ({
     scroll: document.documentElement.scrollWidth,
