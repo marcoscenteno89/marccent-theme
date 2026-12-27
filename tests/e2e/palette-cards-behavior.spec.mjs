@@ -62,6 +62,8 @@ test('the add dialog is a named Modal: 50% backdrop, title and Close on one row'
   const backdrop = await dialog.evaluate((el) => getComputedStyle(el, '::backdrop').backgroundColor);
   expect(backdrop).toBe('rgba(0, 0, 0, 0.5)');
 
+  // The dialog slides in as it opens, so two boxes read one after the other differ by the slide: wait until it's done.
+  await dialog.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
   // The title and the Close button share one row: their vertical centers match, and Close sits after the title.
   const title = await dialog.getByRole('heading', { name: 'Add New Theme' }).boundingBox();
   const close = await dialog.getByRole('button', { name: 'Close' }).boundingBox();
