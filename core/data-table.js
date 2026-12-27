@@ -5,6 +5,7 @@
  */
 import { listen } from './listen';
 import { drawPagination, wirePagination } from './pagination';
+import { make } from './make';
 
 // A cell value as a number when it reads as one ("12", "-3.5"), else null.
 const asNumber = (value) => {
@@ -100,20 +101,6 @@ const rangeText = (page, pageSize, total) => {
   const first = (page - 1) * pageSize + 1;
   const last = Math.min(page * pageSize, total);
   return `Showing ${first}–${last} of ${total}`;
-};
-
-// A new element with classes, text and attributes.
-const make = (tag, className, attrs = {}) => {
-  const node = document.createElement(tag);
-  if (className) {
-    node.className = className;
-  }
-  for (const [ name, val ] of Object.entries(attrs)) {
-    if (val !== undefined && val !== false) {
-      node.setAttribute(name, val);
-    }
-  }
-  return node;
 };
 
 // A cell's value for the filter and the sort: its data-value, else its text.
