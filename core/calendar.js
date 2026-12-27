@@ -57,6 +57,42 @@ const eventList = (list) => {
   return ul;
 };
 
+// The days a calendar allows: minimum and maximum (whole days, either may be missing), and a day moved into them.
+const dateLimits = (minimum, maximum) => {
+  const lo = minimum ? dayjs(minimum).startOf('day') : null;
+  const hi = maximum ? dayjs(maximum).startOf('day') : null;
+  return {
+    allowed: (d) => (!lo || d.isSameOrAfter(lo, 'day')) && (!hi || d.isSameOrBefore(hi, 'day')),
+    clamp: (d) => dayjs.max(lo || d, dayjs.min(hi || d, d)),
+  };
+};
+
+// The events by their day: { 'YYYY-MM-DD': [event, …] }.
+const eventsByDay = (events) => {
+  const byDay = {};
+  for (const ev of events) {
+    (byDay[ev.at.format(KEY)] ??= []).push(ev);
+  }
+  return byDay;
+};
+
+// Draws a grid of dates in box, a Board of cols columns with one cell per date (cellFor(date) returns the cell). It
+// replaces what box held. The year's months and the decade's years are drawn with it.
+const drawDates = (box, cols, dates, cellFor) => {
+  box.style.setProperty('--cols', cols);
+  box.replaceChildren(...dates.map(cellFor));
+};
+
+// A cell of the year or decade view: a button with its label, a note under it, and its state (end, outside, current).
+const dateCell = (label, note, { end, outside, current, onPick }) => {
+  const cell = make('button', cx('calendar-cell', end && 'is-end', outside && 'is-outside'), {
+    type: 'button', 'aria-current': current ? 'date' : null,
+  }, label);
+  cell.append(make('small', null, {}, note));
+  cell.addEventListener('click', onPick);
+  return cell;
+};
+
 /**
  * calendar: the header and the month, year or decade view in el, which stays as it is otherwise. Returns the undo (removes
  * the header, the grid, the cells and the details).
@@ -84,15 +120,11 @@ export function calendar(el, options = {}) {
   const { onChange, disable } = options;
 
   const events = readEvents(el);
-  const byDay = {};
-  for (const ev of events) {
-    (byDay[ev.at.format(KEY)] ??= []).push(ev);
-  }
+  const byDay = eventsByDay(events);
 
-  const lo = minimum ? dayjs(minimum).startOf('day') : null;
-  const hi = maximum ? dayjs(maximum).startOf('day') : null;
-  const allowed = (d) => (!lo || d.isSameOrAfter(lo, 'day')) && (!hi || d.isSameOrBefore(hi, 'day')) && !disable?.(d);
-  const clamp = (d) => dayjs.max(lo || d, dayjs.min(hi || d, d));
+  const limits = dateLimits(minimum, maximum);
+  const allowed = (d) => limits.allowed(d) && !disable?.(d);
+  const { clamp } = limits;
 
   const names = dayjs.weekdaysMin();
   const weekNo = (d) => (weekStart === 1 ? d.isoWeek() : d.week());
@@ -126,7 +158,8 @@ export function calendar(el, options = {}) {
   const grid = make('div', 'board grid fixed gap-0 pad-sm', { role: 'grid' });
   grid.style.setProperty('--cols', weekNumbers ? 8 : 7);
   el.append(grid);
-  const cellsBox = make('div', 'calendar-cells');
+  // The year's months and the decade's years: a Board of three columns (see drawDates).
+  const cellsBox = make('div', 'board grid fixed gap-sm pad-sm');
   el.append(cellsBox);
 
   // What's picked, in words: the day, how far from today, its week and day of the year and its events; for a range, its
@@ -230,39 +263,35 @@ export function calendar(el, options = {}) {
   // The year's twelve months, or a decade's twelve years (one year before and after it, dimmed), each a button.
   const buildCells = () => {
     const decadeStart = cursor.year() - cursor.year() % 10;
-    cellsBox.replaceChildren();
     if (view === 'year') {
-      const count = (m) => Object.keys(byDay).filter((k) => dayjs(k).isSame(m, 'month'))
-        .reduce((n, k) => n + byDay[k].length, 0);
-      for (let i = 0; i < 12; i++) {
-        const m = cursor.month(i).startOf('month');
-        const n = count(m);
-        const cell = make('button', cx('calendar-cell', m.isSame(cursor, 'month') && 'is-end'), {
-          type: 'button', 'aria-current': m.isSame(today, 'month') ? 'date' : null,
-        }, m.format('MMM'));
-        cell.append(make('small', null, {}, n ? `${n} event${n > 1 ? 's' : ''}` : '—'));
-        cell.addEventListener('click', () => {
-          cursor = clamp(m.date(Math.min(cursor.date(), m.daysInMonth())));
-          view = 'month';
-          render();
+      const months = Array.from({ length: 12 }, (_, i) => cursor.month(i).startOf('month'));
+      drawDates(cellsBox, 3, months, (m) => {
+        const n = eventsIn(m, m.endOf('month')).length;
+        return dateCell(m.format('MMM'), n ? `${n} event${n > 1 ? 's' : ''}` : '—', {
+          end: m.isSame(cursor, 'month'),
+          current: m.isSame(today, 'month'),
+          onPick: () => {
+            cursor = clamp(m.date(Math.min(cursor.date(), m.daysInMonth())));
+            view = 'month';
+            render();
+          },
         });
-        cellsBox.append(cell);
-      }
+      });
     } else {
-      for (let i = 0; i < 12; i++) {
-        const y = decadeStart - 1 + i;
-        const d = cursor.year(y);
-        const cell = make('button', cx('calendar-cell', y === cursor.year() && 'is-end', (y < decadeStart || y > decadeStart + 9) && 'is-outside'), {
-          type: 'button', 'aria-current': y === today.year() ? 'date' : null,
-        }, String(y));
-        cell.append(make('small', null, {}, d.isLeapYear() ? 'Leap year' : `${d.endOf('year').dayOfYear()} days`));
-        cell.addEventListener('click', () => {
-          cursor = clamp(d);
-          view = 'year';
-          render();
+      const years = Array.from({ length: 12 }, (_, i) => cursor.year(decadeStart - 1 + i));
+      drawDates(cellsBox, 3, years, (d) => {
+        const y = d.year();
+        return dateCell(String(y), d.isLeapYear() ? 'Leap year' : `${d.endOf('year').dayOfYear()} days`, {
+          end: y === cursor.year(),
+          outside: y < decadeStart || y > decadeStart + 9,
+          current: y === today.year(),
+          onPick: () => {
+            cursor = clamp(d);
+            view = 'year';
+            render();
+          },
         });
-        cellsBox.append(cell);
-      }
+      });
     }
   };
 

@@ -38,7 +38,6 @@
 .calendar-dots { display: flex; gap: 2px; min-height: 5px; }
 .calendar-dot { display: block; width: 5px; aspect-ratio: 1; border-radius: 50%; }
 .calendar-dot-lg { width: .6rem; }
-.calendar-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
 .calendar-cell { padding: var(--space-sm); border-color: var(--border-color); }
 .calendar-cell small { opacity: .75; }
 }
