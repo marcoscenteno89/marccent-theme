@@ -10,13 +10,13 @@ export const iconHtml = (name, className = '') => `<i data-component="icon" clas
 export const buttonIconHtml = (name) => `<i class="fa-solid fa-${esc(name)} btn-icon" aria-hidden="true"></i>`;
 
 // The slider pager: previous, the position (the span the pager's script fills), next. Compact is the small bar (the
-// palette swatches' and the narrow one). style and className are for a caller's own override (the swatches' pager has no
-// top margin); the look is classes in styles/components/carousel.css.
-export const pagerHtml = ({ compact = false, className = '', style = '' } = {}) => {
+// palette swatches' and the narrow one). Flush has no top margin (the swatches' pager, under its squares). The look is
+// classes in styles/components/carousel.css.
+export const pagerHtml = ({ compact = false, flush = false } = {}) => {
   const count = compact ? '<span class="fw-bold text-nowrap"></span>' : '<span class="fs-sm fw-bold pad-x-sm"></span>';
   const button = (name, label, glyph) => `<button data-component="button" data-name="${name}" type="button" class="col-center slider-pager-button" aria-label="${label}">${iconHtml(glyph, compact ? 'slider-pager-icon' : '')}</button>`;
-  const classes = ['center gap-0 bg border shadow-sm hover-holographic justify-self-center position-relative slider-pager', compact && 'slider-pager-compact', className].filter(Boolean).join(' ');
-  return `<div data-component="slider-pager" class="${classes}"${style ? ` style="${esc(style)}"` : ''}>`
+  const classes = ['center gap-0 bg border shadow-sm hover-holographic justify-self-center position-relative slider-pager', compact && 'slider-pager-compact', flush && 'slider-pager-flush'].filter(Boolean).join(' ');
+  return `<div data-component="slider-pager" class="${classes}">`
     + button('prev', 'Previous slide', 'arrow-left') + count + button('next', 'Next slide', 'arrow-right') + '</div>';
 };
 

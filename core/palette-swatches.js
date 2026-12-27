@@ -18,7 +18,7 @@ const square = (p, inUse) => `<button type="button" data-component="button" data
 
 // The slider's pager (core/markup-html.js, the compact one; core/slider-pager.js connects it to the Swiper). It sits
 // under the squares, so it has no top margin.
-const pager = () => pagerHtml({ compact: true, style: 'margin-top:0' });
+const pager = () => pagerHtml({ compact: true, flush: true });
 
 let swatchesUid = 0;
 

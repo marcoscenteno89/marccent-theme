@@ -163,7 +163,7 @@ const swatch = (p, inUse) => `<button type="button" data-component="button" data
   + ` style="${paletteColors(p)}"></button>`;
 
 // The swatches' pager (core/markup-html.js, the compact one, with no top margin).
-const swatchPager = () => pagerHtml({ compact: true, style: 'margin-top:0' });
+const swatchPager = () => pagerHtml({ compact: true, flush: true });
 
 const swatchesControl = () => '<div class="swiper w-100 theme-swatch-pad"><div class="swiper-wrapper">'
   + PALETTES.map((p) => `<div class="swiper-slide theme-swatch-slide">${swatch(p, p.id === IN_USE_PALETTE.id)}</div>`).join('')
