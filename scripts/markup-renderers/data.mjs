@@ -9,6 +9,7 @@
 
 import { icon } from './icon.mjs';
 import { esc } from '../../lib/util/escape.js';
+import { tabStrip } from './tabs.mjs';
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
@@ -133,12 +134,7 @@ const TAB_ICONS = { html: 'code', css: 'paintbrush', js: 'bolt' };
 const codeTabs = (f) => {
   const languages = f.languages;
   const active = 0;
-  const tabs = languages.map((lang, i) => {
-    const on = i === active;
-    const name = lang.toUpperCase();
-    return `<button data-component="button" data-name="${name}" type="button" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" class="btn-plain center gap-sm pad-sm icon-only-sm ${on ? 'text-primary fw-bold' : 'opacity-75'}">`
-      + `${icon(TAB_ICONS[lang] ?? 'code')}<span class="btn-text">${name}</span></button>`;
-  }).join('');
+  const tabs = languages.map((lang) => ({ label: lang.toUpperCase(), icon: TAB_ICONS[lang] ?? 'code' }));
   // One panel per language, as TabBar writes them: the picked one shows, the others carry hidden.
   const codePanel = (current) => {
     const source = f.value[current] ?? '';
@@ -150,12 +146,9 @@ const codeTabs = (f) => {
   };
   const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
   // Both setups run on this box: tab-bar (the tabs) and code-tabs (marccent:change on each edit, core/code-tabs.js).
+  // The tab list and its bar are tabStrip's (tabs.mjs), the same as TabBar's.
   return '<div data-component="tab-bar code-tabs" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
-    + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
-    // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its offset is the picked tab's index
-    // (--code-tab-index), which the runtime sets on every pick (core/components.js); styles/components/code-tabs.css turns it into translate.
-    + `<div class="bg-gradient code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};--code-tab-index:${active}"></div>`
-    + `</div>${panels}</div>`;
+    + `${tabStrip(tabs, active)}</div>${panels}</div>`;
 };
 
 // Compare (components/widgets/compare.js): two images, one over the other, a range input to slide the line.
