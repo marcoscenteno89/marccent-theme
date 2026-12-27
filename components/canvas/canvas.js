@@ -1,12 +1,12 @@
 import {
   Ellipse, Rect, createColor, linearGradient, randomPosition, metaballPath, glowSprite, randomWanderPath, wander
-} from "../lib/util/canvas.js";
-import { reducedMotion } from "./motion";
+} from "./util.js";
+import { reducedMotion } from "../../core/motion";
 
 /*
- * Canvas animations on the Scene in lib/util/canvas.js, each a class (extends Animation): setup() builds its objects once,
+ * Canvas animations on the Scene in components/canvas/util.js, each a class (extends Animation): setup() builds its objects once,
  * theme(t) takes the theme's colors, draw() draws a frame, destroy() cleans up. Plain JavaScript: the canvas
- * backgrounds run them from markup (watchCanvases, core/canvas-background.js) and React wraps them as components
+ * backgrounds run them from markup (watchCanvases, components/canvas/canvas-background.js) and React wraps them as components
  * (animate() in components/visuals/canvas.js, removed by task 163). Animations with few objects use util Shapes (c.add(), c.run()); ones
  * with hundreds (Fire, ParticleFlowfield, OrbitAnim) keep them in a ParticlePool and draw straight to the 2D
  * context, since a Shape per item costs too much per frame.
@@ -79,7 +79,7 @@ class ParticlePool {
  * Animation: the base class of every background. A subclass builds its objects once in setup(), takes per-theme
  * values (colors, gradients) in theme(t), draws one frame in draw() and undoes what setup started (timers, Scene
  * objects) in destroy(). animate() (components/visuals/canvas.js, removed by task 163) runs it on a withThemeCanvas canvas, watchCanvases
- * (core/canvas-background.js) behind any element. this.c is the util Scene, this.p its p5
+ * (components/canvas/canvas-background.js) behind any element. this.c is the util Scene, this.p its p5
  * instance and this.el the div the canvas sits in. colors: CSS colors that replace the theme's in theme(t), so the
  * animation keeps them whatever the theme (white snow, red fire over a photo); this.fixed, or null for the theme's.
  */
@@ -815,4 +815,98 @@ class DaySky extends Animation {
   }
 }
 
-export { Animation, Blob, Fire, Wave, NetworkLoop, ParticleFlowfield, OrbitAnim, Snow, Fireflies, Leaves, Rain, Bubbles, DaySky };
+// Night sky: stars that twinkle, a shooting star now and then, a moon and clouds drifting across. The stars,
+// the moon and the clouds take the overlay color (white on dark, the primary on light), so they read in both modes.
+const NIGHT_STARS_PER_SIDE = 0.1;
+const NIGHT_CLOUDS = 3;
+const SHOOTING_STAR_LIFE = 60; // frames
+const SHOOTING_STAR_GAP = [ 240, 720 ]; // frames between shooting stars, at random
+
+class NightSky extends Animation {
+  setup() {
+    const p = this.p;
+    this.stars = new ParticlePool(Math.ceil(avgSide(p) * NIGHT_STARS_PER_SIDE) + 2, [ 'x', 'y', 'size', 'phase', 'rate' ]);
+    for (let i = 0; i < this.stars.max; i++) {
+      this.stars.add({ x: p.random(), y: p.random(0, 0.9), size: p.random(0.6, 1.4), phase: p.random(p.TWO_PI), rate: p.random(0.01, 0.04) });
+    }
+    this.shooting = new ParticlePool(3, [ 'x', 'y', 'vx', 'vy', 'age' ]);
+    this.nextShot = p.random(...SHOOTING_STAR_GAP);
+    this.clouds = Array.from({ length: NIGHT_CLOUDS }, () => ({
+      x: p.random(), y: p.random(0.08, 0.5), size: p.random(0.03, 0.06), speed: p.random(0.00004, 0.0001), // size, speed: of the average side (speed per frame)
+      puffs: Array.from({ length: 4 }, () => ({ dx: p.random(-1, 1), dy: p.random(-0.35, 0.35), r: p.random(0.5, 1) })),
+    }));
+    this.moon = { x: 0.84, y: 0.18, size: 0.045 }; // centre and radius, as a fraction of the canvas and the average side
+  }
+
+  theme(t) {
+    const { r, g, b } = overlayRgb(this, t);
+    this.rgb = `${r}, ${g}, ${b}`;
+  }
+
+  draw() {
+    const { c, p, stars, shooting, clouds, moon, rgb } = this;
+    const dt = c.dt;
+    const avg = avgSide(p);
+    const w = p.width, h = p.height;
+    p.clear();
+    const ctx = c.ctx;
+
+    // Stars: each twinkles on its own rhythm, one small dot a star.
+    for (let i = 0; i < stars.count; i++) {
+      stars.phase[i] += stars.rate[i] * dt;
+      const alpha = 0.35 + 0.65 * Math.max(0, Math.sin(stars.phase[i]));
+      ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(stars.x[i] * w, stars.y[i] * h, 0.0025 * avg * stars.size[i], 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Moon: a soft halo, then the disc.
+    const mx = moon.x * w, my = moon.y * h;
+    ctx.fillStyle = `rgba(${rgb}, 0.08)`;
+    ctx.beginPath();
+    ctx.arc(mx, my, moon.size * avg * 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = `rgba(${rgb}, 0.85)`;
+    ctx.beginPath();
+    ctx.arc(mx, my, moon.size * avg, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clouds: each a few overlapping puffs in one path, drifting left to right and wrapping.
+    ctx.fillStyle = `rgba(${rgb}, 0.1)`;
+    for (const cloud of clouds) {
+      cloud.x = (cloud.x + cloud.speed * dt * avg / w + 1.2) % 1.4 - 0.2;
+      ctx.beginPath();
+      for (const puff of cloud.puffs) {
+        const r = cloud.size * avg * puff.r;
+        ctx.moveTo(cloud.x * w + puff.dx * r + r, cloud.y * h + puff.dy * r);
+        ctx.arc(cloud.x * w + puff.dx * r, cloud.y * h + puff.dy * r, r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+
+    // Shooting stars: one every few seconds, a head with a fading tail.
+    this.nextShot -= dt;
+    if (this.nextShot <= 0) {
+      shooting.add({ x: p.random(0.3, 1), y: p.random(0, 0.35), vx: -p.random(0.012, 0.018), vy: p.random(0.006, 0.01), age: 0 });
+      this.nextShot = p.random(...SHOOTING_STAR_GAP);
+    }
+    ctx.lineWidth = Math.max(1, avg * 0.002);
+    for (let i = shooting.count - 1; i >= 0; i--) {
+      shooting.x[i] += shooting.vx[i] * dt * avg / w;
+      shooting.y[i] += shooting.vy[i] * dt * avg / h;
+      shooting.age[i] += dt;
+      if (shooting.age[i] >= SHOOTING_STAR_LIFE || shooting.x[i] < -0.1 || shooting.y[i] > 1.1) { shooting.remove(i); continue; }
+      const sx = shooting.vx[i] * w, sy = shooting.vy[i] * h;
+      const k = 0.12 * avg / Math.hypot(sx, sy); // the tail's length, behind the head
+      const px = shooting.x[i] * w, py = shooting.y[i] * h;
+      ctx.strokeStyle = `rgba(${rgb}, ${1 - shooting.age[i] / SHOOTING_STAR_LIFE})`;
+      ctx.beginPath();
+      ctx.moveTo(px - sx * k, py - sy * k);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+    }
+  }
+}
+
+export { Animation, Blob, Fire, Wave, NetworkLoop, ParticleFlowfield, OrbitAnim, Snow, Fireflies, Leaves, Rain, Bubbles, DaySky, NightSky };

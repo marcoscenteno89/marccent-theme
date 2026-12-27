@@ -17,7 +17,7 @@ else. No behavior, no key names, no feature.
 These are the places found by Hub's search (`grep -rniE "output.*admin|admin.*output" --exclude-dir=node_modules`).
 Check them, and search again for the rest (step 2).
 
-1. `markup/tunes.json`, line 18: the `"on"` text says "on an output with an admin". Change to "on a CMS Output".
+1. `markup/common-settings.json`, line 18: the `"on"` text says "on an output with an admin". Change to "on a CMS Output".
 2. `scripts/conformance.mjs`, line 13: "output with an admin says which of its tools". Change to "CMS Output says which of
    its tools".
 3. `scripts/conformance.mjs`, line 14: "an admin output has no tool for yet". Change to "a CMS Output has no tool for yet".

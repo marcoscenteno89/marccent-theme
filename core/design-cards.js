@@ -4,12 +4,11 @@
 import { SITE } from '../lib/singleton';
 import { DESIGNS, DEFAULT_DESIGN, designTitle } from '../lib/design';
 import { themeView } from './theme-view';
+import { esc } from '../lib/util/escape.js';
 
 // Every style, then the plain look (the React OPTIONS list).
 const OPTIONS = [ ...DESIGNS, { id: 'none', title: 'Plain', description: 'No design style: the theme on its own.' } ];
 
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 const icon = (name, className = '') => `<i data-component="icon" class="fa-solid fa-${esc(name)}${className ? ` ${className}` : ''}" aria-hidden="true"></i>`;
 const buttonIcon = (name) => `<i class="fa-solid fa-${esc(name)} btn-icon" aria-hidden="true"></i>`;
 

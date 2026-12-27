@@ -2,12 +2,10 @@
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
  * (components/widgets/carousel.js, removed by task 164, slider-pager.js, ui/board.js (removed by task 143), the React Trace (removed by #1213),
  * effects.js Parallax) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
- * function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React, no components.
+ * function takes a case's fields (markup/cases.json) and returns its HTML. Imports only lib/util/escape.js (esc): no React, no components.
  */
 
-// React's escaping for text and attribute values.
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+import { esc } from '../../lib/util/escape.js';
 
 // An Icon (the React Icon, removed by #1213), with an optional class (the compact pager's icon is sized by carousel.css).
 const icon = (name, { className } = {}) =>
@@ -44,7 +42,7 @@ export const renderers = {
     const cards = f.cards;
     const items = cards.map((title, i) =>
       `<div class="card-fan-item" style="--i:${i}"><article class="bg border round pad grid cols-1 grid-top gap-sm text-center justify-center"><strong>${esc(title)}</strong></article></div>`).join('');
-    return `<div data-component="card-fan" class="card-fan" role="group" aria-label="${esc(f.label ?? 'Cards')}" tabindex="0" style="--cards:${cards.length};--card-fan-spread:${f.spread ?? 14}deg">${items}</div>`;
+    return `<div data-component="card-fan" class="card-fan place-center" role="group" aria-label="${esc(f.label ?? 'Cards')}" tabindex="0" style="--cards:${cards.length};--card-fan-spread:${f.spread ?? 14}deg">${items}</div>`;
   },
   // Board (removed from components/ui/board.js by task 143): one square button per cell of a rows x cols grid, in a single .grid fixed.
   // The gap is a gap class (settings choices: gap-0, gap-xs, gap-sm, gap-md, gap-lg, gap-xl), the same as the React Board's.
