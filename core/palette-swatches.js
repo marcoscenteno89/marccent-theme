@@ -6,6 +6,7 @@ import { ThemeControl } from './theme-control';
 import { listen } from './listen';
 import { Slider } from './slider';
 import { pagerHtml } from './markup-html';
+import { toggleWithPanel } from './make';
 import { esc } from '../lib/util/escape.js';
 
 // The palette in use, by id: the saved one when it is still saved, else the first (Theme.getPalette's rule).
@@ -49,18 +50,15 @@ class PaletteSwatches extends ThemeControl {
   }
 
   // The narrow panel (under 400px, the slider variant): a palette button whose popover panel holds the squares, as
-  // core/expand.js builds its narrow button. The toggle-button and toggle-panel setups wire it.
+  // the toggle button and its panel come from toggleWithPanel (core/make.js), as core/expand.js builds its narrow button.
   narrowPanel(squares) {
-    const panelId = `palette-panel-${this.#uid}`;
-    const toggleId = `palette-toggle-${this.#uid}`;
     const { root } = this;
+    const { button, panel } = toggleWithPanel({ icon: 'palette', label: 'Theme colors', id: `palette-${this.#uid}` });
+    button.setAttribute('aria-expanded', 'false');
+    panel.innerHTML = `<div class="row-wrap gap-sm theme-swatch-pad">${squares.join('')}</div>`;
     root.className = 'grid items-center';
     root.style.gridTemplateColumns = '';
-    root.innerHTML = `<button type="button" id="${toggleId}" class="btn" data-component="toggle-button" data-icon="palette" data-active-icon="xmark"`
-      + ` popovertarget="${panelId}" aria-label="Theme colors" title="Theme colors" aria-expanded="false">`
-      + '<i data-component="icon" class="fa-solid fa-palette btn-icon" aria-hidden="true"></i></button>'
-      + `<div id="${panelId}" data-component="toggle-panel" popover="auto" role="group" aria-label="Theme colors" class="toggle-panel bg border round shadow pad-sm">`
-      + `<div class="row-wrap gap-sm theme-swatch-pad">${squares.join('')}</div></div>`;
+    root.replaceChildren(button, panel);
   }
 
   render() {

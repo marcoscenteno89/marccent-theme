@@ -20,3 +20,32 @@ export const make = (tag, className, attrs = {}, text) => {
   if (text != null) node.textContent = text;
   return node;
 };
+
+/**
+ * A toggle button (data-component="toggle-button") with its icon, and the popover panel it opens (data-component="toggle-panel").
+ * The button's id is `${id}-toggle` and the panel's is `${id}-panel`. The caller moves the content into the panel and puts both
+ * in the page. core/components.js wires them.
+ * @param {{ icon: string, label: string, id: string }} options
+ * @returns {{ button: HTMLButtonElement, panel: HTMLDivElement }}
+ */
+export const toggleWithPanel = ({ icon, label, id }) => {
+  const button = make('button', 'btn', {
+    type: 'button',
+    id: `${id}-toggle`,
+    'data-component': 'toggle-button',
+    'data-icon': icon,
+    'data-active-icon': 'xmark',
+    title: label,
+    'aria-label': label,
+    popovertarget: `${id}-panel`,
+  });
+  button.append(make('i', `fa-solid fa-${icon} btn-icon`, { 'data-component': 'icon', 'aria-hidden': 'true' }));
+  const panel = make('div', 'toggle-panel bg border round shadow pad-sm', {
+    id: `${id}-panel`,
+    'data-component': 'toggle-panel',
+    popover: 'auto',
+    role: 'group',
+    'aria-label': label,
+  });
+  return { button, panel };
+};
