@@ -37,7 +37,8 @@ const make = (tag, className, attrs = {}, text) => {
 
 /*
  * The events, from the element's data-events attribute: a JSON list of { date, title, color? } (date: anything dayjs
- * reads; color: a bg-* class, bg-secondary by default). A list that isn't JSON is ignored, with a console warning.
+ * reads; color: a bg-* class, bg-secondary by default). A list that isn't JSON is ignored: no events show, and a
+ * marccent:error event (detail: { kind, element, error }) tells a developer why.
  */
 const readEvents = (el) => {
   if (!el.dataset.events) return [];
@@ -46,8 +47,8 @@ const readEvents = (el) => {
     return (Array.isArray(list) ? list : [])
       .map((ev) => ({ ...ev, at: dayjs(ev.date) }))
       .filter((ev) => ev.at.isValid());
-  } catch {
-    console.warn('calendar: data-events is not valid JSON, so no events are shown.');
+  } catch (error) {
+    el.dispatchEvent(new CustomEvent('marccent:error', { detail: { kind: 'calendar', element: el, error }, bubbles: true }));
     return [];
   }
 };

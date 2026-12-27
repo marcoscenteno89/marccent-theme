@@ -10,7 +10,7 @@
  * Angles are always radians, regardless of p.angleMode().
  */
 
-import { rgbToHex } from './class.js';
+import { rgbToHex } from '../../lib/util/class.js';
 
 // p5.Color.levels holds RGBA as 0-255; CSS rgba() wants alpha as 0-1.
 const toRgba = c => `rgba(${c.levels[0]}, ${c.levels[1]}, ${c.levels[2]}, ${c.levels[3] / 255})`;

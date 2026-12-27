@@ -1,21 +1,36 @@
 @import "../layers.css";
 /* THEME EDITOR (components/theme/editor.js, mini-editor.js and the cards they lay out: palette-cards.js,
    palette-swatches.js, designs.js): the static parts of the full and the mini editor. Dynamic values stay inline: the
-   palette's colors (the gradients, the hex of each dot), the per-scope custom properties (--cols, --min, --gap), the
-   design option's colors, and the styles' own colors. */
+   palette's two colors (--palette-primary, --palette-secondary, and --palette-color for a dot: the gradients read them
+   here), the per-scope custom properties (--cols, --min, --gap), and the glass toggle's box-shadow (a design style's
+   .btn rule is unlayered and would win over a layered class, so the shadow stays inline). */
 @layer components {
 .theme-editor { grid-auto-rows: minmax(5rem, auto); }
 
 .mini-theme-editor { grid-template-columns: auto auto auto minmax(min-content, max-content) auto; }
 
 .theme-palette-card { grid-template-rows: 1fr auto; }
-.theme-palette-gradient { aspect-ratio: 2 / 1; }
-.theme-palette-dot { width: 1em; aspect-ratio: 1; }
+.theme-palette-gradient { aspect-ratio: 2 / 1; background-image: linear-gradient(to bottom, var(--palette-primary), var(--palette-secondary)); }
+.theme-palette-dot { width: 1em; aspect-ratio: 1; background-color: var(--palette-color); }
 
-.theme-swatch { width: var(--icon-size); aspect-ratio: 1; padding: 0; }
+.theme-swatch { width: var(--icon-size); aspect-ratio: 1; padding: 0; background-image: linear-gradient(to bottom, var(--palette-primary), var(--palette-secondary)); }
+.theme-swatch-in-use { outline: 2px solid var(--body-color); outline-offset: 2px; }
 .theme-swatch-pad { padding: 4px; }
-.theme-swatch-slide { width: auto; }
-.theme-swatch-pager { margin-top: 0; }
+.theme-swatch-pager { margin-top: 0; font-size: var(--text-sm); }
+.theme-pager-icon { width: 1.75em; }
+
+/* The slider pagers (the swatches' and the carousels'), and their previous and next buttons. */
+.theme-slider-pager { border-radius: 99px; z-index: 2; }
+.theme-carousel-pager { margin-top: -2rem; }
+.theme-slider-pager-button { border: 0; background: none; color: inherit; cursor: pointer; }
+.theme-swatch-pager-button { padding: .3em .5em; }
+.theme-carousel-track { padding-block: var(--space) 2.25rem; }
+
+/* The glass toggle's blur (its box-shadow is inline, see above). */
+.theme-glass {
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
+}
 
 .theme-design-card { grid-template-rows: auto 1fr auto; color: var(--body-color); }
 .theme-design-select option { color: var(--body-color); background: var(--body-bg); }

@@ -627,6 +627,53 @@
   .hover-flip-x { transition: none; }
 }
 
+/* LIFT: a raised button lifts onto a ledge of its own color (--hover-to) under it; pressed, it goes back down onto a
+   thin ledge. Each state repeats its class, so it beats a color class's hover. */
+.hover-lift { transition: transform var(--hover-duration) ease, box-shadow var(--hover-duration) ease; }
+.hover-lift.hover-lift:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: translateY(-.1875rem);
+  box-shadow: 0 .25rem 0 var(--hover-to);
+}
+.hover-lift.hover-lift:active {
+  transform: translateY(0);
+  box-shadow: 0 .0625rem 0 var(--hover-to);
+}
+
+/* NUDGE: the icon inside steps forward (to the right) while the element is hovered. Uses the icon of a .btn
+   (.btn-icon) or an icon, svg or img inside any element. */
+.hover-nudge :is(.btn-icon, i, svg, img) { transition: transform var(--hover-duration) ease; }
+.hover-nudge.hover-nudge:is(:hover, :focus-visible, [aria-pressed="true"]) :is(.btn-icon, i, svg, img) { transform: translateX(.1875rem); }
+
+/* BAR: a bar in the theme gradient (--hover-from to --hover-to) pours across the top edge, 4px high. Uses ::before, so
+   it doesn't combine with .outline-gradient or hover-underline; the element clips it to its own rounded corners. */
+.hover-bar { isolation: isolate; overflow: hidden; }
+:where(.hover-bar) { position: relative; }
+.hover-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: .25rem;
+  background: linear-gradient(90deg, var(--hover-from), var(--hover-to));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  transition: transform calc(var(--hover-duration) * 2) ease;
+}
+.hover-bar.hover-bar:is(:hover, :focus-visible, [aria-pressed="true"])::before { transform: scaleX(1); }
+
+/* ZOOM: the photo inside (an img in any element that holds it) grows a little while the element is hovered; the
+   element that holds the photo clips it, so the photo grows inside its own frame. */
+.hover-zoom :has(> img) { overflow: hidden; }
+.hover-zoom img { transition: scale calc(var(--hover-duration) * 2) ease; }
+.hover-zoom.hover-zoom:is(:hover, :focus-visible, [aria-pressed="true"]) img { scale: 1.05; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift, .hover-nudge :is(.btn-icon, i, svg, img), .hover-bar::before, .hover-zoom img { transition: none; }
+  .hover-lift.hover-lift:is(:hover, :focus-visible, [aria-pressed="true"]) { transform: none; }
+  .hover-nudge.hover-nudge:is(:hover, :focus-visible, [aria-pressed="true"]) :is(.btn-icon, i, svg, img) { transform: none; }
+  .hover-zoom.hover-zoom:is(:hover, :focus-visible, [aria-pressed="true"]) img { scale: 1; }
+}
+
 /* REDUCED MOTION, EVERY TRANSITION: the blocks above miss some transitions, or a more specific rule would win over them.
    Each selector below repeats the one that sets its transition, so it wins that rule's specificity and comes later.
    The effect's end state is kept; only the movement is removed. */

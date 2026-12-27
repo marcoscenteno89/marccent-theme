@@ -12,11 +12,9 @@
 import { readFileSync } from 'node:fs';
 import { cx } from '../../lib/cx.js';
 import { typesetParts } from '../../core/typeset.js';
+import { esc } from '../../lib/util/escape.js';
 
 const DIVIDERS = JSON.parse(readFileSync(new URL('../../markup/dividers.json', import.meta.url), 'utf8'));
-
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 // Attributes in the order given. undefined, null and false are left out, as React leaves them out.
 const attrs = (pairs) => pairs
