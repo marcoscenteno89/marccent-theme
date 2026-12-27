@@ -3,6 +3,7 @@
 // the default, or an element's id). The markup and classes are the React components'.
 import { SITE } from '../lib/singleton';
 import { themeView } from './theme-view';
+import { esc } from '../lib/util/escape.js';
 
 // The mode toggle's label: the mode it switches to (dark while light is on, and the reverse). Exported for the test.
 export const modeLabel = (isDark) => (isDark ? 'Light' : 'Dark');
@@ -15,9 +16,6 @@ const GLASS = 'background:radial-gradient(120% 90% at 25% 0%, rgb(255 255 255 / 
   + 'box-shadow:inset 0 1px 0 rgb(255 255 255 / .7), inset 0 -1px 1px rgb(0 0 0 / .15), 0 6px 18px rgb(0 0 0 / .25);'
   + 'color:var(--body-color);'
   + '--hover-from:color-mix(in srgb, var(--light) 30%, transparent);--hover-to:color-mix(in srgb, var(--primary) 30%, transparent)';
-
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 // A button's classes: its base, then the element's own class (data-class: "hover-expand" in the editors), as the React className prop.
 const buttonClass = (extra, base = 'btn') => (extra ? `${base} ${esc(extra)}` : base);

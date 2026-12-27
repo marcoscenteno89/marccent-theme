@@ -66,7 +66,7 @@ The Marccent gate is in TESTING.md: `axe-core` must report no `serious` or `crit
 
 **2.2.4 Keyboard reaches everything.** Every interaction works with the keyboard: Tab, Enter, Space, Esc. Opening a menu, modal, drawer or popover must move focus into it; closing must return focus to the control that opened it (`data-opens`, `data-close` in the theme). Why: WCAG 2.1.1 (Keyboard). Check: the keyboard pass in TESTING.md, for each component on the page.
 
-**2.2.5 Motion can be turned off.** Animations and canvas backgrounds respect `prefers-reduced-motion`. The theme already does this in its animation, canvas and parallax code (its `styles/base/animations.css`, `core/canvas-background.js`, `core/parallax.js`, `core/motion.js`). A site must not add motion of its own that ignores it. Why: WCAG 2.3.3 (Animation from Interactions, Level AAA; the theme meets it as a default). Check: set the OS reduce-motion setting and reload.
+**2.2.5 Motion can be turned off.** Animations and canvas backgrounds respect `prefers-reduced-motion`. The theme already does this in its animation, canvas and parallax code (its `styles/base/animations.css`, `components/canvas/canvas-background.js`, `core/parallax.js`, `core/motion.js`). A site must not add motion of its own that ignores it. Why: WCAG 2.3.3 (Animation from Interactions, Level AAA; the theme meets it as a default). Check: set the OS reduce-motion setting and reload.
 
 **2.2.6 Colour is not the only signal, and contrast is enough.** Text contrast at least 4.5:1 (3:1 for large text), UI parts 3:1. Why: WCAG 1.4.3 and 1.4.11. Check: axe checks contrast; the site's palette passes `bin/contrast` where the WordPress side has it, and the theme's tokens are tested in both schemes (TESTING.md).
 
@@ -194,6 +194,8 @@ Chrome checks (WORKING.md) cover the cases page on a local server; they do not r
 **3.6 `dist/` in git.** The README's release steps still say to commit `dist/` (README, "Releases"). A 2026-12-06 decision says to stop committing `dist/` (task 031, blocked until rc.27 is tagged). Those two cannot both hold: a site pinned to a tag needs `dist/` at that tag (self-hosting in 2.5.2 copies it from there). Section 4, C1 and C2, asks Marcos which one holds.
 
 **3.7 The site's markup is checked by the cases.** Each component's HTML is in `markup/reference.json`; the HTML site's markup is the same HTML (PATTERN-LIBRARY.md: "html / static: the HTML source is the output"). The conformance check covers components; it does not check a page's own structure. The checks in 2.1 and 2.10 do.
+
+**3.7a Orbit `start` does not apply with `sync`.** An Orbit with `sync` (the clock's rings) picks the item from the time of day, `floor(local time / interval) mod count`, at each tick. Its `start` setting is ignored: the engine picks the clock's item on load, in place of the item `start` marked. Check: the e2e test "orbit sync" in marccent-theme's `tests/e2e/orbit.spec.mjs`.
 
 **3.8 marccent-html (the plain HTML site).** Inactive (PRODUCT-LINE.md 3.5; SITES.md). Its pin is "to confirm" (projects.json). Its checkout (`marccent-html`) is not in this container, and it has no origin remote here, so this document could not read its code or its own docs. Its rules must be checked against its checkout before work on it starts (section 4, C8).
 

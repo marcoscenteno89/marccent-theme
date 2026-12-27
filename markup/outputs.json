@@ -33,7 +33,6 @@
   },
   "outputs": {
     "wp": {
-      "host": "WordPress",
       "admin": true,
       "adapters": {
         "marccent-blocks": {
@@ -43,7 +42,6 @@
       }
     },
     "html": {
-      "host": "plain HTML and Next (React)",
       "admin": false,
       "adapters": {
         "marccent-html": { "path": "../marccent-html", "uses": "the theme's React components, so its markup is the reference's" },
@@ -51,7 +49,6 @@
       }
     },
     "django": {
-      "host": "Django (django CMS)",
       "admin": true,
       "inactive": "no work on it unless Marcos asks; its gaps aren't counted",
       "adapters": {

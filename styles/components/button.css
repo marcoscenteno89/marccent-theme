@@ -16,6 +16,7 @@
   gap: var(--space-sm);
   min-width: 0;
   max-width: 100%;
+  min-height: 44px; /* touch target (rule 16): at least 44 by 44 CSS px, padding counted */
   padding: var(--control-pad);
   border-width: var(--border-width);
   border-style: solid;
@@ -91,6 +92,9 @@
 
 /* Button without an icon (components/ui/button.js): a plain text link, whether it renders <a> or <button>. */
 .btn-link {
+  display: inline-flex;   /* so min-height applies; a text link's box is its line otherwise */
+  align-items: center;
+  min-height: 44px;       /* touch target (rule 16); the link's text stays centered in it */
   padding: 0;
   border: 0;
   background: none;

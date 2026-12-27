@@ -470,6 +470,46 @@ if (!option('--adapter') && !option('--render')) {
   if (failed === before) console.log('ok   hovers: every component hover is in styles/hovers.css');
 }
 
+// motion-needle-sweep is the gauge's needle (its own section in animations.css, decided by Marcos 2026-12-13, task 135): it stays there.
+const MOTION_EXCEPTIONS = [ 'motion-needle-sweep' ];
+// Generic motion (PRODUCT-LINE.md section 4, rule 12; task 106): every motion-* class in styles/ is defined in the GENERIC
+// MOTION section of styles/base/animations.css, and that section names no component (no data-component, no component class).
+if (!option('--adapter') && !option('--render')) {
+  const ANIMATIONS = 'styles/base/animations.css';
+  const css = readFileSync(join(ROOT, ANIMATIONS), 'utf8');
+  const start = css.indexOf('/* GENERIC MOTION:');
+  const end = css.indexOf('@media', start);
+  const section = start < 0 || end < 0 ? null : css.slice(start, end);
+  const before = failed;
+  if (!section) {
+    console.log(`FAIL motion: ${ ANIMATIONS } has no GENERIC MOTION section`);
+    failed++;
+  } else {
+    const body = section.replace(/\/\*[\s\S]*?\*\//g, '');
+    const defined = new Set([ ...body.matchAll(/\.(motion-[\w-]+)/g) ].map(([ , c ]) => c));
+    const used = new Set();
+    const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.css') ? [ join(d, e.name) ] : []));
+    for (const file of walk(join(ROOT, 'styles'))) {
+      for (const [ , c ] of readFileSync(file, 'utf8').matchAll(/\.(motion-[\w-]+)/g)) used.add(c);
+    }
+    for (const c of used) {
+      if (defined.has(c) || MOTION_EXCEPTIONS.includes(c)) continue;
+      console.log(`FAIL motion: .${ c } is used in styles/ but not defined in the GENERIC MOTION section of ${ ANIMATIONS }`);
+      failed++;
+    }
+    const names = [ ...body.matchAll(/([^{}]+)\{/g) ].map(([ , s ]) => s.trim()).filter((s) => s && !s.startsWith('@'));
+    const components = readdirSync(join(ROOT, 'styles/components')).filter((f) => f.endsWith('.css')).map((f) => f.slice(0, -4));
+    for (const selector of names) {
+      const isComponent = /\[data-component[=\]]/.test(selector)
+        || [ ...selector.matchAll(/\.([a-z][\w-]*)/g) ].some(([ , c ]) => components.some((n) => c === n || c.startsWith(`${ n }-`)));
+      if (!isComponent) continue;
+      console.log(`FAIL motion: the GENERIC MOTION section names a component: ${ selector }`);
+      failed++;
+    }
+  }
+  if (failed === before) console.log('ok   motion: every motion-* class is in the GENERIC MOTION section and names no component');
+}
+
 // Text formats (#26): each names an element and classes the theme has, so an editor's format gets the theme's look.
 if (!option('--adapter') && !option('--render')) {
   const formats = JSON.parse(readFileSync(join(ROOT, 'markup/formats.json'), 'utf8'));

@@ -1,6 +1,6 @@
-import { Scene } from '../lib/util/canvas.js';
-import { watchMotion } from './motion';
-import { oncePerFrame } from './once-per-frame';
+import { Scene } from './util.js';
+import { watchMotion } from '../../core/motion';
+import { oncePerFrame } from '../../core/once-per-frame';
 
 /*
  * Canvas backgrounds from markup, no component needed: data-component "animation" (a word of it: "button animation"
@@ -8,8 +8,8 @@ import { oncePerFrame } from './once-per-frame';
  *   <section data-component="animation" data-name="blob">…</section>
  *   <div data-component="animation" data-name="fire" data-frame-rate="20">…</div>
  *   <div data-component="animation" data-name="snow" data-colors="#fff">…</div>   (colors that replace the theme's, comma-separated)
- * Names: blob, fire, wave, network-loop, particle-flowfield, orbit, snow, fireflies, leaves, rain, bubbles, day-sky (the
- * core/canvas.js Animation classes). The canvas sits behind the element's content and fills it; the element becomes a
+ * Names: blob, fire, wave, network-loop, particle-flowfield, orbit, snow, fireflies, leaves, rain, bubbles, day-sky, night-sky (the
+ * canvas.js Animation classes). The canvas sits behind the element's content and fills it; the element becomes a
  * positioning box (position: relative, unless it already is one) and its own stacking context (isolation), so the
  * canvas stays inside it. Decorative: capped fps, pixel density 1, paused off screen and for reduced motion, and
  * redrawn in the new colors when the theme changes. p5 and the animations load only once a page has one.
@@ -18,14 +18,14 @@ import { oncePerFrame } from './once-per-frame';
 const NAMES = {
   blob: 'Blob', fire: 'Fire', wave: 'Wave', 'network-loop': 'NetworkLoop',
   'particle-flowfield': 'ParticleFlowfield', orbit: 'OrbitAnim', snow: 'Snow',
-  fireflies: 'Fireflies', leaves: 'Leaves', rain: 'Rain', bubbles: 'Bubbles', 'day-sky': 'DaySky',
+  fireflies: 'Fireflies', leaves: 'Leaves', rain: 'Rain', bubbles: 'Bubbles', 'day-sky': 'DaySky', 'night-sky': 'NightSky',
 };
 
 // Decorative animations (backgrounds, previews) run at this rate and one pixel per CSS pixel: soft shapes look
 // the same, and a 3x phone screen draws 9x fewer pixels.
 const DECORATIVE_FPS = 30;
 
-// Like canvasObserver (lib/util/canvas.js), but a decorative animation stays still while the visitor asks for
+// Like canvasObserver (components/canvas/util.js), but a decorative animation stays still while the visitor asks for
 // reduced motion (OS setting): it keeps the frame already drawn and only animates when on screen and allowed.
 // Returns a function that stops watching.
 const decorativeObserver = (p, node) => {
