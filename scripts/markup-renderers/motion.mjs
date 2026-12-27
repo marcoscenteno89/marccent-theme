@@ -1,7 +1,7 @@
 /*
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
  * (components/widgets/carousel.js, removed by task 164, slider-pager.js, ui/board.js (removed by task 143), the React Trace (removed by #1213),
- * effects.js Parallax) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
+ * the React Parallax (gone: the .parallax class in styles/base/animations.css does it)) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
  * function takes a case's fields (markup/cases.json) and returns its HTML. Imports only lib/util/escape.js (esc): no React, no components.
  */
 
