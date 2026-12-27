@@ -1,4 +1,5 @@
-const FLIP = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+import { bestSide, clamp } from '../lib/helpers';
+
 const EDGE = 8; // never closer than this to the window's edge
 
 /**
@@ -17,14 +18,12 @@ const place = (el, anchor, side = 'top', gap = 8) => {
   const vh = document.documentElement.clientHeight;
   const room = { top: a.top, bottom: vh - a.bottom, left: a.left, right: vw - a.right };
   const need = (side === 'top' || side === 'bottom' ? h : w) + gap + EDGE;
-  if (room[side] < need && room[FLIP[side]] > room[side]) {
-    side = FLIP[side];
-  }
+  side = bestSide(room, need, side);
   const across = side === 'top' || side === 'bottom';
   let x = across ? a.left + a.width / 2 - w / 2 : side === 'left' ? a.left - gap - w : a.right + gap;
   let y = across ? (side === 'top' ? a.top - gap - h : a.bottom + gap) : a.top + a.height / 2 - h / 2;
-  x = Math.max(EDGE, Math.min(x, vw - w - EDGE));
-  y = Math.max(EDGE, Math.min(y, vh - h - EDGE));
+  x = clamp(x, EDGE, vw - w - EDGE);
+  y = clamp(y, EDGE, vh - h - EDGE);
   el.style.left = `${x}px`;
   el.style.top = `${y}px`;
   el.dataset.side = side;

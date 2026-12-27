@@ -11,6 +11,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import dayOfYear from 'dayjs/plugin/dayOfYear';
 import isLeapYear from 'dayjs/plugin/isLeapYear';
 import { cx } from '../lib/cx';
+import { parseList } from '../lib/helpers';
 
 [ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax, relativeTime, dayOfYear, isLeapYear ]
   .forEach((plugin) => dayjs.extend(plugin));
@@ -42,15 +43,11 @@ const make = (tag, className, attrs = {}, text) => {
  */
 const readEvents = (el) => {
   if (!el.dataset.events) return [];
-  try {
-    const list = JSON.parse(el.dataset.events);
-    return (Array.isArray(list) ? list : [])
-      .map((ev) => ({ ...ev, at: dayjs(ev.date) }))
-      .filter((ev) => ev.at.isValid());
-  } catch (error) {
+  return parseList(el.dataset.events, (error) => {
     el.dispatchEvent(new CustomEvent('marccent:error', { detail: { kind: 'calendar', element: el, error }, bubbles: true }));
-    return [];
-  }
+  })
+    .map((ev) => ({ ...ev, at: dayjs(ev.date) }))
+    .filter((ev) => ev.at.isValid());
 };
 
 // The events in a list (the day's, or a range's), as a list with the dot, the title and the time.

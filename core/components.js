@@ -1,4 +1,5 @@
 import { define, defineLazy } from './enhance';
+import { parseList } from '../lib/helpers';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
@@ -385,15 +386,6 @@ defineLazy('tag-input', () => import('./tag-input').then(({ tagInput }) => tagIn
  * clustered unless data-cluster="false", the map fitting them unless data-fit="false"; data-title and data-embed for the
  * fallback. What's in the box until then (a no-script link) stays when nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
  */
-// data-rows: the places, or none when it isn't a JSON list (core/maps.js skips a row without a latitude and longitude).
-const rows = (json) => {
-  try {
-    const list = JSON.parse(json ?? '[]');
-    return Array.isArray(list) ? list : [];
-  } catch {
-    return [];
-  }
-};
 defineLazy('map', () => import('./maps').then(({ drawMap, restyleMap }) => (box) => {
     const d = box.dataset;
     let map = null;
@@ -403,7 +395,7 @@ defineLazy('map', () => import('./maps').then(({ drawMap, restyleMap }) => (box)
       stopWatching = null;
       map = await drawMap(box, {
         key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
-        rows: rows(d.rows),
+        rows: parseList(d.rows), // none when it isn't a JSON list (core/maps.js skips a row without a latitude and longitude)
         cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
       });
     }, '400px');
