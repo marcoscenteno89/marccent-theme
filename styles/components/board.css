@@ -4,6 +4,7 @@
 @layer components {
 /* Cells never narrower than 2.75rem (44px, the touch target size, rule 16); a board too wide for its box scrolls
    sideways instead of shrinking them. The gap is set on the grid (gap-sm and the like), so it still applies. */
-.board { grid-template-columns: repeat(var(--cols), minmax(2.75rem, 1fr)); overflow-x: auto; }
-.board > * { min-width: 2.75rem; min-height: 2.75rem; }
+/* scroll-padding: a cell scrolled into view (a focused day) keeps the board's padding clear, so its focus ring is not cut. */
+.board { grid-template-columns: repeat(var(--cols), minmax(2.75rem, 1fr)); overflow-x: auto; scroll-padding: var(--space-sm); }
+.board > *, .board > [role="row"] > * { min-width: 2.75rem; min-height: 2.75rem; }
 }

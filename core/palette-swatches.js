@@ -5,9 +5,7 @@
 import { SITE } from '../lib/singleton';
 import { themeView } from './theme-view';
 import { connectPager } from './slider-pager';
-
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+import { esc } from '../lib/util/escape.js';
 
 // The palette in use, by id: the saved one when it is still saved, else the first (Theme.getPalette's rule).
 export const inUseId = (palettes, savedId) => (palettes.find((p) => p.id === savedId) ?? palettes[0])?.id;

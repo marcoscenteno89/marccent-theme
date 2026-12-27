@@ -1,0 +1,13 @@
+@import "../layers.css";
+/* SECTION (Section in the markup, or <section class="wrap wrap-fluid section">): a band that fills its parent. Its least
+   height is --section-min-height, set inline on the band that has one (with section-least); the .section rule resets the
+   value it inherits, so a Section inside one with a least height has none of its own. */
+@layer components {
+.section { --section-min-height: initial; min-height: var(--section-min-height, auto); }
+.section-least { display: grid; grid-template-columns: minmax(0, 1fr); }
+.section-centered { align-content: center; }
+/* The shade over a photo: --section-shade is set inline by the markup, one tint per Section. */
+.section-shade { background: var(--section-shade); }
+}
+/* White text over a photo. Unlayered and doubled: a layered rule loses to .bg-gradient's own color. */
+.section-on-image.section-on-image { color: #fff; }

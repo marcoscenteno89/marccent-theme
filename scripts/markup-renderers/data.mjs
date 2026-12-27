@@ -8,10 +8,8 @@
  */
 
 import { icon } from './icon.mjs';
-
-// React's escaping for text and attribute values.
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+import { esc } from '../../lib/util/escape.js';
+import { tabStrip } from './tabs.mjs';
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
@@ -80,7 +78,7 @@ const gauge = (f) => {
   const style = [
     [ '--gauge-value', Number(fraction.toFixed(4)) ], [ '--gauge-min', min ], [ '--gauge-sweep', sweep ], [ '--gauge-start', start ],
   ].map(([name, value]) => `${name}:${value}`).join(';');
-  const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}" role="meter" aria-valuenow="${f.value}" aria-valuemin="${min}" aria-valuemax="${max}"${attr('aria-label', f.label || undefined)} style="${style}"`;
+  const attrs = `data-component="gauge" data-face="${face}" class="gauge gauge-${face}${face === 'ring' ? ' place-center' : ''}" role="meter" aria-valuenow="${f.value}" aria-valuemin="${min}" aria-valuemax="${max}"${attr('aria-label', f.label || undefined)} style="${style}"`;
   const label = f.label ? `<small class="opacity-75">${esc(f.label)}</small>` : '';
   if (face === 'speedometer') {
     const needle = animate ? 'gauge-needle motion-needle-sweep' : 'gauge-needle';
@@ -88,7 +86,7 @@ const gauge = (f) => {
       + `<div class="gauge-readout"><span><strong class="display-sm">${number(f.value)}</strong></span>${label}</div></div>`;
   }
   const unit = f.unit ? `<span class="gauge-unit">${esc(f.unit)}</span>` : '';
-  return `<div ${attrs}><div class="gauge-dial" aria-hidden="true"></div>`
+  return `<div ${attrs}><div class="gauge-dial shape-ring" aria-hidden="true"></div>`
     + `<div class="gauge-readout"><span><strong class="fs-lg">${number(f.value)}</strong>${unit}</span>${label}</div></div>`;
 };
 
@@ -136,12 +134,7 @@ const TAB_ICONS = { html: 'code', css: 'paintbrush', js: 'bolt' };
 const codeTabs = (f) => {
   const languages = f.languages;
   const active = 0;
-  const tabs = languages.map((lang, i) => {
-    const on = i === active;
-    const name = lang.toUpperCase();
-    return `<button data-component="button" data-name="${name}" type="button" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" class="btn-plain center gap-sm pad-sm icon-only-sm ${on ? 'text-primary fw-bold' : 'opacity-75'}">`
-      + `${icon(TAB_ICONS[lang] ?? 'code')}<span class="btn-text">${name}</span></button>`;
-  }).join('');
+  const tabs = languages.map((lang) => ({ label: lang.toUpperCase(), icon: TAB_ICONS[lang] ?? 'code' }));
   // One panel per language, as TabBar writes them: the picked one shows, the others carry hidden.
   const codePanel = (current) => {
     const source = f.value[current] ?? '';
@@ -152,12 +145,10 @@ const codeTabs = (f) => {
       + `${icon('wand-magic-sparkles', { className: 'btn-icon' })}<span class="btn-text">Format</span></button></div></div>`;
   };
   const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
-  return '<div data-component="tab-bar" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
-    + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
-    // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its offset is the picked tab's index
-    // (--code-tab-index), which the runtime sets on every pick (core/components.js); styles/components/code-tabs.css turns it into translate.
-    + `<div class="bg-gradient code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};--code-tab-index:${active}"></div>`
-    + `</div>${panels}</div>`;
+  // Both setups run on this box: tab-bar (the tabs) and code-tabs (marccent:change on each edit, core/code-tabs.js).
+  // The tab list and its bar are tabStrip's (tabs.mjs), the same as TabBar's.
+  return '<div data-component="tab-bar code-tabs" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
+    + `${tabStrip(tabs, active)}</div>${panels}</div>`;
 };
 
 // Compare (components/widgets/compare.js): two images, one over the other, a range input to slide the line.
@@ -168,7 +159,7 @@ const compare = (f) => {
     + `<div class="compare-before stack"><img src="${esc(f.before)}" alt="${esc(f.beforeAlt)}"/></div>`
     + '<div class="grid fixed cols-2 pad-sm self-start pe-none z-1" aria-hidden="true">'
     + `<span class="chip inline-row pill fs-sm bg-scrim justify-self-start">${esc(f.beforeLabel)}</span><span class="chip inline-row pill fs-sm bg-scrim justify-self-end col-last">${esc(f.afterLabel)}</span></div>`
-    + `<div class="compare-handle" aria-hidden="true"><span class="compare-knob col-center circle shadow">${icon('arrows-left-right')}</span></div>`
+    + `<div class="compare-handle center" aria-hidden="true"><span class="compare-knob col-center circle shadow">${icon('arrows-left-right')}</span></div>`
     + `<input type="range" class="compare-range" min="0" max="100" aria-label="${esc(f.label)}" value="${start}"/></div>`;
 };
 
@@ -322,7 +313,7 @@ const consent = (f) => {
   const policy = f.policy ? ` <a href="${esc(f.policy)}">Privacy policy</a>` : '';
   return `<div data-component="consent" role="dialog" aria-label="Cookies" hidden="" class="consent bg border round shadow pad grid cols-1 gap-sm">`
     + `<p>${esc(f.text)}${policy}</p>`
-    + `<div class="row-wrap cols-end gap-sm"><button type="button" class="btn" data-consent="no">${esc(f.reject)}</button>`
+    + `<div class="row-wrap grid-right gap-sm"><button type="button" class="btn" data-consent="no">${esc(f.reject)}</button>`
     + `<button type="button" class="btn primary" data-consent="yes">${esc(f.accept)}</button></div></div>`;
 };
 

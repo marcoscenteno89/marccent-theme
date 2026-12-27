@@ -61,3 +61,46 @@ for (const item of CASES) {
     await article.screenshot({ path: join(SHOTS, `editor-controls-${item.name}-${width}.png`) });
   });
 }
+
+// The forms renderers' cases (scripts/markup-renderers/forms.mjs): the server markup, JavaScript off, has no static inline
+// style. Its inline declarations are custom properties only (the palette's colors, --cols), so the look lives in the classes
+// (styles/components/theme-editor.css and carousel.css). The glass toggle keeps its own inline look (see theme-editor.css).
+const STYLED_KEYS = [ 'miniEditor', 'themeEditor', 'designs', 'designCards', 'designSelect', 'paletteCards', 'paletteSwatches', 'toggles' ];
+
+for (const key of STYLED_KEYS) {
+  test(`${key} cases: inline styles are custom properties only (no static declaration)`, async ({ page }, testInfo) => {
+    const width = testInfo.project.name;
+    const errors = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+    });
+    page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+
+    await page.goto(`/#${key}`, { waitUntil: 'domcontentloaded' });
+    const articles = page.locator(`section[id="${key}"] > article`);
+    const count = await articles.count();
+    expect(count).toBeGreaterThan(0);
+
+    const staticDeclarations = [];
+    for (let index = 0; index < count; index++) {
+      const article = articles.nth(index);
+      const styled = await article.locator('[style]').evaluateAll((elements) => elements.map((el) => ({
+        glass: el.getAttribute('data-name') === 'glass',
+        style: el.getAttribute('style'),
+      })));
+      for (const { glass, style } of styled) {
+        if (glass) continue;
+        for (const declaration of style.split(';').map((d) => d.trim()).filter(Boolean)) {
+          if (!declaration.startsWith('--')) staticDeclarations.push(`${key} case ${index}: ${declaration}`);
+        }
+      }
+    }
+    expect(staticDeclarations, staticDeclarations.join('\n')).toEqual([]);
+
+    const widths = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    expect(widths.scroll, `horizontal scroll: ${widths.scroll} > ${widths.client}`).toBeLessThanOrEqual(widths.client);
+    expect(errors, errors.join('\n')).toEqual([]);
+
+    await articles.first().screenshot({ path: join(SHOTS, `editor-inline-${key}-${width}.png`) });
+  });
+}

@@ -12,11 +12,9 @@
 import { readFileSync } from 'node:fs';
 import { cx } from '../../lib/cx.js';
 import { typesetParts } from '../../core/typeset.js';
+import { esc } from '../../lib/util/escape.js';
 
 const DIVIDERS = JSON.parse(readFileSync(new URL('../../markup/dividers.json', import.meta.url), 'utf8'));
-
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 // Attributes in the order given. undefined, null and false are left out, as React leaves them out.
 const attrs = (pairs) => pairs
@@ -78,19 +76,19 @@ const button = ({ href, icon = false, label, align, className, trace = false, re
 // section.js (React, removed by task 128), Section: the band (wrap wrap-fluid, or stack with an image), its inner wrap (the
 // width, the padding, the grid and the gap), and an image (cover, with a shade) when there is one.
 const section = ({ tag = 'section', width = 'wrap', verticalPadding = 'pad-y-section', gap, surface, mode, center, minimumHeight,
-  image, imageAlt = '', shade = 50, variant, className, content }) => {
+  image, imageAlt = '', shade = 50, variant, scroll, className, content }) => {
   const media = image
     ? `<img${attrs([['class', 'cover-img'], ['src', image], ['alt', imageAlt], ['loading', 'lazy'], ['decoding', 'async']])}/>`
-      + el('div', [['aria-hidden', 'true'], ['style', style({ background: `rgb(0 0 0 / ${shade}%)` })]])
+      + el('div', [['aria-hidden', 'true'], ['class', 'section-shade'], ['style', style({ '--section-shade': `rgb(0 0 0 / ${shade}%)` })]])
     : '';
   const inner = el('div', [
-    ['class', cx(width, verticalPadding, 'grid cols-1', gap, center && 'text-center justify-center', image && surface)],
-    ['style', style(image ? { position: 'relative', alignContent: 'center', color: '#fff' } : minimumHeight ? { alignContent: 'center' } : undefined)],
+    ['class', cx(width, verticalPadding, 'grid cols-1', gap, center && 'text-center justify-center', image && surface,
+      (image || minimumHeight) && 'section-centered', image && 'position-relative section-on-image')],
   ], content);
   return el(tag, [
     ['data-theme', mode || undefined],
-    ['class', cx('wrap wrap-fluid', image ? 'stack' : surface, variant && `variant-${variant}`, className)],
-    ['style', style(minimumHeight ? { minHeight: minimumHeight, ...(!image && { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }) } : undefined)],
+    ['class', cx('wrap wrap-fluid section', image ? 'stack' : surface, minimumHeight && 'section-least', variant && `variant-${variant}`, scroll, className)],
+    ['style', style(minimumHeight ? { '--section-min-height': minimumHeight } : undefined)],
   ], media + inner);
 };
 
@@ -99,7 +97,7 @@ const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItem
   const equal = layout === 'cols' || layout === 'fixed';
   const shape = equal ? cx('grid', layout === 'fixed' && 'fixed', `cols-${columns}`) : layout === 'row-wrap' ? 'row-wrap' : cx('grid', layout);
   return el('div', [
-    ['class', cx(shape, gap, alignItems, center && 'cols-center justify-center text-center', dense && 'dense', minimumRowHeight && 'rows-min', className)],
+    ['class', cx(shape, gap, alignItems, center && 'grid-center justify-center text-center', dense && 'dense', minimumRowHeight && 'rows-min', className)],
     ['style', style({
       ...(equal && minimumColumnWidth && { '--min': minimumColumnWidth }),
       ...(minimumRowHeight && { '--row': minimumRowHeight }),
@@ -109,7 +107,7 @@ const grid = ({ layout = 'cols', columns = 3, minimumColumnWidth, gap, alignItem
 
 // section.js (React, removed by task 128), Card: an article with a surface, its padding and a column of content.
 const card = ({ surface = 'bg border', round = true, padding = 'pad', gap = 'gap-sm', hover, center, variant, className, content }) => el('article', [
-  ['class', cx(surface, round && 'round', padding, cx('grid cols-1 content-start', gap), hover,
+  ['class', cx(surface, round && 'round', padding, cx('grid cols-1 grid-top', gap), hover,
     center && 'text-center justify-center', variant && `variant-${variant}`, className)],
 ], content);
 
@@ -238,8 +236,8 @@ export const renderers = {
   icon: (f) => iconEl(f.name, f.family, f.classes || undefined),
   section: (f) => section({
     tag: f.tag, width: f.width, verticalPadding: f.verticalPadding, gap: f.gap, surface: f.surface, mode: f.mode, center: f.center,
-    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, variant: f.variant || undefined, className: f.classes || undefined,
-    content: f.content,
+    minimumHeight: f.minimumHeight, image: f.image, imageAlt: f.imageAlt, shade: f.shade, variant: f.variant || undefined, scroll: f.scroll || undefined,
+    className: f.classes || undefined, content: f.content,
   }),
   grid: (f) => grid({
     layout: f.layout, columns: f.columns, minimumColumnWidth: f.minimumColumnWidth, gap: f.gap, alignItems: f.alignItems,
