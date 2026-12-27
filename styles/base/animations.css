@@ -238,3 +238,22 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* SCROLL IN (the scroll-animation family, styles/scroll.css; core/scroll.js adds scroll-in once the element is on screen).
+   Each keyframe starts at the hidden pose and ends at the element's own, so a group's class plays it. Slide names say
+   the way the element travels: slide-up starts below its place and moves up. Reduced motion never adds scroll-in. */
+@keyframes scroll-fade { from { opacity: 0; } }
+@keyframes scroll-slide-up { from { opacity: 0; translate: 0 2rem; } }
+@keyframes scroll-slide-down { from { opacity: 0; translate: 0 -2rem; } }
+@keyframes scroll-slide-left { from { opacity: 0; translate: 2rem 0; } }
+@keyframes scroll-slide-right { from { opacity: 0; translate: -2rem 0; } }
+@keyframes scroll-zoom-in { from { opacity: 0; scale: .8; } }
+@keyframes scroll-zoom-out { from { opacity: 0; scale: 1.2; } }
+
+.scroll-fade.scroll-in { animation: scroll-fade var(--duration-slow) ease both; }
+.scroll-slide-up.scroll-in { animation: scroll-slide-up var(--duration-slow) ease both; }
+.scroll-slide-down.scroll-in { animation: scroll-slide-down var(--duration-slow) ease both; }
+.scroll-slide-left.scroll-in { animation: scroll-slide-left var(--duration-slow) ease both; }
+.scroll-slide-right.scroll-in { animation: scroll-slide-right var(--duration-slow) ease both; }
+.scroll-zoom-in.scroll-in { animation: scroll-zoom-in var(--duration-slow) ease both; }
+.scroll-zoom-out.scroll-in { animation: scroll-zoom-out var(--duration-slow) ease both; }

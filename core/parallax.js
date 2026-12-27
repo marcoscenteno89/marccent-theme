@@ -8,8 +8,9 @@ import { reducedMotion } from './motion';
  * the page got there. It is recomputed on every scroll, resize and reduced-motion change, once per frame, and set once
  * at start. (No visibility gate: an IntersectionObserver flag lags the scroll, and a scroll that skipped the update
  * left the element at a stale translate.) Stays still for reduced motion. The parent should have overflow: clip (the
- * Parallax component sets it). The plain-JS twin of effects.js's ParallaxMotion, run by
- * data-component="parallax" (data-speed, default 0.2).
+ * markup does not set it). The plain-JS fallback for browsers without scroll-driven animation (task 210): where
+ * animation-timeline is supported, styles/base/animations.css moves the box and core/components.js skips this script.
+ * Run by data-component="parallax" (data-speed, default 0.2).
  * @param {HTMLElement} node
  * @param {number} [speed=0.2]
  * @returns {() => void} a function that stops it
