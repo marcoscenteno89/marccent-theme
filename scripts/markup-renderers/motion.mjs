@@ -2,41 +2,22 @@
  * Visual, carousel and decorative renderers for scripts/markup.mjs (task 073, piece 1, #764): the HTML the React components
  * (components/widgets/carousel.js, removed by task 164, slider-pager.js, ui/board.js (removed by task 143), the React Trace (removed by #1213),
  * the React Parallax (gone: the .parallax class in styles/base/animations.css does it)) render on the server, as plain strings, with the same post-processing markup.mjs applies. Each
- * function takes a case's fields (markup/cases.json) and returns its HTML. Imports only lib/util/escape.js (esc): no React, no components.
+ * function takes a case's fields (markup/cases.json) and returns its HTML. Imports lib/util/escape.js (esc) and core/markup-html.js (the shared pager, Carousel and icon markup): no React, no components.
  */
 
 import { esc } from '../../lib/util/escape.js';
+import { pagerHtml, swiperHtml, carouselHtml } from '../../core/markup-html.js';
 
-// An Icon (the React Icon, removed by #1213), with an optional class (the compact pager's icon is sized by carousel.css).
-const icon = (name, { className } = {}) =>
-  `<i data-component="icon" class="fa-solid fa-${name}${className ? ` ${className}` : ''}" aria-hidden="true"></i>`;
-
-// SliderPager (removed by task 164; core/slider-pager.js is the plain-JS pager): previous, the position (empty on the server), next.
-// Its look is classes in carousel.css; the compact one adds .slider-pager-compact.
-const sliderPager = ({ compact } = {}) => {
-  const count = compact
-    ? '<span class="fw-bold text-nowrap"></span>'
-    : '<span class="fs-sm fw-bold pad-x-sm"></span>';
-  const button = (name, label, glyph) =>
-    `<button data-component="button" data-name="${name}" type="button" class="col-center slider-pager-button" aria-label="${label}">${icon(glyph, compact ? { className: 'slider-pager-icon' } : undefined)}</button>`;
-  return `<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic justify-self-center position-relative slider-pager${compact ? ' slider-pager-compact' : ''}">`
-    + button('prev', 'Previous slide', 'arrow-left') + count + button('next', 'Next slide', 'arrow-right') + '</div>';
-};
-
-// The Swiper (swiper/react) on the server: its wrapper and slides, each slide's width as the case gives it (--slide-width).
-const swiper = (slides, slideWidth) =>
-  '<div class="swiper w-100 slider-swiper"><div class="swiper-wrapper">'
-  + slides.map((t) => `<div class="swiper-slide slider-slide" style="--slide-width:${slideWidth}"><div class="bg border round pad">${esc(t)}</div></div>`).join('')
-  + '</div></div>';
+// The text of each slide, in its box (the case's slides are plain text).
+const slideBoxes = (slides) => slides.map((t) => `<div class="bg border round pad">${esc(t)}</div>`);
 
 export const renderers = {
   // Carousel (components/widgets/carousel.js, removed by task 164): the slides in a Swiper, the pager below.
   carousel: (f) => {
-    const label = f.label ?? 'Carousel';
-    return `<div data-component="carousel" class="grid cols-1 gap-sm">${swiper(f.slides, f.slideWidth ?? '17rem')}${sliderPager()}</div>`;
+    return carouselHtml({ slideWidth: f.slideWidth ?? '17rem', slides: slideBoxes(f.slides) });
   },
   // The pager on its own, after a Swiper of 30rem slides (renderers in markup.mjs: usePager runs in a wrapper component).
-  sliderPager: (f) => swiper(f.slides, '30rem') + sliderPager({ compact: !!f.compact }),
+  sliderPager: (f) => swiperHtml({ slides: slideBoxes(f.slides), slideWidth: '30rem' }) + pagerHtml({ compact: !!f.compact }),
   // CardFan (markup and CSS only, card-fan.css): the cards stacked, each in its .card-fan-item (--i) of the fan (--cards).
   cardFan: (f) => {
     const cards = f.cards;
