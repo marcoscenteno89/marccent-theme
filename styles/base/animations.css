@@ -241,3 +241,11 @@
 @keyframes scroll-slide-right { from { opacity: 0; translate: -2rem 0; } }
 @keyframes scroll-zoom-in { from { opacity: 0; scale: .8; } }
 @keyframes scroll-zoom-out { from { opacity: 0; scale: 1.2; } }
+
+.scroll-fade.scroll-in { animation: scroll-fade var(--duration-slow) ease both; }
+.scroll-slide-up.scroll-in { animation: scroll-slide-up var(--duration-slow) ease both; }
+.scroll-slide-down.scroll-in { animation: scroll-slide-down var(--duration-slow) ease both; }
+.scroll-slide-left.scroll-in { animation: scroll-slide-left var(--duration-slow) ease both; }
+.scroll-slide-right.scroll-in { animation: scroll-slide-right var(--duration-slow) ease both; }
+.scroll-zoom-in.scroll-in { animation: scroll-zoom-in var(--duration-slow) ease both; }
+.scroll-zoom-out.scroll-in { animation: scroll-zoom-out var(--duration-slow) ease both; }
