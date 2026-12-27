@@ -1,4 +1,5 @@
 import { Cleanup } from './cleanup';
+import { setButton } from './set-button';
 
 /*
  * Counter and Stopwatch (components/ui/counter.js) in plain JS.
@@ -12,8 +13,6 @@ import { Cleanup } from './cleanup';
  */
 
 // Splits milliseconds into the zero-padded parts Counter shows and reports (tos = hundredths).
-import { setButton } from './set-button';
-
 const pad = (n) => String(n).padStart(2, '0');
 const splitTime = (ms) => ({
   hour: pad(Math.floor(ms / 3600000)),
