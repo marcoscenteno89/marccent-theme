@@ -4,7 +4,7 @@
 // squares in a swiped row with the slider pager (the React slider variant); under 400px it is the narrow panel (a palette button that opens the squares), and the pager shows only while some squares are out of view.
 import { ThemeControl } from './theme-control';
 import { listen } from './listen';
-import { connectPager } from './slider-pager';
+import { Slider } from './slider';
 import { pagerHtml } from './markup-html';
 import { esc } from '../lib/util/escape.js';
 
@@ -16,7 +16,7 @@ const square = (p, inUse) => `<button type="button" data-component="button" data
   + ` aria-label="${esc(`Use palette ${p.id}: ${p.primary.hex} and ${p.secondary.hex}`)}" title="${esc(`${p.primary.hex} · ${p.secondary.hex}`)}"`
   + ` style="background-image:${esc(`linear-gradient(to bottom, ${p.primary.hex}, ${p.secondary.hex})`)}${inUse ? ';outline:2px solid var(--body-color);outline-offset:2px' : ''}"></button>`;
 
-// The slider's pager (core/markup-html.js, the compact one; core/slider-pager.js connects it to the Swiper). It sits
+// The slider's pager (core/markup-html.js, the compact one; core/slider.js connects it to the Swiper). It sits
 // under the squares, so it has no top margin.
 const pager = () => pagerHtml({ compact: true, flush: true });
 
@@ -27,9 +27,7 @@ let swatchesUid = 0;
 class PaletteSwatches extends ThemeControl {
   #slider = this.root.dataset.slider === 'true';
   #uid = ++swatchesUid;
-  #undoPager = () => {};
-  #swiper = null;
-  #observer = null;
+  #track = null;
   // Under 400px the slider variant is the narrow panel (the React useMedia('(width < 400px)')). Made in connect(), not at
   // import, so the module loads where there is no window (the unit test).
   #narrow = null;
@@ -46,12 +44,8 @@ class PaletteSwatches extends ThemeControl {
   }
 
   destroySlider() {
-    this.#undoPager();
-    this.#undoPager = () => {};
-    this.#observer?.disconnect();
-    this.#observer = null;
-    if (this.#swiper) this.#swiper.destroy(true, true);
-    this.#swiper = null;
+    this.#track?.stop();
+    this.#track = null;
   }
 
   // The narrow panel (under 400px, the slider variant): a palette button whose popover panel holds the squares, as
@@ -102,28 +96,18 @@ class PaletteSwatches extends ThemeControl {
       pagerEl?.classList.toggle('d-none', !more);
       root.style.gridTemplateColumns = `minmax(calc(var(--icon-size) + 8px), max-content)${more ? ' max-content' : ''}`;
     };
-    Promise.all([ import('swiper'), import('swiper/modules') ]).then(([ { default: Swiper }, modules ]) => {
-      if (this.stopped || !container.isConnected) return;
-      const swiper = new Swiper(container, { modules: [ modules.A11y ], slidesPerView: 'auto', spaceBetween: 8, a11y: { containerMessage: 'Theme colors' } });
-      this.#swiper = swiper;
-      this.#undoPager = connectPager(swiper, { container, pager: pagerEl });
-      const index = [ ...root.querySelectorAll('[data-palette]') ].findIndex((b) => b.dataset.palette === current);
-      if (index > 0) swiper.slideTo(index, 0);
-      swiper.on('lock', () => showPager(false));
-      swiper.on('unlock', () => showPager(true));
-      showPager(!swiper.isLocked);
-      // The squares are sized in em, so they change after Swiper measured them (the fonts load, a design style or the
-      // type changes): measure again, then bring the one in use back (the React SwatchSlider's rule).
-      const first = swiper.slides?.[0];
-      if (first) {
-        this.#observer = new ResizeObserver(() => {
-          if (!this.#swiper || this.#swiper.destroyed) return;
-          this.#swiper.update();
-          if (index > 0) this.#swiper.slideTo(index, 0);
-        });
-        this.#observer.observe(first);
-      }
+    const index = [ ...root.querySelectorAll('[data-palette]') ].findIndex((b) => b.dataset.palette === current);
+    // The one in use is brought back into view on every measure (the React SwatchSlider's rule), so startAt is its index.
+    this.#track = new Slider(container, {
+      label: 'Theme colors',
+      spaceBetween: 8,
+      watchSlidesProgress: false,
+      pager: pagerEl,
+      onFit: (fits) => showPager(!fits),
+      startAt: index,
+      measureSlides: true,
     });
+    this.#track.start();
   }
 
   // A click uses the palette in this scope. The square's own id is its palette.
