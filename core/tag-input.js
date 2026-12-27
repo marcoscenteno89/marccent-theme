@@ -1,6 +1,7 @@
 /*
  * TagInput's rules, for the plain-JS engine: typed text becomes tags.
  */
+import { make } from './make';
 
 /**
  * addTags: tags with the text's added. Commas split it ("red, green" is two); each is trimmed, and empty ones,
@@ -30,16 +31,6 @@ const addTags = (tags, text, maximum = 0) => {
 
 // The keys that turn the typed text into tags.
 const isCommit = (e) => e.key === 'Enter' || e.key === ',';
-
-// A new element with classes and attributes.
-const make = (tag, className, attrs = {}) => {
-  const node = document.createElement(tag);
-  node.className = className;
-  for (const [ name, val ] of Object.entries(attrs)) {
-    node.setAttribute(name, val);
-  }
-  return node;
-};
 
 // One tag as TagInput renders it: its text and a remove button.
 const tagItem = (tag, remove) => {
