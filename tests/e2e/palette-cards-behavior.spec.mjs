@@ -39,6 +39,42 @@ test('palette cards render, add a palette, and keep the one in use', async ({ pa
   await expect(cards(page)).toHaveCount(before + 1, T);
 });
 
+// The Add dialog is Modal's markup (issue 1438): it has an accessible name, Modal's 50% backdrop, and its title and Close
+// button on one row. No console error or uncaught page error, and a screenshot is saved to test-results/shots/.
+test('the add dialog is a named Modal: 50% backdrop, title and Close on one row', async ({ page }) => {
+  const errors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+
+  await page.goto('/#paletteCards');
+  await expect(cards(page).first()).toBeVisible(T);
+  await section(page).locator('[data-name="add"]').first().click(T);
+
+  const dialog = page.locator('section[id="paletteCards"] dialog[data-component="modal"]');
+  await expect(dialog).toBeVisible(T);
+  await expect(dialog).toHaveClass(/\bmodal\b/);
+  await expect(dialog).toHaveAttribute('aria-labelledby', /.+/);
+  await expect(dialog).toHaveAccessibleName('Add New Theme');
+
+  // Modal's backdrop: rgb(0 0 0 / .5), from styles/components/modal.css.
+  const backdrop = await dialog.evaluate((el) => getComputedStyle(el, '::backdrop').backgroundColor);
+  expect(backdrop).toBe('rgba(0, 0, 0, 0.5)');
+
+  // The title and the Close button share one row: their vertical centers match, and Close sits after the title.
+  const title = await dialog.getByRole('heading', { name: 'Add New Theme' }).boundingBox();
+  const close = await dialog.getByRole('button', { name: 'Close' }).boundingBox();
+  expect(title && close).toBeTruthy();
+  expect(Math.abs((title.y + title.height / 2) - (close.y + close.height / 2))).toBeLessThan(4);
+  expect(close.x).toBeGreaterThan(title.x + title.width - 1);
+
+  expect(errors, errors.join('\n')).toEqual([]);
+
+  mkdirSync(SHOTS, { recursive: true });
+  await dialog.screenshot({ path: join(SHOTS, 'palette-add-dialog-modal.png') });
+});
+
 // The palette cards check on the cases page (queue task 159): at each width (the project name: phone 375, tablet 768,
 // desktop 1280) and in light and dark, the cards render, no loading spinner remains in the section, axe finds no
 // violation of any impact in the section, no console error or uncaught page error, and a screenshot is saved to
