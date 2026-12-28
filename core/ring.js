@@ -1,10 +1,12 @@
+import { clamp } from '../lib/helpers.js';
+
 /*
  * Ring math (core/ring.js): angles in degrees, 0 = 3 o'clock, clockwise (CSS rotate and SVG). Pure functions: no DOM,
  * no timers. Used by core/orbit.js and core/radial.js (task 034), and the radar and gauge ports (task 030).
  */
 
 // A value as a fraction 0..1 of [min, max], clamped. Requires max > min.
-export const fraction = (value, max = 1, min = 0) => Math.min(Math.max((value - min) / (max - min), 0), 1);
+export const fraction = (value, max = 1, min = 0) => clamp((value - min) / (max - min), 0, 1);
 
 // The angle at fraction f (0..1) on an arc that starts at `start` degrees and spans `sweep` degrees.
 export const angle = (f, start = 0, sweep = 360) => start + f * sweep;

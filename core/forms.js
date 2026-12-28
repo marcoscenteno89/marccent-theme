@@ -11,6 +11,7 @@
 import { define } from './enhance';
 import { listen } from './listen';
 import { setButton } from './set-button';
+import { formValues } from '../lib/helpers';
 
 // A Button's state (the React Button's STATES, removed by #1213): its icon, color class and what its live region says.
 const STATES = {
@@ -51,7 +52,7 @@ const submitter = (form) => {
     clearTimeout(timer);
     const button = form.querySelector('button[type="submit"]');
     let pending;
-    const detail = { values: Object.fromEntries(new FormData(form)), form, wait: (promise) => { pending = promise; } };
+    const detail = { values: formValues(form), form, wait: (promise) => { pending = promise; } };
     if (button) setState(form, button, 'loading');
     let end = 'done';
     try {
@@ -109,7 +110,7 @@ define('step-form', (form) => {
     for (let i = current; i < to; i++) if (!valid(i)) return show(i); // stop at the first invalid step
     show(to);
     form.dispatchEvent(new CustomEvent('marccent:step', {
-      detail: { index: to, values: Object.fromEntries(new FormData(form)) }, bubbles: true,
+      detail: { index: to, values: formValues(form) }, bubbles: true,
     }));
   };
 

@@ -1,3 +1,5 @@
+import { clamp } from '../lib/helpers';
+
 /*
  * AnimPlayer (components/visuals/animations.js, removed by task 163), plain JS: the picked animation plays large on the stage, and its
  * card's Play button is pressed. Pressing another card's Play: the stage takes that card's animation (its data-name,
@@ -46,7 +48,7 @@ const setupAnimPlayer = (player) => {
     if (i !== -1) show(i);
   };
   player.addEventListener('marccent:toggle', onToggle);
-  show(Math.min(Math.max(0, Number(player.dataset.active) || 0), info.length - 1));
+  show(clamp(Number(player.dataset.active) || 0, 0, info.length - 1));
   return () => player.removeEventListener('marccent:toggle', onToggle);
 };
 

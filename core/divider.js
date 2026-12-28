@@ -1,5 +1,6 @@
 import { MORPHS, mask } from '../lib/divider-shapes';
 import { watchInView } from './in-view';
+import { clamp } from '../lib/helpers';
 import { reducedMotion } from './motion';
 import { oncePerFrame } from './once-per-frame';
 
@@ -18,7 +19,7 @@ const watchDivider = (el) => {
   const layers = [ ...el.children ];
   const update = () => {
     const r = el.getBoundingClientRect(), vh = window.innerHeight;
-    const f = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))); // 0 coming in at the bottom, 1 leaving at the top
+    const f = clamp((vh - r.top) / (vh + r.height), 0, 1); // 0 coming in at the bottom, 1 leaving at the top
     if (morph) {
       layers[0]?.style.setProperty('--mask', mask(morph.d(f)));
       return;
