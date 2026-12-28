@@ -121,10 +121,12 @@ const drawer = (f) => {
 const sidebar = (f) => {
   const label = f.label ?? 'Sidebar';
   const brand = f.brand ? `<a href="${esc(f.brand.href)}">${esc(f.brand.name)}</a>` : '';
-  const collapse = '<button type="button" class="btn" data-component="button" aria-label="Collapse sidebar" aria-expanded="true" data-collapse="true">'
+  // A Toggle button (aria-controls the sidebar; Esc doesn't collapse it): open, its icon is angles-left.
+  const collapse = '<button type="button" class="btn" data-component="toggle-button" data-icon="angles-right" data-active-icon="angles-left" '
+    + 'data-close-on-escape="false" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="id-1" data-collapse="true">'
     + `${icon('angles-left', { className: 'btn-icon' })}</button>`;
   const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical grid-top' });
-  return `<aside data-component="sidebar" aria-label="${esc(label)}" class="sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end">`
+  return `<aside id="id-1" data-component="sidebar" aria-label="${esc(label)}" class="sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end">`
     + `<div class="header">${brand}${collapse}</div>${nav}</aside>`;
 };
 
