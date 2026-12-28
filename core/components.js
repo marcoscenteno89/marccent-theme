@@ -229,8 +229,11 @@ define('sidebar', (sidebar) => {
   const apply = (collapsed) => {
     sidebar.classList.toggle('collapsed', collapsed);
     button.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
-    sidebar.querySelectorAll('.menu-dropdown').forEach((d) => { d.hidden = collapsed; });
+    // The Drawer's copy of the menu (a dialog, the phone layout's) keeps its names: only the sidebar's own menu collapses.
+    const own = (el) => !el.closest('dialog');
+    sidebar.querySelectorAll('.menu-dropdown').forEach((d) => { if (own(d)) d.hidden = collapsed; });
     sidebar.querySelectorAll('.menu-link > .text-truncate').forEach((t) => {
+      if (!own(t)) return;
       const link = t.parentElement;
       t.hidden = collapsed;
       if (collapsed) {

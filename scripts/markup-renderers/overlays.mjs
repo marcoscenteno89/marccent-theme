@@ -117,7 +117,9 @@ const drawer = (f) => {
 
 // --- Sidebar (components/widgets/sidebar.js) --------------------------------------------------------------------------
 
-// Sidebar, wide and expanded (the server's layout): its brand link, its collapse button, then the menu in a column.
+// Sidebar: its brand link, its collapse button, then the menu in a column. Under 64rem (sidebar.css) it is a top bar:
+// the brand and a menu button, which opens a Drawer (data-opens) holding the same menu. The menu beside it is hidden
+// there, and the Drawer is closed (a dialog not open is hidden), so each link is in the accessibility tree once.
 const sidebar = (f) => {
   const label = f.label ?? 'Sidebar';
   const brand = f.brand ? `<a href="${esc(f.brand.href)}">${esc(f.brand.name)}</a>` : '';
@@ -125,9 +127,16 @@ const sidebar = (f) => {
   const collapse = '<button type="button" class="btn" data-component="toggle-button" data-icon="angles-right" data-active-icon="angles-left" '
     + 'data-close-on-escape="false" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="id-1" data-collapse="true">'
     + `${icon('angles-left', { className: 'btn-icon' })}</button>`;
+  const menuButton = `<button type="button" class="btn" data-component="button" data-opens="id-2" aria-label="${esc(`${label} menu`)}">`
+    + `${icon('bars', { className: 'btn-icon' })}</button>`;
   const nav = menuNav({ items: f.items, label: f.label, layout: 'cols-1', className: 'menu-vertical grid-top' });
-  return `<aside id="id-1" data-component="sidebar" aria-label="${esc(label)}" class="sidebar bg grid cols-1 gap-sm pad-sm sticky-top h-screen border-end">`
-    + `<div class="header">${brand}${collapse}</div>${nav}</aside>`;
+  // The Drawer (start side): the same links, named "<label> menu" as the Menu fold's nav is (two navs named alike fail axe).
+  const drawer = '<dialog id="id-2" data-component="drawer" data-side="start" class="modal drawer bg-page shadow border-end" aria-labelledby="id-3">'
+    + '<div class="grid cols-1 rows-body gap-0 divide h-100">'
+    + `<div class="header pad"><h2 id="id-3" class="h5">${esc(label)}</h2>${closeIcon()}</div>`
+    + `<div class="pad grid cols-1 grid-top overflow-auto">${menuNav({ items: f.items, label: `${label} menu`, layout: 'cols-1', className: 'menu-vertical grid-top' })}</div></div></dialog>`;
+  return `<aside id="id-1" data-component="sidebar" aria-label="${esc(label)}" class="sidebar bg grid cols-1 gap-sm pad-sm">`
+    + `<div class="header">${brand}${collapse}${menuButton}</div>${nav}${drawer}</aside>`;
 };
 
 // --- Accordion (components/ui/accordion.js, removed by task 141) ---------------------------------------------------------------------------
