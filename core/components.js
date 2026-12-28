@@ -12,6 +12,7 @@ import { toastSI, setupToast } from './toasts';
 import { setupSliderPager } from './slider-pager';
 import { Slider } from './slider';
 import './forms'; // Form and StepForm: define() in core/forms.js
+import { stepBar } from './step-bar';
 
 /*
  * The components the markup engine (core/enhance.js) wires up: the same markup the React components render, so a
@@ -335,8 +336,9 @@ define('inverse-mode', watchInverseMode);
 // Typeset: the text inside set the way print sets it (core/typeset.js), once.
 define('typeset', (el) => { typesetElement(el); });
 
-// StepBar (widgets/nav.js): the picked step moves; the rest is CSS (core/step-bar.js).
-defineLazy('step-bar', () => import('./step-bar').then(({ stepBar }) => stepBar));
+// StepBar (widgets/nav.js): the picked step moves; the rest is CSS (core/step-bar.js). Not lazy: a StepForm's setStep
+// needs the bar set up as the form is, and the bar is small.
+define('step-bar', stepBar);
 
 // RadialMenu (widgets/nav.js): the ring fans out on open; its positions are set here (core/radial.js).
 defineLazy('radial-menu', () => import('./radial').then(({ radialMenu }) => radialMenu));

@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { DESIGNS } from '../../lib/designs.gen.js';
 import { esc } from '../../lib/util/escape.js';
 import { pagerHtml, carouselHtml } from '../../core/markup-html.js';
+import { renderers as overlays } from './overlays.mjs';
 
 // An attribute, as React writes it: left out when there's no value (an empty string is written).
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
@@ -65,20 +66,18 @@ const form = (f) => {
   return `<form data-component="form" class="grid gap-sm pairs">${fields}${submit(f.submitLabel)}</form>`;
 };
 
-// StepForm (components/widgets/step-form.js): the steps' tabs, each step's fields (all but the first hidden), Back and Next.
+// StepForm (components/widgets/step-form.js): the step bar (the steps' chevrons, overlays.mjs stepBar), each step's fields (all but the first hidden), Back and Next.
 const stepForm = (f) => {
   const ids = idCounter();
   const steps = f.steps;
-  const tabs = steps.map((step, i) =>
-    `<button data-component="button" data-name="${esc(step.name)}" type="button"${i === 0 ? ' aria-current="step"' : ''} class="btn-plain col-center w-100 h-100 pad-y-control pad-x-xs text-primary hover-muted tint-current">${i + 1}. ${esc(step.name)}</button>`
-  ).join('');
+  const bar = overlays.stepBar({ steps: steps.map((step) => step.name) });
   const panels = steps.map((step, i) =>
     `<fieldset data-component="step"${i === 0 ? '' : ' hidden=""'} aria-label="${esc(step.name)}" class="grid gap-sm pairs">`
     + step.fields.map((x) => field(x, ids)).join('') + '</fieldset>'
   ).join('');
   const back = '<button type="button" class="btn-link disabled" disabled="" data-component="button">Back</button>';
   const next = `<button type="button" class="btn" aria-label="Next" title="Next" data-component="button">${icon('arrow-right', { className: 'btn-icon' })}<span class="btn-text">Next</span></button>`;
-  return `<form data-component="step-form" class="grid cols-1 gap-sm"><div class="grid fixed gap-0 divide border round" style="--cols:${steps.length}">${tabs}</div>`
+  return `<form data-component="step-form" class="grid cols-1 gap-sm">${bar}`
     + `${panels}<div class="grid fixed cols-2 gap-sm">${back}${next}</div></form>`;
 };
 
