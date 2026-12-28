@@ -16,7 +16,7 @@ wired by `core/`; the theme has no React, PRODUCT-LINE 4.11).
 - **CSS**: tokens, a grid layout system, utility classes, hover effects (some follow the mouse: tilt, spotlight, magnet) and 27 design styles (glassmorphism, brutalism, editorial, terminal, claymorphism…) that restyle the whole site without changing its markup.
 - **Theme engine**: palettes, light / dark mode, glass and design style, saved in the browser, for the whole site or one section. A full editor (`ThemeEditor`) and a one-row mini editor (`MiniThemeEditor`).
 - **UI kit**: Button (with loading / done / error states), Icon (Font Awesome), Modal, Drawer, Tooltip, Popover, LinkPreview, Form, Field, FileDrop, Code (CodeMirror), Toast, Accordion, Pagination, Loading and more; Section, Grid and Card (the layout classes as components); a Menu that folds behind a menu button on narrow screens (the Header pattern), a Sidebar that collapses to its icons (the App frame pattern), a Dock, and a Map (Google, in the theme's colors).
-- **Patterns** ([docs/PATTERNS.md](docs/PATTERNS.md)): what a site arranges its own way from the components (a footer, a header), with their markup, instead of components.
+- **Patterns** (in marccent-patterns): what a site arranges its own way from the components (a footer, a header), with their markup, instead of components.
 - **Typography**: text set the way print sets it, by itself: real dashes and ellipses, raised ordinals and ™ ®, m², primes, numbers that never split from their units, no one-word last lines; prices with the currency sign and cents raised (`$19⁹⁹/mo`). See [Typography](#typography).
 - **Animations**: canvas backgrounds on any element with `data-component="animation" data-name="snow"` (blob, snow…), and effects. They only run while on screen and respect reduced motion.
 
@@ -29,7 +29,7 @@ npm install github:marcoscenteno89/marccent-theme#v1.0.0-rc.4
 ```
 
 A tag's `dist/` is on jsDelivr, pinned to it: `https://cdn.jsdelivr.net/gh/marcoscenteno89/marccent-theme@v1.0.0-rc.4/dist/marccent.css`.
-To release: set the version in `package.json`, add it to `CHANGELOG.md`, merge to `master`, tag `v<version>` and push the tag. The release workflow builds `dist/` and attaches it to the tag's GitHub release (`docs/RELEASES.md`, "Build output"). Then move the adapters to it: Marccent Blocks' `package.json` and django-marccent's
+To release: set the version in `package.json`, add it to `CHANGELOG.md`, merge to `master`, tag `v<version>` and push the tag. The release workflow builds `dist/` and attaches it to the tag's GitHub release. Then move the adapters to it: Marccent Blocks' `package.json` and django-marccent's
 `THEME_VERSION`.
 
 ### What a version promises
