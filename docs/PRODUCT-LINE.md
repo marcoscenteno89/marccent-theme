@@ -628,6 +628,5 @@ The queue only runs repos it is authorized for (agent-queue `projects.toml`); to
 
 **Order:** the downstream projects move once, to the theme's 1.0.0 tag, not to each release candidate: every theme
 change cascaded early is done again on each change or revert (section 4.4). So the theme pieces (T6 to T10) come
-first; B3, K4 and P2 wait on T10 on purpose. Until then, the theme's changes are checked against the adapters without
-moving them (`npm run status`, `npm run conformance`), so a change the adapters can't take is found while the theme
-is still changing.
+first; B3, K4 and P2 wait on T10 on purpose. Whatever the adapters can't take is found and handled then, when they
+move to the tag (integration).
