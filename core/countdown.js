@@ -9,6 +9,7 @@ import { clamp } from '../lib/helpers';
  * ancestor. The plain-JS twin of effects.js's CountdownTimer. Returns a function that stops it.
  */
 import { showDigit } from './blur-digit';
+import { dispatch } from './dispatch';
 
 const COUNTDOWN_GAP = 600; // ms the bars sit collapsed between digits
 const COUNTDOWN_HOLD = 1000; // ms each digit holds
@@ -26,7 +27,7 @@ const watchCountdown = (el) => {
       set(n);
       timer = setTimeout(() => {
         if (n-- > 0) show();
-        else el.dispatchEvent(new CustomEvent('countdown-done', { bubbles: true }));
+        else dispatch(el, 'countdown-done');
       }, COUNTDOWN_HOLD);
     }, COUNTDOWN_GAP);
   };
