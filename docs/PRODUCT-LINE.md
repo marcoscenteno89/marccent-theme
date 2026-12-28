@@ -507,7 +507,7 @@ Done stays as one line, with no history; history belongs in the git log.
 - The PR that changes a row's status changes the row, in the same PR, with its evidence: the command run and what it
   printed, or the file. No evidence, no status change (section 9, "Proof and scope").
 - **Status words:** **Done** (in the code and checked) · **Almost** (80% or more; the rest is listed) · **Half** (real
-  work left) · **Not started**. Percent and hours are estimates of effort, labeled so; the evidence column is fact.
+  work left) · **Not started** · **Waits on** (held on purpose until the named piece is done). Percent and hours are estimates of effort, labeled so; the evidence column is fact.
 - **Weights** say how much of the whole each product is (an effort estimate). The total is the sum of weight × done.
 - When a product reaches Done, its row stays with the evidence. A new product is one more row.
 - **Every piece has an id** (a product letter and a number: `B3`) **and its issues.** A piece with no issue yet is
@@ -567,7 +567,7 @@ The queue only runs repos it is authorized for (agent-queue `projects.toml`); to
 |---|---|---|---|---|---|
 | B1 | Block attributes written from settings.json | Done for the pinned theme | | done | `npm run test:settings`, against theme e830d27 |
 | B2 | Markup test runs the theme's conformance | Done for the pinned theme | | done | 29 of 33 cases (no menu, toggleButton) |
-| B3 | Move to the newest theme tag | Not started | no issue found | queue | Pins e830d27, 911 commits behind master; README says rc.8 |
+| B3 | Move to the theme's 1.0.0 tag | Waits on T10 | no issue found | queue | Pins e830d27, 911 commits behind master; README says rc.8 |
 | B4 | Remove the blocks the theme doesn't have: parallax, scenery, stat card, hex grid | Not started | no issue found | queue | All four in `src/blocks` (51 blocks) |
 | B5 | A Carousel of a Loop's items; a Loop as a row | Done | | done | |
 | B6 | Timeline, Dock, Radial menu, Step bar, Orbit, Tab bar take their children and a Loop of them | Half | no issue found | queue | The child blocks exist; the Loop of them not checked |
@@ -597,14 +597,14 @@ The queue only runs repos it is authorized for (agent-queue `projects.toml`); to
 | K1 | Local business kit built and checked | Done for the pinned theme | marccent-kits #2 | queue | `npm run kits` passes (14 groups, 1 post type, 7 patterns, 5 pages) |
 | K2 | Commit the regenerated kit file; check its groups and pages | Not started | marccent-kits #13, #14, #15 (`agent-skip`) | Marcos | |
 | K3 | Imports into a fresh WordPress | Not started | marccent-kits #3; theme #414 (`agent-skip`) | Marcos | Not blocked |
-| K4 | Move to the newest theme tag | Not started | marccent-kits #1 (`needs-human`) | queue | Pins 020a0ac, 967 commits behind |
+| K4 | Move to the theme's 1.0.0 tag | Waits on T10 | marccent-kits #1 (`needs-human`) | queue | Pins 020a0ac, 967 commits behind |
 
 **P. marccent-patterns**
 
 | Id | Piece | Status | Issues | Owner | Evidence |
 |---|---|---|---|---|---|
 | P1 | Every pattern uses only the theme's classes | Half | theme #1681 | queue | 18 patterns, 9 failing |
-| P2 | Move to the newest theme tag | Not started | marccent-patterns #6 (`agent-review`) | queue | Pins 069edb5 |
+| P2 | Move to the theme's 1.0.0 tag | Waits on T10 | marccent-patterns #6 (`agent-review`) | queue | Pins 069edb5 |
 | P3 | Patterns converted to each output's blocks | Not started | theme #32 | queue | T-037 |
 
 **S. wp test site** (in the `wp/` workspace on Marcos's machine, not in a repo: not re-checked)
@@ -626,5 +626,8 @@ The queue only runs repos it is authorized for (agent-queue `projects.toml`); to
 
 **Not counted:** the sites, inactive until Day 1 (3.5). Each gets its rows here on Day 1.
 
-**What raises the total fastest (estimate):** T6 (tests green); B3 and B4, then K4 and P2 (move to the newest tag,
-remove the blocks the theme doesn't have); K3 (the import check). Together they take the WordPress side from about 50% to about 75%.
+**Order:** the downstream projects move once, to the theme's 1.0.0 tag, not to each release candidate: every theme
+change cascaded early is done again on each change or revert (section 4.4). So the theme pieces (T6 to T10) come
+first; B3, K4 and P2 wait on T10 on purpose. Until then, the theme's changes are checked against the adapters without
+moving them (`npm run status`, `npm run conformance`), so a change the adapters can't take is found while the theme
+is still changing.
