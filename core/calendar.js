@@ -11,6 +11,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import dayOfYear from 'dayjs/plugin/dayOfYear';
 import isLeapYear from 'dayjs/plugin/isLeapYear';
 import { cx } from '../lib/cx';
+import { make } from './make';
 import { parseList } from '../lib/helpers';
 
 [ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax, relativeTime, dayOfYear, isLeapYear ]
@@ -24,17 +25,6 @@ import { parseList } from '../lib/helpers';
  */
 
 const KEY = 'YYYY-MM-DD';
-
-// An element with attributes; a null or false attribute is left out.
-const make = (tag, className, attrs = {}, text) => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  for (const [ name, value ] of Object.entries(attrs)) {
-    if (value != null && value !== false) node.setAttribute(name, value === true ? '' : String(value));
-  }
-  if (text != null) node.textContent = text;
-  return node;
-};
 
 /*
  * The events, from the element's data-events attribute: a JSON list of { date, title, color? } (date: anything dayjs

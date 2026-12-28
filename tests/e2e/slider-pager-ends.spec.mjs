@@ -1,4 +1,4 @@
-// The plain-JS slider pager at its ends (core/slider-pager.js, connectPager): at the first slide Previous is disabled and
+// The plain-JS slider pager at its ends (core/slider.js, connectPager): at the first slide Previous is disabled and
 // faded, at the last slide Next is disabled and faded, as the React SliderPager does (components/widgets/slider-pager.js).
 import { test, expect } from '@playwright/test';
 
