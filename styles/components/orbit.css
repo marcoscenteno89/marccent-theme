@@ -26,7 +26,7 @@
   object-fit: contain;
   rotate: var(--orbit-turn, 0deg);
 }
-.orbit-center { width: 35%; }
+.orbit-center { width: 35%; } /* an image; a component there is as wide as an item's content (below) */
 .orbit-hub { width: 50%; }
 
 .orbit-list {
@@ -53,14 +53,15 @@
 }
 
 /* An item's content (a card, or a nested Orbit): centred on the item's position, so it is upright with the item (the li
-   already counter-rotates; this rule adds no turn). Its width is the ring's inner space: the radius less the item, twice. */
+   already counter-rotates; this rule adds no turn). Its width is the ring's inner space: the radius less the item, twice.
+   A component in the ring's center has the same width. */
 .orbit-content {
   position: absolute;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
-  width: calc((var(--orbit-radius) - var(--item)) * 2);
 }
+.orbit-content, .orbit-center:not(img) { width: calc((var(--orbit-radius) - var(--item)) * 2); }
 
 /* A synced Orbit (a clock's hand) is a display: its items can't be clicked. */
 .orbit-synced { cursor: default; }
