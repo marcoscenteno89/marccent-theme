@@ -97,3 +97,18 @@ test('removableList: an empty list has no rows', () => {
   removableList(list, [], options(() => {}));
   assert.deepEqual(list.children, []);
 });
+
+test('removableList: rowClass, buttonClass and rowAttributes set each row and its button (the tag input uses them)', () => {
+  const list = makeList();
+  removableList(list, [ 'Roofing' ], {
+    ...options(() => {}),
+    rowClass: 'chip',
+    buttonClass: 'btn-plain',
+    rowAttributes: (item) => ({ 'data-component': 'tag', 'data-name': item }),
+  });
+  const [ row ] = list.children;
+  assert.equal(row.className, 'chip');
+  assert.equal(row.getAttribute('data-component'), 'tag');
+  assert.equal(row.getAttribute('data-name'), 'Roofing');
+  assert.equal(row.children[1].className, 'btn-plain');
+});
