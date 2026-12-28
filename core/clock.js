@@ -6,6 +6,7 @@
  */
 import dayjs from 'dayjs';
 import { watchInView } from './in-view';
+import { showDigit } from './blur-digit';
 
 /**
  * LiveClock: shows the time on el by its face, every second while it's on screen (see the file's note). destroy() stops it.
@@ -26,7 +27,7 @@ class LiveClock {
       this.el.setAttribute('aria-label', time.format('h:mm A'));
     } else if (this.face === 'flip') {
       const digits = time.format(/H/.test(this.format) ? 'HHmmss' : 'hhmmss');
-      this.el.querySelectorAll('.countdown').forEach((d, i) => { d.dataset.digit = digits[i]; });
+      this.el.querySelectorAll('.countdown').forEach((d, i) => showDigit(d, digits[i]));
       this.el.setAttribute('aria-label', time.format(/H/.test(this.format) ? 'HH:mm:ss' : 'h:mm:ss A'));
     } else {
       this.el.dateTime = time.toISOString();
