@@ -35,3 +35,5 @@ body {
 [data-theme] .input:not(:is(:focus, :focus-within, :user-invalid)) { border-color: var(--body-color); }
 /* A primary button takes the same outline (colors.css gives a filled button its color as border, which ties with .btn). */
 [data-theme] .btn.primary { border-color: var(--body-color); }
+/* Light mode: the secondary button takes the same outline (its color as border sits on the secondary shadow, rule 17). */
+[data-theme=light] .btn.secondary { border-color: var(--body-color); }

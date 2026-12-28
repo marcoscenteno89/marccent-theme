@@ -431,6 +431,7 @@
   :where(:scope)[data-theme] .bg, [data-theme] .bg, .btn { border: var(--border-width) solid var(--body-color); box-shadow: 6px 6px 0 var(--secondary); }
   :where(:scope)[data-theme] .input:not(:is(:focus, :focus-within, :user-invalid)), [data-theme] .input:not(:is(:focus, :focus-within, :user-invalid)) { border-color: var(--body-color); }
   :where(:scope)[data-theme] .btn.primary, [data-theme] .btn.primary { border-color: var(--body-color); }
+  :where(:scope)[data-theme=light] .btn.secondary, [data-theme=light] .btn.secondary { border-color: var(--body-color); }
 }
 
 /* Minimal (styles/themes/minimal.css) */
