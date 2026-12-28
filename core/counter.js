@@ -1,5 +1,6 @@
 import { Cleanup } from './cleanup';
 import { setButton } from './set-button';
+import { dispatch } from './dispatch';
 
 /*
  * Counter and Stopwatch (components/ui/counter.js) in plain JS.
@@ -46,7 +47,7 @@ const setupCounter = (el) => {
     const time = splitTime(Date.now() - started);
     started = null;
     show(0);
-    el.dispatchEvent(new CustomEvent('marccent:stop', { detail: time, bubbles: true }));
+    dispatch(el, 'marccent:stop', time);
   };
   const watch = new MutationObserver(() => (el.hasAttribute('data-active') ? start() : stop()));
   watch.observe(el, { attributes: true, attributeFilter: [ 'data-active' ] });

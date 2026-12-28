@@ -3,6 +3,7 @@
  */
 import { make } from './make';
 import { iconButton } from './icon-button';
+import { dispatch } from './dispatch';
 
 /**
  * addTags: tags with the text's added. Commas split it ("red, green" is two); each is trimmed, and empty ones,
@@ -69,7 +70,7 @@ const tagInput = (root) => {
       entry.focus();
     })));
     entry.disabled = Boolean(maximum) && tags.length >= maximum;
-    root.dispatchEvent(new CustomEvent('marccent:tags', { detail: tags, bubbles: true }));
+    dispatch(root, 'marccent:tags', tags);
   };
   const commit = () => {
     use(addTags(tags, entry.value, maximum));

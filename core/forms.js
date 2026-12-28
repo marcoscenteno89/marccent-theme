@@ -11,6 +11,8 @@
 import { define } from './enhance';
 import { listen } from './listen';
 import { setButton } from './set-button';
+import { dispatch } from './dispatch';
+import { setAttr } from './set-attr';
 import { formValues } from '../lib/helpers';
 
 // A Button's state (the React Button's STATES, removed by #1213): its icon, color class and what its live region says.
@@ -56,7 +58,7 @@ const submitter = (form) => {
     if (button) setState(form, button, 'loading');
     let end = 'done';
     try {
-      form.dispatchEvent(new CustomEvent('marccent:submit', { detail, bubbles: true }));
+      dispatch(form, 'marccent:submit', detail);
       await pending;
     } catch (err) {
       end = 'error';
@@ -98,7 +100,7 @@ define('step-form', (form) => {
   const show = (to) => {
     current = to;
     steps.forEach((s, i) => { s.hidden = i !== to; });
-    tabs.forEach((t, i) => (i === to ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current')));
+    tabs.forEach((t, i) => setAttr(t, 'aria-current', i === to ? 'step' : null));
     back.disabled = to === 0;
     back.classList.toggle('disabled', to === 0);
     next.type = to === last ? 'submit' : 'button';
@@ -109,9 +111,7 @@ define('step-form', (form) => {
   const go = (to) => {
     for (let i = current; i < to; i++) if (!valid(i)) return show(i); // stop at the first invalid step
     show(to);
-    form.dispatchEvent(new CustomEvent('marccent:step', {
-      detail: { index: to, values: formValues(form) }, bubbles: true,
-    }));
+    dispatch(form, 'marccent:step', { index: to, values: formValues(form) });
   };
 
   show(current);

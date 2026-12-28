@@ -6,6 +6,7 @@
  * (detail: the value), bubbling. The tabs are the TabBar's (define 'tab-bar').
  */
 import { listen } from './listen';
+import { dispatch } from './dispatch';
 
 // Every language's code now: its editor's textarea (the field, once an editor has opened) or its read-only <pre>.
 const valueOf = (box) => Object.fromEntries(
@@ -22,5 +23,5 @@ const valueOf = (box) => Object.fromEntries(
 export const codeTabs = (box) => listen(box, 'input', (event) => {
   const editor = event.target.closest?.('[data-component="code"][data-language]');
   if (!editor || !box.contains(editor)) return;
-  box.dispatchEvent(new CustomEvent('marccent:change', { detail: valueOf(box), bubbles: true }));
+  dispatch(box, 'marccent:change', valueOf(box));
 });

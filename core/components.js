@@ -9,6 +9,7 @@ import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { setButton } from './set-button';
+import { dispatch } from './dispatch';
 import { toastSI, setupToast } from './toasts';
 import { setupSliderPager } from './slider-pager';
 import { Slider } from './slider';
@@ -34,7 +35,7 @@ const setToggle = (btn, attr, on) => {
   btn.setAttribute(attr, on);
   const icon = on ? btn.dataset.activeIcon : btn.dataset.icon;
   if (icon) setButton(btn, { icon });
-  btn.dispatchEvent(new CustomEvent('marccent:toggle', { detail: on, bubbles: true }));
+  dispatch(btn, 'marccent:toggle', on);
 };
 
 /*

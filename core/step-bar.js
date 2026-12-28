@@ -1,3 +1,6 @@
+import { dispatch } from './dispatch';
+import { setAttr } from './set-attr';
+
 /*
  * StepBar (nav.js (React, removed by task 131)): steps as chevrons; clicking one picks it. The steps before the current one are
  * filled and show a check, the current one takes the gradient and aria-current="step", the rest are a neutral.
@@ -13,8 +16,7 @@ const paintStep = (step, i, current) => {
   step.classList.toggle('bg-gradient', i === current);
   step.style.color = i > current ? 'inherit' : 'var(--light)';
   step.style.backgroundColor = i > current ? pendingFill : '';
-  if (i === current) step.setAttribute('aria-current', 'step');
-  else step.removeAttribute('aria-current');
+  setAttr(step, 'aria-current', i === current ? 'step' : null);
   const num = step.querySelector(':scope > strong');
   if (num) {
     num.innerHTML = i < current
@@ -36,10 +38,9 @@ const stepBar = (nav) => {
   const stops = steps.map((step, i) => {
     const onClick = () => {
       // Before the bar moves, the owner may refuse the pick (canceled); then nothing moves and no pick is sent.
-      const before = new CustomEvent('marccent:before-pick', { detail: { index: i }, bubbles: true, cancelable: true });
-      if (!nav.dispatchEvent(before)) return;
+      if (!dispatch(nav, 'marccent:before-pick', { index: i }, true)) return;
       move(i);
-      nav.dispatchEvent(new CustomEvent('marccent:pick', { detail: { index: i }, bubbles: true }));
+      dispatch(nav, 'marccent:pick', { index: i });
     };
     step.addEventListener('click', onClick);
     return () => step.removeEventListener('click', onClick);

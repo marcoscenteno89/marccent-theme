@@ -6,6 +6,7 @@
 import { listen } from './listen';
 import { drawPagination, wirePagination } from './pagination';
 import { make } from './make';
+import { setAttr } from './set-attr';
 
 // A cell value as a number when it reads as one ("12", "-3.5"), else null.
 const asNumber = (value) => {
@@ -162,11 +163,7 @@ const drawHeaders = (headers, sort) => {
       return;
     }
     const sorted = ariaSort(sort, String(i));
-    if (sorted) {
-      th.setAttribute('aria-sort', sorted);
-    } else {
-      th.removeAttribute('aria-sort');
-    }
+    setAttr(th, 'aria-sort', sorted ?? null);
     icon.className = `fa-solid fa-${sortIcon(sort, String(i))}${sorted ? '' : ' opacity-50'}`;
     icon.parentElement.classList.toggle('text-primary', !!sorted);
   });

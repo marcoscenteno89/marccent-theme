@@ -1,3 +1,6 @@
+import { dispatch } from './dispatch';
+import { setAttr } from './set-attr';
+
 /*
  * Pagination (the React Pagination, removed by #1213) on its server-rendered markup: first, previous, one button per page, next,
  * last. A click on a [data-page] button that isn't disabled sets the current page to its value. Only the buttons'
@@ -64,15 +67,14 @@ const wirePagination = (nav) => {
     const atEnd = page === pages;
     cells.forEach((btn) => {
       const on = Number(btn.dataset.page) === page;
-      if (on) btn.setAttribute('aria-current', 'page');
-      else btn.removeAttribute('aria-current');
+      setAttr(btn, 'aria-current', on ? 'page' : null);
     });
     if (first) { first.dataset.page = 1; first.disabled = atStart; }
     if (prev) { prev.dataset.page = page - 1; prev.disabled = atStart; }
     if (next) { next.dataset.page = page + 1; next.disabled = atEnd; }
     if (last) { last.dataset.page = pages; last.disabled = atEnd; }
     nav.style.setProperty('--cols', nav.querySelectorAll('[data-page]').length);
-    nav.dispatchEvent(new CustomEvent('marccent:page', { detail: page, bubbles: true }));
+    dispatch(nav, 'marccent:page', page);
   };
 
   const onClick = (e) => {

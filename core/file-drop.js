@@ -1,5 +1,6 @@
 import { make } from './make';
 import { iconButton } from './icon-button';
+import { dispatch } from './dispatch';
 
 // "2.4 MB": a size people read.
 const fileSize = (bytes) => {
@@ -85,7 +86,7 @@ const fileDrop = (root) => {
     files = next;
     setFiles(input, files);
     draw(rejected);
-    root.dispatchEvent(new CustomEvent('marccent:files', { detail: files, bubbles: true }));
+    dispatch(root, 'marccent:files', files);
   };
   const take = (incoming) => {
     const { ok, rejected } = checkFiles(incoming, rules);

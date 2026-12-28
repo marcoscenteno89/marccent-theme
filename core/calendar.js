@@ -14,6 +14,8 @@ import { parseList } from '../lib/helpers';
 import { cx } from '../lib/cx';
 import { make } from './make';
 import { iconButton } from './icon-button';
+import { dispatch } from './dispatch';
+import { setAttr } from './set-attr';
 
 [ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax, relativeTime, dayOfYear, isLeapYear ]
   .forEach((plugin) => dayjs.extend(plugin));
@@ -35,7 +37,7 @@ const KEY = 'YYYY-MM-DD';
 const readEvents = (el) => {
   if (!el.dataset.events) return [];
   return parseList(el.dataset.events, (error) => {
-    el.dispatchEvent(new CustomEvent('marccent:error', { detail: { kind: 'calendar', element: el, error }, bubbles: true }));
+    dispatch(el, 'marccent:error', { kind: 'calendar', element: el, error });
   })
     .map((ev) => ({ ...ev, at: dayjs(ev.date) }))
     .filter((ev) => ev.at.isValid());
@@ -214,8 +216,7 @@ export function calendar(el, options = {}) {
       const end = isEnd(day);
       button.tabIndex = day.isSame(cursor, 'day') ? 0 : -1;
       button.setAttribute('aria-selected', String(end || inRange(day)));
-      if (day.isToday()) button.setAttribute('aria-current', 'date');
-      else button.removeAttribute('aria-current');
+      setAttr(button, 'aria-current', day.isToday() ? 'date' : null);
       button.disabled = !allowed(day);
       button.className = cx('calendar-day col-center ratio-square pad-0', end && 'is-end', day.month() !== cursor.month() && 'is-outside');
     }
@@ -290,7 +291,7 @@ export function calendar(el, options = {}) {
 
   const emit = (value) => {
     onChange?.(value);
-    el.dispatchEvent(new CustomEvent('marccent:change', { detail: value, bubbles: true }));
+    dispatch(el, 'marccent:change', value);
   };
 
   const pick = (d) => {
