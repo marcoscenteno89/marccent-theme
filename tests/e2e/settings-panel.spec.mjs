@@ -68,6 +68,12 @@ test('Accordion: open is a number, multiple a checkbox, content a gap; labels sh
 
   // Each generated field is a row with its label, in settings.json's order.
   await expect(form.locator('[data-field]')).toHaveCount(3);
+  // Each row is Field's markup: data-component="field" and the classes field, joined, sub-x.
+  const rows = await form.locator('[data-field]').evaluateAll((els) => els.map((el) => ({ component: el.dataset.component, classes: [ ...el.classList ] })));
+  for (const row of rows) {
+    expect(row.component).toBe('field');
+    expect(row.classes).toEqual(expect.arrayContaining([ 'field', 'joined', 'sub-x' ]));
+  }
   await expect(form.locator('.field-label').nth(0)).toHaveText('Open');
   await expect(form.locator('.field-label').nth(1)).toHaveText('Multiple');
   await expect(form.locator('.field-label').nth(2)).toHaveText('Content');

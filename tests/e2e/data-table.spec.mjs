@@ -39,10 +39,10 @@ test('paging: the pager pages the rows, follows the filter, and goes when the ta
   const problems = [];
   page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
   page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
+  // The cookie banner loads on its own and sits at the bottom of the viewport, over the pager's buttons. Answered before the
+  // page loads, it never shows (this test is about paging). Dismissing it after the load missed a banner that came late.
+  await page.context().addCookies([ { name: 'marccent_consent', value: 'no', url: testInfo.project.use.baseURL } ]);
   await page.goto('/#dataTable');
-  // The cookie banner sits at the bottom of the viewport and can cover the pager's buttons: dismiss it (this test is about paging).
-  const noThanks = page.getByRole('button', { name: 'No thanks' });
-  if (await noThanks.isVisible()) await noThanks.click();
   await page.evaluate(() => {
     const rows = Array.from({ length: 25 }, (_, i) => `<tr><td data-value="${i + 1}">Row ${i + 1}</td></tr>`).join('');
     const section = document.createElement('section');

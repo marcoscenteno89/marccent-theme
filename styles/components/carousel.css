@@ -15,8 +15,6 @@
 
 /* The theme's carousels' slides (the palette cards, the design cards, the palette swatches): their own width and height.
    Unlayered like Swiper's slide rules above, which set width and height on every slide and would win over a layered rule. */
-.theme-palette-slide { width: 11rem; height: auto; }
-.theme-design-slide { width: 12rem; height: auto; }
 .theme-swatch-slide { width: auto; }
 
 /* Before its script runs (a carousel the server wrote, its slides in a [data-slot]: a WordPress island), the slides
@@ -39,13 +37,12 @@
 .slider-slide { width: var(--slide-width, 17rem); height: auto; }
 .slider-pager { margin-top: -2rem; border-radius: 99px; z-index: 2; }
 .slider-pager-compact { font-size: var(--text-sm); }
+.slider-pager.slider-pager-flush { margin-top: 0; }
 .slider-pager-button { border: 0; background: none; color: inherit; cursor: pointer; }
 .slider-pager-compact .slider-pager-button { padding: .3em .5em; }
 .slider-pager-icon { width: 1.75em; }
 
-/* ANIMATION PICKER (components/visuals/animations.js): the slider of animations under the player. Its padding leaves room
-   for a hovered card (its glow reaches 2.5rem out, hovers.css, and it grows 5%). Each card's animation is 160px tall. */
-.animation-picker { padding: 3.5rem; }
+/* ANIMATION PICKER (core/anim-player.js): each card's animation is 160px tall. */
 .animation-picker-art { height: 160px; }
 /* The cards' Play buttons (core/anim-player.js): not .btn, so no touch-target rule of the button's. Rule 16: 44 px high. */
 [data-component="anim-player"] [data-name="play"] { min-height: 44px; }

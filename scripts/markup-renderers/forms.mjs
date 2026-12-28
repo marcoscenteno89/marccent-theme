@@ -11,6 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { DESIGNS } from '../../lib/designs.gen.js';
 import { esc } from '../../lib/util/escape.js';
+import { pagerHtml, carouselHtml } from '../../core/markup-html.js';
 
 // An attribute, as React writes it: left out when there's no value (an empty string is written).
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
@@ -161,26 +162,12 @@ const swatch = (p, inUse) => `<button type="button" data-component="button" data
   + ` aria-label="${esc(`Use palette ${p.id}: ${p.primary.hex} and ${p.secondary.hex}`)}" title="${esc(`${p.primary.hex} · ${p.secondary.hex}`)}"`
   + ` style="${paletteColors(p)}"></button>`;
 
-const swatchPager = '<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic theme-slider-pager theme-swatch-pager justify-self-center position-relative">'
-  + '<button data-component="button" data-name="prev" type="button" class="col-center theme-slider-pager-button theme-swatch-pager-button" aria-label="Previous slide"><i data-component="icon" class="fa-solid fa-arrow-left theme-pager-icon" aria-hidden="true"></i></button>'
-  + '<span class="fw-bold text-nowrap"></span>'
-  + '<button data-component="button" data-name="next" type="button" class="col-center theme-slider-pager-button theme-swatch-pager-button" aria-label="Next slide"><i data-component="icon" class="fa-solid fa-arrow-right theme-pager-icon" aria-hidden="true"></i></button></div>';
+// The swatches' pager (core/markup-html.js, the compact one, with no top margin).
+const swatchPager = () => pagerHtml({ compact: true, flush: true });
 
 const swatchesControl = () => '<div class="swiper w-100 theme-swatch-pad"><div class="swiper-wrapper">'
   + PALETTES.map((p) => `<div class="swiper-slide theme-swatch-slide">${swatch(p, p.id === IN_USE_PALETTE.id)}</div>`).join('')
-  + `</div></div>${swatchPager}`;
-
-// A carousel with its pager (core/palette-cards.js and core/design-cards.js carousel): slides of the given class (its width and
-// height are in styles/components/carousel.css), then the pager.
-const carousel = (label, slideClass, slides) => `<div data-component="carousel" class="grid cols-1 gap-sm" aria-label="${esc(label)}">`
-  + '<div class="swiper w-100 theme-carousel-track"><div class="swiper-wrapper">'
-  + slides.map((html) => `<div class="swiper-slide ${slideClass}">${html}</div>`).join('')
-  + '</div></div>'
-  + '<div data-component="slider-pager" class="center gap-0 bg border shadow-sm hover-holographic theme-slider-pager theme-carousel-pager justify-self-center position-relative">'
-  + '<button data-component="button" data-name="prev" type="button" class="col-center theme-slider-pager-button" aria-label="Previous slide">'
-  + `${icon('arrow-left')}</button><span class="fs-sm fw-bold pad-x-sm"></span>`
-  + '<button data-component="button" data-name="next" type="button" class="col-center theme-slider-pager-button" aria-label="Next slide">'
-  + `${icon('arrow-right')}</button></div></div>`;
+  + `</div></div>${swatchPager()}`;
 
 // One saved palette as a card (core/palette-cards.js paletteCard): its gradient band, its two colors, use and delete.
 const paletteCard = (p, inUse) => {
@@ -198,15 +185,17 @@ const paletteCard = (p, inUse) => {
 };
 
 // The add-palette dialog, with the in-use palette's colors in its pickers (core/palette-cards.js).
-const paletteDialog = (id, current) => `<dialog data-component="modal" id="${id}" class="bg border round shadow pad">`
-  + '<div class="row gap-sm items-center"><h3 class="h6 text-uppercase">Add New Theme</h3>'
-  + `<button type="button" data-close class="btn-plain" aria-label="Close">${buttonIcon('xmark')}</button></div>`
-  + '<form data-palette-form class="grid cols-1 gap-sm">'
+// The dialog is Modal's markup (overlays.mjs modal): the title and Close in one header row, the form as the body.
+const paletteDialog = (id, current) => `<dialog data-component="modal" id="${id}" class="modal bg-page border round shadow" aria-labelledby="${id}-title">`
+  + '<div data-component="modal-panel" class="grid cols-1 gap-0 divide">'
+  + `<div class="header pad"><h2 id="${id}-title" class="h5">Add New Theme</h2>`
+  + `<button type="button" class="btn" data-component="button" aria-label="Close" data-close="true">${icon('xmark', { className: 'btn-icon' })}</button></div>`
+  + '<form data-palette-form class="pad grid cols-1 gap-sm">'
   + `<label class="grid cols-1 gap-xs">Primary color<input type="color" name="primary" required value="${esc(current.primary.hex)}"></label>`
   + `<label class="grid cols-1 gap-xs">Secondary color<input type="color" name="secondary" required value="${esc(current.secondary.hex)}"></label>`
   + '<p class="fs-sm opacity-75">Pick the same color twice for a single-color theme.</p>'
   + `<button type="submit" class="btn" data-component="button">${icon('circle-plus', { className: 'btn-icon' })}<span class="btn-text">Create Theme</span></button>`
-  + '</form></dialog>';
+  + '</form></div></dialog>';
 
 // The palette cards' inside (core/palette-cards.js render): the heading, the carousel with Add palette first, the dialog.
 const paletteCardsControl = (ids) => {
@@ -215,7 +204,7 @@ const paletteCardsControl = (ids) => {
     + ` data-opens="${dialogId}">${icon('circle-plus')}<span class="fs-sm">Add palette</span></button>`;
   const cards = PALETTES.map((p) => paletteCard(p, p.id === IN_USE_PALETTE.id));
   return `<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100"><h3 class="h6 text-uppercase">Palette: ${esc(IN_USE_PALETTE.id)}</h3>`
-    + carousel('Palettes', 'theme-palette-slide', [ add, ...cards ]) + '</div>' + paletteDialog(dialogId, IN_USE_PALETTE);
+    + carouselHtml({ label: 'Palettes', slideWidth: '11rem', slides: [ add, ...cards ] }) + '</div>' + paletteDialog(dialogId, IN_USE_PALETTE);
 };
 
 // One design style as a card, in that style (core/design-cards.js designCard): its name, what it is, and a Use toggle.
@@ -231,7 +220,7 @@ const designCard = (d, active, dark) => `<div data-component="design-card" data-
 // The design cards' inside (core/design-cards.js render): the heading names the style in use, its card first in the carousel.
 const designCardsControl = () => '<div class="bg border round shadow pad grid cols-1 gap-sm grid-top h-100">'
   + `<h3 class="h6 text-uppercase">Design style: ${esc(designTitle(DEFAULT_DESIGN))}</h3>`
-  + carousel('Design styles', 'theme-design-slide', DESIGN_OPTIONS.map((d) => designCard(d, d.id === DEFAULT_DESIGN, DARK)))
+  + carouselHtml({ label: 'Design styles', slideWidth: '12rem', slides: DESIGN_OPTIONS.map((d) => designCard(d, d.id === DEFAULT_DESIGN, DARK)) })
   + '</div>';
 
 // MiniThemeEditor (theme/mini-theme-editor.js) with the default theme: its design style, mode, glass, palette squares and reset.

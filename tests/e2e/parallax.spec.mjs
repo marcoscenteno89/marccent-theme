@@ -114,3 +114,82 @@ test.describe('parallax scene (.parallax class)', () => {
     });
   });
 });
+
+// Task 210: the CSS path (animation-timeline: view(), styles/base/animations.css) and the JS fallback (core/parallax.js)
+// must draw the same Y. The check runs over the element's own view: from its entering the bottom of the window to its
+// leaving the top (0% to 100% of view progress). Outside that range the CSS keeps its end values (fill both) while the
+// JS keeps moving, so the two are only defined to agree inside it. Both boxes are the same height as their scene, which
+// is the case where the CSS (100% of the element) and the JS (the parent's height) give the same number.
+test.describe('CSS and JS agree (task 210)', () => {
+  // Scene: 100vh of page, the scene (height 100vh) with one box of speed 0.2 inside it, then 100vh of page.
+  const buildAgreeScene = () => {
+    const scene = document.createElement('div');
+    scene.id = 'parallax-agree';
+    scene.setAttribute('style', 'position:relative;height:100vh;overflow:clip');
+    scene.innerHTML = '<div data-component="parallax" data-speed=".2" class="parallax" style="position:absolute;inset:0;background:rgb(255 0 0 / .4)"></div>';
+    const before = document.createElement('div');
+    before.style.height = '100vh';
+    const after = document.createElement('div');
+    after.style.height = '100vh';
+    document.body.append(before, scene, after);
+  };
+
+  test('the box is drawn at the same Y by CSS and by JS at 0, 25, 50, 75 and 100% of its view', async ({ page, context }, testInfo) => {
+    const width = testInfo.project.name;
+    const errors = [];
+    const watch = (p, label) => {
+      p.on('console', (message) => { if (message.type() === 'error') errors.push(`${label} console: ${message.text()}`); });
+      p.on('pageerror', (error) => errors.push(`${label} page error: ${error.message}`));
+    };
+    // The JS page: CSS.supports('animation-timeline') answers false, so core/components.js loads core/parallax.js.
+    const jsPage = await context.newPage();
+    await jsPage.addInitScript(() => {
+      const real = CSS.supports.bind(CSS);
+      CSS.supports = (...args) => (args[0] === 'animation-timeline' ? false : real(...args));
+    });
+    watch(page, 'css');
+    watch(jsPage, 'js');
+
+    const setup = async (p) => {
+      await p.goto('/#parallax');
+      await p.evaluate(() => document.fonts.ready);
+      await p.evaluate(buildAgreeScene);
+    };
+    await setup(page);
+    await setup(jsPage);
+    // The JS page: the animation is off so only the JS moves the box (the CSS is still there, and would add to it).
+    await jsPage.evaluate(() => { document.querySelector('#parallax-agree .parallax').style.animation = 'none'; });
+    await jsPage.waitForFunction(() => document.querySelector('#parallax-agree .parallax').style.translate !== '');
+    expect(await jsPage.evaluate(() => CSS.supports('animation-timeline', 'view()'))).toBe(false);
+    expect(await page.evaluate(() => CSS.supports('animation-timeline', 'view()'))).toBe(true);
+
+    // The element's view range in page coordinates: scrollY from (top - innerHeight) to (top + height).
+    const range = await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      const box = document.querySelector('#parallax-agree').getBoundingClientRect();
+      const top = box.top + window.scrollY;
+      return { start: top - window.innerHeight, end: top + box.height, height: box.height, vh: window.innerHeight };
+    });
+    const rows = [];
+    for (const share of [ 0, 0.25, 0.5, 0.75, 1 ]) {
+      const y = Math.round(range.start + share * (range.end - range.start));
+      const drawn = {};
+      for (const [ label, p ] of [ [ 'css', page ], [ 'js', jsPage ] ]) {
+        await p.evaluate((at) => window.scrollTo(0, at), y);
+        await p.evaluate(nextFrames);
+        drawn[label] = await p.locator('#parallax-agree .parallax').evaluate(translateY);
+      }
+      rows.push({ share, scrollY: y, css: drawn.css, js: drawn.js, difference: drawn.css - drawn.js });
+      await shot(page, page.locator('#parallax-agree'), join(SHOTS, `parallax-agree-${width}-css-${share}.png`));
+      await shot(jsPage, jsPage.locator('#parallax-agree'), join(SHOTS, `parallax-agree-${width}-js-${share}.png`));
+    }
+    testInfo.annotations.push({ type: 'agree', description: JSON.stringify({ range, rows }) });
+    console.log(`parallax agree (${width}): ${JSON.stringify({ range, rows })}`);
+
+    for (const row of rows) {
+      expect(Math.abs(row.difference), `at ${row.share * 100}%: css ${row.css}px, js ${row.js}px`).toBeLessThanOrEqual(1);
+    }
+    expect(errors, errors.join('\n')).toEqual([]);
+    await jsPage.close();
+  });
+});

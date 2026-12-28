@@ -1,4 +1,5 @@
 import { define, defineLazy } from './enhance';
+import { parseList } from '../lib/helpers';
 import { keepTabInside, rememberOpener, returnFocus } from '../lib/dialog-focus';
 import { closeMenus } from './close-menus';
 import { keepPlaced } from './place';
@@ -7,8 +8,12 @@ import { watchScrolled } from './scrolled';
 import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
+import { setButton } from './set-button';
+import { Storage } from '../lib/util/class';
+import { MS } from '../lib/util/time';
 import { toastSI, setupToast } from './toasts';
-import { connectPager, setupSliderPager } from './slider-pager';
+import { setupSliderPager } from './slider-pager';
+import { Slider } from './slider';
 import './forms'; // Form and StepForm: define() in core/forms.js
 
 /*
@@ -18,8 +23,6 @@ import './forms'; // Form and StepForm: define() in core/forms.js
  * none. Canvas backgrounds, pointer hovers and paused off-screen animations are page-wide (core/browser.js).
  */
 
-// A Button icon by name ("bars") or full classes ("fa-brands fa-github"), as ButtonIcon renders it.
-const iconClass = (icon) => `${icon.startsWith('fa-') ? icon : `fa-solid fa-${icon}`} btn-icon`;
 const listen = (target, type, fn, opts) => {
   target.addEventListener(type, fn, opts);
   return () => target.removeEventListener(type, fn, opts);
@@ -32,15 +35,15 @@ const all = (stops) => () => stops.forEach((stop) => { if (typeof stop === 'func
 const setToggle = (btn, attr, on) => {
   btn.setAttribute(attr, on);
   const icon = on ? btn.dataset.activeIcon : btn.dataset.icon;
-  const i = btn.querySelector('.btn-icon');
-  if (icon && i) i.className = iconClass(icon);
+  if (icon) setButton(btn, { icon });
   btn.dispatchEvent(new CustomEvent('marccent:toggle', { detail: on, bubbles: true }));
 };
 
 /*
  * Toggle button (ToggleButton): a disclosure (aria-controls → aria-expanded) or a pressed toggle (aria-pressed)
  * flips on click, swaps between data-icon and data-active-icon, and says so with a marccent:toggle event (detail: on)
- * that the nav listens to. A disclosure closes on Esc. One with a panel (popovertarget) is the browser's to open.
+ * that the nav listens to. A disclosure closes on Esc, unless data-close-on-escape="false" (the sidebar's collapse
+ * button: Esc doesn't collapse it). One with a panel (popovertarget) is the browser's to open.
  */
 define('toggle-button', (btn) => {
   if (btn.hasAttribute('popovertarget')) return;
@@ -48,9 +51,10 @@ define('toggle-button', (btn) => {
   if (!attr) return;
   const set = (on) => setToggle(btn, attr, on);
   const isOn = () => btn.getAttribute(attr) === 'true';
+  const closesOnEscape = attr === 'aria-expanded' && btn.dataset.closeOnEscape !== 'false';
   return all([
     listen(btn, 'click', () => set(!isOn())),
-    attr === 'aria-expanded' && listen(document, 'keydown', (e) => e.key === 'Escape' && isOn() && set(false)),
+    closesOnEscape && listen(document, 'keydown', (e) => e.key === 'Escape' && isOn() && set(false)),
   ]);
 });
 
@@ -159,41 +163,16 @@ define('drawer', dialog);
  * Carousel: its slides in a Swiper (the React Carousel, removed by task 164, uses the same Swiper), with the
  * pager after it: previous | "2 / 8" | next. The keyboard moves between slides (Swiper's Keyboard module).
  */
-// Swiper is loaded only on a page that has a carousel (a dynamic import: its own chunk, not in the engine's file).
-const startCarousel = (root, Swiper, { A11y }) => {
-  const container = root.querySelector(':scope > .swiper');
-  if (!container) return () => {};
-  // Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
-  root.dataset.pager = 'positions';
-  const pager = root.querySelector(':scope > [data-component="slider-pager"]');
-  const swiper = new Swiper(container, {
-    modules: [ A11y ],
-    slidesPerView: 'auto',
-    spaceBetween: 24,
-    watchSlidesProgress: true,
-    a11y: { containerMessage: 'Carousel' },
-  });
-  // The pager's count, prev and next (core/slider-pager.js, shared with the pager on its own).
-  const undo = connectPager(swiper, { container, pager });
-  return () => {
-    undo();
-    swiper.destroy(true, true);
-  };
-};
-
 // SliderPager on its own: the Swiper before it is the slider it pages (core/slider-pager.js). Inside a carousel, the carousel's.
 define('slider-pager', setupSliderPager);
 
+// Marks the carousel as run by this script (the pager counts positions). A check can read it to tell which script ran.
 define('carousel', (root) => {
-  let stop = () => {};
-  let gone = false;
-  Promise.all([ import('swiper'), import('swiper/modules') ]).then(([ { default: Swiper }, modules ]) => {
-    if (!gone) stop = startCarousel(root, Swiper, modules);
-  });
-  return () => {
-    gone = true;
-    stop();
-  };
+  const container = root.querySelector(':scope > .swiper');
+  if (!container) return () => {};
+  root.dataset.pager = 'positions';
+  const pager = root.querySelector(':scope > [data-component="slider-pager"]');
+  return new Slider(container, { label: 'Carousel', pager }).start();
 });
 
 // FileDrop: drop zone, checks and the list of chosen files (core/file-drop.js).
@@ -233,25 +212,31 @@ defineLazy('radar', () => import('./radar').then(({ setupRadar }) => setupRadar)
 defineLazy('blur-digit', () => import('./countdown').then(({ watchCountdown }) => (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined)));
 
 /*
- * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
- * aria-label and title, like Menu iconOnly) and its dropdowns hidden (no icon-only form). (The phone layout, a top
- * bar with the content in a Drawer, is the server's to render.)
+ * Sidebar: [data-collapse] (a Toggle button: aria-controls the sidebar, data-close-on-escape="false") narrows it to its
+ * icons and back, remembered in this browser. Its icon and aria-expanded are the toggle button's; this follows its
+ * marccent:toggle event (detail: expanded): its links' names hidden (into aria-label and title, like Menu iconOnly)
+ * and its dropdowns hidden (no icon-only form). The state is saved with Storage. A value saved before that (the
+ * "1" / "0" under LEGACY_SAVED, with no expiry) still counts until the next toggle replaces it. (The phone layout, a
+ * top bar with the content in a Drawer, is the server's to render.)
  */
-const SAVED = 'marccent-sidebar-collapsed';
+const SAVED = 'marccent-sidebar-state';
+const LEGACY_SAVED = 'marccent-sidebar-collapsed';
+const SAVED_FOR = 365 * MS.DAY;
 define('sidebar', (sidebar) => {
   const button = sidebar.querySelector('[data-collapse]');
   if (!button) return;
-  const set = (on) => {
-    sidebar.classList.toggle('collapsed', on);
-    button.setAttribute('aria-expanded', !on);
-    button.setAttribute('aria-label', on ? 'Expand sidebar' : 'Collapse sidebar');
-    const i = button.querySelector('.btn-icon');
-    if (i) i.className = iconClass(on ? 'angles-right' : 'angles-left');
-    sidebar.querySelectorAll('.menu-dropdown').forEach((d) => { d.hidden = on; });
+  const storage = new Storage();
+  const apply = (collapsed) => {
+    sidebar.classList.toggle('collapsed', collapsed);
+    button.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    // The Drawer's copy of the menu (a dialog, the phone layout's) keeps its names: only the sidebar's own menu collapses.
+    const own = (el) => !el.closest('dialog');
+    sidebar.querySelectorAll('.menu-dropdown').forEach((d) => { if (own(d)) d.hidden = collapsed; });
     sidebar.querySelectorAll('.menu-link > .text-truncate').forEach((t) => {
+      if (!own(t)) return;
       const link = t.parentElement;
-      t.hidden = on;
-      if (on) {
+      t.hidden = collapsed;
+      if (collapsed) {
         link.setAttribute('aria-label', t.textContent);
         link.title = t.textContent;
       } else {
@@ -260,11 +245,31 @@ define('sidebar', (sidebar) => {
       }
     });
   };
-  try { if (localStorage.getItem(SAVED) === '1') set(true); } catch {}
-  return listen(button, 'click', () => {
-    const on = !sidebar.classList.contains('collapsed');
-    set(on);
-    try { localStorage.setItem(SAVED, on ? '1' : '0'); } catch {}
+  const readCollapsed = () => {
+    try {
+      const saved = storage.get(SAVED);
+      if (saved !== null) return saved === true;
+      return localStorage.getItem(LEGACY_SAVED) === '1';
+    } catch {
+      return false;
+    }
+  };
+  const writeCollapsed = (collapsed) => {
+    try {
+      storage.set(SAVED, collapsed, SAVED_FOR);
+      localStorage.removeItem(LEGACY_SAVED);
+    } catch {}
+  };
+  // The markup says expanded: a saved collapsed state sets the toggle button (its aria-expanded and icon) to match.
+  const collapsed = readCollapsed();
+  button.setAttribute('aria-expanded', String(!collapsed));
+  setButton(button, { icon: collapsed ? button.dataset.icon : button.dataset.activeIcon });
+  apply(collapsed);
+  return listen(sidebar, 'marccent:toggle', (event) => {
+    if (event.target !== button) return;
+    const expanded = event.detail;
+    apply(!expanded);
+    writeCollapsed(!expanded);
   });
 });
 
@@ -385,15 +390,6 @@ defineLazy('tag-input', () => import('./tag-input').then(({ tagInput }) => tagIn
  * clustered unless data-cluster="false", the map fitting them unless data-fit="false"; data-title and data-embed for the
  * fallback. What's in the box until then (a no-script link) stays when nothing draws. A theme change (the mode, the palette, the design style, on <html> or the box's section) recolors it.
  */
-// data-rows: the places, or none when it isn't a JSON list (core/maps.js skips a row without a latitude and longitude).
-const rows = (json) => {
-  try {
-    const list = JSON.parse(json ?? '[]');
-    return Array.isArray(list) ? list : [];
-  } catch {
-    return [];
-  }
-};
 defineLazy('map', () => import('./maps').then(({ drawMap, restyleMap }) => (box) => {
     const d = box.dataset;
     let map = null;
@@ -403,7 +399,7 @@ defineLazy('map', () => import('./maps').then(({ drawMap, restyleMap }) => (box)
       stopWatching = null;
       map = await drawMap(box, {
         key: d.key || undefined, center: { lat: Number(d.latitude), lng: Number(d.longitude) }, zoom: Number(d.zoom) || 10,
-        rows: rows(d.rows),
+        rows: parseList(d.rows), // none when it isn't a JSON list (core/maps.js skips a row without a latitude and longitude)
         cluster: d.cluster !== 'false', fit: d.fit !== 'false', embed: d.embed, title: d.title,
       });
     }, '400px');

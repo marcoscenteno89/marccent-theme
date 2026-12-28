@@ -1,6 +1,9 @@
 /*
  * TagInput's rules, for the plain-JS engine: typed text becomes tags.
  */
+import { make } from './make';
+import { Cleanup } from './cleanup';
+import { removableList } from './removable-list';
 
 /**
  * addTags: tags with the text's added. Commas split it ("red, green" is two); each is trimmed, and empty ones,
@@ -31,29 +34,6 @@ const addTags = (tags, text, maximum = 0) => {
 // The keys that turn the typed text into tags.
 const isCommit = (e) => e.key === 'Enter' || e.key === ',';
 
-// A new element with classes and attributes.
-const make = (tag, className, attrs = {}) => {
-  const node = document.createElement(tag);
-  node.className = className;
-  for (const [ name, val ] of Object.entries(attrs)) {
-    node.setAttribute(name, val);
-  }
-  return node;
-};
-
-// One tag as TagInput renders it: its text and a remove button.
-const tagItem = (tag, remove) => {
-  const icon = make('i', 'fa-solid fa-xmark', { 'aria-hidden': 'true', 'data-component': 'icon' });
-  const button = make('button', 'btn-plain col-center circle icon-sm fs-75 hover-muted', { type: 'button', 'data-component': 'button', 'aria-label': `Remove ${tag}` });
-  button.append(icon);
-  button.addEventListener('click', remove);
-  const text = make('span', '');
-  text.textContent = tag;
-  const item = make('li', 'chip inline-row pill bg-primary-tint', { 'data-component': 'tag', 'data-name': tag });
-  item.append(text, button);
-  return item;
-};
-
 /**
  * tagInput: TagInput's behavior on its server-rendered markup, for the plain-JS engine: a
  * [data-component="tag-input"] (data-maximum for the most tags) holding a [data-tags] <ul>, the text <input data-tag-entry> and a hidden
@@ -75,10 +55,20 @@ const tagInput = (root) => {
   const use = (next) => {
     tags = next;
     hidden.value = tags.join(',');
-    list.replaceChildren(...tags.map((tag, i) => tagItem(tag, () => {
-      use(tags.filter((_, j) => j !== i));
-      entry.focus();
-    })));
+    removableList(list, tags, {
+      render: (tag) => {
+        const text = make('span', '');
+        text.textContent = tag;
+        return text;
+      },
+      onRemove: (_tag, index) => {
+        use(tags.filter((_, j) => j !== index));
+        entry.focus();
+      },
+      rowClass: 'chip inline-row pill bg-primary-tint',
+      buttonClass: 'btn-plain col-center circle icon-sm fs-75 hover-muted',
+      rowAttributes: (tag) => ({ 'data-component': 'tag', 'data-name': tag }),
+    });
     entry.disabled = Boolean(maximum) && tags.length >= maximum;
     root.dispatchEvent(new CustomEvent('marccent:tags', { detail: tags, bubbles: true }));
   };
@@ -110,16 +100,14 @@ const tagInput = (root) => {
     }
   };
 
-  entry.addEventListener('keydown', key);
-  entry.addEventListener('paste', paste);
-  entry.addEventListener('blur', commit);
-  root.addEventListener('click', focus);
+  const done = new Cleanup();
+  done.listen(entry, 'keydown', key);
+  done.listen(entry, 'paste', paste);
+  done.listen(entry, 'blur', commit);
+  done.listen(root, 'click', focus);
   use(tags);
   return () => {
-    entry.removeEventListener('keydown', key);
-    entry.removeEventListener('paste', paste);
-    entry.removeEventListener('blur', commit);
-    root.removeEventListener('click', focus);
+    done.undo();
     list.replaceChildren();
   };
 };

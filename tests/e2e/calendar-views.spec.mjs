@@ -40,7 +40,7 @@ test('the title zooms month → year → decade, a year cell clamps the day, and
   const root = page.locator('#views-check');
   const title = root.locator('.calendar-title');
   const month = root.locator('[role="grid"]');
-  const cells = root.locator('.calendar-cells .calendar-cell');
+  const cells = root.locator('.board .calendar-cell');
   await expect(month).toBeVisible({ timeout: 10000 });
   mkdirSync(SHOTS, { recursive: true });
 
@@ -161,6 +161,23 @@ test('the month is a board: days are 44 px, a phone month scrolls inside the cal
     expect(box.height, 'day height').toBeGreaterThanOrEqual(44);
   }
 
+  // A day is a grid of its number and its event dots (the grid classes on the button), with the number centred across it.
+  const layout = await days.evaluateAll((els) => els.map((el) => {
+    const box = el.getBoundingClientRect();
+    const time = el.querySelector('time').getBoundingClientRect();
+    return {
+      display: getComputedStyle(el).display,
+      aspect: getComputedStyle(el).aspectRatio,
+      centreOffset: Math.abs(time.left + time.width / 2 - (box.left + box.width / 2)),
+    };
+  }));
+  for (const day of layout) {
+    expect(day.display, 'day display').toBe('grid');
+    expect(day.aspect, 'day aspect ratio').toBe('1 / 1');
+    expect(day.centreOffset, 'day number centred across the day').toBeLessThanOrEqual(1);
+  }
+  await board.screenshot({ path: `${SHOTS}/calendar-day-layout-${width}.png`, animations: 'disabled' });
+
   // The page never scrolls sideways. A phone month is wider than the card: it scrolls inside the board instead.
   const pageWidths = await page.evaluate(() => ({
     scroll: document.documentElement.scrollWidth,
@@ -201,6 +218,88 @@ test('the month is a board: days are 44 px, a phone month scrolls inside the cal
   expect(ring.day.left - ring.ringReach, 'focus ring is not cut off on the left').toBeGreaterThanOrEqual(ring.portLeft - 0.5);
   expect(ring.day.right + ring.ringReach, 'focus ring is not cut off on the right').toBeLessThanOrEqual(ring.portRight + 0.5);
   await root.screenshot({ path: `${SHOTS}/calendar-board-${width}-focus.png`, animations: 'disabled' });
+
+  expect(errors, errors.join('\n')).toEqual([]);
+});
+
+// The year and the decade are a Board of three columns (core/calendar.js: drawDates): twelve cells, each at least 44 by
+// 44 px, the page never scrolls sideways, and the keyboard works the same as in the month view (Tab reaches a cell,
+// Enter picks it: the cell is a button). Each state is saved to test-results/shots/ at each width.
+test('the year and the decade are a board of three columns, 44 px cells, and Enter picks a cell', async ({ page }, testInfo) => {
+  const width = testInfo.project.name;
+  const errors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+
+  await page.goto('/#calendar');
+  await page.evaluate(() => document.fonts.ready);
+  const article = page.locator('section[id="calendar"] > article').first();
+  await expect(article).toBeVisible();
+
+  await article.locator('div').first().evaluate((box) => {
+    const el = document.createElement('div');
+    el.id = 'year-board-check';
+    el.setAttribute('data-component', 'calendar');
+    el.className = 'calendar bg border round shadow pad grid cols-1 gap-sm';
+    box.append(el);
+  });
+
+  const root = page.locator('#year-board-check');
+  const title = root.locator('.calendar-title');
+  const cells = root.locator('.board .calendar-cell');
+  await expect(root.locator('[role="grid"]')).toBeVisible({ timeout: 10000 });
+  mkdirSync(SHOTS, { recursive: true });
+
+  const year = await page.evaluate(() => new Date().getFullYear());
+  const decadeStart = year - (year % 10);
+
+  // Year view: a board of 3 columns with 12 month cells.
+  await title.click();
+  await expect(title).toHaveText(`${year}`);
+  await expect(cells).toHaveCount(12);
+  const yearBoard = root.locator('.board:not([role="grid"])');
+  await expect(yearBoard).toHaveClass(/\bfixed\b/);
+  const columns = async (el) => (await el.evaluate((node) => getComputedStyle(node).gridTemplateColumns)).split(' ').length;
+  expect(await columns(yearBoard)).toBe(3);
+  const yearBoxes = await cells.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+  for (const box of yearBoxes) {
+    expect(box.width, 'year cell width').toBeGreaterThanOrEqual(44);
+    expect(box.height, 'year cell height').toBeGreaterThanOrEqual(44);
+  }
+  const yearScroll = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+  }));
+  expect(yearScroll.scroll, 'page horizontal scroll in the year view').toBeLessThanOrEqual(yearScroll.client);
+  await root.screenshot({ path: `${SHOTS}/calendar-year-board-${width}.png`, animations: 'disabled' });
+
+  // Decade view: a board of 3 columns with 12 year cells, each at least 44 by 44 px.
+  await title.click();
+  await expect(title).toHaveText(`${decadeStart} – ${decadeStart + 9}`);
+  await expect(cells).toHaveCount(12);
+  expect(await columns(root.locator('.board:not([role="grid"])'))).toBe(3);
+  const decadeBoxes = await cells.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+  for (const box of decadeBoxes) {
+    expect(box.width, 'decade cell width').toBeGreaterThanOrEqual(44);
+    expect(box.height, 'decade cell height').toBeGreaterThanOrEqual(44);
+  }
+  await root.screenshot({ path: `${SHOTS}/calendar-decade-board-${width}.png`, animations: 'disabled' });
+
+  // Keyboard, decade view: Tab reaches the first year cell, Enter picks it and goes to the year view (its year is the
+  // decade's first, one before the decade).
+  await cells.nth(0).focus();
+  await expect(cells.nth(0)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(title).toHaveText(`${decadeStart - 1}`);
+  await expect(cells).toHaveCount(12);
+
+  // Keyboard, year view: Enter on the first month cell goes to the month view.
+  await cells.nth(0).focus();
+  await page.keyboard.press('Enter');
+  await expect(root.locator('[role="grid"]')).toBeVisible();
+  await expect(title).toHaveText(new RegExp(`^Jan ${decadeStart - 1}$`));
 
   expect(errors, errors.join('\n')).toEqual([]);
 });

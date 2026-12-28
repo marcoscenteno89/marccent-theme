@@ -2,8 +2,9 @@
 // setup on its own element (data-component: rainbow-toggle, mode-toggle, glass-toggle, theme-reset; data-scope: "site",
 // the default, or an element's id). The markup and classes are the React components'.
 import { SITE } from '../lib/singleton';
-import { themeView } from './theme-view';
+import { ThemeControl } from './theme-control';
 import { esc } from '../lib/util/escape.js';
+import { iconHtml } from './markup-html';
 
 // The mode toggle's label: the mode it switches to (dark while light is on, and the reverse). Exported for the test.
 export const modeLabel = (isDark) => (isDark ? 'Light' : 'Dark');
@@ -26,7 +27,7 @@ const toggleButton = ({ name, icon, activeIcon, on, label, className = 'btn', st
   return `<button type="button" class="${esc(className)}" data-component="toggle-button" data-name="${esc(name)}"`
     + ` data-icon="${esc(icon)}" data-active-icon="${esc(activeIcon)}" aria-pressed="${on}"`
     + ` aria-label="${esc(label)}" title="${esc(title ?? label)}"${style ? ` style="${esc(style)}"` : ''}${disabled ? ' disabled=""' : ''}>`
-    + `<i data-component="icon" class="fa-solid fa-${esc(shown)} btn-icon" aria-hidden="true"></i><span class="btn-text">${esc(label)}</span></button>`;
+    + `${iconHtml(shown, 'btn-icon')}<span class="btn-text">${esc(label)}</span></button>`;
 };
 
 // ThemeReset's button: back to where the scope started.
@@ -64,58 +65,51 @@ const readBuiltIn = (scopeId) => {
   return getComputedStyle(el).getPropertyValue('--theme-glass').trim() === '1';
 };
 
-const setupToggle = (root) => {
-  const kind = KINDS[root.dataset.component];
-  const scope = root.dataset.scope || 'site';
-  let view = null;
-  let gone = false;
-  let builtIn = false;
-  let frame = 0;
-  let unsubscribe = () => {};
+// One toggle on the page: the kind (KINDS) gives its markup and what a press changes.
+class ThemeToggle extends ThemeControl {
+  #kind = KINDS[this.root.dataset.component];
+  #builtIn = false;
+  #frame = 0;
 
-  const render = () => {
-    if (!view || gone) return;
-    root.innerHTML = kind.html({ view, theme: view.theme, builtIn, extra: root.dataset.class ?? '' });
-  };
+  connect() {
+    this.own(() => cancelAnimationFrame(this.#frame));
+    // A toggle button's press: the toggle-button setup has flipped it, and its detail is the new state, which the
+    // setting takes (an off press turns the setting off, as the React ToggleButton's onToggle does).
+    this.listen('marccent:toggle', (event) => this.onToggle(event));
+    this.listen('click', (event) => this.onClick(event));
+  }
 
-  // The glass toggle reads the design style after a frame, as the React component does; it re-renders only on a change.
-  const checkBuiltIn = () => {
-    if (kind !== KINDS['glass-toggle'] || gone) return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const now = readBuiltIn(view.theme.scopeId);
-      if (now !== builtIn) { builtIn = now; render(); }
+  render() {
+    this.draw();
+    this.checkBuiltIn();
+  }
+
+  draw() {
+    const { view } = this;
+    this.root.innerHTML = this.#kind.html({ view, theme: view.theme, builtIn: this.#builtIn, extra: this.root.dataset.class ?? '' });
+  }
+
+  // The glass toggle reads the design style after a frame, as the React component does; it redraws only on a change.
+  checkBuiltIn() {
+    if (this.#kind !== KINDS['glass-toggle']) return;
+    cancelAnimationFrame(this.#frame);
+    this.#frame = requestAnimationFrame(() => {
+      const now = readBuiltIn(this.view.theme.scopeId);
+      if (now !== this.#builtIn) { this.#builtIn = now; this.draw(); }
     });
-  };
+  }
 
-  // A toggle button's press: the toggle-button setup has flipped it, and its detail is the new state, which the
-  // setting takes (an off press turns the setting off, as the React ToggleButton's onToggle does).
-  const onToggle = (event) => {
-    if (!view || !event.target.closest('[data-name]')) return;
-    kind.press(view, event.detail);
-  };
-  const onClick = (event) => {
-    if (!view || kind !== KINDS['theme-reset'] || !event.target.closest('[data-name="theme-reset"]')) return;
-    kind.press(view);
-  };
-  root.addEventListener('marccent:toggle', onToggle);
-  root.addEventListener('click', onClick);
+  onToggle(event) {
+    if (!this.view || !event.target.closest('[data-name]')) return;
+    this.#kind.press(this.view, event.detail);
+  }
 
-  themeView(scope === 'site' ? SITE : scope).then((v) => {
-    if (gone) return;
-    view = v;
-    unsubscribe = view.theme.subscribe(() => { render(); checkBuiltIn(); });
-    render();
-    checkBuiltIn();
-  });
+  onClick(event) {
+    if (!this.view || this.#kind !== KINDS['theme-reset'] || !event.target.closest('[data-name="theme-reset"]')) return;
+    this.#kind.press(this.view);
+  }
+}
 
-  return () => {
-    gone = true;
-    unsubscribe();
-    cancelAnimationFrame(frame);
-    root.removeEventListener('marccent:toggle', onToggle);
-    root.removeEventListener('click', onClick);
-  };
-};
+const setupToggle = (root) => new ThemeToggle(root).start();
 
 export { setupToggle as setupRainbowToggle, setupToggle as setupModeToggle, setupToggle as setupGlassToggle, setupToggle as setupThemeReset };

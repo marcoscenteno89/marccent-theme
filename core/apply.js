@@ -2,6 +2,7 @@ import { DEFAULT_DESIGN } from '../lib/design';
 import defaults from '../lib/defaults';
 import { applyScopes, paletteVars } from '../lib/theme-scope';
 import { fontVars, fontsFor, loadFonts } from '../lib/fonts';
+import { setVars } from '../lib/helpers';
 
 /**
  * applySiteTheme: puts the saved theme on <html>: the COLORS in styles/defaults.css (the only ones meant to be
@@ -13,9 +14,7 @@ import { fontVars, fontsFor, loadFonts } from '../lib/fonts';
 const applySiteTheme = (theme) => {
   const html = document.documentElement;
   const colors = paletteVars({ primary: theme.primary(), secondary: theme.secondary() });
-  for (const [ prop, v ] of Object.entries(colors)) {
-    html.style.setProperty(prop, v);
-  }
+  setVars(html, colors);
   if (theme.dark) {
     html.style.setProperty('--dark', theme.dark.hex);
   }
@@ -28,7 +27,7 @@ const applySiteTheme = (theme) => {
   // The fonts this style and the site's roles use, linked once each (lib/fonts.js); the roles' variables over the style's.
   // The role fonts are the four font* site settings on the theme (lib/singleton.js), mapped to the role names.
   const roles = { body: theme.fontBody, heading: theme.fontHeading, display: theme.fontDisplay, mono: theme.fontMono };
-  for (const [ prop, v ] of Object.entries(fontVars(roles))) html.style.setProperty(prop, v);
+  setVars(html, fontVars(roles));
   loadFonts(fontsFor(html.dataset.design, roles));
   if (theme.hover) {
     html.dataset.hover = theme.hover;
@@ -37,12 +36,10 @@ const applySiteTheme = (theme) => {
   }
   // The defaults' vars only go with the default design: pick another and they drop away.
   const own = html.dataset.design === DEFAULT_DESIGN;
-  for (const [ prop, v ] of Object.entries(defaults.vars ?? {})) {
-    if (own) {
-      html.style.setProperty(prop, v);
-    } else {
-      html.style.removeProperty(prop);
-    }
+  if (own) {
+    setVars(html, defaults.vars ?? {});
+  } else {
+    for (const prop of Object.keys(defaults.vars ?? {})) html.style.removeProperty(prop);
   }
 };
 

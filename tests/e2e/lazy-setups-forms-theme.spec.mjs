@@ -118,16 +118,26 @@ const steps = {
   },
   // A press on a palette card's Use toggle that is not in use puts that palette in use.
   'palette-cards': async (page, root) => {
+    // The consent box shows until the visitor answers it and is fixed to the bottom of a phone screen, where it can cover
+    // a card. A visitor answers it first, so the step does too (a press on "No", as the consent step does).
+    const box = page.locator('[data-component="consent"]').first();
+    await expect(box).toBeVisible({ timeout: 15000 });
+    await box.locator('[data-consent="no"]').click();
+    await expect(box).toBeHidden();
     const use = root.locator('[data-component="toggle-button"][data-palette][aria-pressed="false"]').first();
     await expect(use).toBeAttached({ timeout: 15000 });
     const palette = await use.getAttribute('data-palette');
-    // The cards are a carousel: the next slide is pressed until this card is the one under the pointer.
-    const under = () => use.evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
-    });
+    // The cards are a carousel: Next moves it until this card's slide is in view. Swiper marks the slides in view with
+    // swiper-slide-visible; a slide that has moved out of view is inert, so a click on its card can never land. The
+    // root is scrolled into view first, on every step, since the page can move under the carousel while it loads.
+    const inView = () => use.evaluate((el) => !!el.closest('.swiper-slide-visible'));
     const next = root.locator('[data-name="next"]').first();
-    for (let slide = 0; slide < 15 && !(await under()); slide++) await next.click();
+    for (let slide = 0; slide < 15; slide++) {
+      await root.scrollIntoViewIfNeeded();
+      if (await inView()) break;
+      await next.click();
+    }
+    await expect.poll(inView, { message: 'the palette card is in view' }).toBe(true);
     await use.click();
     await expect(root.locator(`[data-component="toggle-button"][data-palette="${palette}"]`)).toHaveAttribute('aria-pressed', 'true');
   },

@@ -3,10 +3,12 @@
  * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, HexGrid, HexFlip and Timeline
  * (React, removed by task 149), and the Map (React, removed by task 162)) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
- * Imports only the shared Icon (icon.mjs, with data.mjs) and lib/util/escape.js (esc): no React, no components.
+ * Imports only the shared Icon (icon.mjs) and blur digit (blur-digit.mjs), both with data.mjs, and lib/util/escape.js (esc): no
+ * React, no components.
  */
 
 import { icon } from './icon.mjs';
+import { blurDigit } from './blur-digit.mjs';
 import { esc } from '../../lib/util/escape.js';
 
 // An attribute, as React writes it: left out when there's no value.
@@ -43,6 +45,14 @@ const orbit = (f) => {
   const wedge = Math.min(40, 320 / count);
   const itemSize = `min(20cqi, calc(var(--orbit-radius) * ${(6.9 / count).toFixed(4)}))`;
   const tilt = f.tilt ?? 0;
+  // oval (its height as a share of its width; 1: a circle, and no tilt): the ring is squashed to it, items follow it. Then
+  // each item, the hub and the centre image are squashed back, so they stay round and their text upright (the wheel and
+  // the pointer stay in the ring's shape). A tilt is its own squash, and an oval is not drawn with it.
+  const oval = f.oval > 0 && !tilt ? f.oval : 1;
+  const squashed = tilt || oval !== 1;
+  const flat = tilt ? [ 1, ORBIT_SQUASH ] : [ Math.min(1, 1 / oval), Math.min(1, oval) ];
+  const counter = `${1 / flat[0]} ${1 / flat[1]}`;
+  const keepRound = oval !== 1 ? ` style="scale:${counter}"` : '';
   const sync = !!f.sync;
   const autoPlay = !!f.autoPlay;
   const interval = f.interval ?? 4000;
@@ -61,7 +71,7 @@ const orbit = (f) => {
   // Style on the root: the tilt, then the radius (--orbit-radius) and the pointer's width (--wedge) when set.
   const declarations = [
     tilt ? `rotate:${tilt}deg` : undefined,
-    tilt ? `scale:1 ${ORBIT_SQUASH}` : undefined,
+    squashed ? `scale:${flat[0]} ${flat[1]}` : undefined,
     f.radius ? `--orbit-radius:${esc(f.radius)}` : undefined,
     f.wedge ? `--wedge:${esc(f.wedge)}` : undefined,
   ].filter(Boolean).join(';');
@@ -70,21 +80,22 @@ const orbit = (f) => {
   // Wheel: the image that turns to face the picked item (drawn pointing right at 0deg); a direct child of the stack.
   const wheel = f.wheel ? `<img src="${esc(f.wheel)}" alt="" class="w-100 h-100 orbit-wheel">` : '';
   // Center: what stays in the middle of the ring, whatever item is picked: any component (its markup, so it starts with a
-  // tag), as wide as the ring's inner space, or an image (its URL). On a tilted ring a component is turned back and
-  // un-squashed, so it stays upright.
+  // tag), as wide as the ring's inner space, or an image (its URL). On a tilted ring or an oval a component is turned back
+  // and un-squashed, so it stays upright; its width follows the oval's own.
   const component = /^\s*</.test(f.center ?? '');
-  const upright = tilt ? `;transform:scale(1, ${1 / ORBIT_SQUASH}) rotate(${-tilt}deg)` : '';
-  const image = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center">` : '';
+  const inOval = oval !== 1 ? `;scale:${counter};width:calc((var(--orbit-radius) - var(--item)) * ${2 * flat[0]})` : '';
+  const upright = tilt ? `;transform:scale(1, ${1 / ORBIT_SQUASH}) rotate(${-tilt}deg)` : inOval;
+  const image = f.center ? `<img src="${esc(f.center)}" alt="" class="orbit-center"${keepRound}>` : '';
   const center = component ? `<div class="orbit-center" style="--item:${itemSize}${upright}">${f.center}</div>` : image;
   // The list lies over the center: with a component there it lets clicks through, except on its items.
   const through = component ? ' pe-none' : '';
   // A center replaces the hub (the React Orbit showed the hub only without a center).
   const hub = items.length && f.hub !== false && !f.center
-    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
+    ? `<div class="grid cols-1 gap-sm text-center orbit-hub" aria-live="polite"${keepRound}><strong class="fs-lg">${esc(items[start].title)}</strong><p>${esc(items[start].text ?? '')}</p></div>`
     : '';
   const list = items.length
     ? `<ul class="stack w-100 h-100 orbit-list place-center${through}">${items.map((item, i) => orbitItem(item, {
-      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: tilt ? 1 / ORBIT_SQUASH : undefined, clickable: component,
+      angle: angleOf(i), size: itemSize, picked: i === start, sync, unsquash: squashed ? counter : undefined, clickable: component,
     })).join('')}</ul>`
     : '';
   return `<div data-component="orbit"${root} class="cq orbit"${style}><div class="stack square circle place-center">${pointer}<div class="shape-ring orbit-ring"></div>${wheel}${center}${hub}${list}</div></div>`;
@@ -95,7 +106,7 @@ const orbitItem = (item, { angle, size, picked, sync, unsquash, clickable }) => 
   const glyph = typeof item.icon === 'string' ? icon(item.icon.startsWith('fa-') ? item.icon.replace(/^fa-/, '') : item.icon, {}) : '';
   const classes = ['circle border bg orbit-button center', picked && 'bg-gradient', sync && 'orbit-synced'].filter(Boolean).join(' ');
   // color:inherit stays inline on purpose (one-off, #1332): the unlayered [data-theme] .bg rule sets the button's color and beats a layered class.
-  const style = ['color:inherit', picked ? 'border-color:var(--primary)' : undefined, unsquash ? `scale:1 ${unsquash}` : undefined]
+  const style = ['color:inherit', picked ? 'border-color:var(--primary)' : undefined, unsquash ? `scale:${unsquash}` : undefined]
     .filter(Boolean).join(';');
   const text = typeof item.text === 'string' ? attr('data-text', item.text) : '';
   const inner = sync
@@ -151,7 +162,7 @@ export const renderers = {
         + `<div data-component="animation" data-name="${esc(anim.key)}" data-frame-rate="20" class="border-bottom animation-picker-art"></div>`
         + '<div class="header pad"><div class="grid cols-1 gap-0">'
         + `<span class="fw-bold">${esc(anim.name)}</span><span class="fs-sm opacity-75 text-truncate">${esc(anim.about)}</span>`
-        + `</div><button data-component="button" data-name="play" type="button" aria-pressed="${picked}" class="${picked ? 'gradient' : 'outline-primary'}">Play</button></div></div>`;
+        + `</div><button data-component="toggle-button" data-name="play" type="button" aria-pressed="${picked}" class="${picked ? 'gradient' : 'outline-primary'}">Play</button></div></div>`;
     }).join('');
     return `<div data-component="anim-player" data-active="${f.active}" class="grid cols-1 gap-sm">`
       + '<article class="bg border round shadow overflow-hidden stack ratio-16x9">'
@@ -168,10 +179,11 @@ export const renderers = {
   // The solar system: one Orbit of the planets, each an item (the hub shows the first planet's name and fact).
   solarSystem: (f) => orbit({ items: f.planets.map((p) => ({ title: p.title, text: p.text })) }),
   // Countdown: five blur bars in a .countdown, its filter after it. filter:url(#blurid-1) stays inline on purpose (one-off, #1332): it names the filter emitted in the same markup, and a class would hard-code the id.
-  countdown: (f) => `<div data-component="blur-digit" class="countdown" style="filter:url(#blurid-1)" data-name="countdown" data-from="${f.from}" role="timer"><i></i><i></i><i></i><i></i><i></i></div>`
-    + '<svg class="countdown-filter" aria-hidden="true"><filter id="blurid-1"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>'
-    + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
-    + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',
+  countdown: (f) => blurDigit({
+    id: 'blurid-1',
+    filterProperty: 'filter',
+    attributes: ` data-name="countdown" data-from="${f.from}" role="timer"`,
+  }),
   hexFlip: (f) => hexFlip(f),
   hexGrid: (f) => hexGrid(f.cells.map((t) => `<div class="shape-hexagon bg-gradient col-center">${esc(t)}</div>`), { perRow: f.perRow }),
   // A team wall: each person a HexFlip in the honeycomb grid, in rows (perRow) or at set positions (at).

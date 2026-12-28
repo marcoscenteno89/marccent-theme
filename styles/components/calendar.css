@@ -21,9 +21,6 @@
 }
 .calendar-title:disabled { cursor: default; }
 .calendar-day, .calendar-cell {
-  display: grid;
-  place-items: center;
-  align-content: center;
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-control);
   background: none;
@@ -31,7 +28,7 @@
   font: inherit;
   cursor: pointer;
 }
-.calendar-day { aspect-ratio: 1; padding: 0; }
+.calendar-cell { display: grid; place-items: center; align-content: center; }
 .calendar-day[aria-selected="true"] { background: color-mix(in srgb, var(--primary) 22%, transparent); }
 .calendar-day[aria-current="date"], .calendar-cell[aria-current="date"] { border-color: var(--primary); color: var(--primary-ink); font-weight: 700; }
 :is(.calendar-day, .calendar-cell).is-end { background: var(--gradient); color: var(--gradient-text); }
@@ -41,7 +38,6 @@
 .calendar-dots { display: flex; gap: 2px; min-height: 5px; }
 .calendar-dot { display: block; width: 5px; aspect-ratio: 1; border-radius: 50%; }
 .calendar-dot-lg { width: .6rem; }
-.calendar-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
 .calendar-cell { padding: var(--space-sm); border-color: var(--border-color); }
 .calendar-cell small { opacity: .75; }
 }

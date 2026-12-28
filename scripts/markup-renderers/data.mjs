@@ -4,25 +4,16 @@
  * price, rating, stars, date-time, contact, consent) render on the server, as plain strings, with the same post-processing
  * markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML. No imports: no React,
  * no components. Dates and numbers use the platform's Intl, as the component's server render does. The Icon is shared
- * with visuals.mjs (icon.mjs). No other imports.
+ * with visuals.mjs (icon.mjs), and so is the blur digit (blur-digit.mjs). No other imports.
  */
 
 import { icon } from './icon.mjs';
+import { blurDigit } from './blur-digit.mjs';
 import { esc } from '../../lib/util/escape.js';
+import { tabStrip } from './tabs.mjs';
 
 // An attribute, as React writes it: left out when there's no value.
 const attr = (name, value) => value === undefined || value === null || value === false ? '' : ` ${name}="${esc(value)}"`;
-
-// Blur digit: five bars in a .countdown, blurred together by its own filter (id blurid-N). The filter's url is per digit,
-// so it is the custom property --clock-digit-filter (styles/components/clock.css reads it as the filter).
-let blurIds = 0;
-const blurDigit = (style) => {
-  const id = `blurid-${++blurIds}`;
-  return `<div data-component="blur-digit" class="countdown clock-flip-digit" style="${style}--clock-digit-filter:url(#${id})" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`
-    + `<svg class="countdown-filter" aria-hidden="true"><filter id="${id}"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>`
-    + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
-    + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>';
-};
 
 // A number as the page writes it (en-US grouping, fixed decimals).
 const number = (value, decimals = 0) => new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
@@ -46,7 +37,7 @@ const clock = (f) => {
   if (face === 'flip') {
     const groups = format.split(':').map((g) => {
       const digits = [ g.slice(0, 1), g.slice(1, 2) ];
-      return `<div class="clock-flip-pair">${digits.map(() => blurDigit('--countdown-size:inherit;')).join('')}</div>`;
+      return `<div class="clock-flip-pair">${digits.map(() => blurDigit({ className: 'countdown clock-flip-digit', style: '--countdown-size:inherit;', attributes: ' aria-hidden="true"' })).join('')}</div>`;
     });
     const colon = '<span class="clock-flip-colon" aria-hidden="true"><i></i><i></i></span>';
     return `<div data-component="clock" data-face="flip"${attr('data-format', format)} class="clock-flip" role="timer" aria-label="Clock">`
@@ -133,12 +124,7 @@ const TAB_ICONS = { html: 'code', css: 'paintbrush', js: 'bolt' };
 const codeTabs = (f) => {
   const languages = f.languages;
   const active = 0;
-  const tabs = languages.map((lang, i) => {
-    const on = i === active;
-    const name = lang.toUpperCase();
-    return `<button data-component="button" data-name="${name}" type="button" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" class="btn-plain center gap-sm pad-sm icon-only-sm ${on ? 'text-primary fw-bold' : 'opacity-75'}">`
-      + `${icon(TAB_ICONS[lang] ?? 'code')}<span class="btn-text">${name}</span></button>`;
-  }).join('');
+  const tabs = languages.map((lang) => ({ label: lang.toUpperCase(), icon: TAB_ICONS[lang] ?? 'code' }));
   // One panel per language, as TabBar writes them: the picked one shows, the others carry hidden.
   const codePanel = (current) => {
     const source = f.value[current] ?? '';
@@ -150,12 +136,9 @@ const codeTabs = (f) => {
   };
   const panels = languages.map((lang, i) => `<div data-component="tab" role="tabpanel" class="pad-sm"${i === active ? '' : ' hidden=""'}>${codePanel(lang)}</div>`).join('');
   // Both setups run on this box: tab-bar (the tabs) and code-tabs (marccent:change on each edit, core/code-tabs.js).
+  // The tab list and its bar are tabStrip's (tabs.mjs), the same as TabBar's.
   return '<div data-component="tab-bar code-tabs" class="grid cols-1 gap-sm code-tabs"><div class="grid cols-1 gap-0 border-bottom">'
-    + `<div role="tablist" class="grid fixed gap-0" style="--cols:${languages.length}">${tabs}</div>`
-    // The indicator's width is 1 over the tab count (--cols, as the tab list has). Its offset is the picked tab's index
-    // (--code-tab-index), which the runtime sets on every pick (core/components.js); styles/components/code-tabs.css turns it into translate.
-    + `<div class="bg-gradient code-tabs-indicator" aria-hidden="true" style="--cols:${languages.length};--code-tab-index:${active}"></div>`
-    + `</div>${panels}</div>`;
+    + `${tabStrip(tabs, active)}</div>${panels}</div>`;
 };
 
 // Compare (components/widgets/compare.js): two images, one over the other, a range input to slide the line.

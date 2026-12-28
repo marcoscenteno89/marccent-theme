@@ -1,4 +1,5 @@
 import { Cleanup } from './cleanup';
+import { setButton } from './set-button';
 
 /*
  * Counter and Stopwatch (components/ui/counter.js) in plain JS.
@@ -57,15 +58,9 @@ const setupCounter = (el) => {
 
 // A Button's look for the stopwatch's state: its text, icon, color and label (Stopwatch's Start / Stop).
 const paint = (button, running) => {
-  const text = running ? 'Stop' : 'Start';
-  button.setAttribute('aria-label', text);
-  button.title = text;
   button.classList.toggle('danger', running);
   button.classList.toggle('primary', !running);
-  const icon = button.querySelector('.btn-icon');
-  if (icon) icon.className = `fa-solid fa-${running ? 'stop' : 'play'} btn-icon`;
-  const span = button.querySelector('.btn-text');
-  if (span) span.textContent = text;
+  setButton(button, running ? { icon: 'stop', label: 'Stop' } : { icon: 'play', label: 'Start' });
 };
 
 /**

@@ -8,6 +8,10 @@ README (Versions → What a version promises).
 ### Added
 - Generic motion classes for any element, in styles/base/animations.css (GENERIC MOTION): `.motion-fade`, `.motion-spin`, `.motion-breathe`, `.motion-bob`. Reduced motion stops them (task 106, #837).
 - Orbit's `center` takes any component (a card, a clock), as wide as the ring's inner space, as well as an image's URL (#192).
+- `removableList(list, items, { render, label, onRemove })` in core/removable-list.js: a list whose rows end in a remove button (iconButton). The file drop uses it (#1386).
+
+### Changed
+- The file drop's refused files show in an Alert (danger, role="alert") instead of plain red text. Its drag handling is `dropZone` and its listeners are removed through Cleanup (#1386).
 
 ## 1.0.0-rc.29
 

@@ -195,7 +195,14 @@
         "classes": "",
         "content": "<p>Admit one</p>"
       }
-    }
+    },
+    {"case": "scrolls in: scroll-fade", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-fade", "classes": "", "content": "<p>scroll-fade: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-slide-up", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-slide-up", "classes": "", "content": "<p>scroll-slide-up: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-slide-down", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-slide-down", "classes": "", "content": "<p>scroll-slide-down: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-slide-left", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-slide-left", "classes": "", "content": "<p>scroll-slide-left: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-slide-right", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-slide-right", "classes": "", "content": "<p>scroll-slide-right: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-zoom-in", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-zoom-in", "classes": "", "content": "<p>scroll-zoom-in: it animates in when it scrolls into view.</p>"}},
+    {"case": "scrolls in: scroll-zoom-out", "fields": {"tag": "section", "width": "wrap", "verticalPadding": "pad-y", "gap": "gap-sm", "surface": "", "mode": "", "center": false, "minimumHeight": "", "image": "", "imageAlt": "", "shade": 50, "scroll": "scroll-zoom-out", "classes": "", "content": "<p>scroll-zoom-out: it animates in when it scrolls into view.</p>"}}
   ],
   "grid": [
     {
@@ -1497,6 +1504,29 @@
       }
     },
     {
+      "case": "an oval: the ring 60% as high as it is wide, the items on it and the hub kept round",
+      "fields": {
+        "oval": 0.6,
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ]
+      }
+    },
+    {
       "case": "tilted, like an atom's ring: squashed, then turned 30 degrees",
       "fields": {
         "tilt": 30,
@@ -1727,6 +1757,30 @@
           }
         ],
         "tilt": 30
+      }
+    },
+    {
+      "case": "a card in the center of a tall oval",
+      "fields": {
+        "center": "<article class=\"bg border round pad-sm grid cols-1 grid-top gap-xs text-center\"><strong>Our process</strong><a href=\"#orbit\">Read more</a></article>",
+        "items": [
+          {
+            "title": "Plan",
+            "text": "We listen first.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Build",
+            "text": "Then we make it.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Launch",
+            "text": "And ship it.",
+            "icon": "rocket"
+          }
+        ],
+        "oval": 1.6
       }
     }
   ],

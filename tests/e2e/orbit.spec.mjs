@@ -1,5 +1,8 @@
 // The orbit component: each of its cases at three widths, in light and dark (docs/TESTING.md, section 3a).
 import { test, expect } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { checkComponent } from "./support/check-component.mjs";
 
 checkComponent("orbit");
@@ -357,6 +360,93 @@ test('orbit sync: the picked item is the clock\'s, and start does not apply', as
   expect(errors).toEqual([]);
 });
 
+// The oval (markup/cases.json, "an oval: ..."; the setting oval 0.6): the drawn ring is 60% as high as it is wide, and each
+// item's centre lies on that oval (the ellipse with the ring's two half-sizes). The hub's text is not squashed.
+const SHOTS = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'test-results', 'shots');
+// Console errors and uncaught page errors of a test: each oval test fails on any of them.
+const watchErrors = (page) => {
+  const errors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
+  return errors;
+};
+const ovalOrbit = (page) => page.locator('section[id="orbit"] article:has(h3:text-is("an oval: the ring 60% as high as it is wide, the items on it and the hub kept round"))')
+  .locator('[data-component="orbit"]').first();
+
+for (const colorScheme of [ 'light', 'dark' ]) {
+test(`orbit oval, ${colorScheme}: the items sit on the oval, and the ring is 60% as high as it is wide`, async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await page.emulateMedia({ colorScheme });
+  await page.goto('/#orbit');
+  const orbit = ovalOrbit(page);
+  await orbit.scrollIntoViewIfNeeded();
+  mkdirSync(SHOTS, { recursive: true });
+  await orbit.screenshot({ path: join(SHOTS, `orbit-oval-geometry-${colorScheme}-${testInfo.project.name}.png`) });
+  const geometry = await orbit.evaluate((root) => {
+    const rect = (el) => el.getBoundingClientRect();
+    const ring = rect(root.querySelector(':scope > .stack > .orbit-ring'));
+    const cx = ring.left + ring.width / 2;
+    const cy = ring.top + ring.height / 2;
+    return {
+      rx: ring.width / 2,
+      ry: ring.height / 2,
+      items: [ ...root.querySelectorAll('[data-component="orbit-item"]') ].map((li) => {
+        const r = rect(li);
+        return [ r.left + r.width / 2 - cx, r.top + r.height / 2 - cy ];
+      }),
+    };
+  });
+  expect(geometry.items).toHaveLength(3);
+  expect(geometry.ry / geometry.rx).toBeCloseTo(0.6, 1);
+  for (const [ dx, dy ] of geometry.items) {
+    // On the ellipse: (x / rx)² + (y / ry)² = 1, within about a pixel.
+    expect(Math.abs((dx / geometry.rx) ** 2 + (dy / geometry.ry) ** 2 - 1)).toBeLessThan(0.03);
+  }
+  expect(errors).toEqual([]);
+});
+
+test(`orbit oval, ${colorScheme}: the hub text keeps its shape (not squashed with the ring)`, async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await page.emulateMedia({ colorScheme });
+  await page.goto('/#orbit');
+  const hub = ovalOrbit(page).locator('[aria-live]');
+  await hub.scrollIntoViewIfNeeded();
+  mkdirSync(SHOTS, { recursive: true });
+  await hub.screenshot({ path: join(SHOTS, `orbit-oval-hub-${colorScheme}-${testInfo.project.name}.png`) });
+  const size = await hub.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { height: r.height, width: r.width, layoutHeight: el.offsetHeight, layoutWidth: el.offsetWidth };
+  });
+  expect(Math.abs(size.height - size.layoutHeight)).toBeLessThan(1);
+  expect(Math.abs(size.width - size.layoutWidth)).toBeLessThan(1);
+  expect(errors).toEqual([]);
+});
+
+test(`orbit oval, ${colorScheme}: keyboard focus and Enter pick an item on the oval`, async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await page.emulateMedia({ colorScheme });
+  await page.goto('/#orbit');
+  const orbit = ovalOrbit(page);
+  await orbit.scrollIntoViewIfNeeded();
+  const items = orbit.locator('[data-component="orbit-item"] button');
+  await items.nth(2).focus();
+  // The item's setup can land a moment after the page shows (scripts load lazily), so an Enter sent too early does nothing:
+  // press again until it lands (picking it again changes nothing).
+  await expect(async () => {
+    await page.keyboard.press('Enter');
+    await expect(items.nth(2)).toHaveAttribute('aria-pressed', 'true', { timeout: 500 });
+  }).toPass({ timeout: 5000 });
+  await expect(items.nth(0)).toHaveAttribute('aria-pressed', 'false');
+  await expect(orbit.locator('[aria-live] strong')).toHaveText('Launch');
+  await expect(orbit.locator('[aria-live] p')).toHaveText('And ship it.');
+  mkdirSync(SHOTS, { recursive: true });
+  await orbit.screenshot({ path: join(SHOTS, `orbit-oval-picked-${colorScheme}-${testInfo.project.name}.png`) });
+  expect(errors).toEqual([]);
+});
+}
+
 // A center image replaces the hub: with center set, the Orbit has the image in the middle and no title and text (.orbit-hub).
 test('orbit: a center image replaces the hub', async ({ page }) => {
   await page.goto('/#orbit');
@@ -410,16 +500,19 @@ test('orbit center: a clock runs in the middle', async ({ page }) => {
   await orbit.screenshot({ path: `test-results/shots/orbit-center-clock-${page.viewportSize().width}.png` });
 });
 
-test('orbit center: a card on a tilted ring stays upright', async ({ page }) => {
-  await page.goto('/#orbit');
-  const orbit = centerCase(page, 'a card in the center of a tilted ring');
-  await orbit.scrollIntoViewIfNeeded();
-  // Upright and not squashed: its box on the page is its own size.
-  const [ shown, own ] = await orbit.locator('.orbit-center').evaluate((el) => {
-    const box = el.getBoundingClientRect();
-    return [ [ box.width, box.height ], [ el.offsetWidth, el.offsetHeight ] ];
+for (const [ name, ring ] of [ [ 'tilt', 'a tilted ring' ], [ 'oval', 'a tall oval' ] ]) {
+  test(`orbit center: a card on ${ring} stays upright, inside the ring`, async ({ page }) => {
+    await page.goto('/#orbit');
+    const orbit = centerCase(page, `a card in the center of ${ring}`);
+    await orbit.scrollIntoViewIfNeeded();
+    // Upright and not squashed: its box on the page is its own size.
+    const [ shown, own ] = await orbit.locator('.orbit-center').evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return [ [ box.width, box.height ], [ el.offsetWidth, el.offsetHeight ] ];
+    });
+    expect(Math.abs(shown[0] - own[0])).toBeLessThan(1.5);
+    expect(Math.abs(shown[1] - own[1])).toBeLessThan(1.5);
+    expect(shown[0]).toBeLessThan((await orbit.locator('.orbit-ring').boundingBox()).width);
+    await orbit.screenshot({ path: `test-results/shots/orbit-center-${name}-${page.viewportSize().width}.png` });
   });
-  expect(Math.abs(shown[0] - own[0])).toBeLessThan(1.5);
-  expect(Math.abs(shown[1] - own[1])).toBeLessThan(1.5);
-  await orbit.screenshot({ path: `test-results/shots/orbit-center-tilt-${page.viewportSize().width}.png` });
-});
+}

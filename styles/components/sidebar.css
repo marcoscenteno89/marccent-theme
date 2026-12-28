@@ -1,11 +1,17 @@
 @import "../layers.css";
-/* SIDEBAR (Sidebar in components/widgets/sidebar.js): a column the window's height, pinned while the page scrolls
-   (sticky-top h-screen border-end on the markup). Its width is its state (PRODUCT-LINE.md section 4, rule 9): open
-   --sidebar-width, .collapsed its icons' width. Narrow screens (the script's 64rem) get .sidebar-top instead, a bar
-   (the .header classes on it) with the content in a Drawer. Its Menu takes .menu-vertical (menu.css). */
+/* SIDEBAR (Sidebar in components/widgets/sidebar.js, and its server markup in scripts/markup-renderers/overlays.mjs):
+   a column the window's height, pinned while the page scrolls. Its width is its state (PRODUCT-LINE.md section 4, rule
+   9): open --sidebar-width, .collapsed its icons' width. Its Menu takes .menu-vertical (menu.css). Under 64rem (the
+   phone layout) it is a top bar instead: the .header classes on it, the brand and a menu button that opens a Drawer
+   with the same menu (the menu beside it hides). */
 @layer components {
 .sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  height: 100dvh;
   width: var(--sidebar-width);
+  border-inline-end: var(--border-width) var(--border-style, solid) var(--border-color);
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden auto;
   container-type: inline-size;
@@ -16,6 +22,25 @@
 /* The brand link (a plain link beside the collapse button): a touch target, its name centered (rule 16). */
 .sidebar > .header > a { display: inline-flex; align-items: center; min-height: 44px; }
 .sidebar.collapsed > .header { grid-template-columns: 0 auto; gap: 0; } /* the button alone, centered */
+/* The menu button (opens the Drawer) shows only under 64rem, below. */
+.sidebar > .header > [data-opens] { display: none; }
+
+/* The phone layout: under 64rem the sidebar is a top bar (its menu in the Drawer), collapsed or not. */
+@media (width < 64rem) {
+  /* Its width is still its state's (--sidebar-width); the phone layout gives that state the full width, collapsed too. */
+  .sidebar {
+    --sidebar-width: 100%;
+    height: auto;
+    grid-template-rows: auto;
+    border-inline-end: 0;
+    border-bottom: var(--border-width) var(--border-style, solid) var(--border-color);
+  }
+  .sidebar.collapsed { width: var(--sidebar-width); }
+  .sidebar.collapsed > .header { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); }
+  .sidebar > .header > [data-collapse],
+  .sidebar > .menu-vertical { display: none; }
+  .sidebar > .header > [data-opens] { display: inline-flex; justify-self: end; }
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
