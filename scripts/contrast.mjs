@@ -7,29 +7,25 @@
  * (data-theme light and dark) on a fixed sample page built from the theme's own classes. Colours are read from the
  * browser's computed styles, so the theme's color-mix, oklch and palette values are what gets measured. Text
  * over a background image or gradient cannot be read from the styles, so its pixels are sampled from a screenshot
- * (the text or control hidden) and the worst pixel is the result.
+ * (the text or control hidden) and the worst pixel is the result. A control's own box-shadow is hidden while its
+ * ring is sampled (rule 17, issue #1697): a hard shadow is not the page next to the control, but other elements'
+ * shadows are still measured.
  *
  *   npm run contrast            prints each failing pair and a count; exits 1 if any pair fails
  *   npm run contrast -- --all   prints every pair
+ *
+ * The check's test (tests/unit/contrast-shadow.test.mjs) imports checkPages() and runs it on its own fixture pages.
  */
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { extname, join, dirname } from 'node:path';
+import { extname, join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const THEMES = join(ROOT, 'styles/themes');
-const showAll = process.argv.includes('--all');
 const MODES = [ 'light', 'dark' ];
-
-if (!existsSync(join(DIST, 'marccent.css'))) {
-  console.error('dist/marccent.css is missing: run npm run build first.');
-  process.exit(1);
-}
-
-const styles = readdirSync(THEMES).filter((f) => f.endsWith('.css')).map((f) => f.replace(/\.css$/, '')).sort();
 
 // The sample page: the theme's own classes, one of each kind of text and control the rule covers.
 const SAMPLE = `
@@ -51,26 +47,10 @@ const SAMPLE = `
   <input id="s-input" class="input" value="Typed value" placeholder="Filter">
 </main>`;
 
-const page = (design, mode) => `<!doctype html><html lang="en" data-design="${design}" data-theme="${mode}">
+// A page with the theme's stylesheets (the design and mode are set on <html>).
+export const samplePage = (design, mode) => `<!doctype html><html lang="en" data-design="${design}" data-theme="${mode}">
 <head><meta charset="utf-8"><title>contrast</title><link rel="stylesheet" href="/dist/marccent.css"><link rel="stylesheet" href="/dist/designs.css"></head>
 <body>${SAMPLE}</body></html>`;
-
-const server = createServer((req, res) => {
-  const url = new URL(req.url, 'http://x');
-  const design = url.searchParams.get('design');
-  const mode = url.searchParams.get('mode');
-  if (url.pathname === '/check') {
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    return res.end(page(design, mode));
-  }
-  const file = join(DIST, url.pathname.replace(/^\/dist\//, ''));
-  if (!file.startsWith(DIST) || !existsSync(file)) { res.writeHead(404); return res.end(); }
-  const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.svg': 'image/svg+xml', '.json': 'application/json' };
-  res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
-  res.end(readFileSync(file));
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-const base = `http://127.0.0.1:${server.address().port}`;
 
 // Runs in the page: the contrast of every measured pair for the current sample.
 const measure = (job) => {
@@ -220,65 +200,94 @@ const measure = (job) => {
   return results;
 };
 
-const browser = await chromium.launch();
-const failures = [];
-let checked = 0;
-let sampledPairs = 0;
-let notMeasured = 0;
-const lines = [];
-try {
-  for (const design of styles) {
-    for (const mode of MODES) {
+// Serves each page as /check?id=N, and dist/ files for the stylesheets. Returns one row per pair, in order:
+// { name, label, ok, line, shown }. `shown` rows are printed even when they pass (a pair that could not be measured).
+export async function checkPages(pages) {
+  const server = createServer((req, res) => {
+    const url = new URL(req.url, 'http://x');
+    if (url.pathname === '/check') {
+      const page = pages[Number(url.searchParams.get('id'))];
+      if (!page) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      return res.end(page.html);
+    }
+    const file = join(DIST, url.pathname.replace(/^\/dist\//, ''));
+    if (!file.startsWith(DIST) || !existsSync(file)) { res.writeHead(404); return res.end(); }
+    const types = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.svg': 'image/svg+xml', '.json': 'application/json' };
+    res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
+    res.end(readFileSync(file));
+  });
+  await new Promise((resolveListen) => server.listen(0, '127.0.0.1', resolveListen));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch();
+  const rows = [];
+  try {
+    for (const [ index, page ] of pages.entries()) {
       const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
       const tab = await context.newPage();
-      await tab.goto(`${base}/check?design=${design}&mode=${mode}`);
+      await tab.goto(`${base}/check?id=${index}`);
       await tab.evaluate(() => document.fonts.ready);
       const results = await tab.evaluate(measure);
       for (const r of results) {
-        const name = `${design} ${mode} ${r.label}`;
-        if (!r.measured && r.unsupported) { notMeasured++; lines.push(`NOT MEASURED ${name}: ${r.unsupported}`); continue; }
+        const name = `${page.name} ${r.label}`;
+        if (!r.measured && r.unsupported) {
+          rows.push({ name, label: r.label, ok: true, shown: true, line: `NOT MEASURED ${name}: ${r.unsupported}` });
+          continue;
+        }
         if (!r.measured) {
           // Behind an image or gradient: hide the text (or the control) and sample the pixels where it sits.
           // Text: its colour is made transparent, so the screenshot is the background alone. Control: only the control
-          // and the page around it are shown, so the ring around it is the page next to it.
+          // and the page around it are shown, so the ring around it is the page next to it, and the control's own
+          // box-shadow is hidden (issue #1697): it is part of the control, not the page next to it.
           // Gradient text: the gradient is painted over the whole box (background-clip: border-box) and the glyphs are
           // transparent, so the screenshot shows the gradient pixels the glyphs would be painted with.
           const hide = r.gradient
             ? `${r.probe.target} { color: transparent !important; text-shadow: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; }`
             : r.kind === 'text'
               ? `${r.probe.target} { color: transparent !important; text-shadow: none !important; }`
-              : `#sample * { visibility: hidden !important; } ${r.probe.target}, ${r.probe.target} * { visibility: visible !important; }`;
+              : `#sample * { visibility: hidden !important; } ${r.probe.target}, ${r.probe.target} * { visibility: visible !important; } ${r.probe.target} { box-shadow: none !important; }`;
           const style = await tab.addStyleTag({ content: hide });
           const png = await tab.screenshot({ clip: r.probe.rect, fullPage: true, animations: 'disabled' });
           await style.evaluate((node) => node.remove());
           const sampled = await tab.evaluate(measure, r.gradient
             ? { png: png.toString('base64'), behind: r.behind }
             : { png: png.toString('base64'), color: r.color, inner: r.probe.inner });
-          checked++;
-          sampledPairs++;
           const ok = sampled.ratio >= r.required;
           const line = `${ok ? 'PASS' : 'FAIL'} ${name} ${sampled.ratio.toFixed(2)}:1 (needs ${r.required}:1, worst of ${sampled.count} sampled pixels from rgb(${sampled.darkest.map(Math.round)}) to rgb(${sampled.lightest.map(Math.round)}))`;
-          if (!ok) failures.push(line);
-          if (!ok || showAll) lines.push(line);
+          rows.push({ name, label: r.label, ok, sampled: true, line });
           continue;
         }
-        checked++;
         const ok = r.ratio >= r.required;
-        const line = `${ok ? 'PASS' : 'FAIL'} ${name} ${r.ratio.toFixed(2)}:1 (needs ${r.required}:1)`;
-        if (!ok) failures.push(line);
-        if (!ok || showAll) lines.push(line);
+        rows.push({ name, label: r.label, ok, line: `${ok ? 'PASS' : 'FAIL'} ${name} ${r.ratio.toFixed(2)}:1 (needs ${r.required}:1)` });
       }
       await context.close();
     }
+  } finally {
+    await browser.close();
+    server.close();
   }
-} finally {
-  await browser.close();
-  server.close();
+  return rows;
 }
 
-for (const line of lines) console.log(line);
-console.log(`\n${styles.length} styles x ${MODES.length} modes: ${checked} pairs checked (${sampledPairs} from sampled pixels behind an image or gradient), ${failures.length} failing, ${notMeasured} not measured (gradient text: see its line).`);
-if (failures.length) {
-  console.error(`contrast: ${failures.length} pair(s) below the WCAG AA minimum (rule 17).`);
-  process.exit(1);
+async function main() {
+  const showAll = process.argv.includes('--all');
+  if (!existsSync(join(DIST, 'marccent.css'))) {
+    console.error('dist/marccent.css is missing: run npm run build first.');
+    process.exit(1);
+  }
+  const styles = readdirSync(THEMES).filter((f) => f.endsWith('.css')).map((f) => f.replace(/\.css$/, '')).sort();
+  const pages = [];
+  for (const design of styles) for (const mode of MODES) pages.push({ name: `${design} ${mode}`, html: samplePage(design, mode) });
+  const rows = await checkPages(pages);
+  const failures = rows.filter((r) => !r.ok);
+  for (const r of rows) if (!r.ok || showAll || r.shown) console.log(r.line);
+  const sampledPairs = rows.filter((r) => r.sampled).length;
+  const notMeasured = rows.filter((r) => r.shown).length;
+  console.log(`\n${styles.length} styles x ${MODES.length} modes: ${rows.length} pairs checked (${sampledPairs} from sampled pixels behind an image or gradient), ${failures.length} failing, ${notMeasured} not measured (gradient text: see its line).`);
+  if (failures.length) {
+    console.error(`contrast: ${failures.length} pair(s) below the WCAG AA minimum (rule 17).`);
+    process.exit(1);
+  }
 }
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
