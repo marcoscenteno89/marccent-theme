@@ -9,6 +9,8 @@ import { watchInView } from './in-view';
 import { watchInverseMode } from './inverse-mode';
 import { typesetElement } from './typeset';
 import { setButton } from './set-button';
+import { Storage } from '../lib/util/class';
+import { MS } from '../lib/util/time';
 import { toastSI, setupToast } from './toasts';
 import { setupSliderPager } from './slider-pager';
 import { Slider } from './slider';
@@ -40,7 +42,8 @@ const setToggle = (btn, attr, on) => {
 /*
  * Toggle button (ToggleButton): a disclosure (aria-controls → aria-expanded) or a pressed toggle (aria-pressed)
  * flips on click, swaps between data-icon and data-active-icon, and says so with a marccent:toggle event (detail: on)
- * that the nav listens to. A disclosure closes on Esc. One with a panel (popovertarget) is the browser's to open.
+ * that the nav listens to. A disclosure closes on Esc, unless data-close-on-escape="false" (the sidebar's collapse
+ * button: Esc doesn't collapse it). One with a panel (popovertarget) is the browser's to open.
  */
 define('toggle-button', (btn) => {
   if (btn.hasAttribute('popovertarget')) return;
@@ -48,9 +51,10 @@ define('toggle-button', (btn) => {
   if (!attr) return;
   const set = (on) => setToggle(btn, attr, on);
   const isOn = () => btn.getAttribute(attr) === 'true';
+  const closesOnEscape = attr === 'aria-expanded' && btn.dataset.closeOnEscape !== 'false';
   return all([
     listen(btn, 'click', () => set(!isOn())),
-    attr === 'aria-expanded' && listen(document, 'keydown', (e) => e.key === 'Escape' && isOn() && set(false)),
+    closesOnEscape && listen(document, 'keydown', (e) => e.key === 'Escape' && isOn() && set(false)),
   ]);
 });
 
@@ -208,24 +212,28 @@ defineLazy('radar', () => import('./radar').then(({ setupRadar }) => setupRadar)
 defineLazy('blur-digit', () => import('./countdown').then(({ watchCountdown }) => (el) => (el.dataset.name === 'countdown' ? watchCountdown(el) : undefined)));
 
 /*
- * Sidebar: [data-collapse] narrows it to its icons and back, remembered in this browser: its links' names hidden (into
- * aria-label and title, like Menu iconOnly) and its dropdowns hidden (no icon-only form). (The phone layout, a top
- * bar with the content in a Drawer, is the server's to render.)
+ * Sidebar: [data-collapse] (a Toggle button: aria-controls the sidebar, data-close-on-escape="false") narrows it to its
+ * icons and back, remembered in this browser. Its icon and aria-expanded are the toggle button's; this follows its
+ * marccent:toggle event (detail: expanded): its links' names hidden (into aria-label and title, like Menu iconOnly)
+ * and its dropdowns hidden (no icon-only form). The state is saved with Storage. A value saved before that (the
+ * "1" / "0" under LEGACY_SAVED, with no expiry) still counts until the next toggle replaces it. (The phone layout, a
+ * top bar with the content in a Drawer, is the server's to render.)
  */
-const SAVED = 'marccent-sidebar-collapsed';
+const SAVED = 'marccent-sidebar-state';
+const LEGACY_SAVED = 'marccent-sidebar-collapsed';
+const SAVED_FOR = 365 * MS.DAY;
 define('sidebar', (sidebar) => {
   const button = sidebar.querySelector('[data-collapse]');
   if (!button) return;
-  const set = (on) => {
-    sidebar.classList.toggle('collapsed', on);
-    button.setAttribute('aria-expanded', !on);
-    button.setAttribute('aria-label', on ? 'Expand sidebar' : 'Collapse sidebar');
-    setButton(button, { icon: on ? 'angles-right' : 'angles-left' });
-    sidebar.querySelectorAll('.menu-dropdown').forEach((d) => { d.hidden = on; });
+  const storage = new Storage();
+  const apply = (collapsed) => {
+    sidebar.classList.toggle('collapsed', collapsed);
+    button.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    sidebar.querySelectorAll('.menu-dropdown').forEach((d) => { d.hidden = collapsed; });
     sidebar.querySelectorAll('.menu-link > .text-truncate').forEach((t) => {
       const link = t.parentElement;
-      t.hidden = on;
-      if (on) {
+      t.hidden = collapsed;
+      if (collapsed) {
         link.setAttribute('aria-label', t.textContent);
         link.title = t.textContent;
       } else {
@@ -234,11 +242,31 @@ define('sidebar', (sidebar) => {
       }
     });
   };
-  try { if (localStorage.getItem(SAVED) === '1') set(true); } catch {}
-  return listen(button, 'click', () => {
-    const on = !sidebar.classList.contains('collapsed');
-    set(on);
-    try { localStorage.setItem(SAVED, on ? '1' : '0'); } catch {}
+  const readCollapsed = () => {
+    try {
+      const saved = storage.get(SAVED);
+      if (saved !== null) return saved === true;
+      return localStorage.getItem(LEGACY_SAVED) === '1';
+    } catch {
+      return false;
+    }
+  };
+  const writeCollapsed = (collapsed) => {
+    try {
+      storage.set(SAVED, collapsed, SAVED_FOR);
+      localStorage.removeItem(LEGACY_SAVED);
+    } catch {}
+  };
+  // The markup says expanded: a saved collapsed state sets the toggle button (its aria-expanded and icon) to match.
+  const collapsed = readCollapsed();
+  button.setAttribute('aria-expanded', String(!collapsed));
+  setButton(button, { icon: collapsed ? button.dataset.icon : button.dataset.activeIcon });
+  apply(collapsed);
+  return listen(sidebar, 'marccent:toggle', (event) => {
+    if (event.target !== button) return;
+    const expanded = event.detail;
+    apply(!expanded);
+    writeCollapsed(!expanded);
   });
 });
 
