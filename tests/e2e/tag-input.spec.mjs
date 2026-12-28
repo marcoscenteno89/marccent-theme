@@ -94,3 +94,39 @@ test('inline-row: every tag is an inline row', async ({ page }) => {
   await expect(tags.first()).toHaveCSS('grid-auto-flow', 'column');
   await expect(tags.first()).toHaveCSS('align-items', 'center');
 });
+
+// Tags on removableList (core/removable-list.js): a comma adds a tag, a pasted list adds each, the maximum disables the
+// entry, and a tag's remove button takes that tag out and puts the focus back in the entry. Passing: the tags and the
+// hidden value are as stated at each step, the entry is disabled at the maximum, the focus is in the entry after the
+// removal, and the page logs no console error or uncaught page error.
+test('tags: a comma adds a tag, a paste adds each, the maximum disables the entry, and removing one returns focus to the entry', async ({ page }) => {
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
+  await page.goto('/#tagInput');
+  const root = page.locator('section[id="tagInput"] [data-component="tag-input"]').first();
+  const entry = page.getByRole('combobox', { name: 'Services' });
+  const tags = root.locator('[data-tags] > [data-component="tag"]');
+  const hidden = root.locator('input[type="hidden"]');
+  await entry.focus();
+  await page.keyboard.type('Roofing,');
+  await expect(tags).toHaveCount(1);
+  await expect(tags.first()).toHaveAttribute('data-name', 'Roofing');
+  await expect(hidden).toHaveValue('Roofing');
+  await entry.evaluate((el) => {
+    const data = new DataTransfer();
+    data.setData('text', 'Concrete, Plumbing');
+    el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+  });
+  const maximum = Number(await root.getAttribute('data-maximum'));
+  await expect(tags).toHaveCount(maximum);
+  await expect(hidden).toHaveValue(await tags.evaluateAll((els) => els.map((el) => el.dataset.name).join(',')));
+  await expect(entry).toBeDisabled();
+  await root.screenshot({ path: 'test-results/shots/tag-input-maximum.png' });
+  await tags.first().getByRole('button', { name: 'Remove Roofing' }).click();
+  await expect(tags).toHaveCount(maximum - 1);
+  await expect(entry).toBeEnabled();
+  await expect(entry).toBeFocused();
+  await root.screenshot({ path: 'test-results/shots/tag-input-removed.png' });
+  expect(problems).toEqual([]);
+});
