@@ -12,6 +12,9 @@ README (Versions → What a version promises).
 ### Changed
 - The file drop's refused files show in an Alert (danger, role="alert") instead of plain red text. Its drag handling is `dropZone` and its listeners are removed through Cleanup (#1386).
 
+### Fixed
+- The package includes `components/`. Without it, `core/browser.js` couldn't load the canvas moved there by #1500.
+
 ## 1.0.0-rc.29
 
 ### Changed
