@@ -7,6 +7,7 @@
  * for any toggle button. The swap watches the row (ResizeObserver) and measures the wide button by trying it at its
  * content's width in one layout pass (RowRoom, as in the React file).
  */
+import { toggleWithPanel } from './make';
 
 const NARROW = window.matchMedia('(width < 40rem)');
 const ICON_RESERVED = [ 'fa-solid', 'fa-brands', 'fa-regular' ];
@@ -18,54 +19,28 @@ const iconName = (wide) => {
   return cls ? cls.slice(3) : '';
 };
 
-// The toggle button that stands in for the wide button on a narrow screen or in a cramped row.
-const toggleButton = ({ icon, label, toggleId, panelId }) => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn';
-  btn.id = toggleId;
-  btn.dataset.component = 'toggle-button';
-  btn.dataset.icon = icon;
-  btn.dataset.activeIcon = 'xmark';
-  btn.title = label;
-  btn.setAttribute('aria-label', label);
-  btn.setAttribute('popovertarget', panelId);
-  const i = document.createElement('i');
-  i.dataset.component = 'icon';
-  i.className = `fa-solid fa-${icon} btn-icon`;
-  i.setAttribute('aria-hidden', 'true');
-  btn.append(i);
-  return btn;
-};
-
-// The popover panel the toggle opens. The content moves into it; the caller appends it.
-const togglePanel = ({ label, panelId }) => {
-  const panel = document.createElement('div');
-  panel.id = panelId;
-  panel.dataset.component = 'toggle-panel';
-  panel.setAttribute('popover', 'auto');
-  panel.setAttribute('role', 'group');
-  panel.setAttribute('aria-label', label);
-  panel.className = 'toggle-panel bg border round shadow pad-sm';
-  return panel;
-};
-
-// The button at a width for one layout: its width then, and whether the row still holds all its items.
-const trial = (row, el, width) => {
+// Whether the row's items (el and its siblings) all sit inside the row's padding, in the layout as it is now.
+const fitsInRow = (row, el) => {
   const box = row.getBoundingClientRect();
   const pad = getComputedStyle(row);
   const start = box.left + parseFloat(pad.paddingLeft);
   const end = box.right - parseFloat(pad.paddingRight);
+  const siblings = [ ...row.children ].filter((child) => child !== el);
+  const items = [ el, ...siblings ].map((child) => child.getBoundingClientRect()).filter((item) => item.width);
+  return items.every((item) => item.left >= start - 1 && item.right <= end + 1);
+};
+
+// The button at a width for one layout: its width then, and whether the row still holds all its items.
+const trial = (row, el, width) => {
   el.style.transition = 'none';
   el.style.maxWidth = 'none';
   el.style.width = width;
   const measured = el.offsetWidth;
-  const items = [ ...row.children ].map((child) => child.getBoundingClientRect()).filter((item) => item.width);
+  const fits = fitsInRow(row, el);
   el.style.width = '';
   el.style.maxWidth = '';
   el.offsetWidth; // the resting width applies before the transition comes back, so it doesn't animate
   el.style.transition = '';
-  const fits = items.every((item) => item.left >= start - 1 && item.right <= end + 1);
   return { width: measured, fits };
 };
 
@@ -81,8 +56,7 @@ const setupExpand = (wide) => {
   if (!row || !content) return;
   const label = wide.getAttribute('aria-label') ?? '';
   const icon = iconName(wide);
-  const panelId = `expand-panel-${++uid}`;
-  const toggleId = `expand-toggle-${uid}`;
+  const id = `expand-${++uid}`;
 
   let shown = wide; // the element in the row now: the wide one, or the toggle button
   let panel = null;
@@ -91,11 +65,11 @@ const setupExpand = (wide) => {
 
   // Builds the toggle button and its panel around the content (which moves into the panel).
   const toToggle = () => {
-    const btn = toggleButton({ icon, label, toggleId, panelId });
-    panel = togglePanel({ label, panelId });
+    const toggle = toggleWithPanel({ icon, label, id });
+    panel = toggle.panel;
     panel.append(...content.childNodes);
-    wide.replaceWith(btn, panel);
-    shown = btn;
+    wide.replaceWith(toggle.button, panel);
+    shown = toggle.button;
   };
 
   // Puts the content back in the wide button and the wide button back in the row.

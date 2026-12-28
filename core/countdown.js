@@ -6,6 +6,8 @@
  * stays on 0. A page listens with element.addEventListener('countdown-done', …) or on any
  * ancestor. The plain-JS twin of effects.js's CountdownTimer. Returns a function that stops it.
  */
+import { showDigit } from './blur-digit';
+
 const COUNTDOWN_GAP = 600; // ms the bars sit collapsed between digits
 const COUNTDOWN_HOLD = 1000; // ms each digit holds
 
@@ -13,8 +15,7 @@ const watchCountdown = (el) => {
   let n = Math.min(Math.max(Number(el.dataset.from ?? 5), 0), 9);
   let timer = 0;
   const set = (digit) => {
-    if (digit === null) delete el.dataset.digit;
-    else el.dataset.digit = digit;
+    showDigit(el, digit);
     el.setAttribute('aria-label', digit ?? '');
   };
   const show = () => {
