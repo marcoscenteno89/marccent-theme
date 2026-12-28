@@ -3,10 +3,12 @@
  * (components/visuals/animations.js, removed by task 163, core/orbit.js Orbit and OrbitItem, HexGrid, HexFlip and Timeline
  * (React, removed by task 149), and the Map (React, removed by task 162)) render on the server, as plain strings, with the same
  * post-processing markup.mjs applies. Each function takes a case's fields (markup/cases.json) and returns its HTML.
- * Imports only the shared Icon (icon.mjs, with data.mjs) and lib/util/escape.js (esc): no React, no components.
+ * Imports only the shared Icon (icon.mjs) and blur digit (blur-digit.mjs), both with data.mjs, and lib/util/escape.js (esc): no
+ * React, no components.
  */
 
 import { icon } from './icon.mjs';
+import { blurDigit } from './blur-digit.mjs';
 import { esc } from '../../lib/util/escape.js';
 
 // An attribute, as React writes it: left out when there's no value.
@@ -169,10 +171,11 @@ export const renderers = {
   // The solar system: one Orbit of the planets, each an item (the hub shows the first planet's name and fact).
   solarSystem: (f) => orbit({ items: f.planets.map((p) => ({ title: p.title, text: p.text })) }),
   // Countdown: five blur bars in a .countdown, its filter after it. filter:url(#blurid-1) stays inline on purpose (one-off, #1332): it names the filter emitted in the same markup, and a class would hard-code the id.
-  countdown: (f) => `<div data-component="blur-digit" class="countdown" style="filter:url(#blurid-1)" data-name="countdown" data-from="${f.from}" role="timer"><i></i><i></i><i></i><i></i><i></i></div>`
-    + '<svg class="countdown-filter" aria-hidden="true"><filter id="blurid-1"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"></feGaussianBlur>'
-    + '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -10" result="goo"></feColorMatrix>'
-    + '<feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite></filter></svg>',
+  countdown: (f) => blurDigit({
+    id: 'blurid-1',
+    filterProperty: 'filter',
+    attributes: ` data-name="countdown" data-from="${f.from}" role="timer"`,
+  }),
   hexFlip: (f) => hexFlip(f),
   hexGrid: (f) => hexGrid(f.cells.map((t) => `<div class="shape-hexagon bg-gradient col-center">${esc(t)}</div>`), { perRow: f.perRow }),
   // A team wall: each person a HexFlip in the honeycomb grid, in rows (perRow) or at set positions (at).
