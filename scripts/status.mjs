@@ -1,5 +1,5 @@
 /*
- * npm run status: is every project up to date with the theme? (docs/projects.json)
+ * npm run status: is every project up to date with the theme? (marccent-company's projects.json, scripts/company.mjs)
  *
  * For each project that pins the theme, reads its pin from its checkout (its workspace path, or a folder named after
  * its repo next to the theme), finds that commit in the theme, and lists the theme commits since then that touch what
@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { requireProjects } from './company.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -26,7 +27,7 @@ const git = (...a) => {
   }
 };
 const against = option('--against', git('rev-parse', '--verify', 'origin/master') ? 'origin/master' : 'HEAD');
-const { projects } = JSON.parse(readFileSync(join(ROOT, 'docs', 'projects.json'), 'utf8'));
+const projects = requireProjects();
 
 const state = new Map(); // repo -> { behind: number | null, note }
 for (const p of projects.filter((p) => p.pin)) {
