@@ -13,7 +13,7 @@ const TOGGLES = [
 ];
 
 for (const toggle of TOGGLES) {
-  test(`toggle panel ${toggle.name} at 375 px: aria-expanded follows open, close, Escape and outside click`, async ({ page }) => {
+  test(`[test] toggle panel ${toggle.name} at 375 px: aria-expanded follows open, close, Escape and outside click`, async ({ page }) => {
     const problems = [];
     page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
     page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
@@ -56,7 +56,7 @@ for (const toggle of TOGGLES) {
 // The browser alone (the page's scripts blocked): the popover opens and closes, but aria-expanded does not follow.
 // This is the fact the check rests on. If it starts to fail, the browser now sets aria-expanded itself, and #1533's
 // step 2 can be reconsidered.
-test('toggle panel Menu fold without the page script: the popover opens, aria-expanded stays false', async ({ page }) => {
+test('[test] toggle panel Menu fold without the page script: the popover opens, aria-expanded stays false', async ({ page }) => {
   await page.route(/\.(m?js)(\?.*)?$/, (route) => route.abort());
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/#menu');

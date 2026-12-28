@@ -10,7 +10,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
 
 // A file the accept list refuses is listed in an Alert (danger, role="alert"); the chosen file goes in the list, and
 // removing it with its button leaves the list without it, and the refused reasons go with the next change.
-test('file drop: a refused file shows in a danger Alert; removing a chosen file takes it off the list', async ({ page }) => {
+test('[test] file drop: a refused file shows in a danger Alert; removing a chosen file takes it off the list', async ({ page }) => {
   const problems = [];
   page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
   page.on('pageerror', (e) => problems.push(String(e)));

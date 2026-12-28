@@ -5,7 +5,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("popover");
 
 // No APG pattern is a popover itself; the nearest is the Disclosure pattern. Enter opens it, Escape closes it.
-test('apg disclosure: Enter opens the popover, Escape closes it', async ({ page }) => {
+test('[test] apg disclosure: Enter opens the popover, Escape closes it', async ({ page }) => {
   await page.goto('/#popover');
   const section = page.locator('section[id="popover"]').first();
   const trigger = section.locator('button[popovertarget]').first();

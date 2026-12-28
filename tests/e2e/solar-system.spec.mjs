@@ -16,7 +16,7 @@ const PLANETS = [
   [ 'Neptune', 'The windiest planet: storms faster than the speed of sound.' ],
 ];
 
-test('solar system: every planet, Mercury included, names itself and its fact in the hub', async ({ page }) => {
+test('[test] solar system: every planet, Mercury included, names itself and its fact in the hub', async ({ page }) => {
   await page.goto('/#solarSystem');
   const system = page.locator('section[id="solarSystem"] [data-component="orbit"]').first();
   const planets = system.locator('[data-component="orbit-item"] button');

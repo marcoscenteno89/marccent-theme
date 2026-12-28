@@ -21,7 +21,7 @@ const CASES = [
 ];
 
 for (const item of CASES) {
-  test(`${item.key} case ${item.name} shows its controls, not spinners`, async ({ page }, testInfo) => {
+  test(`[test] ${item.key} case ${item.name} shows its controls, not spinners`, async ({ page }, testInfo) => {
     const width = testInfo.project.name;
     const errors = [];
     page.on('console', (message) => {
@@ -68,7 +68,7 @@ for (const item of CASES) {
 const STYLED_KEYS = [ 'miniEditor', 'themeEditor', 'designs', 'designCards', 'designSelect', 'paletteCards', 'paletteSwatches', 'toggles' ];
 
 for (const key of STYLED_KEYS) {
-  test(`${key} cases: inline styles are custom properties only (no static declaration)`, async ({ page }, testInfo) => {
+  test(`[test] ${key} cases: inline styles are custom properties only (no static declaration)`, async ({ page }, testInfo) => {
     const width = testInfo.project.name;
     const errors = [];
     page.on('console', (message) => {

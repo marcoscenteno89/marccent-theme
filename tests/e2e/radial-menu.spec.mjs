@@ -9,7 +9,7 @@ const SHOTS = join(process.cwd(), "test-results/shots");
 checkComponent("radialMenu");
 
 // APG Menu Button pattern: Enter or Space on the button opens the menu; Escape closes it and returns focus to the button.
-test('apg menu-button: Enter and Space open the menu, Escape closes it and returns focus to the button', async ({ page }) => {
+test('[test] apg menu-button: Enter and Space open the menu, Escape closes it and returns focus to the button', async ({ page }) => {
   await page.goto('/#radialMenu');
   const ring = page.locator('section[id="radialMenu"] [data-component="radial-menu"]').first();
   const toggle = ring.locator(':scope > [data-name="toggle"]');
@@ -27,7 +27,7 @@ test('apg menu-button: Enter and Space open the menu, Escape closes it and retur
 });
 
 // APG Menu Button pattern: ArrowDown on the closed button opens the menu and moves focus to its first item.
-test('apg menu-button: ArrowDown on the closed button opens the menu and focuses the first item', async ({ page }) => {
+test('[test] apg menu-button: ArrowDown on the closed button opens the menu and focuses the first item', async ({ page }) => {
   const errors = [];
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
   page.on('pageerror', (err) => errors.push(err.message));
@@ -50,7 +50,7 @@ test('apg menu-button: ArrowDown on the closed button opens the menu and focuses
 
 // APG Menu Button pattern: Enter opens the menu and moves focus to its first item; ArrowDown and ArrowUp move between the
 // items (wrapping at the ends), Home and End go to the first and last; Escape closes it and returns focus to the button.
-test('apg menu-button: arrow keys move between items', async ({ page }) => {
+test('[test] apg menu-button: arrow keys move between items', async ({ page }) => {
   const errors = [];
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
   page.on('pageerror', (err) => errors.push(err.message));

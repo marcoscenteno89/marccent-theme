@@ -16,7 +16,7 @@ const cases = JSON.parse(readFileSync(join(ROOT, "markup/cases.json"), "utf8"));
 const { value } = cases.codeTabs[0].fields;
 
 // An edit in one language's editor announces the whole value on the box: that language's new code, the others as they were.
-test("an edit in the CSS editor fires marccent:change with { html, css, js }", async ({ page }, testInfo) => {
+test("[test] an edit in the CSS editor fires marccent:change with { html, css, js }", async ({ page }, testInfo) => {
   const errors = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(`console: ${message.text()}`);
@@ -67,7 +67,7 @@ test("an edit in the CSS editor fires marccent:change with { html, css, js }", a
 
 // Issue #699: picking a tab shows that language's code panel, and only that one. The CSS and JS tabs of the
 // "HTML, CSS and JS" case used to show an empty box, because only the HTML panel was in the markup.
-test('code tabs: each tab shows its own code panel, one at a time (click and arrow keys)', async ({ page }, testInfo) => {
+test('[test] code tabs: each tab shows its own code panel, one at a time (click and arrow keys)', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);
@@ -114,7 +114,7 @@ test('code tabs: each tab shows its own code panel, one at a time (click and arr
 
 // The bar under the tabs is one tab wide (1 over the tab count) and slides under the picked tab. Passing: its width is a
 // tab's width, and after a click its left edge is that tab's left edge.
-test('code tabs: the indicator is one tab wide and moves under the picked tab', async ({ page }, testInfo) => {
+test('[test] code tabs: the indicator is one tab wide and moves under the picked tab', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);

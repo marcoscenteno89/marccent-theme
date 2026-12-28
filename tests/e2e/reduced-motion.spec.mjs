@@ -29,7 +29,7 @@ test.setTimeout(120000);
 test.describe('reduced motion: visitors who ask for less motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('the Orbit ring does not turn and starts no animation', async ({ page }) => {
+  test('[test] the Orbit ring does not turn and starts no animation', async ({ page }) => {
     const noErrors = await guardErrors(page);
     await page.goto('/#orbit');
     const orbit = page.locator('section[id="orbit"] [data-component="orbit"][data-period]').first();
@@ -42,7 +42,7 @@ test.describe('reduced motion: visitors who ask for less motion', () => {
     noErrors();
   });
 
-  test('a canvas background is still: its pixels do not change over time', async ({ page }) => {
+  test('[test] a canvas background is still: its pixels do not change over time', async ({ page }) => {
     const noErrors = await guardErrors(page);
     await page.goto('/#animation');
     const canvas = page.locator('section[id="animation"] [data-component~="animation"] canvas').first();
@@ -56,7 +56,7 @@ test.describe('reduced motion: visitors who ask for less motion', () => {
     noErrors();
   });
 
-  test('Parallax stays still: no translate is applied', async ({ page }) => {
+  test('[test] Parallax stays still: no translate is applied', async ({ page }) => {
     const noErrors = await guardErrors(page);
     await page.goto('/#parallax');
     const layer = page.locator('section[id="parallax"] [data-component="parallax"]').first();
@@ -69,7 +69,7 @@ test.describe('reduced motion: visitors who ask for less motion', () => {
     noErrors();
   });
 
-  test('a count-up shows its final number at once, with no count', async ({ page }) => {
+  test('[test] a count-up shows its final number at once, with no count', async ({ page }) => {
     const noErrors = await guardErrors(page);
     await page.goto('/#countUp');
     const counter = page.locator('section[id="countUp"] [data-component="count-up"]').first();
@@ -83,7 +83,7 @@ test.describe('reduced motion: visitors who ask for less motion', () => {
 test.describe('reduced motion switched on while the page is up', () => {
   test.use({ reducedMotion: 'no-preference' });
 
-  test('the Orbit ring stops when the setting turns on', async ({ page }) => {
+  test('[test] the Orbit ring stops when the setting turns on', async ({ page }) => {
     const noErrors = await guardErrors(page);
     await page.goto('/#orbit');
     const orbit = page.locator('section[id="orbit"] [data-component="orbit"][data-period]').first();
@@ -106,7 +106,7 @@ test.describe('reduced motion switched on while the page is up', () => {
 test.describe('reduced motion: the whole cases page', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('the cases page stops every animation and transition', async ({ page }, testInfo) => {
+  test('[test] the cases page stops every animation and transition', async ({ page }, testInfo) => {
     const noErrors = await guardErrors(page);
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
@@ -143,7 +143,7 @@ test.describe('reduced motion: the whole cases page', () => {
 test.describe('without the setting: the motion is kept', () => {
   test.use({ reducedMotion: 'no-preference' });
 
-  test('a canvas background keeps moving', async ({ page }) => {
+  test('[test] a canvas background keeps moving', async ({ page }) => {
     const noErrors = await guardErrors(page);
     await page.goto('/#animation');
     const canvas = page.locator('section[id="animation"] [data-component~="animation"] canvas').first();

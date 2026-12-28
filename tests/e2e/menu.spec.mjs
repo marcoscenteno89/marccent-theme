@@ -7,7 +7,7 @@ checkComponent("menu");
 checkTouchTargets("menu", [ "links and a dropdown", "a mega dropdown: two columns of icon, name and a line" ]);
 
 // APG Disclosure Navigation pattern: Enter on a dropdown's button opens it, and its links take focus.
-test('apg disclosure navigation: Enter opens a dropdown, its links take focus', async ({ page }) => {
+test('[test] apg disclosure navigation: Enter opens a dropdown, its links take focus', async ({ page }) => {
   await page.goto('/#menu');
   const dropdown = page.locator('section[id="menu"] [data-component="menu"]').first().locator('details[data-component="menu-dropdown"]').first();
   const summary = dropdown.locator(':scope > summary');
@@ -22,7 +22,7 @@ test('apg disclosure navigation: Enter opens a dropdown, its links take focus', 
 // .inline-row (layout.css) gives a menu link its row: inline-grid, columns flowing, centered vertically. Every link and
 // dropdown summary in the menu cases carries the class and computes those values. A link inside a grid (.menu) is a grid
 // item, so its display computes as grid (inline-grid is blockified there); both mean the row.
-test('inline-row: every menu link and dropdown summary lays out as an inline row', async ({ page }) => {
+test('[test] inline-row: every menu link and dropdown summary lays out as an inline row', async ({ page }) => {
   await page.goto('/#menu');
   const links = page.locator('section[id="menu"] [data-component="menu"] a[data-component="menu-link"], section[id="menu"] [data-component="menu"] summary.menu-link');
   const count = await links.count();

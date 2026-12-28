@@ -6,7 +6,7 @@ checkComponent("tagInput");
 
 // APG Combobox pattern: the entry is a combobox that offers its suggestions (a datalist). Enter adds the typed text as a
 // tag, and Backspace on an empty entry removes the last tag.
-test('apg combobox: the entry is a combobox with suggestions, Enter adds a tag and Backspace removes the last', async ({ page }) => {
+test('[test] apg combobox: the entry is a combobox with suggestions, Enter adds a tag and Backspace removes the last', async ({ page }) => {
   await page.goto('/#tagInput');
   const root = page.locator('section[id="tagInput"] [data-component="tag-input"]').first();
   const entry = page.getByRole('combobox', { name: 'Services' });
@@ -29,7 +29,7 @@ test('apg combobox: the entry is a combobox with suggestions, Enter adds a tag a
 // APG Combobox, decided 2026-12-24 (PRODUCT-LINE.md section 9): the browser's own datalist is the suggestions list. Passing:
 // the datalist's options are the case's suggestions in order, a suggestion typed into the entry and confirmed with Enter
 // becomes a tag, and the page logs no console error or uncaught page error.
-test('apg combobox: the datalist offers the suggestions, and Enter adds a suggestion typed into the entry', async ({ page }) => {
+test('[test] apg combobox: the datalist offers the suggestions, and Enter adds a suggestion typed into the entry', async ({ page }) => {
   const problems = [];
   page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
   page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
@@ -55,7 +55,7 @@ test('apg combobox: the datalist offers the suggestions, and Enter adds a sugges
 // Focus ring (base.css's shared ring): the entry is a plain input inside the box, so the box shows the focus and the
 // entry draws no ring of its own (form.css). Passing: the entry is focus-visible, its own box-shadow is none, the box
 // around it has the ring, and the page logs no console error or uncaught page error.
-test('focus: the entry has no ring of its own, the box around it shows the focus', async ({ page }) => {
+test('[test] focus: the entry has no ring of its own, the box around it shows the focus', async ({ page }) => {
   const problems = [];
   page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
   page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });
@@ -80,7 +80,7 @@ test('focus: the entry has no ring of its own, the box around it shows the focus
 });
 
 // .inline-row (layout.css) on each tag: a tag is an inline row, its text and its remove button side by side.
-test('inline-row: every tag is an inline row', async ({ page }) => {
+test('[test] inline-row: every tag is an inline row', async ({ page }) => {
   await page.goto('/#tagInput');
   const root = page.locator('section[id="tagInput"] [data-component="tag-input"]').first();
   const tags = root.locator('[data-tags] > [data-component="tag"]');
@@ -99,7 +99,7 @@ test('inline-row: every tag is an inline row', async ({ page }) => {
 // entry, and a tag's remove button takes that tag out and puts the focus back in the entry. Passing: the tags and the
 // hidden value are as stated at each step, the entry is disabled at the maximum, the focus is in the entry after the
 // removal, and the page logs no console error or uncaught page error.
-test('tags: a comma adds a tag, a paste adds each, the maximum disables the entry, and removing one returns focus to the entry', async ({ page }) => {
+test('[test] tags: a comma adds a tag, a paste adds each, the maximum disables the entry, and removing one returns focus to the entry', async ({ page }) => {
   const problems = [];
   page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
   page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`); });

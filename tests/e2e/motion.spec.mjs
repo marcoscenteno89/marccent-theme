@@ -25,7 +25,7 @@ const CLASSES = {
 
 for (const [ className, keyframe ] of Object.entries(CLASSES)) {
   test.describe(`${className}`, () => {
-    test(`runs ${keyframe} on a plain element`, async ({ page }, testInfo) => {
+    test(`[test] runs ${keyframe} on a plain element`, async ({ page }, testInfo) => {
       const errors = [];
       page.on('console', (message) => {
         if (message.type() === 'error') errors.push(`console: ${message.text()}`);
@@ -52,7 +52,7 @@ for (const [ className, keyframe ] of Object.entries(CLASSES)) {
       expect(errors, errors.join('\n')).toEqual([]);
     });
 
-    test(`reduced motion stops ${className}`, async ({ page }, testInfo) => {
+    test(`[test] reduced motion stops ${className}`, async ({ page }, testInfo) => {
       const errors = [];
       page.on('console', (message) => {
         if (message.type() === 'error') errors.push(`console: ${message.text()}`);

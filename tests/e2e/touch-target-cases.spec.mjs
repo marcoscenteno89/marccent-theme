@@ -22,7 +22,7 @@ test.describe('touch targets at 375 px', () => {
   test.beforeAll(() => mkdirSync(SHOTS, { recursive: true }));
 
   for (const item of CASES) {
-    test(`${item.key}: ${item.name}`, async ({ page }, testInfo) => {
+    test(`[test] ${item.key}: ${item.name}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'phone', 'the 375 px check runs in the phone project only');
       const errors = [];
       page.on('console', (message) => {

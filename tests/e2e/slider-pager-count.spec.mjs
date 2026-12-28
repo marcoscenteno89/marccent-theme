@@ -11,7 +11,7 @@ const CASES = [ 'in a bar', 'compact' ];
 test.setTimeout(90_000);
 
 for (const caseName of CASES) {
-  test(`slider pager: the count reads "n / m" on the "${caseName}" case`, async ({ page }, testInfo) => {
+  test(`[test] slider pager: the count reads "n / m" on the "${caseName}" case`, async ({ page }, testInfo) => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });

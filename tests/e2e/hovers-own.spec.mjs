@@ -24,7 +24,7 @@ test.afterEach(async ({ page }) => {
   expect(page.errors, page.errors.join('\n')).toEqual([]);
 });
 
-test('card: the top bar pours across on hover and the photo zooms in', async ({ page }, testInfo) => {
+test('[test] card: the top bar pours across on hover and the photo zooms in', async ({ page }, testInfo) => {
   await page.goto('/#card');
   await page.evaluate(() => document.fonts.ready);
   const card = page.locator('section[id="card"] .hover-bar.hover-zoom');
@@ -45,7 +45,7 @@ test('card: the top bar pours across on hover and the photo zooms in', async ({ 
   await card.screenshot({ path: join(SHOTS, `hovers-own-card-hover-${width}.png`) });
 });
 
-test('button: lifts onto a ledge and the icon steps forward; pressed, it goes back down', async ({ page }, testInfo) => {
+test('[test] button: lifts onto a ledge and the icon steps forward; pressed, it goes back down', async ({ page }, testInfo) => {
   await page.goto('/#button');
   await page.evaluate(() => document.fonts.ready);
   const button = page.locator('section[id="button"] .hover-lift.hover-nudge');

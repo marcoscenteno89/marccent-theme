@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 
 test.setTimeout(90000);
 
-test('mode, glass and reset carry hover-expand; rainbow does not', async ({ page }) => {
+test('[test] mode, glass and reset carry hover-expand; rainbow does not', async ({ page }) => {
   await page.goto('/#toggles');
   const section = page.locator('section[id="toggles"]');
   await expect(section.locator('[data-component="mode-toggle"] button')).toBeAttached({ timeout: 10000 });

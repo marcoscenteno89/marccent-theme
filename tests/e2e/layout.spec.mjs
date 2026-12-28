@@ -12,7 +12,7 @@ const flipCos = (locator) => locator.evaluate((el) => {
 });
 
 test.describe("layout, honeycomb flip", () => {
-  test("the first honeycomb turns on hover and shows its back face", async ({ page }) => {
+  test("[test] the first honeycomb turns on hover and shows its back face", async ({ page }) => {
     await page.goto("/#layout");
     const article = page.locator('section[id="layout"] > article').nth(0);
     await expect(article).toBeVisible();
@@ -25,7 +25,7 @@ test.describe("layout, honeycomb flip", () => {
     await expect.poll(() => flipCos(flip), "hovered: the honeycomb has turned 180 degrees").toBeCloseTo(-1, 2);
   });
 
-  test("the first honeycomb turns on keyboard focus", async ({ page }) => {
+  test("[test] the first honeycomb turns on keyboard focus", async ({ page }) => {
     await page.goto("/#layout");
     const article = page.locator('section[id="layout"] > article').nth(0);
     const flip = article.locator('[data-component="hex-flip"]').first();

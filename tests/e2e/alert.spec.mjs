@@ -6,7 +6,7 @@ checkComponent("alert");
 
 // Static markup: a success tone is a status box with its tone's fill; a danger one is an alert box (screen readers
 // interrupt for it). The ticket variant adds its class. (Task 142: no plain-JS twin; the tag is "static markup" in docs/BEHAVIOR-TAG.md.)
-test('alert: tone sets the fill and the role; the ticket variant adds its class', async ({ page }) => {
+test('[test] alert: tone sets the fill and the role; the ticket variant adds its class', async ({ page }) => {
   await page.goto('/#alert');
   const boxes = page.locator('section[id="alert"] [data-component="alert"]');
   await expect(boxes.nth(0)).toHaveAttribute('role', 'status');

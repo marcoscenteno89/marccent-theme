@@ -42,7 +42,7 @@ const onScreen = (locator) => locator.evaluate((el) => {
 
 test.describe('scroll animations: each group is hidden, then animates in once on screen', () => {
   for (const group of GROUPS) {
-    test(`${group}: hidden below the fold, then plays its keyframes once it scrolls into view`, async ({ page }) => {
+    test(`[test] ${group}: hidden below the fold, then plays its keyframes once it scrolls into view`, async ({ page }) => {
       const verify = await guardErrors(page);
       await page.goto('/');
       const el = band(page, group);
@@ -62,7 +62,7 @@ test.describe('scroll animations: each group is hidden, then animates in once on
     });
   }
 
-  test('a section added to the page later is picked up: hidden, then shown when it scrolls in', async ({ page }) => {
+  test('[test] a section added to the page later is picked up: hidden, then shown when it scrolls in', async ({ page }) => {
     const verify = await guardErrors(page);
     await page.goto('/');
     await page.evaluate(() => {
@@ -84,7 +84,7 @@ test.describe('scroll animations: each group is hidden, then animates in once on
 test.describe('scroll animations: visitors who ask for less motion see the content at once', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('every group shows at once with no animation, and is never marked', async ({ page }) => {
+  test('[test] every group shows at once with no animation, and is never marked', async ({ page }) => {
     const verify = await guardErrors(page);
     await page.goto('/');
     for (const group of GROUPS) {
@@ -99,7 +99,7 @@ test.describe('scroll animations: visitors who ask for less motion see the conte
     verify();
   });
 
-  test('turning the setting on while the page is up shows what was hidden', async ({ page }) => {
+  test('[test] turning the setting on while the page is up shows what was hidden', async ({ page }) => {
     // Start with the setting off, then turn it on: the hidden band is shown at once.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const verify = await guardErrors(page);
@@ -116,7 +116,7 @@ test.describe('scroll animations: visitors who ask for less motion see the conte
 test.describe('scroll animations: a page whose script does not run shows everything', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('no group is hidden without the script', async ({ page }) => {
+  test('[test] no group is hidden without the script', async ({ page }) => {
     await page.goto('/');
     for (const group of GROUPS) {
       const el = band(page, group);

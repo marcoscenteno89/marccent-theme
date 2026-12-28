@@ -62,7 +62,7 @@ async function mount(page, key, component, options = {}) {
 
 const fieldOf = (form, key) => form.locator(`[data-field="${key}"]`);
 
-test('Accordion: open is a number, multiple a checkbox, content a gap; labels show', async ({ page }, testInfo) => {
+test('[test] Accordion: open is a number, multiple a checkbox, content a gap; labels show', async ({ page }, testInfo) => {
   const { form, errors } = await mount(page, 'accordion', 'Accordion');
   const project = testInfo.project.name;
 
@@ -91,7 +91,7 @@ test('Accordion: open is a number, multiple a checkbox, content a gap; labels sh
   expect(errors, errors.join('\n')).toEqual([]);
 });
 
-test('Alert: active is a checkbox, tone a text input, content a gap; labels show', async ({ page }, testInfo) => {
+test('[test] Alert: active is a checkbox, tone a text input, content a gap; labels show', async ({ page }, testInfo) => {
   const { form, errors } = await mount(page, 'alert', 'Alert');
   const project = testInfo.project.name;
 
@@ -110,7 +110,7 @@ test('Alert: active is a checkbox, tone a text input, content a gap; labels show
   expect(errors, errors.join('\n')).toEqual([]);
 });
 
-test('Accordion: an edit reports the key and the new value', async ({ page }, testInfo) => {
+test('[test] Accordion: an edit reports the key and the new value', async ({ page }, testInfo) => {
   const { form, errors } = await mount(page, 'accordion', 'Accordion');
   const project = testInfo.project.name;
 

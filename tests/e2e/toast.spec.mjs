@@ -11,7 +11,7 @@ import { checkComponent } from "./support/check-component.mjs";
 test.setTimeout(120000);
 checkComponent("toast");
 
-test("the Show toast button adds a toast to the stack", async ({ page }) => {
+test("[test] the Show toast button adds a toast to the stack", async ({ page }) => {
   await page.goto("/#toast");
   const section = page.locator('section[id="toast"]');
   await section.locator('[data-name="show-toast"]').first().click();
@@ -50,7 +50,7 @@ for (const scheme of [ "light", "dark" ]) {
   test.describe(`toast tones match Alert, ${scheme}`, () => {
     test.use({ colorScheme: scheme, deviceScaleFactor: 2 });
 
-    test(`each tone's fill and text equal an Alert's, and the text reads on it (${scheme})`, async ({ page }) => {
+    test(`[test] each tone's fill and text equal an Alert's, and the text reads on it (${scheme})`, async ({ page }) => {
       const errors = [];
       page.on("console", (message) => { if (message.type() === "error") errors.push(`console: ${message.text()}`); });
       page.on("pageerror", (error) => errors.push(`page error: ${error.message}`));

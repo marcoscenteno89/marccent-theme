@@ -25,7 +25,7 @@ test.describe('touch targets at 375 px (#1326)', () => {
   mkdirSync(SHOTS, { recursive: true });
 
   for (const { key, index, name } of CASES) {
-    test(`${key}: ${name}`, async ({ page }) => {
+    test(`[test] ${key}: ${name}`, async ({ page }) => {
       const errors = [];
       page.on('console', (message) => {
         if (message.type() === 'error') errors.push(`console: ${message.text()}`);

@@ -5,7 +5,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('home page favicon (issue #609)', () => {
-  test('reloading / shows no 404 and no console error', async ({ page }, testInfo) => {
+  test('[test] reloading / shows no 404 and no console error', async ({ page }, testInfo) => {
     const failures = [];
     page.on('response', (res) => {
       if (res.status() >= 400) failures.push(`${res.status()} ${res.url()}`);

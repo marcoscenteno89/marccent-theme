@@ -8,7 +8,7 @@ checkComponent("clock");
 
 // The flip face's six digits each blur with their own filter (the url is the custom property --clock-digit-filter, set
 // per digit by scripts/markup-renderers/data.mjs). Passing: six digits, each computed filter names its own svg filter.
-test('clock flip: each digit uses its own blur filter', async ({ page }, testInfo) => {
+test('[test] clock flip: each digit uses its own blur filter', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);

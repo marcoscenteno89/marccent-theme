@@ -30,7 +30,7 @@ export function checkComponent(key) {
       test.use({ colorScheme: scheme, deviceScaleFactor: 2 });
 
       list.forEach((item, index) => {
-        test(`${item.case}`, async ({ page }, testInfo) => {
+        test(`[test] ${item.case}`, async ({ page }, testInfo) => {
           const width = testInfo.project.name;
           const errors = [];
           page.on('console', (message) => {

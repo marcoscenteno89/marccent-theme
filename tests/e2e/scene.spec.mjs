@@ -121,7 +121,7 @@ for (const scheme of SCHEMES) {
     cases.scene.forEach((item, index) => {
       const article = (page) => page.locator('section[id="scene"] > article').nth(index);
 
-      test(`${item.case}: a set edge places its layer at that edge, and a layer with no edge set is centred`, async ({ page }) => {
+      test(`[test] ${item.case}: a set edge places its layer at that edge, and a layer with no edge set is centred`, async ({ page }) => {
         const errors = [];
         await openScenes(page, errors);
         await expect(article(page)).toBeVisible();
@@ -151,7 +151,7 @@ for (const scheme of SCHEMES) {
         expect(errors, errors.join('\n')).toEqual([]);
       });
 
-      test(`${item.case}: where two layers overlap, the later layer is the one on top`, async ({ page }) => {
+      test(`[test] ${item.case}: where two layers overlap, the later layer is the one on top`, async ({ page }) => {
         const errors = [];
         await openScenes(page, errors);
         await expect(article(page)).toBeVisible();
@@ -190,7 +190,7 @@ for (const scheme of SCHEMES) {
         expect(errors, errors.join('\n')).toEqual([]);
       });
 
-      test(`${item.case}: Tab moves focus through the layers in DOM order`, async ({ page }) => {
+      test(`[test] ${item.case}: Tab moves focus through the layers in DOM order`, async ({ page }) => {
         const errors = [];
         await openScenes(page, errors);
         await expect(article(page)).toBeVisible();
@@ -251,7 +251,7 @@ test.describe('parallax layers inside a scene', () => {
     window.scrollTo(0, where === 'below' ? top - height : where === 'middle' ? top - height / 2 : top);
   }, where);
 
-  test('two layers move by their own --speed while the page scrolls', async ({ page }, testInfo) => {
+  test('[test] two layers move by their own --speed while the page scrolls', async ({ page }, testInfo) => {
     const width = testInfo.project.name;
     const errors = [];
     page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
@@ -283,7 +283,7 @@ test.describe('parallax layers inside a scene', () => {
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
 
-    test('neither layer moves', async ({ page }, testInfo) => {
+    test('[test] neither layer moves', async ({ page }, testInfo) => {
       const width = testInfo.project.name;
       const errors = [];
       page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });

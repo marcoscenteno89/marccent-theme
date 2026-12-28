@@ -44,7 +44,7 @@ const shot = async (page, locator, path) => {
 const nextFrames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
 test.describe('parallax scene (.parallax class)', () => {
-  test('two layers move by their own --speed while the page scrolls', async ({ page }, testInfo) => {
+  test('[test] two layers move by their own --speed while the page scrolls', async ({ page }, testInfo) => {
     const width = testInfo.project.name;
     const errors = [];
     page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
@@ -90,7 +90,7 @@ test.describe('parallax scene (.parallax class)', () => {
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
 
-    test('neither layer moves', async ({ page }, testInfo) => {
+    test('[test] neither layer moves', async ({ page }, testInfo) => {
       const width = testInfo.project.name;
       const errors = [];
       page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
@@ -134,7 +134,7 @@ test.describe('CSS and JS agree (task 210)', () => {
     document.body.append(before, scene, after);
   };
 
-  test('the box is drawn at the same Y by CSS and by JS at 0, 25, 50, 75 and 100% of its view', async ({ page, context }, testInfo) => {
+  test('[test] the box is drawn at the same Y by CSS and by JS at 0, 25, 50, 75 and 100% of its view', async ({ page, context }, testInfo) => {
     const width = testInfo.project.name;
     const errors = [];
     const watch = (p, label) => {

@@ -26,7 +26,7 @@ test.describe('orbit and solar system item buttons at 375 px (#1328)', () => {
     cases[key].forEach((item, index) => {
       const hasItems = Boolean(item.fields?.items || item.fields?.planets);
       if (!hasItems || item.fields?.sync) return;
-      test(`${key}: ${item.case}`, async ({ page }) => {
+      test(`[test] ${key}: ${item.case}`, async ({ page }) => {
         const errors = [];
         page.on('console', (message) => {
           if (message.type() === 'error') errors.push(`console: ${message.text()}`);

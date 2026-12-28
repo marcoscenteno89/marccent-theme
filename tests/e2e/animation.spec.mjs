@@ -12,7 +12,7 @@ checkComponent("animation");
 const SHOTS = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'test-results/shots');
 const PLACEHOLDER_MAPS_KEY = 'AIza-example';
 
-test('day sky on the light theme: no console or page errors, screenshot', async ({ page }, testInfo) => {
+test('[test] day sky on the light theme: no console or page errors, screenshot', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);

@@ -14,7 +14,7 @@ const PLACEHOLDER_MAPS_KEY = 'AIza-example';
 mkdirSync(SHOTS, { recursive: true });
 
 test.describe('pause offscreen', () => {
-  test('sections far below the fold are marked and their animations paused', async ({ page }, testInfo) => {
+  test('[test] sections far below the fold are marked and their animations paused', async ({ page }, testInfo) => {
     const width = testInfo.project.name;
     const errors = [];
     page.on('console', (message) => {

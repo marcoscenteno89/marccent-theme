@@ -24,7 +24,7 @@ for (const scheme of [ 'light', 'dark' ]) {
     test.use({ colorScheme: scheme, deviceScaleFactor: 2 });
 
     for (const { cls, justify, align } of EXPECTED) {
-      test(`${cls} sets justify-content ${justify} and align-content ${align}`, async ({ page }, testInfo) => {
+      test(`[test] ${cls} sets justify-content ${justify} and align-content ${align}`, async ({ page }, testInfo) => {
         const width = testInfo.project.name;
         const errors = [];
         page.on('console', (message) => {

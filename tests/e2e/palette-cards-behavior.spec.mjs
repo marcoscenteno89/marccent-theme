@@ -12,7 +12,7 @@ const section = (page) => page.locator('section[id="paletteCards"]');
 const cards = (page) => section(page).locator('[data-component="palette-card"]');
 const T = { timeout: 10000 };
 
-test('palette cards render, add a palette, and keep the one in use', async ({ page }) => {
+test('[test] palette cards render, add a palette, and keep the one in use', async ({ page }) => {
   await page.goto('/#paletteCards');
   await expect(cards(page).first()).toBeVisible(T);
   const before = await cards(page).count();
@@ -41,7 +41,7 @@ test('palette cards render, add a palette, and keep the one in use', async ({ pa
 
 // The Add dialog is Modal's markup (issue 1438): it has an accessible name, Modal's 50% backdrop, and its title and Close
 // button on one row. No console error or uncaught page error, and a screenshot is saved to test-results/shots/.
-test('the add dialog is a named Modal: 50% backdrop, title and Close on one row', async ({ page }) => {
+test('[test] the add dialog is a named Modal: 50% backdrop, title and Close on one row', async ({ page }) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);
@@ -85,7 +85,7 @@ for (const scheme of [ 'light', 'dark' ]) {
   test.describe(`palette cards check, ${scheme}`, () => {
     test.use({ colorScheme: scheme, deviceScaleFactor: 2 });
 
-    test('the cards render, nothing spins, no axe violation, no console error', async ({ page }, testInfo) => {
+    test('[test] the cards render, nothing spins, no axe violation, no console error', async ({ page }, testInfo) => {
       const errors = [];
       page.on('console', (message) => {
         if (message.type() === 'error') errors.push(`console: ${message.text()}`);

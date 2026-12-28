@@ -188,7 +188,7 @@ const steps = {
 };
 
 for (const [ kind, step ] of Object.entries(steps)) {
-  test(`${kind} does its basic step on the cases page`, async ({ page }) => {
+  test(`[test] ${kind} does its basic step on the cases page`, async ({ page }) => {
     test.setTimeout(90000);
     const width = page.viewportSize().width;
     expect(WIDTHS).toContain(width);
