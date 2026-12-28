@@ -11,6 +11,7 @@
 import { define } from './enhance';
 import { listen } from './listen';
 import { setButton } from './set-button';
+import { setStep } from './step-bar';
 
 // A Button's state (the React Button's STATES, removed by #1213): its icon, color class and what its live region says.
 const STATES = {
@@ -80,16 +81,17 @@ define('form', (form) => {
 });
 
 /*
- * StepForm (StepForm): the steps (fieldsets with data-component="step") are shown one at a time; the step buttons
- * above them (data-name) and Back and Next below jump between them. Moving forward checks every step in between with
- * the browser's own validation (reportValidity) and stops at the first invalid one; going back is always allowed. The
- * last step's Next is the submit button. All steps stay in the form, so the values include every step.
+ * StepForm (StepForm): the steps (fieldsets with data-component="step") are shown one at a time. The step bar above them
+ * (a nav with data-component="step-bar", core/step-bar.js) and Back and Next below jump between them. Moving forward checks
+ * every step in between with the browser's own validation (reportValidity) and stops at the first invalid one, which is
+ * shown; going back is always allowed. The bar's pick is cancelable (marccent:before-pick), so a refused step never moves
+ * the bar. The last step's Next is the submit button. All steps stay in the form, so the values include every step.
  */
 define('step-form', (form) => {
   const steps = [ ...form.querySelectorAll(':scope > fieldset[data-component~="step"]') ];
-  const tabs = [ ...form.querySelectorAll(':scope > div > button[data-name]') ];
+  const nav = form.querySelector(':scope > nav[data-component~="step-bar"]');
   const [ back, next ] = form.querySelectorAll(':scope > div:last-of-type > button');
-  if (!steps.length || !back || !next) return;
+  if (!steps.length || !nav || !back || !next) return;
   const last = steps.length - 1;
   let current = Math.max(0, steps.findIndex((s) => !s.hidden));
 
@@ -97,7 +99,7 @@ define('step-form', (form) => {
   const show = (to) => {
     current = to;
     steps.forEach((s, i) => { s.hidden = i !== to; });
-    tabs.forEach((t, i) => (i === to ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current')));
+    setStep(nav, to);
     back.disabled = to === 0;
     back.classList.toggle('disabled', to === 0);
     next.type = to === last ? 'submit' : 'button';
@@ -105,17 +107,32 @@ define('step-form', (form) => {
     if (to === last) setButton(next, { icon: 'paper-plane', label: 'Submit' });
     else setButton(next, { icon: 'arrow-right', label: 'Next' });
   };
-  const go = (to) => {
-    for (let i = current; i < to; i++) if (!valid(i)) return show(i); // stop at the first invalid step
+  const moved = (to) => {
     show(to);
     form.dispatchEvent(new CustomEvent('marccent:step', {
       detail: { index: to, values: Object.fromEntries(new FormData(form)) }, bubbles: true,
     }));
   };
+  const go = (to) => {
+    for (let i = current; i < to; i++) if (!valid(i)) return show(i); // stop at the first invalid step
+    moved(to);
+  };
 
   show(current);
   const undo = [
-    ...tabs.map((t, i) => listen(t, 'click', () => go(i))),
+    // A pick the bar is about to make: refused when a step in between is invalid (shown instead, with the bar set to it).
+    listen(nav, 'marccent:before-pick', (event) => {
+      const to = event.detail.index;
+      for (let i = current; i < to; i++) {
+        if (!valid(i)) {
+          event.preventDefault();
+          show(i);
+          return;
+        }
+      }
+    }),
+    // The bar has moved to the pick (the check above passed), so the step is shown and announced.
+    listen(nav, 'marccent:pick', (event) => moved(event.detail.index)),
     listen(back, 'click', () => go(current - 1)),
     listen(next, 'click', () => { if (current < last) go(current + 1); }),
     listen(form, 'submit', submitter(form)),
