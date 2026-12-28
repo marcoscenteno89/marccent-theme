@@ -16,14 +16,6 @@ const stackElement = () => {
   return stack;
 };
 
-// Colors a toast with its tone (only the tones in TONES have a color; any other type keeps the default look).
-const paintTone = (node, type) => {
-  if (TONES.includes(type)) {
-    node.style.backgroundColor = `var(--${type}-mode)`;
-    node.style.color = `var(--${type}-mode-text)`;
-  }
-};
-
 // The close button of a toast's header: calls onClose when clicked.
 const closeButton = (onClose) => iconButton({ icon: 'xmark', label: 'Close', className: 'btn-plain col-center round icon-sm opacity-50 hover-opaque', onClick: onClose });
 
@@ -34,7 +26,10 @@ const toastElement = (t, title, onClose) => {
   node.setAttribute('role', 'alert');
   node.setAttribute('aria-live', 'assertive');
   node.setAttribute('aria-atomic', 'true');
-  paintTone(node, t.type);
+  // The tone's class is the one Alert uses (bg-success, ...). A type outside TONES gets no class: the default look.
+  if (TONES.includes(t.type)) {
+    node.classList.add(`bg-${t.type}`);
+  }
 
   const header = make('div', 'header pad fs-xs');
   header.append(make('strong', null, {}, title), make('small'), closeButton(onClose));
