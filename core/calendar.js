@@ -10,9 +10,9 @@ import minMax from 'dayjs/plugin/minMax';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import dayOfYear from 'dayjs/plugin/dayOfYear';
 import isLeapYear from 'dayjs/plugin/isLeapYear';
+import { parseList } from '../lib/helpers';
 import { cx } from '../lib/cx';
 import { make } from './make';
-import { parseList } from '../lib/helpers';
 
 [ weekOfYear, isoWeek, isBetween, isSameOrBefore, isSameOrAfter, isToday, localeData, minMax, relativeTime, dayOfYear, isLeapYear ]
   .forEach((plugin) => dayjs.extend(plugin));
