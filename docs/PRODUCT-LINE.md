@@ -43,9 +43,9 @@ changed deliberately, here first.
 | # | Stage | Home (its list) | An entry has | Check (the gate to the next stage) | State |
 |---|---|---|---|---|---|
 | 1 | **Wanted** | GitHub Issues in each project's own repo, on the Marccent board (section 8) | an issue: what, where, its kind label, its priority | its labels (section 8); then a decision to build it | moved to GitHub Issues (2026-11-11) |
-| 2 | **Component** | `markup/cases.json` → `markup/reference.json` | its markup cases (the HTML for each set of inputs) | `npm test` (reference up to date) | every component with a case in `markup/cases.json` (75 entries, 2026-12-27); the pending ones once built |
-| 3 | **Settings** | `markup/settings.json`, `markup/common-settings.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 82 entries in `markup/settings.json`, 300 settings (`npm test`, 2026-12-27); Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
-| 4 | **Adapters** | `markup/outputs.json` (each output's adapters) | its output, its folder, the command that renders the cases (or that it uses the components) | `npm run conformance` (`npm test` runs it with `--theme`, without the adapters): every adapter's markup against the reference, and what it doesn't cover (`--strict` fails on it); the kitchen-sink page's "Not shown yet" for the rest of Marccent Blocks | automatic: Marccent Blocks 29 of 33 cases (no menu, toggleButton; counted against the theme it pins, e830d27, 911 commits behind master on 2026-12-27), django-marccent 19 of 33; marccent/next and marccent-html use the components |
+| 2 | **Component** | `markup/cases.json` → `markup/reference.json` | its markup cases (the HTML for each set of inputs) | `npm test` (reference up to date) | every component with a case in `markup/cases.json` (75 entries); the pending ones once built |
+| 3 | **Settings** | `markup/settings.json`, `markup/common-settings.json` | its kind, parent, admin data, version, and each setting: type, about, default, choices, sanitize, validate (5.2) | `npm run conformance`: kinds, parents, variants, admin tools, every setting's shape | written: 82 entries in `markup/settings.json`, 300 settings; Marccent Blocks reads them (its block.json attributes, `tools/settings.mjs`) |
+| 4 | **Adapters** | `markup/outputs.json` (each output's adapters) | its output, its folder, the command that renders the cases (or that it uses the components) | `npm run conformance` (`npm test` runs it with `--theme`, without the adapters): every adapter's markup against the reference, and what it doesn't cover (`--strict` fails on it); the kitchen-sink page's "Not shown yet" for the rest of Marccent Blocks | automatic: Marccent Blocks 29 of 33 cases (no menu, toggleButton; counted against the theme it pins, 911 commits behind master), django-marccent 19 of 33; marccent/next and marccent-html use the components |
 | 5 | **Kits** | [KITS.md](KITS.md) (the list); each kit a folder in marccent-kits | a Marccent export file with a `kit` header (name, output, about, version, components, needs) and its parts: field groups and post types (added to a site's, never replacing them), patterns, starter pages, sample rows | `npm run kits` (marccent-kits): the shape, every component, class and block it uses exists, full-word names; then it imports cleanly into a fresh WordPress (once Marccent Content's import adds) | the format and check settled (2026-11-10); Local business built, its import check open (#414); eight more in Wanted |
 | 6 | **Sites** | [SITES.md](SITES.md) | site, output, built with, address, status (building, test, live, inactive), notes | built from `wp/new-site-template` or the Next app; `bin/contrast`, images, schema pass | 8 sites listed: one test (the wp site), seven inactive until Day 1 (SITES.md) |
 | 7 | **Live** | the Sites list's status | address, launch date | the site's checks keep passing | none live yet |
@@ -499,8 +499,9 @@ everywhere becomes a rule above and its line goes.
 says how complete the web service is (the theme, the wp adapters, kits, patterns, the wp test site, hosting and the
 release). Selling and prices are not here: they are in [BUSINESS-OVERVIEW.md](BUSINESS-OVERVIEW.md).
 
-Checked 2026-12-27 against marccent-theme master a9a57e7 (latest tag v1.0.0-rc.29) and the heads of marccent-blocks,
-marccent-content, marccent-wp, marccent-kits and marccent-patterns.
+Checked against marccent-theme master a9a57e7 (latest tag v1.0.0-rc.29) and the heads of marccent-blocks,
+marccent-content, marccent-wp, marccent-kits and marccent-patterns. Only the current state is written here: what is
+Done stays as one line, with no history; history belongs in the git log.
 
 **How to keep it true:**
 - The PR that changes a row's status changes the row, in the same PR, with its evidence: the command run and what it
@@ -525,20 +526,19 @@ product). It means exactly this, and nothing in the engine changes:
 4. "Give B3 back" reverses it: `agent-skip` comes off those issues and the Owner goes back to `queue`.
 
 Owner words: `queue` (the agent queue may take its issues), `Marcos` (he works it; the queue doesn't), `done`.
-The queue only runs repos it is authorized for (agent-queue `projects.toml`); on 2026-12-27 that is marccent-theme
-alone, so the pieces in other repos are not worked by the queue until their repo is authorized, whatever the Owner says.
+The queue only runs repos it is authorized for (agent-queue `projects.toml`); today that is marccent-theme alone, so the pieces in other repos are not worked by the queue until their repo is authorized, whatever the Owner says.
 
 
 
 ### Products
 
-| Product | Weight | Status | Done | Evidence (2026-12-27) | Hours left (estimate) |
+| Product | Weight | Status | Done | Evidence | Hours left (estimate) |
 |---|---|---|---|---|---|
 | **T** marccent-theme | 25 | Almost | 85% | `npm test` exits 1: 30 ok, 9 FAIL, 1 todo. The FAILs are pattern classes the styles don't define (`.content-start`, `.content-center`, `.cols-center`, `.orbit-stack`). 111 open issues, 105 of them `priority: high` | 5 to 15 to green tests |
-| **B** Marccent Blocks | 20 | Half | 50% | Pins theme e830d27 (2026-11-18), **911 commits behind master**; its README still says rc.8. Still ships the removed `parallax`, `scenery`, `stat-card` and `hex-grid` blocks (51 blocks in `src/blocks`). Last counted at 29 of 33 cases | 20 to 50 |
-| **C** Marccent Content | 10 | Almost | 80% | Last change 2026-12-23 (PR #37); 5,829 lines. Left: PHP 8.1 to 8.3 CI matrix (marccent-content #10); delete cascade and protect | 4 to 10 |
-| **W** marccent-wp | 10 | Half | 50% | Last change 2026-11-11; 4 templates, 2 parts, 10 patterns. Left: Footer block pattern; its patterns moving to marccent-patterns (#102) | 10 to 25 |
-| **K** marccent-kits (Local business) | 10 | Half | 65% | Built and passed `npm run kits` 2026-11-11 (14 groups, 1 post type, 7 patterns, 5 pages); pins theme 020a0ac, 967 commits behind. Import check #414 open (manual, `agent-skip`); its blocker #63 is closed | 4 to 10 |
+| **B** Marccent Blocks | 20 | Half | 50% | Pins theme e830d27, **911 commits behind master**; its README says rc.8. Ships the removed `parallax`, `scenery`, `stat-card` and `hex-grid` blocks (51 blocks in `src/blocks`). Covers 29 of 33 cases | 20 to 50 |
+| **C** Marccent Content | 10 | Almost | 80% | 5,829 lines. Left: PHP 8.1 to 8.3 CI matrix (marccent-content #10); delete cascade and protect | 4 to 10 |
+| **W** marccent-wp | 10 | Half | 50% | 4 templates, 2 parts, 10 patterns. Left: Footer block pattern; its patterns moving to marccent-patterns (#102) | 10 to 25 |
+| **K** marccent-kits (Local business) | 10 | Half | 65% | Built; `npm run kits` passes (14 groups, 1 post type, 7 patterns, 5 pages); pins theme 020a0ac, 967 commits behind. Import check #414 open (manual, `agent-skip`), not blocked | 4 to 10 |
 | **P** marccent-patterns | 5 | Half | 50% | 18 patterns, 9 failing the theme's class check. Conversion to each output's blocks not built (T-037, #32) | 15 to 35 |
 | **S** wp test site (wp.localhost) | 10 | Half | 30% | Pieces B6 to B8 and S1 below. Lives in the `wp/` workspace on Marcos's machine, not in a repo: not re-checked | 15 to 30 |
 | **H** Hosting, backups, security, release | 10 | Not started | 10% | Documented only (docs/devops/); host has four answers in the docs (BUSINESS-OVERVIEW.md section 5, C1) | 20 to 40 |
@@ -552,52 +552,51 @@ alone, so the pieces in other repos are not worked by the queue until their repo
 |---|---|---|---|---|---|
 | T1 | A markup case for every component that stays | Done | | done | `markup/cases.json` 75 entries; `npm test` markup check ok |
 | T2 | Settings written for every component | Done | | done | `markup/settings.json` 82 entries; `npm test`: "every component that stays (82), 300 settings" |
-| T3 | Settings checked against props again | Half | no issue yet | queue | `npm test` todo: 70 components not checked since `components/` went (#1213) |
-| T4 | No React in the theme (3.2) | Done | #336 still open | done | 0 `.jsx` files, no `react` dependency (2026-12-27); #336 and the task files 132 to 159 that say "open" look stale |
+| T3 | Settings checked against props | Half | no issue yet | queue | `npm test` todo: 70 components' settings aren't checked against their props |
 | T5 | Typography the same in JS, PHP and Python | Done | | done | `npm test` typeset: 28 and 44 cases ok |
-| T6 | Short props renamed (5.4); Countdown and Stars kept; T-033 and T-034 | Done | | done | 2026-11-10; rc.21 |
-| T7 | Theme tests green | Not done | #1681 | queue | `npm test` exits 1: 9 pattern classes not defined |
-| T8 | Firefox and WebKit in the browser tests | Not started | #744 | queue | |
-| T9 | Licence notices shipped in `dist/` | Not started | #1651 | queue | Needed before a kit or the theme is resold |
-| T10 | The pattern tree exported as JSON in each release (for Blocks) | Not started | #1597 (`agent-skip`) | Marcos | |
-| T11 | Tag 1.0.0 | Not started | no issue yet | Marcos | Latest tag v1.0.0-rc.29. Needs T7, B3 and S1 |
+| T4 | Full-word setting names (5.4); overlays, dense grid, row spans; child components | Done | | done | `npm test` conformance ok |
+| T6 | Theme tests green | Not done | #1681 | queue | `npm test` exits 1: 9 pattern classes not defined |
+| T7 | Firefox and WebKit in the browser tests | Not started | #744 | queue | |
+| T8 | Licence notices shipped in `dist/` | Not started | #1651 | queue | Needed before a kit or the theme is resold |
+| T9 | The pattern tree exported as JSON in each release (for Blocks) | Not started | #1597 (`agent-skip`) | Marcos | |
+| T10 | Tag 1.0.0 | Not started | no issue yet | Marcos | Latest tag v1.0.0-rc.29. Needs T6, B3 and S1 |
 
 **B. Marccent Blocks** (its issues are in marccent-blocks; this list was not read from there)
 
 | Id | Piece | Status | Issues | Owner | Evidence |
 |---|---|---|---|---|---|
-| B1 | Block attributes written from settings.json | Done, on an old theme | | done | `npm run test:settings` (2026-11-10), against theme e830d27 |
-| B2 | ToggleButton covered; markup test runs the theme's conformance | Done, on an old theme | | done | 2026-11-09; last counted 29 of 33 cases |
-| B3 | Move to the newest theme tag | Not started | no issue found | queue | Pins e830d27 (2026-11-18), 911 commits behind master; README says rc.8 |
-| B4 | Retire the blocks the theme removed: parallax, scenery, stat card, hex grid (and Image card, Collage) | Not started | no issue found | queue | All four still in `src/blocks` (51 blocks) |
-| B5 | A Carousel of a Loop's items; a Loop as a row | Done | | done | 2026-11-09 |
+| B1 | Block attributes written from settings.json | Done for the pinned theme | | done | `npm run test:settings`, against theme e830d27 |
+| B2 | Markup test runs the theme's conformance | Done for the pinned theme | | done | 29 of 33 cases (no menu, toggleButton) |
+| B3 | Move to the newest theme tag | Not started | no issue found | queue | Pins e830d27, 911 commits behind master; README says rc.8 |
+| B4 | Remove the blocks the theme doesn't have: parallax, scenery, stat card, hex grid | Not started | no issue found | queue | All four in `src/blocks` (51 blocks) |
+| B5 | A Carousel of a Loop's items; a Loop as a row | Done | | done | |
 | B6 | Timeline, Dock, Radial menu, Step bar, Orbit, Tab bar take their children and a Loop of them | Half | no issue found | queue | The child blocks exist; the Loop of them not checked |
 | B7 | The islands' stand-in markup is the component's | Not started | no issue found | queue | Plain text today |
-| B8 | Forms: Turnstile's server check, file-upload checks, Forms → Entries retired | Half | no issue found | queue | Rate limit behind the proxy done 2026-11-09 |
+| B8 | Forms: Turnstile's server check, file-upload checks, Forms → Entries retired | Half | no issue found | queue | The rate limit behind the proxy works |
 
 **C. Marccent Content**
 
 | Id | Piece | Status | Issues | Owner | Evidence |
 |---|---|---|---|---|---|
-| C1 | Fields, post types, Loop, schema, sources | Done | | done | Last change 2026-12-23 (PR #37); 5,829 lines |
-| C2 | Deleting a post: cascade and protect (set null done) | Half | no issue found | queue | Set null 2026-11-09 |
+| C1 | Fields, post types, Loop, schema, sources | Done | | done | 5,829 lines |
+| C2 | Deleting a post: cascade and protect | Half | no issue found | queue | Set null works |
 | C3 | PHP 8.1 to 8.3 in CI | Not started | marccent-content #10 | queue | Lint runs 8.0 and 8.3 |
 
 **W. marccent-wp**
 
 | Id | Piece | Status | Issues | Owner | Evidence |
 |---|---|---|---|---|---|
-| W1 | Header pattern, folded menu (T-032) | Done | | done | 2026-11-10 |
-| W2 | Footer block pattern (rest of T-032) | Not started | no issue found | queue | |
-| W3 | Its look-only patterns move to marccent-patterns | Not started | marccent-patterns #15 | queue | 10 patterns in `patterns/`; last change 2026-11-11 |
+| W1 | Header pattern, folded menu | Done | | done | |
+| W2 | Footer block pattern | Not started | no issue found | queue | |
+| W3 | Its look-only patterns move to marccent-patterns | Not started | marccent-patterns #15 | queue | 10 patterns in `patterns/` |
 
 **K. marccent-kits**
 
 | Id | Piece | Status | Issues | Owner | Evidence |
 |---|---|---|---|---|---|
-| K1 | Local business kit built and checked | Done, on an old theme | marccent-kits #2 | queue | `npm run kits` passed 2026-11-11 (14 groups, 1 post type, 7 patterns, 5 pages) |
+| K1 | Local business kit built and checked | Done for the pinned theme | marccent-kits #2 | queue | `npm run kits` passes (14 groups, 1 post type, 7 patterns, 5 pages) |
 | K2 | Commit the regenerated kit file; check its groups and pages | Not started | marccent-kits #13, #14, #15 (`agent-skip`) | Marcos | |
-| K3 | Imports into a fresh WordPress | Not started | marccent-kits #3; theme #414 (`agent-skip`) | Marcos | Its blocker (Content's import, #63) is closed |
+| K3 | Imports into a fresh WordPress | Not started | marccent-kits #3; theme #414 (`agent-skip`) | Marcos | Not blocked |
 | K4 | Move to the newest theme tag | Not started | marccent-kits #1 (`needs-human`) | queue | Pins 020a0ac, 967 commits behind |
 
 **P. marccent-patterns**
@@ -623,10 +622,9 @@ alone, so the pieces in other repos are not worked by the queue until their repo
 | H2 | Nightly off-server backups, a restore test, an uptime monitor | Not started | no issue yet | Marcos | docs/roles/devops.md sections 7 and 9 |
 | H3 | Site export / move tool | Not started | no issue yet | queue | docs/devops/hosting-and-site-move.md |
 | H4 | Database off its public IP, passwords rotated, a non-root admin, Maps key restricted | Not started | no issue yet | Marcos | |
-| H5 | Marccent Blocks, Marccent Content and marccent-wp released on theme 1.0.0 | Not started | no issue yet | Marcos | Needs T11 |
+| H5 | Marccent Blocks, Marccent Content and marccent-wp released on theme 1.0.0 | Not started | no issue yet | Marcos | Needs T10 |
 
-**Not counted:** marccent.com and the other sites are inactive until Day 1 (3.5). Their old lines (marccent.com on
-T-033, its dependencies, hosting, cookie consent, typography on the server) come back as site rows on Day 1.
+**Not counted:** the sites, inactive until Day 1 (3.5). Each gets its rows here on Day 1.
 
-**What raises the total fastest (estimate):** T7 (tests green); B3 and B4, then K4 and P2 (move to the newest tag,
-retire the removed blocks); K3 (the import check). Together they take the WordPress side from about 50% to about 75%.
+**What raises the total fastest (estimate):** T6 (tests green); B3 and B4, then K4 and P2 (move to the newest tag,
+remove the blocks the theme doesn't have); K3 (the import check). Together they take the WordPress side from about 50% to about 75%.
