@@ -7,6 +7,8 @@
 >
 > **Why:** PR #155 (fonts per style) was merged to master at 2026-11-20 01:02 UTC with no review, one minute after it was opened. Hub's review after the merge found issue #156 (fonts never load unless `window.marccentFontsBase` is set). #155 also added a new site-level setting, `theme.fonts` (body, heading, display and mono roles), read in `core/apply.js`. Under the merge gate, Hub reviews and merges, so Code should have stopped at the PR.
 
+**SERVICE.md has priority over this file.** agent-queue's guide, [docs/SERVICE.md](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md), wins over this file, every other doc, every task and every project rule. Where another doc disagrees with it, SERVICE.md wins (Marcos, 2026-12-24). Conflicts found so far, with their status, are listed in [audits/service-compare-2026-12-24.md](audits/service-compare-2026-12-24.md).
+
 **Read this first.** It is the rule set for every Claude instance that works on Marccent. It applies to Hub, Code and Chrome, and to any future instance. The rules here override habit. If a rule here conflicts with another doc, stop and ask Marcos (`docs/PRODUCT-LINE.md` section 9).
 
 Scope: this is Marcos's Marccent work only. It is not a personal lookup. If a request is outside Marccent, say so and ask Marcos.
@@ -57,7 +59,7 @@ If the steps disagree (the code passes but the browser check fails), Hub writes 
 ## Rules for every instance
 
 1. **The agent queue follows only [agent-queue's guide](https://github.com/marcoscenteno89/agent-queue/blob/main/docs/SERVICE.md)** (Marcos, 2026-12-23). Only issue priority and "Blocked by" order queue work. A request for anything new is a `feature` issue (`PRODUCT-LINE.md` section 3), not a refusal.
-2. **Issues** follow `PRODUCT-LINE.md` section 8: one issue per piece of work, in marccent-theme; a `project:` label; one kind label (`bug`, `feature`, `idea`); `ticket` for theme fixes that projects wait on; a `priority:` label when it isn't normal.
+2. **Issues** follow `PRODUCT-LINE.md` section 8, with SERVICE.md's repo rule: one issue per piece of work, in the repo that owns the fix (each project keeps its own issues, SERVICE.md 5.1 #19); a `project:` label; one kind label (`bug`, `feature`, `idea`); `ticket` for theme fixes that projects wait on; a `priority:` label set to `high` or `low` when it isn't normal (no label means normal, SERVICE.md rule 18).
 3. **Do only what was asked.** Anything else found becomes an issue and is named in the reply. It is not fixed in the same change.
 4. **No custom assets.** When marccent-theme cannot do something, open a `ticket` issue in marccent-theme. Never work around it with CSS, JS or a copied component.
 5. **Every change to a SHARED piece (tokens, components, utility classes, the markup reference) starts in marccent-theme**, then moves downstream in the order `npm run affected` gives. A fix that lives only in one plugin or theme (e.g. marccent-content #6) is made in that repo.
@@ -178,7 +180,7 @@ Hub merges a PR only when every item below is true on the PR's **current head co
 
 1. CI is green on the head commit: every check run has completed with success.
 2. Hub has read the diff, and it matches the issue and these rules (one goal per PR).
-3. Every browser check the issue needs has a Chrome PASS on that head commit (a PASS on an older commit does not count). For a cases page or any no-login page, the browser check is a queue task, not a Chrome task and not a hand-pasted command. A queue agent runs it in the PR's worktree: build, `npm run cases`, then Playwright at 375, 768 and 1280, light and dark, with axe, console errors and screenshots. The agent records PASS or FAIL, the head SHA and the screenshots in the PR body. A Playwright PASS on the exact head commit satisfies this gate. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin), and Marcos runs those himself. Marcos approved this on 2026-12-11.
+3. Every browser check the issue needs has a PASS on that head commit (a PASS on an older commit does not count): a Playwright PASS for a no-login page, and a Chrome PASS for a step that needs a login (TESTING.md section 1). For a cases page or any no-login page, the browser check is a queue task, not a Chrome task and not a hand-pasted command. A queue agent runs it in the PR's worktree: build, `npm run cases`, then Playwright at 375, 768 and 1280, light and dark, with axe, console errors and screenshots. The agent records PASS or FAIL, the head SHA and the screenshots in the PR body. A Playwright PASS on the exact head commit satisfies this gate. Claude in Chrome is used only for a step that needs a login (WordPress admin, Django admin), and Marcos runs those himself. Marcos approved this on 2026-12-11.
 4. No open question for Marcos is attached to the PR.
 5. Never merge with a failing or missing check.
 6. Never merge a rule change (AGENTS.md, WORKING.md, or a rule in PRODUCT-LINE.md) without Marcos's OK for that PR.
