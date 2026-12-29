@@ -1,5 +1,5 @@
 /*
- * npm run affected: which projects to check after a theme change (docs/projects.json).
+ * npm run affected: which projects to check after a theme change (../marccent-company/projects.json).
  *
  * Takes the files changed since a base (default: origin/master, or the last commit when on master, plus anything not
  * committed yet) and matches them against each project's "uses" (a path, or a folder ending in /). A project whose
@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { projects } = JSON.parse(readFileSync(join(ROOT, 'docs', 'projects.json'), 'utf8'));
+const { projects } = JSON.parse(readFileSync(join(ROOT, '..', 'marccent-company', 'projects.json'), 'utf8'));
 const args = process.argv.slice(2);
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
 

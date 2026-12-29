@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const { projects } = JSON.parse(readFileSync(join(ROOT, 'docs', 'projects.json'), 'utf8'));
+const { projects } = JSON.parse(readFileSync(join(ROOT, '..', 'marccent-company', 'projects.json'), 'utf8'));
 const repo = resolve(ROOT, '..', projects.find((p) => p.repo === 'marccent-patterns').path);
 const check = join(repo, 'scripts', 'patterns.mjs');
 if (!existsSync(check)) {
