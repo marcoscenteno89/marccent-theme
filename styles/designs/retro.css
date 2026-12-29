@@ -8,8 +8,9 @@
     --radius: 0rem;
     --border-width: 2px;
   }
+  :where(:scope)[data-theme=dark], [data-theme=dark] { --heading-gradient: linear-gradient(to right, color-mix(in srgb, var(--primary) 85%, white), color-mix(in srgb, var(--secondary) 85%, white)); }
   :is(h1, h2, h3) {
-    background-image: var(--gradient);
+    background-image: var(--heading-gradient, var(--gradient));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -27,4 +28,5 @@
     pointer-events: none;
     background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .06) 0 1px, transparent 1px 3px);
   }
+  :where(:scope)[data-theme=light] .btn.secondary, [data-theme=light] .btn.secondary { border-color: color-mix(in srgb, var(--secondary) 60%, black); }
 }

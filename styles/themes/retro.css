@@ -18,8 +18,9 @@
 }
 
 /* Headings painted with the pink-to-cyan gradient. */
+[data-theme=dark] { --heading-gradient: linear-gradient(to right, color-mix(in srgb, var(--primary) 85%, white), color-mix(in srgb, var(--secondary) 85%, white)); }
 :is(h1, h2, h3) {
-  background-image: var(--gradient);
+  background-image: var(--heading-gradient, var(--gradient));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -40,3 +41,6 @@ body::after {
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .06) 0 1px, transparent 1px 3px);
 }
+
+/* Light mode: a secondary button's border is darkened so it reads at 3:1 against the white page. */
+[data-theme=light] .btn.secondary { border-color: color-mix(in srgb, var(--secondary) 60%, black); }

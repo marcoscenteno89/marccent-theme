@@ -24,6 +24,9 @@
 }
 :is(h1, h2, h3, h4, h5, h6) { text-transform: uppercase; letter-spacing: .08em; }
 
+/* Dark mode: the primary button's border is lightened so it reads at 3:1 against the dark page. */
+[data-theme=dark] .btn.primary { border-color: color-mix(in srgb, var(--primary) 85%, white); }
+
 /* Light mode: the glow is too faint to see on white, so panels get a crisper colored edge instead. */
 [data-theme=light] .bg { box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent); }
 
@@ -35,3 +38,6 @@ body {
   background-size: 2rem 2rem;
 }
 .btn-text { text-transform: uppercase; letter-spacing: .06em; }
+
+/* Light mode: a secondary button's border is darkened so it reads at 3:1 against the white page. */
+[data-theme=light] .btn.secondary { border-color: color-mix(in srgb, var(--secondary) 60%, black); }

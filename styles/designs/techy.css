@@ -13,6 +13,7 @@
     box-shadow: 0 0 1.5rem color-mix(in srgb, var(--primary) 12%, transparent);
   }
   :is(h1, h2, h3, h4, h5, h6) { text-transform: uppercase; letter-spacing: .08em; }
+  :where(:scope)[data-theme=dark] .btn.primary, [data-theme=dark] .btn.primary { border-color: color-mix(in srgb, var(--primary) 85%, white); }
   :where(:scope)[data-theme=light] .bg, [data-theme=light] .bg { box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent); }
   body {
     background-image:
@@ -21,4 +22,5 @@
     background-size: 2rem 2rem;
   }
   .btn-text { text-transform: uppercase; letter-spacing: .06em; }
+  :where(:scope)[data-theme=light] .btn.secondary, [data-theme=light] .btn.secondary { border-color: color-mix(in srgb, var(--secondary) 60%, black); }
 }
