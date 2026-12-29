@@ -1,116 +1,112 @@
 MDN page checked: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output
 # Native-HTML audit: Counter
-Task: 187. Issue: #1518. Head: 31130e3 (31130e33ca6e7c229c6c905792c5e023a7275b1a). Date: 2026-12-24. Other MDN pages used: `time`, `button`, `aria-pressed`, `Performance.now()`. All returned HTTP 200 with no redirect.
+Task: 187. Issue: #1729. Head: f8a3d1b2892c7e0384ec1faa02045f503a205c12. Date: 2026-12-29. Other MDN pages used: `Element/time`, `Element/button` (for `command` and `commandfor`), `Web/API/Performance/now`, `Web/Accessibility/ARIA/Reference/Attributes/aria-pressed`. All returned HTTP 200 with no redirect. Read through the web-fetch tool; the MDN compatibility tables did not load, so per-browser support was not read.
+
+Blocker note: task 187 is "Blocked by: task 186". Task 186's audit (`docs/audits/native-first/file-drop.md`) is on branch `origin/agentq/issue-1728` (commit 3ca45797) and is not on master, so the merge order is not met. This audit reads only Counter's files, not task 186's, so it was written on this branch from master.
+
+Path notes: the task names `audits/native-first/counter.md` and `tasks/templates/native-audit.md`. The repo has them under `docs/`, so this file is `docs/audits/native-first/counter.md`. `docs/audits/native-first/counter.md` already existed on master (a Task 187 audit dated 2026-12-24, head 31130e3). This audit replaces it.
 
 ## Searched
-Blocker check: `docs/audits/native-first/` on master holds only `README.md`. The FileDrop audit (#1516) that Counter waits for is not merged. This audit was written on the branch anyway, from master. It changes only this file, so it does not conflict with #1516.
-
 Command: `grep -rn "Counter" core components styles markup | head -80`
 ```
-ugrep: warning: components: No such file or directory
-core/components.js:214:// Counter, and a Stopwatch with its own Start / Stop (core/counter.js).
-core/components.js:215:defineLazy('counter', () => import('./counter').then(({ setupCounter }) => setupCounter));
-core/counter.js:2: * Counter and Stopwatch (components/ui/counter.js) in plain JS.
-core/counter.js:4: * Counter: <small data-component="counter"> with its time in a <span>, 00:00:00.00. While the element has data-active
-core/counter.js:12:// Splits milliseconds into the zero-padded parts Counter shows and reports (tos = hundredths).
-core/counter.js:23: * setupCounter: the Counter's setup. Time is read from the clock (Date.now), not counted in ticks, so it stays exact
-core/counter.js:28:const setupCounter = (el) => {
-core/counter.js:98:export { setupCounter, setupStopwatch };
+core/components.js:193:// Counter, and a Stopwatch with its own Start / Stop (core/counter.js).
+core/components.js:194:defineLazy('counter', () => import('./counter').then(({ setupCounter }) => setupCounter));
+core/counter.js:5: * Counter and Stopwatch (components/ui/counter.js) in plain JS.
+core/counter.js:7: * Counter: <small data-component="counter"> with its time in a <span>, 00:00:00.00. While the element has data-active
+core/counter.js:15:// Splits milliseconds into the zero-padded parts Counter shows and reports (tos = hundredths).
+core/counter.js:26: * setupCounter: the Counter's setup. Time is read from the clock (Date.now), not counted in ticks, so it stays exact
+core/counter.js:31:const setupCounter = (el) => {
+core/counter.js:93:export { setupCounter, setupStopwatch };
 markup/settings.json:22:  "Counter": {"kind": "component", "admin": [], "settings": {"active": {"type": "boolean", "sanitize": "boolean", "about": "Runs while true; false stops it, reports the time and resets it"}, "controls": {"type": "boolean", "about": "Its own Start / Stop button and the last time (a stopwatch)", "sanitize": "boolean"}}, "version": 2},
 ```
-`components/` does not exist on master. The path `components/ui/counter.js` in the comment at `core/counter.js:2` does not exist either; the code is `core/counter.js` only.
+Not in that output, but found by the search of the whole repo (task "Files" list): `components/` does not exist on master (`components/ui/counter.js` is named in the comment at `core/counter.js:5` and does not exist). `styles/components/counter.css` does not exist. Counter's look comes from `styles/components/button.css` (the Button the stopwatch uses) and `styles/utilities.css` (`.nums-tabular` at line 156, `.opacity-75` at line 49).
 
-Command: `grep -n "addEventListener\|setTimeout\|setInterval\|function \|=>" core/counter.js`
-```
-13:const pad = (n) => String(n).padStart(2, '0');
-14:const splitTime = (ms) => ({
-20:const format = (t) => `${t.hour}:${t.minute}:${t.second}.${t.tos}`;
-24: * when the browser slows timers (background tabs). Returns a function that stops it.
-26: * @returns {() => void}
-28:const setupCounter = (el) => {
-30:  const show = (ms) => { readout.textContent = format(splitTime(ms)); };
-33:  const start = () => {
-37:    timer = setInterval(() => show(Date.now() - started), 50);
-39:  const stop = () => {
-47:  const watch = new MutationObserver(() => (el.hasAttribute('data-active') ? start() : stop()));
-50:  return () => {
-57:const paint = (button, running) => {
-72: * @returns {() => void | undefined}
-74:const setupStopwatch = (root) => {
-79:  const flip = () => counter.toggleAttribute('data-active', !counter.hasAttribute('data-active'));
-80:  const sync = () => paint(button, counter.hasAttribute('data-active'));
-81:  const onStop = (e) => {
-86:  button.addEventListener('click', flip);
-87:  root.addEventListener('marccent:stop', onStop);
-91:  return () => {
-```
-(Lines 13 to 20, 57 and 74 are function declarations and arrows; each is in the table below.)
+Also found with `grep -rn "Counter\|counter"` on the Counter files: `markup/reference.json:1086-1100` (the `counter` examples, "stopped" and "with its own controls (a stopwatch)"), and `scripts/markup-renderers/data.mjs:157-163` (the renderer that builds the same markup; a second place to change with the markup).
 
-Command: `grep -rln -i "counter" styles` and `ls styles/components | grep -i -E "counter|stopwatch|button"`
+Command: `grep -n -E 'addEventListener|setTimeout|setInterval|function |=>' core/counter.js`
 ```
-styles/components/orbit.css   (comment only, not Counter)
-styles/utilities.css          (.nums-tabular, a class Counter's markup uses)
-button.css                    (the Button look the stopwatch's button uses; no counter.css exists)
+16:const pad = (n) => String(n).padStart(2, '0');
+17:const splitTime = (ms) => ({
+23:const format = (t) => `${t.hour}:${t.minute}:${t.second}.${t.tos}`;
+27: * when the browser slows timers (background tabs). Returns a function that stops it.
+29: * @returns {() => void}
+31:const setupCounter = (el) => {
+34:  const show = (ms) => { readout.textContent = format(splitTime(ms)); };
+37:  const start = () => {
+41:    timer = setInterval(() => show(Date.now() - started), 50);
+43:  const stop = () => {
+51:  const watch = new MutationObserver(() => (el.hasAttribute('data-active') ? start() : stop()));
+60:const paint = (button, running) => {
+69: * @returns {() => void | undefined}
+71:const setupStopwatch = (root) => {
+77:  const flip = () => counter.toggleAttribute('data-active', !counter.hasAttribute('data-active'));
+78:  const sync = () => paint(button, counter.hasAttribute('data-active'));
+79:  const onStop = (e) => {
+84:  cleanup.listen(button, 'click', flip);
+85:  cleanup.listen(root, 'marccent:stop', onStop);
+86:  const watch = new MutationObserver(sync);
 ```
+(Lines 16 to 23 and 60 and 71 are function declarations or arrows. Every line is in the table below or marked as not JS.)
 
-Command: `grep -n -i counter markup/reference.json` (the markup of the Counter and Stopwatch examples, lines 912 to 923)
-```
-912:  "counter": [
-916:      "html": "<small data-component=\"counter\" class=\"nums-tabular text-nowrap\"><i data-component=\"icon\" class=\"fa-solid fa-stopwatch\" aria-hidden=\"true\"></i> <span>00:00:00.00</span></small>"
-923:      "html": "<div data-component=\"stopwatch\" class=\"grid auto-cols items-center gap-sm\"><button type=\"button\" class=\"btn primary\" aria-label=\"Start\" title=\"Start\" data-component=\"button\"><i data-component=\"icon\" class=\"fa-solid fa-play btn-icon\" aria-hidden=\"true\"></i><span class=\"btn-text\">Start</span></button><small data-component=\"counter\" class=\"nums-tabular text-nowrap\"><i data-component=\"icon\" class=\"fa-solid fa-stopwatch\" aria-hidden=\"true\"></i> <span>00:00:00.00</span></small></div>"
-```
-
-`docs/SUPPORT-MATRIX.md` (read in full, Part 1 and Part 2): it lists no HTML element, attribute or browser API. Its rows cover Node, npm, Playwright, axe, Chromium-only tests, screen widths, the server, WordPress, PHP, React and the plugin pin. So every `yes` or `partly` row below has `support: unclear`, and the question goes to Marcos (rule 13.3, section 9).
+`docs/SUPPORT-MATRIX.md` (66 lines, read in full): it lists no HTML element, attribute, or browser API. Its rows cover Node, npm, Playwright, axe, Chromium-only tests, screen widths, the server, WordPress, PHP, React and the plugin pin. Every `yes` or `partly` row below therefore says `support: unclear`.
 
 ## Table
 | JS piece (file:line) | What it does now | Native? | Native feature | Support in SUPPORT-MATRIX | Reason if JS stays |
 |---|---|---|---|---|---|
-| core/counter.js:13-20 `pad`, `splitTime`, `format` | Splits ms into zero-padded h, m, s, hundredths and joins them | no | none | n/a | No element formats a running clock. `<time>` represents a value and does not format one. `Intl.NumberFormat` can pad digits but cannot split ms into h, m, s. |
-| core/counter.js:29 `readout` lookup (`querySelector('span')`) | Finds the element that holds the time | no | none | n/a | DOM lookup of our own markup. |
-| core/counter.js:30 `show()` writes `readout.textContent` | Writes the time every tick | partly | `<output>` element: holds the result of a calculation or user action, implicit role `status` | support: unclear | Native holds the value; JS still writes each tick. See Open for Marcos on live-region announcements. |
-| core/counter.js:33-38 `start()`: records `Date.now()`, shows 0, starts the interval | Starts timing | no | none | n/a | No HTML element starts or measures time. |
-| core/counter.js:37 `setInterval(…, 50)` | Redraws 20 times a second | no | none | n/a | No native element ticks. CSS animations cannot write text. |
-| core/counter.js:37 `Date.now()` (also line 42) | Time base for the elapsed time | yes | `performance.now()`: monotonic, not changed by clock adjustments, sub-millisecond precision | support: unclear | Browser API, not HTML. MDN says `Date.now()` "may have been impacted by system and user clock adjustments". MDN notes Windows is the only platform where it keeps ticking through sleep; see Open for Marcos. |
-| core/counter.js:39-46 `stop()`: clears the interval, splits the time, resets to 0 | Stops and resets | no | none | n/a | Our own timer state. |
-| core/counter.js:45 `new CustomEvent('marccent:stop', { bubbles: true })` | Reports the stopped time to the page | no | none | n/a | No native event carries a duration. The event is the contract the settings promise ("reports the time"). |
-| core/counter.js:47-48 `MutationObserver` on `data-active` | Starts or stops when the attribute changes | no | none | n/a | HTML cannot run code when an attribute changes. |
-| core/counter.js:49 `hasAttribute('data-active')` at setup | Starts at load when the attribute is set | no | none | n/a | Starting the timer needs JS. |
-| core/counter.js:51-53 returned cleanup | Disconnects the observer, clears the interval | no | none | n/a | JS lifecycle. |
-| core/counter.js:75-77 lookups of the button and counter | Finds the stopwatch's parts | no | none | n/a | DOM lookup. |
-| core/counter.js:79 `flip()` on the button `click` | Toggles `data-active` on the counter | partly | `<button type="button">`: native click, Enter and Space. `command` and `commandfor` can point a button at an element; a custom `--name` command still fires an event for JS to handle. | support: unclear | The button is native already. JS is still needed to toggle a custom attribute. MDN shows no browser-support note for `command` or `commandfor`. |
-| core/counter.js:57-58 `paint()` text "Start" / "Stop" into `aria-label` | Sets the button's name | partly | `aria-pressed` on the button (toggle button state). MDN offers two patterns: keep the label and change the pressed state, or change the label on a native button (what the code does now). | support: unclear | The text must follow the state, so JS stays. Which pattern Marcos wants is in Open for Marcos. |
-| core/counter.js:59 `button.setAttribute('aria-label', text)` | Repeats the visible text as the name | yes | The button's own text content is its accessible name | support: unclear | Nothing needed beyond the text, which `.btn-text` already holds. |
-| core/counter.js:60 `button.title = text` | Sets a tooltip that repeats the visible text | no | none (the `title` attribute cannot follow state without JS) | n/a | Removing it is in Changes. It is not a replacement. |
-| core/counter.js:61-62 `classList` toggles `danger` / `primary` | Sets the look for running or stopped | partly | CSS on `[aria-pressed="true"]` in `styles/components/button.css` (no JS) | support: unclear | The look can follow the pressed state in CSS once aria-pressed exists. |
-| core/counter.js:63-64 icon `className` swap (`fa-play` / `fa-stop`) | Swaps the icon | partly | Two icons in the markup, shown or hidden by CSS from the pressed state (no JS) | support: unclear | Needs the markup change in `markup/reference.json` as well. |
-| core/counter.js:65-66 `.btn-text` `textContent` swap | Swaps "Start" / "Stop" | partly | Same as the label row at lines 57-58 | support: unclear | See Open for Marcos. |
-| core/counter.js:80 `sync()` | Paints the button from the counter's state | no | none | n/a | Keeps JS state and the button in step. |
-| core/counter.js:81-85 `onStop`: creates `<small class="opacity-75">`, writes "Last: …", appends it | Shows the last stopped time | partly | `<time datetime="PT…">`: machine-readable time; MDN allows durations such as `PT1H2M3.45S` | support: unclear | JS still creates the element and writes "Last: ". |
-| core/counter.js:86-87 `addEventListener` for `click` and `marccent:stop` | Wires the button and the stop event | no | none | n/a | JS wiring. |
-| core/counter.js:88-89 `MutationObserver` on the counter | Repaints the button when the counter's state changes | no | none | n/a | Same reason as row 47-48. |
-| core/counter.js:90 initial `sync()` | Paints the button at load | no | none | n/a | JS state. |
-| core/counter.js:91-95 returned cleanup | Removes listeners, disconnects the observer | no | none | n/a | JS lifecycle. |
+| core/counter.js:16-23 `pad`, `splitTime`, `format` | Splits ms into zero-padded h, m, s, hundredths and joins them | no | none | n/a | `<time>` represents a value, it does not format a running clock. `Intl.NumberFormat` pads digits, but cannot split ms into h, m, s. |
+| core/counter.js:33 `readout` (`querySelector('span')`) | Finds the element that holds the time | no | none | n/a | DOM lookup of our own markup. |
+| core/counter.js:34 `show()` writes `readout.textContent` every tick | Writes the time | partly | `<output>`: "a container element into which a site or app can inject the results of a calculation or the outcome of a user action", implicit role `status`, and "many browsers implement this element as an `aria-live` region" | support: unclear | The element holds the value; JS still writes each tick. Its live-region behavior is the Open question below. |
+| core/counter.js:37-40 `start()`: `started = Date.now()`, `show(0)` | Records the start time | yes | `performance.now()`: a monotonic timestamp that "isn't subject to adjustments" (MDN). `Date.now()` "may have been impacted by system and user clock adjustments" (MDN) | support: unclear | The native clock is a browser API, not an HTML element. The start itself still needs JS. Sleep caveat in Open for Marcos. |
+| core/counter.js:41 `setInterval(…, 50)` | Redraws 20 times a second, reading `Date.now() - started` | no | none | n/a | No HTML element ticks. CSS animations cannot write text. |
+| core/counter.js:39, 46 `Date.now()` (time base, also in `stop()`) | Elapsed time | yes | `performance.now()`, as in the row above | support: unclear | Same as the row above. |
+| core/counter.js:43-50 `stop()`: `clearInterval`, `splitTime`, reset to 0 | Stops and resets | no | none | n/a | Our own timer state. |
+| core/counter.js:49 `new CustomEvent('marccent:stop', { detail, bubbles: true })` | Reports the stopped time | no | none | n/a | No native event carries a duration. The event is the contract the settings promise ("reports the time"). |
+| core/counter.js:51-52 `MutationObserver` on `data-active` | Starts or stops when the attribute changes | no | none | n/a | HTML cannot run code when an attribute changes. |
+| core/counter.js:55 `if (el.hasAttribute('data-active')) start();` | Starts at load when the attribute is set | no | none | n/a | Starting the timer needs JS. |
+| core/counter.js:53-54, 56 cleanup (`watch.disconnect`, `clearInterval`, `cleanup.undo`) | Tears down | no | none | n/a | JS lifecycle. |
+| core/counter.js:72-73 `querySelector` for the button and the counter | Finds the stopwatch's parts | no | none | n/a | DOM lookup. |
+| core/counter.js:77 `flip()`, wired at line 84 to `click` | Toggles `data-active` on the counter | partly | `<button type="button">`: the native click, Enter and Space. The `command` / `commandfor` pair can point a button at an element; built-in values are `show-modal`, `close`, `request-close`, `show-popover`, `hide-popover`, `toggle-popover` (MDN). A custom `--name` value "will dispatch the `CommandEvent` on the controlled element" (MDN), so the toggle still needs JS. | support: unclear | Only the built-in values act without JS, and none toggles a custom attribute. The button is already native. |
+| core/counter.js:61-62 `classList.toggle('danger' / 'primary')` | Sets the color for running or stopped | partly | `aria-pressed` on the button: "turns the button into a toggle button" (MDN), with `true` or `false`. `styles/components/button.css:111` already has `.btn[aria-pressed="true"]`, which sets the background. | support: unclear | The `danger` and `primary` classes are not in `button.css` (grep found none). Where they are set is not checked here. |
+| core/counter.js:63 `setButton(button, { icon })`: swaps the `.btn-icon` classes (`fa-play` / `fa-stop`) | Swaps the icon | partly | Two icons in the markup, shown or hidden by CSS from `[aria-pressed="true"]` (no JS) | support: unclear | Needs the markup change in `markup/reference.json` and `scripts/markup-renderers/data.mjs:157-163`. |
+| core/counter.js:63 `setButton(button, { label })`: `setAttribute('aria-label', text)` | Sets the accessible name to "Start" or "Stop" | yes | The button's own text content is its accessible name (the `.btn-text` span already holds it) | support: unclear | Nothing is needed beyond the text. |
+| core/set-button.js:24 (called from counter.js:63): `btn.title = label` | Sets a tooltip that repeats the visible text | no | none. A `title` the text already repeats adds nothing native needs. | n/a | Not a replacement. Deleting it is in Changes. `set-button.js` is shared with `core/forms.js` (lines 106-107) and `core/components.js` and is not changed here. |
+| core/set-button.js:26 (called from counter.js:63): `.btn-text` `textContent = label` | Swaps the visible "Start" / "Stop" | partly | Same as the label row above: `aria-pressed` keeps one label (the pattern MDN gives for a toggle: "Do not change the contents of the label on a toggle when the state changes"); or a native label toggle (MDN: "we can toggle the label instead of toggling the pressed state"). | support: unclear | Which pattern Marcos wants is in Open for Marcos. |
+| core/counter.js:79-82 `onStop`: `last ??= createElement('small')` with class `opacity-75` | Creates the "Last" element once | partly | `<time datetime="…">`: "represents a specific period in time"; the duration form `PT_h_H_m_M_s_S` (MDN example `PT7H12M13S`) | support: unclear | JS still creates the element. Whether a fraction of a second is valid in `datetime` is not on the MDN page checked; it needs checking before a change. |
+| core/counter.js:81 `last.textContent = 'Last: ' + format(e.detail)` | Writes the "Last" text | partly | Same as the row above (`<time>` holds the value; the "Last: " text stays as text) | support: unclear | JS still writes the text. |
+| core/counter.js:82 `root.append(last)` | Adds the element after the stopwatch | no | none | n/a | Native cannot add an element when an event fires. |
+| core/counter.js:84-85 `cleanup.listen` for `click` and `marccent:stop` | Wires the button and the stop event | no | none | n/a | JS wiring. |
+| core/counter.js:86-87 `MutationObserver` on the counter | Repaints the button when the counter's state changes | no | none | n/a | Same reason as the `data-active` row. |
+| core/counter.js:89 `sync()` at setup | Paints the button at load | no | none | n/a | JS state. |
+| core/counter.js:88, 90 cleanup | Removes listeners and observer | no | none | n/a | JS lifecycle. |
 
 ## Changes
-- core/counter.js:59: `setAttribute('aria-label', text)` → delete. The button's text is already its name (`.btn-text`).
-- core/counter.js:60: `button.title = text` → delete. It repeats the visible text. No replacement is needed.
-- core/counter.js:61-66 and the stopwatch markup in `markup/reference.json` (line 923): the `danger` / `primary` class swap and the icon and text swap → one `aria-pressed` attribute on the button; the look and the two icons follow it in `styles/components/button.css` (CSS only). The text swap is decided by Marcos first (see Open for Marcos).
-- core/counter.js:30 and `markup/reference.json` line 916: the readout `<span>` → `<output>`. The lookup at line 29 changes with it. Decided by Marcos first (live-region question).
-- core/counter.js:37 and 42: `Date.now()` → `performance.now()`. Decided by Marcos first (sleep caveat).
-- core/counter.js:81-84: the "Last" `<small>` → `<time datetime="…">` holding the duration, with the "Last: " text kept.
+- core/counter.js:63 (`setButton` with `label`): stop setting `aria-label` and rely on the text in `.btn-text` as the name. Replacement: the button's text content. (Row "aria-label".)
+- core/set-button.js:21-22 as called from core/counter.js:63: stop setting `title` for the stopwatch button. Replacement: none. The visible text already says it. (Changes the tooltip on hover; see Open for Marcos.)
+- core/counter.js:61-63, `markup/reference.json` (`counter`, "with its own controls" example), and `scripts/markup-renderers/data.mjs:157-163`: the `danger` / `primary` class swap, the icon swap, and the label swap → one `aria-pressed` attribute on the button; the color and the two icons follow it in `styles/components/button.css` (CSS only). The label change waits for Marcos's choice (Open for Marcos).
+- core/counter.js:34 and `markup/reference.json` (`counter`, both examples) and `scripts/markup-renderers/data.mjs:158`: the readout `<span>` → `<output>`. The lookup at core/counter.js:33 changes with it. Waits for Marcos (live-region question).
+- core/counter.js:39, 41, 46: `Date.now()` → `performance.now()`. Waits for Marcos (sleep and clock question).
+- core/counter.js:80-81: the "Last" `<small class="opacity-75">` → `<time datetime="…">` holding the duration, with the "Last: " text kept. Waits for Marcos (the `datetime` format for a fraction of a second is not on the MDN page checked).
 
 ## JS still needed
-- core/counter.js:13-20: formatting. Native cannot split ms into h, m, s, hundredths.
-- core/counter.js:33-46: start, stop and the timer. Native cannot tick or measure time.
-- core/counter.js:45: the `marccent:stop` event. Native has no event that carries a duration.
-- core/counter.js:47-48 and 88-89: `MutationObserver`. HTML cannot react to an attribute change.
-- core/counter.js:79: the flip. A click cannot toggle a custom attribute natively (only the built-in `command` actions).
-- core/counter.js:80 and 90: `sync()`. Keeps the button in step with the counter.
-- core/counter.js:81-85: creates and writes the "Last" element. Native can hold the value, not create it on stop.
-- core/counter.js:51-53 and 91-95: cleanup. JS lifecycle.
+- core/counter.js:16-23: formatting. Native cannot split ms into h, m, s and hundredths.
+- core/counter.js:37-50: start, stop, the 50 ms timer. Native cannot tick or measure time (the time base is a browser API, in Changes).
+- core/counter.js:49: the `marccent:stop` event. Native has no event that carries a duration.
+- core/counter.js:51-52 and 86-87: `MutationObserver`. HTML cannot react to an attribute change.
+- core/counter.js:77 and 84: the flip on click. Only built-in `command` values act without JS, and none toggles a custom attribute.
+- core/counter.js:78 and 89: `sync()`. Keeps the button in step with the counter.
+- core/counter.js:79-82: creates the "Last" element and writes its text. Native holds the value, not the creation on stop.
+- core/counter.js:53-54, 56, 88, 90: cleanup. JS lifecycle.
 
 ## Open for Marcos
-- support: unclear, one question for each row marked `support: unclear` in the table (`output`, `performance.now()`, `command` / `commandfor`, `aria-pressed`, the button's text as its name, `<time>` durations). `docs/SUPPORT-MATRIX.md` lists no feature support, so none of these can be decided here.
-- Stopwatch label: keep the Start / Stop label swap (current), or keep one label and use `aria-pressed`? The MDN page gives both patterns, so this is a design choice, not a rule.
-- Readout as `<output>` (role `status`, a live region in many browsers): the readout changes every 50 ms. Should a screen reader announce it? If it would, the change needs a plan for that first.
-- `Date.now()` → `performance.now()`: MDN says `Date.now()` can jump with clock changes, but also that only Windows keeps `performance.now()` ticking through sleep. Is the comment in `core/counter.js:23` the intended reason for `Date.now()`?
+- support: unclear, one question per row that says it. `docs/SUPPORT-MATRIX.md` lists no HTML or browser API, so none of these can be decided here: `<output>`, `performance.now()`, `<button>` `command` / `commandfor`, `aria-pressed`, the button's text as its accessible name, and `<time datetime>` for a duration. Which of these count as supported is the question. Rule 13.3 says it goes to Marcos.
+- Stopwatch label: keep the Start / Stop text swap (current), or keep one label with `aria-pressed` (the MDN pattern for a toggle)? Both are in the MDN text; it is a design choice.
+- `<output>` is a live region in many browsers and the readout changes every 50 ms. Should a screen reader announce it? If yes, the change needs a plan for that first.
+- `Date.now()` → `performance.now()`: MDN says `Date.now()` can jump with clock changes, but `performance.now()` should keep counting through sleep, and "only browsers on Windows keep ticking during sleep" (MDN). Is the reason in the comment at `core/counter.js:26` (background tabs) the only one, or does the stopwatch need to keep counting through sleep?
+- Removing the `title` on the stopwatch button changes its hover tooltip. OK?
+- `core/set-button.js` is shared with `core/forms.js` (its Submit / Next button) and `core/components.js`. The Counter's changes above stop its calls with `label`; they do not change `set-button.js`. Confirm that a later change to `set-button.js` is a separate decision.
+
+## Checks run
+- Grep output pasted under "Searched" (two commands, above).
+- Every grep hit that is JS behavior has a table row. Non-JS hits: the `Counter` lines in `core/components.js`, the `settings.json` entry, and the comments (not JS behavior).
+- Every `yes` or `partly` row says a support answer (`support: unclear`).
+- `npm run conformance` (run 2026-12-29 on this branch): exit 1. The one FAIL is `FAIL formats: badge uses .inline-row, which dist/marccent.css doesn't have`. The same command on master, with this file stashed, prints the same FAIL (exit 1). This audit changes no code, so the failure is not from this change. It is not fixed here (Notes: no code changes).
