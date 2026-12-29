@@ -8,7 +8,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("orbit");
 
 // Vanilla Orbit (core/orbit.js, task 012): a click on an item marks it picked and shows its title and text in the hub.
-test('orbit: a click on an item marks it picked and shows its title and text in the hub', async ({ page }) => {
+test('[test] orbit: a click on an item marks it picked and shows its title and text in the hub', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = page.locator('section[id="orbit"] [data-component="orbit"]').first();
   const items = orbit.locator('[data-component="orbit-item"] button');
@@ -61,7 +61,7 @@ const leaveOrbit = async (page) => {
 };
 const picked = (orbit) => orbit.locator('[data-component="orbit-item"] button[aria-pressed="true"]');
 
-test('orbit autoPlay: moves on to the next item every interval, round and round', async ({ page }) => {
+test('[test] orbit autoPlay: moves on to the next item every interval, round and round', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = await addAutoPlayOrbit(page, { interval: 300 });
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
@@ -69,14 +69,14 @@ test('orbit autoPlay: moves on to the next item every interval, round and round'
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Plan', { timeout: 3000 });
 });
 
-test('orbit autoPlay: false (no data-autoplay) does nothing', async ({ page }) => {
+test('[test] orbit autoPlay: false (no data-autoplay) does nothing', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = await addAutoPlayOrbit(page, { interval: 300, autoPlay: false });
   await page.waitForTimeout(1200);
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Plan');
 });
 
-test('orbit autoPlay: waits while off screen, and goes on when it comes back', async ({ page }) => {
+test('[test] orbit autoPlay: waits while off screen, and goes on when it comes back', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = await addAutoPlayOrbit(page, { interval: 300, offscreen: true });
   await page.waitForTimeout(1200);
@@ -85,7 +85,7 @@ test('orbit autoPlay: waits while off screen, and goes on when it comes back', a
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
 });
 
-test('orbit autoPlay: waits while the pointer is over it', async ({ page }) => {
+test('[test] orbit autoPlay: waits while the pointer is over it', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = await addAutoPlayOrbit(page, { interval: 1500, hoverable: true });
   await orbit.hover();
@@ -95,7 +95,7 @@ test('orbit autoPlay: waits while the pointer is over it', async ({ page }) => {
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
 });
 
-test('orbit autoPlay: waits while an item has focus, and goes on when focus leaves', async ({ page }) => {
+test('[test] orbit autoPlay: waits while an item has focus, and goes on when focus leaves', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = await addAutoPlayOrbit(page, { interval: 300, focusItem: 2 });
   await page.waitForTimeout(1200);
@@ -104,7 +104,7 @@ test('orbit autoPlay: waits while an item has focus, and goes on when focus leav
   await expect(picked(orbit)).toHaveAttribute('aria-label', 'Build', { timeout: 3000 });
 });
 
-test('orbit autoPlay: stays still for visitors who ask for reduced motion', async ({ browser }) => {
+test('[test] orbit autoPlay: stays still for visitors who ask for reduced motion', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/#orbit');
@@ -116,7 +116,7 @@ test('orbit autoPlay: stays still for visitors who ask for reduced motion', asyn
 
 // Reduced motion (core/orbit.js, task 012): the pointer turns at once. Build is the second item, at 120deg, so the short
 // way round from 0deg is 120deg. Read straight after the click, with no wait: nothing animates it.
-test('orbit: reduced motion turns the pointer at once, with no transition', async ({ browser }) => {
+test('[test] orbit: reduced motion turns the pointer at once, with no transition', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/#orbit');
@@ -131,7 +131,7 @@ test('orbit: reduced motion turns the pointer at once, with no transition', asyn
   await context.close();
 });
 
-test('orbit autoPlay: a click on an item starts the wait over from that item', async ({ page }) => {
+test('[test] orbit autoPlay: a click on an item starts the wait over from that item', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = await addAutoPlayOrbit(page, { interval: 2000 });
   await page.waitForTimeout(1200);
@@ -151,7 +151,7 @@ const firstItemMatrix = (orbit) => orbit.locator('[data-component="orbit-item"]'
   return { a: m.a, b: m.b, x: m.e, y: m.f };
 });
 
-test('orbit period: the ring turns on its own, and each face stays upright', async ({ page }) => {
+test('[test] orbit period: the ring turns on its own, and each face stays upright', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = turningOrbit(page);
   await orbit.scrollIntoViewIfNeeded();
@@ -165,7 +165,7 @@ test('orbit period: the ring turns on its own, and each face stays upright', asy
   expect(after.b).toBeCloseTo(0, 3);
 });
 
-test('orbit period: pauses while the pointer is over it', async ({ page }) => {
+test('[test] orbit period: pauses while the pointer is over it', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = turningOrbit(page);
   await orbit.scrollIntoViewIfNeeded();
@@ -178,7 +178,7 @@ test('orbit period: pauses while the pointer is over it', async ({ page }) => {
   expect(second.y).toBeCloseTo(first.y, 1);
 });
 
-test('orbit period: stays still for visitors who ask for reduced motion', async ({ browser }) => {
+test('[test] orbit period: stays still for visitors who ask for reduced motion', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/#orbit');
@@ -189,7 +189,7 @@ test('orbit period: stays still for visitors who ask for reduced motion', async 
   await context.close();
 });
 
-test('orbit period: data-direction -1 turns counter-clockwise', async ({ page }) => {
+test('[test] orbit period: data-direction -1 turns counter-clockwise', async ({ page }) => {
   await page.goto('/#orbit');
   // A copy of the turning Orbit with data-direction="-1", added after load so the engine sets it up as it would any Orbit.
   await page.evaluate(() => {
@@ -209,7 +209,7 @@ test('orbit period: data-direction -1 turns counter-clockwise', async ({ page })
   expect(keyframes?.[1]).toContain('rotate(-360deg)');
 });
 
-test('orbit period: pauses while it is off screen', async ({ page }) => {
+test('[test] orbit period: pauses while it is off screen', async ({ page }) => {
   await page.goto('/#orbit');
   // A copy of the turning Orbit far below the page's end, so it is off screen from the start.
   await page.evaluate(() => {
@@ -234,7 +234,7 @@ test('orbit period: pauses while it is off screen', async ({ page }) => {
 // Planets (the Solar system pattern, docs/PATTERNS.md): each planet is its own Orbit with one item and a hub; a pick names
 // it in its hub (its name, then its fact) and clears the picked item in the other Orbits of the same stack. Two planets are
 // added to the page after load (as the autoPlay test does), so the engine wires them as it would any Orbit from the server.
-test('orbit group: a pick names its planet in its own hub and clears the others in the same stack', async ({ page }) => {
+test('[test] orbit group: a pick names its planet in its own hub and clears the others in the same stack', async ({ page }) => {
   await page.goto('/#orbit');
   await page.evaluate(() => {
     const planet = (name, fact, angle) => `<div data-component="orbit" data-period="30" class="cq orbit" style="place-self:center;width:60%">`
@@ -274,7 +274,7 @@ test('orbit group: a pick names its planet in its own hub and clears the others 
 });
 
 // Task 158: the Orbit settings the renderer now emits (center, wheel, offset, hub), in the plain-JS player (core/orbit.js).
-test('orbit: the centre image sits in the middle of the ring', async ({ page }) => {
+test('[test] orbit: the centre image sits in the middle of the ring', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-center)').first();
   const img = orbit.locator('img.orbit-center');
@@ -285,7 +285,7 @@ test('orbit: the centre image sits in the middle of the ring', async ({ page }) 
   expect(Math.abs((a.y + a.height / 2) - (b.y + b.height / 2))).toBeLessThan(2);
 });
 
-test('orbit: the wheel turns with the pick, and offset adds 90 degrees', async ({ page }) => {
+test('[test] orbit: the wheel turns with the pick, and offset adds 90 degrees', async ({ page }) => {
   await page.goto('/#orbit');
   const plain = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-wheel):not([data-wheel-offset])').first();
   const offset = page.locator('section[id="orbit"] [data-component="orbit"][data-wheel-offset="90"]').first();
@@ -298,7 +298,7 @@ test('orbit: the wheel turns with the pick, and offset adds 90 degrees', async (
   expect(b - a).toBeCloseTo(90, 0);
 });
 
-test('orbit: hub false leaves out the title and text', async ({ page }) => {
+test('[test] orbit: hub false leaves out the title and text', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(.orbit-list):not(:has(.orbit-hub)):not(:has(img.orbit-center))');
   await expect(orbit).toHaveCount(1);
@@ -307,7 +307,7 @@ test('orbit: hub false leaves out the title and text', async ({ page }) => {
 
 // The start setting (markup/cases.json, the case "start at item 1...": start 1 with three items): the item at that index is
 // picked on load, and the hub shows its title and text.
-test('orbit start: the item at start is picked and its title and text show in the hub on load', async ({ page }) => {
+test('[test] orbit start: the item at start is picked and its title and text show in the hub on load', async ({ page }) => {
   await page.goto('/#orbit');
   // The case's article on the cases page; its first Orbit is the theme's (reference) copy, before the adapters' copies.
   const orbit = page.locator('section[id="orbit"] article:has(h3:text-is("start at item 1: Build is picked and shown in the hub"))')
@@ -324,7 +324,7 @@ test('orbit start: the item at start is picked and its title and text show in th
 // tick, and `start` does not apply. The case is the "synced to the clock, a tick every second" Orbit (three items, 1000 ms).
 // A copy is added after load with item 2 marked as the server would mark start 2; the engine must move the mark to the
 // clock's item, so over three seconds the marked item equals the clock's item at each check (never the start mark).
-test('orbit sync: the picked item is the clock\'s, and start does not apply', async ({ page }, testInfo) => {
+test('[test] orbit sync: the picked item is the clock\'s, and start does not apply', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
   page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
@@ -376,7 +376,7 @@ const ovalOrbit = (page) => page.locator('section[id="orbit"] article:has(h3:tex
   .locator('[data-component="orbit"]').first();
 
 for (const colorScheme of [ 'light', 'dark' ]) {
-test(`orbit oval, ${colorScheme}: the items sit on the oval, and the ring is 60% as high as it is wide`, async ({ page }, testInfo) => {
+test(`[test] orbit oval, ${colorScheme}: the items sit on the oval, and the ring is 60% as high as it is wide`, async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.emulateMedia({ colorScheme });
   await page.goto('/#orbit');
@@ -407,7 +407,7 @@ test(`orbit oval, ${colorScheme}: the items sit on the oval, and the ring is 60%
   expect(errors).toEqual([]);
 });
 
-test(`orbit oval, ${colorScheme}: the hub text keeps its shape (not squashed with the ring)`, async ({ page }, testInfo) => {
+test(`[test] orbit oval, ${colorScheme}: the hub text keeps its shape (not squashed with the ring)`, async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.emulateMedia({ colorScheme });
   await page.goto('/#orbit');
@@ -424,7 +424,7 @@ test(`orbit oval, ${colorScheme}: the hub text keeps its shape (not squashed wit
   expect(errors).toEqual([]);
 });
 
-test(`orbit oval, ${colorScheme}: keyboard focus and Enter pick an item on the oval`, async ({ page }, testInfo) => {
+test(`[test] orbit oval, ${colorScheme}: keyboard focus and Enter pick an item on the oval`, async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.emulateMedia({ colorScheme });
   await page.goto('/#orbit');
@@ -448,7 +448,7 @@ test(`orbit oval, ${colorScheme}: keyboard focus and Enter pick an item on the o
 }
 
 // A center image replaces the hub: with center set, the Orbit has the image in the middle and no title and text (.orbit-hub).
-test('orbit: a center image replaces the hub', async ({ page }) => {
+test('[test] orbit: a center image replaces the hub', async ({ page }) => {
   await page.goto('/#orbit');
   const orbit = page.locator('section[id="orbit"] [data-component="orbit"]:has(img.orbit-center):has(.orbit-list)').first();
   await expect(orbit.locator('img.orbit-center')).toBeVisible();

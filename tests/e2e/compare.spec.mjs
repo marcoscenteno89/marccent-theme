@@ -20,7 +20,7 @@ for (const scheme of [ 'light', 'dark' ]) {
   test.describe(`compare divide moves, ${scheme}`, () => {
     test.use({ colorScheme: scheme, deviceScaleFactor: 2 });
 
-    test('the range input sets --pos on the root', async ({ page }, testInfo) => {
+    test('[test] the range input sets --pos on the root', async ({ page }, testInfo) => {
       mkdirSync(SHOTS, { recursive: true });
       const width = testInfo.project.name;
       const errors = [];

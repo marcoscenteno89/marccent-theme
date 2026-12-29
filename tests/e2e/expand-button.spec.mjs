@@ -16,7 +16,7 @@ const wideOf = (section, label) => section.locator(`[data-component="expand-butt
 const toggleOf = (section, label) => section.locator(`[data-component="toggle-button"][aria-label="${label}"]`);
 
 // Narrow screen (below 40rem, 640 px): every case is the toggle with its panel; no wide row shows.
-test('expand button: at 375 px every case is the toggle with its panel, and no wide row shows', async ({ page }) => {
+test('[test] expand button: at 375 px every case is the toggle with its panel, and no wide row shows', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/#expandButton');
   const section = page.locator('section[id="expandButton"]').first();
@@ -31,7 +31,7 @@ test('expand button: at 375 px every case is the toggle with its panel, and no w
 
 // Wide screen, 768 px and 1280 px: the short cases stay wide rows; the long case is the toggle with its panel.
 for (const width of [ 768, 1280 ]) {
-  test(`expand button: at ${width} px the short cases are wide rows and the long case is the toggle with its panel`, async ({ page }) => {
+  test(`[test] expand button: at ${width} px the short cases are wide rows and the long case is the toggle with its panel`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/#expandButton');
     const section = page.locator('section[id="expandButton"]').first();
@@ -48,7 +48,7 @@ for (const width of [ 768, 1280 ]) {
 }
 
 // Narrow then widen: the short cases' wide rows come back, timed in the page, within 500 ms, when the screen widens.
-test('expand button: widening the screen from 375 to 1280 px brings the wide rows back within 500 ms', async ({ page }) => {
+test('[test] expand button: widening the screen from 375 to 1280 px brings the wide rows back within 500 ms', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/#expandButton');
   const section = page.locator('section[id="expandButton"]').first();
@@ -73,7 +73,7 @@ test('expand button: widening the screen from 375 to 1280 px brings the wide row
 
 // Shrunk then restored: the short case's toggle shows when its row has no room; restored, its wide row comes back, timed
 // in the page, within 500 ms. The timing starts at the restore and ends at the first animation frame where the wide group is in the DOM.
-test('expand button: a row shrunk to 120 px shows the toggle, and restored it brings the wide row back within 500 ms', async ({ page }) => {
+test('[test] expand button: a row shrunk to 120 px shows the toggle, and restored it brings the wide row back within 500 ms', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/#expandButton');
   const section = page.locator('section[id="expandButton"]').first();
@@ -105,7 +105,7 @@ test('expand button: a row shrunk to 120 px shows the toggle, and restored it br
 // it with the shared ring. Desktop only: the wide row (where the input sits) shows at 1280 px. Passing: the input is
 // focused by the keyboard, it is focus-visible, its box-shadow is not none, and the page logs no console error or
 // uncaught page error. Saves test-results/shots/expand-button-search-focus.png.
-test('focus: the Search input shows the shared focus ring', async ({ page }, testInfo) => {
+test('[test] focus: the Search input shows the shared focus ring', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'the wide row of the Search case shows at desktop width only');
   const problems = [];
   page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));

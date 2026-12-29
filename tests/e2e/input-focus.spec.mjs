@@ -15,7 +15,7 @@ const FIELDS = [
 ];
 
 for (const field of FIELDS) {
-  test(`${field.name}: focused by keyboard, it shows the outer focus ring`, async ({ page }) => {
+  test(`[test] ${field.name}: focused by keyboard, it shows the outer focus ring`, async ({ page }) => {
     const errors = [];
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(`console: ${message.text()}`);

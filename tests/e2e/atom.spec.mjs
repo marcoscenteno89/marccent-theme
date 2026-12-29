@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 // The tilted case on the orbit cases page (its root carries the tilt as inline rotate and scale).
 const TILTED = 'section[id="orbit"] [data-component="orbit"][style*="scale"]';
 
-test('atom: three tilted rings render with round electrons', async ({ page }) => {
+test('[test] atom: three tilted rings render with round electrons', async ({ page }) => {
   await page.goto('/#orbit');
   const tilted = page.locator(TILTED).first();
   await expect(tilted).toBeVisible();

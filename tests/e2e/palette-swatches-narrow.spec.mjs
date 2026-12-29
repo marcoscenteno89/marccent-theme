@@ -13,7 +13,7 @@ for (const scheme of [ 'light', 'dark' ]) {
   test.describe(`palette swatches narrow panel and pager, ${scheme}`, () => {
     test.use({ colorScheme: scheme, deviceScaleFactor: 2 });
 
-    test('the narrow panel opens, closes and returns focus under 400px; no panel at 400px and above', async ({ page }) => {
+    test('[test] the narrow panel opens, closes and returns focus under 400px; no panel at 400px and above', async ({ page }) => {
       await page.goto('/#paletteSwatches');
       const root = page.locator(ROOT);
       await expect(root.locator('[data-palette]').first()).toBeAttached({ timeout: 10000 });
@@ -47,7 +47,7 @@ for (const scheme of [ 'light', 'dark' ]) {
       await expect(toggle).toBeFocused();
     });
 
-    test('the pager shows only while the squares overflow (400px and above)', async ({ page }) => {
+    test('[test] the pager shows only while the squares overflow (400px and above)', async ({ page }) => {
       await page.goto('/#paletteSwatches');
       const root = page.locator(ROOT);
       await expect(root.locator('[data-palette]').first()).toBeAttached({ timeout: 10000 });

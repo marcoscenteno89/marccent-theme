@@ -11,7 +11,7 @@ for (const scheme of [ 'light', 'dark' ]) {
   test.describe(`slider pager at the cases-page width, ${scheme}`, () => {
     test.use({ colorScheme: scheme, deviceScaleFactor: 1 });
 
-    test('the count moves on Next and back on Previous, without forcing a width', async ({ page }, testInfo) => {
+    test('[test] the count moves on Next and back on Previous, without forcing a width', async ({ page }, testInfo) => {
       test.setTimeout(120_000);
       const width = testInfo.project.name;
       const errors = [];

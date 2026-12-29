@@ -15,7 +15,7 @@ const CASES = [ 'in a bar', 'compact' ];
 for (const name of CASES) {
   const slug = name.replace(/[^a-z0-9]+/g, '-');
 
-  test(`slider pager, ${name}: count, Next and Previous move the slider, bar not clipped`, async ({ page }, testInfo) => {
+  test(`[test] slider pager, ${name}: count, Next and Previous move the slider, bar not clipped`, async ({ page }, testInfo) => {
     // The default 30 s is too short when the machine is busy (other worktrees run their own cases pages and browsers, and
     // a page can take many seconds to be ready). Every assertion below still has to pass.
     test.setTimeout(120_000);

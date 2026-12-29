@@ -9,7 +9,7 @@ import { checkComponent } from './support/check-component.mjs';
 checkComponent('animations');
 
 test.describe('animations, pressing a card', () => {
-  test('pressing the second card Play shows Wave on the stage and marks its card as picked', async ({ page }, testInfo) => {
+  test('[test] pressing the second card Play shows Wave on the stage and marks its card as picked', async ({ page }, testInfo) => {
     test.setTimeout(90000);
     const width = testInfo.project.name;
     const SHOTS = 'test-results/shots';
@@ -47,7 +47,7 @@ test.describe('animations, pressing a card', () => {
     await player.screenshot({ path: `${SHOTS}/animations-wave-picked-${width}.png` });
     expect(errors, errors.join('\n')).toEqual([]);
   });
-  test('exactly one Play is pressed after each click, including a second click on the same card', async ({ page }, testInfo) => {
+  test('[test] exactly one Play is pressed after each click, including a second click on the same card', async ({ page }, testInfo) => {
     test.setTimeout(90000);
     const width = testInfo.project.name;
     const SHOTS = 'test-results/shots';

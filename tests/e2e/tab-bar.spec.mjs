@@ -5,7 +5,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("tabBar");
 
 // APG Tabs pattern: Left and Right arrows move between tabs and wrap at the ends. Home and End are optional in APG, not tested.
-test('apg tabs: arrow keys move between tabs and wrap at the ends', async ({ page }) => {
+test('[test] apg tabs: arrow keys move between tabs and wrap at the ends', async ({ page }) => {
   await page.goto('/#tabBar');
   const tabs = page.locator('section[id="tabBar"] [data-component="tab-bar"]').first().getByRole('tab');
   await tabs.nth(0).focus();
@@ -22,7 +22,7 @@ test('apg tabs: arrow keys move between tabs and wrap at the ends', async ({ pag
 
 // Issue #699: a click on a tab shows its panel and hides the others. Every panel is in the markup (hidden on the inactive
 // ones), so the panel for each picked tab must show: never an empty box under the tab bar.
-test('tab bar: a click shows that tab\'s panel, and only one panel is visible', async ({ page }, testInfo) => {
+test('[test] tab bar: a click shows that tab\'s panel, and only one panel is visible', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);
@@ -52,7 +52,7 @@ test('tab bar: a click shows that tab\'s panel, and only one panel is visible', 
 
 // The gradient bar under the tabs is one tab wide and slides under the picked tab (the same bar as Code tabs'). Passing:
 // its width is a tab's width, and after picking tab 2 its left edge is tab 2's left edge.
-test('tab bar: the indicator is one tab wide and moves under the picked tab', async ({ page }, testInfo) => {
+test('[test] tab bar: the indicator is one tab wide and moves under the picked tab', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);

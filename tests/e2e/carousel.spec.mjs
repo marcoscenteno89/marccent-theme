@@ -5,7 +5,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("carousel");
 
 // APG Carousel pattern: the Next control, operated from the keyboard, shows the next slide.
-test('apg carousel: the Next button, operated with Enter, shows the next slide', async ({ page }) => {
+test('[test] apg carousel: the Next button, operated with Enter, shows the next slide', async ({ page }) => {
   await page.goto('/#carousel');
   const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
   const active = root.locator('.swiper-slide-active');
@@ -46,7 +46,7 @@ for (const config of CONFIGS) {
   test.describe(`apg carousel walk at ${config.name}`, () => {
     test.use({ viewport: config.viewport, deviceScaleFactor: config.dsf });
 
-    test('apg carousel: Next reaches n / n at the last position and stays there; Previous and the arrow keys return to 1 / n', async ({ page }) => {
+    test('[test] apg carousel: Next reaches n / n at the last position and stays there; Previous and the arrow keys return to 1 / n', async ({ page }) => {
       await page.goto('/#carousel');
       const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
       if (config.container) await root.evaluate((r, w) => { r.style.width = `${w}px`; }, config.container);
@@ -104,7 +104,7 @@ for (const config of CONFIGS) {
 
 // The intended behavior at the last position (see the comment above): the pager is the source of truth, and the active
 // slide's own label is its position, which may differ from the pager there.
-test('apg carousel: at the last position the pager reads n / n; the active slide keeps its own position label', async ({ page }) => {
+test('[test] apg carousel: at the last position the pager reads n / n; the active slide keeps its own position label', async ({ page }) => {
   await page.goto('/#carousel');
   const root = page.locator('section[id="carousel"] [data-component="carousel"]').first();
   await root.evaluate((r) => { r.style.width = '600px'; });

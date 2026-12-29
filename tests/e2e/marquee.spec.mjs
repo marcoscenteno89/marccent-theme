@@ -9,32 +9,32 @@ checkComponent("marquee");
 const track = (page, index) => page.locator('section[id="marquee"] > article').nth(index).locator('.marquee-track');
 
 test.describe('marquee behaviour', () => {
-  test('duration sets the animation time (default 30s)', async ({ page }) => {
+  test('[test] duration sets the animation time (default 30s)', async ({ page }) => {
     await page.goto('/#marquee');
     const seconds = await track(page, 0).evaluate((el) => getComputedStyle(el).animationDuration);
     expect(seconds).toBe('30s');
   });
 
-  test('a duration other than 30 sets the animation time', async ({ page }) => {
+  test('[test] a duration other than 30 sets the animation time', async ({ page }) => {
     await page.goto('/#marquee');
     const seconds = await track(page, 1).evaluate((el) => getComputedStyle(el).animationDuration);
     expect(seconds).toBe('45s');
   });
 
-  test('reverse flips the direction, and forwards is the default', async ({ page }) => {
+  test('[test] reverse flips the direction, and forwards is the default', async ({ page }) => {
     await page.goto('/#marquee');
     expect(await track(page, 0).evaluate((el) => getComputedStyle(el).animationDirection)).toBe('normal');
     expect(await track(page, 1).evaluate((el) => getComputedStyle(el).animationDirection)).toBe('reverse');
   });
 
-  test('reduced motion stops it', async ({ page }) => {
+  test('[test] reduced motion stops it', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/#marquee');
     expect(await track(page, 0).evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
     expect(await track(page, 1).evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
   });
 
-  test('without reduced motion the track runs the marquee keyframes', async ({ page }) => {
+  test('[test] without reduced motion the track runs the marquee keyframes', async ({ page }) => {
     await page.goto('/#marquee');
     expect(await track(page, 0).evaluate((el) => getComputedStyle(el).animationName)).toBe('marquee');
   });

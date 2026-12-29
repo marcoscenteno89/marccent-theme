@@ -5,7 +5,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("icon");
 
 // The cases page renders the classes the Icon sets: the solid star and the brand github with fs-lg.
-test('icon cases: the solid and brand cases render their classes', async ({ page }) => {
+test('[test] icon cases: the solid and brand cases render their classes', async ({ page }) => {
   const problems = [];
   page.on('console', (msg) => { if (msg.type() === 'error') problems.push(`console: ${msg.text()}`); });
   page.on('pageerror', (err) => problems.push(`pageerror: ${err.message}`));

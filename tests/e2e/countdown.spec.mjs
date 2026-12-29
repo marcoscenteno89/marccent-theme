@@ -6,7 +6,7 @@ checkComponent("countdown");
 
 // countdown-done: the "from 1" case (markup/cases.json) counts 1, then 0, then fires the event once on its element.
 // The listener is set before the page loads, so the event can't be missed.
-test("countdown-done fires once on the element after 0 has shown", async ({ page }) => {
+test("[test] countdown-done fires once on the element after 0 has shown", async ({ page }) => {
   await page.addInitScript(() => {
     window.countdownDone = [];
     document.addEventListener("countdown-done", (event) => {

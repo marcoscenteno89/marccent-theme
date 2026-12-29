@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test.setTimeout(90000);
 
-test('a click on a square uses that palette', async ({ page }) => {
+test('[test] a click on a square uses that palette', async ({ page }) => {
   await page.goto('/#paletteSwatches');
   const plain = page.locator('section[id="paletteSwatches"] > article').first().locator('[data-component="palette-swatches"]');
   const squares = plain.locator('[data-palette]');

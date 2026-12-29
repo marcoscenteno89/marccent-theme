@@ -23,7 +23,7 @@ const guardErrors = async (page) => {
 
 test.setTimeout(120000);
 
-test('orbit turn: the pointer and wheel carry no inline rotate', async ({ page }) => {
+test('[test] orbit turn: the pointer and wheel carry no inline rotate', async ({ page }) => {
   const expectNoErrors = await guardErrors(page);
   await page.goto('/#orbit');
   const orbits = page.locator('section[id="orbit"] [data-component="orbit"]');
@@ -36,7 +36,7 @@ test('orbit turn: the pointer and wheel carry no inline rotate', async ({ page }
   expectNoErrors();
 });
 
-test('orbit turn: a pick turns the pointer through --orbit-turn', async ({ browser }) => {
+test('[test] orbit turn: a pick turns the pointer through --orbit-turn', async ({ browser }) => {
   // Reduced motion: the pointer turns at once (no transition), so the computed rotate can be read straight after the click.
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test.use({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 
-test('slider pager: Previous is disabled and faded at the first slide, Next at the last', async ({ page }) => {
+test('[test] slider pager: Previous is disabled and faded at the first slide, Next at the last', async ({ page }) => {
   await page.goto('/#sliderPager');
   const pager = page.locator('section[id="sliderPager"] [data-component="slider-pager"]').first();
   const count = pager.locator('span');

@@ -18,7 +18,7 @@ test.describe('sidebar collapse', () => {
     mkdirSync(SHOTS, { recursive: true });
   });
 
-  test('collapse, reload, still collapsed; Escape changes nothing', async ({ page }, testInfo) => {
+  test('[test] collapse, reload, still collapsed; Escape changes nothing', async ({ page }, testInfo) => {
     const errors = [];
     page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
     page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
@@ -58,7 +58,7 @@ test.describe('sidebar collapse', () => {
     expect(errors, errors.join('\n')).toEqual([]);
   });
 
-  test('a state saved the old way ("1") still collapses the sidebar until it is toggled', async ({ page }, testInfo) => {
+  test('[test] a state saved the old way ("1") still collapses the sidebar until it is toggled', async ({ page }, testInfo) => {
     const errors = [];
     page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
     page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));
@@ -95,7 +95,7 @@ test.describe('sidebar phone layout', () => {
   test.use({ viewport: { width: 375, height: 812 } });
   test.beforeEach(() => mkdirSync(SHOTS, { recursive: true }));
 
-  test('a top bar with the menu button; the button opens the Drawer, the links are once in the tree', async ({ page }, testInfo) => {
+  test('[test] a top bar with the menu button; the button opens the Drawer, the links are once in the tree', async ({ page }, testInfo) => {
     const errors = [];
     page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
     page.on('pageerror', (error) => errors.push(`page error: ${error.message}`));

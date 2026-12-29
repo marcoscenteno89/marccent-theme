@@ -18,7 +18,7 @@ const TARGETS = [
   [ 'compare handle', '[data-component="compare"] .compare-handle' ],
 ];
 
-test('the place-center and center classes center their children', async ({ page }, testInfo) => {
+test('[test] the place-center and center classes center their children', async ({ page }, testInfo) => {
   const width = testInfo.project.name;
   const errors = [];
   page.on('console', (message) => {

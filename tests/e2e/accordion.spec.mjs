@@ -5,7 +5,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("accordion");
 
 // APG Accordion pattern: Enter and Space on a header toggle its panel; with one open at a time, opening one closes the other.
-test('apg accordion: Enter and Space toggle a header, and only one panel is open', async ({ page }) => {
+test('[test] apg accordion: Enter and Space toggle a header, and only one panel is open', async ({ page }) => {
   await page.goto('/#accordion');
   const items = page.locator('section[id="accordion"] [data-component="accordion"]').first().locator(':scope > details');
   const headers = items.locator(':scope > summary');

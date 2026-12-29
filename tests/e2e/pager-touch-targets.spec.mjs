@@ -47,7 +47,7 @@ const CASES = [
 
 for (const scheme of [ 'light' ]) {
   for (const item of CASES) {
-    test(`${item.name}: every control is at least ${MIN} by ${MIN} px at 375 px (${scheme})`, async ({ page }, testInfo) => {
+    test(`[test] ${item.name}: every control is at least ${MIN} by ${MIN} px at 375 px (${scheme})`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'phone', 'the 375 px width is the phone project');
       test.setTimeout(120_000);
       await page.emulateMedia({ colorScheme: scheme });

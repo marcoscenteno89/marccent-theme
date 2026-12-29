@@ -18,7 +18,7 @@ const tabTo = async (page, flip, limit = 400) => {
 };
 
 test.describe('hexFlip turns', () => {
-  test('hover turns it to its back, and leaving turns it back', async ({ page }) => {
+  test('[test] hover turns it to its back, and leaving turns it back', async ({ page }) => {
     await page.goto('/#hexFlip');
     const flip = page.locator('section[id="hexFlip"] .hover-flip-x').first();
     await expect(flip).toBeVisible();
@@ -39,7 +39,7 @@ test.describe('hexFlip turns', () => {
 
   // Issue #391: on the case "a person" (markup/cases.json, hexFlip: front "AH", back "Ava Hansen, Owner"), hover and
   // keyboard focus must each turn the honeycomb and show the back text.
-  test('case "a person": hover and keyboard focus on the AH honeycomb show the back text', async ({ page }) => {
+  test('[test] case "a person": hover and keyboard focus on the AH honeycomb show the back text', async ({ page }) => {
     await page.goto('/#hexFlip');
     const article = page.locator('section[id="hexFlip"] > article').first();
     const flip = article.locator('.hover-flip-x').first();
@@ -65,7 +65,7 @@ test.describe('hexFlip turns', () => {
   // Keyboard focus is moved with the Tab key only (never script focus()), in light and dark, at the project widths and at 1936 px.
   for (const colorScheme of ['light', 'dark']) {
     for (const width of [375, 768, 1280, 1936]) {
-      test(`Tab-key focus turns it to its back, and Tab away turns it back (${colorScheme}, ${width} px)`, async ({ page }) => {
+      test(`[test] Tab-key focus turns it to its back, and Tab away turns it back (${colorScheme}, ${width} px)`, async ({ page }) => {
         await page.setViewportSize({ width, height: 1000 });
         await page.emulateMedia({ colorScheme });
         await page.goto('/#hexFlip');
@@ -87,7 +87,7 @@ test.describe('hexFlip turns', () => {
   }
 
   // The rule is generic: an element that is not a honeycomb (no shape, no hexFlip markup) turns the same way.
-  test('a non-hex element with hover-flip-x also turns to its back', async ({ page }) => {
+  test('[test] a non-hex element with hover-flip-x also turns to its back', async ({ page }) => {
     await page.goto('/#hexFlip');
     const flip = await page.evaluate(() => {
       const root = document.createElement('div');
@@ -118,7 +118,7 @@ test.describe('hexFlip turns', () => {
 test.describe('hexFlip under reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('hover shows the back at once, with no transition', async ({ page }) => {
+  test('[test] hover shows the back at once, with no transition', async ({ page }) => {
     await page.goto('/#hexFlip');
     const flip = page.locator('section[id="hexFlip"] .hover-flip-x').first();
     await expect(flip).toBeVisible();

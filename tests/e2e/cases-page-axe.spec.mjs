@@ -18,7 +18,7 @@ for (const scheme of [ 'light', 'dark' ]) {
   test.describe(`cases page, ${scheme}`, () => {
     test.use({ colorScheme: scheme, deviceScaleFactor: 2 });
 
-    test('no axe violations and no console errors', async ({ page }, testInfo) => {
+    test('[test] no axe violations and no console errors', async ({ page }, testInfo) => {
       // The whole page is one scan and one full-page screenshot, so the test gets more than the default 30 seconds.
       test.setTimeout(300_000);
       mkdirSync(SHOTS, { recursive: true });

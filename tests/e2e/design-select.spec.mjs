@@ -7,7 +7,7 @@ checkComponent("designSelect");
 
 // The design select is a .btn-plain (no border, fill, font or padding of its own), and its text stays left aligned
 // (the select's own rule sets text-align: start over .btn-plain's inherit). Checked on the first case.
-test('design select: it is a plain button, and its text is left aligned', async ({ page }, testInfo) => {
+test('[test] design select: it is a plain button, and its text is left aligned', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);

@@ -5,7 +5,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("board");
 
 // The gap is a gap class from the settings (gap-xs in the case): it sets a real gap between the cells, and all nine cells render.
-test('board: the gap class sets the space between cells; every cell renders', async ({ page }) => {
+test('[test] board: the gap class sets the space between cells; every cell renders', async ({ page }) => {
   await page.goto('/#board');
   const board = page.locator('section[id="board"] [data-component="board"]').first();
   await expect(board).toHaveClass(/gap-xs/);

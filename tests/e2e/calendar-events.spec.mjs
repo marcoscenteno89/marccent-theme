@@ -8,7 +8,7 @@ test.setTimeout(90000);
 
 const SHOTS = 'test-results/shots';
 
-test('two events on one day show two dots, and picking that day lists both in the details', async ({ page }, testInfo) => {
+test('[test] two events on one day show two dots, and picking that day lists both in the details', async ({ page }, testInfo) => {
   const width = testInfo.project.name;
   const errors = [];
   page.on('console', (message) => {

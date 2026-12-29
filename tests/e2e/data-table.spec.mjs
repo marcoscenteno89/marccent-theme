@@ -8,7 +8,7 @@ checkComponent("dataTable");
 // finds it with the shared ring. Desktop only. Passing: the input is focused by the keyboard, it is focus-visible, its
 // box-shadow is not none, and the page logs no console error or uncaught page error. Saves
 // test-results/shots/data-table-filter-focus.png.
-test('focus: the Filter accounts input shows the shared focus ring', async ({ page }, testInfo) => {
+test('[test] focus: the Filter accounts input shows the shared focus ring', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'one width is enough for the focus ring check');
   const problems = [];
   page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));
@@ -34,7 +34,7 @@ test('focus: the Filter accounts input shows the shared focus ring', async ({ pa
 // page (or to the end), the rows and the status line follow, filtering to one row hides the pager and clearing the
 // filter brings it back on page 1, and removing the table leaves no pager behind. The page logs no console error or
 // uncaught page error. Saves test-results/shots/data-table-paging-*.png.
-test('paging: the pager pages the rows, follows the filter, and goes when the table is removed', async ({ page }, testInfo) => {
+test('[test] paging: the pager pages the rows, follows the filter, and goes when the table is removed', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'one width is enough for the paging check');
   const problems = [];
   page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`));

@@ -5,7 +5,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("rating");
 
 // T-039: with links, each star is a link to its own URL, in order, and the row is a group rather than radios.
-test('rating with links: one link per star, each to its URL', async ({ page }) => {
+test('[test] rating with links: one link per star, each to its URL', async ({ page }) => {
   const errors = [];
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);

@@ -5,7 +5,7 @@ import { checkComponent } from "./support/check-component.mjs";
 checkComponent("drawer");
 
 // APG Dialog pattern (a drawer is a modal dialog at the side): focus moves in on open, Tab stays inside, Escape closes.
-test('apg dialog: focus moves in on open, Tab stays inside, Escape closes', async ({ page }) => {
+test('[test] apg dialog: focus moves in on open, Tab stays inside, Escape closes', async ({ page }) => {
   await page.goto('/#drawer');
   const dialog = page.locator('section[id="drawer"] dialog[data-component="drawer"]').first();
   // Opened the way a visitor opens it: the case's opener button (data-opens), by keyboard.
@@ -26,7 +26,7 @@ test('apg dialog: focus moves in on open, Tab stays inside, Escape closes', asyn
 });
 
 // APG Dialog pattern: Shift+Tab on the first control inside the dialog goes to the last one, and nothing is logged as an error.
-test('apg dialog: Shift+Tab on the first control goes to the last', async ({ page }, testInfo) => {
+test('[test] apg dialog: Shift+Tab on the first control goes to the last', async ({ page }, testInfo) => {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -55,7 +55,7 @@ test('apg dialog: Shift+Tab on the first control goes to the last', async ({ pag
 // Native check (issue 1532): with the Tab trap's listener stopped at the window capture phase, the browser does not keep
 // focus inside an open drawer: Tab on its last control, and Shift+Tab on its first, go to the page behind. So the trap in
 // lib/dialog-focus.js is still needed. If this test ever fails, the browser keeps focus inside and the trap can go.
-test('native check: without the Tab trap, Tab on the last control leaves the dialog', async ({ page }, testInfo) => {
+test('[test] native check: without the Tab trap, Tab on the last control leaves the dialog', async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/#drawer');

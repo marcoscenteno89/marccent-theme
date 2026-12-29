@@ -33,7 +33,7 @@ export function checkTouchTargets(key, names) {
     const index = list.findIndex((item) => item.case === name);
     if (index < 0) throw new Error(`markup/cases.json: no case "${name}" in "${key}"`);
 
-    test(`touch targets 44 px at 375 px: ${key}, ${name}`, async ({ page }, testInfo) => {
+    test(`[test] touch targets 44 px at 375 px: ${key}, ${name}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'phone', 'the 375 px project only');
       const errors = [];
       page.on('console', (message) => {

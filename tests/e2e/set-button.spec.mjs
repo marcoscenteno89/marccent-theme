@@ -30,7 +30,7 @@ const expectButton = async (button, { label, icon }) => {
 
 test.beforeAll(() => mkdirSync(SHOTS, { recursive: true }));
 
-test('Stopwatch: Start and Stop change the label, the icon and the colour together', async ({ page }, testInfo) => {
+test('[test] Stopwatch: Start and Stop change the label, the icon and the colour together', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('/#counter');
   const stopwatch = page.locator('#counter [data-component="stopwatch"]').first();
@@ -55,7 +55,7 @@ test('Stopwatch: Start and Stop change the label, the icon and the colour togeth
   expect(errors).toEqual([]);
 });
 
-test('StepForm: Next becomes Submit on the last step, and goes back to Next', async ({ page }, testInfo) => {
+test('[test] StepForm: Next becomes Submit on the last step, and goes back to Next', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('/#stepForm');
   const form = page.locator('#stepForm form[data-component="step-form"]').first();

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test.setTimeout(90000);
 
-test('mode and rainbow toggles change their state, and reset puts it back', async ({ page }) => {
+test('[test] mode and rainbow toggles change their state, and reset puts it back', async ({ page }) => {
   await page.goto('/#toggles');
   const article = page.locator('section[id="toggles"] > article').first();
   const mode = article.locator('[data-component="mode-toggle"] [data-component="toggle-button"]');

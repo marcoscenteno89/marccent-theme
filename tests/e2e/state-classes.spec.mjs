@@ -10,7 +10,7 @@ const WIDTHS = [
 ];
 
 for (const { name, width, height } of WIDTHS) {
-  test(`state classes (${name}): mode and top classes show and hide with the page's state`, async ({ page }) => {
+  test(`[test] state classes (${name}): mode and top classes show and hide with the page's state`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     // The cases page runs every component's animations; with reduced motion they stop, so the page answers the checks
     // in time on a busy machine. The state classes are checked on display and opacity, not on motion, and reduced motion

@@ -15,7 +15,7 @@ const SHOTS = 'test-results/shots';
 const MONTHS = [ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ];
 const pad = (n) => String(n).padStart(2, '0');
 
-test('the title zooms month → year → decade, a year cell clamps the day, and Today goes back to the month', async ({ page }, testInfo) => {
+test('[test] the title zooms month → year → decade, a year cell clamps the day, and Today goes back to the month', async ({ page }, testInfo) => {
   const width = testInfo.project.name;
   const errors = [];
   page.on('console', (message) => {
@@ -108,7 +108,7 @@ test('the title zooms month → year → decade, a year cell clamps the day, and
 // The month is a Board (core/calendar.js: board grid fixed gap-0 pad-sm): each day is at least 44 by 44 px, a narrow
 // month scrolls sideways inside the calendar and the page does not, and a day moved to with the keyboard is scrolled
 // into view with its focus ring inside the board's padding.
-test('the month is a board: days are 44 px, a phone month scrolls inside the calendar, the focus ring stays whole', async ({ page }, testInfo) => {
+test('[test] the month is a board: days are 44 px, a phone month scrolls inside the calendar, the focus ring stays whole', async ({ page }, testInfo) => {
   const width = testInfo.project.name;
   const errors = [];
   page.on('console', (message) => {
@@ -225,7 +225,7 @@ test('the month is a board: days are 44 px, a phone month scrolls inside the cal
 // The year and the decade are a Board of three columns (core/calendar.js: drawDates): twelve cells, each at least 44 by
 // 44 px, the page never scrolls sideways, and the keyboard works the same as in the month view (Tab reaches a cell,
 // Enter picks it: the cell is a button). Each state is saved to test-results/shots/ at each width.
-test('the year and the decade are a board of three columns, 44 px cells, and Enter picks a cell', async ({ page }, testInfo) => {
+test('[test] the year and the decade are a board of three columns, 44 px cells, and Enter picks a cell', async ({ page }, testInfo) => {
   const width = testInfo.project.name;
   const errors = [];
   page.on('console', (message) => {
