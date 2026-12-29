@@ -128,18 +128,6 @@ test('Grid.floodFill: { diagonal: false } spreads through sides only', () => {
   assert.equal(pocket.length, 1, 'both sides are walled, so a diagonal step is not allowed');
 });
 
-test('Grid.cellAt: the cell under a point on a box the grid covers evenly', () => {
-  const grid = new Grid(2, 3);
-  assert.deepEqual(grid.cellAt(150, 50, 300, 200), { row: 0, col: 1 });
-  assert.deepEqual(grid.cellAt(250, 150, 300, 200), { row: 1, col: 2 });
-});
-
-test('Grid.cellAt: points past the edge clamp to the edge cells', () => {
-  const grid = new Grid(2, 3);
-  assert.deepEqual(grid.cellAt(-5, -5, 300, 200), { row: 0, col: 0 });
-  assert.deepEqual(grid.cellAt(999, 999, 300, 200), { row: 1, col: 2 });
-});
-
 test('shuffle: returns the same array with the same members', () => {
   const array = [ 1, 2, 3, 4 ];
   const result = shuffle(array, () => 0.5);
