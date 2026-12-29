@@ -5,6 +5,7 @@ Issue: (Hub opens it; see the PR body)
 Branch base: master (after PR #874 merges, which removes Graph)
 Blocked by: #874 (task 064: Graph removal). Do not start until #874 is merged.
 Needs Marcos: none
+Decision: task spec files stay as history and are not reworded (2026-12-29, marccent-theme#1710). Dropped items keep their names in task files, as Graph does in 064. The step 4 grep is read as code, tests and markup only; this file and 251 are its only docs hits.
 Give to: queue (Code in marccent-theme)
 
 ## Why this task exists
