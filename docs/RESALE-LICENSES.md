@@ -8,11 +8,13 @@ Every package in the shipped `dist/`, every font in the font registry, the icon 
 
 ## Verdict for a template sale
 
-- Every package in `dist/` is under MIT, ISC, Apache-2.0, OFL-1.1 (fonts) or CC-BY-4.0 (Font Awesome icons). Each of these allows commercial use and resale.
-- Four things must ship with the files, and `dist/` does not ship them today (checked: no LICENSE or NOTICE file in `dist/`, no `@license` banner in `dist/marccent.js` or its chunks):
+- Most packages in `dist/` are under MIT, ISC, Apache-2.0, OFL-1.1 (fonts) or CC-BY-4.0 (Font Awesome icons). Each of these allows commercial use and resale.
+- **One package is not permissive: p5 1.11.13 is under LGPL-2.1** (GNU Lesser General Public License 2.1). It is in the shipped `dist/` as `dist/chunks/p5.min-<hash>.js`, used by the canvas animations. It is hard to remove: the canvas animations draw with it, so removing it means rewriting them (a large change, not in scope for the licence work). Its duties are in section 1a below.
+- The build writes the notices into `dist/` (`scripts/licences.mjs`, checked 2026-12-30: `dist/LICENSE.md`, `dist/LICENSE`, `dist/licenses/*.txt`, including `dist/licenses/p5.txt`). Whether they are complete is what the duties below decide.
+- Four things must ship with the files:
   1. **OFL-1.1 fonts** (34 families): the OFL text must travel with the font files. Six families also carry a Reserved Font Name (see the table).
   2. **Font Awesome Free icons (CC-BY-4.0)**: attribution is required. Brand icons are trademarks of their owners.
-  3. **p5 (LGPL-2.1)**: its license text must ship with it, and users must be able to replace it (the bundle is a single file, `dist/marccent.js` and the p5 chunk).
+  3. **p5 (LGPL-2.1)**: see 1a below. Its license text ships; the replace-and-relink duty is not confirmed.
   4. **MIT, ISC and Apache-2.0 packages**: keep each copyright and license notice with the code.
 - Images in `markup/media/`: no source or license is recorded anywhere in the repo. **Unverified.** They must not ship in a template sale until their source is known.
 
@@ -34,11 +36,23 @@ Command run: `npm ls --all --omit=dev` (run 2026-12-24; its full output is to be
 | @lezer/highlight | 1.2.5 | MIT | https://code.haverbeke.berlin/lezer/highlight · https://www.npmjs.com/package/@lezer/highlight | yes (code editor chunk) | 2026-12-24 |
 | dayjs | 1.11.23 | MIT | https://github.com/iamkun/dayjs · https://www.npmjs.com/package/dayjs | yes (calendar, clock, toasts chunks) | 2026-12-24 |
 | js-beautify | 2.0.3 | MIT | https://github.com/beautifier/js-beautify · https://www.npmjs.com/package/js-beautify | yes (code editor chunk) | 2026-12-24 |
-| p5 | 1.11.13 | LGPL-2.1 | https://github.com/processing/p5.js · https://www.npmjs.com/package/p5 | yes (`dist/marccent.js`, `p5.min` chunk) | 2026-12-24 |
+| p5 | 1.11.13 | LGPL-2.1 | https://github.com/processing/p5.js · https://www.npmjs.com/package/p5 | yes (`dist/chunks/p5.min-<hash>.js` only; `dist/marccent.js` loads it by dynamic import) | 2026-12-30 |
 | parse5 | 8.1.1 | MIT | https://github.com/inikulin/parse5 · https://www.npmjs.com/package/parse5 | no (only in `scripts/`, not in `dist/`) | 2026-12-24 |
 | swiper | 12.2.0 | MIT | https://github.com/nolimits4web/Swiper · https://www.npmjs.com/package/swiper | yes (swiper chunk) | 2026-12-24 |
 
 Fonts and Font Awesome are listed in sections 2 and 3.
+
+### 1a. p5 (LGPL-2.1): what is used, why it is hard to remove, and the duty
+
+Checked 2026-12-30 on master. Version and license read from `node_modules/p5/package.json` (1.11.13, `LGPL-2.1`).
+
+- **Who imports it.** `components/canvas/canvas.js` (static import) and `components/canvas/canvas-background.js` (dynamic `import('p5')`, loaded once when a page first has a canvas). `components/canvas/util.js` has no import; it works on p5 objects its callers pass in.
+- **Where it ends up.** Command: `npm run build && ls dist/chunks | grep p5 && grep -o 'import("./chunks/p5[^"]*")' dist/marccent.js`. Output: `dist/chunks/p5.min-3ZPNHVQV.js` (1,074,855 bytes; contains the banner `p5.js v1.11.13`); `dist/marccent.js` (37,511 bytes) holds only `import("./chunks/p5.min-3ZPNHVQV.js")`, a dynamic import. So p5 is not in `dist/marccent.js`; it is a separate file. (The hash changes with the build.)
+- **Licence text.** `dist/licenses/p5.txt` (GNU LGPL 2.1 text, from `node_modules/p5`), and an index entry in `dist/LICENSE.md`.
+- **Why hard to remove.** The canvas animations are written against p5. Removing it means rewriting them, a large change. Not done under the licence work.
+- **The duty (LGPL-2.1 section 6, read from `dist/licenses/p5.txt`).** A work that uses p5 may be distributed under other terms only if it: gives prominent notice that p5 is used and that its use is under the LGPL; supplies a copy of the licence (done); and then does one of (a) ship the complete machine-readable source of p5, (b) use a shared-library mechanism that loads a copy already on the user's system and works with a modified, interface-compatible p5, (c) make a written offer valid three years, (d) offer equivalent access from the same place, or (e) confirm the user already has the materials.
+- **Status.** The licence text and notice ship. The separate chunk is loaded at run time, so it is close to (b), but (b) needs the user to be able to swap in their own p5 file. The hashed file name and the lack of a documented swap step make that doubtful, and no source offer (a, c, d) is in the release. **Not confirmed.** A decision on which option to take is needed (Marcos).
+- **Not checked.** Whether the 1,074,855-byte chunk matches the npm tarball byte for byte; no lawyer's opinion.
 
 ## 2. Fonts (every family in `markup/fonts.json`)
 
@@ -153,5 +167,5 @@ Not in `dist/` and not part of the shipped files: @axe-core/playwright (MPL-2.0)
 - Upstream license pages not opened (see the top of this file). The fontsource packages' LICENSE files and the npm `license` fields were read locally.
 - Source Serif 4 (`@fontsource-variable/source-serif-4`): its LICENSE file names no copyright holder; the holder is in the font files, not checked.
 - Images in `markup/media/`: source and license unknown (section 4).
-- No license notice file ships in `dist/` (section "Verdict"). Adding one is a code/build change, not part of this audit.
+- The notice files now ship in `dist/` (section "Verdict"). Whether they meet the p5 duty (section 1a: option a, b, c, d or e) is **not confirmed**; Marcos decides which option.
 
