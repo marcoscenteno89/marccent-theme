@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* RADAR (Radar in components/ui/radar.js): an SVG, as wide as its parent. The web and axes in the border color, the
    values' shape in the primary color with the secondary as its edge, grown from the middle once as the page shows it;
    the labels in the body color, the values muted after them. */
