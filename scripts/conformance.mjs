@@ -280,7 +280,7 @@ const HOVER_EXCEPTIONS = [
   'components/rating/rating.css | .rating-star:hover',
   'components/rating/rating.css | .rating:not(:disabled):hover .rating-star',
   'components/rating/rating.css | .rating:not(:disabled) .rating-star:hover, .rating:not(:disabled) .rating-star:has(~ .rating-star:hover)',
-  'styles/components/table.css | .table tbody tr:hover > *',
+  'components/table/table.css | .table tbody tr:hover > *',
   'styles/designs.css | main a:not(.btn):hover',
   'styles/designs.css | .btn:hover .btn-icon',
   'styles/designs.css | .btn:hover',
