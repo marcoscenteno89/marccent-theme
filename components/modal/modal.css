@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* MODAL (Modal / ModalPanel in components/ui/modal.js; a native <dialog>), in two looks with the same behavior.
    The dialog has no padding, so a click on it (not on its content) is a click on the backdrop.
    Default: a bordered box; inside, .header, a .pad body and a .pad footer with .divide lines between them. */
