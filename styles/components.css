@@ -21,7 +21,7 @@
 @import "../components/form/form.css";
 @import "../components/gauge/gauge.css";
 @import "../components/loading/loading.css";
-@import "./components/map.css";
+@import "../components/map/map.css";
 @import "./components/marquee.css";
 @import "./components/menu.css";
 @import "./components/modal.css";
