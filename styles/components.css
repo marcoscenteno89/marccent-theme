@@ -16,7 +16,7 @@
 @import "./components/orbit.css";
 @import "../components/compare/compare.css";
 @import "../components/consent/consent.css";
-@import "./components/divider.css";
+@import "../components/divider/divider.css";
 @import "./components/dock.css";
 @import "./components/form.css";
 @import "./components/gauge.css";
