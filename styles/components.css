@@ -4,7 +4,7 @@
  * doesn't matter. icons.css and header.css are in core.css already.
  */
 @import "./layers.css";
-@import "./components/avatar.css";
+@import "../components/avatar/avatar.css";
 @import "./components/board.css";
 @import "./components/button.css";
 @import "../components/calendar/calendar.css";

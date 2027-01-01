@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* AVATAR: a person's picture, or their initials, in a circle the size of an icon (--icon-size, so it lines up with
    the icons and buttons beside it; scale it with font-size: .fs-lg, .display-sm…). An <img class="avatar">, or a
    wrapper holding one <img> or the initials as text. Its colors come from a class beside it (.bg-primary-tint,
