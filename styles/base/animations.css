@@ -48,7 +48,7 @@
 .spinner { animation: spinner-grow var(--spinner-duration) linear infinite; }
 @keyframes spinner-grow { 0% { transform: scale(0); } 50% { opacity: 1; transform: none; } }
 
-/* LOADERS (the .loader-* classes in components/loading.css). Still under reduced motion (see the block below). */
+/* LOADERS (the .loader-* classes in components/loading/loading.css). Still under reduced motion (see the block below). */
 .loader-ring, .loader-orbit, .loader-spin { animation: loader-spin 1s linear infinite; }
 .loader-spin { animation-duration: 1.4s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 @keyframes loader-spin { to { rotate: 1turn; } }
