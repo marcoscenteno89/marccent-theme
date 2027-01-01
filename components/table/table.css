@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* TABLE (DataTable in components/ui/data-table.js, or any <table class="table">).
    Full width, a muted header row that sticks while its scroll box scrolls, lines between rows, figures in
    even widths so numbers line up. A sort button is the header's text with an icon after it, a plain button (btn-plain) in a row. */
