@@ -24,7 +24,7 @@
 @import "../components/map/map.css";
 @import "../components/marquee/marquee.css";
 @import "../components/menu/menu.css";
-@import "./components/modal.css";
+@import "../components/modal/modal.css";
 @import "./components/pagination.css";
 @import "./components/popover.css";
 @import "./components/radar.css";
