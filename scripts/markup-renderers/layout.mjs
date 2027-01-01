@@ -159,7 +159,7 @@ const expandButton = ({ icon, label, content }) => el('div', [
   ['class', 'btn hover-expand'],
 ], `${buttonIcon(icon)}<span class="btn-text">${content}</span>`);
 
-// Marquee (styles/components/marquee.css, animation in styles/base/animations.css): two copies of the content in a track, the second hidden from assistive tech and inert.
+// Marquee (components/marquee/marquee.css, animation in styles/base/animations.css): two copies of the content in a track, the second hidden from assistive tech and inert.
 const marquee = ({ duration = 30, reverse, label, classes, content }) => el('div', [
   ['data-component', 'marquee'],
   ['role', label ? 'group' : undefined],

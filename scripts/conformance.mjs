@@ -273,7 +273,7 @@ const HOVER_EXCEPTIONS = [
   'components/dock/dock.css | .dock-items > li:has(> .dock-item:is(:hover, :focus-visible))',
   'components/dock/dock.css | .dock-items > li:has(+ li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li',
   'components/dock/dock.css | .dock-items > li:has(+ li + li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li + li',
-  'styles/components/marquee.css | .marquee:is(:hover, :focus-within) > .marquee-track',
+  'components/marquee/marquee.css | .marquee:is(:hover, :focus-within) > .marquee-track',
   'styles/components/menu.css | .menu-link:hover',
   'styles/components/menu.css | .menu-quiet > :is(.menu-link, .menu-dropdown > summary):is(:hover, :focus-visible)',
   'styles/components/menu.css | .btn.menu-fold-toggle:hover',
