@@ -29,7 +29,7 @@
 @import "./components/popover.css";
 @import "./components/radar.css";
 @import "./components/rating.css";
-@import "./components/scene.css";
+@import "../components/scene/scene.css";
 @import "../components/section/section.css";
 @import "./components/sidebar.css";
 @import "./components/table.css";
