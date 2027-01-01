@@ -8,7 +8,7 @@
 @import "../components/board/board.css";
 @import "../components/button/button.css";
 @import "../components/calendar/calendar.css";
-@import "./components/card-fan.css";
+@import "../components/card-fan/card-fan.css";
 @import "./components/carousel.css";
 @import "./components/chip.css";
 @import "./components/clock.css";
