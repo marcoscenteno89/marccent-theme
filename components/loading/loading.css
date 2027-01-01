@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* SPINNER (Loading): a circle that grows and fades, in the text color.
    Sized by its parent (Loading makes it a .square); the pulse is in animations.css. */
 @layer components {
