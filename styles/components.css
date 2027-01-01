@@ -19,7 +19,7 @@
 @import "../components/divider/divider.css";
 @import "../components/dock/dock.css";
 @import "../components/form/form.css";
-@import "./components/gauge.css";
+@import "../components/gauge/gauge.css";
 @import "./components/loading.css";
 @import "./components/map.css";
 @import "./components/marquee.css";

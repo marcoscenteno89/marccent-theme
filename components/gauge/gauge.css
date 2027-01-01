@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* GAUGE (Gauge in components/ui/gauge.js): a value on a dial, --gauge-value (0 to 1) on the root. --gauge-fill is
    registered as a number so it can animate: it starts at 0 and runs to --gauge-value once, as the gauge first shows,
    turning the ring's conic gradient or the needle. Ring: the number in the middle of the ring. Speedometer: a half dial
