@@ -14,7 +14,7 @@
 @import "../components/clock/clock.css";
 @import "../components/code-tabs/code-tabs.css";
 @import "./components/orbit.css";
-@import "./components/compare.css";
+@import "../components/compare/compare.css";
 @import "./components/consent.css";
 @import "./components/divider.css";
 @import "./components/dock.css";

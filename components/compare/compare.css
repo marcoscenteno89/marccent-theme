@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* COMPARE (core/compare.js).
    Everything stacked in one cell (.stack): the after picture, the before picture cut at --pos, the corner tags (a
    row of .chip on the markup), the handle's line moved to --pos, and an invisible range input over all of it that takes the drags
