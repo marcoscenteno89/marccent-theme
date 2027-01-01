@@ -17,7 +17,7 @@
 @import "../components/compare/compare.css";
 @import "../components/consent/consent.css";
 @import "../components/divider/divider.css";
-@import "./components/dock.css";
+@import "../components/dock/dock.css";
 @import "./components/form.css";
 @import "./components/gauge.css";
 @import "./components/loading.css";
