@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* SIDEBAR (Sidebar in components/widgets/sidebar.js, and its server markup in scripts/markup-renderers/overlays.mjs):
    a column the window's height, pinned while the page scrolls. Its width is its state (PRODUCT-LINE.md section 4, rule
    9): open --sidebar-width, .collapsed its icons' width. Its Menu takes .menu-vertical (menu.css). Under 64rem (the

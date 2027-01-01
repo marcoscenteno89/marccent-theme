@@ -31,7 +31,7 @@
 @import "../components/rating/rating.css";
 @import "../components/scene/scene.css";
 @import "../components/section/section.css";
-@import "./components/sidebar.css";
+@import "../components/sidebar/sidebar.css";
 @import "./components/table.css";
 @import "./components/theme-editor.css";
 @import "./components/toast.css";
