@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* CARD FAN (CardFan in components/widgets/card-fan.js): its cards in one grid cell, each turned round a point below
    the stack by its distance from the middle one (--i, of --cards): 3deg apart at rest, --card-fan-spread apart (and
    dropped a little, the outer ones more) while hovered or focused within. The root fills its parent and centers the

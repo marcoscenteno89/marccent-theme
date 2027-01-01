@@ -269,7 +269,7 @@ const SIZING_EXCEPTIONS = {};
 const HOVER_EXCEPTIONS = [
   'components/button/button.css | .btn-link:hover',
   'components/button/button.css | .btn:hover, .btn[aria-pressed="true"]',
-  'styles/components/card-fan.css | .card-fan:is(:hover, :focus-within) .card-fan-item',
+  'components/card-fan/card-fan.css | .card-fan:is(:hover, :focus-within) .card-fan-item',
   'styles/components/dock.css | .dock-items > li:has(> .dock-item:is(:hover, :focus-visible))',
   'styles/components/dock.css | .dock-items > li:has(+ li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li',
   'styles/components/dock.css | .dock-items > li:has(+ li + li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li + li',
