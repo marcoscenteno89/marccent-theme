@@ -13,7 +13,7 @@
 @import "../components/chip/chip.css";
 @import "../components/clock/clock.css";
 @import "../components/code-tabs/code-tabs.css";
-@import "./components/orbit.css";
+@import "../components/orbit/orbit.css";
 @import "../components/compare/compare.css";
 @import "../components/consent/consent.css";
 @import "../components/divider/divider.css";

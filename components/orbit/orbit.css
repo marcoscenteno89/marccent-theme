@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* ORBIT (the plain-JS player in core/orbit.js): the static parts of its
    markup. Dynamic values stay inline: the pointer's and the wheel's turn (the --orbit-turn variable core/orbit.js sets),
    each item's angle and size, and the pointer's wedge (its background). */
