@@ -94,7 +94,7 @@
   --wrap-max: 75rem;           /* max width of .wrap containers; .wrap-sm / .wrap-lg are multiples (SCALES) */
   --wrap-pad: var(--space);    /* side padding of .wrap containers */
   --pad: var(--space);         /* inner padding of boxes (.pad) */
-  --icon-size: calc(1.5em + var(--space) * 1.25); /* every icon's square (components/icons.css); em = the icon's font size */
+  --icon-size: calc(1.5em + var(--space) * 1.25); /* every icon's square (components/icons/icons.css); em = the icon's font size */
 
   /* Components (components/) */
   --btn-weight: 600;           /* button labels: semibold, between --weight-heading and --weight-bold */
