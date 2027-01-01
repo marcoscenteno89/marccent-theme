@@ -26,7 +26,7 @@
 @import "../components/menu/menu.css";
 @import "../components/modal/modal.css";
 @import "../components/pagination/pagination.css";
-@import "./components/popover.css";
+@import "../components/popover/popover.css";
 @import "./components/radar.css";
 @import "./components/rating.css";
 @import "../components/scene/scene.css";
