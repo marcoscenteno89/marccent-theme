@@ -113,7 +113,7 @@ const designTitle = (id) => (id === 'none' ? 'Plain' : DESIGNS.find((d) => d.id 
 const buttonIcon = (name) => `<i class="fa-solid fa-${esc(name)} btn-icon" aria-hidden="true"></i>`;
 
 // The glass toggle's look (core/theme-toggles.js GLASS, the same string). Its backdrop-filter is the theme-glass class's
-// (styles/components/theme-editor.css). Its box-shadow stays inline: a design style's .btn rule (styles/designs.css) is
+// (components/theme-editor/theme-editor.css). Its box-shadow stays inline: a design style's .btn rule (styles/designs.css) is
 // unlayered and would win over a layered class.
 const GLASS = 'background:radial-gradient(120% 90% at 25% 0%, rgb(255 255 255 / .45), transparent 55%), '
   + 'linear-gradient(135deg, color-mix(in srgb, var(--light) 25%, transparent), color-mix(in srgb, var(--light) 5%, transparent));'

@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* THEME EDITOR (components/theme/editor.js, mini-editor.js and the cards they lay out: palette-cards.js,
    palette-swatches.js, designs.js): the static parts of the full and the mini editor. Dynamic values stay inline: the
    palette's two colors (--palette-primary, --palette-secondary, and --palette-color for a dot: the gradients read them
