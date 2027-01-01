@@ -5,7 +5,7 @@
  */
 @import "./layers.css";
 @import "../components/avatar/avatar.css";
-@import "./components/board.css";
+@import "../components/board/board.css";
 @import "./components/button.css";
 @import "../components/calendar/calendar.css";
 @import "./components/card-fan.css";

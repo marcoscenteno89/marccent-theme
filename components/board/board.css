@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* BOARD (Board in components/ui/board.js): its cells are the caller's (square ones with .square, buttons with
    .btn-plain); this only keeps them big enough to tap. */
 @layer components {
