@@ -28,7 +28,7 @@
 @import "../components/pagination/pagination.css";
 @import "../components/popover/popover.css";
 @import "../components/radar/radar.css";
-@import "./components/rating.css";
+@import "../components/rating/rating.css";
 @import "../components/scene/scene.css";
 @import "../components/section/section.css";
 @import "./components/sidebar.css";

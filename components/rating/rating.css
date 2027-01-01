@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* RATING (Rating and Stars in components/ui/rating.js).
    Rating: a fieldset of labels, each holding a hidden radio and an icon. The picked star and every star before it
    fill; while the pointer is over the row, the stars up to the pointer fill instead. Stars: two rows of icons
