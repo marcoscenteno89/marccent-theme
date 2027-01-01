@@ -179,7 +179,7 @@
 
 /* DIVIDER MOTIONS (Divider in divider.js (React, removed by task 128), data-motion). roll: the wave slides sideways; tide: three
    layers at three speeds, the middle one the other way; swell: a slow roll that bobs; breathe: the dome rises and
-   settles. The rolling layers are two tiles wide (components/divider.css), so sliding by one loops. */
+   settles. The rolling layers are two tiles wide (components/divider/divider.css), so sliding by one loops. */
 @keyframes divider-roll { to { translate: -50% 0; } }
 @keyframes divider-bob { 50% { transform: translateY(10%); } }
 @keyframes divider-breathe { 50% { transform: scaleY(.45); } }
