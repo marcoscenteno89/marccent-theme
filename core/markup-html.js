@@ -11,7 +11,7 @@ export const buttonIconHtml = (name) => `<i class="fa-solid fa-${esc(name)} btn-
 
 // The slider pager: previous, the position (the span the pager's script fills), next. Compact is the small bar (the
 // palette swatches' and the narrow one). Flush has no top margin (the swatches' pager, under its squares). The look is
-// classes in styles/components/carousel.css.
+// classes in components/carousel/carousel.css.
 export const pagerHtml = ({ compact = false, flush = false } = {}) => {
   const count = compact ? '<span class="fw-bold text-nowrap"></span>' : '<span class="fs-sm fw-bold pad-x-sm"></span>';
   const button = (name, label, glyph) => `<button data-component="button" data-name="${name}" type="button" class="col-center slider-pager-button" aria-label="${label}">${iconHtml(glyph, compact ? 'slider-pager-icon' : '')}</button>`;
