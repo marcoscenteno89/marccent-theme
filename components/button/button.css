@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /*
  * BUTTONS. Neutral: current text color, no background (give one with a
  * palette class from colors.css).

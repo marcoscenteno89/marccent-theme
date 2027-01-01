@@ -267,8 +267,8 @@ const SIZING_EXCEPTIONS = {};
 // Component hovers still outside styles/hovers.css on master (38 rules, checked 2026-12-09 at 059), as "file | selector"
 // (see the hovers check below). Each moves into hovers.css in its own change; no new one may be added.
 const HOVER_EXCEPTIONS = [
-  'styles/components/button.css | .btn-link:hover',
-  'styles/components/button.css | .btn:hover, .btn[aria-pressed="true"]',
+  'components/button/button.css | .btn-link:hover',
+  'components/button/button.css | .btn:hover, .btn[aria-pressed="true"]',
   'styles/components/card-fan.css | .card-fan:is(:hover, :focus-within) .card-fan-item',
   'styles/components/dock.css | .dock-items > li:has(> .dock-item:is(:hover, :focus-visible))',
   'styles/components/dock.css | .dock-items > li:has(+ li > .dock-item:is(:hover, :focus-visible)), .dock-items > li:has(> .dock-item:is(:hover, :focus-visible)) + li',
