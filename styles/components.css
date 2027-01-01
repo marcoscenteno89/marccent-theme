@@ -33,5 +33,5 @@
 @import "../components/section/section.css";
 @import "../components/sidebar/sidebar.css";
 @import "../components/table/table.css";
-@import "./components/theme-editor.css";
+@import "../components/theme-editor/theme-editor.css";
 @import "./components/toast.css";

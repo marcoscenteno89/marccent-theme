@@ -64,7 +64,7 @@ for (const item of CASES) {
 
 // The forms renderers' cases (scripts/markup-renderers/forms.mjs): the server markup, JavaScript off, has no static inline
 // style. Its inline declarations are custom properties only (the palette's colors, --cols), so the look lives in the classes
-// (styles/components/theme-editor.css and carousel.css). The glass toggle keeps its own inline look (see theme-editor.css).
+// (components/theme-editor/theme-editor.css and components/carousel/carousel.css). The glass toggle keeps its own inline look (see theme-editor.css).
 const STYLED_KEYS = [ 'miniEditor', 'themeEditor', 'designs', 'designCards', 'designSelect', 'paletteCards', 'paletteSwatches', 'toggles' ];
 
 for (const key of STYLED_KEYS) {
