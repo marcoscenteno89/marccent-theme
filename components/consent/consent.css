@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* CONSENT (Consent in components/ui/consent.js): the cookie banner, fixed in the bottom corner over the page, at most
    24rem wide; on phones (under 40rem) across the bottom. An overlay: sized against the screen, outside the flow. Its
    surface, padding and layout are classes on the markup. */
