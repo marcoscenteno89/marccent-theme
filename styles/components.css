@@ -34,4 +34,4 @@
 @import "../components/sidebar/sidebar.css";
 @import "../components/table/table.css";
 @import "../components/theme-editor/theme-editor.css";
-@import "./components/toast.css";
+@import "../components/toast/toast.css";
