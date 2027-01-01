@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* DOCK (Dock in nav.js (React, removed by task 131)): a pill of round icon buttons along the bottom edge. --s is each item's
    scale: the hovered (or focused) one grows most, the next one on each side less, the one after a little. Items
    grow in width (the glyph in font size), not with transform, so the row widens and nothing overlaps. */
