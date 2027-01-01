@@ -1,4 +1,4 @@
-@import "../layers.css";
+@import "../../styles/layers.css";
 /* CODE TABS (codeTabs in scripts/markup-renderers/data.mjs): a tab per language over one code panel each. The bar under the
    tabs (.code-tabs-indicator, also TabBar's, from scripts/markup-renderers/tabs.mjs) slides to the picked tab: the runtime
    sets --code-tab-index on every pick (core/components.js). The bar is 1 over the tab count wide (--cols, set inline). */
