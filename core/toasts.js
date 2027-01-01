@@ -51,7 +51,7 @@ const removeStale = (nodes, ids) => {
 /**
  * Toasts: the site's messages, a plain object that keeps them and shows them. Anyone adds one (toastSI.add) from
  * anywhere, in React or not; once mounted it draws them itself: a stack in the bottom-right corner, newest last
- * (styles/components/toast.css: React's <Toast /> imports it, a plain page loads it). Only the
+ * (components/toast/toast.css: React's <Toast /> imports it, a plain page loads it). Only the
  * newest maximum are kept. A toast stays until closed; its time ("2 minutes ago") updates every minute.
  */
 class Toasts extends Store {

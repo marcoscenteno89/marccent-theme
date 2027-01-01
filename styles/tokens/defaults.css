@@ -9,7 +9,7 @@
  * The only sizes left as literals elsewhere are @media / @container breakpoints (a variable can't be used there)
  * and the close button's em-based geometry. Variables not here are per-element plumbing, set on their own
  * selectors so nested elements don't inherit them: --cols / --min / --gap on .grid, --wrap on .wrap (layout.css),
- * --pad on .toast (components/toast.css).
+ * --pad on .toast (components/toast/toast.css).
  */
 
 :where(:root) {
